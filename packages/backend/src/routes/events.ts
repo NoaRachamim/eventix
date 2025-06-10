@@ -114,4 +114,41 @@ router.get('/:id', async (req, res) => {
   }
 });
 
+//פעולת הוספת אירוע
+router.post('/',async(req,res)=>{
+
+  try{
+   //שולפת את האירוע מהבודי
+    const event=req.body
+    //שולחת לפעולה מהדתה שמחזירה אירוע חדש אם היא הצליחה להוסיף
+   const newEvent=await databaseService.createEvent(event)
+
+   console.log(newEvent)
+   //אם חזר מהפעולה של הדתה אירוע חדש כלשהו
+   if(newEvent){
+     const response:EventResponse= {
+        success: true,
+        data: newEvent,
+      };
+      //תחזיר 200 עבר בהצלחה
+      return res.status(200).json(response)}
+      //אם לא תחזיר שגיאה
+      else{
+          const response = {
+        success: false,
+        error: 'you dont enter a new event',
+      };
+      return res.status(404).json(response); 
+      }
+  }
+  //במקרה שלא 
+  catch(error){
+console.error('Error fetching event:', error);
+   const response = {
+        success: false,
+        error: 'you dont enter a new event',
+      };
+      return res.status(404).json(response); 
+  }
+});
 export default router;

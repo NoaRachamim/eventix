@@ -52,6 +52,7 @@ function App() {
   };
 
   return (
+   
     <div className="App">
       <header className="App-header">
         <h1>Eventix</h1>
@@ -61,6 +62,7 @@ function App() {
             fontWeight: 'bold'
           }}>{healthStatus}</span>
         </div>
+         {/* <button onClick={}>עבור לדף אחר</button> */}
       </header>
 
       <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
