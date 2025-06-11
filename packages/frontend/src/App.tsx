@@ -3,6 +3,7 @@ import { Event } from '@eventix/shared';
 import { apiService } from './services/api';
 import EventCard from './components/EventCard';
 import './App.css';
+import SignupForm from './components/SignupForm';
 
 function App() {
   const [events, setEvents] = useState<Event[]>([]);
@@ -52,6 +53,7 @@ function App() {
   };
 
   return (
+    
     <div className="App">
       <header className="App-header">
         <h1>Eventix</h1>
@@ -144,6 +146,8 @@ function App() {
                 No events found
               </div>
             )}
+        <SignupForm/>
+
           </div>
         )}
       </main>
