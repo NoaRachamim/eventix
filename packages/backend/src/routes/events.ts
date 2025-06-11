@@ -69,17 +69,17 @@ router.get('/', async (req, res) => {
 });
 
 
-// GET /api/events/byType/:mealType - Get specific event
+// GET /api/events/byType/:mealType - Get specific events
 router.get('/byType/:mealType', async (req, res) => {
   try {
     const { mealType } = req.params;
     let events: Event[];
     if (useDatabase) {
       const allEvents = await databaseService.getAllEvents();
-      events = allEvents.filter(event => event.mealType === mealType);
+      events = allEvents.filter(event => (String)(event.mealType.toLowerCase()) === mealType.toLowerCase());
     } else {
       console.log('Using mock data - database not configured');
-      events = mockEvents.filter(event => event.mealType === mealType);
+      events = mockEvents.filter(event =>(String) (event.mealType.toLocaleLowerCase()) === mealType.toLocaleLowerCase());
     }
 
     const response: EventsResponse = {
