@@ -4,9 +4,12 @@ import { apiService } from './services/api';
 import EventCard from './components/EventCard';
 import './App.css';
 
+import StyledForm from './components/form';
+
 function App() {
   const [events, setEvents] = useState<Event[]>([]);
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
+  
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [healthStatus, setHealthStatus] = useState<string>('checking...');
@@ -50,6 +53,7 @@ function App() {
   const clearSelection = () => {
     setSelectedEvent(null);
   };
+  
 
   return (
     <div className="App">
@@ -80,6 +84,7 @@ function App() {
             >
               ← Back to Events
             </button>
+             
             <h2>Event Details</h2>
             <EventCard event={selectedEvent} />
           </div>
@@ -145,6 +150,7 @@ function App() {
               </div>
             )}
           </div>
+          
         )}
       </main>
     </div>

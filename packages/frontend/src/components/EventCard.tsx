@@ -1,5 +1,6 @@
 import React from 'react';
 import { Event } from '@eventix/shared';
+import MyForm from './form';
 
 interface EventCardProps {
   event: Event;
@@ -7,6 +8,11 @@ interface EventCardProps {
 }
 
 const EventCard: React.FC<EventCardProps> = ({ event, onClick }) => {
+  const newe = () => {
+    return(
+      <MyForm></MyForm>
+    );
+  };
   const formatDate = (date: Date) => {
     return new Date(date).toLocaleString('en-US', {
       weekday: 'long',
@@ -22,6 +28,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick }) => {
     <div 
       className="event-card"
       onClick={() => onClick?.(event)}
+      
       style={{
         border: '1px solid #ddd',
         borderRadius: '8px',
@@ -31,6 +38,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick }) => {
         cursor: onClick ? 'pointer' : 'default',
         transition: 'all 0.2s ease',
       }}
+      
       onMouseEnter={(e) => {
         if (onClick) {
           e.currentTarget.style.backgroundColor = '#f0f0f0';
