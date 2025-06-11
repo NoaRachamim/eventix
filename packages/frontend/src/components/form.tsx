@@ -124,39 +124,30 @@ const StyledForm: React.FC = () => {
                 />
             </div>
            
-<div style={{ marginBottom: '12px' }}>
-    <label htmlFor="language">Language:</label>
-    <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-        <button
-            type="button"
-            onClick={() => setFormData({ ...formData, language: 'en' })}
-            style={{
-                backgroundColor: formData.language === 'en' ? '#007BFF' : '#f0f0f0',
-                color: formData.language === 'en' ? '#fff' : '#333',
-                border: '1px solid #ccc',
-                borderRadius: '4px',
-                padding: '8px 16px',
-                cursor: 'pointer'
-            }}
-        >
-            English
-        </button>
-        <button
-            type="button"
-            onClick={() => setFormData({ ...formData, language: 'he' })}
-            style={{
-                backgroundColor: formData.language === 'he' ? '#007BFF' : '#f0f0f0',
-                color: formData.language === 'he' ? '#fff' : '#333',
-                border: '1px solid #ccc',
-                borderRadius: '4px',
-                padding: '8px 16px',
-                cursor: 'pointer'
-            }}
-        >
-            Hebrew
-        </button>
-    </div>
+
+
+ 
+   <div style={{ marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+  <label style={{ margin: 0 }}>Language:</label>
+  <label className="switch">
+    <input
+      type="checkbox"
+      checked={formData.language === 'he'}
+      onChange={() =>
+        setFormData({
+          ...formData,
+          language: formData.language === 'en' ? 'he' : 'en',
+        })
+      }
+    />
+    <span className="slider" />
+  </label>
+  <span style={{ minWidth: 60, textAlign: 'center', fontWeight: 'bold' }}>
+    {formData.language === 'he' ? 'עברית' : 'English'}
+  </span>
 </div>
+
+
 
             <div style={{ marginBottom: '12px' }}>
                 <label htmlFor="expectedCount">Expected Count:</label>
