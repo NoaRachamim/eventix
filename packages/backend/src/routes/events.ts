@@ -43,7 +43,7 @@ const useDatabase = !!(process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY
 router.get('/', async (req, res) => {
   try {
     let events: Event[];
-    
+
     if (useDatabase) {
       events = await databaseService.getAllEvents();
     } else {
@@ -58,7 +58,7 @@ router.get('/', async (req, res) => {
     res.json(response);
   } catch (error) {
     console.error('Error fetching events:', error);
-    
+
     // Fallback to mock data if database fails
     const response: EventsResponse = {
       success: true,
@@ -68,19 +68,60 @@ router.get('/', async (req, res) => {
   }
 });
 
+
+// GET /api/events/byType/:mealType - Get specific event
+router.get('/byType/:mealType', async (req, res) => {
+  try {
+    const { mealType } = req.params;
+    let events: Event[];
+    if (useDatabase) {
+      const allEvents = await databaseService.getAllEvents();
+      events = allEvents.filter(event => event.mealType === mealType);
+    } else {
+      console.log('Using mock data - database not configured');
+      events = mockEvents.filter(event => event.mealType === mealType);
+    }
+
+    const response: EventsResponse = {
+      success: true,
+      data: events
+    };
+    res.json(response);
+  } catch (error) {
+    console.error('Error fetching event:', error);
+
+    // Fallback to mock data if database fails
+    const events = mockEvents.filter(event => event.mealType === req.params.mealType);
+    if (!events) {
+      const response = {
+        success: false,
+        error: 'Events with the mealType not found',
+      };
+      return res.status(404).json(response);
+    }
+    const response: EventsResponse = {
+      success: true,
+      data: events
+    };
+    res.json(response);
+  }
+
+})
+
+
 // GET /api/events/:id - Get specific event
 router.get('/:id', async (req, res) => {
   try {
     const { id } = req.params;
     let event: Event | null = null;
-    
+
     if (useDatabase) {
       event = await databaseService.getEventById(id);
     } else {
       console.log('Using mock data - database not configured');
       event = mockEvents.find(event => event.id === id) || null;
     }
-    
+
     if (!event) {
       const response = {
         success: false,
@@ -88,7 +129,7 @@ router.get('/:id', async (req, res) => {
       };
       return res.status(404).json(response);
     }
-    
+
     const response: EventResponse = {
       success: true,
       data: event
@@ -96,7 +137,7 @@ router.get('/:id', async (req, res) => {
     res.json(response);
   } catch (error) {
     console.error('Error fetching event:', error);
-    
+
     // Fallback to mock data if database fails
     const event = mockEvents.find(event => event.id === req.params.id);
     if (!event) {
