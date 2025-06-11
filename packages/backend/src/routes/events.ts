@@ -43,7 +43,7 @@ const useDatabase = !!(process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY
 router.get('/', async (req, res) => {
   try {
     let events: Event[];
-    
+
     if (useDatabase) {
       events = await databaseService.getAllEvents();
     } else {
@@ -58,7 +58,7 @@ router.get('/', async (req, res) => {
     res.json(response);
   } catch (error) {
     console.error('Error fetching events:', error);
-    
+
     // Fallback to mock data if database fails
     const response: EventsResponse = {
       success: true,
@@ -73,14 +73,14 @@ router.get('/:id', async (req, res) => {
   try {
     const { id } = req.params;
     let event: Event | null = null;
-    
+
     if (useDatabase) {
       event = await databaseService.getEventById(id);
     } else {
       console.log('Using mock data - database not configured');
       event = mockEvents.find(event => event.id === id) || null;
     }
-    
+
     if (!event) {
       const response = {
         success: false,
@@ -88,7 +88,7 @@ router.get('/:id', async (req, res) => {
       };
       return res.status(404).json(response);
     }
-    
+
     const response: EventResponse = {
       success: true,
       data: event
@@ -96,7 +96,7 @@ router.get('/:id', async (req, res) => {
     res.json(response);
   } catch (error) {
     console.error('Error fetching event:', error);
-    
+
     // Fallback to mock data if database fails
     const event = mockEvents.find(event => event.id === req.params.id);
     if (!event) {
@@ -115,40 +115,66 @@ router.get('/:id', async (req, res) => {
 });
 
 //פעולת הוספת אירוע
-router.post('/',async(req,res)=>{
-
-  try{
-   //שולפת את האירוע מהבודי
-    const event=req.body
+router.post('/', async (req, res) => {
+  const {
+    title,
+    description,
+    location,
+    datetime,
+    language,
+    mealType,
+    expectedcount,
+    actualcount,
+    createdby,
+    createdat,
+    updatedat
+  } = req.body;
+  //ולדציה ידנית לשדות חובה
+  if (!title || !datetime || !createdby)
+    return res.status(400).json({
+      success: false,
+      error: 'Missing required fields: title, datetime, or createdBy'
+    })
+  //בדיקת לערך מספרי
+  if (typeof expectedcount != 'number' || typeof actualcount != 'number') {
+    return res.status(400).json({
+      success: false,
+      error: 'The type of expectedCount and actualCount must be a number'
+    })
+  }
+  try {
+    //שולפת את האירוע מהבודי
+    const event = req.body
     //שולחת לפעולה מהדתה שמחזירה אירוע חדש אם היא הצליחה להוסיף
-   const newEvent=await databaseService.createEvent(event)
+    const newEvent = await databaseService.createEvent(event)
 
-   console.log(newEvent)
-   //אם חזר מהפעולה של הדתה אירוע חדש כלשהו
-   if(newEvent){
-     const response:EventResponse= {
+    console.log(newEvent)
+    //אם חזר מהפעולה של הדתה אירוע חדש כלשהו
+    if (newEvent) {
+      const response: EventResponse = {
         success: true,
         data: newEvent,
       };
       //תחזיר 200 עבר בהצלחה
-      return res.status(200).json(response)}
-      //אם לא תחזיר שגיאה
-      else{
-          const response = {
+      return res.status(200).json(response)
+    }
+    //אם לא תחזיר שגיאה
+    else {
+      const response = {
         success: false,
         error: 'you dont enter a new event',
       };
-      return res.status(404).json(response); 
-      }
+      return res.status(404).json(response);
+    }
   }
   //במקרה שלא 
-  catch(error){
-console.error('Error fetching event:', error);
-   const response = {
-        success: false,
-        error: 'you dont enter a new event',
-      };
-      return res.status(404).json(response); 
+  catch (error) {
+    console.error('Error fetching event:', error);
+    const response = {
+      success: false,
+      error: 'you dont enter a new event',
+    };
+    return res.status(404).json(response);
   }
 });
 export default router;
