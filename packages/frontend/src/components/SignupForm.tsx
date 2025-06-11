@@ -1,5 +1,6 @@
 import React from "react";
 import { useForm } from "react-hook-form";
+import { useState } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import {
@@ -8,19 +9,31 @@ import {
   MenuItem,
   Box,
   Typography,
-  Paper
+  IconButton,
+  Paper,
+  InputAdornment
 } from "@mui/material";
+
+import { Visibility, VisibilityOff } from "@mui/icons-material";
+
 
 // סכימת ולידציה עם Yup
 const schema = yup.object().shape({
-  name: yup.string().required("נא להזין שם"),
+  username: yup.string().required("נא להזין שם"),
   email: yup.string().email("אימייל לא תקין").required("נא להזין אימייל"),
-  password: yup.string().min(6, "הסיסמה צריכה לפחות 6 תווים").required("נא להזין סיסמה"),
+  password: yup
+  .string()
+  .required("יש להזין סיסמה")
+  .min(8, "הסיסמה חייבת להכיל לפחות 8 תווים")
+  .matches(/[A-Z]/, "הסיסמה חייבת להכיל לפחות אות גדולה אחת")
+  .matches(/[a-z]/, "הסיסמה חייבת להכיל אות קטנה")
+  .matches(/[0-9]/, "הסיסמה חייבת להכיל לפחות ספרה אחת")
+  .matches(/[@$!%*?&]/, "הסיסמה חייבת להכיל לפחות תו מיוחד אחד"),
   confirmPassword: yup
     .string()
     .oneOf([yup.ref("password")], "הסיסמאות לא תואמות")
     .required("נא לאשר את הסיסמה"),
-  language: yup.mixed<'he' | 'en'>().oneOf(['he', 'en']).required("יש לבחור שפה"),
+  
 });
 
 // טיפוסים
@@ -34,11 +47,35 @@ export default function SignupForm() {
   } = useForm<FormData>({
     resolver: yupResolver(schema),
   });
+  const [showPassword, setShowPassword] = useState(false);
 
-  const onSubmit = (data: FormData) => {
-    console.log("📦 נתונים מוכנים לשליחה לשרת:", data);
-    // fetch("/api/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+  const togglePasswordVisibility = () => {
+    setShowPassword((prev) => !prev);
   };
+  const onSubmit = async (data: FormData) => {
+    try {
+    const payload = {
+      username: data.username,  // ודאי ששדה username קיים בטופס
+      email: data.email,
+      password: data.password,
+    };
+
+    const response = await fetch("http://localhost:3000/api/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error("שגיאה ברישום משתמש");
+    }
+
+    const result = await response.json();
+    console.log("המשתמש נרשם בהצלחה:", result);
+  } catch (error) {
+    console.error("שגיאה:", error);
+  }
+};
 
   return (
     <Box dir="rtl" sx={{ maxWidth: 500, margin: "50px auto" }}>
@@ -52,9 +89,9 @@ export default function SignupForm() {
             label="שם"
             fullWidth
             margin="normal"
-            {...register("name")}
-            error={!!errors.name}
-            helperText={errors.name?.message}
+            {...register("username")}
+            error={!!errors.username}
+            helperText={errors.username?.message}
           />
 
           <TextField
@@ -69,12 +106,21 @@ export default function SignupForm() {
 
           <TextField
             label="סיסמה"
-            type="password"
+            type={showPassword ? "text" : "password"}
             fullWidth
             margin="normal"
             {...register("password")}
             error={!!errors.password}
             helperText={errors.password?.message}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton onClick={togglePasswordVisibility} edge="end">
+                    {showPassword ? <VisibilityOff /> : <Visibility />}
+                  </IconButton>
+                </InputAdornment>
+              ),
+            }}
           />
 
           <TextField
@@ -87,19 +133,7 @@ export default function SignupForm() {
             helperText={errors.confirmPassword?.message}
           />
 
-          <TextField
-            label="שפה"
-            select
-            fullWidth
-            margin="normal"
-            defaultValue="he"
-            {...register("language")}
-            error={!!errors.language}
-            helperText={errors.language?.message}
-          >
-            <MenuItem value="he">עברית</MenuItem>
-            <MenuItem value="en">English</MenuItem>
-          </TextField>
+          
 
           <Button type="submit" fullWidth variant="contained" sx={{ mt: 2 }}>
             הרשמה
