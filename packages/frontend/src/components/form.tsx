@@ -1,6 +1,11 @@
 import './form.css';
-import React, { useState } from 'react';
+import React, {  useState } from 'react';
+import { useDispatch } from 'react-redux';
 
+import type { AppDispatch } from './store'; // הנתיב ל-store שלך
+
+
+import { addevent } from './formSlice';
 interface FormData {
     id: string;
     title: string;
@@ -17,6 +22,7 @@ interface FormData {
 type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 
 const StyledForm: React.FC = () => {
+   const dispatch = useDispatch<AppDispatch>();
     const [formData, setFormData] = useState<FormData>({
         id: '',
         title: '',
@@ -44,7 +50,7 @@ const StyledForm: React.FC = () => {
 };
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        console.log('Submitted Data:', formData);
+       dispatch(addevent(formData))
     };
 
     return (
