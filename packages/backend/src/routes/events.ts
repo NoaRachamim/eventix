@@ -33,6 +33,19 @@ const mockEvents: Event[] = [
     createdBy: 'user2',
     createdAt: new Date(),
     updatedAt: new Date()
+  },{
+    id: '3',
+    title: 'Vegan Potluck',
+    description: 'Bring your favorite vegan dish to share',
+    location: '456 Park Ave, City',
+    datetime: new Date('2024-04-20T18:00:00'),
+    language: 'en',
+    mealType: 'vegan',
+    expectedCount: 15,
+    actualCount: 0,
+    createdBy: 'user2',
+    createdAt: new Date(),
+    updatedAt: new Date()
   }
 ];
 
