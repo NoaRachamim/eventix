@@ -111,7 +111,6 @@ router.get('/:id', async (req, res) => {
       data: event
     };
     res.json(response);
-  }
-});
+  }});   
 
 export default router;

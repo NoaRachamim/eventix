@@ -179,6 +179,8 @@ export class DatabaseService {
       // Don't throw the error, just log it
     }
   }
+
+
 }
 
 export const databaseService = new DatabaseService();

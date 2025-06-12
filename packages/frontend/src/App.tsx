@@ -3,6 +3,7 @@ import { Event } from '@eventix/shared';
 import { apiService } from './services/api';
 import EventCard from './components/EventCard';
 import './App.css';
+import { ok } from 'assert';
 
 function App() {
   const [events, setEvents] = useState<Event[]>([]);
@@ -50,6 +51,7 @@ function App() {
   const clearSelection = () => {
     setSelectedEvent(null);
   };
+
 
   return (
     <div className="App">
