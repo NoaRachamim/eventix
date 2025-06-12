@@ -2,7 +2,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Routes, Route } from 'react-router-dom';
 import { Event } from '@eventix/shared';
-
 import { apiService } from '../services/api';
 import EventCard from './EventCard';
 
