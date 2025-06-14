@@ -1,26 +1,26 @@
-// services/events.service.ts
-import { Event } from '@eventix/shared';
+import { columnMappings,mapKeys } from './column.mapper';
 import { supabase } from './database.service';
+import { Event } from '@eventix/shared';
 
+// טבלת האירועים
 const tableName = 'events';
 
-export async function getAllEvents(): Promise<Event[]> {
-  console.log('🟡 Attempting to connect to Supabase and fetch events...');
+const { toCamel, toSnake } = columnMappings.events;
 
+export async function getAllEvents(): Promise<Event[]> {
   const { data, error } = await supabase
     .from(tableName)
     .select('*')
     .order('datetime', { ascending: true });
 
   if (error) {
-    console.error('🔴 Failed to fetch events from Supabase:', error);
     throw new Error(error.message);
   }
 
-  console.log(`🟢 Successfully fetched ${data?.length || 0} events from Supabase.`);
-  return data as Event[];
-}
+  if (!data) return [];
 
+  return data.map(row => mapKeys<Event>(row, toCamel));
+}
 
 export async function getEventById(id: string): Promise<Event | null> {
   const { data, error } = await supabase
@@ -34,5 +34,24 @@ export async function getEventById(id: string): Promise<Event | null> {
     throw new Error(error.message);
   }
 
-  return data as Event;
+  if (!data) return null;
+
+  return mapKeys<Event>(data, toCamel);
+}
+
+export async function createEvent(event: Omit<Event, 'id'>): Promise<Event> {
+  const snakeCaseEvent = mapKeys(event, toSnake);
+  const { data, error } = await supabase
+    .from(tableName)
+    .insert([snakeCaseEvent])
+    .select()
+    .single();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  if (!data) throw new Error('Failed to create event');
+
+  return mapKeys<Event>(data, toCamel);
 }
