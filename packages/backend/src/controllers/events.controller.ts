@@ -3,7 +3,7 @@ import { getAllEvents, getEventById } from '../services/events.service';
 import { EventsResponse, EventResponse } from '@eventix/shared';
 
 export const eventsController = {
-  getEvents: async (req: Request, res: Response) => {
+  getAllEvents: async (req: Request, res: Response) => {
     try {
       const events = await getAllEvents();
       const response: EventsResponse = { success: true, data: events };

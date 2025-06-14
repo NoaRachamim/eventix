@@ -3,7 +3,7 @@ import { eventsController } from '../controllers/events.controller';
 
 const router = Router();
 
-router.get('/', eventsController.getEvents);
+router.get('/', eventsController.getAllEvents);
 router.get('/:id', eventsController.getEventById);
 
 export default router;
