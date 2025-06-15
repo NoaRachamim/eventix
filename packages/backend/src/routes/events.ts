@@ -7,7 +7,7 @@ const router = Router();
 // Fallback mock data (used if database is not available)
 const mockEvents: Event[] = [
   {
-    id: '1',
+    id: '10',
     title: 'Team Dinner',
     description: 'Monthly team dinner at Italian restaurant',
     location: '123 Main St, City',
@@ -70,12 +70,16 @@ router.get('/', async (req, res) => {
 
 // GET /api/events/:id - Get specific event
 router.get('/:id', async (req, res) => {
+ 
   try {
     const { id } = req.params;
     let event: Event | null = null;
-
+    
     if (useDatabase) {
       event = await databaseService.getEventById(id);
+       //לוודא שuser id שווה ל event.userId
+       //אם לא אז שלא יהיה לו גישה לפרטי האירוע
+  //req.userId
     } else {
       console.log('Using mock data - database not configured');
       event = mockEvents.find(event => event.id === id) || null;
@@ -122,7 +126,7 @@ router.post('/', async (req, res) => {
     location,
     datetime,
     language,
-    mealType,
+    mealtype,
     expectedcount,
     actualcount,
     createdby,
@@ -148,7 +152,7 @@ router.post('/', async (req, res) => {
     //שולחת לפעולה מהדתה שמחזירה אירוע חדש אם היא הצליחה להוסיף
     const newEvent = await databaseService.createEvent(event)
 
-    console.log(newEvent)
+    console.log("Tsivya Cohen",newEvent)
     //אם חזר מהפעולה של הדתה אירוע חדש כלשהו
     if (newEvent) {
       const response: EventResponse = {
