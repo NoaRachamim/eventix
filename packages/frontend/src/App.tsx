@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { Event } from '@eventix/shared';
-import { apiService } from './services/api';
-import EventCard from './components/EventCard';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import EventsList from './components/EventsList';
+import EventDetails from './components/EventDetails';
 import './App.css';
+import { ok } from 'assert';
 
 function App() {
   const [events, setEvents] = useState<Event[]>([]);
@@ -243,6 +244,14 @@ function App() {
           </div>
         )}
       </main>
+      <Router>
+        <Routes>
+          <Route path="/" element={<EventsList />} />
+          <Route path="/event/:id" element={<EventDetails />} />
+          {/* הוספת שגיאה עבור ID שלא קיים */}
+          <Route path="*" element={<div>404 Not Found</div>} />
+        </Routes>
+      </Router>
     </div>
   );
 }
