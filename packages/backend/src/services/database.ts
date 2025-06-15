@@ -39,7 +39,9 @@ export class DatabaseService {
       this.supabase = createClient(supabaseUrl, supabaseKey);
     }
     return this.supabase;
+    
   }
+ 
 
   canInitialize(): boolean {
     return this.getClient() !== null;

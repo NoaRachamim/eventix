@@ -7,6 +7,10 @@ import cors from 'cors';
 import healthRoutes from './routes/health';
 import eventsRoutes from './routes/events';
 import { databaseService } from './services/database';
+import authRoutes from './routes/auth';
+
+
+
 
 const app = express();
 const PORT = process.env.PORT;
@@ -22,7 +26,7 @@ app.use(express.json());
 // Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
-
+app.use('/api/auth', authRoutes);
 app.listen(PORT, async () => {
   console.log(`🚀 Server running on port ${PORT}`);
   console.log(`📝 Environment: ${process.env.NODE_ENV || 'development'}`);

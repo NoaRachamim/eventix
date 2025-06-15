@@ -43,5 +43,6 @@ export const apiService = {
       return response.data.data;
     }
     throw new Error(response.data.error || 'Failed to fetch event');
-  },
+  }
+   
 };
