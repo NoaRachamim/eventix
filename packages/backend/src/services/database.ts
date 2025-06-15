@@ -9,21 +9,21 @@ export class DatabaseService {
   private readonly columnMapping = {
     // camelCase to snake_case
     toSnake: {
-      mealType: 'meal_type',
-      expectedCount: 'expected_count',
-      actualCount: 'actual_count',
-      createdBy: 'created_by',
-      createdAt: 'created_at',
-      updatedAt: 'updated_at'
+      meal_type: 'meal_type',
+      expected_count: 'expected_count',
+      actual_count: 'actual_count',
+      created_by: 'created_by',
+      created_at: 'created_at',
+      updated_at: 'updated_at'
     } as const,
     // snake_case to camelCase
     toCamel: {
-      meal_type: 'mealType',
-      expected_count: 'expectedCount',
-      actual_count: 'actualCount',
-      created_by: 'createdBy',
-      created_at: 'createdAt',
-      updated_at: 'updatedAt'
+      mealType: 'mealType',
+      expectedCount: 'expectedCount',
+      actualCount: 'actualCount',
+      createdBy: 'createdBy',
+      createdAt: 'createdAt',
+      updatedAt: 'updatedAt'
     } as const
   };
 
