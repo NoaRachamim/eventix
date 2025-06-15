@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import { Event, EventsResponse, EventResponse } from '@eventix/shared';
 import { databaseService } from '../services/database';
+import { authenticateUser } from './middleware';
+import e from 'cors';
 
 const router = Router();
 
@@ -112,6 +114,46 @@ router.get('/:id', async (req, res) => {
     };
     res.json(response);
   }
+});
+router.put('/:id',authenticateUser,  async (req, res) => {
+    const eventId = req.params.id;
+    const updates = req.body; // New data for the event
+    const userId = req.user?.id // Assuming user ID is available in the request after authentication
+
+    try {
+        // Find the event by ID
+     if (useDatabase) {
+    // שלוף את האירוע מה-DB
+    const event = await databaseService.getEventById(eventId);
+
+    if (!event) {
+        return res.status(404).json({ message: 'Event not found' });
+    }
+
+    if (event.createdBy.toString() !== userId) {
+        return res.status(403).json({ message: 'Permission denied: You are not the organizer' });
+    }
+
+    const allowedUpdates = ['title', 'description', 'location', 'datetime', 'language', 'expectedCount', 'actualCount'];
+    const isValidUpdate = Object.keys(updates).every(update => allowedUpdates.includes(update));
+
+    if (!isValidUpdate) {
+        return res.status(400).json({ message: 'Invalid updates' });
+    }
+
+    // עדכון האירוע במסד הנתונים
+    const updatedEvent = await databaseService.updateEvent({...event, ...updates});
+
+    return res.status(200).json(updatedEvent);
+} else {
+    // (הקוד של mockEvents כמו שהיה)
+}
+    } catch (error) {
+       return res.status(500).json({ 
+  message: 'Server error', 
+  error: (error as any)?.message || String(error) 
+});
+    }
 });
 
 export default router;
