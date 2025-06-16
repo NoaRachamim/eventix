@@ -1,14 +1,16 @@
-import React, { useState, useEffect } from 'react';
-import { Event } from '@eventix/shared';
-import { apiService } from './services/api';
-import EventCard from './components/EventCard';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import EventsList from './components/EventsList';
+import EventDetails from './components/EventDetails';
 import './App.css';
+import { ok } from 'assert';
 
 import StyledForm from './components/form';
 import { Provider } from 'react-redux';
 import { store } from './components/store';
 
 function App() {
+<<<<<<< HEAD
   const [events, setEvents] = useState<Event[]>([]);
   const [Upcomingevents, setUpcomingEvents] = useState<Event[]>([]);
   const [PastEvents, setPastEvents] = useState<Event[]>([]);
@@ -76,6 +78,8 @@ function App() {
   };
   
 
+=======
+>>>>>>> a99b125a5764a62e09079482069f0eb2e9a6a1a4
   return (
 <<<<<<< HEAD
     // <div className="App">
@@ -183,6 +187,7 @@ function App() {
     <div className="App">
       <header className="App-header">
         <h1>Eventix</h1>
+<<<<<<< HEAD
         <div style={{ fontSize: '14px', opacity: 0.8 }}>
           Backend Status:{' '}
           <span
@@ -352,6 +357,18 @@ function App() {
           </div>
         )}
       </main>
+=======
+      </header>
+
+      <Router>
+        <Routes>
+          <Route path="/" element={<EventsList />} />
+          <Route path="/event/:id" element={<EventDetails />} />
+          {/* הוספת שגיאה עבור ID שלא קיים */}
+          <Route path="*" element={<div>404 Not Found</div>} />
+        </Routes>
+      </Router>
+>>>>>>> a99b125a5764a62e09079482069f0eb2e9a6a1a4
     </div>
 >>>>>>> origin/TsivyaCohen
   );
