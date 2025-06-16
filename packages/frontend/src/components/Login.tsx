@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from 'react-router-dom';
 import { toast, ToastContainer } from "react-toastify";
-import { GoogleLogin } from '@react-oauth/google';
-import { jwtDecode } from "jwt-decode";
 import 'react-toastify/dist/ReactToastify.css';
 import { FaEnvelope, FaLock } from "react-icons/fa";
 
@@ -29,31 +27,7 @@ function Login() {
     setEmailError(!/\S+@\S+\.\S+/.test(value) ? "*Please enter a valid email address." : "");
   };
 
-  const handleGoogleLogin = async (credentialResponse: any) => {
-    if (credentialResponse.credential) {
-      const decoded = jwtDecode(credentialResponse.credential);
-      console.log("User from Google:", decoded);
-
-      try {
-        const res = await fetch("http://localhost:5000/api/auth/google", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ token: credentialResponse.credential })
-        });
-
-        if (!res.ok) throw new Error("Server error");
-
-        const data = await res.json();
-        toast.success("Google Login successful!");
-        setTimeout(() => {
-          navigate("/events");
-        }, 1000);
-      } catch (err) {
-        console.error("Google login failed:", err);
-        toast.error("Google login failed");
-      }
-    }
-  };
+  
 
   return (
     <div className="min-h-screen bg-gradient-to-tr from-gray-300 via-gray-300 to-gray-200 flex items-center justify-center">
@@ -105,14 +79,7 @@ function Login() {
           </button>
         </form>
 
-        <div className="mt-6 flex flex-col items-center gap-2">
-          <GoogleLogin
-            onSuccess={handleGoogleLogin}
-            onError={() => {
-              toast.error("Google login failed");
-            }}
-          />
-        </div>
+        
 
         <p className="mt-6 text-sm text-center text-gray-600">
           Don't have an account?{" "}
