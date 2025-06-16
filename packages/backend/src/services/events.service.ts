@@ -55,3 +55,20 @@ export async function createEvent(event: Omit<Event, 'id'>): Promise<Event> {
 
   return mapKeys<Event>(data, toCamel);
 }
+export async function updateEvent(id: string, updates: Partial<Event>): Promise<Event> {
+  const snakeCaseUpdates = mapKeys(updates, toSnake);
+  const { data, error } = await supabase
+    .from(tableName)
+    .update(snakeCaseUpdates)
+    .eq('id', id)
+    .select()
+    .single();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  if (!data) throw new Error('Failed to update event');
+
+  return mapKeys<Event>(data, toCamel);
+}

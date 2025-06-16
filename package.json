@@ -17,11 +17,7 @@
     "concurrently": "^8.2.2"
   },
   "dependencies": {
-<<<<<<< HEAD
     "@reduxjs/toolkit": "^2.8.2",
     "react-redux": "^9.2.0"
-=======
-    "react-router-dom": "^7.6.2"
->>>>>>> a99b125a5764a62e09079482069f0eb2e9a6a1a4
   }
 }
