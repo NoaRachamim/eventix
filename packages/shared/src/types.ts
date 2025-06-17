@@ -1,5 +1,4 @@
 // Core TypeScript Types for Meals Together
-
 // User and Authentication Types
 export interface User {
   id: string;
@@ -141,3 +140,20 @@ export interface EventResponse extends BaseResponse {
 export interface EventsResponse extends BaseResponse {
   data: Event[];
 }
+//=================================================
+// מייצג משתתף בארוע עם העדפת התזונה שלו
+export interface Attendee {
+  name: string;
+  dietaryRestrictions?: string[];
+}
+
+// תגובה מהשרת שמכיל דטה של כל המשתתפים בארוע עם העדפות התזונה שלהם
+export interface AttendeesResponse {
+  success: boolean;
+  data: Attendee[];
+  error?: string;
+}
+export interface Efrat{
+  data:string;
+}
+//===================================================
