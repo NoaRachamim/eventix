@@ -1,11 +1,10 @@
 import './form.css';
 import React, {  useState } from 'react';
-import { useDispatch } from 'react-redux';
-
-import type { AppDispatch } from './store'; // הנתיב ל-store שלך
 
 
-import { addevent } from './formSlice';
+
+
+
 interface FormData {
     id: string;
     title: string;
@@ -22,7 +21,7 @@ interface FormData {
 type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 
 const StyledForm: React.FC = () => {
-   const dispatch = useDispatch<AppDispatch>();
+   
     const [formData, setFormData] = useState<FormData>({
         id: '',
         title: '',
@@ -50,7 +49,7 @@ const StyledForm: React.FC = () => {
 };
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-       dispatch(addevent(formData))
+            // בקשת post  
     };
 
     return (
@@ -185,18 +184,7 @@ const StyledForm: React.FC = () => {
                     <option value="other">Other</option>
                 </select>
             </div>
-            <div style={{ marginBottom: '12px' }}>
-                <label htmlFor="actualCount">Actual Count:</label>
-                <input
-                    type="number"
-                    id="actualCount"
-                    name="actualCount"
-                    value={formData.actualCount}
-                    onChange={handleChange}
-                    required
-                    style={{ width: '100%', padding: '8px', marginTop: '4px', borderRadius: '4px', border: '1px solid #ccc' }}
-                />
-            </div>
+           
             
             
             <button
@@ -210,7 +198,7 @@ const StyledForm: React.FC = () => {
                     cursor: 'pointer'
                 }}
             >
-                Submit
+               create event
             </button>
         </form>
         </div>
