@@ -5,8 +5,4 @@ const router = Router();
 
 router.get('/', eventsController.getAllEvents);
 router.get('/:id', eventsController.getEventById);
-
-//my code
-router.get('/byType/:mealType', eventsController.getEventByMealType);
-//
 export default router;
