@@ -4,6 +4,7 @@ import EventsList from './components/EventsList';
 import EventDetails from './components/EventDetails';
 import './App.css';
 import { ok } from 'assert';
+import ForButton from './stammm/forButton';{/* שלי */}
 
 function App() {
   return (
@@ -11,7 +12,8 @@ function App() {
       <header className="App-header">
         <h1>Eventix</h1>
       </header>
-
+      <ForButton /> {/* שלי */}
+      
       <Router>
         <Routes>
           <Route path="/" element={<EventsList />} />
