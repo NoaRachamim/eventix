@@ -4,6 +4,8 @@ import EventsList from './components/EventsList';
 import EventDetails from './components/EventDetails';
 import './App.css';
 import { ok } from 'assert';
+import SignupForm from './components/SignupForm';
+
 
 function App() {
   return (
@@ -17,6 +19,8 @@ function App() {
         <Routes>
           <Route path="/" element={<EventsList />} />
           <Route path="/event/:id" element={<EventDetails />} />
+           <Route path="/signup" element={<SignupForm />} />
+       
           {/* הוספת שגיאה עבור ID שלא קיים */}
           <Route path="*" element={<div>404 Not Found</div>} />
         </Routes>

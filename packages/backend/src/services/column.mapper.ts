@@ -18,14 +18,30 @@ export const columnMappings = {
         updated_at: 'updatedAt',
       } as const,
     },
+    
     users: {
-      toSnake: {
-        // ...
-      } as const,
-      toCamel: {
-        // ...
-      } as const,
-    }
+    toSnake: {
+      googleId: 'google_id',
+      email: 'email',
+      name: 'name',
+      passwordHash: 'password_hash',
+      createdAt: 'created_at',
+      updatedAt: 'updated_at',
+      language: 'language',
+    
+    }as const,
+    toCamel: {
+      google_id: 'googleId',
+      email: 'email',
+      name: 'name',
+      password_hash: 'passwordHash',
+      created_at: 'createdAt',
+      updated_at: 'updatedAt',
+      language: 'language',
+      
+    }as const,
+  }
+
     // ... אפשר להוסיף טבלאות נוספות כאן
   };
   
