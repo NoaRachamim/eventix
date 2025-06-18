@@ -138,6 +138,13 @@ export interface EventResponse extends BaseResponse {
   data: Event;
 }
 
+
 export interface EventsResponse extends BaseResponse {
   data: Event[];
+}
+export interface UserEventResponse extends BaseResponse {
+  data: UserEvent;
+}
+export interface UserEventsResponse extends BaseResponse {
+  data: UserEvent[];
 }

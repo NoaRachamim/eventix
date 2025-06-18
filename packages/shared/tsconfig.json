@@ -11,7 +11,11 @@
       "forceConsistentCasingInFileNames": true,
       "declaration": true,
       "declarationMap": true,
-      "sourceMap": true
+      "sourceMap": true,
+       "baseUrl": "./src",
+    "paths": {
+      "@eventix/shared": ["."]
+    }
     },
     "include": ["src/**/*"],
     "exclude": ["node_modules", "dist"]

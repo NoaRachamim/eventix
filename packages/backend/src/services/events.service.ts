@@ -1,4 +1,5 @@
-import { columnMappings,mapKeys } from './column.mapper';
+import e from 'express';
+import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 import { Event } from '@eventix/shared';
 
@@ -7,51 +8,136 @@ const tableName = 'events';
 
 const { toCamel, toSnake } = columnMappings.events;
 
-export async function getAllEvents(): Promise<Event[]> {
-  const { data, error } = await supabase
-    .from(tableName)
-    .select('*')
-    .order('datetime', { ascending: true });
+export class EventService {
 
-  if (error) {
-    throw new Error(error.message);
+
+  public async getAllEvents(): Promise<Event[]> {
+    const { data, error } = await supabase
+      .from(tableName)
+      .select('*')
+      .order('datetime', { ascending: true });
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    if (!data) return [];
+
+    return data.map(row => mapKeys<Event>(row, toCamel));
   }
 
-  if (!data) return [];
+  public async getEventById(id: string): Promise<Event | null> {
+    const { data, error } = await supabase
+      .from(tableName)
+      .select('*')
+      .eq('id', id)
+      .single();
 
-  return data.map(row => mapKeys<Event>(row, toCamel));
-}
+    if (error) {
+      if (error.code === 'PGRST116') return null;
+      throw new Error(error.message);
+    }
 
-export async function getEventById(id: string): Promise<Event | null> {
-  const { data, error } = await supabase
-    .from(tableName)
-    .select('*')
-    .eq('id', id)
-    .single();
+    if (!data) return null;
 
-  if (error) {
-    if (error.code === 'PGRST116') return null;
-    throw new Error(error.message);
+    return mapKeys<Event>(data, toCamel);
   }
 
-  if (!data) return null;
+  public async createEvent(event: Omit<Event, 'id'>): Promise<Event> {
+    const snakeCaseEvent = mapKeys(event, toSnake);
+    const { data, error } = await supabase
+      .from(tableName)
+      .insert([snakeCaseEvent])
+      .select()
+      .single();
 
-  return mapKeys<Event>(data, toCamel);
-}
+    if (error) {
+      throw new Error(error.message);
+    }
 
-export async function createEvent(event: Omit<Event, 'id'>): Promise<Event> {
-  const snakeCaseEvent = mapKeys(event, toSnake);
-  const { data, error } = await supabase
-    .from(tableName)
-    .insert([snakeCaseEvent])
-    .select()
-    .single();
+    if (!data) throw new Error('Failed to create event');
 
-  if (error) {
-    throw new Error(error.message);
+    return mapKeys<Event>(data, toCamel);
   }
 
-  if (!data) throw new Error('Failed to create event');
 
-  return mapKeys<Event>(data, toCamel);
+  public async getParticipantOfEvent(id: string): Promise<Object[] | undefined> {
+
+    // שליפת כל רשומות user_event עם ה־eventId
+    const { data: userEvents, error: error } = await supabase
+      .from('user_events')
+      .select('user_id')
+      .eq('event_id', id)
+
+    if (error) throw new Error(error.message);
+    if (!userEvents || userEvents.length === 0) return [];
+
+    // אוסף של userIds
+    const userIds = userEvents.map(ue => ue.user_id);
+    console.log("userIds", userIds)
+
+    // שליפת פרטי המשתמשים כולל שם
+    const { data: users, error: userError } = await supabase
+      .from('users')
+      .select('id, name')
+      .in('id', userIds);
+
+    if (userError) throw new Error(userError.message);
+    // אוסף של שמות המשתמשים
+    const userNames = users.map(ue => ue.name);
+    console.log("userName", userNames)
+    // שליפת מטבלת  דרישות למשתמש
+    const { data: Userrequirements, error: reqUserError } = await supabase
+      .from('user_dietary_restriction')
+      .select('user_id, dietary_restrictionId')
+      .in('user_id', userIds);
+
+    if (reqUserError) throw new Error(reqUserError.message);
+
+    // אוסף של אידי של דרישות  המשתמשים
+    const UserrequirementsId = Userrequirements.map(ue => ue.dietary_restrictionId);
+    console.log("userRequirementId", UserrequirementsId)
+    // שליפת שם דרישה של כל משתמש
+    const { data: requirement, error: reqError } = await supabase
+      .from('dietary_restriction')
+      .select('id,name, description')
+      .in('id', UserrequirementsId);
+
+    if (reqError) throw new Error(reqError.message);
+
+    // אוסף של שמות של דרישות  המשתמשים
+    const UserrequirementsName = requirement.map(ue => ue.name);
+
+    // אוסף של תיאור של דרישות  המשתמשים
+    const UserrequirementsDescription = requirement.map(ue => ue.description);
+
+    //  בניית מערך מאוחד עם אידי של המשתמש  שם המשתמש שם הדרישה והתיאור שלה
+    const result = users.map(user => {
+      const userRequirement = Userrequirements.filter(
+        ur => ur.user_id === user.id
+      );
+
+
+   // שליפת פרטי הדרישות מתוך טבלת הדרישות
+  const requirementDetails = userRequirement.map(ur => {
+    const req = requirement.find(r => r.id === ur.dietary_restrictionId);
+    return {
+      requirementName: req?.name || 'אין דרישה',
+      requirementDescription: req?.description || 'אין תיאור של דרישה',
+    };
+  });
+
+    
+
+      return {
+        userId: user.id,
+        userName: user.name,
+        requirements:requirementDetails
+       
+      };
+    });
+    return result;
+
+
+  }
 }
