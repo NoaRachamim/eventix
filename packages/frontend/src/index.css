@@ -11,3 +11,23 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+ /* תמיכה בכיוונים שונים  */
+html[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+}
+
+/* יישור כותרת בהתאמה לכיוון */
+html[dir="rtl"] .App-header h1 {
+  text-align: right;
+}
+
+html[dir="ltr"] .App-header h1 {
+  text-align: left;
+}
