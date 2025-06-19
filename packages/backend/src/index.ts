@@ -6,6 +6,7 @@ import express from 'express';
 import cors from 'cors';
 import healthRoutes from './routes/health';
 import eventsRoutes from './routes/events.router';
+import userRoutse from './routes/user.router';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -21,6 +22,7 @@ app.use(express.json());
 // Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
+app.use('/api/user', userRoutse)
 
 // Start server
 app.listen(PORT, () => {
