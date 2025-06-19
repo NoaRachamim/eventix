@@ -17,12 +17,7 @@
     "concurrently": "^8.2.2"
   },
   "dependencies": {
-<<<<<<< HEAD
     "js-cookie": "^3.0.5",
-=======
-    "@reduxjs/toolkit": "^2.8.2",
-    "react-redux": "^9.2.0",
->>>>>>> Ruty
     "react-router-dom": "^7.6.2"
   }
 }
