@@ -3,6 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { toast, ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { FaEnvelope, FaLock } from "react-icons/fa";
+import styles from "../css/Login.module.css";
+import { apiService } from "../services/api";
+const UserIcon = FaEnvelope as React.FC;
+const UserIcon2 = FaLock as React.FC;
+
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -10,15 +15,25 @@ function Login() {
   const [emailError, setEmailError] = useState("");
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Email:", email);
-    console.log("Password:", password);
+    try {
+      const loginData = await apiService.login(email, password);
+      if (loginData.success) {
+        const protectedData = await apiService.getProtectedData();
 
-    toast.success("Login successful!");
-    setTimeout(() => {
-      navigate("/events");
-    }, 1000);
+        if (!protectedData || !protectedData.message) {
+          throw new Error("Protected data not found");
+        }
+        toast.success("Login successful!");
+        setTimeout(() => navigate("/events"), 1000);
+      } else {
+          toast.error(loginData.error || "Login failed");
+      }
+    } catch (error) {
+      console.error("Login error:", error);
+      toast.error("Something went wrong");
+    }
   };
 
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -27,20 +42,18 @@ function Login() {
     setEmailError(!/\S+@\S+\.\S+/.test(value) ? "*Please enter a valid email address." : "");
   };
 
-  
-
   return (
-    <div className="min-h-screen bg-gradient-to-tr from-gray-300 via-gray-300 to-gray-200 flex items-center justify-center">
-      <div className="bg-gray shadow-xl rounded-2xl p-12 w-full max-w-md">
-        <h1 className="text-4xl font-bold text-center text-green-700 mb-6">Eventix</h1>
-        <h2 className="text-2xl font-semibold text-center mb-4">Login</h2>
+    <div className={styles.container}>
+      <div className={styles.card}>
+        <h1 className={styles.title}>Eventix</h1>
+        <h2 className={styles.subtitle}>Login</h2>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} className={styles.form}>
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email</label>
-            <div className="relative mt-1">
-              <span className="absolute left-3 top-2.5 text-gray-400 text-sm">
-                {React.createElement(FaEnvelope as unknown as React.FC)}
+            <label htmlFor="email" className={styles.label}>Email</label>
+            <div className={styles.inputWrapper}>
+              <span className={styles.icon}>
+                <UserIcon />
               </span>
               <input
                 type="email"
@@ -48,44 +61,53 @@ function Login() {
                 value={email}
                 onChange={handleEmailChange}
                 required
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-green-400 focus:outline-none"
+                className={styles.input}
               />
             </div>
-            {emailError && <p className="text-red-500 text-xs mt-1">{emailError}</p>}
+            {emailError && <p className={styles.errorText}>{emailError}</p>}
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700">Password</label>
-            <div className="relative mt-1">
-              <span className="absolute left-3 top-2.5 text-gray-400 text-sm">
-                {React.createElement(FaLock as unknown as React.FC)}
+            <label htmlFor="password" className={styles.label}>Password</label>
+            <div className={styles.inputWrapper}>
+              <span className={styles.icon}>
+                <UserIcon2 />
               </span>
               <input
                 type="password"
                 id="password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={e => setPassword(e.target.value)}
                 required
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-green-400 focus:outline-none"
+                className={styles.input}
               />
             </div>
           </div>
 
           <button
             type="submit"
-            className="w-full bg-green-600 hover:bg-gray-700 text-white font-semibold py-2 rounded-lg transition duration-300 shadow-md"
+            disabled={!email || !password || !!emailError}
+            className={`${styles.submitButton} ${(!email || !password || !!emailError) ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
             Login
           </button>
         </form>
 
-        
-
-        <p className="mt-6 text-sm text-center text-gray-600">
+        <p className={styles.linkText}>
+          Forget the password?{" "}
+          <button
+            type="button"
+            className={styles.linkButton}
+            onClick={() => navigate("/changePassword")}
+          >
+            Change here
+          </button>
+        </p>
+        <p className={styles.linkText}>
           Don't have an account?{" "}
           <button
             type="button"
-            className="text-gray-600 hover:underline font-medium"
+            className={styles.linkButton}
             onClick={() => navigate("/register")}
           >
             Register here

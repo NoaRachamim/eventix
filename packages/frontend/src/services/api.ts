@@ -44,4 +44,20 @@ export const apiService = {
     }
     throw new Error(response.data.error || 'Failed to fetch event');
   },
+  login: async (email: string, password: string): Promise<{ success: boolean; token?: string; error?: string }> => {
+    try {
+      const response = await apiClient.post('/auth/login', { email, password }, { withCredentials: true });
+      return response.data;
+    } catch (error: any) {
+      return {
+        success: false,
+        error: error?.response?.data?.error || "Something went wrong",
+      };
+    }
+  }
+  ,
+  getProtectedData: async (): Promise<{ message: string }> => {
+    const response = await apiClient.get('/protected', { withCredentials: true });
+    return response.data;
+  },
 };

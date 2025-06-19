@@ -3,39 +3,56 @@ import { motion, AnimatePresence } from "framer-motion";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Pencil, Save, X } from "lucide-react";
+import { FaCamera } from "react-icons/fa";
+import DietaryRestrictionsList from "./DietaryRestrictionsList";
+import { useNavigate } from "react-router-dom";
+import { FcGoogle } from 'react-icons/fc';
+import { FaLock } from 'react-icons/fa';
+import { FaTrash } from 'react-icons/fa';
 
+const GoogleIcon = FcGoogle as unknown as React.FC;
+const LockIcon = FaLock as unknown as React.FC;
+const TrashIcon = FaTrash as unknown as React.FC;
 function EditableField({
   label,
   value,
   onChange,
+  onValidate,
   isTextarea = false,
   isSelect = false,
   options = [],
+  error = "",
 }: {
   label: string;
   value: string;
   onChange: (val: string) => void;
+  onValidate: (val: string) => void;  // חדש
   isTextarea?: boolean;
   isSelect?: boolean;
   options?: string[];
+  error?: string;
 }) {
   const [isEditing, setIsEditing] = useState(false);
   const [tempValue, setTempValue] = useState(value);
 
+  useEffect(() => {
+    setTempValue(value);
+  }, [value]);
+
   const handleSave = () => {
-    onChange(tempValue);
-    setIsEditing(false);
-    toast.success(`${label} updated successfully!`);
+    if (!error && tempValue.trim() !== "") {
+      onChange(tempValue);
+      setIsEditing(false);
+    }
   };
 
   const handleCancel = () => {
     setTempValue(value);
+    onValidate(value);
     setIsEditing(false);
   };
 
-  useEffect(() => {
-    setTempValue(value);
-  }, [value]);
+  const isSaveDisabled = !!error || tempValue.trim() === "";
 
   return (
     <div className="bg-gray-100 rounded-xl p-4 mb-4 shadow-sm w-full">
@@ -51,7 +68,7 @@ function EditableField({
             transition={{ duration: 0.3 }}
             className="flex justify-between items-center"
           >
-            <span className="text-gray-700">{value || "Not was entered yet"}</span>
+            <span className="text-gray-700">{value || "Not entered yet"}</span>
             <Pencil
               className="text-green-700 hover:text-green-800 cursor-pointer"
               onClick={() => setIsEditing(true)}
@@ -69,14 +86,20 @@ function EditableField({
             {isTextarea ? (
               <textarea
                 value={tempValue}
-                onChange={(e) => setTempValue(e.target.value)}
+                onChange={(e) => {
+                  setTempValue(e.target.value);
+                  onValidate(e.target.value);
+                }}
                 rows={3}
                 className="w-full p-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500"
               />
             ) : isSelect ? (
               <select
                 value={tempValue}
-                onChange={(e) => setTempValue(e.target.value)}
+                onChange={(e) => {
+                  setTempValue(e.target.value);
+                  onValidate(e.target.value);
+                }}
                 className="w-full p-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500"
               >
                 {options.map((option) => (
@@ -89,23 +112,31 @@ function EditableField({
               <input
                 type="text"
                 value={tempValue}
-                onChange={(e) => setTempValue(e.target.value)}
+                onChange={(e) => {
+                  setTempValue(e.target.value);
+                  onValidate(e.target.value);
+                }}
                 className="w-full p-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500"
               />
             )}
+            {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
 
             <div className="flex gap-2 justify-end">
               <button
                 onClick={handleSave}
-                className="flex items-center gap-2 bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition"
+                disabled={isSaveDisabled}
+                className={`flex items-center gap-2 px-4 py-2 rounded-md transition ${isSaveDisabled
+                  ? "bg-gray-400 text-gray-700 cursor-not-allowed"
+                  : "bg-green-600 text-white hover:bg-green-700"
+                  }`}
               >
-                <Save size={16} /> Save
+                <Save size={16} />
               </button>
               <button
                 onClick={handleCancel}
                 className="flex items-center gap-2 bg-gray-300 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-400 transition"
               >
-                <X size={16} /> Cancel
+                <X size={16} />
               </button>
             </div>
           </motion.div>
@@ -115,26 +146,19 @@ function EditableField({
   );
 }
 
-function Profile({
-  embedded = false,
-  onImageChange,
-}: {
-  embedded?: boolean;
-  onImageChange?: (img: string) => void;
-}) {
+
+
+function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onImageChange?: (img: string) => void; }) {
+  const navigate = useNavigate();
   const [name, setName] = useState("אביטל בן שמחון");
   const [email, setEmail] = useState("avital@example.com");
-  const [dietaryRestrictions, setDietaryRestrictions] = useState(
-    "צמחונית, ללא גלוטן"
-  );
-  const [notes, setNotes] = useState("רגישה למוצרי חלב");
+  const [dietaryRestrictions, setDietaryRestrictions] = useState<string[]>([]);
   const [language, setLanguage] = useState("עברית");
+  const [nameError, setNameError] = useState<string>("");
+  const [emailError, setEmailError] = useState<string>("");
 
-  const [image, setImage] = useState<string>(
-    "https://i.pravatar.cc/150?img=32"
-  );
+  const [image, setImage] = useState<string>("https://pin.it/3fBYJsM5B");
 
-  // טען תמונה מ-localStorage בפעם הראשונה
   useEffect(() => {
     const storedImage = localStorage.getItem("profileImage");
     if (storedImage) {
@@ -142,7 +166,6 @@ function Profile({
     }
   }, []);
 
-  // טיפול בהעלאת תמונה ושמירה ב-localStorage
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -161,7 +184,24 @@ function Profile({
   };
 
   const handleSaveAll = () => {
-    toast.success("All changes saved successfully!");
+    if (!validateName(name)) {
+      setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
+    }
+    if (!validateEmail(email)) {
+      setEmailError("אימייל לא תקין");
+    }
+
+    if (validateName(name) && validateEmail(email)) {
+      toast.success("All changes saved successfully!");
+    }
+  };
+
+  const validateEmail = (email: string): boolean => {
+    return /\S+@\S+\.\S+/.test(email);
+  };
+
+  const validateName = (name: string): boolean => {
+    return /^[\u0590-\u05FFa-zA-Z\s]+$/.test(name.trim()) && name.trim().length > 1;
   };
 
   return (
@@ -169,19 +209,18 @@ function Profile({
       initial={{ x: "100vw", opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       transition={{ type: "spring", stiffness: 60, damping: 15 }}
-      className="p-6 bg-white min-h-screen text-right font-sans"
+      className="p-6 bg-white min-h-screen text-right font-sans w-full px-4"
       dir="rtl"
     >
       {!embedded && (
         <h2 className="text-2xl text-green-700 font-bold text-center mb-8">
-         Personal Profile
+          Personal Profile
         </h2>
       )}
 
-      <div className="max-w-2xl mx-auto">
-        {/* תמונת פרופיל עם עיצוב מודרני */}
+      <div className="w-full max-w-xl mx-auto">
         <div className="flex justify-center mt-4 mb-8">
-          <label className="relative cursor-pointer group w-32 h-32">
+          <label className="relative cursor-pointer group w-24 h-24 sm:w-32 sm:h-32">
             <img
               src={image}
               alt="Profile"
@@ -189,7 +228,7 @@ function Profile({
             />
             <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 rounded-full transition-opacity">
               <span className="text-white text-sm font-semibold">
-               Change Image
+                {React.createElement(FaCamera as unknown as React.FC)}
               </span>
             </div>
             <input
@@ -201,34 +240,75 @@ function Profile({
           </label>
         </div>
 
-        <EditableField label="Full Name" value={name} onChange={setName} />
-        <EditableField label="Gmaill" value={email} onChange={setEmail} />
         <EditableField
-          label="List of dietary restrictions"
-          value={dietaryRestrictions}
-          onChange={setDietaryRestrictions}
-          isTextarea
+          label="Full Name"
+          value={name}
+          onChange={(val) => setName(val)} // מעדכנים רק כששומרים
+          onValidate={(val) => {
+            if (!validateName(val)) setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
+            else setNameError("");
+          }}
+          error={nameError}
         />
+
+        <EditableField
+          label="Gmail"
+          value={email}
+          onChange={(val) => setEmail(val)}
+          onValidate={(val) => {
+            if (!validateEmail(val)) setEmailError("אימייל לא תקין");
+            else setEmailError("");
+          }}
+          error={emailError}
+        />
+
+        <DietaryRestrictionsList
+          selected={dietaryRestrictions}
+          onChange={setDietaryRestrictions}
+        />
+
         <EditableField
           label="Preferred Language"
           value={language}
           onChange={setLanguage}
           isSelect
+          onValidate={() => { }}
           options={["עברית", "English"]}
         />
-        <EditableField
-          label="Custom Notes"
-          value={notes}
-          onChange={setNotes}
-          isTextarea
-        />
+
+        <button
+          className="w-full sm:w-auto flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto"
+          onClick={() => navigate("/change-password")}
+        >
+          <LockIcon />
+          Change Password
+        </button>
+
+        <br />
+        <button
+          className="w-full sm:w-auto flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto"
+          onClick={() => navigate("/change-password")}
+        >
+          <GoogleIcon />
+          Create acount by Google
+        </button>
+        <br />
+        <div className="flex justify-center items-center text-center">
+          <button
+            onClick={() => navigate("/remove-account")}
+            className="flex items-center justify-center gap-2 px-4 py-2 bg-red-600 text-white hover:bg-red-700 transition rounded-xl"          >
+
+            Delete Account
+            <TrashIcon />
+          </button>
+        </div>
 
         <div className="text-center mt-10">
           <button
             onClick={handleSaveAll}
-            className="flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto"
           >
-            <Save size={20} /> Save All Changes
+            <Save size={20} />
           </button>
         </div>
       </div>
