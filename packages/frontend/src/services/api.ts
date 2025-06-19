@@ -49,6 +49,8 @@ export const apiService = {
       const response = await apiClient.post('/auth/login', { email, password }, { withCredentials: true });
       return response.data;
     } catch (error: any) {
+      console.log(JSON.stringify(error));
+      
       return {
         success: false,
         error: error?.response?.data?.error || "Something went wrong",
