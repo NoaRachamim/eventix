@@ -55,3 +55,65 @@ export async function createEvent(event: Omit<Event, 'id'>): Promise<Event> {
 
   return mapKeys<Event>(data, toCamel);
 }
+
+export async function deleteEvent(id: string, userId: string): Promise<void> {
+  // שלב 1: שליפת האירוע
+  const event = await getEventById(id);
+  if (!event) {
+    throw new Error('Event not found');
+  }
+  // שלב 2: בדיקת הרשאה
+  if (event.createdBy.toString() !== userId) {
+    throw new Error('Permission denied: Only the organizer can delete this event');
+  }
+  // שלב 3: מחיקת user_events
+  const { error: userEventsError } = await supabase
+    .from('user_events')
+    .delete()
+    .eq('event_id', id);
+  if (userEventsError) throw new Error(userEventsError.message);
+  // שלב 4: עדכון share_link לסטטוס לא פעיל (נניח שיש עמודה בשם 'active' מסוג boolean)
+  // const { error: shareLinkError } = await supabase
+  //   .from('share_link')
+  //   .update({ active: false }) // או כל עדכון אחר שצריך לעשות
+  //   .eq('event_id', id);
+  // if (shareLinkError) throw new Error(shareLinkError.message);
+  // שלב 5: מחיקת menuaction
+  const { error: menuActionError } = await supabase
+    .from('menuaction')
+    .delete()
+    .eq('eventid', id);
+  if (menuActionError) throw new Error(menuActionError.message);
+  // שלב 6: מחיקת האירוע עצמו
+  const { error } = await supabase
+    .from(tableName)
+    .delete()
+    .eq('id', id);
+  if (error) {
+    throw new Error(error.message);
+  }
+}
+export async function updateEvent(id: string, updates: Partial<Event>, userId: string): Promise<Event> {
+  // שלב 1: שליפת האירוע
+  const event = await getEventById(id);
+  if (!event) {
+    throw new Error('Event not found');
+  }
+  // שלב 2: בדיקת הרשאה
+  if (event.createdBy.toString() !== userId) {
+    throw new Error('Permission denied: Only the organizer can update this event');
+  }
+  // שלב 3: עדכון האירוע
+  const snakeCaseUpdates = mapKeys(updates, toSnake);
+  const { data, error } = await supabase
+    .from(tableName)
+    .update(snakeCaseUpdates)
+    .eq('id', id)
+    .select()
+    .single();
+  if (error) {
+    throw new Error(error.message);
+  }
+  if (!data) throw new Error('Failed to update event');
+  return mapKeys<Event>(data, toCamel);
+}
