@@ -23,7 +23,7 @@ export const columnMappings = {
     toSnake: {
       googleId: 'google_id',
       email: 'email',
-      name: 'name',
+      username: 'name',
       passwordHash: 'password_hash',
       createdAt: 'created_at',
       updatedAt: 'updated_at',
@@ -33,7 +33,7 @@ export const columnMappings = {
     toCamel: {
       google_id: 'googleId',
       email: 'email',
-      name: 'name',
+      name: 'username',
       password_hash: 'passwordHash',
       created_at: 'createdAt',
       updated_at: 'updatedAt',

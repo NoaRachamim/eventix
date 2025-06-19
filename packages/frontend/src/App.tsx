@@ -4,7 +4,7 @@ import EventsList from './components/EventsList';
 import EventDetails from './components/EventDetails';
 import './App.css';
 import { ok } from 'assert';
-import SignupForm from './components/SignupForm';
+import SignupForm from './components/Signup/SignupForm';
 
 
 function App() {
