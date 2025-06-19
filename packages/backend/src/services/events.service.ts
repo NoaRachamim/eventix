@@ -13,7 +13,7 @@ export async function getAllEvents(): Promise<Event[]> {
     .order('datetime', { ascending: true });
 
   if (error) {
-   
+  
     throw new Error(error.message);
   }
 
@@ -92,12 +92,12 @@ export async function deleteEvent(id: string, userId: string): Promise<void> {
     .eq('event_id', id);
   if (userEventsError) throw new Error(userEventsError.message);
 
-  // שלב 4: עדכון share_link לסטטוס לא פעיל (נניח שיש עמודה בשם 'active' מסוג boolean)
-  // const { error: shareLinkError } = await supabase
-  //   .from('share_link')
-  //   .update({ active: false }) // או כל עדכון אחר שצריך לעשות
-  //   .eq('event_id', id);
-  // if (shareLinkError) throw new Error(shareLinkError.message);
+  // שלב 4: עדכון expiration_date של share_link לפג תוקף
+  const { error: shareLinkError } = await supabase
+    .from('share_link')
+    .update({ expiration_date: new Date().toISOString() })
+    .eq('event_id', id);
+  if (shareLinkError) throw new Error(shareLinkError.message);
 
   // שלב 5: מחיקת menuaction
   const { error: menuActionError } = await supabase
