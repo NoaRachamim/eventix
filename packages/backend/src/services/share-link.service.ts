@@ -2,6 +2,9 @@ import { supabase } from './database.service';
 import { getEventById } from './events.service';
 import { Event } from '@eventix/shared';
 
+// טבלת קישורים
+const tableName = 'share_link';
+
 type PublicEvent = Pick<Event, 'id' | 'title' | 'datetime' | 'location' | 'mealType'>;
 
 type ShareLinkSuccessResult = {
@@ -19,7 +22,7 @@ export async function getEventByShareToken(
 ): Promise<ShareLinkSuccessResult | ShareLinkErrorResult> {
   // שלב 1: שליפת הקישור לפי הטוקן
   const { data: links, error } = await supabase
-    .from('share_link')
+    .from(tableName)
     .select('*')
     .eq('token', token);
 
