@@ -4,6 +4,7 @@ import EventsList from './components/EventsList';
 import EventDetails from './components/EventDetails';
 import './App.css';
 import { ok } from 'assert';
+import EventLink from './components/EventLink';
 
 function App() {
   return (
@@ -11,7 +12,7 @@ function App() {
       <header className="App-header">
         <h1>Eventix</h1>
       </header>
-
+     <EventLink/>
       <Router>
         <Routes>
           <Route path="/" element={<EventsList />} />
@@ -21,6 +22,7 @@ function App() {
         </Routes>
       </Router>
     </div>
+    
   );
 }
 

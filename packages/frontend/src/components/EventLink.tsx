@@ -13,13 +13,14 @@ const EventLink: React.FC = () => {
         setCopied(false);
         try {
             // החלף בכתובת ה-API המתאימה לקבלת הקישור
-            const response = await fetch("/api/event/share-link");
+             const response = await fetch("/api/event/share-link");
             const data = await response.json();
             setShareLink(data.link);
         } catch (error) {
             setShareLink(null);
         }
         setLoading(false);
+     
     };
 
     const handleCopy = async () => {

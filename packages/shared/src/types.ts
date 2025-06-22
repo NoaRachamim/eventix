@@ -7,9 +7,9 @@ export interface User {
   email: string;
   passwordHash?: string; // Optional for Google SSO users
   googleId?: string; // For Google SSO
-  language: 'en' | 'he';
-  dietaryRestrictions: DietaryRestriction[];
-  createdAt: Date;
+  language: 'en' | 'he';//שפת המשתמש
+  dietaryRestrictions: DietaryRestriction[];//העדפות תזונתיות של המשתמש
+  createdAt: Date;//תאריך יצירת המשתמש
   updatedAt: Date;
 }
 
