@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
-import { getAllEvents, getEventById } from '../services/events.service';
+import { getAllEvents, getAllUser, getEventById } from '../services/events.service';
 import { EventsResponse, EventResponse } from '@eventix/shared';
+
 
 export const eventsController = {
   getAllEvents: async (req: Request, res: Response) => {
@@ -12,6 +13,19 @@ export const eventsController = {
       res.json({ success: false, error: error.message, data: [] } as EventsResponse);
     }
   },
+
+
+
+getAllUser: async (req: Request, res: Response) => {
+  try {
+    console.log('Fetching all users');
+    const users = await getAllUser();
+    res.status(200).json({ success: true, data: users });
+  } catch (error: any) {
+    res.status(500).json({ success: false, error: error.message, data: [] });
+  }
+},
+
 
   getEventById: async (req: Request, res: Response) => {
     try {
@@ -25,4 +39,4 @@ export const eventsController = {
       res.status(500).json({ success: false, error: error.message });
     }
   },
-};
+}
