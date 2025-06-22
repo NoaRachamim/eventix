@@ -8,8 +8,8 @@ export default function App() {
     <div className="App">
       <header className="App-header">
         <h1>Eventix</h1>
+        
       </header>
-
         <Routes>
           <Route path="/" element={<EventsList />} />
           <Route path="/event/:id" element={<EventDetails />} />
