@@ -1,102 +1,117 @@
-import React from 'react';
-import { User, MenuItem } from '../../../shared/src/types'  
+import React, { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
+import { MenuItem, User } from '../../../shared/src/types';
+
+interface AssignedMenuItem {
+  assignedUser?: User;
+  item: MenuItem;
+}
 
 const MenuDisplay: React.FC = () => {
+const rawEventId = useParams<{ eventId: string }>().eventId;
+const eventId = rawEventId || 'ada23761-766e-4103-8bbf-928f4f1c5861';
+
   
-  const users: User[] = [
-    { id: 'u1', name: 'דני כהן', email: 'dani@example.com', language: 'he', dietaryRestrictions: [], createdAt: new Date(), updatedAt: new Date() },
-    { id: 'u2', name: 'שרה לוי', email: 'sarah@example.com', language: 'he', dietaryRestrictions: [], createdAt: new Date(), updatedAt: new Date() },
-  ];
+  const [assignedMenuItems, setAssignedMenuItems] = useState<AssignedMenuItem[] | null>(null);
 
-  const menuItems: MenuItem[] = [
-    {
-      id: 'c1',
-      name: 'מנות ראשונות',
-      tags: [],
-      isCategory: true,
-      position: 1,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    },
-    {
-      id: 'd1',
-      name: 'חומוס',
-      notes: 'בלי טחינה',
-      tags: ['vegan', 'gluten-free'],
-      assignedTo: 'u1',
-      categoryId: 'c1',
-      position: 1,
-      isCategory: false,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    },
-    {
-      id: 'd2',
-      name: 'סלט ירקות',
-      tags: ['vegan', 'kosher'],
-      assignedTo: 'u2',
-      categoryId: 'c1',
-      position: 2,
-      isCategory: false,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    },
-    {
-      id: 'c2',
-      name: 'מנות עיקריות',
-      tags: [],
-      isCategory: true,
-      position: 2,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    },
-    {
-      id: 'd3',
-      name: 'סטייק',
-      notes: 'ללא תוספות',
-      tags: ['meat', 'kosher'],
-      assignedTo: 'u1',
-      categoryId: 'c2',
-      position: 1,
-      isCategory: false,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    },
-  ];
+  useEffect(() => {
+    const getMenu = () => {
+      fetch(`/api/menu-actions/event/${eventId}`)
+        .then((res) => res.json())
+        .then((json) => {
+          console.log('Menu response:', json);
+          setAssignedMenuItems(json.data); // חשוב מאוד לוודא שה-API מחזיר data
+        })
+        .catch((err) => {
+          console.error('Error loading menu', err);
+          setAssignedMenuItems([]); // אפילו במקרה של שגיאה נאתחל למערך ריק
+        });
+    };
 
-  const getUserName = (userId?: string) => {
-    if (!userId) return 'לא משויך';
-    const user = users.find(u => u.id === userId);
-    return user ? user.name : 'משתמש לא נמצא';
-  };
+    getMenu();
+  }, [eventId]);
 
-  const categories = menuItems.filter(item => item.isCategory);
-  const dishes = menuItems.filter(item => !item.isCategory);
+  if (!Array.isArray(assignedMenuItems)) {
+    return <div className="p-6 text-gray-600">Loading menu...</div>;
+  }
+
+  const categories = assignedMenuItems
+    .filter((entry) => entry.item.isCategory)
+    .map((entry) => entry.item);
+
+  const dishes = assignedMenuItems
+    .filter((entry) => !entry.item.isCategory);
 
   return (
-    <div>
-      {categories.map(category => (
-        <div key={category.id} style={{ marginBottom: '20px' }}>
-          <h2>{category.name}</h2>
-          <ul>
+    <main className="max-w-6xl mx-auto px-6 py-10">
+      <h1 className="text-3xl font-bold mb-8 border-b pb-4">
+        Menu for Event <span className="text-indigo-600">{eventId}</span>
+      </h1>
+
+      {categories.map((category) => (
+        <section key={category.id} className="mb-10">
+          <h2 className="text-2xl font-semibold text-gray-800 mb-4 border-b pb-2">
+            {category.name}
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {dishes
-              .filter(dish => dish.categoryId === category.id)
-              .sort((a, b) => a.position - b.position)
-              .map(dish => (
-                <li key={dish.id} style={{ marginBottom: '10px' }}>
-                  <strong>{dish.name}</strong>{' '}
-                  <span style={{ fontStyle: 'italic', color: 'gray' }}>
-                    [{dish.tags.join(', ')}]
-                  </span>
-                  <br />
-                  משויך ל: {getUserName(dish.assignedTo)}
-                  {dish.notes && <p>הערות: {dish.notes}</p>}
-                </li>
-              ))}
-          </ul>
-        </div>
+              .filter((dish) => dish.item.categoryId === category.id)
+              .sort((a, b) => a.item.position - b.item.position)
+              .map((dish) => {
+                const { item, assignedUser } = dish;
+                const isAssigned = !!assignedUser;
+
+                return (
+                  <div
+                    key={item.id}
+                    className={`rounded-xl p-5 border shadow-sm transition ${
+                      isAssigned
+                        ? 'bg-indigo-50 border-indigo-300'
+                        : 'bg-gray-50 border-gray-200'
+                    }`}
+                  >
+                    <h3 className="text-lg font-bold text-gray-900 mb-2">{item.name}</h3>
+
+                    <p className="text-sm text-gray-600 mb-1">
+                      Tags: {item.tags.length ? item.tags.join(', ') : 'None'}
+                    </p>
+
+                    <p className="text-sm text-gray-600 mb-1">
+                      Assigned to:{" "}
+                      <span className="font-medium text-gray-900">
+                        {assignedUser?.name || 'Not Assigned'}
+                      </span>
+                    </p>
+
+                    {item.notes && (
+                      <p className="text-sm text-gray-500 mb-2 italic">Notes: {item.notes}</p>
+                    )}
+
+                    <div className="mt-3">
+                      {isAssigned ? (
+                        <button
+                          onClick={() => console.log('Unassign', item.id)}
+                          className="bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded text-sm"
+                        >
+                          Unassign
+                        </button>
+                      ) : (
+                        <button
+                          onClick={() => console.log('Assign', item.id)}
+                          className="bg-green-500 hover:bg-green-600 text-white px-4 py-1 rounded text-sm"
+                        >
+                          Assign to user
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+          </div>
+        </section>
       ))}
-    </div>
+    </main>
   );
 };
 
