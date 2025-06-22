@@ -104,6 +104,7 @@ const EventsList = () => {
           No events found
         </div>
       )}
+ 
     </main>
   );
 };
