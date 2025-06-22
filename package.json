@@ -17,6 +17,7 @@
     "concurrently": "^8.2.2"
   },
   "dependencies": {
+    "@types/express": "^4.17.23",
     "react-router-dom": "^7.6.2"
   }
 }
