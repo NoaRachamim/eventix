@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@types/express": "^4.17.23",
+    "js-cookie": "^3.0.5",
     "react-router-dom": "^7.6.2"
   }
 }
