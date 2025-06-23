@@ -1,4 +1,4 @@
-import './form.css';
+
 import React, { useState } from 'react';
 
 type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
