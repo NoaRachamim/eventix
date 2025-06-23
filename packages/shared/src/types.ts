@@ -85,6 +85,10 @@ export interface MenuItem {
   createdAt: Date;
   updatedAt: Date;
 }
+interface JwtPayload {
+  userId: string;
+  email?: string;
+}
 
 // Share Link Types
 export interface ShareLink {

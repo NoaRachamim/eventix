@@ -4,15 +4,17 @@ import { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import EventsList from './components/EventsList';
 import EventDetails from './components/EventDetails';
-import { apiService } from './services/api';
+import apiService from './services/apiServices'
+import eventsService from './services/eventsService'
+
 import './App.css';
 import { ok } from 'assert';
 import EventCard from './components/EventCard';
 import { Event } from '@eventix/shared';
 
+
 function App() {
   const [events, setEvents] = useState<Event[]>([]);
- 
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -29,11 +31,9 @@ function App() {
     try {
       setLoading(true);
       setError(null);
-      const fetchedEvents = await apiService.getEvents();
+      const fetchedEvents = await eventsService.getEvents();
       setEvents(fetchedEvents);
 
-
-     
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load events');
     } finally {
@@ -54,7 +54,7 @@ function App() {
     debugger
     console.log("aaa")
     try {
-      const fullEvent = await apiService.getEvent(event.id);
+      const fullEvent = await eventsService.getEventById(event.id);
       setSelectedEvent(fullEvent);
     } catch (err) {
       console.error('Failed to fetch event details:', err);

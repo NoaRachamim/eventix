@@ -4,6 +4,7 @@ import { EventsResponse, EventResponse } from '@eventix/shared';
 import { UserEventService } from '../services/event_user.service';
 import { UserEvent } from '@eventix/shared';
 import { error } from 'console';
+import { JwtPayload } from 'jsonwebtoken';
 
 const eventService = new EventService();
 const userEventService = new UserEventService();
@@ -19,13 +20,15 @@ export const eventsController = {
       res.json({ success: false, error: error.message, data: [] } as EventsResponse);
     }
   },
+  //ברגד שיהיה middleWare מסודר
+  //  getEventById: async (req: Request& { user?: JwtPayload }, res: Response) => {
 
-  getEventById: async (req: Request, res: Response) => {
+  getEventById: async (req: Request& { user?: JwtPayload }, res: Response) => {
     try {
-      //לשלוף את הUserid מאיפה שהוא
-      const userId = "04fc1787-e65f-43fc-bed9-4c6902d760ba"
+      //ברגד שיהיה middleWare מסודר
+      // const userId = req.user?.userId;
+      const userId='04fc1787-e65f-43fc-bed9-4c6902d760ba'
       const eventId = req.params.id
-      console.log("ujgbjvgjyuhgvuj")
       
       //שולחים לפעולה של חיפש אירוע של משתמש
       const userEvent = await userEventService.getUserEventByUserId(userId);
@@ -45,8 +48,9 @@ export const eventsController = {
       res.status(500).json({ success: false, error: error.message });
     }
   },
+  //  createEvent: async (req: Request& { user?: JwtPayload }, res: Response) => {
   // פעולה להוספת אירוע
-  createEvent: async (req: Request, res: Response) => {
+  createEvent: async (req: Request& { user?: JwtPayload }, res: Response) => {
     const {
       title,
       description,
@@ -88,7 +92,8 @@ export const eventsController = {
         //לקחת את הuserId cookies
         // const userId = req.userId; 
          const u:Omit<UserEvent,'id'>= {
-          userId: "04fc1787-e65f-43fc-bed9-4c6902d760ba",
+          // userId: req.user?.userId,
+          userId:'04fc1787-e65f-43fc-bed9-4c6902d760ba',
           eventId: newEvent.id,
           role: 'admin',
           joinedAt: new Date()

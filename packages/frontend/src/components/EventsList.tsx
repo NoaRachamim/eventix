@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { Event } from '@eventix/shared';
-import { apiService } from '../services/api';
-import EventCard from './EventCard';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import eventService from '../services/eventsService';
+import { Event } from '@eventix/shared';
+import EventCard from './EventCard';
+import apiService from '../services/apiServices';
 
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
@@ -23,7 +24,7 @@ function EventsList() {
     try {
       setLoading(true);
       setError(null);
-      const fetchedEvents = await apiService.getEvents();
+      const fetchedEvents = await eventService.getEvents();
       setEvents(fetchedEvents);
       const upcoming: Event[] = [];
       const past: Event[] = [];
@@ -96,6 +97,18 @@ function EventsList() {
         </button>
       </div>
 
+      {error && (
+        <div style={{
+          padding: '12px',
+          backgroundColor: '#f8d7da',
+          color: '#721c24',
+          border: '1px solid #f5c6cb',
+          borderRadius: '4px',
+          marginBottom: '20px'
+        }}>
+          Error: {error}
+        </div>
+      )}
       {error && (
         <div style={{
           padding: '12px',

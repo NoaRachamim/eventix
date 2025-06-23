@@ -15,13 +15,14 @@ export const UserEventsController = {
       res.json({ success: false, error: error.message, data: [] } as UserEventsResponse);
     }
   },
-
+//פעולה שמחזירה את כל האירועים שהמשתמש מארגן או משתתף
   getUserEventByUserId: async (req: Request, res: Response) => {
     try {
       const event = await userEventService.getUserEventByUserId(req.params.id);
       if (!event) {
         return res.status(404).json({ success: false, error: 'UserEvent not found' });
       }
+      console.log("event",event)
       const response: UserEventsResponse = { success: true, data: event };
       res.json(response);
     } catch (error: any) {
