@@ -12,9 +12,18 @@ export const eventsController = {
 
   getAllEvents: async (req: Request, res: Response) => {
     try {
-      const events = await eventService.getAllEvents();
+          // קבלת page ו-limit מה-query עם ערכים ברירת מחדל
+    const page = parseInt(req.query.page as string) || 1;
+    const limit = parseInt(req.query.limit as string) || 5;
+         const { data, totalItems, totalPages } = await eventService.getAllEvents(page, limit);
 
-      const response: EventsResponse = { success: true, data: events };
+      const response: EventsResponse = { 
+        success: true,
+         data: data,
+         totalItems:totalItems,
+         totalPages,
+         currentPage:page
+       };
       res.json(response);
     } catch (error: any) {
       res.json({ success: false, error: error.message, data: [] } as EventsResponse);
@@ -59,7 +68,6 @@ export const eventsController = {
       language,
       mealType,
       expectedCount,
-      actualCount,
       createdBy,
       createdAt,
       updatedAt
@@ -74,7 +82,7 @@ export const eventsController = {
     }
 
     // בדיקת ערך לערך מספרי
-    if (typeof expectedCount != 'number' || typeof actualCount != 'number') {
+    if (typeof expectedCount != 'number' ) {
       return res.status(400).json({
         success: false,
         error: 'The type of expectedCount and actualCount must be a number'

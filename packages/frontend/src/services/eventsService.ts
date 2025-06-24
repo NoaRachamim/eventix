@@ -14,12 +14,22 @@ interface EventResponse {
 }
 
 const eventService = {
-  getEvents: async (): Promise<Event[]> => {
-    const response = await apiService.getRequest<EventsResponse>('/events');
-    if (response.success && response.data) {
-      return response.data;
-    }
-    throw new Error(response.error || 'Failed to fetch events');
+  getEvents: async (page:number=1,limit:number=5): Promise<
+  {   success: boolean;
+    data: Event[];
+    totalPages: number;
+    currentPage: number;}> => {
+
+    const response = await apiService.getEvents(page,limit);
+   
+     return {
+      success: response.success,
+      data: response.data,
+      totalPages: response.totalPages || 1,
+      currentPage: response.currentPage || 1,
+    };
+    
+  
   },
 
   getEventById: async (eventId: string): Promise<Event> => {

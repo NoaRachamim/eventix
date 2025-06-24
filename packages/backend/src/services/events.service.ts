@@ -9,22 +9,50 @@ const tableName = 'events';
 const { toCamel, toSnake } = columnMappings.events;
 
 export class EventService {
+//גיטי צריכה לעשותא ת זה
+public async getAllEvents(page = 1, limit = 5): Promise<{
+  data: Event[];
+  totalItems: number;
+  totalPages: number;
+}> {
+  const from = (page - 1) * limit;
+  const to = from + limit - 1;
 
+  // שליפת האירועים של הדף הנוכחי
+  const { data, error, count } = await supabase
+    .from(tableName)
+    .select('*', { count: 'exact' }) // נדרש לקבל גם את הספירה הכוללת
+    .order('datetime', { ascending: true })
+    .range(from, to);
 
-  public async getAllEvents(): Promise<Event[]> {
-    const { data, error } = await supabase
-      .from(tableName)
-      .select('*')
-      .order('datetime', { ascending: true });
-
-    if (error) {
-      throw new Error(error.message);
-    }
-
-    if (!data) return [];
-
-    return data.map(row => mapKeys<Event>(row, toCamel));
+  if (error) {
+    throw new Error(error.message);
   }
+
+  const mapped = (data || []).map(row => mapKeys<Event>(row, toCamel));
+  const totalItems = count || 0;
+  const totalPages = Math.ceil(totalItems / limit);
+
+  return {
+    data: mapped,
+    totalItems,
+    totalPages,
+  };
+}
+  // public async getAllEvents( page = 1, limit = 10): Promise<Event[]> {
+  //   const { data, error } = await supabase
+  //     .from(tableName)
+  //     .select('*')
+  //     .order('datetime', { ascending: true });
+
+  //   if (error) {
+  //     throw new Error(error.message);
+  //   }
+
+  //   if (!data) return [];
+
+  //   return data.map(row => mapKeys<Event>(row, toCamel));
+  // }
 
   public async getEventById(id: string): Promise<Event | null> {
     const { data, error } = await supabase

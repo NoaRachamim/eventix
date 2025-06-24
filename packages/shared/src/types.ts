@@ -144,7 +144,12 @@ export interface EventResponse extends BaseResponse {
 
 
 export interface EventsResponse extends BaseResponse {
+  success: boolean;
   data: Event[];
+  totalItems?: number;     // סך כל האירועים במערכת
+  totalPages?: number;     // כמה עמודים יש בסה"כ
+  currentPage?: number;    // העמוד הנוכחי
+  error?: string;
 }
 export interface UserEventResponse extends BaseResponse {
   data: UserEvent;
