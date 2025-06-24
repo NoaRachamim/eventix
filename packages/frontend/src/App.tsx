@@ -19,7 +19,7 @@ function App() {
     <Router>
       <div className="App">
         <header className="App-header">
-          <h1>{t && typeof t === 'function' ? t('title') : 'Eventix'}</h1>
+          <h1>{t('title')}</h1>
 
           <LanguageSwitcher />
         </header>

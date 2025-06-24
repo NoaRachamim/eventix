@@ -1,6 +1,10 @@
 {
   "title": "Eventix",
-  "not_found": "404 - Page not found"
+  "not_found": "404 - Page not found",
+  "Events": {
+    "title": "All Events"
+  },
+  "Login": {
+    "email": "Email"
+  }
 }
-
-
