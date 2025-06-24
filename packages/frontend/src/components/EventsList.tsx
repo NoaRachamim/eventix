@@ -39,18 +39,11 @@ useEffect(() => {
       setEvents(response.data);
        setTotalPages(response.totalPages || 1);
       setCurrentPage(page);
-       const response = await eventService.getEvents(page, itemsPerPage);
-       if(response.success){
-      const fetchedEvents = response.data;
-      setEvents(response.data);
-       setTotalPages(response.totalPages || 1);
-      setCurrentPage(page);
       const upcoming: Event[] = [];
       const past: Event[] = [];
       const now = new Date()
       for (let i = 0; i < fetchedEvents.length; i++) {
         const element = fetchedEvents[i];
-        if (new Date(element.datetime) > now) { 
         if (new Date(element.datetime) > now) { 
           upcoming.push(element);
         } else {
@@ -60,12 +53,6 @@ useEffect(() => {
 
       setUpcomingEvents(upcoming);
       setPastEvents(past);
-    }
-    else{
-          setError('Failed to fetch events');
-    }
-    } 
-    catch (err) {
     }
     else{
           setError('Failed to fetch events');
@@ -110,51 +97,35 @@ useEffect(() => {
           {healthStatus}
         </span>
       </div>
-  <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
-    <div style={{
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      marginBottom: '20px'
-    }}>
-      <h2>Events ({events.length})</h2>
-      <div style={{ fontSize: '14px', opacity: 0.8 }}>
-        Backend Status: <span style={{
-          color: healthStatus === 'healthy' ? 'lightgreen' : 'salmon',
-          fontWeight: 'bold'
-        }}>
-          {healthStatus}
-        </span>
-      </div>
 
-      <button
-        onClick={() => loadEvents(currentPage)}
-        disabled={loading}
-        style={{
-          padding: '8px 16px',
-          backgroundColor: loading ? '#ccc' : '#28a745',
-          color: 'white',
-          border: 'none',
-          borderRadius: '4px',
-          cursor: loading ? 'not-allowed' : 'pointer'
-        }}
-      >
-        {loading ? 'Loading...' : 'Refresh'}
-      </button>
-    </div>
+        <button
+          onClick={()=>{void loadEvents(currentPage)}}
+          disabled={loading}
+          style={{
+            padding: '8px 16px',
+            backgroundColor: loading ? '#ccc' : '#28a745',
+            color: 'white',
+            border: 'none',
+            borderRadius: '4px',
+            cursor: loading ? 'not-allowed' : 'pointer'
+          }}
+        >
+          {loading ? 'Loading...' : 'Refresh'}
+        </button>
+      </div>
 <div style={{ marginBottom: '20px', textAlign: 'left' }}>
-  <label dir="rtl" htmlFor="perPageSelect" style={{ marginRight: '8px', fontWeight: 'bold',  direction: 'rtl', textAlign: 'right' }}>
+  <label htmlFor="perPageSelect" style={{ marginRight: '8px', fontWeight: 'bold',direction:'rtl' }}>
     מספר אירועים לעמוד:
   </label>
   <select
-  
-
     id="perPageSelect"
     value={itemsPerPage}
     onChange={(e) => {
       setItemsPerPage(Number(e.target.value));
+      loadEvents(1); // נטען מחדש מהעמוד הראשון עם הערך החדש
     }}
     style={{
+      direction:'ltr',
       padding: '6px 12px',
       borderRadius: '4px',
       border: '1px solid #ccc',
@@ -167,50 +138,19 @@ useEffect(() => {
   </select>
 </div>
 
-    {error && (
-      <div style={{
-        padding: '12px',
-        backgroundColor: '#f8d7da',
-        color: '#721c24',
-        border: '1px solid #f5c6cb',
-        borderRadius: '4px',
-        marginBottom: '20px'
-      }}>
-        Error: {error}
-      </div>
-    )}
+      {error && (
+        <div style={{
+          padding: '12px',
+          backgroundColor: '#f8d7da',
+          color: '#721c24',
+          border: '1px solid #f5c6cb',
+          borderRadius: '4px',
+          marginBottom: '20px'
+        }}>
+          Error: {error}
+        </div>
+      )}
 
-    {loading ? (
-      <div style={{ textAlign: 'center', padding: '40px' }}>
-        loading ...
-      </div>
-    ) : (
-      <>
-        {/* אירועים עתידיים */}
-        {Upcomingevents.length > 0 ? (
-          <div style={{ marginBottom: '40px' }}>
-            <h2 style={{ marginBottom: '16px' }}>אירועים קרובים</h2>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-                gap: '16px',
-              }}
-            >
-              {Upcomingevents.map((event) => (
-                <EventCard
-                  key={event.id}
-                  event={event}
-                  onClick={handleEventClick}
-                />
-              ))}
-            </div>
-          </div>
-        ) : (
-          <div style={{ textAlign: 'center', padding: '20px', color: '#666' }}>
-            אין אירועים קרובים
-          </div>
-        )}
     {loading ? (
       <div style={{ textAlign: 'center', padding: '40px' }}>
         loading ...
@@ -305,72 +245,7 @@ useEffect(() => {
             <button
               onClick={() => loadEvents(currentPage + 1)}
               disabled={currentPage === totalPages}
-        {/* אירועים קודמים */}
-        {PastEvents.length > 0 ? (
-          <div>
-            <h2 style={{ marginBottom: '16px' }}>אירועים שעברו</h2>
-            <div
               style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-                gap: '16px',
-              }}
-            >
-              {PastEvents.map((event) => (
-                <EventCard
-                  key={event.id}
-                  event={event}
-                  onClick={handleEventClick}
-                />
-              ))}
-            </div>
-          </div>
-        ) : (
-          <div style={{ textAlign: 'center', padding: '20px', color: '#666' }}>
-            אין אירועים קודמים
-          </div>
-        )}
-
-        {/* פאג'ינציה */}
-        {totalPages > 1 && (
-          <div style={{ textAlign: 'center', marginTop: '40px' }}>
-            <button
-              onClick={() => loadEvents(currentPage - 1)}
-              disabled={currentPage === 1}
-              style={{
-                marginRight: '10px',
-                padding: '6px 12px',
-                cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
-              }}
-            >
-              Previous
-            </button>
-
-            {[...Array(totalPages)].map((_, index) => {
-              const pageNum = index + 1;
-              return (
-                <button
-                  key={pageNum}
-                  onClick={() => loadEvents(pageNum)}
-                  style={{
-                    margin: '0 4px',
-                    fontWeight: currentPage === pageNum ? 'bold' : 'normal',
-                    textDecoration: currentPage === pageNum ? 'underline' : 'none',
-                    padding: '6px 12px',
-                  }}
-                >
-                  {pageNum}
-                </button>
-              );
-            })}
-
-            <button
-              onClick={() => loadEvents(currentPage + 1)}
-              disabled={currentPage === totalPages}
-              style={{
-                marginLeft: '10px',
-                padding: '6px 12px',
-                cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
                 marginLeft: '10px',
                 padding: '6px 12px',
                 cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
@@ -399,36 +274,7 @@ useEffect(() => {
         >
           ← Back to Events
         </button>
-              Next
-            </button>
-          </div>
-        )}
-      </>
-    )}
 
-    {selectedEvent && (
-      <div>
-        <button
-          onClick={clearSelection}
-          style={{
-            marginBottom: '20px',
-            padding: '8px 16px',
-            backgroundColor: '#007bff',
-            color: 'white',
-            border: 'none',
-            borderRadius: '4px',
-            cursor: 'pointer',
-          }}
-        >
-          ← Back to Events
-        </button>
-
-        <h2>Event Details</h2>
-        <EventCard event={selectedEvent} />
-      </div>
-    )}
-  </main>
-);
         <h2>Event Details</h2>
         <EventCard event={selectedEvent} />
       </div>
