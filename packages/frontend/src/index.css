@@ -23,11 +23,3 @@ html[dir="ltr"] {
   text-align: left;
 }
 
-/* יישור כותרת בהתאמה לכיוון */
-html[dir="rtl"] .App-header h1 {
-  text-align: right;
-}
-
-html[dir="ltr"] .App-header h1 {
-  text-align: left;
-}

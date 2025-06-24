@@ -8,12 +8,12 @@ import { escape } from 'querystring';
 import exp from 'constants';
 
 i18n
-    .use(LanguageDetector)
+    .use(LanguageDetector)  // Enables automatic language detection
     .use(initReactI18next)
     .init({
-        fallbackLng: 'en',
+        fallbackLng: 'en', //Default language if detection fails
         debug: true,
-        interpolation: {
+        interpolation: {   // Interpolation settings
             escapeValue: false,
         },
         resources: {
