@@ -1,3 +1,4 @@
+import { EventsResponse } from '@eventix/shared';
 import axios, { AxiosInstance } from 'axios';
 import Cookies from 'js-cookie';
 
@@ -65,8 +66,8 @@ const apiService = {
   },
 
   // כאן אפשר להוסיף גם פונקציות מיוחדות כמו getEvents
-  getEvents: async <T>(): Promise<T> => {
-    const response = await instance.get<T>('events');
+  getEvents: async (page:number=1,limit:number=5): Promise<EventsResponse> => {
+    const response = await instance.get(`/events?page=${page}&limit=${limit}`);
     return response.data;
   },
 };
