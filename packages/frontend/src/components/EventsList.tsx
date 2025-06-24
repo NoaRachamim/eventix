@@ -98,34 +98,34 @@ useEffect(() => {
         </span>
       </div>
 
-        <button
-          onClick={()=>{void loadEvents(currentPage)}}
-          disabled={loading}
-          style={{
-            padding: '8px 16px',
-            backgroundColor: loading ? '#ccc' : '#28a745',
-            color: 'white',
-            border: 'none',
-            borderRadius: '4px',
-            cursor: loading ? 'not-allowed' : 'pointer'
-          }}
-        >
-          {loading ? 'Loading...' : 'Refresh'}
-        </button>
-      </div>
+      <button
+        onClick={() => loadEvents(currentPage)}
+        disabled={loading}
+        style={{
+          padding: '8px 16px',
+          backgroundColor: loading ? '#ccc' : '#28a745',
+          color: 'white',
+          border: 'none',
+          borderRadius: '4px',
+          cursor: loading ? 'not-allowed' : 'pointer'
+        }}
+      >
+        {loading ? 'Loading...' : 'Refresh'}
+      </button>
+    </div>
 <div style={{ marginBottom: '20px', textAlign: 'left' }}>
-  <label htmlFor="perPageSelect" style={{ marginRight: '8px', fontWeight: 'bold',direction:'rtl' }}>
+  <label dir="rtl" htmlFor="perPageSelect" style={{ marginRight: '8px', fontWeight: 'bold',  direction: 'rtl', textAlign: 'right' }}>
     מספר אירועים לעמוד:
   </label>
   <select
+  
+
     id="perPageSelect"
     value={itemsPerPage}
     onChange={(e) => {
       setItemsPerPage(Number(e.target.value));
-      loadEvents(1); // נטען מחדש מהעמוד הראשון עם הערך החדש
     }}
     style={{
-      direction:'ltr',
       padding: '6px 12px',
       borderRadius: '4px',
       border: '1px solid #ccc',
@@ -138,18 +138,18 @@ useEffect(() => {
   </select>
 </div>
 
-      {error && (
-        <div style={{
-          padding: '12px',
-          backgroundColor: '#f8d7da',
-          color: '#721c24',
-          border: '1px solid #f5c6cb',
-          borderRadius: '4px',
-          marginBottom: '20px'
-        }}>
-          Error: {error}
-        </div>
-      )}
+    {error && (
+      <div style={{
+        padding: '12px',
+        backgroundColor: '#f8d7da',
+        color: '#721c24',
+        border: '1px solid #f5c6cb',
+        borderRadius: '4px',
+        marginBottom: '20px'
+      }}>
+        Error: {error}
+      </div>
+    )}
 
     {loading ? (
       <div style={{ textAlign: 'center', padding: '40px' }}>
