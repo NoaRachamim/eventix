@@ -5,11 +5,10 @@ import EventDetails from './components/EventDetails';
 import MenuDisplay from './components/MenuDisplay';
 import './App.css';
 
-
 function App() {
   return (
     <Router>
-      <div className="App">
+      <div className="App -100">
         <header className="App-header">
           <h1>Eventix</h1>
         </header>
