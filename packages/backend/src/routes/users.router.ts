@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { usersController } from '../controllers/users.controllers';
+import { authMiddleware } from '../authMiddleware';
+
+const router = Router();
+
+router.get('/auth/user', authMiddleware, usersController.getAuthenticatedUser);
+router.post('/verifyGoogleToken', usersController.verifyGoogleToken);
+router.get('/:email', usersController.getUserByEmail);
+
+export default router;
