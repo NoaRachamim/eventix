@@ -1,204 +1,168 @@
-
-import React, { useState } from 'react';
+import React, { useState, ChangeEvent, FormEvent } from 'react';
 
 type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 
 interface FormData {
-    id: string;
-    title: string;
-    description?: string;
-    location: string;
-    datetime: string; // שימי לב: מחרוזת בפורמט מתאים ל-input
-    language: 'en' | 'he';
-    expectedCount: number;
-    actualCount: number;
-    createdBy: string;
-    mealType: MealType;
+  title: string;
+  description?: string;
+  location: string;
+  datetime: string;
+  language: 'en' | 'he';
+  expectedCount: number;
+  mealType: MealType;
 }
 
 const getNowForInput = () => {
-    const now = new Date();
-    now.setSeconds(0, 0);
-    return now.toISOString().slice(0, 16);
+  const now = new Date();
+  now.setSeconds(0, 0);
+  return now.toISOString().slice(0, 16);
 };
 
-const StyledForm: React.FC = () => {
-    const [formData, setFormData] = useState<FormData>({
-        id: '',
-        title: '',
-        description: '',
-        location: '',
-        datetime: getNowForInput(),
-        language: 'en',
-        expectedCount: 0,
-        actualCount: 0,
-        createdBy: '',
-        mealType: 'meat'
-    });
+const FormTailwind: React.FC = () => {
+  const [formData, setFormData] = useState<FormData>({
+    title: '',
+    description: '',
+    location: '',
+    datetime: getNowForInput(),
+    language: 'en',
+    expectedCount: 0,
+    mealType: 'meat',
+  });
 
-    const handleChange = (
-        e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
-    ) => {
-        const { name, value, type } = e.target;
-        if (name === 'expectedCount' || name === 'actualCount') {
-            setFormData({ ...formData, [name]: Number(value) });
-        } else if (name === 'datetime') {
-            setFormData({ ...formData, datetime: value });
-        } else {
-            setFormData({ ...formData, [name]: value });
-        }
-    };
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
+    const { name, value, type } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === 'number' ? Number(value) : value,
+    }));
+  };
 
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        // כאן תבצעי את בקשת ה-post
-        console.log(formData);
-    };
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    alert(JSON.stringify(formData, null, 2));
+  };
 
-    return (
-        <div className="App1">
-            <form
-                onSubmit={handleSubmit}
-                style={{
-                    border: '1px solid #ddd',
-                    borderRadius: '8px',
-                    padding: '16px',
-                    margin: '8px',
-                    backgroundColor: '#f9f9f9',
-                    boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-                    transition: 'all 0.2s ease'
-                }}
-                onMouseEnter={e => {
-                    e.currentTarget.style.boxShadow = '0 4px 8px rgba(0,0,0,0.2)';
-                }}
-                onMouseLeave={e => {
-                    e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
-                }}
-            >
-                <h3 style={{ margin: '0 0 16px 0', color: '#333' }}>new event</h3>
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+      <form
+        onSubmit={handleSubmit}
+        className="w-full max-w-md bg-white rounded-lg shadow-md p-4 mt-4 transition-shadow hover:shadow-xl max-h-[95vh] overflow-y-auto"
+      >
+        <h3 className="mb-4 text-xl font-bold text-center text-gray-800">New Event</h3>
 
-                <div style={{ marginBottom: '12px' }}>
-                    <label htmlFor="title">Title:</label>
-                    <input
-                        type="text"
-                        id="title"
-                        name="title"
-                        value={formData.title}
-                        onChange={handleChange}
-                        required
-                        style={{ width: '100%', padding: '8px', marginTop: '4px', borderRadius: '4px', border: '1px solid #ccc' }}
-                    />
-                </div>
-                <div style={{ marginBottom: '12px' }}>
-                    <label htmlFor="description">Description:</label>
-                    <textarea
-                        id="description"
-                        name="description"
-                        value={formData.description}
-                        onChange={handleChange}
-                        style={{
-                            width: '100%',
-                            minHeight: '60px',
-                            padding: '8px',
-                            marginTop: '4px',
-                            borderRadius: '4px',
-                            border: '1px solid #ccc',
-                            resize: 'vertical'
-                        }}
-                    />
-                </div>
-                <div style={{ marginBottom: '12px' }}>
-                    <label htmlFor="location">Location:</label>
-                    <input
-                        type="text"
-                        id="location"
-                        name="location"
-                        value={formData.location}
-                        onChange={handleChange}
-                        required
-                        style={{ width: '100%', padding: '8px', marginTop: '4px', borderRadius: '4px', border: '1px solid #ccc' }}
-                    />
-                </div>
-                <div style={{ marginBottom: '12px' }}>
-                    <label htmlFor="datetime">Date & Time:</label>
-                    <input
-                        type="datetime-local"
-                        id="datetime"
-                        name="datetime"
-                        value={formData.datetime}
-                        onChange={handleChange}
-                        required
-                        style={{ width: '100%', padding: '8px', marginTop: '4px', borderRadius: '4px', border: '1px solid #ccc' }}
-                    />
-                </div>
-
-                <div style={{ marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <label style={{ margin: 0 }}>Language:</label>
-                    <label className="switch">
-                        <input
-                            type="checkbox"
-                            checked={formData.language === 'he'}
-                            onChange={() =>
-                                setFormData({
-                                    ...formData,
-                                    language: formData.language === 'en' ? 'he' : 'en',
-                                })
-                            }
-                        />
-                        <span className="slider" />
-                    </label>
-                    <span style={{ minWidth: 60, textAlign: 'center', fontWeight: 'bold' }}>
-                        {formData.language === 'he' ? 'עברית' : 'English'}
-                    </span>
-                </div>
-
-                <div style={{ marginBottom: '12px' }}>
-                    <label htmlFor="expectedCount">Expected Count:</label>
-                    <input
-                        type="number"
-                        id="expectedCount"
-                        name="expectedCount"
-                        value={formData.expectedCount}
-                        onChange={handleChange}
-                        required
-                        style={{ width: '100%', padding: '8px', marginTop: '4px', borderRadius: '4px', border: '1px solid #ccc' }}
-                    />
-                </div>
-                <div style={{ marginBottom: '12px' }}>
-                    <label htmlFor="mealType">Meal Type:</label>
-                    <select
-                        id="mealType"
-                        name="mealType"
-                        value={formData.mealType}
-                        onChange={handleChange}
-                        style={{ width: '100%', padding: '8px', marginTop: '4px', borderRadius: '4px', border: '1px solid #ccc' }}
-                    >
-                        <option value="meat">Meat</option>
-                        <option value="dairy">Dairy</option>
-                        <option value="vegetarian">Vegetarian</option>
-                        <option value="vegan">Vegan</option>
-                        <option value="kosher">Kosher</option>
-                        <option value="bbq">BBQ</option>
-                        <option value="other">Other</option>
-                    </select>
-                </div>
-
-                <button
-                    type="submit"
-                    style={{
-                        backgroundColor: '#007BFF',
-                        color: '#fff',
-                        padding: '10px 16px',
-                        border: 'none',
-                        borderRadius: '4px',
-                        cursor: 'pointer'
-                    }}
-                >
-                    create event
-                </button>
-            </form>
+        <div className="mb-2">
+          <label htmlFor="title" className="block font-medium mb-1">Title:</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            value={formData.title}
+            onChange={handleChange}
+            required
+            className="w-full p-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
+          />
         </div>
-    );
+        <div className="mb-2">
+          <label htmlFor="description" className="block font-medium mb-1">Description:</label>
+          <textarea
+            id="description"
+            name="description"
+            value={formData.description}
+            onChange={handleChange}
+            className="w-full min-h-[40px] p-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 resize-y text-sm"
+          />
+        </div>
+        <div className="mb-2">
+          <label htmlFor="location" className="block font-medium mb-1">Location:</label>
+          <input
+            type="text"
+            id="location"
+            name="location"
+            value={formData.location}
+            onChange={handleChange}
+            required
+            className="w-full p-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
+          />
+        </div>
+        <div className="mb-2">
+          <label htmlFor="datetime" className="block font-medium mb-1">Date & Time:</label>
+          <input
+            type="datetime-local"
+            id="datetime"
+            name="datetime"
+            value={formData.datetime}
+            onChange={handleChange}
+            required
+            className="w-full p-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
+          />
+        </div>
+
+        <div className="mb-3 flex items-center gap-2">
+          <label className="font-medium text-sm">Language:</label>
+          <button
+            type="button"
+            aria-pressed={formData.language === 'he'}
+            onClick={() =>
+              setFormData({
+                ...formData,
+                language: formData.language === 'en' ? 'he' : 'en',
+              })
+            }
+            className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none ${
+              formData.language === 'he' ? 'bg-blue-600' : 'bg-gray-300'
+            }`}
+          >
+            <span
+              className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
+                formData.language === 'he' ? 'translate-x-4' : 'translate-x-1'
+              }`}
+            />
+          </button>
+          <span className="font-bold text-sm">{formData.language === 'he' ? 'עברית' : 'English'}</span>
+        </div>
+
+        <div className="mb-2">
+          <label htmlFor="expectedCount" className="block font-medium mb-1">Expected Count:</label>
+          <input
+            type="number"
+            id="expectedCount"
+            name="expectedCount"
+            value={formData.expectedCount}
+            onChange={handleChange}
+            required
+            className="w-full p-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
+          />
+        </div>
+        <div className="mb-2">
+          <label htmlFor="mealType" className="block font-medium mb-1">Meal Type:</label>
+          <select
+            id="mealType"
+            name="mealType"
+            value={formData.mealType}
+            onChange={handleChange}
+            className="w-full p-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
+          >
+            <option value="meat">Meat</option>
+            <option value="dairy">Dairy</option>
+            <option value="vegetarian">Vegetarian</option>
+            <option value="vegan">Vegan</option>
+            <option value="kosher">Kosher</option>
+            <option value="bbq">BBQ</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1 px-2 rounded transition-colors text-sm mt-3"
+        >
+          Create Event
+        </button>
+      </form>
+    </div>
+  );
 };
 
-export default StyledForm;
+export default FormTailwind;
