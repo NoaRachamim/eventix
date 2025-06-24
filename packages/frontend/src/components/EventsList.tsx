@@ -39,11 +39,18 @@ useEffect(() => {
       setEvents(response.data);
        setTotalPages(response.totalPages || 1);
       setCurrentPage(page);
+       const response = await eventService.getEvents(page, itemsPerPage);
+       if(response.success){
+      const fetchedEvents = response.data;
+      setEvents(response.data);
+       setTotalPages(response.totalPages || 1);
+      setCurrentPage(page);
       const upcoming: Event[] = [];
       const past: Event[] = [];
       const now = new Date()
       for (let i = 0; i < fetchedEvents.length; i++) {
         const element = fetchedEvents[i];
+        if (new Date(element.datetime) > now) { 
         if (new Date(element.datetime) > now) { 
           upcoming.push(element);
         } else {
@@ -53,6 +60,12 @@ useEffect(() => {
 
       setUpcomingEvents(upcoming);
       setPastEvents(past);
+    }
+    else{
+          setError('Failed to fetch events');
+    }
+    } 
+    catch (err) {
     }
     else{
           setError('Failed to fetch events');
@@ -81,6 +94,22 @@ useEffect(() => {
     setSelectedEvent(null);
   };
   return (
+  <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
+    <div style={{
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: '20px'
+    }}>
+      <h2>Events ({events.length})</h2>
+      <div style={{ fontSize: '14px', opacity: 0.8 }}>
+        Backend Status: <span style={{
+          color: healthStatus === 'healthy' ? 'lightgreen' : 'salmon',
+          fontWeight: 'bold'
+        }}>
+          {healthStatus}
+        </span>
+      </div>
   <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
     <div style={{
       display: 'flex',
@@ -182,7 +211,100 @@ useEffect(() => {
             אין אירועים קרובים
           </div>
         )}
+    {loading ? (
+      <div style={{ textAlign: 'center', padding: '40px' }}>
+        loading ...
+      </div>
+    ) : (
+      <>
+        {/* אירועים עתידיים */}
+        {Upcomingevents.length > 0 ? (
+          <div style={{ marginBottom: '40px' }}>
+            <h2 style={{ marginBottom: '16px' }}>אירועים קרובים</h2>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+                gap: '16px',
+              }}
+            >
+              {Upcomingevents.map((event) => (
+                <EventCard
+                  key={event.id}
+                  event={event}
+                  onClick={handleEventClick}
+                />
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div style={{ textAlign: 'center', padding: '20px', color: '#666' }}>
+            אין אירועים קרובים
+          </div>
+        )}
 
+        {/* אירועים קודמים */}
+        {PastEvents.length > 0 ? (
+          <div>
+            <h2 style={{ marginBottom: '16px' }}>אירועים שעברו</h2>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+                gap: '16px',
+              }}
+            >
+              {PastEvents.map((event) => (
+                <EventCard
+                  key={event.id}
+                  event={event}
+                  onClick={handleEventClick}
+                />
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div style={{ textAlign: 'center', padding: '20px', color: '#666' }}>
+            אין אירועים קודמים
+          </div>
+        )}
+
+        {/* פאג'ינציה */}
+        {totalPages > 1 && (
+          <div style={{ textAlign: 'center', marginTop: '40px' }}>
+            <button
+              onClick={() => loadEvents(currentPage - 1)}
+              disabled={currentPage === 1}
+              style={{
+                marginRight: '10px',
+                padding: '6px 12px',
+                cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
+              }}
+            >
+              Previous
+            </button>
+
+            {[...Array(totalPages)].map((_, index) => {
+              const pageNum = index + 1;
+              return (
+                <button
+                  key={pageNum}
+                  onClick={() => loadEvents(pageNum)}
+                  style={{
+                    margin: '0 4px',
+                    fontWeight: currentPage === pageNum ? 'bold' : 'normal',
+                    textDecoration: currentPage === pageNum ? 'underline' : 'none',
+                    padding: '6px 12px',
+                  }}
+                >
+                  {pageNum}
+                </button>
+              );
+            })}
+
+            <button
+              onClick={() => loadEvents(currentPage + 1)}
+              disabled={currentPage === totalPages}
         {/* אירועים קודמים */}
         {PastEvents.length > 0 ? (
           <div>
@@ -249,6 +371,9 @@ useEffect(() => {
                 marginLeft: '10px',
                 padding: '6px 12px',
                 cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
+                marginLeft: '10px',
+                padding: '6px 12px',
+                cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
               }}
             >
               Next
@@ -274,7 +399,36 @@ useEffect(() => {
         >
           ← Back to Events
         </button>
+              Next
+            </button>
+          </div>
+        )}
+      </>
+    )}
 
+    {selectedEvent && (
+      <div>
+        <button
+          onClick={clearSelection}
+          style={{
+            marginBottom: '20px',
+            padding: '8px 16px',
+            backgroundColor: '#007bff',
+            color: 'white',
+            border: 'none',
+            borderRadius: '4px',
+            cursor: 'pointer',
+          }}
+        >
+          ← Back to Events
+        </button>
+
+        <h2>Event Details</h2>
+        <EventCard event={selectedEvent} />
+      </div>
+    )}
+  </main>
+);
         <h2>Event Details</h2>
         <EventCard event={selectedEvent} />
       </div>
