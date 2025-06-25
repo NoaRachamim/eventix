@@ -5,14 +5,20 @@ import 'react-toastify/dist/ReactToastify.css';
 import { FaEnvelope, FaLock } from "react-icons/fa";
 import styles from "../css/Login.module.css";
 import { apiService } from "../services/api";
+import LoginPage from "./LoginPage";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
+
 const UserIcon = FaEnvelope as React.FC;
 const UserIcon2 = FaLock as React.FC;
-
+const EyeIcon = FaEye as React.FC;
+const EyeSlashIcon = FaEyeSlash as React.FC;
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [emailError, setEmailError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -28,7 +34,7 @@ function Login() {
         toast.success("Login successful!");
         setTimeout(() => navigate("/events"), 1000);
       } else {
-          toast.error(loginData.error || "Login failed");
+        toast.error(loginData.error || "Login failed");
       }
     } catch (error) {
       console.error("Login error:", error);
@@ -69,20 +75,34 @@ function Login() {
 
           <div>
             <label htmlFor="password" className={styles.label}>Password</label>
-            <div className={styles.inputWrapper}>
+            <div className={styles.inputWrapper} style={{ position: "relative" }}>
               <span className={styles.icon}>
                 <UserIcon2 />
               </span>
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 id="password"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 required
                 className={styles.input}
               />
+              <span
+                onClick={() => setShowPassword(!showPassword)}
+                style={{
+                  position: "absolute",
+                  right: "10px",
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  cursor: "pointer",
+                  color: "#888"
+                }}
+              >
+                {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
+              </span>
             </div>
           </div>
+
 
           <button
             type="submit"
@@ -91,6 +111,7 @@ function Login() {
           >
             Login
           </button>
+          <LoginPage />
         </form>
 
         <p className={styles.linkText}>

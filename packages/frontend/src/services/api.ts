@@ -62,4 +62,13 @@ export const apiService = {
     const response = await apiClient.get('/protected', { withCredentials: true });
     return response.data;
   },
-};
+  fetchDietaryRestrictions: async (): Promise<string[]> => {
+    try {
+      const response = await apiClient.get<string[]>('/dietary-restrictions');
+      return response.data;
+    } catch (error) {
+      console.error('Failed to fetch dietary restrictions:', error);
+      throw new Error('Could not fetch dietary restrictions');
+    }
+  }
+  };

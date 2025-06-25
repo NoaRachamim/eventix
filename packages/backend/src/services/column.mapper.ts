@@ -25,12 +25,22 @@ export const columnMappings = {
       createdAt: 'created_at',
       updatedAt: 'updated_at',
     } as const,
-   toCamel: {
+    toCamel: {
       password_hash: 'passwordHash',
       created_at: 'createdAt',
       updated_at: 'updatedAt',
     } as const,
-  }
+  },
+  userDietaryRestriction: {
+    toSnake: {
+      userId: 'user_id',
+      dietaryRestrictionId: 'dietary_restrictionId',
+    } as const,
+    toCamel: {
+      user_id: 'userId',
+      dietary_restrictionId: 'dietaryRestrictionId',  
+    } as const,
+  },
   // ... אפשר להוסיף טבלאות נוספות כאן
 };
 // פונקציה גנרית להמרת מפתחות

@@ -1,15 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FaPen } from "react-icons/fa";
+import { apiService } from "../services/api";
 const Icon = FaPen as any;
 
-const dietaryOptions = [
-  "טבעוני",
-  "צמחוני",
-  "ללא גלוטן",
-  "ללא סוכר",
-  "כשר",
-  "ללא חלב",
-];
+
 
 interface Props {
   selected: string[];
@@ -17,8 +11,17 @@ interface Props {
 }
 
 const DietaryRestrictionsList: React.FC<Props> = ({ selected, onChange }) => {
-  const [isEditing, setIsEditing] = useState(false);
+  useEffect(() => {
+    const fetchDietaryOptions = async () => {
+      const options = await apiService.fetchDietaryRestrictions();
+      const namesOnly = options.map((opt: any) => opt.name);
+      setDietaryOptions(namesOnly);
 
+    };
+    fetchDietaryOptions();
+  }, []);
+  const [isEditing, setIsEditing] = useState(false);
+  const [dietaryOptions, setDietaryOptions] = useState<string[]>([]);
   const toggleOption = (option: string) => {
     if (selected.includes(option)) {
       onChange(selected.filter((item) => item !== option));
@@ -31,10 +34,10 @@ const DietaryRestrictionsList: React.FC<Props> = ({ selected, onChange }) => {
     <div className="space-y-2">
       <div className="flex items-center justify-between">
         <label className="text-sm font-semibold">מגבלות תזונתיות:</label>
-      <Icon
-  className="text-gray-500 hover:text-green-600 cursor-pointer"
-  onClick={() => setIsEditing(!isEditing)}
-/>
+        <Icon
+          className="text-gray-500 hover:text-green-600 cursor-pointer"
+          onClick={() => setIsEditing(!isEditing)}
+        />
       </div>
 
       {!isEditing ? (

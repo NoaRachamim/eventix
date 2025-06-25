@@ -26,7 +26,7 @@ function EditableField({
   label: string;
   value: string;
   onChange: (val: string) => void;
-  onValidate: (val: string) => void;  // חדש
+  onValidate: (val: string) => void;  
   isTextarea?: boolean;
   isSelect?: boolean;
   options?: string[];
