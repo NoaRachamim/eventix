@@ -68,13 +68,10 @@ export const eventsController = {
       language,
       mealType,
       expectedCount,
-      createdBy,
-      createdAt,
-      updatedAt
     } = req.body;
 
     // ולידציה דינמית לשדות חובה
-    if (!title || !datetime || !createdBy) {
+    if (!title || !datetime ) {
       return res.status(400).json({
         success: false,
         error: 'Missing required fields: title, datetime, or createdBy'
@@ -91,14 +88,15 @@ export const eventsController = {
 
     try {
       //שולפת את האירוע מהבודי
-      const event = req.body
+           // createdBy: req.user?.userId,
+      const event = {...req.body,  createdBy:'04fc1787-e65f-43fc-bed9-4c6902d760ba'}
+  
       //שןלחת לפעולה שכתובה בדתה
       const newEvent = await eventService.createEvent(event)
       console.log(newEvent)
       // החזירה אירוע חדש אם הפעולה מחזירה תגובה של 200 הצליח
       if (newEvent) {
         //לקחת את הuserId cookies
-        // const userId = req.userId; 
          const u:Omit<UserEvent,'id'>= {
           // userId: req.user?.userId,
           userId:'04fc1787-e65f-43fc-bed9-4c6902d760ba',
