@@ -1,30 +1,28 @@
-// קומפוננטה להצגת מד בר חוזק סיסמה לפי ערך חוזק מספרי
 import React from "react";
-import { Box, LinearProgress, Typography } from "@mui/material";
+
+/**
+ * PasswordStrengthMeter component
+ * Displays a visual indicator of password strength based on the calculated score.
+ * Helps users choose a stronger password and improves signup UX.
+ */
 
 export function PasswordStrengthMeter({ strength }: { strength: number }) {
   if (!strength) return null;
 
-  const colors = ["red", "orange", "green"];
+  const colors = ["bg-red-500", "bg-orange-400", "bg-green-500"];
   const labels = ["חלשה", "בינונית", "חזקה"];
 
+  const percentage = (strength / 3) * 100;
+
   return (
-    <Box sx={{ mt: 1 }}>
-      <LinearProgress
-        variant="determinate"
-        value={(strength / 3) * 100}
-        sx={{
-          height: 8,
-          borderRadius: 5,
-          backgroundColor: "#eee",
-          "& .MuiLinearProgress-bar": {
-            backgroundColor: colors[strength - 1] || "red",
-          },
-        }}
-      />
-      <Typography variant="caption">
-        חוזק סיסמה: {labels[strength - 1] || "חלשה"}
-      </Typography>
-    </Box>
+    <div className="mt-2">
+      <div className="w-full h-2 bg-gray-200 rounded">
+        <div
+          className={`h-2 rounded transition-all duration-300 ${colors[strength - 1] || "bg-red-500"}`}
+          style={{ width: `${percentage}%` }}
+        ></div>
+      </div>
+      <p className="text-xs mt-1 text-gray-700">חוזק סיסמה: {labels[strength - 1] || "חלשה"}</p>
+    </div>
   );
 }

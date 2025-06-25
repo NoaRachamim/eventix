@@ -1,97 +1,140 @@
 import { OAuth2Client } from 'google-auth-library';
 import { createUser, findUserByGoogleId, getUserByEmail } from '../services/users.service';
+import { saveUserDietaryRestrictions } from './dietaryRestriction.service';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { Response } from 'express'; 
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+const ACCESS_TOKEN_EXPIRES_IN = '15m';
+const REFRESH_TOKEN_EXPIRES_IN = '7d';
 
-class AuthService {
-  
- async registerGoogleUser(token: string) {
-  const ticket = await client.verifyIdToken({
-    idToken: token,
-    audience: process.env.GOOGLE_CLIENT_ID,
-  });
-
-  const payload = ticket.getPayload();
-
-  if (!payload || !payload.sub || !payload.email || !payload.name) {
-    throw new Error('Invalid Google token');
-  }
-
-  // בדיקת משתמש קיים לפי googleId
-  const existingUser = await findUserByGoogleId(payload.sub);
-
-  if (existingUser) {
-    // אם המשתמש כבר קיים, מחזירים גם טוקן JWT משלכם
-    const jwtPayload = { id: existingUser.id, email: existingUser.email };
-    const jwtToken = jwt.sign(jwtPayload, process.env.JWT_SECRET!, { expiresIn: '1h' });
-
-    return { isNewUser: false, user: existingUser, token: jwtToken };
-  }
-
-  // אם לא קיים משתמש עם אותו googleId, בדוק אם יש משתמש עם אותו אימייל
-  const existingEmailUser = await getUserByEmail(payload.email);
-  if (existingEmailUser) {
-    throw new Error('Email is already registered with another account');
-  }
-
-  // יצירת משתמש חדש
-  const newUser = await createUser({
-    name: payload.name,
-    email: payload.email,
-    googleId: payload.sub,
-    language: 'he', // או לפי ברירת מחדל
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  });
-
-  // יצירת JWT משלכם
-  const jwtPayload = { id: newUser.id, email: newUser.email };
-  const jwtToken = jwt.sign(jwtPayload, process.env.JWT_SECRET!, { expiresIn: '1h' });
-
-  return { isNewUser: true, user: newUser, token: jwtToken };
-}
-  
-
-async registerUser(payload: { username: string; email: string; password: string; language?: string }) {
-  const existingUser = await getUserByEmail(payload.email);
-  if (existingUser) {
-    throw new Error('User already exists');
-  }
-
-  const saltRounds = 10;
-  const hashedPassword = await bcrypt.hash(payload.password, saltRounds);
-
-  const userToSave = {
-    name: payload.username,
-    email: payload.email,
-    password_hash: hashedPassword,
-    language: payload.language as 'he' | 'en',
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  };
-
-  const createdUser = await createUser(userToSave);
-
-  // מחיקת הסיסמה מהאובייקט
-  const { passwordHash, ...userWithoutPassword } = createdUser;
-
-  // ✅ יצירת טוקן
-  const token = jwt.sign(
-    {
-      id: createdUser.id,
-      email: createdUser.email,
-    },
-    process.env.JWT_SECRET as string,
-    { expiresIn: '7d' }
+export function setAuthCookies(res: Response, user: { id: string, email: string }) {
+  const accessToken = jwt.sign(
+    { userId: user.id, email: user.email },
+    process.env.JWT_SECRET!,
+    { expiresIn: ACCESS_TOKEN_EXPIRES_IN }
   );
 
-  // מחזירים גם את הטוקן וגם את פרטי המשתמש
-  return {
-    token,
-    user: userWithoutPassword,
-  };
+  const refreshToken = jwt.sign(
+    { userId: user.id },
+    process.env.JWT_SECRET!,
+    { expiresIn: REFRESH_TOKEN_EXPIRES_IN }
+  );
+
+  res.cookie('accessToken', accessToken, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    maxAge: 15 * 60 * 1000,
+  });
+
+  res.cookie('refreshToken', refreshToken, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  });
+  //Saving last activity time:
+   res.cookie('lastActivity', Date.now().toString(), {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+   });
+  return accessToken
 }
+class AuthService {
+
+  async registerGoogleUser(token: string, res: Response) {
+    const ticket = await client.verifyIdToken({
+      idToken: token,
+      audience: process.env.GOOGLE_CLIENT_ID,
+    });
+
+    const payload = ticket.getPayload();
+
+    if (!payload || !payload.sub || !payload.email || !payload.name) {
+      throw new Error('Invalid Google token');
+    }
+
+    const existingUser = await findUserByGoogleId(payload.sub);
+
+    if (existingUser) {
+      const jwtPayload = { id: existingUser.id, email: existingUser.email };
+      setAuthCookies(res, jwtPayload);
+      return { isNewUser: false, user: existingUser };
+    }
+
+    const existingEmailUser = await getUserByEmail(payload.email);
+    if (existingEmailUser) {
+      throw new Error('Email is already registered with another account');
+    }
+
+    const newUser = await createUser({
+      name: payload.name,
+      email: payload.email,
+      googleId: payload.sub,
+      language: 'he',
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    });
+
+    const jwtPayload = { id: newUser.id, email: newUser.email };
+    setAuthCookies(res, jwtPayload);
+    return { isNewUser: true, user: newUser };
+  }
+ 
+  /**
+   * Registers a new user with email, password, language, and dietary restrictions.
+   * Checks if the user already exists, hashes the password, saves the user, and links dietary restrictions if provided.
+   * Sets authentication cookies and returns the access token.
+   */
+  async registerUser(
+    payload: {
+      username: string;
+      email: string;
+      password: string;
+      language?: 'he' | 'en';
+      dietaryRestrictions?: string[];
+    },
+    res: Response
+  ) {
+    // Check if user with email already exists
+    const existingUser = await getUserByEmail(payload.email);
+    if (existingUser) {
+      throw new Error('User already exists');
+    }
+
+    // Hash the user's password before saving
+    const saltRounds = 10;
+    const hashedPassword = await bcrypt.hash(payload.password, saltRounds);
+
+    // Prepare user object to store in database
+    const userToSave = {
+      name: payload.username,
+      email: payload.email,
+      password_hash: hashedPassword,
+      language: payload.language ?? 'he',
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+
+    // Save the user to the database
+    const createdUser = await createUser(userToSave);
+
+    // ✅ Save dietary restrictions, if provided
+    if (payload.dietaryRestrictions && payload.dietaryRestrictions.length > 0) {
+      await saveUserDietaryRestrictions(createdUser.id, payload.dietaryRestrictions);
+    }
+
+    // Set auth cookies and return access token
+    const accessToken = setAuthCookies(res, {
+      id: createdUser.id,
+      email: createdUser.email,
+    });
+
+    return { success: true, accessToken };
+  }
+
 
 }
 

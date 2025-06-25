@@ -29,6 +29,17 @@ export async function getUserByEmail(email: string): Promise<User | null> {
 
   return data ? mapKeys<User>(data, toCamel) : null;
 }
+// Get basic authenticated user info (id, name, email) by token payload
+ // @param id - The ID of the user extracted from the token
+ // @returns Basic user info object or null if not found
+ //
+ export async function getAuthenticatedUserInfo(id: string):
+   Promise<Pick<User, 'id' | 'name' | 'email'> | null> {
+   const user = await getUserById(id);
+   if (!user) return null;
+   const { id: userId, name, email } = user;
+   return { id: userId, name, email };
+}
 
 export async function createUser(user: Omit<User, 'id'>): Promise<User> {
   const snakeUser = mapKeys(user, toSnake);
@@ -42,4 +53,27 @@ export async function createUser(user: Omit<User, 'id'>): Promise<User> {
   if (!data) throw new Error('Failed to create user');
 
   return mapKeys<User>(data, toCamel);
+}
+export async function getUserById(id: string): Promise<User | null> {
+  try {
+    const { data, error } = await supabase
+      .from(tableName)
+      .select('*')
+      .eq('id', id)
+      .single();
+
+    if (error) {
+      if (error.code === 'PGRST116') {
+        console.warn(`[getUserById] ⚠️ No user found with ID: ${id}`);
+        return null;
+      }
+      console.error(`[getUserById] ❌ DB error:`, error);
+      throw new Error('Failed to fetch user by ID');
+    }
+
+    return data ? mapKeys<User>(data, toCamel) : null;
+  } catch (error: any) {
+    console.error('[getUserById] ❌ Unexpected error:', error.message || error);
+    throw error;
+  }
 }

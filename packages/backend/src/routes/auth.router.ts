@@ -1,22 +1,16 @@
-// import { Router } from 'express';
-// import authController from '../controllers/auth.controller';
-
-// const router = Router();
-
-// router.post('/google/register', authController.googleRegister);
-
-// export default router;
 import { Router } from 'express';
-import authController from '../controllers/auth.controller';
+import { AuthController } from '../controllers/auth.controller';
+import { authMiddleware } from '../middlewares/authMiddleware';
 
 
 
 
 const router = Router();
 
-router.post('/google/register', authController.googleRegister);
-router.post('/google/check', authController.checkIfUserExists);
+router.post('/google/register', AuthController.googleRegister);
+router.post('/google/check', AuthController.checkIfUserExists);
 // הוספת הרישום הרגילה
-router.post('/register', authController.register);
+router.post('/register', AuthController.register);
+router.get('/auth/user', authMiddleware, AuthController.getAuthenticatedUser);
 
 export default router;

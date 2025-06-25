@@ -21,7 +21,7 @@ function App() {
           <Route path="/" element={<EventsList />} />
           <Route path="/event/:id" element={<EventDetails />} />
            <Route path="/signup" element={<SignupForm />} />
-       <Route path="*" element={<div>404 Not Found</div>} />
+          <Route path="*" element={<div>404 Not Found</div>} />
           {/* הוספת שגיאה עבור ID שלא קיים */}
           <Route path="*" element={<div>404 Not Found</div>} />
         </Routes>

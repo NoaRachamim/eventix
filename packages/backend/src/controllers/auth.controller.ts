@@ -1,47 +1,66 @@
 import { Request, Response } from 'express';
 import authService from '../services/auth.service';
-import { getUserByEmail } from '../services/users.service'; // ודא שהנתיב הזה נכון לפי הפרויקט שלך
+import { getAuthenticatedUserInfo } from '../services/users.service'; // פונקציה לקבלת מידע על המשתמש המחובר
+// 🆕  מוסיף גם getUserById
+import { getUserByEmail, getUserById } from '../services/users.service';
 
-class AuthController {
-  async googleRegister(req: Request, res: Response) {
+export const AuthController = {
+  /* ---------- Google OAuth ---------- */
+  googleRegister: async (req: Request, res: Response) =>{
     try {
-      console.log("🔵 googleRegister called with body:", req.body);
+      console.log('🔵 googleRegister called with body:', req.body);
       const { token } = req.body;
-
       if (!token) return res.status(400).json({ message: 'Missing Google token' });
 
-      const result = await authService.registerGoogleUser(token);
-
+      const result = await authService.registerGoogleUser(token, res);
       return res.status(200).json(result);
     } catch (error: any) {
       console.error('Google register error:', error);
       res.status(500).json({ message: error.message || 'Something went wrong' });
     }
-  }
+  },
 
-  async register(req: Request, res: Response) {
+  
+  /* ---------- Classic register ---------- */
+  /**
+   * Handles user registration (classic signup)
+   * Receives username, email, password, language, and dietary restrictions from the request body.
+   * Validates required fields, calls the authService to register the user, and returns the result.
+   * On error, returns a 500 status with the error message.
+   */
+  register: async (req: Request, res: Response) => {
     try {
-      const { username, email, password, language } = req.body;
+      const {
+        username,
+        email,
+        password,
+        language,
+        dietaryRestrictions, // ✅ NEW: Optional array of selected dietary restriction names
+      } = req.body;
+
+      // Ensure required fields are present
       if (!username || !email || !password) {
         return res.status(400).json({ message: 'Missing required fields' });
       }
 
-      const result = await authService.registerUser({ username, email, password, language });
+      const result = await authService.registerUser(
+        { username, email, password, language, dietaryRestrictions }, // ✅ pass all to service
+        res
+      );
 
       return res.status(201).json(result);
     } catch (error: any) {
       console.error('Registration error:', error);
       res.status(500).json({ message: error.message || 'Something went wrong' });
     }
-  }
+  },
 
-  // 💡 פונקציה לבדוק אם המשתמש קיים לפי אימייל (לשלב בתהליך של התחברות עם גוגל)
-  async checkIfUserExists(req: Request, res: Response) {
+
+  /* ---------- Check if user exists by email ---------- */
+  checkIfUserExists: async (req: Request, res: Response) =>{
     try {
       const { email } = req.body;
-      if (!email) {
-        return res.status(400).json({ message: 'Email is required' });
-      }
+      if (!email) return res.status(400).json({ message: 'Email is required' });
 
       const user = await getUserByEmail(email);
       return res.status(200).json({ exists: !!user });
@@ -49,7 +68,22 @@ class AuthController {
       console.error('User existence check error:', error);
       return res.status(500).json({ message: error.message || 'Something went wrong' });
     }
+  },
+
+  /* ---------- 🆕  GET /auth/user ---------- */
+  getAuthenticatedUser: async (req: Request & { user?: { userId: string, email?: string } }, res: Response) => {
+    if (!req.user?.userId) {
+      return res.status(401).json({ success: false, message: 'Unauthorized' });
+    }
+    try {
+      const user = await getAuthenticatedUserInfo(req.user.userId);
+      if (!user) {
+        return res.status(404).json({ success: false, message: 'User not found' });
+      }
+      return res.status(200).json({ success: true, user });
+    } catch (error: any) {
+      console.error('[GET /auth/user] :x: Error fetching authenticated user:', error.message || error);
+      return res.status(500).json({ success: false, message: 'Internal server error' });
+    }
   }
 }
-
-export default new AuthController();

@@ -23,7 +23,7 @@ export const columnMappings = {
     toSnake: {
       googleId: 'google_id',
       email: 'email',
-      username: 'name',
+      name: 'name',
       passwordHash: 'password_hash',
       createdAt: 'created_at',
       updatedAt: 'updated_at',
@@ -33,14 +33,24 @@ export const columnMappings = {
     toCamel: {
       google_id: 'googleId',
       email: 'email',
-      name: 'username',
+      name: 'name',
       password_hash: 'passwordHash',
       created_at: 'createdAt',
       updated_at: 'updatedAt',
       language: 'language',
       
     }as const,
-  }
+  },
+  userDietaryRestriction: {
+  toSnake: {
+    userId: 'user_id',
+    dietaryRestrictionId: 'dietary_restriction_id',
+  },
+  toCamel: {
+    user_id: 'userId',
+    dietary_restriction_id: 'dietaryRestrictionId',
+  },
+},
 
     // ... אפשר להוסיף טבלאות נוספות כאן
   };

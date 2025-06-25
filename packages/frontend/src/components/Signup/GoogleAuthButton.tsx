@@ -1,3 +1,8 @@
+/**
+ * GoogleAuthButton component
+ * Renders a button for Google authentication/signup.
+ * Handles the Google OAuth flow and provides feedback to the user.
+ */
 // כפתור התחברות עם גוגל שמבצע קריאה לשרת עם טוקן התחברות
 import React from "react";
 import { useNavigate } from "react-router-dom";
@@ -26,7 +31,7 @@ export function GoogleAuthButton() {
         const result = await response.json();
 
         if (result.isNewUser) {
-          localStorage.setItem("authToken", result.token);
+          
           localStorage.setItem("currentUser", JSON.stringify(result.user));
           navigate("/");
         } else {
