@@ -1,0 +1,22 @@
+{
+  "title": "איבנטיקס",
+  "not_found": "404 - הדף לא נמצא",
+  "Events": {
+    "title": "כל האירועים"
+  },
+  "Login": {
+    "email": "מייל"
+  },
+  "MenuDisplay": {
+    "loading": "טוען תפריט...",
+    "title": "תפריט לאירוע",
+    "no_items": "אין קטגוריות או מנות להצגה.",
+    "tags": "תגיות",
+    "none": "אין",
+    "assigned_to": "מוקצה ל:",
+    "not_assigned": "לא הוקצה",
+    "notes": "הערות:",
+    "unassign": "הסר שיוך",
+    "assign_to_user": "שייך משתמש"
+  }
+}

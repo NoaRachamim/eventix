@@ -1,16 +1,28 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import EventsList from './components/EventsList';
 import EventDetails from './components/EventDetails';
 import MenuDisplay from './components/MenuDisplay';
+import LanguageSwitcher from './components/LanguageSwitcher';
+import { useTranslation  } from 'react-i18next';
 import './App.css';
+import i18n from './i18n/i18n';
 
 function App() {
+  const { t }: { t: (key: string) => string } = useTranslation();
+  
+  useEffect(() => {
+    const dir = i18n.language === 'he' ? 'rtl' : 'ltr';
+    document.documentElement.dir = dir;
+  }, [i18n.language]);
+
   return (
     <Router>
       <div className="App -100">
         <header className="App-header">
-          <h1>Eventix</h1>
+          <h1>{t('title')}</h1>
+
+          <LanguageSwitcher />
         </header>
         <MenuDisplay />
         <Routes>
