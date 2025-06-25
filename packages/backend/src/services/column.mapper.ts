@@ -25,6 +25,23 @@ export const columnMappings = {
       toCamel: {
         // ...
       } as const,
+    },
+    user_events:{
+ toSnake: {
+        id: 'id',
+        userId: 'user_id',
+        eventId: 'event_id',
+        role: 'role',
+        joinedAt: 'joined_at',
+      } as const,
+      toCamel: {
+        id: 'id',
+        user_id: 'userId',
+        event_id: 'eventId',
+        role: 'role',
+        joined_at: 'joinedAt',
+       
+      } as const,
     }
     // ... אפשר להוסיף טבלאות נוספות כאן
   };
