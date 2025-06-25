@@ -14,10 +14,13 @@
     "install:all": "npm install && npm install --workspace=packages/backend && npm install --workspace=packages/frontend && npm install --workspace=packages/shared"
   },
   "devDependencies": {
+    "@types/jsonwebtoken": "^9.0.10",
     "concurrently": "^8.2.2"
   },
   "dependencies": {
     "js-cookie": "^3.0.5",
-    "react-router-dom": "^7.6.2"
+    "react-router-dom": "^7.6.2",
+    "uuid": "^11.1.0",
+    "uuidv7": "^1.0.2"
   }
 }
