@@ -1,28 +1,36 @@
-import React, { useState, useEffect } from 'react';
-import { Event } from '@eventix/shared';
-import { apiService } from './services/api';
-import EventCard from './components/EventCard';
+import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import EventsList from './components/EventsList';
+import EventDetails from './components/EventDetails';
+import LanguageSwitcher from './components/LanguageSwitcher';
+import { useTranslation  } from 'react-i18next';
 import './App.css';
-import { ok } from 'assert';
-import { BrowserRouter , Routes, Route, Navigate } from "react-router-dom";
+import i18n from './i18n/i18n';
 import Login from './components/Login';
-import ProfilePage from './components/Proffile';
-import  EventComponent  from './components/Event';
+
 function App() {
- return (
-    <>
-  <BrowserRouter>
-     <Routes >
-      <Route path="/" element={<Login />} />
-      <Route path="/events" element={<EventComponent />} />
-      <Route path="/events/:id" element={<EventComponent />} />
-      <Route path="/profile" element={<ProfilePage />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
-      <Route path="/event/:id" element={<EventComponent />} />
-      <Route path="/event" element={<EventComponent />} />
-     </Routes>
-  </BrowserRouter>
-     </>
+  const { t }: { t: (key: string) => string } = useTranslation();
+  
+  useEffect(() => {
+    const dir = i18n.language === 'he' ? 'rtl' : 'ltr';
+    document.documentElement.dir = dir;
+  }, [i18n.language]);
+
+  return (
+    <Router>
+      <div className="App">
+        <header className="App-header">
+          <h1>{t('title')}</h1>
+
+          <LanguageSwitcher />
+        </header>
+        <Routes>
+          <Route path="/" element={<Login />} />
+          <Route path="/event/:id" element={<EventDetails />} />
+          <Route path="*" element={<div>404 Not Found</div>} />
+        </Routes>
+      </div>
+    </Router>
   );
 };
 

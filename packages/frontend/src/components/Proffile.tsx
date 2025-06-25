@@ -4,7 +4,7 @@ import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Pencil, Save, X } from "lucide-react";
 import { FaCamera } from "react-icons/fa";
-import DietaryRestrictionsList from "./DietaryRestrictionsList";
+// import DietaryRestrictionsList from "./DietaryRestrictionsList";
 import { useNavigate } from "react-router-dom";
 import { FcGoogle } from 'react-icons/fc';
 import { FaLock } from 'react-icons/fa';
@@ -262,10 +262,10 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
           error={emailError}
         />
 
-        <DietaryRestrictionsList
+        {/* <DietaryRestrictionsList
           selected={dietaryRestrictions}
           onChange={setDietaryRestrictions}
-        />
+        /> */}
 
         <EditableField
           label="Preferred Language"

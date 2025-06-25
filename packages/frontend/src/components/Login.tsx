@@ -4,9 +4,9 @@ import { toast, ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { FaEnvelope, FaLock } from "react-icons/fa";
 import styles from "../css/Login.module.css";
-import { apiService } from "../services/api";
 import LoginPage from "./LoginPage";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { loginUser } from "../services/usersService";
 
 const UserIcon = FaEnvelope as React.FC;
 const UserIcon2 = FaLock as React.FC;
@@ -24,17 +24,17 @@ function Login() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const loginData = await apiService.login(email, password);
-      if (loginData.success) {
-        const protectedData = await apiService.getProtectedData();
+      const loginData = await loginUser(email, password);
+      if (loginData) {
+        // const protectedData = await apiService.getProtectedData();
 
-        if (!protectedData || !protectedData.message) {
-          throw new Error("Protected data not found");
-        }
+        // if (!protectedData || !protectedData.message) {
+        //   throw new Error("Protected data not found");
+        // }
         toast.success("Login successful!");
         setTimeout(() => navigate("/events"), 1000);
       } else {
-        toast.error(loginData.error || "Login failed");
+        toast.error("Login failed");
       }
     } catch (error) {
       console.error("Login error:", error);
