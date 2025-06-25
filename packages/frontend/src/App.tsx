@@ -25,6 +25,7 @@ function App() {
           <LanguageSwitcher />
         </header>
         
+        {/* להעביר לטופס הרשמה או התחברות של אביטל */}
         {/* הוספתי כפתור להרשמה דרך גוגל */}
         <LoginPage />
 

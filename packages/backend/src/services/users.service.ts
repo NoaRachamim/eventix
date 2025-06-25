@@ -104,11 +104,11 @@ export async function getUserById(id: string): Promise<User | null> {
  * @returns Basic user info object or null if not found
  */
 export async function getAuthenticatedUserInfo(id: string):
-   Promise<Pick<User, 'id' | 'name' | 'email'> | null> {
+   Promise<Pick<User, 'id' | 'name' | 'email' | 'role'> | null> {
    const user = await getUserById(id);
    if (!user) return null;
-   const { id: userId, name, email } = user;
-   return { id: userId, name, email };
+   const { id: userId, name, email, role } = user;
+   return { id: userId, name, email, role };
 }
 
 /**

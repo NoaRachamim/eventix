@@ -1,3 +1,4 @@
+import { UserRole } from "@eventix/shared";
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 
@@ -5,6 +6,7 @@ import jwt from "jsonwebtoken";
 interface JwtPayload {
     userId: string;
     email?: string;
+    role?: UserRole;
 }
 
 //Sets the maximum time without activity: 30 minutes.

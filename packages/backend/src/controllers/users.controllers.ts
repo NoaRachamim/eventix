@@ -1,9 +1,10 @@
 import { Request, Response } from 'express';
 import { getAuthenticatedUserInfo, getUserByEmail, verifyGoogleToken } from '../services/users.service';
+import { UserRole } from '@eventix/shared';
 
 export const usersController = {
     // Authenticated user info (GET /auth/user)
-    getAuthenticatedUser: async (req: Request & { user?: { userId: string, email?: string } }, res: Response) => {
+    getAuthenticatedUser: async (req: Request & { user?: { userId: string,name?:string, email?: string, role?:UserRole } }, res: Response) => {
         if (!req.user?.userId) {
             return res.status(401).json({ success: false, message: 'Unauthorized' });
         }

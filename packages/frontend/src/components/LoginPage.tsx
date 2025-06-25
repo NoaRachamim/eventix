@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { fetchAuthenticatedUser, verifyGoogleToken } from '../services/usersService';
 
 //A TypeScript block that allows you to declare global variables or objects that are not automatically recognized by TypeScript.
 declare global {
@@ -16,44 +17,28 @@ const LoginPage: React.FC = () => {
 
     // This is the function that will be automatically called by the Google library
     // after the user successfully logs in with Google and authorizes access to the app.
-    const handleCredentialResponse = (response: any) => {
-        // Sending the ID Token to the Backend for verification.
-        fetch(`${process.env.REACT_APP_API_URL}/users/verifyGoogleToken`, {
-            method: 'POST',
-            // Indicates that the request body is sent in JSON format
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            //response.credential is the ID Token we received from Google
-            body: JSON.stringify({ token: response.credential }),
-            // Important! To enable sending and receiving cookies
-            credentials: "include"
-        }).then(res => {
-            if (res.status === 404) {
-                //  User does not exist - redirect to registration screen
+    const handleCredentialResponse =async (response: any) => {
+        try {
+            // Sending the ID Token to the Backend for verification.
+            const data = await verifyGoogleToken(response.credential);
+
+            //Check if a user does not exist in the system
+            if (!data.success) {
                 alert("User does not exist. Proceeding to registration...");
-                //Transfer to the Google registration that Abigail created
-                //navigate('/register');
+                //Transfer to the Google registration that Avigail created
+                // navigate('/register');
                 return;
             }
-            // Handling HTTP errors
-            if (!res.ok) {
-                throw new Error(`HTTP error! status: ${res.status}`);
-            }
-            return res.json();
-        }).then(data => {
-            if (data.success) {
-                console.log('✅ Login succeeded');
-                alert('✅ Registration successful! You are being redirected to your events page');
-                //Take the user to their event page
-                //navigate('/');
-            }
-            else {
-                console.warn('❌ Login failed (server said success = false):', data);
-            }
-        }).catch(error => {
+
+            console.log('✅ Login succeeded');
+            alert('✅ Registration successful! You are being redirected to your events page');
+            //Take the user to their event page
+            // navigate('/');
+
+        } catch (error: any) {
             console.error('🚨 Error sending token to backend:', error);
-        });
+            alert('🚨 Error verifying Google token: ' + (error.message || 'Unknown error'));
+        }
     };
 
     // useEffect to initialize the Google library and display the button when the component loads.
@@ -109,18 +94,17 @@ const LoginPage: React.FC = () => {
             <div>
                 <b>
                     <button onClick={() =>
-                        fetch(`${process.env.REACT_APP_API_URL}/users/auth/user`, {
-                            method: 'GET',
-                            credentials: 'include'
-                        }).then(async res => {
-                            alert("Go to the console and see the logged in user details.")
-                            const data = await res.json();
-                            console.log(data);
-                        })
+                        fetchAuthenticatedUser()
+                            .then(user => {
+                                console.log('Logged-in user:', user);
+                            })
+                            .catch(err => {
+                                console.error(err);
+                            })
                     }>Printed example of logged in user details to console</button>
                 </b>
             </div>
-        </div>
+        </div >
     );
 };
 
