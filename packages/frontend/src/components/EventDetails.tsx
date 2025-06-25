@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import eventsService from '../services/eventsService';
+import { fetchEventDetails } from '../services/eventsService';
 import { Event } from '@eventix/shared';
 import EventCard from './EventCard';
 
@@ -18,7 +18,7 @@ const EventDetails = () => {
       try {
         setLoading(true);
         setError(null);
-        const data = await eventsService.getEventById(id);
+        const data = await fetchEventDetails(id);
         setSelectedEvent(data);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'שגיאה בטעינת פרטי האירוע');

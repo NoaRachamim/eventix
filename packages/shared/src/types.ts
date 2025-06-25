@@ -85,10 +85,6 @@ export interface MenuItem {
   createdAt: Date;
   updatedAt: Date;
 }
-interface JwtPayload {
-  userId: string;
-  email?: string;
-}
 
 // Share Link Types
 export interface ShareLink {
@@ -142,18 +138,6 @@ export interface EventResponse extends BaseResponse {
   data: Event;
 }
 
-
 export interface EventsResponse extends BaseResponse {
-  success: boolean;
   data: Event[];
-  totalItems?: number;     // סך כל האירועים במערכת
-  totalPages?: number;     // כמה עמודים יש בסה"כ
-  currentPage?: number;    // העמוד הנוכחי
-  error?: string;
-}
-export interface UserEventResponse extends BaseResponse {
-  data: UserEvent;
-}
-export interface UserEventsResponse extends BaseResponse {
-  data: UserEvent[];
 }

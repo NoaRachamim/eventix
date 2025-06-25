@@ -47,7 +47,9 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick }) => {
       }}
     >
       <h3 style={{ margin: '0 0 8px 0', color: '#333' }}>{event.title}</h3>
-
+      {event.description && (
+        <p style={{ margin: '4px 0', color: '#666' }}>{event.description}</p>
+      )}
       <p style={{ margin: '4px 0', color: '#666' }}>
         <strong>When:</strong> {formatDate(event.datetime)}
       </p>
@@ -55,15 +57,14 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick }) => {
         <strong>Where:</strong> {event.location}
       </p>
       <p style={{ margin: '4px 0', color: '#666' }}>
-        <strong>Expected Guests:</strong> {event.expectedCount}
-      </p> 
+        <strong>Meal Type:</strong> {event.mealType}
+      </p>
       <p style={{ margin: '4px 0', color: '#666' }}>
-        <strong>Role:</strong> participant
+        <strong>Expected Guests:</strong> {event.expectedCount}
       </p>
       <p style={{ margin: '4px 0', fontSize: '12px', color: '#999' }}>
         ID: {event.id}
       </p>
-       
     </div>
   );
 };

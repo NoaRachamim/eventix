@@ -6,26 +6,18 @@ import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <Router>
+    <Router>
+      <div className="App">
         <header className="App-header">
-          <h1 style={{ fontSize: '48px', margin: 0 }}>Eventix</h1>
-          <div style={{ fontSize: '14px', opacity: 0.8 }}>
-            {/* סטטוס בריאות יועבר מהקומפוננטה הפנימית */}
-          </div>
+          <h1>Eventix</h1>
         </header>
-
-
-
-        <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
-          <Routes>
-            <Route path="/" element={<EventsList />} />
-            <Route path="/event/:id" element={<EventDetails />} />
-            <Route path="*" element={<div>404 Not Found</div>} />
-          </Routes>
-        </main>
-      </Router>
-    </div>
+        <Routes>
+          <Route path="/" element={<EventsList />} />
+          <Route path="/event/:id" element={<EventDetails />} />
+          <Route path="*" element={<div>404 Not Found</div>} />
+        </Routes>
+      </div>
+    </Router>
   );
 }
 
