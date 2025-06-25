@@ -1,9 +1,9 @@
+import { Event } from '@eventix/shared/src/types';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { fetchEvents } from '../services/eventsService';
-import { Event } from '@eventix/shared';
-import EventCard from './EventCard';
 import { checkHealth } from '../services/apiServices';
+import { fetchEvents } from '../services/eventsService';
+import EventCard from './EventCard';
 
 const EventsList = () => {
   const [events, setEvents] = useState<Event[]>([]);

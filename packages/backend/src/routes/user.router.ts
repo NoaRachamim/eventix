@@ -1,8 +1,9 @@
 import { Router } from 'express';
-import { usersController } from '../controllers/user.controller';
+import { userController } from '../controllers/user.controller';
+import { authMiddleware } from '../middlewares/authMiddleware';
 
 const router = Router();
 
-router.post('/link-google', usersController.linkGoogleAccount);
+router.post('/link-google',  userController);
 
 export default router;

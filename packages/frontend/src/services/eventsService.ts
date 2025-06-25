@@ -1,5 +1,4 @@
-import { Event } from '@eventix/shared';
-import { apiService } from './apiServices';
+import { Event } from '@eventix/shared/src/types';
 import { getRequest } from './apiServices';
 
 interface EventsResponse {

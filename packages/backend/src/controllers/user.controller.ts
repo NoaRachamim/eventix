@@ -1,28 +1,48 @@
 import { Request, Response } from 'express';
-import { userService } from '../services/user.service';
+import { OAuth2Client } from 'google-auth-library';
+import { JwtPayload } from '../middlewares/authMiddleware';
+import { linkGoogleAccount } from '../services/user.service';
 
-declare module 'express' {
-    export interface Request {
-      user?: {
-        id: string;
-        email?: string;
-        // תוסיפי פה עוד שדות אם את צריכה
-      };
-    }
-}
-export const usersController = {
-  linkGoogleAccount: async (req: Request, res: Response) => {
-    try {
-      const idToken = req.body.idToken;
-      const userId = req.user?.id; // תלוי איך את שומרת את המשתמש מה־JWT
-      if (!userId) {
-        return res.status(401).json({ message: 'Unauthorized' });
-      }
-      const result = await userService.linkGoogleAccount(userId, idToken);
+const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+export const userController = async (
+  req: Request & { user?: JwtPayload },
+  res: Response
+) => {
+  console.log('📥 נכנסה בקשה ל-link-google');
+  console.log('🔑 req.body:', req.body); // הדפסת גוף הבקשה
+  console.log('🍪 req.cookies:', req.cookies); // עוגיות
+  console.log('👤 req.user:', req.user); // מה middleware שם ב־req.user
+// export const userController = async (req: Request, res: Response) => {
+  const { idToken } = req.body;
 
-      res.json({ success: true, message: 'Google account linked successfully', data: result });
-    } catch (error: any) {
-      res.status(400).json({ success: false, message: error.message });
+  try {
+    console.log('📥 נכנסה בקשה ל-link-google');
+    console.log('🔑 idToken:', idToken);
+    console.log('👤 decoded user:', req.user);
+
+    const ticket = await client.verifyIdToken({
+      idToken,
+      audience: process.env.GOOGLE_CLIENT_ID,
+    });
+    const payload = ticket.getPayload();
+
+    const googleId = payload?.sub;
+    const email = payload?.email;
+
+    if (!googleId || !email) {
+      return res.status(400).json({ message: 'Invalid Google token' });
     }
-  },
+
+    const userId = req.user?.userId;
+    if (!userId) {
+      return res.status(401).json({ message: 'User not authenticated' });
+    }
+    await linkGoogleAccount(userId, googleId, email);
+
+    res.status(200).json({ message: 'Google account linked successfully' });
+  }
+  catch (error) {
+    console.error('Google linking error:', error);
+    res.status(500).json({ message: 'Failed to link Google account' });
+  }
 };

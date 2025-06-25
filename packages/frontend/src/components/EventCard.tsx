@@ -1,5 +1,5 @@
+import { Event } from '@eventix/shared/src/types';
 import React from 'react';
-import { Event } from '@eventix/shared';
 
 interface EventCardProps {
   event: Event;

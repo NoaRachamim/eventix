@@ -1,7 +1,6 @@
 // src/components/ForButton.tsx
 
-import React from 'react';
-import LinkGoogleButton from '../components/LinkGoogleButton';
+import LinkGoogleButton from '../components/LinkGoogleAccount';
 
 export default function ForButton() {
   return (
