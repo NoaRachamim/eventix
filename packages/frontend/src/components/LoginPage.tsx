@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-//import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 //A TypeScript block that allows you to declare global variables or objects that are not automatically recognized by TypeScript.
 declare global {
@@ -12,7 +12,7 @@ declare global {
 }
 
 const LoginPage: React.FC = () => {
-    //const navigate = useNavigate();
+    const navigate = useNavigate();
 
     // This is the function that will be automatically called by the Google library
     // after the user successfully logs in with Google and authorizes access to the app.
@@ -29,6 +29,13 @@ const LoginPage: React.FC = () => {
             // Important! To enable sending and receiving cookies
             credentials: "include"
         }).then(res => {
+            if (res.status === 404) {
+                //  User does not exist - redirect to registration screen
+                alert("User does not exist. Proceeding to registration...");
+                //Transfer to the Google registration that Abigail created
+                //navigate('/register');
+                return;
+            }
             // Handling HTTP errors
             if (!res.ok) {
                 throw new Error(`HTTP error! status: ${res.status}`);
@@ -37,7 +44,9 @@ const LoginPage: React.FC = () => {
         }).then(data => {
             if (data.success) {
                 console.log('✅ Login succeeded');
-                //navigate('/'); 
+                alert('✅ Registration successful! You are being redirected to your events page');
+                //Take the user to their event page
+                //navigate('/');
             }
             else {
                 console.warn('❌ Login failed (server said success = false):', data);
@@ -94,17 +103,22 @@ const LoginPage: React.FC = () => {
             <h2>Sign in to continue</h2>
             {/* This is the HTML placeholder where Google's JS will draw the button  */}
             <div id="google-signin-button"></div>
+
+            {/* delete */}
+            {/* Example of calling the endpoint for logged-in user details */}
             <div>
-                <button onClick={() =>
-                    fetch(`${process.env.REACT_APP_API_URL}/users/auth/user`, {
-                        method: 'GET',
-                        credentials: 'include'
-                    }).then(async res => {
-                        alert("Go to the console and see the logged in user details.")
-                        const data = await res.json();
-                        console.log(data);
-                    })
-                }>דוגמא מודפסת לקונסול של פרטי משתמש מחובר</button>
+                <b>
+                    <button onClick={() =>
+                        fetch(`${process.env.REACT_APP_API_URL}/users/auth/user`, {
+                            method: 'GET',
+                            credentials: 'include'
+                        }).then(async res => {
+                            alert("Go to the console and see the logged in user details.")
+                            const data = await res.json();
+                            console.log(data);
+                        })
+                    }>Printed example of logged in user details to console</button>
+                </b>
             </div>
         </div>
     );
