@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { getAllEvents, getEventById } from '../services/events.service';
+import { getAllEvents, getEventById, handleJoinEvent } from '../services/events.service';
 import { EventsResponse, EventResponse } from '@eventix/shared';
 
 export const eventsController = {
@@ -25,4 +25,22 @@ export const eventsController = {
       res.status(500).json({ success: false, error: error.message });
     }
   },
+  //שלי
+ joinEvent: async(req: Request, res: Response) =>{
+  try {
+    const { userId, token } = req.body;
+
+    if (!userId || !token) {
+      return res.status(400).json({ success: false, error: 'Missing token or user' });
+    }
+
+    const result = await handleJoinEvent(userId, token);
+    return res.status(result.status).json(result.body);
+
+  } catch (err) {
+    console.error('Join error:', err);
+    return res.status(500).json({ success: false, error: 'Internal server error' });
+  }
+}
+
 };

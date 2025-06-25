@@ -43,6 +43,8 @@ function EventsList() {
         navigate(`/event/${event.id}`);
     };
 
+
+
     return (
         <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
             <div style={{
@@ -112,6 +114,10 @@ function EventsList() {
                     No events found
                 </div>
             )}
+            <button onClick={() => navigate('/my')}>
+                עבור למסך ההצטרפות לארוחה
+            </button>
+
         </main>
     );
 }

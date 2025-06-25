@@ -5,5 +5,5 @@ const router = Router();
 
 router.get('/', eventsController.getAllEvents);
 router.get('/:id', eventsController.getEventById);
-
+router.post('/JoiningTheEvent', eventsController.joinEvent);
 export default router;
