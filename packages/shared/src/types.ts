@@ -11,7 +11,10 @@ export interface User {
   dietaryRestrictions: DietaryRestriction[];
   createdAt: Date;
   updatedAt: Date;
+  role: UserRole;
 }
+
+export type UserRole = 'administrator' | 'user';
 
 export interface DietaryRestriction {
   id: string;
@@ -42,11 +45,11 @@ export interface UserEvent {
   id: string;
   userId: string;
   eventId: string;
-  role: UserRole;
+  role: UserEventRole;
   joinedAt: Date;
 }
 
-export type UserRole = 'admin' | 'participant';
+export type UserEventRole = 'admin' | 'participant';
 
 // Menu and Dish Types
 export interface MenuAction {
@@ -106,7 +109,7 @@ export interface EventWithDetails {
   participants: UserEvent[];
   menu: MenuItem[];
   shareLink?: ShareLink;
-  userRole?: UserRole; // Current user's role in this event
+  UserEventRole?: UserEventRole; // Current user's role in this event
 }
 
 // Join/Share Flow Types
