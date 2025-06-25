@@ -10,8 +10,6 @@ export const apiService: AxiosInstance = axios.create({
   },
 });
 
-
-
 apiService.interceptors.request.use(
   (config) => {
     const token = Cookies.get('token'); // לקרוא מה-cookie
