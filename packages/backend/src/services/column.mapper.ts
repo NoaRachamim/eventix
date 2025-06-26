@@ -28,6 +28,7 @@ export const columnMappings = {
       createdAt: 'created_at',
       updatedAt: 'updated_at',
       language: 'language',
+      
     
     }as const,
     toCamel: {
@@ -61,4 +62,7 @@ export const columnMappings = {
       Object.entries(obj).map(([k, v]) => [map[k] || k, v])
     ) as T;
   }
-  
+
+
+
+
