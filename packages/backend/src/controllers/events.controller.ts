@@ -88,7 +88,7 @@ export const eventsController = {
 
     try {
       //שולפת את האירוע מהבודי
-           // createdBy: req.user?.userId,
+           // createdBy req.user?.userId,
       const event = {...req.body,  createdBy:'04fc1787-e65f-43fc-bed9-4c6902d760ba'}
   
       //שןלחת לפעולה שכתובה בדתה
