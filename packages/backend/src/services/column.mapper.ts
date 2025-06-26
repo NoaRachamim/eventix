@@ -21,11 +21,13 @@ export const columnMappings = {
   },
   users: {
     toSnake: {
+      googleId: 'google_id',
       passwordHash: 'password_hash',
       createdAt: 'created_at',
       updatedAt: 'updated_at',
     } as const,
     toCamel: {
+      google_id: 'googleId',
       password_hash: 'passwordHash',
       created_at: 'createdAt',
       updated_at: 'updatedAt',

@@ -1,7 +1,6 @@
 import dotenv from 'dotenv';
+import path from 'path';
 import cookieParser from 'cookie-parser';
-
-
 // Load environment variables
 dotenv.config();
 
@@ -9,10 +8,9 @@ import express from 'express';
 import cors from 'cors';
 import healthRoutes from './routes/health';
 import eventsRoutes from './routes/events.router';
-import tokenRoutes from './routes/token.routes';
+import usersRoutes from './routes/users.router';
 import authRoutes from './routes/auth.router';
-import dietaryRestrictionRoutes from "./routes/dietaryRestriction.routes";
-import userRoutes from "./routes/user.router";
+import dietaryRestrictionRoutes from './routes/dietaryRestriction.routes';
 const app = express();
 const PORT = process.env.PORT || 3000;
 const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
@@ -29,10 +27,9 @@ app.use(cookieParser());
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
 app.use('/api/auth', authRoutes); 
-app.use('/api/users', userRoutes);
+app.use('/api/users', usersRoutes);
 console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
 
-app.use('/api', tokenRoutes);
 
 app.use("/api/dietary-restrictions", dietaryRestrictionRoutes);
 
