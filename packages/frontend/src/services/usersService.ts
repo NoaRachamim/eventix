@@ -42,16 +42,16 @@ export const loginUser = async (email: string, password: string): Promise<boolea
 
 
 
-export const getMyProfile = async (): Promise<UserProfile> => {
-  const response = await getRequest<UserResponse>('users/me');
-  console.log('Response from /users/me:', response);
+// export const getMyProfile = async (): Promise<UserProfile> => {
+//   const response = await getRequest<UserResponse>('users/me');
+//   console.log('Response from /users/me:', response);
 
-  if (response.success && response.user) {
-    return response.user;
-  } else {
-    throw new Error(response.error || response.message || 'Failed to fetch user profile');
-  }
-};
+//   if (response.success && response.user) {
+//     // return response.user;
+//   } else {
+//     throw new Error(response.error || response.message || 'Failed to fetch user profile');
+//   }
+// };
 
 export const fetchAuthenticatedUser = async (): Promise<User> => {
   const response = await getRequest<UserResponse>('users/auth/user');

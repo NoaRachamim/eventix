@@ -10,7 +10,7 @@ import { FaLock } from 'react-icons/fa';
 import { FaTrash } from 'react-icons/fa';
 import { FiLogOut } from 'react-icons/fi';
 
-import { getMyProfile } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
+// import { getMyProfile } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
 
 const GoogleIcon = FcGoogle as unknown as React.FC;
 const LockIcon = FaLock as unknown as React.FC;
@@ -169,23 +169,23 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     }
   }, []);
 
-  useEffect(() => {
-    async function fetchProfile() {
-      try {
-        const profile = await getMyProfile();
-        setName(profile.fullName);
-        setEmail(profile.email);
-        setLanguage(profile.language);
-        setDietaryRestrictions(profile.dietaryRestrictions || []);
-      } catch (error) {
-        toast.error("Failed to load profile");
-        console.error(error);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchProfile();
-  }, []);
+  // useEffect(() => {
+  //   async function fetchProfile() {
+  //     try {
+  //       // const profile = await getMyProfile();
+  //       setName(profile.fullName);
+  //       setEmail(profile.email);
+  //       setLanguage(profile.language);
+  //       setDietaryRestrictions(profile.dietaryRestrictions || []);
+  //     } catch (error) {
+  //       toast.error("Failed to load profile");
+  //       console.error(error);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   }
+  //   fetchProfile();
+  // }, []);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
