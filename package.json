@@ -14,7 +14,11 @@
     "install:all": "npm install && npm install --workspace=packages/backend && npm install --workspace=packages/frontend && npm install --workspace=packages/shared"
   },
   "devDependencies": {
+<<<<<<< HEAD
     "@types/jsonwebtoken": "^9.0.10",
+=======
+    "@types/js-cookie": "^3.0.6",
+>>>>>>> 89ff73e1358ce89bdbb9199855248aba8be40840
     "concurrently": "^8.2.2"
   },
   "dependencies": {
