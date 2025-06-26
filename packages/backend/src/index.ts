@@ -1,12 +1,17 @@
 import dotenv from 'dotenv';
 import path from 'path';
-import cookieParser from 'cookie-parser';
+
 // Load environment variables
 dotenv.config();
 
 import express from 'express';
 import cors from 'cors';
 import healthRoutes from './routes/health';
+
+import authRoutes from './routes/auth.router';
+import cookieParser from 'cookie-parser';
+import dietaryRestrictionsRouter from './routes/dietaryRestrictions.router';
+
 import eventsRoutes from './routes/events.router';
 import usersRoutes from './routes/users.router';
 import dietaryRestrictionRoutes from './routes/dietaryRestriction.routes';
@@ -25,6 +30,10 @@ app.use(cookieParser());
 // Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/dietary-restrictions', dietaryRestrictionsRouter);
+app.use(cookieParser()); 
+app.use(authRoutes);
 app.use('/api/users', usersRoutes);
 console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
 

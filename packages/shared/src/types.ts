@@ -8,7 +8,7 @@ export interface User {
   passwordHash?: string; // Optional for Google SSO users
   googleId?: string; // For Google SSO
   language: 'en' | 'he';
-  dietaryRestrictions: DietaryRestriction[];
+  dietaryRestrictions?: DietaryRestriction[];
   createdAt: Date;
   updatedAt: Date;
   role: UserRole;

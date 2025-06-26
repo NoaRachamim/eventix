@@ -1,6 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Removed Tailwind directives because Tailwind CSS is not configured */
+
 .App {
   text-align: center;
   min-height: 24vh;
