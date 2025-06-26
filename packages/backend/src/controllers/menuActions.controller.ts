@@ -83,9 +83,21 @@ export const menuActionsController = {
               categoryMap.set(itemId, action);
               break;
 
+            case 'update_category':
+              if (categoryMap.has(itemId)) {
+                categoryMap.set(itemId, action);
+              }
+              break;
+
             //If remove_category – deletes the category from the Map.
             case 'remove_category':
               categoryMap.delete(itemId);
+              break;
+
+            case 'move_item':
+              if (categoryMap.has(itemId)) {
+                categoryMap.set(itemId, action);
+              }
               break;
           }
         }
@@ -120,6 +132,14 @@ export const menuActionsController = {
               case 'remove_dish':
                 dishMap.delete(itemId);
                 break;
+
+              case 'move_item':
+              case 'assign_dish':
+              case 'unassign_dish':
+                if (dishMap.has(itemId)) {
+                  dishMap.set(itemId, action);
+                }
+                break;
             }
           }
 
@@ -132,7 +152,7 @@ export const menuActionsController = {
           newArrDish.push(
             ...Array.from(dishMap.values()).filter(dish => {
               const categoryId = dish.actionData.categoryId;
-              return !categoryId || existingCategoryItemIds.has(categoryId);
+              return categoryId && existingCategoryItemIds.has(categoryId);
             })
           );
 
