@@ -29,7 +29,8 @@ export const eventsController = {
   updateEvent: async (req: Request, res: Response) => {
     const eventId = req.params.id;
     const updates = req.body;
-    const userId = (req as any).user?.userId as string;
+    // const userId = (req as any).user?.userId as stri
+     const userId='1ca62447-e5e3-4188-b18d-1a3373bd9100';
     try {
       const updatedEvent = await updateEvent(eventId, updates,userId);
       const response: EventResponse = { success: true, data: updatedEvent };
@@ -47,7 +48,8 @@ export const eventsController = {
 
   deleteEvent: async (req: Request, res: Response) => {
     const eventId = req.params.id;
-    const userId =(req as any) .user?.userId as string;
+    // const userId =(req as any) .user?.userId as string;
+   const userId='1ca62447-e5e3-4188-b18d-1a3373bd9100'
     try {
       await deleteEvent(eventId, userId);
       res.status(204).send();

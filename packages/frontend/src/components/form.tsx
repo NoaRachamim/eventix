@@ -1,4 +1,7 @@
 import React, { useState, ChangeEvent, FormEvent } from 'react';
+import { useTranslation } from 'react-i18next'; // ייבוא של useTranslation
+import i18n from '../i18n/i18n'; // ייבוא של i18n
+
 
 type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 
@@ -19,6 +22,7 @@ const getNowForInput = () => {
 };
 
 const FormTailwind: React.FC = () => {
+const { t }: { t: (key: string) => string } = useTranslation();
   const [formData, setFormData] = useState<FormData>({
     title: '',
     description: '',
@@ -43,6 +47,7 @@ const FormTailwind: React.FC = () => {
     e.preventDefault();
     alert(JSON.stringify(formData, null, 2));
   };
+  console.log(t('Create.title'))
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
@@ -50,10 +55,10 @@ const FormTailwind: React.FC = () => {
         onSubmit={handleSubmit}
         className="w-full max-w-md bg-white rounded-lg shadow-md p-4 mt-4 transition-shadow hover:shadow-xl max-h-[95vh] overflow-y-auto"
       >
-        <h3 className="mb-4 text-xl font-bold text-center text-gray-800">New Event</h3>
+        <h3 className="mb-4 text-xl font-bold text-center text-gray-800">new event</h3>
 
         <div className="mb-2">
-          <label htmlFor="title" className="block font-medium mb-1">Title:</label>
+          <label htmlFor="title" className="block font-medium mb-1">{t('Create.title')}</label>
           <input
             type="text"
             id="title"
@@ -62,20 +67,22 @@ const FormTailwind: React.FC = () => {
             onChange={handleChange}
             required
             className="w-full p-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
+            placeholder={t('Create.title')}
           />
         </div>
         <div className="mb-2">
-          <label htmlFor="description" className="block font-medium mb-1">Description:</label>
+          <label htmlFor="description" className="block font-medium mb-1">{t('Create.description')}</label>
           <textarea
             id="description"
             name="description"
             value={formData.description}
             onChange={handleChange}
             className="w-full min-h-[40px] p-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 resize-y text-sm"
+            placeholder={t('Create.description')}
           />
         </div>
         <div className="mb-2">
-          <label htmlFor="location" className="block font-medium mb-1">Location:</label>
+          <label htmlFor="location" className="block font-medium mb-1">{t('Create.location')}</label>
           <input
             type="text"
             id="location"
@@ -84,10 +91,11 @@ const FormTailwind: React.FC = () => {
             onChange={handleChange}
             required
             className="w-full p-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
+            placeholder={t('Create.location')}
           />
         </div>
         <div className="mb-2">
-          <label htmlFor="datetime" className="block font-medium mb-1">Date & Time:</label>
+          <label htmlFor="datetime" className="block font-medium mb-1">{t('Create.datetime')}</label>
           <input
             type="datetime-local"
             id="datetime"
@@ -100,7 +108,7 @@ const FormTailwind: React.FC = () => {
         </div>
 
         <div className="mb-3 flex items-center gap-2">
-          <label className="font-medium text-sm">Language:</label>
+          <label className="font-medium text-sm">{t('Create.language')}</label>
           <button
             type="button"
             aria-pressed={formData.language === 'he'}
@@ -120,11 +128,13 @@ const FormTailwind: React.FC = () => {
               }`}
             />
           </button>
-          <span className="font-bold text-sm">{formData.language === 'he' ? 'עברית' : 'English'}</span>
+          <span className="font-bold text-sm">
+            {formData.language === 'he' ? 'עברית' : 'English'}
+          </span>
         </div>
 
         <div className="mb-2">
-          <label htmlFor="expectedCount" className="block font-medium mb-1">Expected Count:</label>
+          <label htmlFor="expectedCount" className="block font-medium mb-1">{t('Create.expectedCount')}</label>
           <input
             type="number"
             id="expectedCount"
@@ -133,10 +143,11 @@ const FormTailwind: React.FC = () => {
             onChange={handleChange}
             required
             className="w-full p-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
+            placeholder={t('Create.expectedCount')}
           />
         </div>
         <div className="mb-2">
-          <label htmlFor="mealType" className="block font-medium mb-1">Meal Type:</label>
+          <label htmlFor="mealType" className="block font-medium mb-1">{t('Create.mealType')}</label>
           <select
             id="mealType"
             name="mealType"
@@ -144,13 +155,13 @@ const FormTailwind: React.FC = () => {
             onChange={handleChange}
             className="w-full p-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
           >
-            <option value="meat">Meat</option>
-            <option value="dairy">Dairy</option>
-            <option value="vegetarian">Vegetarian</option>
-            <option value="vegan">Vegan</option>
-            <option value="kosher">Kosher</option>
-            <option value="bbq">BBQ</option>
-            <option value="other">Other</option>
+            <option value="meat">{t('Create.mealTypeOptions.meat')}</option>
+            <option value="dairy">{t('Create.mealTypeOptions.dairy')}</option>
+            <option value="vegetarian">{t('Create.mealTypeOptions.vegetarian')}</option>
+            <option value="vegan">{t('Create.mealTypeOptions.vegan')}</option>
+            <option value="kosher">{t('Create.mealTypeOptions.kosher')}</option>
+            <option value="bbq">{t('Create.mealTypeOptions.bbq')}</option>
+            <option value="other">{t('Create.mealTypeOptions.other')}</option>
           </select>
         </div>
 
@@ -158,7 +169,7 @@ const FormTailwind: React.FC = () => {
           type="submit"
           className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1 px-2 rounded transition-colors text-sm mt-3"
         >
-          Create Event
+          {t('Create.submit')}
         </button>
       </form>
     </div>

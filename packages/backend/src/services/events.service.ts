@@ -63,9 +63,16 @@ export async function deleteEvent(id: string, userId: string): Promise<void> {
     throw new Error('Event not found');
   }
   // שלב 2: בדיקת הרשאה
-  if (event.createdBy.toString() !== userId) {
-    throw new Error('Permission denied: Only the organizer can delete this event');
+    const { data: user, error: userError } = await supabase
+    .from('user_events').select('*')
+    .eq('event_id', id).eq('user_id', userId).eq('role', 'admin');
+  if (userError) throw new Error(userError.message);
+  if (!user) {
+    throw new Error('Permission denied: User is not registered for this event');
   }
+  // if (event.createdBy.toString() !== userId) {
+  //   throw new Error('Permission denied: Only the organizer can delete this event');
+  // }
 
   // שלב 3: שליפת כל המשתתפים לפני מחיקה
   const { data: participants, error: participantsError } = await supabase
@@ -90,10 +97,10 @@ export async function deleteEvent(id: string, userId: string): Promise<void> {
 
   // שלב 6: מחיקת shared_link
   const { error: sharedLinkError } = await supabase
-    .from('shared_link')
+    .from('share_link')
     .delete()
     .eq('event_id', id);
-  if (sharedLinkError) throw new Error(sharedLinkError.message);
+  if (sharedLinkError) throw new Error(sharedLinkError.message+'shared_link'+id);
 
   // שלב 7: מחיקת האירוע עצמו
   const { error } = await supabase
@@ -119,10 +126,18 @@ export async function updateEvent(id: string, updates: Partial<Event>, userId: s
   if (!event) {
     throw new Error('Event not found');
   }
-  // שלב 2: בדיקת הרשאה
-  if (event.createdBy.toString() !== userId) {
-    throw new Error('Permission denied: Only the organizer can update this event');
+  
+  // // שלב 2: בדיקת הרשאה
+  const { data: user, error: userError } = await supabase
+    .from('user_events').select('*')
+    .eq('event_id', id).eq('user_id', userId).eq('role', 'admin');
+  if (userError) throw new Error(userError.message);
+  if (!user) {
+    throw new Error('Permission denied: User is not registered for this event');
   }
+  // if (event.createdBy.toString() !== userId) {
+  //   throw new Error('Permission denied: Only the organizer can update this event');
+  // }
   // שלב 3: עדכון האירוע
   const snakeCaseUpdates = mapKeys(updates, toSnake);
   const { data, error } = await supabase
@@ -132,6 +147,8 @@ export async function updateEvent(id: string, updates: Partial<Event>, userId: s
     .select()
     .single();
   if (error) {
+    console.log(error);
+    
     throw new Error(error.message);
   }
   if (!data) throw new Error('Failed to update event');
