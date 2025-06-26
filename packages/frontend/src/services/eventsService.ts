@@ -1,5 +1,4 @@
 import { Event } from '@eventix/shared';
-import { apiService } from './apiServices';
 import { getRequest } from './apiServices';
 
 interface EventsResponse {
@@ -13,6 +12,40 @@ interface EventResponse {
   data: Event;
   error?: string;
 }
+
+export interface EventSummary {
+  id: string;
+  title: string;
+  date: string;
+  description: string;
+  // ניתן להוסיף שדות נוספים בהתאם
+}
+
+export interface EventSummaryResponse {
+  success: boolean;
+  error?: string;
+  data: {
+    isAuthenticated: boolean;
+    event: EventSummary;
+  };
+}
+
+export const fetchEventByToken = async (token: string): Promise<{
+  event: EventSummary;
+  isAuthenticated: boolean;
+}> => {
+  const response = await getRequest<EventSummaryResponse>(`/share-link/by-token/${token}`);
+
+  if (response.success && response.data) {
+    return {
+      event: response.data.event,
+      isAuthenticated: response.data.isAuthenticated,
+    };
+  } else {
+    throw new Error(response.error || 'event isn\'t exist or expired');
+  }
+};
+
 
 
 export const fetchEvents = async (): Promise<Event[]> => {
