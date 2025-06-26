@@ -5,6 +5,7 @@ const BASE_URL = 'http://localhost:3001/api/';
 
 export const apiService: AxiosInstance = axios.create({
   baseURL: BASE_URL,
+  withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
   },
