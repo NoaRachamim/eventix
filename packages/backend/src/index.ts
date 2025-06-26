@@ -9,7 +9,6 @@ import cors from 'cors';
 import healthRoutes from './routes/health';
 import eventsRoutes from './routes/events.router';
 import usersRoutes from './routes/users.router';
-import authRoutes from './routes/auth.router';
 import dietaryRestrictionRoutes from './routes/dietaryRestriction.routes';
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -26,7 +25,6 @@ app.use(cookieParser());
 // Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
-app.use('/api/auth', authRoutes); 
 app.use('/api/users', usersRoutes);
 console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
 

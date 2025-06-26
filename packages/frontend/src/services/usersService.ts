@@ -23,7 +23,7 @@ export interface UserProfile {
 }
 export const loginUser = async (email: string, password: string): Promise<boolean> => {
   try {
-    const response = await postRequest<UserResponse>('auth/login', { email, password });
+    const response = await postRequest<UserResponse>('users/login', { email, password });
     if (response.success) {
       return true;
     } else {
@@ -54,6 +54,7 @@ export const loginUser = async (email: string, password: string): Promise<boolea
 // };
 
 export const fetchAuthenticatedUser = async (): Promise<User> => {
+  debugger;
   const response = await getRequest<UserResponse>('users/auth/user');
   console.log('Response from /users/auth/user:', response);
 

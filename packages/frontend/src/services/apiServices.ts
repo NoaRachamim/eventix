@@ -13,18 +13,18 @@ export const apiService: AxiosInstance = axios.create({
 
 
 
-apiService.interceptors.request.use(
-  (config) => {
-    const token = Cookies.get('token'); // לקרוא מה-cookie
-    console.log(token);
+// apiService.interceptors.request.use(
+//   (config) => {
+//     const token = Cookies.get('token'); // לקרוא מה-cookie
+//     console.log(token);
     
-    if (token) {
-      config.headers['Authorization'] = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
+//     if (token) {
+//       config.headers['Authorization'] = `Bearer ${token}`;
+//     }
+//     return config;
+//   },
+//   (error) => Promise.reject(error)
+// );
 
 
 apiService.interceptors.response.use(

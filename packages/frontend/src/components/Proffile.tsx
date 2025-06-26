@@ -9,7 +9,7 @@ import { FcGoogle } from 'react-icons/fc';
 import { FaLock } from 'react-icons/fa';
 import { FaTrash } from 'react-icons/fa';
 import { FiLogOut } from 'react-icons/fi';
-
+import { fetchAuthenticatedUser } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
 // import { getMyProfile } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
 
 const GoogleIcon = FcGoogle as unknown as React.FC;
@@ -30,7 +30,7 @@ function EditableField({
   label: string;
   value: string;
   onChange: (val: string) => void;
-  onValidate: (val: string) => void;  
+  onValidate: (val: string) => void;
   isTextarea?: boolean;
   isSelect?: boolean;
   options?: string[];
@@ -186,6 +186,25 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   //   }
   //   fetchProfile();
   // }, []);
+  useEffect(() => {
+    async function loadUser() {
+      try {
+        const userData = await fetchAuthenticatedUser();
+        setName(userData.name || "");
+        setEmail(userData.email || "");
+        // כאן אם יש לך שדות נוספים, כמו role, שפה, מגבלות - הוסיפי בהתאם
+        // למשל:
+        // setLanguage(userData.language || "עברית");
+        // setDietaryRestrictions(userData.dietaryRestrictions || []);
+      } catch (error) {
+        toast.error("Failed to load profile");
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadUser();
+  }, []);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -268,7 +287,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         <EditableField
           label="Full Name"
           value={name}
-          onChange={(val) => setName(val)} 
+          onChange={(val) => setName(val)}
           onValidate={(val) => {
             if (!validateName(val)) setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
             else setNameError("");
