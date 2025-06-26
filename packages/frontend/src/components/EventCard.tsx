@@ -1,6 +1,7 @@
 import React from 'react';
 import { Event } from '@eventix/shared';
 
+
 interface EventCardProps {
   event: Event;
   onClick?: (event: Event) => void;
