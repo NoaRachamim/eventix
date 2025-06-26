@@ -1,16 +1,16 @@
-// import React, { useEffect, useState } from "react";
-// import { FaPen } from "react-icons/fa";
+import React, { useEffect, useState } from "react";
+import { FaPen } from "react-icons/fa";
 // import { apiService } from "../services/api";
-// const Icon = FaPen as any;
+const Icon = FaPen as any;
 
 
 
-// interface Props {
-//   selected: string[];
-//   onChange: (newList: string[]) => void;
-// }
+interface Props {
+  selected: string[];
+  onChange: (newList: string[]) => void;
+}
 
-// const DietaryRestrictionsList: React.FC<Props> = ({ selected, onChange }) => {
+const DietaryRestrictionsList: React.FC<Props> = ({ selected, onChange }) => {
 //   useEffect(() => {
 //     const fetchDietaryOptions = async () => {
 //       const options = await apiService.fetchDietaryRestrictions();
@@ -65,7 +65,9 @@
 //         </div>
 //       )}
 //     </div>
-//   );
-// };
+  return (
+    <></>
+  );
+ };
 
-// export default DietaryRestrictionsList;
+ export default DietaryRestrictionsList;

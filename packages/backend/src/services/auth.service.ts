@@ -11,6 +11,8 @@ export async function getUserByEmail(email: string)
     .select('*')
     .eq('email', email)
     .single();
+    // console.log("🔍 Found user:", data);
+
   if (error) {
     if (error.code === 'PGRST116') return null;
     throw new Error(error.message);

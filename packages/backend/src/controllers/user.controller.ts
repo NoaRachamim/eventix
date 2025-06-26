@@ -24,4 +24,23 @@ export const usersController = {
       res.status(500).json({ success: false, error: error.message });
     }
   },
+  getMe: async (req: Request & { user?: { userId: string } }, res: Response) => {
+    try {
+      const userId = req.user?.userId;
+      if (!userId) {
+        return res.status(401).json({ success: false, error: 'Unauthorized' });
+      }
+
+      const user = await getUserById(userId);
+      if (!user) {
+        return res.status(404).json({ success: false, error: 'User not found' });
+      }
+
+      const response: UserResponse = { success: true, data: user };
+      res.json(response);
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  }
+
 };

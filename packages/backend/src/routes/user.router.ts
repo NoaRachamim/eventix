@@ -8,5 +8,7 @@ const router = Router();
 //   const user = await getUserById(userId);
 //   res.json({ success: true, data: user });
 // });
-router.get('/:id',authMiddleware, usersController.getUserById);
+// router.get('/:id',authMiddleware, usersController.getUserById);
+router.get('/me', authMiddleware, usersController.getMe);
+
 export default router;

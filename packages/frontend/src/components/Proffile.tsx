@@ -4,15 +4,19 @@ import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Pencil, Save, X } from "lucide-react";
 import { FaCamera } from "react-icons/fa";
-// import DietaryRestrictionsList from "./DietaryRestrictionsList";
 import { useNavigate } from "react-router-dom";
 import { FcGoogle } from 'react-icons/fc';
 import { FaLock } from 'react-icons/fa';
 import { FaTrash } from 'react-icons/fa';
+import { FiLogOut } from 'react-icons/fi';
+
+import { getMyProfile } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
 
 const GoogleIcon = FcGoogle as unknown as React.FC;
 const LockIcon = FaLock as unknown as React.FC;
 const TrashIcon = FaTrash as unknown as React.FC;
+const LogoutIcon = FiLogOut as unknown as React.FC;
+
 function EditableField({
   label,
   value,
@@ -146,8 +150,6 @@ function EditableField({
   );
 }
 
-
-
 function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onImageChange?: (img: string) => void; }) {
   const navigate = useNavigate();
   const [name, setName] = useState("אביטל בן שמחון");
@@ -156,6 +158,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   const [language, setLanguage] = useState("עברית");
   const [nameError, setNameError] = useState<string>("");
   const [emailError, setEmailError] = useState<string>("");
+  const [loading, setLoading] = useState(true);
 
   const [image, setImage] = useState<string>("https://pin.it/3fBYJsM5B");
 
@@ -164,6 +167,24 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     if (storedImage) {
       setImage(storedImage);
     }
+  }, []);
+
+  useEffect(() => {
+    async function fetchProfile() {
+      try {
+        const profile = await getMyProfile();
+        setName(profile.fullName);
+        setEmail(profile.email);
+        setLanguage(profile.language);
+        setDietaryRestrictions(profile.dietaryRestrictions || []);
+      } catch (error) {
+        toast.error("Failed to load profile");
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchProfile();
   }, []);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -204,6 +225,10 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     return /^[\u0590-\u05FFa-zA-Z\s]+$/.test(name.trim()) && name.trim().length > 1;
   };
 
+  if (loading) {
+    return <div className="text-center mt-20">טוען פרופיל...</div>;
+  }
+
   return (
     <motion.div
       initial={{ x: "100vw", opacity: 0 }}
@@ -243,7 +268,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         <EditableField
           label="Full Name"
           value={name}
-          onChange={(val) => setName(val)} // מעדכנים רק כששומרים
+          onChange={(val) => setName(val)} 
           onValidate={(val) => {
             if (!validateName(val)) setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
             else setNameError("");
@@ -262,6 +287,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
           error={emailError}
         />
 
+        {/* אם תרצי להחזיר את מגבלות התזונה: */}
         {/* <DietaryRestrictionsList
           selected={dietaryRestrictions}
           onChange={setDietaryRestrictions}
@@ -290,16 +316,23 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
           onClick={() => navigate("/change-password")}
         >
           <GoogleIcon />
-          Create acount by Google
+          Create account by Google
         </button>
         <br />
-        <div className="flex justify-center items-center text-center">
+        <div className="flex justify-center items-center text-center gap-4">
           <button
             onClick={() => navigate("/remove-account")}
-            className="flex items-center justify-center gap-2 px-4 py-2 bg-red-600 text-white hover:bg-red-700 transition rounded-xl"          >
-
+            className="flex items-center justify-center gap-2 px-4 py-2 bg-red-600 text-white hover:bg-red-700 transition rounded-xl"
+          >
             Delete Account
             <TrashIcon />
+          </button>
+          <button
+            onClick={() => navigate("/logout")}
+            className="flex items-center justify-center gap-2 px-4 py-2 bg-red-600 text-white hover:bg-red-700 transition rounded-xl"
+          >
+            Logout
+            <LogoutIcon />
           </button>
         </div>
 

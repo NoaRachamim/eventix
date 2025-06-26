@@ -24,21 +24,13 @@ function Login() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const loginData = await loginUser(email, password);
-      if (loginData) {
-        // const protectedData = await apiService.getProtectedData();
-
-        // if (!protectedData || !protectedData.message) {
-        //   throw new Error("Protected data not found");
-        // }
+      const loginSuccessful = await loginUser(email, password);
+      if (loginSuccessful) {
         toast.success("Login successful!");
         setTimeout(() => navigate("/events"), 1000);
-      } else {
-        toast.error("Login failed");
       }
-    } catch (error) {
-      console.error("Login error:", error);
-      toast.error("Something went wrong");
+    } catch (error: any) {
+      toast.error(error.message || "Something went wrong");
     }
   };
 

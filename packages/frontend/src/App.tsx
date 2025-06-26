@@ -26,6 +26,7 @@ function App() {
         </header>
         <Routes>
           <Route path="/" element={<Login />} />
+          <Route path="/events" element={<EventsList />} />
           <Route path="/event/:id" element={<EventDetails />} />
           <Route path="*" element={<div>404 Not Found</div>} />
         </Routes>

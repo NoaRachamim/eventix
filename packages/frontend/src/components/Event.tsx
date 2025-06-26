@@ -8,7 +8,7 @@
 // import Profile from '../components/Proffile';
 // const UserIcon = FaUserCircle as React.FC;
 
-// function EventComponent() {
+function EventComponent() {
 //   const [events, setEvents] = useState<Event[]>([]);
 //   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
 //   const [loading, setLoading] = useState(true);
@@ -218,6 +218,6 @@
 //       </main>
 //     </div>
 //   );
-// }
+ }
 
-// export default EventComponent;
+export default EventComponent;

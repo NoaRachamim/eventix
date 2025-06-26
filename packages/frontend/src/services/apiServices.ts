@@ -5,7 +5,7 @@ const BASE_URL = 'http://localhost:3001/api/';
 
 export const apiService: AxiosInstance = axios.create({
   baseURL: BASE_URL,
-  withCredentials: true, 
+  withCredentials: true, // אם יש צורך ב-Cookies
   headers: {
     'Content-Type': 'application/json',
   },
@@ -16,6 +16,8 @@ export const apiService: AxiosInstance = axios.create({
 apiService.interceptors.request.use(
   (config) => {
     const token = Cookies.get('token'); // לקרוא מה-cookie
+    console.log(token);
+    
     if (token) {
       config.headers['Authorization'] = `Bearer ${token}`;
     }

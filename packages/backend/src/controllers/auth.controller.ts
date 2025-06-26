@@ -6,9 +6,9 @@ export const authController = {
   login: async (req: Request, res: Response) => {
     const { email, password } = req.body;
     try {
-        debugger;
+      debugger;
       const user = await getUserByEmail(email);
-      
+
       if (!user || !user.passwordHash) {
         return res.status(401).json({ success: false, error: 'User not found' });
       }
