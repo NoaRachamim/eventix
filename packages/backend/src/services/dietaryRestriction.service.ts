@@ -25,19 +25,32 @@ export async function saveUserDietaryRestrictions(
   userId: string,
   dietaryNames: string[]
 ) {
-  // Loop through each selected name, find its id, and insert into the link-table
   for (const name of dietaryNames) {
-    const { data: restriction } = await supabase
+    const { data: restriction, error: findError } = await supabase
       .from('dietary_restriction')
       .select('id')
       .eq('name', name)
       .single();
 
-    if (restriction?.id) {
-      await supabase.from('user_dietary_restriction').insert({
-        user_id: userId,
-        dietary_restriction_id: restriction.id,
-      });
+    if (findError) {
+      console.error('Error finding restriction:', findError.message);
+      continue;
+    }
+
+    if (!restriction?.id) {
+      console.error('Restriction not found for name:', name);
+      continue;
+    }
+
+    const { error: insertError } = await supabase.from('user_dietary_restriction').insert({
+      user_id: userId,
+      dietary_restrictionId: restriction.id,
+    });
+
+    if (insertError) {
+      console.error('Error inserting user_dietary_restriction:', insertError.message);
+    } else {
+      console.log('Inserted dietary restriction', name, 'for user', userId);
     }
   }
 }

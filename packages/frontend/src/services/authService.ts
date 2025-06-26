@@ -5,6 +5,7 @@ interface RegisterPayload {
   email: string;
   password: string;
   language: 'he' | 'en';
+  dietaryRestrictions?: string[];
 }
 
 export const registerUser = async (payload: RegisterPayload) => {
