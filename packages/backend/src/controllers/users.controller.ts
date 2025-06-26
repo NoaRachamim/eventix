@@ -1,7 +1,8 @@
-
 import { Request, Response } from 'express';
 import { getAllUsers, getUserById } from '../services/users.service';
-import { UsersResponse,UserResponse } from '../../../shared/src/types';
+import { UsersResponse,UserResponse } from '@eventix/shared/src';
+
+
 export const usersController = {
   getAllUsers: async (req: Request, res: Response) => {
     try {
@@ -12,6 +13,7 @@ export const usersController = {
       res.json({ success: false, error: error.message, data: [] } as UsersResponse);
     }
   },
+
   getUserById: async (req: Request, res: Response) => {
     try {
       const user = await getUserById(req.params.id);

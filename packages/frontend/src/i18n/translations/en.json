@@ -17,6 +17,7 @@
     "not_assigned": "Not Assigned",
     "notes": "Notes:",
     "unassign": "Unassign",
-    "assign_to_user": "Assign to user"
+    "assign_to_user": "Assign"
+    ,"no_dishes_in_category": "No dishes in this category."
   }
 }

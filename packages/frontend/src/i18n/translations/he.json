@@ -17,6 +17,7 @@
     "not_assigned": "לא הוקצה",
     "notes": "הערות:",
     "unassign": "הסר שיוך",
-    "assign_to_user": "שייך משתמש"
+    "assign_to_user": "שייך ",
+     "no_dishes_in_category": "אין מנות לקטגוריה זו."
   }
 }
