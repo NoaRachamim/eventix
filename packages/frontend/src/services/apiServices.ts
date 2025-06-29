@@ -1,4 +1,7 @@
-import axios, { AxiosInstance } from 'axios';
+import axios from 'axios';
+import { AxiosInstance } from 'axios';
+// import { AxiosRequestConfig } from 'axios';
+
 import Cookies from 'js-cookie';
 
 const BASE_URL = 'http://localhost:3001/api/';
@@ -13,20 +16,23 @@ export const apiService: AxiosInstance = axios.create({
 
 
 apiService.interceptors.request.use(
-  (config) => {
+  (config: axios.AxiosRequestConfig) => {
     const token = Cookies.get('token'); // לקרוא מה-cookie
     if (token) {
+      if (!config.headers) {
+        config.headers = {};
+      }
       config.headers['Authorization'] = `Bearer ${token}`;
     }
     return config;
   },
-  (error) => Promise.reject(error)
+  (error: any) => Promise.reject(error)
 );
 
 
 apiService.interceptors.response.use(
-  (response) => response,
-  (error) => {
+  (response: any) => response,
+  (error: any) => {
     if (error.response) {
       console.error('Server Error:', error.response.data.message || error.response.statusText);
     } else if (error.request) {
