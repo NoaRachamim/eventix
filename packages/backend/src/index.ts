@@ -7,8 +7,11 @@ import cors from 'cors';
 import healthRoutes from './routes/health';
 import eventsRoutes from './routes/events.router';
 import shareLinkRoutes from './routes/share-link.routes';
-
+import cookieParser from 'cookie-parser';
 const app = express();
+
+app.use(cookieParser());
+
 const PORT = process.env.PORT || 3000;
 const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
 
