@@ -1,11 +1,6 @@
-import { Event } from '@eventix/shared/src/types';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-<<<<<<< HEAD
 import { checkHealth } from '../services/apiServices';
-import { fetchEvents } from '../services/eventsService';
-import EventCard from './EventCard';
-=======
 import { fetchEvents } from '../services/eventsService';
 import { Event } from '@eventix/shared';
 import EventCard from './EventCard';
@@ -13,7 +8,6 @@ import { FaUserCircle } from 'react-icons/fa';
 import 'react-tooltip/dist/react-tooltip.css';
 import Profile from '../components/Proffile';
 import { Tooltip } from 'react-tooltip';
->>>>>>> team2
 
 const UserIcon = FaUserCircle as React.FC;
 

@@ -7,11 +7,7 @@ dotenv.config();
 import express from 'express';
 import cors from 'cors';
 import healthRoutes from './routes/health';
-<<<<<<< HEAD
-import eventsRoutes from './routes/events.router';
 import userRoutse from './routes/user.router';
-=======
->>>>>>> team2
 
 import authRoutes from './routes/auth.router';
 import cookieParser from 'cookie-parser';
@@ -35,9 +31,6 @@ app.use(cookieParser());
 // Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
-<<<<<<< HEAD
-app.use('/api/user', userRoutse)
-=======
 app.use('/api/auth', authRoutes);
 app.use('/api/dietary-restrictions', dietaryRestrictionsRouter);
 app.use(cookieParser()); 
@@ -47,7 +40,6 @@ console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ..
 
 
 app.use("/api/dietary-restrictions", dietaryRestrictionRoutes);
->>>>>>> team2
 
 // Start server
 app.listen(PORT, () => {
