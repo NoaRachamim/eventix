@@ -44,7 +44,7 @@ export const menuActionsController = {
       const matchedEvent = events.find(event => event.id === eventId);
 
       if (!matchedEvent) {
-        return res.status(404).json({ message: 'האירוע לא נמצא' });
+        return res.status(404).json({ message: 'The event was not found' });
       }
 
       let assignedMenuItems: AssignedMenuItem[] = [];//result
