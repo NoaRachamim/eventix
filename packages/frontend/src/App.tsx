@@ -6,7 +6,6 @@ import LanguageSwitcher from './components/LanguageSwitcher';
 import { useTranslation  } from 'react-i18next';
 import './App.css';
 import i18n from './i18n/i18n';
-import MenuDisplay from './components/MenuDisplay';
 
 function App() {
   const { t }: { t: (key: string) => string } = useTranslation();
@@ -21,7 +20,7 @@ function App() {
       <div className="App">
         <header className="App-header">
           <h1>{t('title')}</h1>
-<MenuDisplay></MenuDisplay>
+
           <LanguageSwitcher />
         </header>
         <Routes>
