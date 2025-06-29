@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
-import { getAuthenticatedUserInfo, getUserByEmail, verifyGoogleToken } from '../services/users.service';
+import { getAuthenticatedUserInfo, getUserByEmail, verifyGoogleToken,setAuthCookies } from '../services/users.service';
 import { UserRole } from '@eventix/shared';
-
+import bcrypt from 'bcryptjs';
 export const usersController = {
     // Authenticated user info (GET /auth/user)
     getAuthenticatedUser: async (req: Request & { user?: { userId: string,name?:string, email?: string, role?:UserRole } }, res: Response) => {
@@ -61,6 +61,26 @@ export const usersController = {
         } catch (error: any) {
             console.error(`[GET /users/${email}] ❌ Server error:`, error.message);
             res.status(500).json({ success: false, error: 'Internal server error' });
+        }
+    },
+    login: async (req: Request, res: Response) => {
+        console.log('Login request:', req.body);
+        const { email, password } = req.body;
+        try {
+            const user = await getUserByEmail(email);
+            if (!user || !user.passwordHash) {
+                return res.status(401).json({ success: false, error: 'User not found' });
+            }
+            console.log('User found:', { email: user.email, passwordHash: user.passwordHash });
+            const isMatch = await bcrypt.compare(password, user.passwordHash);
+            if (!isMatch) {
+                console.log('Password mismatch:', { password, passwordHash: user.passwordHash });
+                return res.status(401).json({ success: false, error: 'Invalid password' });
+            }
+            setAuthCookies(res, { id: user.id, email: user.email });
+            res.json({ success: true });
+        } catch (error) {
+            res.status(500).json({ success: false, error: 'Server error' });
         }
     }
 }

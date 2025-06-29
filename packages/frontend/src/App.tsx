@@ -6,6 +6,7 @@ import LanguageSwitcher from './components/LanguageSwitcher';
 import { useTranslation } from 'react-i18next';
 import './App.css';
 import i18n from './i18n/i18n';
+import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 
 import { ok } from 'assert';
@@ -35,9 +36,10 @@ function App() {
         <LoginPage />
 
         <Routes>
-          <Route path="/" element={<EventsList />} />
+          <Route path="/" element={<Login />} />
+          <Route path="/events" element={<EventsList />} />
           <Route path="/event/:id" element={<EventDetails />} />
-          <Route path="/signup" element={<SignupForm />} />
+          <Route path="/register" element={<SignupForm />} />
           <Route path="/login_page" element={<LoginPage />} />
           <Route path="*" element={<div>404 Not Found</div>} />
         </Routes>
@@ -54,6 +56,6 @@ function App() {
 
 
   );
-}
+};
 
 export default App;

@@ -84,17 +84,20 @@ export const apiService: AxiosInstance = axios.create({
   },
 });
 
-// Attach token from cookies to every outgoing request (for authentication)
-apiService.interceptors.request.use(
-  (config) => {
-    const token = Cookies.get('token');
-    if (token) {
-      config.headers['Authorization'] = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
+
+
+// apiService.interceptors.request.use(
+//   (config) => {
+//     const token = Cookies.get('token'); // לקרוא מה-cookie
+//     console.log(token);
+    
+//     if (token) {
+//       config.headers['Authorization'] = `Bearer ${token}`;
+//     }
+//     return config;
+//   },
+//   (error) => Promise.reject(error)
+// );
 
 // Handle global response errors
 apiService.interceptors.response.use(

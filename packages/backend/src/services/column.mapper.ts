@@ -1,3 +1,4 @@
+
 // מיפויים לכל הטבלאות לפי הצורך
 export const columnMappings = {
     events: {
@@ -38,31 +39,23 @@ export const columnMappings = {
       password_hash: 'passwordHash',
       created_at: 'createdAt',
       updated_at: 'updatedAt',
-      language: 'language',
-      
-    }as const,
+    } as const,
   },
   userDietaryRestriction: {
-  toSnake: {
-    userId: 'user_id',
-    dietaryRestrictionId: 'dietary_restriction_id',
+    toSnake: {
+      userId: 'user_id',
+      dietaryRestrictionId: 'dietary_restrictionId',
+    } as const,
+    toCamel: {
+      user_id: 'userId',
+      dietary_restrictionId: 'dietaryRestrictionId',  
+    } as const,
   },
-  toCamel: {
-    user_id: 'userId',
-    dietary_restriction_id: 'dietaryRestrictionId',
-  },
-},
-
-    // ... אפשר להוסיף טבלאות נוספות כאן
-  };
-  
-  // פונקציה גנרית להמרת מפתחות
-  export function mapKeys<T>(obj: any, map: Record<string, keyof T>): T {
-    return Object.fromEntries(
-      Object.entries(obj).map(([k, v]) => [map[k] || k, v])
-    ) as T;
-  }
-
-
-
-
+  // ... אפשר להוסיף טבלאות נוספות כאן
+};
+// פונקציה גנרית להמרת מפתחות
+export function mapKeys<T>(obj: any, map: Record<string, keyof T>): T {
+  return Object.fromEntries(
+    Object.entries(obj).map(([k, v]) => [map[k] || k, v])
+  ) as T;
+}
