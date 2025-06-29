@@ -1,4 +1,5 @@
-// מיפויים לכל הטבלאות לפי הצורך
+import { MenuAction, MenuActionData, User } from "@eventix/shared";
+import { time } from "console";
 export const columnMappings = {
   events: {
     toSnake: {
@@ -20,12 +21,21 @@ export const columnMappings = {
   },
   users: {
     toSnake: {
-      // ...
-    } as const,
+      passwordHash: 'password_hash',
+      googleId: 'google_id',
+      dietaryRestrictions: 'dietary_restrictions',
+      createdAt: 'created_at',
+      updatedAt: 'updated_at'
+    } as unknown as Record<keyof User, string>,
     toCamel: {
-      // ...
-    } as const,
-  }, shareLinks: {
+      password_hash: 'passwordHash',
+      google_id: 'googleId',
+      dietary_restrictions: 'dietaryRestrictions',
+      created_at: 'createdAt',
+      updated_at: 'updatedAt'
+    } as unknown as Record<string, keyof User>,
+  }, // סגירת האובייקט users
+  shareLinks: {
     toCamel: {
       event_id: 'eventId',
       created_by: 'createdBy',
@@ -43,6 +53,39 @@ export const columnMappings = {
       createdAt: 'created_at',
     },
   },
+  menuActions: {
+    toSnake: {
+      eventId: 'eventid',
+      userId: 'userid',
+      actionType: 'actiontype',
+      createdAt: 'created_at',
+      updatedAt: 'updated_at',
+    } as unknown as Record<string, keyof MenuAction>,
+    toCamel: {
+      eventid: 'eventId',
+      userid: 'userId',
+      actiontype: 'actionType',
+      created_at: 'createdAt',
+      updated_at: 'updatedAt',
+    } as unknown as Record<string, keyof MenuAction>,
+  },
+  menuActionsData: {
+    toSnake: {
+      itemId: 'itemid',
+      assignedTo: 'assignedto',
+      categoryId: 'categoryid',
+      newPosition: 'newposition',
+      isCategory: 'iscategory',
+    } as const,
+    toCamel: {
+      itemid: 'itemId',
+      assignedto: 'assignedTo',
+      categoryid: 'categoryId',
+      newposition: 'newPosition',
+      iscategory: 'isCategory',
+    } as const,
+  },
+
   // ... אפשר להוסיף טבלאות נוספות כאן
 };
 
