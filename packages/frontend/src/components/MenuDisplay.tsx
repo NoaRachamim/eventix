@@ -7,8 +7,7 @@ import { fetchAssignedMenuItems } from '../services/menuActionService';
 
 const MenuDisplay: React.FC = () => {
   const { t }: any = useTranslation();
-  const params = useParams<{ eventId: string }>();
-  const eventId = params.eventId || '646c8230-c716-4839-90ac-470721574d3a';
+  const {eventId} = useParams<{ eventId: string }>();
 
   const [assignedMenuItems, setAssignedMenuItems] = useState<AssignedMenuItem[] | null>(null);
   const [eventName, setEventName] = useState<string | null>(null);

@@ -6,6 +6,7 @@ import LanguageSwitcher from './components/LanguageSwitcher';
 import { useTranslation  } from 'react-i18next';
 import './App.css';
 import i18n from './i18n/i18n';
+import MenuDisplay from './components/MenuDisplay';
 
 function App() {
   const { t }: { t: (key: string) => string } = useTranslation();

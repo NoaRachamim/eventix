@@ -19,5 +19,7 @@
     "unassign": "Unassign",
     "assign_to_user": "Assign"
     ,"no_dishes_in_category": "No dishes in this category."
+      ,"no_event_id": "No event ID provided."
+
   }
 }
