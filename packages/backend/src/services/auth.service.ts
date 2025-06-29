@@ -79,7 +79,6 @@ class AuthService {
       createdAt: new Date(),
       updatedAt: new Date(),
       role: 'user' as const, // Default role, can be changed later
-      dietaryRestrictions: [],
 
     });
 
