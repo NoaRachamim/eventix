@@ -1,6 +1,6 @@
 import { Router, Request, Response } from 'express';
-import { handleMenuAction } from '../controllers/menuAction.controller';
-import { postMenuAction } from '../controllers/menuAction.controller';
+import { handleMenuAction } from '../controllers/menuActions.controller';
+import { postMenuAction } from '../controllers/menuActions.controller';
 
 const router = Router();
 

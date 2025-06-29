@@ -5,9 +5,9 @@ import {
   addCategory, removeCategory, updateCategory,
   addDish, updateDish, removeDish,
   assignDish, unassignDish,moveItem
-} from "../services/menuAction.service";
+} from "../services/menuActions.service";
 import { MenuAction } from "@eventix/shared";
-import { addMenuAction } from '../services/menuAction.service';
+import { addMenuAction } from '../services/menuActions.service';
 
 interface AuthenticatedRequest extends Request {
   user?: {

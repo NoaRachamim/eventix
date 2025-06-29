@@ -6,7 +6,7 @@ import express from 'express';
 import cors from 'cors';
 import healthRoutes from './routes/health';
 import eventsRoutes from './routes/events.router';
-import menuActionRoutes from './routes/menuAction.router';
+import menuActionRoutes from './routes/menuActions.router';
 import { authMiddleware } from './middlewares/authMiddleware';
 import cookieParser from 'cookie-parser';
 
