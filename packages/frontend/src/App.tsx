@@ -2,7 +2,6 @@ import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import EventsList from './components/EventsList';
 import EventDetails from './components/EventDetails';
-import MenuDisplay from './components/MenuDisplay';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import { useTranslation  } from 'react-i18next';
 import './App.css';
@@ -24,7 +23,7 @@ function App() {
 
           <LanguageSwitcher />
         </header>
-        <MenuDisplay />
+  
         <Routes>
           <Route path="/" element={<EventsList />} />
           <Route path="/event/:id" element={<EventDetails />} />

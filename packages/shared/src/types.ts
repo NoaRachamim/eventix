@@ -116,6 +116,13 @@ export interface EventResponse extends BaseResponse {
 export interface EventsResponse extends BaseResponse {
     data: Event[];
 }
+export interface AssignedMenuResponse {
+  success: boolean;
+  eventName?: string;
+  assignedMenuItems: AssignedMenuItem[];
+  error?: string;
+}
+
 export interface MenuActionsResponse extends BaseResponse {
     data: MenuAction[];
 }

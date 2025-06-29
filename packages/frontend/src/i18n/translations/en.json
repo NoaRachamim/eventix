@@ -9,7 +9,7 @@
   },
    "MenuDisplay": {
     "loading": "Loading menu...",
-    "title": "Menu for Event",
+    "title": "Menu for",
     "no_items": "No categories or dishes to display.",
     "tags": "Tags",
     "none": "None",
