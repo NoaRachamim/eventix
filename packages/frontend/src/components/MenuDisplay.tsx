@@ -260,7 +260,7 @@
 // export default MenuDisplay;
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { AssignedMenuItem, MenuItem } from '../../../shared/src';
+import { AssignedMenuItem, MenuItem,MenuAction } from '../../../shared/src';
 import { useTranslation } from 'react-i18next';
 import { fetchAssignedMenuItems } from '../services/menuActionService';
 
@@ -301,29 +301,32 @@ const MenuDisplay: React.FC = () => {
   }, [eventId, t]);
 
   function createMenuActionObject(
-    actionType: 'assign_dish' | 'unassign_dish',
-    item: MenuItem,
-    assignedUserId: string | null,
-    currentUserId: string,
-    eventId: string
-  ) {
-    return {
-      id: undefined,
-      eventid: eventId,
-      userid: currentUserId,
-      actiontype: actionType,
-      timestamp: new Date(),
-      itemid: item.id,
+  actionType: 'assign_dish' | 'unassign_dish',
+  item: MenuItem,
+  assignedUserId: string | null,
+  currentUserId: string,
+  eventId: string
+): MenuAction {
+  return {
+    id: '', // Will be generated automatically in the database
+    eventId: eventId,
+    userId: currentUserId,
+    actionType : actionType,
+    timestamp: new Date(),
+    actionData: {
+      itemId: item.id,
       name: item.name,
-      notes: item.notes || null,
-      tags: item.tags.length > 0 ? item.tags : null,
-      assignedto: assignedUserId,
-      categoryid: item.categoryId || null,
-      position: item.position || null,
-      newposition: null,
-      iscategory: item.isCategory,
-    };
-  }
+      notes: item.notes ,
+      tags: item.tags,
+      assignedTo: currentUserId,
+      categoryId: item.categoryId,
+      position: item.position, 
+      newPosition: 0,
+       isCategory: item.isCategory,
+    }
+   
+  };
+}
 
   if (loading) {
     return <div className="p-6 text-gray-600">{t('MenuDisplay.loading')}</div>;
@@ -409,7 +412,7 @@ const MenuDisplay: React.FC = () => {
                             {!isAssigned && (
                               <button
                                 onClick={() => {
-                                  const menuAction = createMenuActionObject(
+                                   const menuAction = createMenuActionObject(
                                     'assign_dish',
                                     item,
                                     loggedInUserId,
