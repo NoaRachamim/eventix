@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+<<<<<<< HEAD
 import { OAuth2Client } from 'google-auth-library';
 import { JwtPayload } from '../middlewares/authMiddleware';
 import { linkGoogleAccount } from '../services/user.service';
@@ -45,4 +46,33 @@ export const userController = async (
     console.error('Google linking error:', error);
     res.status(500).json({ message: 'Failed to link Google account' });
   }
+=======
+import { getUserById } from '../services/user.service';
+import { User } from '@eventix/shared'; // את זה כן מותר לך לייבא
+
+interface UserResponse {
+  success: boolean;
+  data: User;
+  error?: string;
+}
+
+export const usersController = {
+  getUserById: async (req: Request, res: Response) => {
+    console.log("Fetching user by ID:", req.params.id);
+
+    try {
+      const user = await getUserById(req.params.id);
+      if (!user) {
+        return res.status(404).json({ success: false, error: 'User not found' });
+      }
+
+      const response: UserResponse = { success: true, data: user };
+      res.json(response);
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
+ 
+
+>>>>>>> team2
 };
