@@ -1,6 +1,7 @@
+
 import React, { useState, ChangeEvent, FormEvent } from 'react';
 import { useTranslation } from 'react-i18next'; // ייבוא של useTranslation
-import i18n from '../i18n/i18n'; // ייבוא של i18n
+
 
 
 type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
@@ -13,6 +14,7 @@ interface FormData {
   language: 'en' | 'he';
   expectedCount: number;
   mealType: MealType;
+   hasRestriction: boolean ;
 }
 
 const getNowForInput = () => {
@@ -20,8 +22,10 @@ const getNowForInput = () => {
   now.setSeconds(0, 0);
   return now.toISOString().slice(0, 16);
 };
-
-const FormTailwind: React.FC = () => {
+interface FormTailwindProps {
+  onClose: () => void; 
+}
+const FormTailwind: React.FC<FormTailwindProps> = ({ onClose }) =>{
 const { t }: { t: (key: string) => string } = useTranslation();
   const [formData, setFormData] = useState<FormData>({
     title: '',
@@ -31,6 +35,7 @@ const { t }: { t: (key: string) => string } = useTranslation();
     language: 'en',
     expectedCount: 0,
     mealType: 'meat',
+    hasRestriction: false
   });
 
   const handleChange = (
@@ -43,17 +48,39 @@ const { t }: { t: (key: string) => string } = useTranslation();
     }));
   };
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    alert(JSON.stringify(formData, null, 2));
-  };
-  console.log(t('Create.title'))
+  const handleSubmit = async (e: FormEvent) => { 
+  e.preventDefault();
+  try {
+    const response = await fetch('/api/events', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData),
+    });
+
+    if (!response.ok) {
+      throw new Error('Network response was not ok');
+    }
+console.log("formData", formData);
+
+    const data = await response.json();
+ console.log('Event created successfully:', data);
+  onClose(); 
+    return data;
+    
+  } catch (error) {
+    console.error('Error creating event:', error);
+  }
+ 
+};
+
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+   
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md bg-white rounded-lg shadow-md p-4 mt-4 transition-shadow hover:shadow-xl max-h-[95vh] overflow-y-auto"
+        className=" pt-0 pb-0 pl-0 pr-0 w-full max-w-md bg-white rounded-lg shadow-md p-4 mt-4 transition-shadow hover:shadow-xl max-h-[95vh] overflow-y-auto"
       >
         <h3 className="mb-4 text-xl font-bold text-center text-gray-800">new event</h3>
 
@@ -164,6 +191,18 @@ const { t }: { t: (key: string) => string } = useTranslation();
             <option value="other">{t('Create.mealTypeOptions.other')}</option>
           </select>
         </div>
+        <div className="mb-2">
+  <label className="flex items-center">
+    <input
+      type="checkbox"
+      name="hasRestriction"
+      checked={formData.hasRestriction}
+      onChange={(e) => setFormData({ ...formData, hasRestriction: e.target.checked })}
+      className="mr-2"
+    />
+    {t('Create.hasRestriction')}
+  </label>
+</div>
 
         <button
           type="submit"
@@ -172,7 +211,7 @@ const { t }: { t: (key: string) => string } = useTranslation();
           {t('Create.submit')}
         </button>
       </form>
-    </div>
+    
   );
 };
 

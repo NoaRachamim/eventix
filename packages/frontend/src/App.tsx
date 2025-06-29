@@ -16,20 +16,25 @@ function App() {
   }, [i18n.language]);
 
   return (
-    <Router>
-      <div className="App">
+    <div className="App">
+      <Router>
         <header className="App-header">
           <h1>{t('title')}</h1>
 
           <LanguageSwitcher />
         </header>
-        <Routes>
-          <Route path="/" element={<EventsList />} />
-          <Route path="/event/:id" element={<EventDetails />} />
-          <Route path="*" element={<div>404 Not Found</div>} />
-        </Routes>
-      </div>
-    </Router>
+
+
+
+        <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
+          <Routes>
+            <Route path="/" element={<EventsList />} />
+            <Route path="/event/:id" element={<EventDetails />} />
+            <Route path="*" element={<div>404 Not Found</div>} />
+          </Routes>
+        </main>
+      </Router>
+    </div>
   );
 }
 

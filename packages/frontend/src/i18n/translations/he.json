@@ -24,6 +24,7 @@
     "expectedCount": "כמות מצופה",
     "location": "מיקום",
     "submit": "יצירת ארוע",
-    "language": "שפה"
+    "language": "שפה",
+    "hasRestriction": "האם יש מגבלה?"
   }
 }

@@ -1,12 +1,11 @@
 import { Router } from 'express';
 import { eventsController } from '../controllers/events.controller';
-// אם יש לך middleware לאימות משתמש:
-import {  authMiddleware } from '../middlewares/authMiddleware';
-
+import { authMiddleware } from '../middlewares/authMiddleware';
 const router = Router();
 
 router.get('/', eventsController.getAllEvents);
-router.get('/:id', eventsController.getEventById);
+// router.get('/:id',authMiddleware, eventsController.getEventById);
+// router.post('/',authMiddleware, eventsController.createEvent);
 
 // עדכון אירוע (רק למשתמש מחובר)
 router.put('/:id', authMiddleware, eventsController.updateEvent);
@@ -14,4 +13,7 @@ router.put('/:id', authMiddleware, eventsController.updateEvent);
 // מחיקת אירוע (רק למשתמש מחובר)
 router.delete('/:id',  authMiddleware, eventsController.deleteEvent);
 
+router.get('/:id', eventsController.getEventById);
+router.post('/', eventsController.createEvent);
+router.get('/getParticipantOfEvent/:id', eventsController.getParticipantOfEvent);
 export default router;

@@ -24,6 +24,7 @@
     "expectedCount": "Expected Count",
     "location": "Location",
     "submit": "Create Event",
-    "language": "Language"
+    "language": "Language",
+     "hasRestriction": "Are there restrictions?"
    }
   }
