@@ -21,5 +21,10 @@
     ,"no_dishes_in_category": "No dishes in this category."
       ,"no_event_id": "No event ID provided."
 
+  },
+  "EventExpired": {
+    "error_title": "Error",
+    "expired_message": "This event has been cancelled or has already passed.",
+    "apology_message": "We apologize for the inconvenience."
   }
 }
