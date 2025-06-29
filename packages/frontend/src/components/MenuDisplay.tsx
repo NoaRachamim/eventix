@@ -23,7 +23,7 @@ const MenuDisplay: React.FC = () => {
     const loadMenu = async () => {
       setLoading(true);
       setError(null);
-      try {
+      try  {
         const response = await fetchAssignedMenuItems(eventId);
         setAssignedMenuItems(response.assignedMenuItems);
         setEventName(response.eventName || null);
