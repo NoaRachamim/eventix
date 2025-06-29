@@ -7,7 +7,7 @@ import cors from 'cors';
 import healthRoutes from './routes/health';
 import eventsRoutes from './routes/events.router';
 import user_eventsRoutes from './routes/user_event.router'
-
+import emailRoutes from './routes/email.router'
 const app = express();
 const PORT = process.env.PORT || 3000;
 const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
@@ -23,6 +23,7 @@ app.use(express.json());
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
 app.use('/api/user_events', user_eventsRoutes);
+app.use('/api/email', emailRoutes);
 
 // Start server
 app.listen(PORT, () => {

@@ -4,6 +4,7 @@ import eventService from '../services/eventsService';
 import { Event } from '@eventix/shared';
 import EventCard from './EventCard';
 import apiService from '../services/apiServices';
+import { useTranslation } from 'react-i18next';
 
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
@@ -18,6 +19,7 @@ function EventsList() {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState<number>(5); // ברירת מחדל 5
+    const { t }: { t: (key: string) => string } = useTranslation();
   const navigate = useNavigate();
   // בטעינה ראשונית
   useEffect(() => {
@@ -99,7 +101,7 @@ function EventsList() {
           }}
           onClick={() => alert("כאן תוסיפי לוגיקה לפתיחת טופס הוספת אירוע")}
         >
-          הוספת אירוע
+          {t('EventList.add new event')}
         </button>
       </div>
       {/*ושורות תצוגת כרטיסים*/}
@@ -117,7 +119,7 @@ function EventsList() {
             cursor: 'pointer'
           }}
         >
-          תצוגת כרטיסים
+{t('EventList.row display')}
         </button>
         {/*שורות תצוגה באמצעות*/}
         <button
@@ -131,7 +133,7 @@ function EventsList() {
             cursor: 'pointer'
           }}
         >
-          תצוגת שורות
+{t('EventList.card display')}
         </button>
       </div>
       <div style={{
@@ -141,9 +143,9 @@ function EventsList() {
         marginBottom: '20px'
       }}>
 
-        <h2>Events ({events.length})</h2>
+        <h2> {t('EventList.events')} ({events.length})</h2>
         <div style={{ fontSize: '14px', opacity: 0.8 }}>
-          Backend Status: <span style={{
+          {t('EventList.backend status')} : <span style={{
             color: healthStatus === 'healthy' ? 'lightgreen' : 'salmon',
             fontWeight: 'bold'
           }}>
@@ -163,13 +165,14 @@ function EventsList() {
             cursor: loading ? 'not-allowed' : 'pointer'
           }}
         >
-          {loading ? 'Loading...' : 'Refresh'}
+          {loading ? `${t('EventList.loading')}...`  : `${t('EventList.refresh')}...`}
         </button>
       </div>
       <div style={{ marginBottom: '20px', textAlign: 'left' }}>
         <label dir="rtl" htmlFor="perPageSelect" style={{ marginRight: '8px', fontWeight: 'bold', direction: 'rtl', textAlign: 'right' }}>
-          מספר אירועים לעמוד:
+     {t('EventList.Number of events per page')} : 
         </label>
+        <br></br>
         <select
 
 
@@ -200,20 +203,21 @@ function EventsList() {
           borderRadius: '4px',
           marginBottom: '20px'
         }}>
-          Error: {error}
+          {t('EventList.error')}: {error}
         </div>
       )}
 
       {loading ? (
         <div style={{ textAlign: 'center', padding: '40px' }}>
-          loading ...
+          {t('EventList.loading')}...
         </div>
       ) : (
         <>
           {/* אירועים עתידיים */}
           {Upcomingevents.length > 0 ? (
             <div style={{ marginBottom: '40px' }}>
-              <h2 style={{ marginBottom: '16px' }}>אירועים קרובים</h2>
+
+              <h2 style={{ marginBottom: '16px' }}>`${t('EventList.upcoming events')}...`</h2>
               {viewMode === 'cards' ? (
                 <div
                   style={{
@@ -232,12 +236,13 @@ function EventsList() {
                 </div>
               ) : (
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+             
                   <thead>
                     <tr style={{ backgroundColor: '#f2f2f2' }}>
-                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>כותרת</th>
-                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>תאריך</th>
-                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>מיקום</th>
-                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>תפקיד</th>
+                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.title')}</th>
+                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.datetime')}</th>
+                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.location')}</th>
+                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.role')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -267,7 +272,7 @@ function EventsList() {
             </div>
           ) : (
             <div style={{ textAlign: 'center', padding: '20px', color: '#666' }}>
-              אין אירועים קרובים
+             {t('EventList.there are no upcoming events')}
             </div>
           )}
 
@@ -275,7 +280,7 @@ function EventsList() {
           {/* אירועים קודמים */}
           {PastEvents.length > 0 ? (
             <div>
-              <h2 style={{ marginBottom: '16px' }}>אירועים שעברו</h2>
+              <h2 style={{ marginBottom: '16px' }}>{t('EventList.past events')}</h2>
               {viewMode === 'cards' ? (
                 <div
                   style={{
@@ -296,10 +301,10 @@ function EventsList() {
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                   <thead>
                     <tr style={{ backgroundColor: '#f2f2f2' }}>
-                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>כותרת</th>
-                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>תאריך</th>
-                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>מיקום</th>
-                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>תפקיד</th>
+                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.title')}</th>
+                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.datetime')}</th>
+                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.location')}</th>
+                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.role')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -327,7 +332,7 @@ function EventsList() {
             </div>
           ) : (
             <div style={{ textAlign: 'center', padding: '20px', color: '#666' }}>
-              אין אירועים קודמים
+             {t('EventList.there are no previous events')}
             </div>
           )}
 
@@ -344,7 +349,7 @@ function EventsList() {
                   cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
                 }}
               >
-                Previous
+                {t('EventList.previous')}
               </button>
 
               {[...Array(totalPages)].map((_, index) => {
@@ -374,7 +379,7 @@ function EventsList() {
                   cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
                 }}
               >
-                Next
+                {t('EventList.next')}
               </button>
             </div>
           )}
@@ -395,10 +400,10 @@ function EventsList() {
               cursor: 'pointer',
             }}
           >
-            ← Back to Events
+            ← {t('EventList.back to events')}
           </button>
 
-          <h2>Event Details</h2>
+          <h2>{t('EventList.event details')}</h2>
           <EventCard event={selectedEvent} />
         </div>
       )}
