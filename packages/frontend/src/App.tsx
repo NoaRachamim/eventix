@@ -8,6 +8,7 @@ import './App.css';
 import i18n from './i18n/i18n';
 import MenuDisplay from './components/MenuDisplay';
 
+
 function App() {
   const { t }: { t: (key: string) => string } = useTranslation();
   
@@ -24,7 +25,7 @@ function App() {
 
           <LanguageSwitcher />
         </header>
-  
+  <MenuDisplay></MenuDisplay>
         <Routes>
           <Route path="/" element={<EventsList />} />
           <Route path="/event/:id" element={<EventDetails />} />
