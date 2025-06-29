@@ -16,6 +16,7 @@ export async function getAllMenuActions(): Promise<MenuAction[]> {
     .order('timestamp', { ascending: true });
 
   if (error) {
+    console.log(error);
     throw new Error(error.message);
   }
 
@@ -55,7 +56,6 @@ export async function getAllMenuActions(): Promise<MenuAction[]> {
   });
 
 }
-
 
 export async function getMenuActionById(id: string): Promise<MenuAction | null> {
   const { data, error } = await supabase
@@ -103,32 +103,8 @@ export async function getMenuActionById(id: string): Promise<MenuAction | null> 
   };
 }
 
-// פונקציה ליצירת מזהה ייחודי עבור פעולת תפריט חדשה
-async function generateUniqueId(): Promise<string> {
-  let id: string;
-  let exists = true;
-
-  while (exists) {
-    id = uuidv7(); 
-    const { data, error } = await supabase
-      .from('menuaction')
-      .select('id')
-      .eq('id', id)
-      .maybeSingle(); 
-
-    if (error) throw new Error('Failed to check ID uniqueness');
-    exists = !!data;
-  }
-
-  return id!;
-}
-
-
 export async function createMenuAction(menuAction: Omit<MenuAction, 'id'>): Promise<MenuAction> {
-  const id = await generateUniqueId();
-
   const flatMenuAction = {
-    id,
     eventId: menuAction.eventId,
     userId: menuAction.userId,
     actionType: menuAction.actionType,
@@ -155,7 +131,6 @@ export async function createMenuAction(menuAction: Omit<MenuAction, 'id'>): Prom
 
   return {
     ...base,
-    id,
     timestamp: data.timestamp,
     actionData: {
       ...actionData,
@@ -166,24 +141,3 @@ export async function createMenuAction(menuAction: Omit<MenuAction, 'id'>): Prom
     },
   };
 }
-
-
-
-
-// export async function createMenuAction(menuAction: Omit<MenuAction, 'id'>): Promise<MenuAction> {
-//   const snakeCaseMenuAction = mapKeys(menuAction, toSnake);
-//   const { data, error } = await supabase
-//     .from(tableName)
-//     .insert([snakeCaseMenuAction])
-//     .select()
-//     .single();
-
-//   if (error) {
-//     throw new Error(error.message);
-//   }
-
-//   if (!data) throw new Error('Failed to create menu action');
-
-//   return mapKeys<MenuAction>(data, toCamel);
-// }
-

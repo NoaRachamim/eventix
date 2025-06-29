@@ -46,7 +46,7 @@ export interface MenuAction {
     actionData: MenuActionData;
     timestamp: Date;
 }
-export type MenuActionType = 'add_category' | 'remove_category' | 'add_dish' | 'remove_dish' | 'update_dish' | 'move_item' | 'assign_dish' | 'unassign_dish';
+export type MenuActionType = 'add_category' | 'remove_category' | 'add_dish' | 'remove_dish' | 'update_dish' | 'update_category' | 'move_item' | 'assign_dish' | 'unassign_dish';
 export interface MenuActionData {
     itemId?: string;
     name?: string;

@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { getAllUsers, getUserById } from '../services/users.service';
-import { UsersResponse,UserResponse } from '@eventix/shared/src';
+import { UsersResponse,UserResponse } from '@eventix/shared/src ';
 
 
 export const usersController = {
