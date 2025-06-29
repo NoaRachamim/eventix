@@ -1,24 +1,25 @@
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { fetchEventByToken, EventSummary } from "../services/eventsService";
+import { fetchEventByToken } from "../services/eventsService";
 import EventPreview from './EventPreview';
 import EventFullView from "./EventFullView";
 import EventExpired from "./EventExpired";
 import EventShareView from "./EventShareView";
+import {EventDetailsView} from '@eventix/shared'
+
 
 const EventShareRouter: React.FC = () => {
-    const [event, setEvent] = useState<EventSummary | null>(null);
+    const [event, setEvent] = useState<EventDetailsView | null>(null);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [isExpired, setIsExpired] = useState(false);
     const [searchParams] = useSearchParams();
-    const token = searchParams.get("token");
+    const token = searchParams.get("token") || '';
   
     useEffect(() => {
       if (!token) {
         setIsExpired(true);
         return;
       }
-  
       fetchEventByToken(token)
       .then((res) => {
         setEvent(res.event);
@@ -35,11 +36,11 @@ const EventShareRouter: React.FC = () => {
 
   return (
     <div>
-      <EventShareView event={event} />
+      <EventShareView event={event} token={token}/>
       {isAuthenticated ? (
         <EventFullView event={event} />
       ) : (
-        <EventPreview event={event} />
+        <EventPreview />
       )}
     </div>
   );
@@ -47,16 +48,6 @@ const EventShareRouter: React.FC = () => {
 export default EventShareRouter;
 
 
-
-
-//   const fullMappedEvent = mapKeys<Event>(event, columnMappings.events.toCamel);
-//   const mappedEvent: PublicEvent = {
-//     id: fullMappedEvent.id,
-//     title: fullMappedEvent.title,
-//     datetime: fullMappedEvent.datetime,
-//     location: fullMappedEvent.location,
-//     mealType: fullMappedEvent.mealType,
-//   };
 
 
 

@@ -6,5 +6,12 @@
   },
   "Login": {
     "email": "מייל"
+  },
+   "EventPreview":{
+  "menu":"תפריט",
+  "singin":"התחבר",
+  "singup":"הרשם",
+  "seaMenu":"התפריט זמין לאחר התחברות"
+  
   }
 }

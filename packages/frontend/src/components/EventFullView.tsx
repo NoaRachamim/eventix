@@ -1,9 +1,8 @@
 import React from 'react';
-import { EventSummary } from '../services/eventsService';
-import { User } from '../services/authService';
+import {EventDetailsView} from '@eventix/shared'
 
 interface Props {
-  event: EventSummary;
+  event: EventDetailsView;
 }
 
 const EventFullView: React.FC<Props> = ({ event }) => {

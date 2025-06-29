@@ -6,5 +6,12 @@
   },
   "Login": {
     "email": "Email"
+  },
+  "EventPreview":{
+  "menu":"menu",
+  "singin":"sing in",
+  "singup":"sing up",
+  "seaMenu":"Please log in to access the menu"
   }
+
 }

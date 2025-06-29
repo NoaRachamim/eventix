@@ -141,3 +141,13 @@ export interface EventResponse extends BaseResponse {
 export interface EventsResponse extends BaseResponse {
   data: Event[];
 }
+
+//מייצג פרטי אורע מקוצרים להצגה לכולם
+export interface EventDetailsView {
+  title: string;
+  datetime: Date;
+  location: string;
+  description: string;
+  DietaryRestriction:string[];
+  joinedCount: number;
+}
