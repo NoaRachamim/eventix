@@ -1,5 +1,6 @@
 import { MenuAction, MenuActionData, User } from "@eventix/shared";
 import { time } from "console";
+
 // מיפויים לכל הטבלאות לפי הצורך
 export const columnMappings = {
   events: {
@@ -70,9 +71,11 @@ export const columnMappings = {
   }
   // ... אפשר להוסיף טבלאות נוספות כאן
 };
+
 // פונקציה גנרית להמרת מפתחות
 export function mapKeys<T>(obj: any, map: Record<string, keyof T>): T {
   return Object.fromEntries(
     Object.entries(obj).map(([k, v]) => [map[k] || k, v])
   ) as T;
 }
+
