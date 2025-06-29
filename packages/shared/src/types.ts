@@ -149,8 +149,8 @@ export interface EventDetailsView {
   description: string;
   DietaryRestriction:string[];
   joinedCount: number;
-  shareUrl: string;
 }
+
 // מייצג משתתף בארוע עם העדפת התזונה שלו
 export interface Attendee {
   name: string;

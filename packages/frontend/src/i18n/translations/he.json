@@ -6,5 +6,11 @@
   },
   "Login": {
     "email": "מייל"
+  },
+   "EventSharedView": {
+    "dietary": "העדפות תזונה",
+    "participants": "מספר המשתתפים",
+    "copyLink": "העתק קישור",
+    "linkCopied": "הקישור הועתק"
   }
-}
+}  

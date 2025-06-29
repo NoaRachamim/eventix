@@ -7,22 +7,9 @@ import { useTranslation  } from 'react-i18next';
 import './App.css';
 import i18n from './i18n/i18n';
 import EventSharedView from './components/EventSharedView'
-import './App.css';
 import { EventDetailsView } from '@eventix/shared';
 
 
-
-//====================
-const mockEvent :EventDetailsView = {
-  title: "ארוחת שישי משפחתית",
-  datetime: new Date("2025-07-12T18:30:00"),
-  location: "תל אביב, רח' השלום 10",
-  description: "מצפים לראות אתכם לארוחה כיפית עם אוכל טעים ואווירה נעימה",
-  DietaryRestriction:["ללא גלוטן","חלבי"],
-  joinedCount: 12,
-  shareUrl: "https://translate.google.com/?sl=en&tl=iw&text=expiration&op=translate"
-};
-//===========================
 function App() {
   const { t }: { t: (key: string) => string } = useTranslation();
   
@@ -40,8 +27,7 @@ function App() {
           <LanguageSwitcher />
         </header>
         <Routes>
-          {/* <Route path="/" element={<EventsList />} /> */}
-          <Route path="/" element={<EventSharedView myDetailsView={mockEvent} />} />
+          <Route path="/" element={<EventsList />} />
           <Route path="/event/:id" element={<EventDetails />} />
           <Route path="*" element={<div>404 Not Found</div>} />
         </Routes>

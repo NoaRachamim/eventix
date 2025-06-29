@@ -12,19 +12,6 @@ export const apiService: AxiosInstance = axios.create({
 });
 
 
-
-// apiService.interceptors.request.use(
-//   (config) => {
-//     const token = Cookies.get('token'); // לקרוא מה-cookie
-//     if (token) {
-//       config.headers['Authorization'] = `Bearer ${token}`;
-//     }
-//     return config;
-//   },
-//   (error) => Promise.reject(error)
-// );
-
-
 apiService.interceptors.response.use(
   (response) => response,
   (error) => {

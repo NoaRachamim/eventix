@@ -6,5 +6,11 @@
   },
   "Login": {
     "email": "Email"
+  },
+  "EventSharedView": {
+    "dietary": "Dietary restrictions",
+    "participants": "Number of participants",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied"
   }
 }
