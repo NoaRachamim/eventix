@@ -27,7 +27,7 @@ function App() {
 
           <LanguageSwitcher />
         </header>
-        
+
         {/* להעביר לטופס הרשמה או התחברות של אביטל */}
         {/* הוספתי כפתור להרשמה דרך גוגל */}
         <LoginPage />
@@ -35,9 +35,9 @@ function App() {
         <Routes>
           <Route path="/events" element={<EventsList />} />
           <Route path="/event/:id" element={<EventDetails />} />
-
-          <Route path="/" element={<ChangePassword />} />
-          <Route path="/login_page" element={<LoginPage />} />
+          <Route path="/ChangePassword" element={<ChangePassword />} />
+          <Route path="/" element={<Login />} />
+          <Route path="/" element={<LoginPage />} />
           <Route path="*" element={<div>404 Not Found</div>} />
         </Routes>
       </div>

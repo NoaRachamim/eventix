@@ -6,6 +6,7 @@ import { User } from '@eventix/shared';
 import { OAuth2Client } from 'google-auth-library';
 //A library that enables the creation and validation of JSON Web Tokens in JavaScript.
 import jwt from 'jsonwebtoken';
+import nodemailer from 'nodemailer';
 
 //JWT_SECRET is the secret key used to sign and verify JWT tokens.
 const JWT_SECRET = process.env.JWT_SECRET;
@@ -122,7 +123,7 @@ export async function getUserByEmail(email: string): Promise<User | null> {
       const { data, error } = await supabase
          .from(tableName)
          .select('*')
-         .eq('email', email)
+         .ilike('email', email)
          .single();
 
       //If there is an error in the query
@@ -256,6 +257,58 @@ export async function updateUser(id: string,
       console.error('[updateUser] ❌ Unexpected error:', error);
       throw error;
    }
+}
+export function isStrongPassword(password: string): boolean {
+  return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/.test(password);
+}
+
+export async function sendPasswordChangeEmail(email: string) {
+  const transporter = nodemailer.createTransport({
+    service: 'gmail',
+    auth: {
+      user: process.env.EMAIL_USER,
+      pass: process.env.EMAIL_PASS,
+    },
+  });
+
+  const mailOptions = {
+    from: process.env.EMAIL_USER,
+    to: email,
+    subject: 'Password Changed',
+    text: 'Your password was successfully changed. If you did not perform this action, please contact support immediately.'
+  };
+
+  try {
+    const info = await transporter.sendMail(mailOptions);
+    console.log(`Password change confirmation sent to ${email}`);
+    console.log('Email sent:', info.response);
+  } catch (err) {
+    console.error('Failed to send email:', err);
+  }
+}
+export async function updateUserPasswordHashById(userId: string, newHash: string) {
+  try {
+    const { data, error } = await supabase
+      .from('users')
+      .update({
+        password_hash: newHash,
+        updated_at: new Date().toISOString() // עדכון תאריך העדכון
+      })
+      .eq('id', userId)
+      .single();
+
+    if (error) {
+      console.log('Error updating password hash:', error);
+      console.error('Error code:', error.code);
+      return false; // החזר false במקרה של שגיאה
+    }
+
+    return true; // החזר true אם העדכון הצליח
+  } catch (err) {
+    console.log('Unexpected error during password update:', err);
+    console.error('Error updating password hash:', err);
+    return false; // החזר false במקרה של שגיאה בלתי צפויה
+  }
 }
 
 

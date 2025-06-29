@@ -12,7 +12,7 @@ function Login() {
   e.preventDefault();
   try {
     debugger;
-    const response = await fetch("http://localhost:3000/api/auth/login", {
+    const response = await fetch("http://localhost:3000/api/users/login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -24,7 +24,15 @@ function Login() {
     if (response.ok && data.success) {
       toast.success("Login successful!");
       setTimeout(() => {
-        navigate("/events");
+    //     const s=localStorage.getItem('eventShsredUrl')
+    // if(s!=null){
+    //   localStorage.removeItem('eventShsredUrl')
+    //  navigate(s)
+    // }
+    // else{
+    //   navigate('/events')
+    // }
+        navigate("/ChangePassword");
       }, 1000);
     } else {
       toast.error(data.error || "Login failed");

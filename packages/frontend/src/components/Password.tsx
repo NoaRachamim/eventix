@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
-
+import { fetchAuthenticatedUser } from '../services/usersService'; // עדכן את הנתיב
 function ChangePassword() {
     const [showCurrentPassword, setShowCurrentPassword] = useState(false);
     const [showNewPassword, setShowNewPassword] = useState(false);
@@ -34,12 +34,18 @@ function ChangePassword() {
         }
 
         try {
-            const response = await fetch("http://localhost:3000/api/auth/changePassword", {
+            const user = await fetchAuthenticatedUser(); // קבל את המשתמש המורשה
+
+            const response = await fetch("http://localhost:3000/api/users/changePassword", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({ currentPassword, newPassword })
+                body: JSON.stringify({ 
+                    userId: user.id, // שלח את ה-userId
+                    oldPassword: currentPassword, 
+                    newPassword : newPassword
+                })
             });
             const data = await response.json();
             if (response.ok && data.success) {

@@ -8,7 +8,6 @@ import express from 'express';
 import cors from 'cors';
 import healthRoutes from './routes/health';
 import eventsRoutes from './routes/events.router';
-import authRoutes from './routes/auth';
 import usersRoutes from './routes/users.router';
 
 const app = express();
@@ -34,16 +33,15 @@ app.use(cookieParser());
 
 // Routes
 // ...
-app.use('/api/auth', authRoutes);
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
 app.use('/api/users', usersRoutes);
 
 // עבור כל בקשה שלא תואמת ל-API routes, החזר את קובץ index.html של ה-React
-app.get('*', (req, res) => {
-  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups'); // ודאי שהכותרת מוגדרת גם כאן
-  res.sendFile(path.join(__dirname, '../../frontend/build', 'index.html'));
-});
+// app.get('*', (req, res) => {
+//   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups'); // ודאי שהכותרת מוגדרת גם כאן
+//   res.sendFile(path.join(__dirname, '../../frontend/build', 'index.html'));
+// });
 
 // Start server
 app.listen(PORT, () => {
