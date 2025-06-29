@@ -1,7 +1,12 @@
 import { Router, Request, Response } from 'express';
 import { handleMenuAction } from '../controllers/menuAction.controller';
+import { postMenuAction } from '../controllers/menuAction.controller';
 
 const router = Router();
+
+
+
+// router.post('/', postMenuAction);
 
 router.post('/', (req: Request, res: Response) => {
   const { menuAction, userId } = req.body;
@@ -16,3 +21,6 @@ router.post('/', (req: Request, res: Response) => {
 });
 
 export default router;
+
+
+

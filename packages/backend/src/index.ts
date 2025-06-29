@@ -7,6 +7,9 @@ import cors from 'cors';
 import healthRoutes from './routes/health';
 import eventsRoutes from './routes/events.router';
 import menuActionRoutes from './routes/menuAction.router';
+import { authMiddleware } from './middlewares/authMiddleware';
+import cookieParser from 'cookie-parser';
+
 
 
 const app = express();
@@ -23,8 +26,8 @@ app.use(express.json());
 // Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
-app.use('/api/menu', menuActionRoutes);
-
+app.use('/api/menu',authMiddleware, menuActionRoutes);
+app.use(cookieParser());
 
 
 

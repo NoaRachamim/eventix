@@ -7,8 +7,46 @@ import {
   assignDish, unassignDish,moveItem
 } from "../services/menuAction.service";
 import { MenuAction } from "@eventix/shared";
+import { addMenuAction } from '../services/menuAction.service';
 
-export async function handleMenuAction(req: Request, res: Response) {
+interface AuthenticatedRequest extends Request {
+  user?: {
+    userId: string;
+    email?: string;
+  };
+}
+
+
+export const postMenuAction = async (req: AuthenticatedRequest, res: Response) => {
+  // try {
+  //   // קליטת הנתונים שהגיעו מהקליינט
+  //   const { menuAction } = req.body;
+
+  //   // קליטת ה־access token מה־Authorization header
+  //   const authHeader = req.headers.authorization;
+  //   if (!authHeader) {
+  //     return res.status(401).json({ error: 'Missing Authorization header' });
+  //   }
+
+  //   const token = authHeader.split(' ')[1]; // Bearer <token>
+
+  //   // שולחת ל־service שיכניס את זה ל־Supabase
+  //   const result = await addMenuAction(menuAction, token);
+
+  //   if (result.error) {
+  //     return res.status(400).json({ error: result.error.message });
+  //   }
+
+  //   return res.status(201).json(result.data);
+  // } catch (err) {
+  //   console.error('Error in postMenuAction:', err);
+  //   return res.status(500).json({ error: 'Server error' });
+  // }
+};
+
+
+
+export async function handleMenuAction(req: AuthenticatedRequest, res: Response) {
   const { menuAction, userId } = req.body;
 
   console.log('התקבלה פעולה:', menuAction);
@@ -72,3 +110,4 @@ export async function handleMenuAction(req: Request, res: Response) {
     res.status(500).send(errorMessage);
   }
 }
+
