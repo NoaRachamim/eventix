@@ -170,7 +170,7 @@ export function useSignupForm() {
 
       alert("ההרשמה בוצעה בהצלחה!");
       reset();
-      navigate("/");
+      navigate("/events");
     } catch (error) {
       setServerError(error instanceof Error ? error.message : String(error));
     } finally {

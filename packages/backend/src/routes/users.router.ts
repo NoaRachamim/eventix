@@ -8,5 +8,7 @@ const router = Router();
 router.get('/auth/user', authMiddleware, usersController.getAuthenticatedUser);
 router.post('/verifyGoogleToken', usersController.verifyGoogleToken);
 router.get('/:email', usersController.getUserByEmail);
+
+
 router.post('/login', usersController.login); // Assuming you have a loginUser method in your controller
 export default router;

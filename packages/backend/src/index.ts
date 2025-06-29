@@ -10,7 +10,8 @@ import healthRoutes from './routes/health';
 
 import authRoutes from './routes/auth.router';
 import cookieParser from 'cookie-parser';
-import dietaryRestrictionsRouter from './routes/dietaryRestrictions.router';
+
+
 
 import eventsRoutes from './routes/events.router';
 import usersRoutes from './routes/users.router';
@@ -31,14 +32,14 @@ app.use(cookieParser());
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
 app.use('/api/auth', authRoutes);
-app.use('/api/dietary-restrictions', dietaryRestrictionsRouter);
+app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
 app.use(cookieParser()); 
 app.use(authRoutes);
 app.use('/api/users', usersRoutes);
 console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
 
 
-app.use("/api/dietary-restrictions", dietaryRestrictionRoutes);
+
 
 // Start server
 app.listen(PORT, () => {

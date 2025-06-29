@@ -6,7 +6,7 @@ import { getUserByEmail, getUserById } from '../services/users.service';
 
 export const AuthController = {
   /* ---------- Google OAuth ---------- */
-  googleRegister: async (req: Request, res: Response) =>{
+  googleRegister: async (req: Request, res: Response) => {
     try {
       console.log('🔵 googleRegister called with body:', req.body);
       const { token } = req.body;
@@ -20,7 +20,7 @@ export const AuthController = {
     }
   },
 
-  
+
   /* ---------- Classic register ---------- */
   /**
    * Handles user registration (classic signup)
@@ -57,7 +57,7 @@ export const AuthController = {
 
 
   /* ---------- Check if user exists by email ---------- */
-  checkIfUserExists: async (req: Request, res: Response) =>{
+  checkIfUserExists: async (req: Request, res: Response) => {
     try {
       const { email } = req.body;
       if (!email) return res.status(400).json({ message: 'Email is required' });
