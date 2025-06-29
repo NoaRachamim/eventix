@@ -8,20 +8,21 @@ export const apiService: AxiosInstance = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+   withCredentials: true,
 });
 
 
 
-apiService.interceptors.request.use(
-  (config) => {
-    const token = Cookies.get('token'); // לקרוא מה-cookie
-    if (token) {
-      config.headers['Authorization'] = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
+// apiService.interceptors.request.use(
+//   (config) => {
+//     const token = Cookies.get('token'); // לקרוא מה-cookie
+//     if (token) {
+//       config.headers['Authorization'] = `Bearer ${token}`;
+//     }
+//     return config;
+//   },
+//   (error) => Promise.reject(error)
+// );
 
 
 apiService.interceptors.response.use(

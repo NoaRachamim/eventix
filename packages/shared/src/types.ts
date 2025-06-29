@@ -141,6 +141,16 @@ export interface EventsResponse extends BaseResponse {
   data: Event[];
 }
 //=================================================
+//מייצג פרטי אורע מקוצרים להצגה לכולם
+export interface EventDetailsView {
+  title: string;
+  datetime: Date; 
+  location: string;
+  description: string;
+  DietaryRestriction:string[];
+  joinedCount: number;
+  shareUrl: string;
+}
 // מייצג משתתף בארוע עם העדפת התזונה שלו
 export interface Attendee {
   name: string;
@@ -152,8 +162,5 @@ export interface AttendeesResponse {
   success: boolean;
   data: Attendee[];
   error?: string;
-}
-export interface Efrat{
-  data:string;
 }
 //===================================================
