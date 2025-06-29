@@ -76,6 +76,7 @@ class AuthService {
       language: 'he',
       createdAt: new Date(),
       updatedAt: new Date(),
+      role: 'user',
     });
 
     const jwtPayload = { id: newUser.id, email: newUser.email };
@@ -116,6 +117,8 @@ class AuthService {
       language: payload.language ?? 'he',
       createdAt: new Date(),
       updatedAt: new Date(),
+      role: 'user' as const, // Ensure role is set to 'user' 
+      
     };
 
     // Save the user to the database
