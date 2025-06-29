@@ -1,7 +1,6 @@
 import { MenuAction, MenuActionData } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
-import { uuidv7 } from 'uuidv7';
 
 const tableName = 'menuaction';
 
@@ -62,7 +61,7 @@ export async function getMenuActionById(id: string): Promise<MenuAction | null> 
     .from('menuaction')
     .select('*')
     .eq('id', id)
-    .single(); // מחזיר אובייקט יחיד במקום מערך
+    .single(); 
 
   if (error) {
     if (error.code === 'PGRST116') return null; // לא נמצא

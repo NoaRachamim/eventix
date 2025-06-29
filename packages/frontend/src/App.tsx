@@ -18,17 +18,15 @@ function App() {
 
   return (
     <Router>
-      <div className="App -100">
+      <div className="App">
         <header className="App-header">
           <h1>{t('title')}</h1>
-
+<MenuDisplay></MenuDisplay>
           <LanguageSwitcher />
         </header>
-  
         <Routes>
           <Route path="/" element={<EventsList />} />
           <Route path="/event/:id" element={<EventDetails />} />
-          <Route path="/menu/:eventId" element={<MenuDisplay />} />
           <Route path="*" element={<div>404 Not Found</div>} />
         </Routes>
       </div>
