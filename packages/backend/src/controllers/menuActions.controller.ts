@@ -3,6 +3,7 @@ import { getAllMenuActions, getMenuActionById } from '../services/menuActions.se
 import { AssignedMenuItem, MenuAction, MenuActionResponse, MenuActionsResponse, MenuItem, User } from '@eventix/shared';
 import { get } from 'http';
 import { getAllUsers } from '../services/users.service';
+import { getAllEvents } from '../services/events.service';
 
 
 export const menuActionsController = {
@@ -37,12 +38,21 @@ export const menuActionsController = {
 
       const menuActions = await getAllMenuActions();//fetch all menu actions
       const users = await getAllUsers();//fetch all users
+      const events = await getAllEvents();//fetch all events
+
+      //chech if this event exist
+      const matchedEvent = events.find(event => event.id === eventId);
+
+      if (!matchedEvent) {
+        return res.status(404).json({ message: 'האירוע לא נמצא' });
+      }
 
       let assignedMenuItems: AssignedMenuItem[] = [];//result
+      const eventName=matchedEvent.title;//event's name
 
       //If no actions are found at all – returns an empty response without continuing processing.
       if (!menuActions || menuActions.length === 0) {
-        return res.status(200).json({ success: true, assignedMenuItems: [] });
+        return res.status(200).json({ success: true, eventName: eventName, assignedMenuItems: [] });
       }
 
       //Separates all actions by type:
@@ -57,7 +67,7 @@ export const menuActionsController = {
 
       //If there is not even one category – there is no point in continuing (portions depend on the categories).
       if (categoryArr.length === 0) {
-        return res.status(200).json({ success: true, assignedMenuItems: [] });
+        return res.status(200).json({ success: true, eventName: eventName, assignedMenuItems: [] });
       }
 
       //crate a category array
@@ -201,6 +211,7 @@ export const menuActionsController = {
         }
         res.status(200).json({
           success: true,
+           eventName: eventName,
           assignedMenuItems,
         });
       }
