@@ -71,10 +71,13 @@ export const eventsController = {
       language,
       mealType,
       expectedCount,
+      createdBy,
+      createdAt,
+      updatedAt
     } = req.body;
 
     // ולידציה דינמית לשדות חובה
-    if (!title || !datetime ) {
+    if (!title || !datetime || !createdBy) {
       return res.status(400).json({
         success: false,
         error: 'Missing required fields: title, datetime, or createdBy'
