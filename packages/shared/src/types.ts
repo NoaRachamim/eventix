@@ -33,6 +33,7 @@ export interface Event {
   createdBy: string; // User ID
   createdAt: Date;
   updatedAt: Date;
+  isLimited: boolean;
 }
 
 export type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
