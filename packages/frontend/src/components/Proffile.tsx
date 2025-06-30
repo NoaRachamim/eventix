@@ -186,10 +186,9 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   //   }
   //   fetchProfile();
   // }, []);
-  /////////////////// שלי
+
   const [googleId, setGoogleId] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
-  //////////////////// שלי
 
   useEffect(() => {
     async function loadUser() {
