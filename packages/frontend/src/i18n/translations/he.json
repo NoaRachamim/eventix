@@ -26,5 +26,40 @@
     "submit": "יצירת ארוע",
     "language": "שפה",
     "hasRestriction": "האם יש מגבלה?"
+  },
+  "EventCard":{
+    "id":"מזהה",
+    "role":"תפקיד",
+    "expected guests":"אורחים צפויים",
+    "where":"איפה",
+    "when":"מתי"
+  },
+    "EventDetails":{
+    "loading details":"טוען נתונים",
+    "event details":"פרטי אירוע",
+    "back to events":"חזרה לאירועים"
+  },
+    "EventList": {
+    "event details": "פרטי אירוע",
+    "back to events": "חזרה לאירועים",
+    "next": "הבא",
+    "previous": "קודם",
+    "there are no previous events": "אין אירועים קודמים",
+    "there are no upcoming events": "אין אירועים קרובים",
+    "role": "תפקיד",
+    "location": "מיקום",
+    "date": "תאריך",
+    "title": "כותרת",
+    "upcoming events": "אירועים קרובים",
+      "past events": "אירועים שעברו",
+    "error": "שגיאה",
+    "card display": "תצוגת כרטיסים",
+    "row display": "תצוגת שורות",
+    "Number of events per page": "מספר אירועים לעמוד",
+    "refresh": "רענן",
+    "loading": "טוען",
+    "backend status": "מצב אחורי",
+    "events": "אירועים",
+    "add new event": "הוספת אירוע חדש"
   }
 }

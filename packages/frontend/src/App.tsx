@@ -19,6 +19,10 @@ function App() {
     <div className="App">
       <Router>
         <header className="App-header">
+          <h1 style={{ fontSize: '48px', margin: 0 }}>Eventix</h1>
+          <div style={{ fontSize: '14px', opacity: 0.8 }}>
+            {/* סטטוס בריאות יועבר מהקומפוננטה הפנימית */}
+          </div>
           <h1>{t('title')}</h1>
 
           <LanguageSwitcher />
