@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import { tokenController } from '../controllers/token.controller';
 import { authMiddleware } from '../middlewares/authMiddleware';
-
 const router = Router();
 
 router.get('/test-token', tokenController.getTestToken);
