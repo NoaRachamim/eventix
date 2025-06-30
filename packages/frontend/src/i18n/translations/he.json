@@ -25,5 +25,11 @@
     "error_title": "שגיאה",
     "expired_message": "האירוע הזה בוטל או שכבר עבר.",
     "apology_message": "מצטערים על אי הנוחות."
+  },
+  "EventSharedView": {
+    "dietary": "העדפות תזונה",
+    "participants": "מספר המשתתפים",
+    "copyLink": "העתק קישור",
+    "linkCopied": "הקישור הועתק"
   }
 }

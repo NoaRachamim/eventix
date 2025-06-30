@@ -7,7 +7,7 @@
   "Login": {
     "email": "Email"
   },
-   "MenuDisplay": {
+  "MenuDisplay": {
     "loading": "Loading menu...",
     "title": "Menu for",
     "no_items": "No categories or dishes to display.",
@@ -17,14 +17,19 @@
     "not_assigned": "Not Assigned",
     "notes": "Notes:",
     "unassign": "Unassign",
-    "assign_to_user": "Assign"
-    ,"no_dishes_in_category": "No dishes in this category."
-      ,"no_event_id": "No event ID provided."
-
+    "assign_to_user": "Assign",
+    "no_dishes_in_category": "No dishes in this category.",
+    "no_event_id": "No event ID provided."
   },
   "EventExpired": {
     "error_title": "Error",
     "expired_message": "This event has been cancelled or has already passed.",
     "apology_message": "We apologize for the inconvenience."
+  },
+  "EventSharedView": {
+    "dietary": "Dietary restrictions",
+    "participants": "Number of participants",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied"
   }
 }

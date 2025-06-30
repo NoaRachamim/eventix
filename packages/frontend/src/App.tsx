@@ -6,6 +6,9 @@ import LanguageSwitcher from './components/LanguageSwitcher';
 import { useTranslation  } from 'react-i18next';
 import './App.css';
 import i18n from './i18n/i18n';
+import EventSharedView from './components/EventSharedView'
+import { EventDetailsView } from '@eventix/shared';
+
 
 function App() {
   const { t }: { t: (key: string) => string } = useTranslation();
