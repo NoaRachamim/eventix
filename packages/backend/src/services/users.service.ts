@@ -31,6 +31,21 @@ const client = new OAuth2Client(CLIENT_ID);
 const tableName = 'users';
 const { toCamel, toSnake } = columnMappings.users;
 
+export async function getAllUsers(): Promise<User[]> {
+  const { data, error } = await supabase
+    .from(tableName)
+    .select('*')
+    .order('created_at', { ascending: true });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  if (!data) return [];
+
+  return data.map(row => mapKeys<User>(row, toCamel));
+}
+
 export async function findUserByGoogleId(googleId: string): Promise<User | null> {
   const { data, error } = await supabase
     .from(tableName)
