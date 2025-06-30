@@ -9,7 +9,6 @@ import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import i18n from './i18n/i18n';
 
-// const CLIENT = 'http://480612303107-8hktn2197hvsaabtmvo9qqtulr0dv78c.apps.googleusercontent.com/'
 import { ToastContainer } from 'react-toastify';
 
 import SignupForm from './components/Signup/SignupForm';

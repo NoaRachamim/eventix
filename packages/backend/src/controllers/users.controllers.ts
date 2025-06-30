@@ -95,7 +95,6 @@ export const usersController = {
             res.status(500).json({ success: false, error: 'Server error' });
         }
     },
-    //////////////////// שלי
 
 // export const userController = {
    // Link Google account to an existing authenticated user
@@ -168,7 +167,6 @@ export const usersController = {
         res.status(500).json({ error: 'Failed to unlink Google account' });
         }
     },
-    //////////////////// שלי
 
 }
 

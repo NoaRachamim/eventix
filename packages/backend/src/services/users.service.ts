@@ -295,7 +295,6 @@ export async function updateUser(id: string,
 }
 
 
-/////////////////////// שלי
 /**
  * Links a Google account to an existing user by verifying the Google ID token
  * and updating the user record with the Google ID.
@@ -368,4 +367,3 @@ export const unlinkGoogle = async (userId: string) => {
     }
     return data;
  };
-/////////////////////// שלי
