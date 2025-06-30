@@ -1,38 +1,55 @@
+// ייבוא של nodemailer – ספרייה לשליחת מיילים
+import nodemailer from 'nodemailer';
 
-import  nodemailer from 'nodemailer';
-import dotenv from 'dotenv'
-import { error } from 'console';
+// ייבוא dotenv – כדי לטעון משתני סביבה מקובץ .env
+import dotenv from 'dotenv';
 
-dotenv.config();
 
-const transporter=nodemailer.createTransport({
-    service:'gmail',
-    auth:{
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS
+
+dotenv.config(); // טוען את משתני הסביבה (EMAIL_USER, EMAIL_PASS) לקובץ process.env
+
+// הגדרה של transporter – אובייקט דרכו שולחים מייל
+const transporter = nodemailer.createTransport({
+  service: 'gmail', // מציין שנשתמש בשירות Gmail
+  auth: {
+    user: process.env.EMAIL_USER, // כתובת השולח (מה .env)
+    pass: process.env.EMAIL_PASS  // סיסמה לאפליקציה (App Password)
   },
-    tls: {
-    rejectUnauthorized: false
+  tls: {
+    rejectUnauthorized: false // מונע שגיאות של תעודות SSL. מתאים לפיתוח בלבד!
   }
 });
+
+// ממשק שמגדיר את מבנה התוצאה שהפונקציה תחזיר
 interface SendMailResult {
-  success: boolean;
-  error?: Error;
+  success: boolean;     // האם השליחה הצליחה
+  error?: Error;        // אם נכשל – תכיל את השגיאה
 }
-export async function sendMail(to:string,subject:string,text:string):Promise<SendMailResult> {
-    try{
-        await transporter.sendMail({
-            from:`'מנהל אירועים'<${process.env.EMAIL_USER}>`,
-            to,
-            subject,
-            text
-        });
-        console.log(`${to}המייל נשלח אל`);
-        return { success: true };
-    }
-    catch(error)
-    {
-         console.log(`${to}שליחת המייל נכשלה אל `,error);
-         return { success: false ,error: error as Error };
-    }
+
+// פונקציה אסינכרונית ששולחת מייל
+export async function sendMail(
+  to: string,            // כתובת הנמען
+  subject: string,       // נושא המייל
+  text: string           // גוף המייל (טקסט פשוט)
+): Promise<SendMailResult> {
+  try {
+    // שליחת המייל בפועל דרך Nodemailer
+    await transporter.sendMail({
+      from: `'מנהל אירועים' <${process.env.EMAIL_USER}>`, // שם השולח + כתובת
+      to,      // נמען
+      subject, // נושא
+      text     // גוף ההודעה
+    });
+
+    // אם הצליח – הודעה ללוג
+    console.log(`${to} המייל נשלח אל`);
+    return { success: true }; // מחזיר הצלחה
+  } catch (error) {
+    // במקרה של שגיאה – הודעה ללוג עם השגיאה
+    console.log(`${to} שליחת המייל נכשלה אל`, error);
+    return {
+      success: false,
+      error: error as Error // המרה מפורשת ל-Type Error
+    };
+  }
 }
