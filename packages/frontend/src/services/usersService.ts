@@ -61,6 +61,7 @@ export const updateUser = async (id:string, name: string, email: string, languag
 
     throw new Error('Something went wrong');
   }
+
 };
 
 
@@ -91,6 +92,7 @@ export const fetchAuthenticatedUser = async (): Promise<User> => {
 export const verifyGoogleToken = async (token: string): Promise<VerifyGoogleTokenResponse> => {
   return await postRequest<VerifyGoogleTokenResponse>('users/verifyGoogleToken', { token });
 };
+// פונקציה לשחזור סיסמה
 
 
 export const linkGoogleAccount = async (token: string) => {
