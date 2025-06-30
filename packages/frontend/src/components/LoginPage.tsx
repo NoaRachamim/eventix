@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { verifyGoogleToken } from '../services/usersService';
+import { fetchAuthenticatedUser, verifyGoogleToken } from '../services/usersService';
 //A TypeScript block that allows you to declare global variables or objects that are not automatically recognized by TypeScript.
 declare global {
     //Extending the global 'Window' interface in the browser.
@@ -79,6 +79,7 @@ const LoginPage: React.FC = () => {
             {/* delete */}
             {/* Example of calling the endpoint for logged-in user details */}
            
+            
         </div >
     );
 };
