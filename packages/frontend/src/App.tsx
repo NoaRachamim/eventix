@@ -1,16 +1,17 @@
-import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import EventsList from './components/EventsList';
-import EventDetails from './components/EventDetails';
-import LanguageSwitcher from './components/LanguageSwitcher';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import './App.css';
-import i18n from './i18n/i18n';
+import EventDetails from './components/EventDetails';
+import EventsList from './components/EventsList';
+import LanguageSwitcher from './components/LanguageSwitcher';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
+import i18n from './i18n/i18n';
+
+// const CLIENT = 'http://480612303107-8hktn2197hvsaabtmvo9qqtulr0dv78c.apps.googleusercontent.com/'
 import { ToastContainer } from 'react-toastify';
 
-import { ok } from 'assert';
 import SignupForm from './components/Signup/SignupForm';
 
 

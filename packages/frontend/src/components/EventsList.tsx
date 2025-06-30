@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { checkHealth } from '../services/apiServices';
 import { fetchEvents } from '../services/eventsService';
 import { Event } from '@eventix/shared';
 import EventCard from './EventCard';

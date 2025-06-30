@@ -78,6 +78,7 @@ const LoginPage: React.FC = () => {
             <div id="google-signin-button"></div>
             {/* delete */}
             {/* Example of calling the endpoint for logged-in user details */}
+           
             
         </div >
     );

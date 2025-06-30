@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { fetchEventDetails } from '../services/eventsService';
-import { Event } from '@eventix/shared';
+import { Event } from '@eventix/shared/src/types';
 import EventCard from './EventCard';
 
 const EventDetails = () => {
