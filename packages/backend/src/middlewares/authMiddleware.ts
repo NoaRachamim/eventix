@@ -1,18 +1,10 @@
-import { UserRole } from "@eventix/shared";
-import { Request, Response, NextFunction } from "express";
+import { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
-<<<<<<< HEAD
-
-export interface JwtPayload {
-  userId: string;
-  email?: string;
-=======
 //Defines what the information contained within the token looks like
 interface JwtPayload {
     userId: string;
     email?: string;
     role?: string; // Optional, can be used for role-based access control
->>>>>>> team2
 }
 //Sets the maximum time without activity: 30 minutes.
 const MAX_INACTIVITY_MS = 30 * 60 * 1000;

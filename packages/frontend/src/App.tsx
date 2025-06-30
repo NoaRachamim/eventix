@@ -1,4 +1,3 @@
-import { GoogleOAuthProvider } from '@react-oauth/google';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
@@ -6,7 +5,6 @@ import './App.css';
 import EventDetails from './components/EventDetails';
 import EventsList from './components/EventsList';
 import LanguageSwitcher from './components/LanguageSwitcher';
-import LinkGoogleAccount from './components/LinkGoogleAccount';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import i18n from './i18n/i18n';
@@ -46,12 +44,6 @@ function App() {
           <Route path='/signup' element={<SignupForm></SignupForm>}></Route>
           <Route path="*" element={<div>404 Not Found</div>} />
         </Routes>
-
-        <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID!}>
-          <div className="App">
-            <LinkGoogleAccount />
-          </div>
-        </GoogleOAuthProvider>
       </Router>
 
       

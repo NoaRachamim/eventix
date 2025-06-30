@@ -79,7 +79,7 @@ class AuthService {
       createdAt: new Date(),
       updatedAt: new Date(),
       role: 'user' as const, // Default role, can be changed later
-      dietaryRestrictions: [],
+      // dietaryRestrictions: [],
 
     });
 
@@ -122,7 +122,7 @@ class AuthService {
       createdAt: new Date(),
       updatedAt: new Date(),
       role: 'user' as const,
-      dietaryRestrictions: [], // ✅ הוספת שדה חובה
+      // dietaryRestrictions: [], // ✅ הוספת שדה חובה
 
       // Default role, can be changed later // Initialize empty array for dietary restrictions
     };
