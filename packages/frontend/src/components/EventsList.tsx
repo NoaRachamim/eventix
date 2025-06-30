@@ -4,9 +4,11 @@ import { useNavigate } from 'react-router-dom';
 import { fetchEvents } from '../services/eventsService';
 import { Event } from '@eventix/shared';
 import EventCard from './EventCard';
-import { checkHealth } from '../services/apiServices';
- import UserIcon from './UserIcon';
-import Profile from './Profile';
+ import { checkHealth } from '../services/apiServices';
+
+import Profile from './Proffile';
+import {  FaUserCircle } from 'react-icons/fa';
+const UserIcon = FaUserCircle as React.FC;
 
 const EventsList = () => {
   const [events, setEvents] = useState<Event[]>([]);
@@ -38,7 +40,8 @@ const EventsList = () => {
   useEffect(() => {
     loadEvents();
     checkHealth().then((res) => {
-      setHealthStatus(res.success ? 'healthy' : 'unhealthy');
+      const result = res as { success: boolean };
+      setHealthStatus(result.success ? 'healthy' : 'unhealthy');
     }).catch(() => {
       setHealthStatus('unhealthy');
     });
