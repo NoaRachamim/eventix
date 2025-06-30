@@ -106,7 +106,7 @@ export interface EventWithDetails {
   participants: UserEvent[];
   menu: MenuItem[];
   shareLink?: ShareLink;
-  userRole?: UserRole; // Current user's role in this event
+  userRole?: UserRole; //משתמש תפקיד באירוע
 }
 
 // Join/Share Flow Types
