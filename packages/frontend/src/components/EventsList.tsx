@@ -1,17 +1,14 @@
 import { useEffect, useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { fetchEvents } from '../services/eventsService';
 import { Event } from '@eventix/shared';
 import EventCard from './EventCard';
-import { FaUserCircle } from 'react-icons/fa';
-import 'react-tooltip/dist/react-tooltip.css';
-import Profile from '../components/Profile';
-import { Tooltip } from 'react-tooltip';
-import { apiService } from '../services/apiServices';
+import { checkHealth } from '../services/apiServices';
+ import UserIcon from './UserIcon';
+import Profile from './Profile';
 
-const UserIcon = FaUserCircle as React.FC;
-
-function EventsList() {
+const EventsList = () => {
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -25,31 +22,27 @@ function EventsList() {
     loadEvents();
   }, []);
 
-    const loadEvents = async () => {
-        try {
-            setLoading(true);
-            setError(null);
-            const fetchedEvents = await apiService.getEvents();
-            setEvents(fetchedEvents);
-        } catch (err) {
-            setError(err instanceof Error ? err.message : 'Failed to load events');
-        } finally {
-            setLoading(false);
-        }
-    };
+  const loadEvents = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const data = await fetchEvents();
+      setEvents(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'שגיאה בטעינת אירועים');
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    const checkHealth = async () => {
-        try {
-            const health = await apiService.checkHealth();
-            setHealthStatus(health.success ? 'healthy' : 'unhealthy');
-        } catch (err) {
-            setHealthStatus('unhealthy');
-        }
-    };
-
-    const handleEventClick = (event: Event) => {
-        navigate(`/event/${event.id}`);
-    };
+  useEffect(() => {
+    loadEvents();
+    checkHealth().then((res) => {
+      setHealthStatus(res.success ? 'healthy' : 'unhealthy');
+    }).catch(() => {
+      setHealthStatus('unhealthy');
+    });
+  }, []);
 
   return (
     <div>
@@ -63,8 +56,7 @@ function EventsList() {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
           <button
-            data-tooltip-id="profile-tooltip"
-            data-tooltip-content="Go to Profile"
+            title="Go to Profile"
             onClick={() => setIsProfileOpen(true)}
             style={{
               background: 'none',
@@ -77,21 +69,20 @@ function EventsList() {
           >
             {profileImage ? (
               <img
-                src={profileImage}
-                alt="Profile"
-                style={{
-                  width: '42px',
-                  height: '42px',
-                  borderRadius: '50%',
-                  objectFit: 'cover',
-                  border: '2px solid white'
-                }}
+          src={profileImage}
+          alt="Profile"
+          style={{
+            width: '42px',
+            height: '42px',
+            borderRadius: '50%',
+            objectFit: 'cover',
+            border: '2px solid white'
+          }}
               />
             ) : (
               <UserIcon />
             )}
           </button>
-          <Tooltip id="profile-tooltip" place="bottom" />
         </div>
       </header>
 
