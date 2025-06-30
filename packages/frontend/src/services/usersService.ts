@@ -1,5 +1,5 @@
 import { User } from '@eventix/shared';
-import { getRequest, postRequest } from './apiServices';
+import apiService from './apiServices';
 
 interface UserResponse {
   success: boolean;
@@ -15,7 +15,7 @@ interface VerifyGoogleTokenResponse {
 }
 
 export const fetchAuthenticatedUser = async (): Promise<User> => {
-  const response = await getRequest<UserResponse>('users/auth/user');
+  const response = await apiService.getRequest<UserResponse>('users/auth/user');
   console.log('Response from /users/auth/user:', response);
 
   if (response.success && response.user) {
@@ -26,5 +26,5 @@ export const fetchAuthenticatedUser = async (): Promise<User> => {
 };
 
 export const verifyGoogleToken = async (token: string): Promise<VerifyGoogleTokenResponse> => {
-  return await postRequest<VerifyGoogleTokenResponse>('users/verifyGoogleToken', { token });
+  return await apiService.postRequest<VerifyGoogleTokenResponse>('users/verifyGoogleToken', { token });
 };

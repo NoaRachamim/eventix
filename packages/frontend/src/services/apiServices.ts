@@ -1,21 +1,20 @@
+import { EventsResponse } from '@eventix/shared';
 import axios, { AxiosInstance } from 'axios';
 import Cookies from 'js-cookie';
 
 const BASE_URL = 'http://localhost:3001/api/';
 
-export const apiService: AxiosInstance = axios.create({
+const instance: AxiosInstance = axios.create({
   baseURL: BASE_URL,
-  withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
-
-
-apiService.interceptors.request.use(
+// בקשת טוקן מה־cookie והוספה לכותרת
+instance.interceptors.request.use(
   (config) => {
-    const token = Cookies.get('token'); // לקרוא מה-cookie
+    const token = Cookies.get('token');
     if (token) {
       config.headers['Authorization'] = `Bearer ${token}`;
     }
@@ -24,8 +23,8 @@ apiService.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-
-apiService.interceptors.response.use(
+// טיפול בתשובות שגיאה
+instance.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response) {
@@ -39,33 +38,43 @@ apiService.interceptors.response.use(
   }
 );
 
+// כל הפעולות בתוך אובייקט אחד
+const apiService = {
+  getRequest: async <T>(endpoint: string): Promise<T> => {
+    const response = await instance.get<T>(endpoint);
+    return response.data;
+  },
 
-export const getRequest = async <T>(endpoint: string): Promise<T> => {
-  const response = await apiService.get<T>(endpoint);
-  return response.data;
+  postRequest: async <T>(endpoint: string, data: any): Promise<T> => {
+    const response = await instance.post<T>(endpoint, data);
+    return response.data;
+  },
+
+  putRequest: async <T>(endpoint: string, data: any): Promise<T> => {
+    const response = await instance.put<T>(endpoint, data);
+    return response.data;
+  },
+
+  deleteRequest: async <T>(endpoint: string): Promise<T> => {
+    const response = await instance.delete<T>(endpoint);
+    return response.data;
+  },
+
+  checkHealth: async () => {
+    const response = await instance.get('/health');
+    return response.data;
+  },
+
+  // כאן אפשר להוסיף גם פונקציות מיוחדות כמו getEvents
+  getEvents: async (page:number=1,limit:number=5): Promise<EventsResponse> => {
+    const response = await instance.get(`/events?page=${page}&limit=${limit}`);
+    return response.data;
+  },
+  // getEvents: async (page: number = 1, limit: number = 5): Promise<EventsResponse> => {
+  //   const response = await instance.get<EventsResponse>(`/events?page=${page}&limit=${limit}`);
+  //   return response.data;
+  // },
+
 };
 
-
-export const postRequest = async <T>(endpoint: string, data: any): Promise<T> => {
-  const response = await apiService.post<T>(endpoint, data);
-  return response.data;
-};
-
-
-
-export const putRequest = async <T>(endpoint: string, data: any): Promise<T> => {
-  const response = await apiService.put<T>(endpoint, data);
-  return response.data;
-};
-
-
-export const deleteRequest = async <T>(endpoint: string): Promise<T> => {
-  const response = await apiService.delete<T>(endpoint);
-  return response.data;
-};
-
-
-export const checkHealth = async () => {
-  const response = await apiService.get('/health');
-  return response.data;
-};
+export default apiService;

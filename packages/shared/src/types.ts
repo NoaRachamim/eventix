@@ -11,10 +11,7 @@ export interface User {
   dietaryRestrictions: DietaryRestriction[];
   createdAt: Date;
   updatedAt: Date;
-  role: UserRole;
 }
-
-export type UserRole = 'administrator' | 'user';
 
 export interface DietaryRestriction {
   id: string;
@@ -45,11 +42,11 @@ export interface UserEvent {
   id: string;
   userId: string;
   eventId: string;
-  role: UserEventRole;
+  role: UserRole;
   joinedAt: Date;
 }
 
-export type UserEventRole = 'admin' | 'participant';
+export type UserRole = 'admin' | 'participant';
 
 // Menu and Dish Types
 export interface MenuAction {
@@ -88,6 +85,10 @@ export interface MenuItem {
   createdAt: Date;
   updatedAt: Date;
 }
+interface JwtPayload {
+  userId: string;
+  email?: string;
+}
 
 // Share Link Types
 export interface ShareLink {
@@ -109,7 +110,7 @@ export interface EventWithDetails {
   participants: UserEvent[];
   menu: MenuItem[];
   shareLink?: ShareLink;
-  UserEventRole?: UserEventRole; // Current user's role in this event
+  userRole?: UserRole; // Current user's role in this event
 }
 
 // Join/Share Flow Types
@@ -141,6 +142,18 @@ export interface EventResponse extends BaseResponse {
   data: Event;
 }
 
+
 export interface EventsResponse extends BaseResponse {
+  success: boolean;
   data: Event[];
+  totalItems?: number;     // סך כל האירועים במערכת
+  totalPages?: number;     // כמה עמודים יש בסה"כ
+  currentPage?: number;    // העמוד הנוכחי
+  error?: string;
+}
+export interface UserEventResponse extends BaseResponse {
+  data: UserEvent;
+}
+export interface UserEventsResponse extends BaseResponse {
+  data: UserEvent[];
 }
