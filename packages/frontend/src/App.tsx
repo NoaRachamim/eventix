@@ -8,6 +8,7 @@ import './App.css';
 import i18n from './i18n/i18n';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
+import { ToastContainer } from 'react-toastify';
 
 import { ok } from 'assert';
 import SignupForm from './components/Signup/SignupForm';
@@ -33,7 +34,7 @@ function App() {
         
         {/* להעביר לטופס הרשמה או התחברות של אביטל */}
         {/* הוספתי כפתור להרשמה דרך גוגל */}
-        <LoginPage />
+        
 
         <Routes>
           <Route path="/" element={<Login />} />
@@ -52,13 +53,14 @@ function App() {
 
    
 
-          
+        
 
       </div>
     
 
 
   );
+  
 };
 
 export default App;

@@ -102,7 +102,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useNavigate } from "react-router-dom";
 import * as yup from "yup";
 import { registerUser } from "../../services/authService"; // your registration service
-
+import { toast ,ToastContainer} from 'react-toastify';
 // Define schema using Yup for validation
 const schema = yup.object().shape({
   username: yup.string().required("נא להזין שם"),
@@ -168,9 +168,11 @@ export function useSignupForm() {
 
       await registerUser(payload); // your API service
 
-      alert("ההרשמה בוצעה בהצלחה!");
-      reset();
-      navigate("/events");
+      toast.success("ההרשמה בוצעה בהצלחה!");
+       setTimeout(() => navigate("/events"), 1000);
+
+     
+      
     } catch (error) {
       setServerError(error instanceof Error ? error.message : String(error));
     } finally {
@@ -192,5 +194,6 @@ export function useSignupForm() {
     selectedDietaryRestrictions,
     setSelectedDietaryRestrictions
   };
+
 }
 
