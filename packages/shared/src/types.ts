@@ -152,5 +152,34 @@ export interface AttendeesResponse {
   data: Attendee[];
   error?: string;
 }
+//מייצג פרטי אורע מקוצרים להצגה לכולם
+export interface EventDetailsView {
+  title: string;
+  datetime: Date;
+  location: string;
+  description: string;
+  DietaryRestriction:string[];
+  joinedCount: number;
+}
 
+//מחזיר פרטי ארוע מלאים + העדפות תזונה + רמת גישה והאים מחובר
+export type ShareLinkFullEvent = {
+  event: Event & {
+    participants: Attendee[];
+  };
+  accessLevel: string;
+  isAuthenticated: true;
+};
+
+//מחזיר שגיאה כאשר אין קישור שיתוף תקין
+export type ShareLinkErrorResult = {
+  error: string;
+  status: number;
+};
+//מחזיר את פרטי הארוע כאשר המשתמש לא מחובר
+export type ShareLinkNotAuthenticatedSuccess = {
+  event: EventDetailsView;
+  accessLevel: string;
+  isAuthenticated: false;
+};
 

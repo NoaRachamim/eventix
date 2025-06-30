@@ -12,7 +12,8 @@ function createToken(userId) {
 }
 
 // דוגמה לשימוש:
-//const userId = '19e53040-98db-4836-9179-4eeb97c506f8'
+//const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba'
 const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba';
+
 const token = createToken(userId);
 console.log('JWT Token:', token);

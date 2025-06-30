@@ -23,9 +23,8 @@ export const optionalAuthMiddleware = (
     req.user = decoded;
     console.log("Authenticated user:", req.user);
   } catch (error) {
-    // אם הטוקן לא תקין – המשך בלי משתמש
-    console.log("not user:", req.user);
-    console.warn("Invalid token, continuing unauthenticated");
+      console.warn("Invalid token");
+      return res.status(401).json({ error: "Invalid token" }); // אם הטוקן קיים אך לא תקין - החזר שגיאה
   }
 
   next();
