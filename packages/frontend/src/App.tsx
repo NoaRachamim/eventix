@@ -8,10 +8,14 @@ import LanguageSwitcher from './components/LanguageSwitcher';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import i18n from './i18n/i18n';
+<<<<<<< HEAD
 import { ToastContainer } from 'react-toastify';
 
 import SignupForm from './components/Signup/SignupForm';
 
+=======
+console.log('i18n');
+>>>>>>> e409fca9ed47553e692c4d810a88f6cd170457e8
 
 function App() {
   const { t }: { t: (key: string) => string } = useTranslation();

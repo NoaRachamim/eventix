@@ -7,6 +7,26 @@
   "Login": {
     "email": "מייל"
   },
+   "Create":{
+    "title": "שם הארוע",
+    "description": "תיאור",
+    "datetime": "תאריך וזמן",
+    "mealType": "סוג הארוחה",
+    "mealTypeOptions": {
+      "meat": "בשרי",
+      "dairy": "חלבי",
+      "vegetarian": "צמחוני",
+      "vegan": "טבעוני",
+      "kosher": "כשר",
+      "bbq": "על האש",
+      "other": "אחר"
+    },
+    "expectedCount": "כמות מצופה",
+    "location": "מיקום",
+    "submit": "יצירת ארוע",
+    "language": "שפה",
+    "hasRestriction": "האם יש מגבלה?"
+  },
   "EventCard":{
     "id":"מזהה",
     "role":"תפקיד",
