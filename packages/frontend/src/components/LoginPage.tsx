@@ -27,7 +27,11 @@ const LoginPage: React.FC = () => {
 
         } catch (error: any) {
             //Check if a user does not exist in the system
-            if (error.response?.status === 404) {
+            if (error.response?.status === 403) {
+                toast.error("You are not registered via Google. To log in, please change your profile settings.");
+                return;
+            }
+            else if (error.response?.status === 404) {
                 toast.error("User does not exist. Proceeding to registration...");
                 setTimeout(() => navigate("/register"), 4000);
                 //Transfer to Google registration

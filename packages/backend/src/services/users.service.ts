@@ -246,8 +246,17 @@ export async function verifyGoogleToken(idToken: string, res: Response): Promise
       let user;
       try {
          user = await getUserByEmail(email);
-         if (!user) return false;
-         if (user.googleId == null) return false;
+         if (!user) {
+            const err: any = new Error('User not found');
+            err.status = 404;
+            throw err;
+          }
+          
+          if (user.googleId == null) {
+            const err: any = new Error('User exists but has no linked Google account');
+            err.status = 403;
+            throw err;
+          }
          console.log(`[verifyGoogleToken] 👤 User found in DB: ${user.name} (${user.id})`);
 
 
@@ -256,7 +265,7 @@ export async function verifyGoogleToken(idToken: string, res: Response): Promise
          return true;
       } catch (dbError) {
          console.error('[verifyGoogleToken] ❌ DB error during user lookup:', dbError);
-         throw new Error('Database error during user lookup.');
+         throw dbError;
       }
    }
    catch (error: any) {
