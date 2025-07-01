@@ -1,25 +1,3 @@
-// import React from 'react';
-// import { EventSummary } from '../services/eventsService';
-
-// interface Props {
-//   event: EventSummary;
-//   token: string;
-
-// }
-
-// const EventShareView: React.FC<Props> = ({ event, token})  => {
-//   return (
-//     <div>
-//       <h1>{event.title}</h1>
-//       <p>{event.description}</p>
-//       {/* <p>תאריך: {event.date}</p> */}
-//     </div>
-//   );
-// };
-
-// export default EventShareView;
-
-
 import { Square2StackIcon } from "@heroicons/react/24/outline";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";

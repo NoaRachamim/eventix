@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { fetchEventByToken } from "../services/eventsService";
 import EventPreview from './EventPreview';
 import EventFullView from "./EventFullView";
@@ -12,9 +12,9 @@ const EventShareRouter: React.FC = () => {
     const [event, setEvent] = useState<EventDetailsView | null>(null);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [isExpired, setIsExpired] = useState(false);
-    const [searchParams] = useSearchParams();
-    const token = searchParams.get("token") || '';
-  
+    const { token = '' } = useParams();
+    console.log(token);
+    
     useEffect(() => {
       if (!token) {
         setIsExpired(true);
@@ -26,6 +26,7 @@ const EventShareRouter: React.FC = () => {
         setIsAuthenticated(res.isAuthenticated);
       })
       .catch((err) => {
+        console.log("error in front")
         console.warn("error:", err.message);
         setIsExpired(true);
       });

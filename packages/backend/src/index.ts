@@ -6,14 +6,17 @@ import cors from 'cors';
 import express from 'express';
 import healthRoutes from './routes/health';
 
-import cookieParser from 'cookie-parser';
 import authRoutes from './routes/auth.router';
 
 import dietaryRestrictionRoutes from './routes/dietaryRestriction.routes';
 import eventsRoutes from './routes/events.router';
-import menuActionsRoutes from './routes/menuActions.router';
+import shareLinkRoutes from './routes/share-link.routes';
+import cookieParser from 'cookie-parser';import menuActionsRoutes from './routes/menuActions.router';
 import usersRoutes from './routes/users.router';
 const app = express();
+
+app.use(cookieParser());
+
 const PORT = process.env.PORT || 3000;
 const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
 // Middleware
@@ -33,9 +36,9 @@ app.use(cookieParser());
 app.use(authRoutes);
 app.use('/api/users', usersRoutes);
 console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
-
-// Routes
+app.use('/api/share-link', shareLinkRoutes);
 app.use('/api/menu-actions', menuActionsRoutes);
+
 // Start server
 app.listen(PORT, () => {
   console.log(`:rocket: Server running on port ${PORT}`);

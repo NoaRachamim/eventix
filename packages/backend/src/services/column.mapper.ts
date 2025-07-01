@@ -1,7 +1,5 @@
 import { MenuAction, MenuActionData, User } from "@eventix/shared";
 import { time } from "console";
-
-// מיפויים לכל הטבלאות לפי הצורך
 export const columnMappings = {
   events: {
     toSnake: {
@@ -46,6 +44,24 @@ export const columnMappings = {
       created_at: 'createdAt',
       updated_at: 'updatedAt'
     } as unknown as Record<string, keyof User>,
+  }, // סגירת האובייקט users
+  shareLinks: {
+    toCamel: {
+      event_id: 'eventId',
+      created_by: 'createdBy',
+      expiration_date: 'expirationDate',
+      access_level: 'accessLevel',
+      usage_count: 'usageCount',
+      created_at: 'createdAt',
+    },
+    toSnake: {
+      eventId: 'event_id',
+      createdBy: 'created_by',
+      expirationDate: 'expiration_date',
+      accessLevel: 'access_level',
+      usageCount: 'usage_count',
+      createdAt: 'created_at',
+    },
   },
   menuActions: {
     toSnake: {
@@ -78,7 +94,7 @@ export const columnMappings = {
       newposition: 'newPosition',
       iscategory: 'isCategory',
     } as const,
-  }
+  },
 
   // ... אפשר להוסיף טבלאות נוספות כאן
 };

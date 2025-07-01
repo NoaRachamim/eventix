@@ -11,6 +11,9 @@ import MenuDisplay from './components/MenuDisplay';
 import i18n from './i18n/i18n';
 //import { ToastContainer } from 'react-toastify';
 import SignupForm from './components/Signup/SignupForm';
+import EventShareRouter from './components/EventShareRouter';
+
+
 function App() {
   const { t }: { t: (key: string) => string } = useTranslation();
   useEffect(() => {
@@ -29,6 +32,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Login />} />
           <Route path="/events" element={<EventsList />} />
+          <Route path="/share/:token" element={<EventShareRouter />} />
           <Route path="/event/:id" element={<EventDetails />} />
           <Route path="/register" element={<SignupForm />} />
           <Route path="/login_page" element={<LoginPage />} />

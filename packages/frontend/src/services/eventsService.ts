@@ -33,7 +33,6 @@ export const fetchEventByToken = async (token: string): Promise<{
   accessLevel: AccessLevel;
 }> => {
   const response = await getRequest<SharedEventResponse>(`/share-link/by-token/${token}`);
-
   if (response.success && response.data) {
     return {
       event: response.data.eventPreview,

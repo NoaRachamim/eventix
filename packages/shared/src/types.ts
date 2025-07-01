@@ -1,4 +1,6 @@
 
+// Core TypeScript Types for Meals Together
+// User and Authentication Types
 export interface User {
   id: string;
   name: string;
@@ -124,10 +126,15 @@ export interface EventResponse extends BaseResponse {
 export interface EventsResponse extends BaseResponse {
     data: Event[];
 }
-export interface AssignedMenuResponse {
+// מייצג משתתף בארוע עם העדפת התזונה שלו
+export interface Attendee {
+  name: string;
+  dietaryRestrictions?: string[];
+}
+// תגובה מהשרת שמכיל דטה של כל המשתתפים בארוע עם העדפות התזונה שלהם
+export interface AttendeesResponse {
   success: boolean;
-  eventName?: string;
-  assignedMenuItems: AssignedMenuItem[];
+  data: Attendee[];
   error?: string;
 }
 //מייצג פרטי אורע מקוצרים להצגה לכולם
@@ -136,9 +143,38 @@ export interface EventDetailsView {
   datetime: Date;
   location: string;
   description: string;
-  DietaryRestriction:DietaryRestriction[];
+  DietaryRestriction:string[];
   joinedCount: number;
 }
+
+//מחזיר פרטי ארוע מלאים + העדפות תזונה + רמת גישה והאים מחובר
+export type ShareLinkFullEvent = {
+  event: Event & {
+    participants: Attendee[];
+  };
+  accessLevel: string;
+  isAuthenticated: true;
+};
+
+//מחזיר שגיאה כאשר אין קישור שיתוף תקין
+export type ShareLinkErrorResult = {
+  error: string;
+  status: number;
+};
+//מחזיר את פרטי הארוע כאשר המשתמש לא מחובר
+export type ShareLinkNotAuthenticatedSuccess = {
+  event: EventDetailsView;
+  accessLevel: string;
+  isAuthenticated: false;
+};
+
+export interface AssignedMenuResponse {
+  success: boolean;
+  eventName?: string;
+  assignedMenuItems: AssignedMenuItem[];
+  error?: string;
+}
+
 
 export interface UsersResponse extends BaseResponse {
   data: User[];
@@ -152,3 +188,4 @@ export interface MenuActionsResponse extends BaseResponse {
 export interface MenuActionResponse extends BaseResponse {
   data: MenuAction;
 }
+//# sourceMappingURL=types.d.ts.map

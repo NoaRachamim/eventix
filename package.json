@@ -14,17 +14,19 @@
     "install:all": "npm install && npm install --workspace=packages/backend && npm install --workspace=packages/frontend && npm install --workspace=packages/shared"
   },
   "devDependencies": {
+    "@types/cookie-parser": "^1.4.9",
     "@heroicons/react": "^2.2.0",
-    "@types/js-cookie": "^3.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/react-router-dom": "^5.3.3",
     "@types/react-tooltip": "^3.11.0",
+    "@types/js-cookie": "^3.0.6",
     "autoprefixer": "^10.4.21",
     "concurrently": "^8.2.2",
     "postcss": "^8.5.6"
   },
   "dependencies": {
     "@floating-ui/dom": "^1.7.2",
+    "@heroicons/react": "^2.2.0",
     "axios": "^1.10.0",
     "js-cookie": "^3.0.5",
     "react-i18next": "^15.5.3",
