@@ -247,6 +247,7 @@ export async function verifyGoogleToken(idToken: string, res: Response): Promise
       try {
          user = await getUserByEmail(email);
          if (!user) return false;
+         if (user.googleId == null) return false;
          console.log(`[verifyGoogleToken] 👤 User found in DB: ${user.name} (${user.id})`);
 
 
