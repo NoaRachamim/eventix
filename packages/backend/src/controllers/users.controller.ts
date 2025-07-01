@@ -3,13 +3,13 @@ const { validationResult } = require('express-validator');
 
 // 
 
-import { Request, Response } from 'express';
-import { getAuthenticatedUserInfo, getUserByEmail, verifyGoogleToken, setAuthCookies, unlinkGoogle } from '../services/users.service';
 import { UserRole } from '@eventix/shared';
 import { JwtPayload } from '@supabase/supabase-js';
 import bcrypt from 'bcryptjs';
-import { supabase } from '../services/database.service';
 import { log } from 'console';
+import { Request, Response } from 'express';
+import { supabase } from '../services/database.service';
+import { getAuthenticatedUserInfo, getUserByEmail, setAuthCookies, unlinkGoogle } from '../services/users.service';
 
 import { OAuth2Client } from 'google-auth-library';
 // import { JwtPayload } from '../middlewares/authMiddleware';
