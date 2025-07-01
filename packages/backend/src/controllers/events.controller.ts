@@ -1,6 +1,18 @@
 import { Request, Response } from 'express';
-import { getAllEvents, getEventById, getUserEventsWithFilter } from '../services/events.service';
+import { getAllEvents
+  , getEventById
+  , getUserEventsWithFilter
+  , filterTitle
+  ,filterByFromDate
+  ,filterByToDate
+  ,filterByMealTypes, sortByname,
+  sortBynameDescending,
+  sortByDate,
+  sortByDateDescending,
+  sortByMealType,
+  sortByMealTypeDescending} from '../services/events.service';
 import { EventsResponse, EventResponse } from '@eventix/shared';
+import {  MealType } from '@eventix/shared';
 
 export const eventsController = {
   getAllEvents: async (req: Request, res: Response) => {
@@ -35,19 +47,62 @@ export const eventsController = {
       const { page: _p, pageSize: _ps, ...eventFilters } = req.query;
 
       // קריאה לפונקציה מה-service
-      const events = await getUserEventsWithFilter(
+      let events = await getUserEventsWithFilter(
         req,
         res,
         page,
         pageSize,
-        eventFilters
+        eventFilters,
       );
 
       // אם הפונקציה כבר החזירה תשובה (למשל 401), לא להחזיר שוב
       if (res.headersSent) return;
 
+        if (eventFilters.title) {
+        events = filterTitle(events, eventFilters.title as string);
+      }
+      if (eventFilters.fromDate) {
+        events = filterByFromDate(events, new Date(eventFilters.fromDate as string));
+      }
+      if (eventFilters.toDate) {
+        events = filterByToDate(events, new Date(eventFilters.toDate as string));
+      }
+      if (eventFilters.mealType) {
+        const mealTypes = Array.isArray(eventFilters.mealType)
+          ? eventFilters.mealType
+          : [eventFilters.mealType];
+        events = filterByMealTypes(events, mealTypes as MealType[]);
+      }
+
+      // מיון
+      switch (eventFilters.sort) {
+        case 'name':
+          events = sortByname(events);
+          break;
+        case 'nameDescending':
+          events = sortBynameDescending(events);
+          break;
+        case 'date':
+          events = sortByDate(events);
+          break;
+        case 'dateDescending':
+          events = sortByDateDescending(events);
+          break;
+        case 'mealType':
+          events = sortByMealType(events);
+          break;
+        case 'mealTypeDescending':
+          events = sortByMealTypeDescending(events);
+          break;
+        default:
+          // לא למיין
+          break;
+      }
+
+
       res.json({ success: true, data: events });
     } catch (error: any) {
+      console.error('Error fetching user events:', error);
       res.status(500).json({ success: false, error: error.message, data: [] });
     }
   },
