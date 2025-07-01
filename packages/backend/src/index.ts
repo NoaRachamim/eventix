@@ -7,7 +7,6 @@ import cors from 'cors';
 import healthRoutes from './routes/health';
 import authRoutes from './routes/auth.router';
 import cookieParser from 'cookie-parser';
-
 import eventsRoutes from './routes/events.router';
 import usersRoutes from './routes/users.router';
 import dietaryRestrictionRoutes from './routes/dietaryRestriction.routes';

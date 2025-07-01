@@ -231,6 +231,9 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   };
 const handledeleteAccount = async () => {
 
+const user = await fetchAuthenticatedUser();
+const id = user.id;
+
 }
   const handleSaveAll = async () => {
     if (!validateName(name)) {

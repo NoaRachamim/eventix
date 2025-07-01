@@ -45,7 +45,7 @@ export const updateUser = async (id:string, name: string, email: string, languag
 
   try {
      const response = await putRequest<UserResponse>(`/users/update/${id}`, { name, email, language, dietary_restrictions_ids });
-    console.log("Update response:", response);
+     console.log("Update response:", response);
     if (response.success) {
       return true;
     } else {
