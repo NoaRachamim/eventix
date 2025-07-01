@@ -8,7 +8,6 @@ import LanguageSwitcher from './components/LanguageSwitcher';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import i18n from './i18n/i18n';
-
 import { ToastContainer } from 'react-toastify';
 
 import SignupForm from './components/Signup/SignupForm';
@@ -28,6 +27,10 @@ function App() {
     <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
       <Router>
         <header className="App-header">
+          <h1 style={{ fontSize: '48px', margin: 0 }}>Eventix</h1>
+          <div style={{ fontSize: '14px', opacity: 0.8 }}>
+            {/* סטטוס בריאות יועבר מהקומפוננטה הפנימית */}
+          </div>
           <h1>{t('title')}</h1>
           <LanguageSwitcher />
         </header>

@@ -28,7 +28,6 @@ export interface Event {
     language: 'en' | 'he';
     mealType: MealType;
     expectedCount: number;
-    actualCount: number;
     createdBy: string;
     createdAt: Date;
     updatedAt: Date;
@@ -77,6 +76,12 @@ export interface MenuItem {
     createdAt: Date;
     updatedAt: Date;
 }
+export interface JwtPayload {
+  userId: string;
+  email?: string;
+}
+
+// Share Link Types
 export interface ShareLink {
     id: string;
     eventId: string;
@@ -121,7 +126,12 @@ export interface EventResponse extends BaseResponse {
     data: Event;
 }
 export interface EventsResponse extends BaseResponse {
-    data: Event[];
+  success: boolean;
+  data: Event[];
+  totalItems?: number;     // סך כל האירועים במערכת
+  totalPages?: number;     // כמה עמודים יש בסה"כ
+  currentPage?: number;    // העמוד הנוכחי
+  error?: string;
 }
 export interface AssignedMenuResponse {
   success: boolean;
@@ -133,6 +143,21 @@ export interface AssignedMenuResponse {
 export interface MenuActionsResponse extends BaseResponse {
     data: MenuAction[];
 }
+
+
+export interface EventsResponse extends BaseResponse {
+  success: boolean;
+  data: Event[];
+  totalItems?: number;     // סך כל האירועים במערכת
+  totalPages?: number;     // כמה עמודים יש בסה"כ
+  currentPage?: number;    // העמוד הנוכחי
+  error?: string;
+}
+export interface UserEventResponse extends BaseResponse {
+  data: UserEvent;
+}
+export interface UserEventsResponse extends BaseResponse {
+  data: UserEvent[];}
 export interface MenuActionResponse extends BaseResponse {
     data: MenuAction;
 }
