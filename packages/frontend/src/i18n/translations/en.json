@@ -6,5 +6,33 @@
   },
   "Login": {
     "email": "Email"
+  },
+  "signupForm": {
+  "title": "Signup Form",
+  "username": "Name",
+  "email": "Email",
+  "password": "Password",
+  "passwordHint": "At least 8 characters, an uppercase letter, and a special character",
+  "confirmPassword": "Confirm Password",
+  "language": "Language",
+  "submit": "Sign Up",
+  "sending": "Sending...",
+  "strength": {
+    "label": "Password Strength",
+    "weak": "Weak",
+    "medium": "Medium",
+    "strong": "Strong"
+  },
+  "dietary": {
+    "label": "Dietary Restrictions:",
+    "error": "Unable to load dietary restrictions. Please try again later."
+  },
+  "google": {
+    "success": "Registration successful!",
+    "alreadyExists": "User already exists, redirecting to login",
+    "emailExists": "Email already registered. Please login",
+    "error": "Google login error"
   }
+}
+
 }
