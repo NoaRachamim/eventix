@@ -8,5 +8,4 @@ router.get('/:id', eventsController.getEventById);
 router.get('/:eventId/attendees', eventsController.getEventAttendees);
 
 
-
 export default router;

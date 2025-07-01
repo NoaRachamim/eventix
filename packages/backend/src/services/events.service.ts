@@ -1,6 +1,6 @@
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
-import { Event,Attendee } from '@eventix/shared';
+import { Attendee, Event } from '@eventix/shared';
 
 // טבלת האירועים
 const tableName = 'events';
@@ -58,7 +58,6 @@ export async function createEvent(event: Omit<Event, 'id'>): Promise<Event> {
 
   return mapKeys<Event>(data, toCamel);
 }
-//=================================================================
 
 
 export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
@@ -73,61 +72,13 @@ export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
       )
     `)
     .eq('event_id', eventId);
-
   if (error) {
     throw new Error(`Failed to fetch user names for event ${eventId}: ${error.message}`);
   }
-
   return (data || []).map((row: any) => ({
     name: row.users.name,
     dietaryRestrictions: row.users.user_dietary_restriction?.map(
       (r: any) => r.dietary_restriction.name
     ) || []
   }));
-}
-
-
-export async function expireEvent(eventId: string): Promise<void> {
-  try {
-    const { data: shareLinks, error } = await supabase
-      .from(shareLinksTableName)
-      .select('expiration_date, token')
-      .eq('event_id', eventId) //
-      .limit(1);
-
-    if (error) {
-      throw new Error(`Database error fetching share link data: ${error.message}`);
-    }
-    if (!shareLinks || shareLinks.length === 0) {
-      throw new Error('Share link not found for this event.');
-    }
-
-    const firstShareLink = shareLinks[0];
-    const expirationDateStr = firstShareLink.expiration_date;
-    const token = firstShareLink.token;
-
-    if (!token || typeof token !== 'string' || token.trim() === '') {
-      throw new Error('Share link token is invalid or missing.');
-    }
-
-    if (!expirationDateStr) {
-      throw new Error('Expiration date is null or undefined for the share link.');
-    }
-
-    const expirationTimeInMs = new Date(expirationDateStr).getTime();
-    if (expirationTimeInMs <= Date.now()) {
-      throw new Error('Share link has already expired');
-    }
-
-    const { error: updateError } = await supabase
-      .from(shareLinksTableName) 
-      .update({ expiration_date: new Date().toISOString() }) 
-      .eq('event_id', eventId); 
-
-    if (updateError) {
-      throw new Error(`Database error updating share link expiration date: ${updateError.message}`);
-    }
-  } catch (error: any) {
-    throw error; 
-  }
 }

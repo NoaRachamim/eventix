@@ -5,9 +5,13 @@ import express from 'express';
 import cors from 'cors';
 import healthRoutes from './routes/health';
 import eventsRoutes from './routes/events.router';
-import menuActionsRoutes from './routes/menuActions.router';
+import shareLinkRoutes from './routes/share-link.routes';
+import cookieParser from 'cookie-parser';import menuActionsRoutes from './routes/menuActions.router';
 import usersRoutes from './routes/users.router';
 const app = express();
+
+app.use(cookieParser());
+
 const PORT = process.env.PORT || 3000;
 const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
 // Middleware
@@ -19,6 +23,8 @@ app.use(express.json());
 // Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
+app.use('/api/share-link', shareLinkRoutes);
+
 app.use('/api/menu-actions', menuActionsRoutes);
 app.use('/api/users', usersRoutes);
 // Start server

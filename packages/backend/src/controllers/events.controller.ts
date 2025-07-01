@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import { getAllEvents, getEventById ,getEventAttendees} from '../services/events.service';
-import { EventsResponse, EventResponse,AttendeesResponse } from '@eventix/shared';
+import { getAllEvents, getEventAttendees, getEventById } from '../services/events.service';
+import { EventsResponse, EventResponse, AttendeesResponse } from '@eventix/shared';
 
 export const eventsController = {
   getAllEvents: async (req: Request, res: Response) => {
@@ -25,8 +25,8 @@ export const eventsController = {
       res.status(500).json({ success: false, error: error.message });
     }
   },
-
-   getEventAttendees: async (req: Request, res: Response) => {
+  
+getEventAttendees: async (req: Request, res: Response) => {
     try {
       const { eventId } = req.params;
       const attendees = await getEventAttendees(eventId);
