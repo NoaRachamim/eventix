@@ -2,30 +2,20 @@ import dotenv from 'dotenv';
 
 // Load environment variables
 dotenv.config();
-<<<<<<< HEAD
-=======
 
 import express from 'express';
->>>>>>> e409fca9ed47553e692c4d810a88f6cd170457e8
 import cors from 'cors';
-import express from 'express';
 import healthRoutes from './routes/health';
-<<<<<<< HEAD
-import user_eventsRoutes from './routes/user_event.router'
-import emailRoutes from './routes/email.router'
 import cookieParser from 'cookie-parser';
 import authRoutes from './routes/auth.router';
 import dietaryRestrictionRoutes from './routes/dietaryRestriction.routes';
-import eventsRoutes from './routes/events.router';
 import menuActionsRoutes from './routes/menuActions.router';
 import usersRoutes from './routes/users.router';
 
 
-=======
 import eventsRoutes from './routes/events.router';
 import user_eventsRoutes from './routes/user_event.router'
 import emailRoutes from './routes/email.router'
->>>>>>> e409fca9ed47553e692c4d810a88f6cd170457e8
 const app = express();
 const PORT = process.env.PORT || 3000;
 const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
