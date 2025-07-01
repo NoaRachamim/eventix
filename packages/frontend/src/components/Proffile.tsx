@@ -11,7 +11,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { fetchAuthenticatedUser, unlinkGoogleAccount } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
 import LinkGoogleAccount from "./LinkGoogleAccount";
 // import { getMyProfile } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
-
+import { updateUser } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
 const GoogleIcon = FcGoogle as unknown as React.FC;
 const LockIcon = FaLock as unknown as React.FC;
 const TrashIcon = FaTrash as unknown as React.FC;
@@ -155,7 +155,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   const [name, setName] = useState("אביטל בן שמחון");
   const [email, setEmail] = useState("avital@example.com");
   const [dietaryRestrictions, setDietaryRestrictions] = useState<string[]>([]);
-  const [language, setLanguage] = useState("עברית");
+  let [language, setLanguage] = useState("עברית");
   const [nameError, setNameError] = useState<string>("");
   const [emailError, setEmailError] = useState<string>("");
   const [loading, setLoading] = useState(true);
@@ -200,8 +200,8 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         // למשל:
         // setLanguage(userData.language || "עברית");
         // setDietaryRestrictions(userData.dietaryRestrictions || []);
-        setGoogleId(userData.googleId || null);//שלי
-        setUserId(userData.id || null);//שלי
+        setGoogleId(userData.googleId || null);
+        setUserId(userData.id || null);
 
       } catch (error) {
         toast.error("Failed to load profile");
@@ -230,19 +230,45 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     }
   };
 
-  const handleSaveAll = () => {
+  const handleSaveAll = async () => {
+    console.log("Saving all changes...");
+    
     if (!validateName(name)) {
-      setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
+        setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
     }
     if (!validateEmail(email)) {
-      setEmailError("אימייל לא תקין");
+        setEmailError("אימייל לא תקין");
     }
-
+    let temp= language;
+    if(language=="עברית"){
+       temp="he" 
+    }
+    if(language=="English"){
+      temp="en"
+    }
+    console.log("Saving user data:",name,email);
+    
     if (validateName(name) && validateEmail(email)) {
-      toast.success("All changes saved successfully!");
-    }
-  };
+        try {
+          console.log("try to update user");
+          
+            // המרה למערך מתאים עבור dietaryRestrictions
+            const dietaryRestrictionsIds = dietaryRestrictions.map((restriction) => restriction.toString());
 
+            const user = await fetchAuthenticatedUser();
+            const id = user.id; // Assuming user has an id field
+
+            const result = await updateUser(id, name, email, temp, dietaryRestrictionsIds);
+            console.log("User updated successfully:", result);
+            if (result) {
+                toast.success("All changes saved successfully!");
+            }
+        } catch (error) {
+            console.error('Error updating user: ', error);
+            toast.error("Something went wrong. Please try again.");
+        }
+    }
+};
   const validateEmail = (email: string): boolean => {
     return /\S+@\S+\.\S+/.test(email);
   };
@@ -266,6 +292,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
       toast.error("Failed to unlink Google account");
     }
   }
+
   return (
     <motion.div
       initial={{ x: "100vw", opacity: 0 }}
@@ -381,7 +408,9 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         </div>
 
         <div className="text-center mt-10">
+
           <button
+
             onClick={handleSaveAll}
             className="w-full sm:w-auto flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto"
           >

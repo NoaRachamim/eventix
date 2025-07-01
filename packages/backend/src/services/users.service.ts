@@ -211,7 +211,7 @@ export async function getUserByEmail(email: string): Promise<User | null> {
 }
 
 /**
- * Verifies a Google ID token, updates the user's Google ID in the database if needed,
+ * Verifies a Google ID token,
  * and sets authentication tokens (JWT) as HttpOnly cookies.
  *
  * @param idToken - Google ID token received from the frontend
@@ -239,25 +239,33 @@ export async function verifyGoogleToken(idToken: string, res: Response): Promise
       }
 
       const email = payload['email'];  // User's email
-      const googleId = payload['sub']; // User's unique identifier according to Google
 
       console.log('[verifyGoogleToken] ✅ Token verified successfully.');
-      console.log('[verifyGoogleToken] 👤 Extracted user:', { email, googleId });
+      console.log('[verifyGoogleToken] 👤 Extracted user:', { email });
 
       let user;
       try {
          user = await getUserByEmail(email);
-         if (!user) return false;
+         if (!user) {
+            const err: any = new Error('User not found');
+            err.status = 404;
+            throw err;
+          }
+          
+          if (user.googleId == null) {
+            const err: any = new Error('User exists but has no linked Google account');
+            err.status = 403;
+            throw err;
+          }
          console.log(`[verifyGoogleToken] 👤 User found in DB: ${user.name} (${user.id})`);
-         // Update Google ID in database if needed
-         user = await updateUser(user.id, { googleId: googleId });
+
 
          // Creates access & refresh tokens and stores them in cookies
          setAuthCookies(res, { id: user.id, email: user.email });
          return true;
       } catch (dbError) {
          console.error('[verifyGoogleToken] ❌ DB error during user lookup:', dbError);
-         throw new Error('Database error during user lookup.');
+         throw dbError;
       }
    }
    catch (error: any) {

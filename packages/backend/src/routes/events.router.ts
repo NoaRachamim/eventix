@@ -13,6 +13,6 @@ router.get('/:id', eventsController.getEventById);
 
 router.post('/', eventsController.createEvent);
 router.get('/getParticipantOfEvent/:id', eventsController.getParticipantOfEvent);
-// router.put('/:id', eventsController.updateEvent);
+router.put('/:id', eventsController.updateEvent);
 
 export default router;

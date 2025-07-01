@@ -121,6 +121,7 @@ export const postRequest = async <T>(endpoint: string, data: any): Promise<T> =>
 
 // Basic PUT request wrapper
 export const putRequest = async <T>(endpoint: string, data: any): Promise<T> => {
+  console.log("PUT request to:", endpoint, "with data:", data);
   const response = await apiService.put<T>(endpoint, data);
   return response.data;
 };

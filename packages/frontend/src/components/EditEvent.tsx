@@ -1,4 +1,7 @@
 import { Event, MealType } from '@eventix/shared';
+import { useTranslation } from 'react-i18next';
+
+
 
 const mealTypes: MealType[] = ['meat', 'dairy', 'vegetarian', 'vegan', 'kosher', 'bbq', 'other'];
 
@@ -21,6 +24,7 @@ const EditEvent = ({
   originalEvent,
   onChange,
 }: EditEventProps) => {
+  const { t }: { t: (key: string) => string } = useTranslation();
   if (!open) return null;
 
   const handleCreateClick = () => {
@@ -40,11 +44,11 @@ const EditEvent = ({
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-md max-h-[90vh] flex flex-col">
         <div className="overflow-y-auto space-y-4 mb-4 pr-1" style={{ maxHeight: '70vh' }}>
-          <h3 className="text-xl font-semibold mb-4">Edit Event</h3>
+          <h3 className="text-xl font-semibold mb-4">{t("EditEvent.edit event")}</h3>
 
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium mb-1">Title</label>
+              <label className="block text-sm font-medium mb-1">{t("EditEvent.title")}</label>
               <input
                 name="title"
                 value={editedEvent.title || ''}
@@ -55,7 +59,7 @@ const EditEvent = ({
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-1">Description</label>
+              <label className="block text-sm font-medium mb-1">{t("EditEvent.description")}</label>
               <textarea
                 name="description"
                 value={editedEvent.description || ''}
@@ -66,7 +70,7 @@ const EditEvent = ({
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-1">Location</label>
+              <label className="block text-sm font-medium mb-1">{t("EditEvent.location")}</label>
               <input
                 name="location"
                 value={editedEvent.location || ''}
@@ -77,7 +81,7 @@ const EditEvent = ({
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-1">Date & Time</label>
+              <label className="block text-sm font-medium mb-1">{t("EditEvent.date")}  {t("EditEvent.time")}</label>
               <input
                 name="datetime"
                 type="datetime-local"
@@ -94,38 +98,38 @@ const EditEvent = ({
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-1">Language</label>
+              <label className="block text-sm font-medium mb-1">{t("EditEvent.language")}</label>
               <select
                 name="language"
                 value={editedEvent.language || originalEvent.language || ''}
                 onChange={onChange}
                 className="w-full p-2 border rounded"
               >
-                <option value="" disabled>Select language</option>
+                <option value="" disabled>{t("EditEvent.select language")}</option>
                 <option value="en">English</option>
                 <option value="he">עברית</option>
               </select>
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-1">Meal Type</label>
+              <label className="block text-sm font-medium mb-1">{t("EditEvent.meal type")}</label>
               <select
                 name="mealType"
                 value={editedEvent.mealType || originalEvent.mealType || ''}
                 onChange={onChange}
                 className="w-full p-2 border rounded"
               >
-                <option value="" disabled>Select meal type</option>
+                <option value="" disabled>{t("EditEvent.select meal type")}</option>
                 {mealTypes.map((type) => (
                   <option key={type} value={type}>
-                    {type.charAt(0).toUpperCase() + type.slice(1)}
+                    {t(`EditEvent.meal types.${type}`)}
                   </option>
                 ))}
               </select>
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-1">Expected Count</label>
+              <label className="block text-sm font-medium mb-1">{t("EditEvent.expected count")}</label>
               <input
                 name="expectedCount"
                 type="number"
@@ -156,7 +160,7 @@ const EditEvent = ({
                   } as React.ChangeEvent<HTMLInputElement>)
                 }
               />
-              <label className="text-sm">Is Limited</label>
+              <label className="text-sm">{t("EditEvent.is limited")}</label>
             </div>
           </div>
         </div>
@@ -166,21 +170,21 @@ const EditEvent = ({
             onClick={handleCreateClick}
             className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
           >
-            Create New Event
+            {t("EditEvent.create new event")}
           </button>
 
           <button
             onClick={onSave}
             className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
           >
-            Save
+            {t("EditEvent.save")}
           </button>
 
           <button
             onClick={onClose}
             className="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600"
           >
-            Cancel
+            {t("EditEvent.cancel")}
           </button>
         </div>
       </div>

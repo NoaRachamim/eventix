@@ -17,7 +17,8 @@
   "EventDetails": {
     "loading details": "Loading details",
     "event details": "Event Details",
-    "back to events": "Back to Events"
+    "back to events": "Back to Events",
+    "edit event": "Edit Event"
   },
   "EventList": {
     "event details": "Event Details",
@@ -41,6 +42,32 @@
     "backend status": "Backend Status",
     "events": "Events",
     "add new event": "Add new event"
+  },
+  "EditEvent": {
+    "edit event": "Edit Event",
+    "title": "Title",
+    "description": "Description",
+    "location": "Location",
+    "date": "Date",
+    "time": "& Time",
+    "language": "Language",
+    "select language": "Select Language",
+    "meal type": "Meal Type",
+    "select meal type": "Select Meal Type",
+    "meal types": {
+      "meat": "Meat",
+      "dairy": "Dairy",
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan",
+      "kosher": "Kosher",
+      "bbq": "BBQ",
+      "other": "Other"
+    },
+    "expected count": "Expected Count",
+    "is limited": "Is Limited",
+    "create new event": "Create New Event",
+    "save": "Save Changes",
+    "cancel": "Cancel"
   },
 
    "MenuDisplay": {

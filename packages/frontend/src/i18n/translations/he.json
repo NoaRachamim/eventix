@@ -7,19 +7,20 @@
   "Login": {
     "email": "מייל"
   },
-  "EventCard":{
-    "id":"מזהה",
-    "role":"תפקיד",
-    "expected guests":"אורחים צפויים",
-    "where":"איפה",
-    "when":"מתי"
+  "EventCard": {
+    "id": "מזהה",
+    "role": "תפקיד",
+    "expected guests": "אורחים צפויים",
+    "where": "איפה",
+    "when": "מתי"
   },
-    "EventDetails":{
-    "loading details":"טוען נתונים",
-    "event details":"פרטי אירוע",
-    "back to events":"חזרה לאירועים"
+  "EventDetails": {
+    "loading details": "טוען נתונים",
+    "event details": "פרטי אירוע",
+    "back to events": "חזרה לאירועים",
+    "edit event": "ערוך אירוע"
   },
-    "EventList": {
+  "EventList": {
     "event details": "פרטי אירוע",
     "back to events": "חזרה לאירועים",
     "next": "הבא",
@@ -31,7 +32,7 @@
     "date": "תאריך",
     "title": "כותרת",
     "upcoming events": "אירועים קרובים",
-      "past events": "אירועים שעברו",
+    "past events": "אירועים שעברו",
     "error": "שגיאה",
     "card display": "תצוגת כרטיסים",
     "row display": "תצוגת שורות",
@@ -41,8 +42,33 @@
     "backend status": "מצב אחורי",
     "events": "אירועים",
     "add new event": "הוספת אירוע חדש"
-    }
-    ,
+  },
+  "EditEvent": {
+    "edit event": "ערוך אירוע",
+    "title": "כותרת",
+    "description": "תיאור",
+    "location": "מיקום",
+    "date": "תאריך",
+    "time": "ושעה",
+    "language": "שפה",
+    "select language": "בחר שפה",
+    "meal type": "סוג ארוחה",
+    "select meal type": "בחר סוג ארוחה",
+    "meal types": {
+      "meat": "בשרי",
+      "dairy": "חלבי",
+      "vegetarian": "צמחוני",
+      "vegan": "טבעוני",
+      "kosher": "כשר",
+      "bbq": "על האש",
+      "other": "אחר"
+    },
+    "expected count": "מספר משתתפים צפוי",
+    "is limited": "האם מוגבל",
+    "create new event": "יצירת אירוע חדש",
+    "save": "שמור שינויים",
+    "cancel": "ביטול"
+  },
   "MenuDisplay": {
     "loading": "טוען תפריט...",
     "title": " תפריט",
@@ -54,7 +80,7 @@
     "notes": "הערות:",
     "unassign": "הסר שיוך",
     "assign_to_user": "שייך ",
-     "no_dishes_in_category": "אין מנות לקטגוריה זו."
-     ,"no_event_id": "לא סופק מזהה אירוע."
+    "no_dishes_in_category": "אין מנות לקטגוריה זו.",
+    "no_event_id": "לא סופק מזהה אירוע."
   }
 }

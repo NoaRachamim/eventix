@@ -2,14 +2,11 @@
 import { Request, Response } from 'express';
 
 // import { EventsResponse, EventResponse } from '@eventix/shared';
+import { EventResponse, UserEvent } from '@eventix/shared';
 import { EventsResponse } from '@eventix/shared/src';
-import { UserEventService } from '../services/event_user.service';
-import { UserEvent } from '@eventix/shared';
-import { EventResponse } from '@eventix/shared';
-import { error } from 'console';
 import { JwtPayload } from 'jsonwebtoken';
-import { Event } from '@eventix/shared';
-import { createEvent, getAllEvents, getEventById, getParticipantOfEvent } from '../services/events.service';
+import { UserEventService } from '../services/event_user.service';
+import { createEvent, getAllEvents, getEventById, getParticipantOfEvent, updateEvent} from '../services/events.service';
 
 const userEventService = new UserEventService();
 
@@ -138,6 +135,54 @@ export const eventsController = {
     console.log(error)
       return res.status(500).json({success:false,error:'אירעה שגיאה'})
   }
-  }
+  },
+
+    updateEvent: async (req: Request, res: Response) => {
+    try {
+      const eventId = req.params.id;
+      const {
+        title,
+        description,
+        location,
+        datetime,
+        language,
+        mealType,
+        expectedCount,
+        isLimited
+      } = req.body;
+
+      if (!title || !datetime) {
+        return res.status(400).json({
+          success: false,
+          error: 'Missing required fields: title or datetime',
+        });
+      }
+
+      const updatedData = {
+        title,
+        description,
+        location,
+        datetime,
+        language,
+        mealType,
+        expectedCount,
+        isLimited,
+        updatedAt: new Date(),
+      };
+
+      const updatedEvent = await updateEvent(eventId, updatedData);
+
+      if (!updatedEvent) {
+        return res.status(404).json({ success: false, error: 'Event not found or not updated' });
+      }
+
+      return res.status(200).json({ success: true, data: updatedEvent });
+    } catch (error: any) {
+      console.error('Update error:', error);
+      return res.status(500).json({ success: false, error: 'Failed to update event' });
+    }
+  },
+
+
 };
 
