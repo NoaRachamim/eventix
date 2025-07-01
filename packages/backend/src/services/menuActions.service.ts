@@ -49,7 +49,7 @@ export async function addCategory(cat: MenuAction) {
         return{status:404, body:{success:false,error:(`שגיאה בהוספת הקטגוריה: ${error.message}`)}};
       }
       console.log("הקטגוריה נוספה בהצלחה:", data);
-      return{status:200, body:{success:true,data:data}};
+      return{status:200, body:{success:true,data:"הקטגוריה נוספה בהצלחה"}};
     } 
     catch (err) {
         const errorMessage = (err instanceof Error) ? err.message : "שגיאה לא מזוהה";
@@ -95,7 +95,7 @@ export async function updateCategory(cat:MenuAction) {
       }
 
       console.log("הקטגוריה עודכנה בהצלחה:", data);
-      return{status:200, body:{success:true,data:data}};
+      return{status:200, body:{success:true,data:"הקטגוריה עודכנה בהצלחה"}};
     } 
     catch (err) {
         const errorMessage = (err instanceof Error) ? err.message : "שגיאה לא מזוהה";
@@ -140,7 +140,7 @@ export async function removeCategory(cat: MenuAction) {
       }
 
       console.log("הקטגוריה הוסרה בהצלחה:", data);
-      return{status:200, body:{success:true,data:data}};
+      return{status:200, body:{success:true,data:"הקטגוריה הוסרה בהצלחה"}};
     } 
     catch (err) {
         const errorMessage = (err instanceof Error) ? err.message : "שגיאה לא מזוהה";
@@ -201,7 +201,7 @@ export async function updateDish(dish:MenuAction) {
       }
 
       console.log("המנה עודכנה בהצלחה:", data);
-      return{status:200, body:{success:true,data:data}};
+      return{status:200, body:{success:true,data:"המנה עודכנה בהצלחה"}};
     } 
     catch (err) {
         const errorMessage = (err instanceof Error) ? err.message : "שגיאה לא מזוהה";
@@ -243,7 +243,7 @@ export async function removeDish(dish: MenuAction) {
       }
 
       console.log("הפעולה הושלימה בהצלחה:", data);
-      return{status:200, body:{success:true,data:data}};
+      return{status:200, body:{success:true,data:"המנה הוסרה בהצלחה"}};
     } 
     catch (err) {
         const errorMessage = (err instanceof Error) ? err.message : "שגיאה לא מזוהה";
@@ -261,7 +261,7 @@ export async function assignDish(dish: MenuAction) {
         return{status:404, body:{success:false,error:(`לא סופק מזהה מנה`)}};
       }
         // שליפת המנה מהטבלה
-      const { data: dishes, error: dishError } = await supabase.from('menuaction').select('*').eq('id', dishId);
+      const { data: dishes, error: dishError } = await supabase.from('menuaction').select('*').eq('itemid', dishId);
 
       if (dishError) {
         return{status:404, body:{success:false,error:(`שגיאה בשליפת המנה: ${dishError.message}`)}};
@@ -281,6 +281,7 @@ export async function assignDish(dish: MenuAction) {
 
 
       //הוספת הבאת המנה בטבלת menuAction
+      dish.actionData.assignedTo=dish.userId;
       const toInsert = flattenMenuAction(dish);
       const { data, error } = await supabase.from("menuaction").insert([toInsert]);
 
@@ -289,7 +290,7 @@ export async function assignDish(dish: MenuAction) {
       }
 
       console.log("הפעולה הושלמה בהצלחה:", data);
-      return{status:200, body:{success:true,data:data}};
+      return{status:200, body:{success:true,data:"הפעולה הושלמה בהצלחה"}};
     } 
     catch (err) {
         const errorMessage = (err instanceof Error) ? err.message : "שגיאה לא מזוהה";
@@ -305,7 +306,7 @@ export async function unassignDish(dish: MenuAction) {
       const dishId = dish.actionData.itemId;
 
         // שליפת המנה מהטבלה
-      const { data: dishes, error: dishError } = await supabase.from('menuaction').select('*').eq('id', dishId);
+      const { data: dishes, error: dishError } = await supabase.from('menuaction').select('*').eq('itemid', dishId);
 
       if (dishError) {
         return{status:404, body:{success:false,error:(`שגיאה בשליפת המנה: ${dishError.message}`)}};
@@ -319,8 +320,8 @@ export async function unassignDish(dish: MenuAction) {
 
       
         // בדיקה שהמנה באמת משוייכת לאותו משתמש
-      if (lastDish.actionData.assignedTo !== dishId) {
-        return{status:404, body:{success:false,error:(`מנה זו לא משוייכת אליך`)}};
+      if (lastDish.assignedTo!== undefined) {
+        return{status:404, body:{success:false,error:(`מנה זו כבר משוייכת לאדם אחר`)}};
       }
 
       //הסרת הבאת המנה בטבלת menuAction
@@ -332,7 +333,7 @@ export async function unassignDish(dish: MenuAction) {
       }
 
       console.log("הפעולה הושלמה בהצלחה:", data);
-      return{status:200, body:{success:true,data:data}};
+      return{status:200, body:{success:true,data:"הפעולה הושלמה בהצלחה"}};
     } 
     catch (err) {
         const errorMessage = (err instanceof Error) ? err.message : "שגיאה לא מזוהה";
@@ -376,7 +377,7 @@ export async function moveItem(act:MenuAction) {
       }
 
       console.log("הפעולה הושלמה בהצלחה:", data);
-      return{status:200, body:{success:true,data:data}};
+      return{status:200, body:{success:true,data:"הפעולה הושלמה בהצלחה"}};
     } 
     catch (err) {
         const errorMessage = (err instanceof Error) ? err.message : "שגיאה לא מזוהה";
