@@ -1,5 +1,7 @@
 import { User } from '@eventix/shared';
-import apiService from './apiServices';
+import axios from 'axios';
+import { getRequest, postRequest } from './apiServices';
+import exp from 'constants';
 
 interface UserResponse {
   success: boolean;
@@ -14,8 +16,48 @@ interface VerifyGoogleTokenResponse {
   message?: string;
 }
 
+export interface UserProfile {
+  fullName: string;
+  email: string;
+  language: string;
+  dietaryRestrictions: string[];
+  // שדות נוספים לפי השרת
+}
+export const loginUser = async (email: string, password: string): Promise<boolean> => {
+  try {
+    const response = await postRequest<UserResponse>('users/login', { email, password });
+    if (response.success) {
+      return true;
+    } else {
+      throw new Error(response.error || 'Login failed');
+    }
+  } catch (error: any) {
+    console.error("Login error:", error);
+
+    if (error.response && error.response.data && error.response.data.error) {
+      throw new Error(error.response.data.error);
+    }
+
+    throw new Error('Something went wrong');
+  }
+};
+
+
+
+// export const getMyProfile = async (): Promise<UserProfile> => {
+//   const response = await getRequest<UserResponse>('users/me');
+//   console.log('Response from /users/me:', response);
+
+//   if (response.success && response.user) {
+//     // return response.user;
+//   } else {
+//     throw new Error(response.error || response.message || 'Failed to fetch user profile');
+//   }
+// };
+
 export const fetchAuthenticatedUser = async (): Promise<User> => {
-  const response = await apiService.getRequest<UserResponse>('users/auth/user');
+  debugger;
+  const response = await getRequest<UserResponse>('users/auth/user');
   console.log('Response from /users/auth/user:', response);
 
   if (response.success && response.user) {
@@ -26,5 +68,16 @@ export const fetchAuthenticatedUser = async (): Promise<User> => {
 };
 
 export const verifyGoogleToken = async (token: string): Promise<VerifyGoogleTokenResponse> => {
-  return await apiService.postRequest<VerifyGoogleTokenResponse>('users/verifyGoogleToken', { token });
+  return await postRequest<VerifyGoogleTokenResponse>('users/verifyGoogleToken', { token });
+};
+
+
+export const linkGoogleAccount = async (token: string) => {
+  const response = await axios.post('/api/users/link-google', { idToken: token }, { withCredentials: true });
+  return response.data;
+};
+
+export const unlinkGoogleAccount = async () => {
+  const response = await axios.post('/api/users/unlink-google', {}, { withCredentials: true });
+  return response.data;
 };

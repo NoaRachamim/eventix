@@ -5,8 +5,14 @@ const router = Router();
 
 router.get('/', eventsController.getAllEvents);
 router.get('/:id', eventsController.getEventById);
+
+// router.get("/dashboard", authMiddleware, (req, res) => {
+//   res.json({ message: `Hello ${req.params?.email}` });
+// });
+
+
 router.post('/', eventsController.createEvent);
 router.get('/getParticipantOfEvent/:id', eventsController.getParticipantOfEvent);
-router.put('/:id', eventsController.updateEvent);
+// router.put('/:id', eventsController.updateEvent);
 
 export default router;

@@ -1,16 +1,30 @@
-import { Event, EventResponse } from '@eventix/shared';
-import apiService from './apiServices';
+
+import { EventsResponse, EventResponse } from '@eventix/shared/src/types';
+import { Event } from '@eventix/shared/src/types';
+import { getRequest, putRequest } from './apiServices';
+
+// interface EventsResponse {
+//   success: boolean;
+//   data: Event[];
+//   error?: string;
+// }
+
+// interface EventResponse {
+//   success: boolean;
+//   data: Event;
+//   error?: string;
+// }
 
 const eventService = {
   getEvents: async (page: number = 1, limit: number = 5): Promise<{
     success: boolean;
     data: Event[];
     totalPages: number;
-    currentPage: number;
-  }> => {
-    const response = await apiService.getEvents(page, limit);
+    currentPage: number;}> => {
 
-    return {
+     const response = await getRequest<EventsResponse>(`/events/`);
+   console.log("aaa",response.data)
+     return {
       success: response.success,
       data: response.data,
       totalPages: response.totalPages ?? 1,
@@ -19,7 +33,7 @@ const eventService = {
   },
 
   getEventById: async (eventId: string): Promise<Event> => {
-    const response = await apiService.getRequest<EventResponse>(`/events/${eventId}`);
+    const response = await getRequest<EventResponse>(`/events/${eventId}`);
     if (response.success && response.data) {
       return response.data;
     }
@@ -28,7 +42,7 @@ const eventService = {
 
   // Update event function
   updateEvent: async (id: string, updatedData: Partial<Event>): Promise<Event> => {
-    const response = await apiService.putRequest<EventResponse>(`/events/${id}`, updatedData);
+    const response = await putRequest<EventResponse>(`/events/${id}`, updatedData);
     if (response.success && response.data) {
       return response.data;
     }

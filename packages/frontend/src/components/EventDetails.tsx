@@ -4,10 +4,13 @@ import { Event } from '@eventix/shared';
 import EventCard from './EventCard';
 import EditEvent from './EditEvent';
 import eventsService from '../services/eventsService';
+import { useTranslation } from 'react-i18next';
 
 const EventDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+
+  const { t }: { t: (key: string) => string } = useTranslation();
 
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [loading, setLoading] = useState(false);
@@ -35,6 +38,7 @@ const EventDetails = () => {
     setCurrentUserId("1ca62447-e5e3-4188-b18d-1a3373bd9100"); // Mock current user ID for testing
   }, []);
 
+  
   useEffect(() => {
     if (!id) return;
 
@@ -125,13 +129,11 @@ const EventDetails = () => {
           onClick={() => navigate('/')}
           className="mb-5 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
         >
-          ← Back to Events
+          ← {t('EventDetails.back to events')}
         </button>
-
-        <h2 className="text-2xl font-bold mb-4">Event Details</h2>
-
-        {loading && <p className="text-center text-gray-500">Loading event details...</p>}
-        {error && <p className="text-red-600">{error}</p>}
+        <h2>{t('EventDetails.event details')} </h2>
+        {loading && <p>{t('EventDetails.loading details')}...</p>}
+        {error && <p style={{ color: 'red' }}>{error}</p>}
         {selectedEvent && <EventCard event={selectedEvent} />}
 
         {isOrganizer && (
@@ -156,6 +158,7 @@ const EventDetails = () => {
         />
       )}
     </main>
+
   );
 };
 

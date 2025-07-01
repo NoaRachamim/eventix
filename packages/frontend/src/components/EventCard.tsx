@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useTransition } from 'react';
 import { Event } from '@eventix/shared';
+import { useTranslation } from 'react-i18next';
 
 interface EventCardProps {
   event: Event;
@@ -7,6 +8,7 @@ interface EventCardProps {
 }
 
 const EventCard: React.FC<EventCardProps> = ({ event, onClick }) => {
+  const { t }: { t: (key: string) => string } = useTranslation();
   const formatDate = (date: Date) => {
     return new Date(date).toLocaleString('en-US', {
       weekday: 'long',
@@ -49,19 +51,19 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick }) => {
       <h3 style={{ margin: '0 0 8px 0', color: '#333' }}>{event.title}</h3>
 
       <p style={{ margin: '4px 0', color: '#666' }}>
-        <strong>When:</strong> {formatDate(event.datetime)}
+        <strong>{t('EventCard.when')}:</strong> {formatDate(event.datetime)}
       </p>
       <p style={{ margin: '4px 0', color: '#666' }}>
-        <strong>Where:</strong> {event.location}
+        <strong>{t('EventCard.where')}:</strong> {event.location}
       </p>
       <p style={{ margin: '4px 0', color: '#666' }}>
-        <strong>Expected Guests:</strong> {event.expectedCount}
+        <strong>{t('EventCard.expected guests')}:</strong> {event.expectedCount}
       </p> 
       <p style={{ margin: '4px 0', color: '#666' }}>
-        <strong>Role:</strong> participant
+        <strong>{t('EventCard.role')}:</strong> participant
       </p>
       <p style={{ margin: '4px 0', fontSize: '12px', color: '#999' }}>
-        ID: {event.id}
+        {t('EventCard.when')}: {event.id}
       </p>
        
     </div>

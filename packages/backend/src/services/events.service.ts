@@ -1,18 +1,18 @@
-import { columnMappings, mapKeys } from './column.mapper';
+import { columnMappings,mapKeys } from './column.mapper';
 import { supabase } from './database.service';
-import { Event } from '@eventix/shared';
-
+import { Event  } from '@eventix/shared/src';
 const tableName = 'events';
 const { toCamel, toSnake } = columnMappings.events;
 
-export class EventService {
-  public async getAllEvents(page = 1, limit = 5): Promise<{
-    data: Event[];
-    totalItems: number;
-    totalPages: number;
-  }> {
-    const from = (page - 1) * limit;
-    const to = from + limit - 1;
+
+//גיטי צריכה לעשותא ת זה
+export async  function getAllEvents(page = 1, limit = 5): Promise<{
+  data: Event[];
+  totalItems: number;
+  totalPages: number;
+}> {
+  const from = (page - 1) * limit;
+  const to = from + limit - 1;
 
     const { data, error, count } = await supabase
       .from(tableName)
@@ -22,14 +22,32 @@ export class EventService {
 
     if (error) throw new Error(error.message);
 
-    const mapped = (data || []).map(row => mapKeys<Event>(row, toCamel));
-    const totalItems = count || 0;
-    const totalPages = Math.ceil(totalItems / limit);
+  const mapped = (data || []).map(row => mapKeys<Event>(row, toCamel as unknown as Record<string, keyof Event>));
+  const totalItems = count || 0;
+  const totalPages = Math.ceil(totalItems / limit);
 
-    return { data: mapped, totalItems, totalPages };
-  }
+  return {
+    data: mapped ,
+    totalItems,
+    totalPages,
+  };
+}
+  // public async getAllEvents( page = 1, limit = 10): Promise<Event[]> {
+  //   const { data, error } = await supabase
+  //     .from(tableName)
+  //     .select('*')
+  //     .order('datetime', { ascending: true });
 
-  public async getEventById(id: string): Promise<Event | null> {
+  //   if (error) {
+  //     throw new Error(error.message);
+  //   }
+
+  //   if (!data) return [];
+
+  //   return data.map(row => mapKeys<Event>(row, toCamel));
+  // }
+
+  export async  function getEventById(id: string): Promise<Event | null> {
     const { data, error } = await supabase
       .from(tableName)
       .select('*')
@@ -41,10 +59,12 @@ export class EventService {
       throw new Error(error.message);
     }
 
-    return data ? mapKeys<Event>(data, toCamel) : null;
+    if (!data) return null;
+
+    return mapKeys<Event>(data, toCamel as unknown as Record<string, keyof Event>);
   }
 
-  public async createEvent(event: Omit<Event, 'id'>): Promise<Event> {
+  export async function createEvent(event: Omit<Event, 'id'>): Promise<Event> {
     const snakeCaseEvent = mapKeys(event, toSnake);
 
     const { data, error } = await supabase
@@ -53,14 +73,20 @@ export class EventService {
       .select()
       .single();
 
-    if (error || !data) throw new Error(error?.message || 'Failed to create event');
+    if (error) {
+      throw new Error(error.message);
+    }
 
-    return mapKeys<Event>(data, toCamel);
+    if (!data) throw new Error('Failed to create event');
+
+    return mapKeys<Event>(data, toCamel as unknown as Record<string, keyof Event>);
   }
 
-  
-  public async getParticipantOfEvent(id: string): Promise<Object[]> {
-    const { data: userEvents, error } = await supabase
+
+  export async function getParticipantOfEvent(id: string): Promise<Object[] | undefined> {
+
+    // שליפת כל רשומות user_event עם ה־eventId
+    const { data: userEvents, error: error } = await supabase
       .from('user_events')
       .select('user_id')
       .eq('event_id', id);
@@ -114,7 +140,7 @@ export class EventService {
     return result;
   }
 
-  public async updateEvent(id: string, updatedFields: Partial<Event>): Promise<Event> {
+  export async function updateEvent(id: string, updatedFields: Partial<Event>): Promise<Event> {
     const snakeFields = mapKeys(updatedFields, toSnake);
 
     const { data, error } = await supabase
@@ -129,4 +155,3 @@ export class EventService {
     return mapKeys<Event>(data, toCamel);
   }
 
-}
