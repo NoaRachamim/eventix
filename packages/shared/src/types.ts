@@ -1,15 +1,19 @@
 
 export interface User {
-    id: string;
-    name: string;
-    email: string;
-    passwordHash?: string;
-    googleId?: string;
-    language: 'en' | 'he';
-    dietaryRestrictions: DietaryRestriction[];
-    createdAt: Date;
-    updatedAt: Date;
+  id: string;
+  name: string;
+  email: string;
+  passwordHash?: string; // Optional for Google SSO users
+  googleId?: string; // For Google SSO
+  language: 'en' | 'he';
+  dietaryRestrictions?: DietaryRestriction[];
+  createdAt: Date;
+  updatedAt: Date;
+  role: UserRole;
 }
+
+export type UserRole = 'administrator' | 'user';
+
 export interface DietaryRestriction {
     id: string;
     name: string;
@@ -24,20 +28,22 @@ export interface Event {
     language: 'en' | 'he';
     mealType: MealType;
     expectedCount: number;
-    actualCount: number;
     createdBy: string;
     createdAt: Date;
     updatedAt: Date;
 }
 export type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 export interface UserEvent {
-    id: string;
-    userId: string;
-    eventId: string;
-    role: UserRole;
-    joinedAt: Date;
+  id: string;
+  userId: string;
+  eventId: string;
+  role: UserEventRole;
+  joinedAt: Date;
 }
-export type UserRole = 'admin' | 'participant';
+
+export type UserEventRole = 'admin' | 'participant';
+
+// Menu and Dish Types
 export interface MenuAction {
     id: string;
     eventId: string;
@@ -73,6 +79,12 @@ export interface MenuItem {
     createdAt: Date;
     updatedAt: Date;
 }
+export interface JwtPayload {
+  userId: string;
+  email?: string;
+}
+
+// Share Link Types
 export interface ShareLink {
     id: string;
     eventId: string;
@@ -85,11 +97,11 @@ export interface ShareLink {
 }
 export type AccessLevel = 'view_only' | 'join_and_edit';
 export interface EventWithDetails {
-    event: Event;
-    participants: UserEvent[];
-    menu: MenuItem[];
-    shareLink?: ShareLink;
-    userRole?: UserRole;
+  event: Event;
+  participants: UserEvent[];
+  menu: MenuItem[];
+  shareLink?: ShareLink;
+  UserEventRole?: UserEventRole; // Current user's role in this event
 }
 export interface EventPreview {
     event: Pick<Event, 'id' | 'title' | 'datetime' | 'location' | 'mealType'>;
@@ -117,7 +129,12 @@ export interface EventResponse extends BaseResponse {
     data: Event;
 }
 export interface EventsResponse extends BaseResponse {
-    data: Event[];
+  success: boolean;
+  data: Event[];
+  totalItems?: number;     // סך כל האירועים במערכת
+  totalPages?: number;     // כמה עמודים יש בסה"כ
+  currentPage?: number;    // העמוד הנוכחי
+  error?: string;
 }
 export interface AssignedMenuResponse {
   success: boolean;
@@ -129,6 +146,21 @@ export interface AssignedMenuResponse {
 export interface MenuActionsResponse extends BaseResponse {
     data: MenuAction[];
 }
+
+
+export interface EventsResponse extends BaseResponse {
+  success: boolean;
+  data: Event[];
+  totalItems?: number;     // סך כל האירועים במערכת
+  totalPages?: number;     // כמה עמודים יש בסה"כ
+  currentPage?: number;    // העמוד הנוכחי
+  error?: string;
+}
+export interface UserEventResponse extends BaseResponse {
+  data: UserEvent;
+}
+export interface UserEventsResponse extends BaseResponse {
+  data: UserEvent[];}
 export interface MenuActionResponse extends BaseResponse {
     data: MenuAction;
 }

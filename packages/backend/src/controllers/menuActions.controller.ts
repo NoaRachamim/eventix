@@ -4,7 +4,7 @@ import { getAllMenuActions, getMenuActionById } from '../services/menuActions.se
 import { AssignedMenuItem, MenuAction, MenuActionResponse, MenuActionsResponse, MenuItem, User } from '@eventix/shared/src';
 import { get } from 'http';
 import { getAllUsers } from '../services/users.service';
-import { getAllEvents } from '../services/events.service';
+import {  getAllEvents } from '../services/events.service';
 import {
   addCategory, removeCategory, updateCategory,
   addDish, updateDish, removeDish,
@@ -130,6 +130,7 @@ export async function handleMenuAction(req: AuthenticatedRequest, res: Response)
 
 
 export const menuActionsController = {
+
   getAllMenuActions: async (req: Request, res: Response) => {
     try {
       const menuAction = await getAllMenuActions();
@@ -164,10 +165,10 @@ export const menuActionsController = {
       const events = await getAllEvents();//fetch all events
 
       //chech if this event exist
-      const matchedEvent = events.find(event => event.id === eventId);
+      const matchedEvent = events.data.find(event => event.id === eventId);
 
       if (!matchedEvent) {
-        return res.status(404).json({ message: 'האירוע לא נמצא' });
+        return res.status(404).json({ message: 'The event was not found' });
       }
 
       let assignedMenuItems: AssignedMenuItem[] = [];//result
