@@ -9,7 +9,7 @@ import bcrypt from 'bcryptjs';
 import { log } from 'console';
 import { Request, Response } from 'express';
 import { supabase } from '../services/database.service';
-import { getAuthenticatedUserInfo, getUserByEmail, setAuthCookies, unlinkGoogle } from '../services/users.service';
+import { getAuthenticatedUserInfo, getUserByEmail, setAuthCookies, unlinkGoogle, verifyGoogleToken } from '../services/users.service';
 
 import { OAuth2Client } from 'google-auth-library';
 // import { JwtPayload } from '../middlewares/authMiddleware';
@@ -54,10 +54,10 @@ export const usersController = {
         }
         try {
             console.log('[POST /users/verifyGoogleToken] 🔄 Verifying Google token...');
+            await verifyGoogleToken(token, res);
 
             console.log('[POST /users/verifyGoogleToken] ✅ Google token verified, cookies set');
             return res.status(200).json({ success: true });
-
         }
         catch (error: any) {
             console.error('[POST /users/verifyGoogleToken] ❌ Server error during verification:', error.message);
