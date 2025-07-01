@@ -7,27 +7,6 @@
   "Login": {
     "email": "Email"
   },
-  "Create":{
-    "title": "Event name",
-    "description": "Description",
-    "datetime": "Date&Time",
-    "mealTypeOptions": {
-      "meat": "Meat",
-      "dairy": "Dairy",
-      "vegetarian": "Vegetarian",
-      "vegan": "Vegan",
-      "kosher": "Kosher",
-      "bbq": "BBQ",
-      "other": "Other"
-    },
-    "mealType": "Meal Type",
-    "expectedCount": "Expected Count",
-    "location": "Location",
-    "submit": "Create Event",
-    "language": "Language",
-     "hasRestriction": "Are there restrictions?"
-   }
- ,
   "EventCard": {
     "id": "ID",
     "role": "Role",

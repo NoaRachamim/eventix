@@ -42,7 +42,6 @@
     "yup": "^1.6.1"
   },
   "scripts": {
-    "dev": "react-scripts start",
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
@@ -69,17 +68,10 @@
   "proxy": "http://localhost:3001",
   "devDependencies": {
     "@types/js-cookie": "^3.0.6",
-<<<<<<< HEAD
     "@types/react-i18next": "^7.8.3",
     "autoprefixer": "^10.4.21",
     "postcss": "^8.5.6",
     "react-dev-utils": "^12.0.1",
     "tailwindcss": "^3.4.17"
-=======
-    "@types/jsonwebtoken": "^9.0.10",
-    "autoprefixer": "^10.4.21",
-    "postcss": "^8.5.6",
-    "tailwindcss": "^3.4.1"
->>>>>>> e409fca9ed47553e692c4d810a88f6cd170457e8
   }
 }
