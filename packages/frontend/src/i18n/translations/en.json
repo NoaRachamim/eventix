@@ -41,5 +41,21 @@
     "backend status": "Backend Status",
     "events": "Events",
     "add new event": "Add new event"
+  },
+
+   "MenuDisplay": {
+    "loading": "Loading menu...",
+    "title": "Menu for",
+    "no_items": "No categories or dishes to display.",
+    "tags": "Tags",
+    "none": "None",
+    "assigned_to": "Assigned to:",
+    "not_assigned": "Not Assigned",
+    "notes": "Notes:",
+    "unassign": "Unassign",
+    "assign_to_user": "Assign"
+    ,"no_dishes_in_category": "No dishes in this category."
+      ,"no_event_id": "No event ID provided."
+
   }
 }

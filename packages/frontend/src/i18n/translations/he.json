@@ -41,5 +41,20 @@
     "backend status": "מצב אחורי",
     "events": "אירועים",
     "add new event": "הוספת אירוע חדש"
+    }
+    ,
+  "MenuDisplay": {
+    "loading": "טוען תפריט...",
+    "title": " תפריט",
+    "no_items": "אין קטגוריות או מנות להצגה.",
+    "tags": "תגיות",
+    "none": "אין",
+    "assigned_to": "מוקצה ל:",
+    "not_assigned": "לא הוקצה",
+    "notes": "הערות:",
+    "unassign": "הסר שיוך",
+    "assign_to_user": "שייך ",
+     "no_dishes_in_category": "אין מנות לקטגוריה זו."
+     ,"no_event_id": "לא סופק מזהה אירוע."
   }
 }

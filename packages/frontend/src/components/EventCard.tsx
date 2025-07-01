@@ -63,7 +63,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick }) => {
         <strong>{t('EventCard.role')}:</strong> participant
       </p>
       <p style={{ margin: '4px 0', fontSize: '12px', color: '#999' }}>
-        {t('EventCard.id')}: {event.id}
+        {t('EventCard.when')}: {event.id}
       </p>
        
     </div>

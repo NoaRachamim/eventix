@@ -1,16 +1,14 @@
-import e from 'express';
-import { columnMappings, mapKeys } from './column.mapper';
+import { columnMappings,mapKeys } from './column.mapper';
 import { supabase } from './database.service';
-import { Event } from '@eventix/shared';
-
+import { Event  } from '@eventix/shared/src';
 // טבלת האירועים
 const tableName = 'events';
 
 const { toCamel, toSnake } = columnMappings.events;
 
-export class EventService {
+
 //גיטי צריכה לעשותא ת זה
-public async getAllEvents(page = 1, limit = 5): Promise<{
+export async  function getAllEvents(page = 1, limit = 5): Promise<{
   data: Event[];
   totalItems: number;
   totalPages: number;
@@ -29,12 +27,12 @@ public async getAllEvents(page = 1, limit = 5): Promise<{
     throw new Error(error.message);
   }
 
-  const mapped = (data || []).map(row => mapKeys<Event>(row, toCamel));
+  const mapped = (data || []).map(row => mapKeys<Event>(row, toCamel as unknown as Record<string, keyof Event>));
   const totalItems = count || 0;
   const totalPages = Math.ceil(totalItems / limit);
 
   return {
-    data: mapped,
+    data: mapped ,
     totalItems,
     totalPages,
   };
@@ -54,7 +52,7 @@ public async getAllEvents(page = 1, limit = 5): Promise<{
   //   return data.map(row => mapKeys<Event>(row, toCamel));
   // }
 
-  public async getEventById(id: string): Promise<Event | null> {
+  export async  function getEventById(id: string): Promise<Event | null> {
     const { data, error } = await supabase
       .from(tableName)
       .select('*')
@@ -68,10 +66,10 @@ public async getAllEvents(page = 1, limit = 5): Promise<{
 
     if (!data) return null;
 
-    return mapKeys<Event>(data, toCamel);
+    return mapKeys<Event>(data, toCamel as unknown as Record<string, keyof Event>);
   }
 
-  public async createEvent(event: Omit<Event, 'id'>): Promise<Event> {
+  export async function createEvent(event: Omit<Event, 'id'>): Promise<Event> {
     const snakeCaseEvent = mapKeys(event, toSnake);
     const { data, error } = await supabase
       .from(tableName)
@@ -85,11 +83,11 @@ public async getAllEvents(page = 1, limit = 5): Promise<{
 
     if (!data) throw new Error('Failed to create event');
 
-    return mapKeys<Event>(data, toCamel);
+    return mapKeys<Event>(data, toCamel as unknown as Record<string, keyof Event>);
   }
 
 
-  public async getParticipantOfEvent(id: string): Promise<Object[] | undefined> {
+  export async function getParticipantOfEvent(id: string): Promise<Object[] | undefined> {
 
     // שליפת כל רשומות user_event עם ה־eventId
     const { data: userEvents, error: error } = await supabase
@@ -168,4 +166,4 @@ public async getAllEvents(page = 1, limit = 5): Promise<{
 
 
   }
-}
+
