@@ -229,10 +229,10 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
       reader.readAsDataURL(file);
     }
   };
+const handledeleteAccount = async () => {
 
+}
   const handleSaveAll = async () => {
-    console.log("Saving all changes...");
-    
     if (!validateName(name)) {
         setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
     }
@@ -246,12 +246,8 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     if(language=="English"){
       temp="en"
     }
-    console.log("Saving user data:",name,email);
-    
     if (validateName(name) && validateEmail(email)) {
         try {
-          console.log("try to update user");
-          
             // המרה למערך מתאים עבור dietaryRestrictions
             const dietaryRestrictionsIds = dietaryRestrictions.map((restriction) => restriction.toString());
 
@@ -391,7 +387,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         <br />
         <div className="flex justify-center items-center text-center gap-4">
           <button
-            onClick={() => navigate("/remove-account")}
+            onClick={handledeleteAccount}
             className="flex items-center justify-center gap-2 px-4 py-2 bg-red-600 text-white hover:bg-red-700 transition rounded-xl"
           >
             Delete Account
