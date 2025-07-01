@@ -1,25 +1,40 @@
-import { Event } from '@eventix/shared';
+import { Event, MealType } from '@eventix/shared';
+
+const mealTypes: MealType[] = ['meat', 'dairy', 'vegetarian', 'vegan', 'kosher', 'bbq', 'other'];
 
 interface EditEventProps {
   open: boolean;
   onClose: () => void;
   onSave: () => void;
-  /*onCreateNewEvent: (eventData: Partial<Event>) => void;*/
+  onCreateNewEvent: (eventData: Partial<Event>) => void;
   editedEvent: Partial<Event>;
   originalEvent: Event;
-  onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
 }
 
 const EditEvent = ({
   open,
   onClose,
   onSave,
-  /*onCreateNewEvent,*/
+  onCreateNewEvent,
   editedEvent,
   originalEvent,
   onChange,
 }: EditEventProps) => {
   if (!open) return null;
+
+  const handleCreateClick = () => {
+    const combinedEvent = { ...originalEvent, ...editedEvent };
+
+    if (!combinedEvent.title || !combinedEvent.datetime) {
+      alert('יש למלא כותרת ותאריך');
+      return;
+    }
+
+    const newEventData: Partial<Event> = { ...combinedEvent };
+    delete newEventData.id;
+    onCreateNewEvent(newEventData);
+  };
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
@@ -80,24 +95,33 @@ const EditEvent = ({
 
             <div>
               <label className="block text-sm font-medium mb-1">Language</label>
-              <input
+              <select
                 name="language"
-                value={editedEvent.language || ''}
-                placeholder={originalEvent.language ?? ''}
+                value={editedEvent.language || originalEvent.language || ''}
                 onChange={onChange}
                 className="w-full p-2 border rounded"
-              />
+              >
+                <option value="" disabled>Select language</option>
+                <option value="en">English</option>
+                <option value="he">עברית</option>
+              </select>
             </div>
 
             <div>
               <label className="block text-sm font-medium mb-1">Meal Type</label>
-              <input
+              <select
                 name="mealType"
-                value={editedEvent.mealType || ''}
-                placeholder={originalEvent.mealType ?? ''}
+                value={editedEvent.mealType || originalEvent.mealType || ''}
                 onChange={onChange}
                 className="w-full p-2 border rounded"
-              />
+              >
+                <option value="" disabled>Select meal type</option>
+                {mealTypes.map((type) => (
+                  <option key={type} value={type}>
+                    {type.charAt(0).toUpperCase() + type.slice(1)}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div>
@@ -138,14 +162,12 @@ const EditEvent = ({
         </div>
 
         <div className="flex justify-end gap-3 flex-wrap mt-auto">
-          {/*
           <button
-            onClick={() => onCreateNewEvent(editedEvent)}
+            onClick={handleCreateClick}
             className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
           >
-            יצירת אירוע חדש
+            Create New Event
           </button>
-          */}
 
           <button
             onClick={onSave}
@@ -167,4 +189,3 @@ const EditEvent = ({
 };
 
 export default EditEvent;
-

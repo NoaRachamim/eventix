@@ -1,17 +1,5 @@
 import { Event, EventResponse } from '@eventix/shared';
-import apiService from './apiServices'; // שם הקובץ שלך עם axios
-
-// interface EventsResponse {
-//   success: boolean;
-//   data: Event[];
-//   error?: string;
-// }
-
-// interface EventResponse {
-//   success: boolean;
-//   data: Event;
-//   error?: string;
-// }
+import apiService from './apiServices';
 
 const eventService = {
   getEvents: async (page: number = 1, limit: number = 5): Promise<{
@@ -30,13 +18,21 @@ const eventService = {
     };
   },
 
-
   getEventById: async (eventId: string): Promise<Event> => {
     const response = await apiService.getRequest<EventResponse>(`/events/${eventId}`);
     if (response.success && response.data) {
       return response.data;
     }
     throw new Error(response.error || 'Failed to fetch event');
+  },
+
+  // Update event function
+  updateEvent: async (id: string, updatedData: Partial<Event>): Promise<Event> => {
+    const response = await apiService.putRequest<EventResponse>(`/events/${id}`, updatedData);
+    if (response.success && response.data) {
+      return response.data;
+    }
+    throw new Error(response.error || 'Failed to update event');
   },
 };
 

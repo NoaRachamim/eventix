@@ -70,10 +70,6 @@ const apiService = {
     const response = await instance.get(`/events?page=${page}&limit=${limit}`);
     return response.data;
   },
-  // getEvents: async (page: number = 1, limit: number = 5): Promise<EventsResponse> => {
-  //   const response = await instance.get<EventsResponse>(`/events?page=${page}&limit=${limit}`);
-  //   return response.data;
-  // },
 
 };
 

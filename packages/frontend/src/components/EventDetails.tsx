@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import fetchEventDetails from '../services/eventsService';
 import { Event } from '@eventix/shared';
 import EventCard from './EventCard';
 import EditEvent from './EditEvent';
+import eventsService from '../services/eventsService';
 
 const EventDetails = () => {
   const { id } = useParams();
@@ -35,7 +35,6 @@ const EventDetails = () => {
     setCurrentUserId("1ca62447-e5e3-4188-b18d-1a3373bd9100"); // Mock current user ID for testing
   }, []);
 
-  // Load event details
   useEffect(() => {
     if (!id) return;
 
@@ -43,7 +42,7 @@ const EventDetails = () => {
       try {
         setLoading(true);
         setError(null);
-        const data = await fetchEventDetails.getEventById(id);
+        const data = await eventsService.getEventById(id);
         setSelectedEvent(data);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Error loading event data');
@@ -57,42 +56,45 @@ const EventDetails = () => {
 
   const isOrganizer = selectedEvent?.createdBy === currentUserId;
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setEditedEvent((prev) => ({ ...prev, [name]: value }));
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
+    const { name, value, type } = e.target;
+
+    const parsedValue =
+      type === 'number'
+        ? Number(value)
+        : name === 'isLimited'
+        ? (e.target as HTMLInputElement).checked
+        : value;
+
+    setEditedEvent((prev) => ({
+      ...prev,
+      [name]: parsedValue,
+    }));
   };
 
-  const handleSaveChanges = () => {
-    // TODO: Send updated data to backend
-    setSelectedEvent((prev) => ({ ...prev!, ...editedEvent }));
-    setEditDialogOpen(false);
+  const handleSaveChanges = async () => {
+    if (!id) return;
+
+    if (Object.keys(editedEvent).length === 0) {
+      alert('No changes were made to the event');
+      setEditDialogOpen(false);
+      return;
+    }
+
+    try {
+      const updatedEvent = { ...selectedEvent!, ...editedEvent };
+      await eventsService.updateEvent(id, updatedEvent);
+      setSelectedEvent(updatedEvent);
+      setEditDialogOpen(false);
+      alert('Event updated successfully!');
+    } catch (error) {
+      console.error(error);
+      alert('Error updating the event');
+    }
   };
 
-
-/*
-
-//   const handleCreateNewEvent = async (eventData: Partial<Event>) => {
-//   try {
-//     const res = await fetch('http://localhost:3000/api/events', {
-//       method: 'POST',
-//       headers: {
-//         'Content-Type': 'application/json',
-//       },
-//       body: JSON.stringify(eventData),
-//     });
-
-//     if (!res.ok) {
-//       throw new Error('Failed to create event');
-//     }
-
-//     const newEvent = await res.json();
-//     alert('אירוע חדש נוצר בהצלחה!');
-//     console.log('Created event:', newEvent);
-//   } catch (error) {
-//     console.error(error);
-//     alert('שגיאה ביצירת אירוע חדש');
-//   }
-// };
   const handleCreateNewEvent = async (eventData: Partial<Event>) => {
     try {
       const res = await fetch('http://localhost:3000/api/events', {
@@ -104,17 +106,17 @@ const EventDetails = () => {
       if (!res.ok) throw new Error('Failed to create event');
 
       const newEvent = await res.json();
+      const eventId = newEvent.data?.id || newEvent.id;
+      console.log('New event created:', newEvent);
 
-      alert('אירוע חדש נוצר בהצלחה!');
-
-      // הפניה לדף האירוע החדש
-      navigate(`/events/${newEvent.id}`);
+      alert('New event created successfully!');
+      setEditDialogOpen(false);
+      navigate(`/event/${eventId}`);
     } catch (error) {
       console.error(error);
-      alert('שגיאה ביצירת אירוע חדש');
+      alert('Error creating new event');
     }
   };
-*/
 
   return (
     <main className="max-w-5xl mx-auto p-6">
@@ -147,7 +149,7 @@ const EventDetails = () => {
           open={isEditDialogOpen}
           onClose={() => setEditDialogOpen(false)}
           onSave={handleSaveChanges}
-         /* onCreateNewEvent={handleCreateNewEvent}*/
+          onCreateNewEvent={handleCreateNewEvent}
           editedEvent={editedEvent}
           originalEvent={selectedEvent}
           onChange={handleInputChange}
