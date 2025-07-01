@@ -3,17 +3,19 @@ const { validationResult } = require('express-validator');
 
 // 
 
-import { Request, Response } from 'express';
-import { getAuthenticatedUserInfo, getUserByEmail, verifyGoogleToken, setAuthCookies, unlinkGoogle } from '../services/users.service';
 import { UserRole } from '@eventix/shared';
 import { JwtPayload } from '@supabase/supabase-js';
 import bcrypt from 'bcryptjs';
-import { supabase } from '../services/database.service';
 import { log } from 'console';
+import { Request, Response } from 'express';
+import { supabase } from '../services/database.service';
+import { getAuthenticatedUserInfo, getUserByEmail, setAuthCookies, unlinkGoogle } from '../services/users.service';
 
 import { OAuth2Client } from 'google-auth-library';
 // import { JwtPayload } from '../middlewares/authMiddleware';
-import { linkGoogleAccount } from '../services/users.service';
+import { UserResponse, UsersResponse } from '@eventix/shared/src';
+import { getAllUsers, getUserById, linkGoogleAccount } from '../services/users.service';
+
 
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 if (!CLIENT_ID) {
@@ -52,17 +54,22 @@ export const usersController = {
         }
         try {
             console.log('[POST /users/verifyGoogleToken] 🔄 Verifying Google token...');
-            const isSuccess = await verifyGoogleToken(token, res);
-            if (!isSuccess) {
-                console.warn('[POST /users/verifyGoogleToken] ⚠️ Verification failed or user not found');
-                return res.status(404).json({ success: false, error: 'User not found or verification failed' });
-            }
 
             console.log('[POST /users/verifyGoogleToken] ✅ Google token verified, cookies set');
             return res.status(200).json({ success: true });
 
-        } catch (error: any) {
+        }
+        catch (error: any) {
             console.error('[POST /users/verifyGoogleToken] ❌ Server error during verification:', error.message);
+          
+            if (error.status === 404) {
+              return res.status(404).json({ success: false, error: 'User not found' });
+            }
+          
+            if (error.status === 403) {
+              return res.status(403).json({ success: false, error: 'Google account not linked' });
+            }
+          
             return res.status(500).json({ success: false, error: 'Failed to verify Google token' });
         }
     },
@@ -259,7 +266,28 @@ export const usersController = {
         res.status(500).json({ error: 'Failed to unlink Google account' });
         }
     },
+getAllUsers: async (req: Request, res: Response) => {
+  try {
+    const users = await getAllUsers();
+    const response: UsersResponse = { success: true, data: users };
+    res.json(response);
+  } catch (error: any) {
+    res.json({ success: false, error: error.message, data: [] } as UsersResponse);
+  }
+},
 
+getUserById: async (req: Request, res: Response) => {
+  try {
+    const user = await getUserById(req.params.id);
+    if (!user) {
+      return res.status(404).json({ success: false, error: 'User not found' });
+    }
+    const response: UserResponse = { success: true, data: user };
+    res.json(response);
+  } catch (error: any) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+},
 }
 
 
