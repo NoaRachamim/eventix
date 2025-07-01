@@ -1,6 +1,7 @@
 import { MenuAction, MenuActionData } from '@eventix/shared/src';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
+import { getEventById } from './events.service';
 import { uuidv7 } from 'uuidv7';
 
 const tableName = 'menuaction';
@@ -141,3 +142,10 @@ export async function createMenuAction(menuAction: Omit<MenuAction, 'id'>): Prom
     },
   };
 }
+export async function canEditOrRemoveDish(eventId: string, userId: string): Promise<boolean> {
+  const isCreatedBy = await getEventById(eventId);
+  if (!isCreatedBy)
+    return false;
+  return isCreatedBy.createdBy === userId;
+}
+

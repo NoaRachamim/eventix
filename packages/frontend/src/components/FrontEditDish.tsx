@@ -1,0 +1,104 @@
+import React, { use } from "react";
+import { useEffect, useState } from "react";
+import { checkPermission } from "../services/apiServices";
+import Cookies from 'js-cookie';
+
+const FrontEditDishForm = ({ dish, eventId, onClose }: {
+    dish: any;
+    eventId: string;
+    onClose?: () => void;
+}) => {
+    const [canEditOrRemove, setCanEditOrRemove] = useState<boolean | null>(null);
+    const [Tags, setTags] = useState<string[]>(dish.tags || []);
+    const [dishName, setDishName] = useState(dish.name || '');
+    const [dishNotes, setDishNotes] = useState(dish.notes || '');
+    const userId = Cookies.get('userId') || '1ca62447-e5e3-4188-b18d-1a3373bd9100';
+
+    useEffect(() => {
+        const check = async () => {
+            const hasPermission = await checkPermission(eventId, userId);
+            setCanEditOrRemove(hasPermission);
+        };
+        check();
+    }, [eventId, userId]);
+    const toggleTags = (value: string) => {
+        setTags(prev => prev.includes(value) ? prev.filter(v => v !== value) : [...prev, value]);
+    };
+
+    const SaveChanges = async () => {
+        try {
+            const updatedRow = {
+                eventId: eventId,
+                userId,
+                actionType: 'update_dish',
+                itemId: dish.itemId,
+                name: dishName,
+                notes: dishNotes,
+                tags: Tags,
+                assignedTo: userId,
+                categoryId: dish.categoryId,
+                position: dish.position,
+                newPosition: dish.newPosition,
+                isCategory: false,
+                timestamp: Date.now()
+            };
+            // await postMenuaction(updatedRow);
+            alert("השינויים נשמרו בהצלחה");
+            onClose?.();
+        } catch (error) {
+            console.error("שגיאה בשמירה:", error);
+        }
+    };
+
+    if (canEditOrRemove === null) return <div>טוען הרשאות...</div>;
+    if (!canEditOrRemove) return <div>אין הרשאה לעריכה</div>;
+
+    return (
+        <div style={{ border: "1px solid gray", padding: "10px", marginTop: "10px" }}>
+            <h4>עריכת מנה</h4>
+            <input type="text" value={dishName} onChange={(e) => setDishName(e.target.value)} placeholder="שם מנה" />
+            <input type="text" value={dishNotes} onChange={(e) => setDishNotes(e.target.value)} placeholder="הערות" />
+            <div>
+                {["Gluten", "peanuts", "soya", "milk", "eggs", "kosher", "vegan"].map(tag => (
+                    <label key={tag}>
+                        <input
+                            type="checkbox"
+                            checked={Tags.includes(tag)}
+                            onChange={() => toggleTags(tag)}
+                        /> {tag}
+                    </label>
+                ))}
+            </div>
+            <div style={{
+                display: 'flex',
+                gap: '10px',
+                justifyContent: 'center',
+                marginTop: '20px',
+
+            }}>
+                <button onClick={SaveChanges} style={{
+                    padding: '10px 20px',
+                    border: '2px solid #007bff',
+                    borderRadius: '8px',
+                    backgroundColor: '#f0f8ff',
+                    color: '#007bff',
+                    fontWeight: 'bold',
+                    cursor: 'pointer',
+                    boxShadow: '0 2px 6px rgba(0, 0, 0, 0.1)',
+                }}>שמור</button>
+                <button onClick={onClose} style={{
+                    padding: '10px 20px',
+                    border: '2px solid #007bff',
+                    borderRadius: '8px',
+                    backgroundColor: '#f0f8ff',
+                    color: '#007bff',
+                    fontWeight: 'bold',
+                    cursor: 'pointer',
+                    boxShadow: '0 2px 6px rgba(0, 0, 0, 0.1)',
+                }}>ביטול</button>
+            </div>
+        </div>
+    );
+};
+
+export default FrontEditDishForm;

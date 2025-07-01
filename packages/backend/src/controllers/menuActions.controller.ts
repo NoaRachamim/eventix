@@ -4,6 +4,7 @@ import { AssignedMenuItem, MenuAction, MenuActionResponse, MenuActionsResponse, 
 import { get } from 'http';
 import { getAllUsers } from '../services/users.service';
 import { getAllEvents } from '../services/events.service';
+import { canEditOrRemoveDish } from '../services/menuActions.service';
 
 
 export const menuActionsController = {
@@ -218,5 +219,21 @@ export const menuActionsController = {
     } catch (error: any) {
       res.status(500).json({ success: false, error: error.message });
     }
-  }
+  },
+  getAccessToEditOrRemove: async (req: Request, res: Response) => {
+    try {
+      console.log("in the server");
+      console.log("PARAMS:", req.params);
+      const { eventId ,userId} = req.params;
+      if ( !eventId || !userId) {
+        return res.status(400).json({ success: false, error: "Missing parameters" });
+      }  
+      const hasPermission = await canEditOrRemoveDish(eventId, userId);
+      res.status(200).json({ success: true, canEdit: hasPermission });
+    } catch (error) {
+      console.error("שגיאה בשרת:", error);
+      res.status(500).json({ success: false, error: "Internal Server Error" });
+    }  
+      
+    }
 };

@@ -1,7 +1,12 @@
 import axios, { AxiosInstance } from 'axios';
 import Cookies from 'js-cookie';
+import { promises } from 'dns';
 
 const BASE_URL = 'http://localhost:3001/api/';
+interface CheckPermissionResponse {
+  success: boolean;
+  canEdit: boolean;
+}
 
 export const apiService: AxiosInstance = axios.create({
   baseURL: BASE_URL,
@@ -9,7 +14,6 @@ export const apiService: AxiosInstance = axios.create({
     'Content-Type': 'application/json',
   },
 });
-
 
 
 apiService.interceptors.request.use(
@@ -67,4 +71,15 @@ export const deleteRequest = async <T>(endpoint: string): Promise<T> => {
 export const checkHealth = async () => {
   const response = await apiService.get('/health');
   return response.data;
+};
+
+export  const checkPermission = async (eventId: string, userId: string):Promise<boolean | null> => {
+  try {
+    const result = await getRequest<CheckPermissionResponse>(`/menu-actions/createEditAndRemoveDishRoute/${eventId}/${userId}`);
+    return result.canEdit;
+  } catch (error) {
+    console.error("שגיאה בבדיקת הרשאות:", error);
+    return false;
+  }
+ 
 };
