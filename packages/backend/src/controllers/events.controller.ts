@@ -2,13 +2,10 @@
 import { Request, Response } from 'express';
 
 // import { EventsResponse, EventResponse } from '@eventix/shared';
+import { EventResponse, UserEvent } from '@eventix/shared';
 import { EventsResponse } from '@eventix/shared/src';
-import { UserEventService } from '../services/event_user.service';
-import { UserEvent } from '@eventix/shared';
-import { EventResponse } from '@eventix/shared';
-import { error } from 'console';
 import { JwtPayload } from 'jsonwebtoken';
-import { Event } from '@eventix/shared';
+import { UserEventService } from '../services/event_user.service';
 import { createEvent, getAllEvents, getEventById, getParticipantOfEvent } from '../services/events.service';
 
 const userEventService = new UserEventService();

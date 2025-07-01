@@ -4,7 +4,7 @@ import { authMiddleware } from '../middlewares/authMiddleware';
 
 
 const router = Router();
-
+router.put('/update/:id', usersController.updateUser);
 router.get('/auth/user', authMiddleware, usersController.getAuthenticatedUser);
 router.post('/verifyGoogleToken', usersController.verifyGoogleToken);
 router.get('/:email', usersController.getUserByEmail);
