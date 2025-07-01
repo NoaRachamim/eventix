@@ -7,16 +7,30 @@
   "Login": {
     "email": "מייל"
   },
-   "EventPreview":{
-  "menu":"תפריט",
-  "singin":"התחבר",
-  "singup":"הרשם",
-  "seaMenu":"התפריט זמין לאחר התחברות"
-  
+  "MenuDisplay": {
+    "loading": "טוען תפריט...",
+    "title": " תפריט",
+    "no_items": "אין קטגוריות או מנות להצגה.",
+    "tags": "תגיות",
+    "none": "אין",
+    "assigned_to": "מוקצה ל:",
+    "not_assigned": "לא הוקצה",
+    "notes": "הערות:",
+    "unassign": "הסר שיוך",
+    "assign_to_user": "שייך ",
+     "no_dishes_in_category": "אין מנות לקטגוריה זו."
+     ,"no_event_id": "לא סופק מזהה אירוע."
   },
-  "EventExpired": {
-    "error_title": "שגיאה",
-    "expired_message": "האירוע הזה בוטל או שכבר עבר.",
-    "apology_message": "מצטערים על אי הנוחות."
-  }
+  "EventPreview":{
+ "menu":"תפריט",
+ "singin":"התחבר",
+ "singup":"הרשם",
+ "seaMenu":"התפריט זמין לאחר התחברות"
+ 
+ },
+ "EventExpired": {
+   "error_title": "שגיאה",
+   "expired_message": "האירוע הזה בוטל או שכבר עבר.",
+   "apology_message": "מצטערים על אי הנוחות."
+ }
 }

@@ -1,4 +1,5 @@
 import { Event,AccessLevel } from '@eventix/shared';
+import { apiService } from './apiServices';
 import { getRequest } from './apiServices';
 import {EventDetailsView} from '@eventix/shared'
 
