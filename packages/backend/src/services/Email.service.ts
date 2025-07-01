@@ -1,3 +1,4 @@
+
 // ייבוא של nodemailer – ספרייה לשליחת מיילים
 import nodemailer from 'nodemailer';
 // ייבוא dotenv – כדי לטעון משתני סביבה מקובץ .env
