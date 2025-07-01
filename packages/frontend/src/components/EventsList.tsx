@@ -21,7 +21,6 @@ const UserIcon = FaUserCircle as React.FC;
   const [viewMode, setViewMode] = useState<'cards' | 'rows'>('cards');
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [profileImage, setProfileImage] = useState<string | null>(null);
-
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState<number>(5); // ברירת מחדל 5
@@ -49,7 +48,6 @@ const UserIcon = FaUserCircle as React.FC;
             past.push(element);
           }
         }
-
         setUpcomingEvents(upcoming);
         setPastEvents(past);
         console.log("upcoming events",Upcomingevents)
@@ -73,26 +71,19 @@ const UserIcon = FaUserCircle as React.FC;
       setHealthStatus('unhealthy');
     }
   };
-
   // בטעינה ראשונית
   useEffect(() => {
     loadEvents();
     checkHealth();
   }, []);
-
   // כל פעם שמשתנה itemsPerPage
   useEffect(() => {
     loadEvents(1); // חזרה לעמוד ראשון
   }, [itemsPerPage]);
-
   // const loadEvents = async (page: number = currentPage) => {
   // useEffect(() => {
   //   loadEvents();
   // }, []);
-
- 
-
-
   const handleEventClick = (event: Event) => {
     navigate(`/event/${event.id}`);
   };

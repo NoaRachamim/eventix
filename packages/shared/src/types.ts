@@ -126,7 +126,12 @@ export interface EventResponse extends BaseResponse {
     data: Event;
 }
 export interface EventsResponse extends BaseResponse {
-    data: Event[];
+  success: boolean;
+  data: Event[];
+  totalItems?: number;     // סך כל האירועים במערכת
+  totalPages?: number;     // כמה עמודים יש בסה"כ
+  currentPage?: number;    // העמוד הנוכחי
+  error?: string;
 }
 export interface AssignedMenuResponse {
   success: boolean;
