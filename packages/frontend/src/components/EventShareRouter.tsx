@@ -38,7 +38,7 @@ const EventShareRouter: React.FC = () => {
     <div>
       <EventShareView event={event} token={token}/>
       {isAuthenticated ? (
-        <EventFullView event={event} />
+        <EventFullView />
       ) : (
         <EventPreview />
       )}

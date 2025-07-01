@@ -12,6 +12,11 @@
   "singin":"sing in",
   "singup":"sing up",
   "seaMenu":"Please log in to access the menu"
+  },
+  "EventExpired": {
+    "error_title": "Error",
+    "expired_message": "This event has been cancelled or has already passed.",
+    "apology_message": "We apologize for the inconvenience."
   }
 
 }

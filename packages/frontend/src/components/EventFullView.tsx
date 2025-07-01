@@ -1,14 +1,12 @@
 import React from 'react';
 import {EventDetailsView} from '@eventix/shared'
 
-interface Props {
-  event: EventDetailsView;
-}
 
-const EventFullView: React.FC<Props> = ({ event }) => {
+
+const EventFullView: React.FC = () => {
   return (
     <div>
-      <p>יש לך גישה מלאה לאירוע {event.title}</p>
+      <p>יש לך גישה מלאה לאירוע </p>
     </div>
   );
 };

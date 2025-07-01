@@ -148,6 +148,8 @@ export interface EventDetailsView {
   datetime: Date;
   location: string;
   description: string;
-  DietaryRestriction:string[];
+  DietaryRestriction:DietaryRestriction[];
   joinedCount: number;
 }
+
+

@@ -13,5 +13,10 @@
   "singup":"הרשם",
   "seaMenu":"התפריט זמין לאחר התחברות"
   
+  },
+  "EventExpired": {
+    "error_title": "שגיאה",
+    "expired_message": "האירוע הזה בוטל או שכבר עבר.",
+    "apology_message": "מצטערים על אי הנוחות."
   }
 }
