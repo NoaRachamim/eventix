@@ -31,6 +31,21 @@ const client = new OAuth2Client(CLIENT_ID);
 const tableName = 'users';
 const { toCamel, toSnake } = columnMappings.users;
 
+export async function getAllUsers(): Promise<User[]> {
+  const { data, error } = await supabase
+    .from(tableName)
+    .select('*')
+    .order('created_at', { ascending: true });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  if (!data) return [];
+
+  return data.map(row => mapKeys<User>(row, toCamel));
+}
+
 export async function findUserByGoogleId(googleId: string): Promise<User | null> {
   const { data, error } = await supabase
     .from(tableName)
@@ -196,7 +211,7 @@ export async function getUserByEmail(email: string): Promise<User | null> {
 }
 
 /**
- * Verifies a Google ID token, updates the user's Google ID in the database if needed,
+ * Verifies a Google ID token,
  * and sets authentication tokens (JWT) as HttpOnly cookies.
  *
  * @param idToken - Google ID token received from the frontend
@@ -224,18 +239,16 @@ export async function verifyGoogleToken(idToken: string, res: Response): Promise
       }
 
       const email = payload['email'];  // User's email
-      const googleId = payload['sub']; // User's unique identifier according to Google
 
       console.log('[verifyGoogleToken] ✅ Token verified successfully.');
-      console.log('[verifyGoogleToken] 👤 Extracted user:', { email, googleId });
+      console.log('[verifyGoogleToken] 👤 Extracted user:', { email });
 
       let user;
       try {
          user = await getUserByEmail(email);
          if (!user) return false;
          console.log(`[verifyGoogleToken] 👤 User found in DB: ${user.name} (${user.id})`);
-         // Update Google ID in database if needed
-         user = await updateUser(user.id, { googleId: googleId });
+
 
          // Creates access & refresh tokens and stores them in cookies
          setAuthCookies(res, { id: user.id, email: user.email });

@@ -200,8 +200,8 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         // למשל:
         // setLanguage(userData.language || "עברית");
         // setDietaryRestrictions(userData.dietaryRestrictions || []);
-        setGoogleId(userData.googleId || null);//שלי
-        setUserId(userData.id || null);//שלי
+        setGoogleId(userData.googleId || null);
+        setUserId(userData.id || null);
 
       } catch (error) {
         toast.error("Failed to load profile");
@@ -292,6 +292,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
       toast.error("Failed to unlink Google account");
     }
   }
+
   return (
     <motion.div
       initial={{ x: "100vw", opacity: 0 }}

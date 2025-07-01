@@ -1,7 +1,5 @@
 import { User } from '@eventix/shared';
-import axios from 'axios';
 import { getRequest, postRequest,putRequest } from './apiServices';
-import exp from 'constants';
 
 interface UserResponse {
   success: boolean;
@@ -95,12 +93,10 @@ export const verifyGoogleToken = async (token: string): Promise<VerifyGoogleToke
 // פונקציה לשחזור סיסמה
 
 
-export const linkGoogleAccount = async (token: string) => {
-  const response = await axios.post('/api/users/link-google', { idToken: token }, { withCredentials: true });
-  return response.data;
+export const linkGoogleAccount = async (token: string): Promise<{ googleId: string; email: string }> => {
+  return await postRequest<{ googleId: string; email: string }>('users/link-google', { idToken: token });
 };
 
-export const unlinkGoogleAccount = async () => {
-  const response = await axios.post('/api/users/unlink-google', {}, { withCredentials: true });
-  return response.data;
+export const unlinkGoogleAccount = async (): Promise<{ success: boolean; message: string }> => {
+  return await postRequest<{ success: boolean; message: string }>('users/unlink-google', {});
 };
