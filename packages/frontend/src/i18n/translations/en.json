@@ -17,6 +17,7 @@
   "language": "Language",
   "submit": "Sign Up",
   "sending": "Sending...",
+  "profileImage": "Profile Image",
   "strength": {
     "label": "Password Strength",
     "weak": "Weak",

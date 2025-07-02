@@ -10,6 +10,7 @@ export interface User {
   createdAt: Date;
   updatedAt: Date;
   role: UserRole;
+  profile_image?: string;
 }
 
 export type UserRole = 'administrator' | 'user';
@@ -31,6 +32,7 @@ export interface Event {
     createdBy: string;
     createdAt: Date;
     updatedAt: Date;
+    
 }
 export type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 export interface UserEvent {

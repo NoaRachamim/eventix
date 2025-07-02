@@ -1,6 +1,14 @@
 import { User } from "@eventix/shared";
 import { postRequest,getRequest  } from "./apiServices";
-
+// import  jwtDecode  from "jwt-decode";
+import { jwtDecode } from 'jwt-decode';
+// import * as jwtDecode from 'jwt-decode';
+interface GoogleTokenPayload {
+  email: string;
+  name: string;
+  picture: string;
+  sub: string;
+}
 interface RegisterPayload {
   username: string;
   email: string;
@@ -14,7 +22,16 @@ export const registerUser = async (payload: RegisterPayload) => {
 };
 
 export const registerWithGoogle = async (token: string) => {
-  return postRequest<{ isNewUser: boolean }>("auth/google/register", { token });
+
+const decoded = jwtDecode(token) as GoogleTokenPayload;
+  if (!decoded.picture) {
+    throw new Error("No profile picture found in token");
+  }
+  
+  return postRequest<{ isNewUser: boolean }>("auth/google/register", {
+    token,
+    profile_image: decoded.picture,
+  });
 };
 
 export const getAuthenticatedUser = async (): Promise<User> => {
