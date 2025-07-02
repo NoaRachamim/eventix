@@ -78,9 +78,9 @@ export function useSignupForm(profileImageBase64: string) {
 
       toast.success(t("signupForm.google.success"));
       setTimeout(() => {
-        const s = localStorage.getItem('eventShsredUrl');
+        const s = localStorage.getItem('eventSharedUrl');
         if (s != null) {
-          localStorage.removeItem('eventShsredUrl');
+          localStorage.removeItem('eventSharedUrl');
           navigate(s);
         } else {
           navigate('/events');

@@ -8,83 +8,111 @@
     "email": "Email"
   },
   "signupForm": {
-  "title": "Signup Form",
-  "username": "Name",
-  "email": "Email",
-  "password": "Password",
-  "passwordHint": "At least 8 characters, an uppercase letter, and a special character",
-  "confirmPassword": "Confirm Password",
-  "language": "Language",
-  "submit": "Sign Up",
-  "sending": "Sending...",
-  "profileImage": "Profile Image",
-  "strength": {
-    "label": "Password Strength",
-    "weak": "Weak",
-    "medium": "Medium",
-    "strong": "Strong"
-  },
-  "dietary": {
-    "label": "Dietary Restrictions:",
-    "error": "Unable to load dietary restrictions. Please try again later."
-  },
-  "google": {
-    "success": "Registration successful!",
-    "alreadyExists": "User already exists, redirecting to login",
-    "emailExists": "Email already registered. Please login",
-    "error": "Google login error"
+    "title": "Signup Form",
+    "username": "Name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters, an uppercase letter, and a special character",
+    "confirmPassword": "Confirm Password",
+    "language": "Language",
+    "submit": "Sign Up",
+    "sending": "Sending...",
+    "profileImage": "Profile Image",
+    "strength": {
+      "label": "Password Strength",
+      "weak": "Weak",
+      "medium": "Medium",
+      "strong": "Strong"
     },
-  "EventCard": {
-    "id": "ID",
-    "role": "Role",
-    "expected guests": "Expected Guests",
-    "where": "Where",
-    "when": "When"
+    "dietary": {
+      "label": "Dietary Restrictions:",
+      "error": "Unable to load dietary restrictions. Please try again later."
+    },
+    "google": {
+      "success": "Registration successful!",
+      "alreadyExists": "User already exists, redirecting to login",
+      "emailExists": "Email already registered. Please login",
+      "error": "Google login error"
+    },
+    "EventCard": {
+      "id": "ID",
+      "role": "Role",
+      "expected guests": "Expected Guests",
+      "where": "Where",
+      "when": "When"
+    },
+    "EventDetails": {
+      "loading details": "Loading details",
+      "event details": "Event Details",
+      "back to events": "Back to Events"
+    },
+    "EventList": {
+      "event details": "Event Details",
+      "back to events": "Back to Events",
+      "next": "Next",
+      "previous": "Previous",
+      "there are no previous events": "There are no previous events",
+      "there are no upcoming events": "There are no upcoming events",
+      "role": "Role",
+      "location": "Location",
+      "date": "Date",
+      "title": "Title",
+      "upcoming events": "Upcoming Events",
+      "past events": "Past Events",
+      "error": "Error",
+      "card display": "Card Display",
+      "row display": "Row Display",
+      "Number of events per page": "number of events per page",
+      "refresh": "refresh",
+      "loading": "Loading",
+      "backend status": "Backend Status",
+      "events": "Events",
+      "add new event": "Add new event"
+    },
+    "MenuDisplay": {
+      "loading": "Loading menu...",
+      "title": "Menu for",
+      "no_items": "No categories or dishes to display.",
+      "tags": "Tags",
+      "none": "None",
+      "assigned_to": "Assigned to:",
+      "not_assigned": "Not Assigned",
+      "notes": "Notes:",
+      "unassign": "Unassign",
+      "assign_to_user": "Assign",
+      "no_dishes_in_category": "No dishes in this category.",
+      "no_event_id": "No event ID provided."
+    }
   },
-  "EventDetails": {
-    "loading details": "Loading details",
-    "event details": "Event Details",
-    "back to events": "Back to Events"
+  "EventExpired": {
+    "error_title": "Error",
+    "expired_message": "This event has been cancelled or has already passed.",
+    "apology_message": "We apologize for the inconvenience."
   },
-  "EventList": {
-    "event details": "Event Details",
-    "back to events": "Back to Events",
-    "next": "Next",
-    "previous": "Previous",
-    "there are no previous events": "There are no previous events",
-    "there are no upcoming events": "There are no upcoming events",
-    "role": "Role",
-    "location": "Location",
-    "date": "Date",
-    "title": "Title",
-    "upcoming events": "Upcoming Events",
-     "past events": "Past Events",
-    "error": "Error",
-    "card display": "Card Display",
-    "row display": "Row Display",
-    "Number of events per page": "number of events per page",
-    "refresh": "refresh",
-    "loading": "Loading",
-    "backend status": "Backend Status",
-    "events": "Events",
-    "add new event": "Add new event"
+  "EventPreview": {
+    "menu": "menu",
+    "signin": "sign in",
+    "signup": "sign up",
+    "seaMenu": "Please log in to access the menu"
   },
-
-   "MenuDisplay": {
-    "loading": "Loading menu...",
-    "title": "Menu for",
-    "no_items": "No categories or dishes to display.",
-    "tags": "Tags",
-    "none": "None",
-    "assigned_to": "Assigned to:",
-    "not_assigned": "Not Assigned",
-    "notes": "Notes:",
-    "unassign": "Unassign",
-    "assign_to_user": "Assign"
-    ,"no_dishes_in_category": "No dishes in this category."
-      ,"no_event_id": "No event ID provided."
-
+  "EventSharedView": {
+    "dietary": "Dietary restrictions",
+    "participants": "Number of participants",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied"
+  },
+  "MealEventView ": {
+    "titleMealInvitation": "Go to the meal join screen",
+    "join_meal": "Join this meal",
+    "decline_meal": "No thanks",
+    "meal_menu": "Meal Menu",
+    "participants_list": "Participants",
+    "dish_name": "Dish Name",
+    "dish_brought_by": "Brought By",
+    "participant_name": "Participant",
+    "participant_diet": "Dietary Restriction",
+    "none": "—",
+    "error_prefix": "error",
+    "Unknown error": "Unknown error"
   }
-}
-
 }
