@@ -23,7 +23,7 @@ const eventService = {
     totalPages: number;
     currentPage: number;}> => {
 
-     const response = await getRequest<EventsResponse>(`/events/`);
+     const response = await getRequest<EventsResponse>(`/events?page=${page}&limit=${limit}`);
    console.log("aaa",response.data)
      return {
       success: response.success,

@@ -125,9 +125,7 @@ export interface BaseResponse {
 export interface EventResponse extends BaseResponse {
     data: Event;
 }
-export interface EventsResponse extends BaseResponse {
-    data: Event[];
-}
+
 export interface AssignedMenuResponse {
   success: boolean;
   eventName?: string;
