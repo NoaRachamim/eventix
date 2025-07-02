@@ -17,5 +17,3 @@ export const fetchAssignedMenuItems = async (eventId?: string): Promise<Assigned
     throw new Error(response.error || 'Failed to fetch assigned menu items');
   }
 };
-
-

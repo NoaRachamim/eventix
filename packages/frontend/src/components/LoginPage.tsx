@@ -22,14 +22,7 @@ const LoginPage: React.FC = () => {
 
             console.log('✅ Login succeeded');
             toast.success('Registration successful! You are being redirected to your events page');
-            setTimeout(() => {
-                const s = localStorage.getItem('eventSharedUrl');
-                if (s != null) {
-                  localStorage.removeItem('eventSharedUrl');
-                  navigate(s);
-                } else {
-                  navigate('/events');
-                }}, 4000);
+            setTimeout(() => navigate("/events"), 4000);
             //Take the user to their event page
 
         } catch (error: any) {

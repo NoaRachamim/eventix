@@ -27,14 +27,7 @@ function Login() {
       const loginSuccessful = await loginUser(email, password);
       if (loginSuccessful) {
         toast.success("Login successful!");
-        setTimeout(() => {
-          const s = localStorage.getItem('eventSharedUrl');
-          if (s != null) {
-            localStorage.removeItem('eventSharedUrl');
-            navigate(s);
-          } else {
-            navigate('/events');
-          }}, 1000);
+        setTimeout(() => navigate("/events"), 1000);
       }
     } catch (error: any) {
       toast.error(error.message || "Something went wrong");

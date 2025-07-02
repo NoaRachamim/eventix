@@ -73,9 +73,9 @@ export function useSignupForm() {
 
       toast.success("ההרשמה בוצעה בהצלחה!");
       setTimeout(() => {
-        const s = localStorage.getItem('eventSharedUrl');
+        const s = localStorage.getItem('eventShsredUrl');
         if (s != null) {
-          localStorage.removeItem('eventSharedUrl');
+          localStorage.removeItem('eventShsredUrl');
           navigate(s);
         } else {
           navigate('/events');

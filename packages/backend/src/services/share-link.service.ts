@@ -1,7 +1,6 @@
-import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
-import { getEventAttendees, getEventById } from './events.service';
-import { Attendee, Event, EventDetailsView, ShareLinkFullEvent,ShareLinkErrorResult,ShareLinkNotAuthenticatedSuccess} from '@eventix/shared/src/types';
+import { getEventById } from './events.service';
+import { Event } from '@eventix/shared';
 
 // טבלת קישורים
 const tableName = 'share_link';
@@ -13,29 +12,25 @@ type ShareLinkSuccessResult = {
   accessLevel: string;
 };
 
-// type ShareLinkErrorResult = {
-//   error: string;
-//   status: number;
-// };
+type ShareLinkErrorResult = {
+  error: string;
+  status: number;
+};
 
-// הפונקציה הראשית
 export async function getEventByShareToken(
-  token: string,
-  userId?: string
-): Promise<ShareLinkFullEvent | ShareLinkErrorResult | ShareLinkNotAuthenticatedSuccess> {
+  token: string
+): Promise<ShareLinkSuccessResult | ShareLinkErrorResult> {
   // שלב 1: שליפת הקישור לפי הטוקן
   const { data: links, error } = await supabase
     .from(tableName)
     .select('*')
     .eq('token', token);
-    
+
   if (error) {
     return { error: 'Database error while fetching share link', status: 500 };
   }
 
   const link = links?.[0];
-  console.log("from service",link,token)
-
   if (!link) {
     return { error: 'Share link not found', status: 404 };
   }
@@ -43,51 +38,24 @@ export async function getEventByShareToken(
   // שלב 2: בדיקה אם הקישור פג תוקף
   const now = new Date();
   if (link.expiration_date && new Date(link.expiration_date) < now) {
-    return { error: 'Share link expired', status: 404 };
+    return { error: 'Share link expired', status: 403 };
   }
 
-  // שלב 3: שליפת האירוע
+  // שלב 3: שליפת האירוע עצמו
   const event = await getEventById(link.event_id);
   if (!event) {
     return { error: 'Event not found', status: 404 };
   }
 
-  // שלב 4: בדיקת משתמש מחובר
-  const isAuthenticated = !!userId;
-  console.log("is Authenticated ",isAuthenticated)
-  if (isAuthenticated) {
-    const participants = await getEventAttendees(link.event_id);
-    return {
-      event: {
-        ...event,
-        participants,
-      },
-      accessLevel: link.access_level,
-      isAuthenticated: true,
-    };
-  } else {
-    const fullMappedEvent = mapKeys<Event>(event, columnMappings.events.toCamel);
-    const attendees = await getEventAttendees(link.event_id);
-
-    const joinedCount = attendees.length;
-
-    const allDietaryRestrictions: string[] = attendees
-      .flatMap((attendee) => attendee.dietaryRestrictions || []);
-    const uniqueDietaryRestrictions = Array.from(new Set(allDietaryRestrictions));
-
-    const mappedEvent: EventDetailsView = {
-      title: fullMappedEvent.title,
-      datetime: fullMappedEvent.datetime,
-      location: fullMappedEvent.location,
-      description: fullMappedEvent.description || '',
-      DietaryRestriction: uniqueDietaryRestrictions,
-      joinedCount,
-    };
-
-    return {
-      event: mappedEvent,
-      accessLevel: link.access_level,
-      isAuthenticated: false,
-    };
-  }
+ // הצלחה
+  return {
+    event: {
+    id: event.id,
+    title: event.title,
+    datetime: event.datetime,
+    location: event.location,
+    mealType: event.mealType,
+  },
+   accessLevel: link.access_level,
+  };
 }
