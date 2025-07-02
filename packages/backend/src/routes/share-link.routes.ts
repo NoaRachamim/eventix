@@ -5,6 +5,6 @@ import { optionalAuthMiddleware } from '../middlewares/optionalAuth';
 
 const router = Router();
 
-router.get('/by-token/:token',authMiddleware, shareLinkController.getEventByToken);
+router.get('/by-token/:token',optionalAuthMiddleware, shareLinkController.getEventByToken);
 
 export default router;
