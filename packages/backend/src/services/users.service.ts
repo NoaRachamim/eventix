@@ -1,0 +1,392 @@
+import { User } from '@eventix/shared';
+import { columnMappings, mapKeys } from './column.mapper';
+import { supabase } from './database.service';
+
+import { Response } from 'express';
+
+
+// Import the Google authentication library
+import { OAuth2Client } from 'google-auth-library';
+//A library that enables the creation and validation of JSON Web Tokens in JavaScript.
+import jwt from 'jsonwebtoken';
+
+//JWT_SECRET is the secret key used to sign and verify JWT tokens.
+const JWT_SECRET = process.env.JWT_SECRET;
+
+// ACCESS_TOKEN_EXPIRES_IN defines the expiration time of an access token.
+const ACCESS_TOKEN_EXPIRES_IN = '15m';
+// REFRESH_TOKEN_EXPIRES_IN defines the expiration time of a refresh token.
+const REFRESH_TOKEN_EXPIRES_IN = '7d';
+
+// Set the Google App ID that you received from Google Cloud
+const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
+if (!CLIENT_ID) {
+   console.error('❌ SERVER ERROR: GOOGLE_CLIENT_ID is not defined in .env file!');
+   throw new Error('Google Client ID is missing! Cannot initialize OAuth2Client.');
+}
+
+// This client will be used to verify the ID Token received from the Frontend.
+const client = new OAuth2Client(CLIENT_ID);
+
+const tableName = 'users';
+const { toCamel, toSnake } = columnMappings.users;
+
+export async function getAllUsers(): Promise<User[]> {
+  const { data, error } = await supabase
+    .from(tableName)
+    .select('*')
+    .order('created_at', { ascending: true });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  if (!data) return [];
+
+  return data.map(row => mapKeys<User>(row, toCamel));
+}
+
+export async function findUserByGoogleId(googleId: string): Promise<User | null> {
+  const { data, error } = await supabase
+    .from(tableName)
+    .select('*')
+    .eq('google_id', googleId)
+    .single();
+
+  if (error?.code === 'PGRST116') return null;
+  if (error) throw new Error(error.message);
+
+  return data ? mapKeys<User>(data, toCamel) : null;
+}
+
+// Get basic authenticated user info (id, name, email) by token payload
+ // @param id - The ID of the user extracted from the token
+ // @returns Basic user info object or null if not found
+ //
+ 
+export async function createUser(user: Omit<User, 'id'>): Promise<User> {
+  const snakeUser = mapKeys(user, toSnake);
+  const { data, error } = await supabase
+    .from(tableName)
+    .insert([snakeUser])
+    .select()
+    .single();
+
+  if (error) throw new Error(error.message);
+  if (!data) throw new Error('Failed to create user');
+
+  return mapKeys<User>(data, toCamel);
+}
+export async function getUserById(id: string): Promise<User | null> {
+  try {
+    const { data, error } = await supabase
+      .from(tableName)
+      .select('*')
+      .eq('id', id)
+      .single();
+
+    if (error) {
+      if (error.code === 'PGRST116') {
+        console.warn(`[getUserById] ⚠️ No user found with ID: ${id}`);
+        return null;
+      }
+      console.error(`[getUserById] ❌ DB error:`, error);
+      throw new Error('Failed to fetch user by ID');
+    }
+
+    return data ? mapKeys<User>(data, toCamel) : null;
+  } catch (error: any) {
+    console.error('[getUserById] ❌ Unexpected error:', error.message || error);
+    throw error;
+  }
+}
+//Function to create tokens and save them in a cookie
+export function setAuthCookies(res: Response, user: { id: string, email: string }) {
+   // Create an Access Token: Sign an access token (JWT)
+   //containing the user ID and email, with a short validity.
+
+   const accessToken = jwt.sign(
+      { userId: user.id, email: user.email },
+      process.env.JWT_SECRET!,
+      { expiresIn: ACCESS_TOKEN_EXPIRES_IN }
+   );
+
+   // Create Refresh Token: Signs a refresh token (JWT)
+   // containing only the user ID, with a longer validity.
+   const refreshToken = jwt.sign(
+      { userId: user.id },
+      process.env.JWT_SECRET!,
+      { expiresIn: REFRESH_TOKEN_EXPIRES_IN }
+   );
+
+   // Sets the Access Token as a client-side cookie with appropriate security settings
+   res.cookie('accessToken', accessToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 15 * 60 * 1000,
+   });
+
+   //Defines the Refresh Token as a client-side cookie with security settings and a longer validity.
+   res.cookie('refreshToken', refreshToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+   });
+
+   //Saving last activity time:
+   res.cookie('lastActivity', Date.now().toString(), {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+   });
+}
+
+/**
+ * Retrieve a user by their unique ID
+ * @param id - the ID of the user to search
+ * @returns a user object in camelCase format or null if not found
+ */
+
+/**
+ * Get basic authenticated user info (id, name, email) by token payload
+ * @param id - The ID of the user extracted from the token
+ * @returns Basic user info object or null if not found
+ */
+export async function getAuthenticatedUserInfo(id: string):
+Promise<Pick<User, 'id' | 'name' | 'email' | 'googleId' | 'role'> | null> {
+   const user = await getUserById(id);
+   if (!user) return null;
+   const { id: userId, name, email, googleId, role } = user;
+   return { id: userId, name, email, googleId, role };
+}
+
+/**
+* Retrieve a user by email address
+* @param email - the email address to search
+* @returns a user object in camelCase format or null if not found
+*/
+export async function getUserByEmail(email: string): Promise<User | null> {
+   try {
+      // Send a request to Supabase for the "users" table with filtering by email
+      const { data, error } = await supabase
+         .from(tableName)
+         .select('*')
+         .eq('email', email)
+         .single();
+
+      //If there is an error in the query
+      if (error) {
+         // Known error – user does not exist
+         if (error.code === 'PGRST116') {
+            console.warn(`[getUserByEmail] ⚠️ No user found with email: ${email}`);
+            return null;
+         }
+         // Other error – database error
+         console.error('[getUserByEmail] ❌ Database error:', error.message || error);
+         throw new Error('Failed to fetch user from database by email');
+      }
+
+      // If a valid answer with data was returned
+      if (data) {
+         console.log(`[getUserByEmail] ✅ User found: ${email}`);
+         // Convert from snake_case to camelCase
+         return mapKeys<User>(data, toCamel);
+      } else {
+         // Rare edge cases – data=null without error
+         console.warn(`[getUserByEmail] ⚠️ Empty data returned for email: ${email}`);
+         return null;
+      }
+   } catch (error: any) {
+      console.error('[getUserByEmail] ❌ Unexpected error:', error.message || error);
+      // "Check if this is a "Not Found" error
+      //Prevents returning a server error (500) on a case that is not really considered a "fault".
+      if (error instanceof Error && error.message.includes('not found')) {
+         return null;
+      }
+      // Internal server error – forwarding
+      throw error;
+   }
+}
+
+/**
+ * Verifies a Google ID token,
+ * and sets authentication tokens (JWT) as HttpOnly cookies.
+ *
+ * @param idToken - Google ID token received from the frontend
+ * @param res - Express response object used to set cookies
+ * @returns true if verification and cookie setting succeeded, false if user not found or token invalid
+ * @throws Error if token verification or DB operation fails unexpectedly
+ */
+export async function verifyGoogleToken(idToken: string, res: Response): Promise<boolean> {
+   try {
+      console.log('[verifyGoogleToken] 🔍 Verifying Google ID token...');
+
+      // Verifying the ID Token against Google servers.Including checking for
+      // signature, validity,and that the token was indeed created for our application
+      const ticket = await client.verifyIdToken({
+         idToken: idToken,
+         audience: CLIENT_ID,
+      });
+
+      // The payload contains the user information
+      const payload = ticket.getPayload();
+
+      if (!payload || !payload.email) {
+         console.error('[verifyGoogleToken] ❌ Failed to extract payload from token');
+         return false;
+      }
+
+      const email = payload['email'];  // User's email
+
+      console.log('[verifyGoogleToken] ✅ Token verified successfully.');
+      console.log('[verifyGoogleToken] 👤 Extracted user:', { email });
+
+      let user;
+      try {
+         user = await getUserByEmail(email);
+         if (!user) {
+            const err: any = new Error('User not found');
+            err.status = 404;
+            throw err;
+          }
+          
+          if (user.googleId == null) {
+            const err: any = new Error('User exists but has no linked Google account');
+            err.status = 403;
+            throw err;
+          }
+         console.log(`[verifyGoogleToken] 👤 User found in DB: ${user.name} (${user.id})`);
+
+
+         // Creates access & refresh tokens and stores them in cookies
+         setAuthCookies(res, { id: user.id, email: user.email });
+         return true;
+      } catch (dbError) {
+         console.error('[verifyGoogleToken] ❌ DB error during user lookup:', dbError);
+         throw dbError;
+      }
+   }
+   catch (error: any) {
+      console.error('[verifyGoogleToken] ❌ Unexpected error:', error.message || error);
+      throw error;
+   }
+}
+
+/**
+* Updates a user by ID in the database.
+* @param id User ID
+* @param updates Object with the fields to update (no id, createdAt, updatedAt)
+* @returns Updated user object in camelCase format
+* @throws if an error occurred during the update or if no result was returned from the DB
+*/
+export async function updateUser(id: string,
+   updates: Partial<Omit<User, 'id' | 'createdAt' | 'updatedAt'>>
+): Promise<User> {
+   try {
+      // Convert keys to snake_case before sending to DB
+      const snakeCaseUpdates = mapKeys(updates, toSnake);
+
+      // Send update to DB by ID
+      const { data, error } = await supabase
+         .from(tableName)
+         .update(snakeCaseUpdates)
+         .eq('id', id)
+         .select()
+         .single();
+
+      // Handling database errors
+      if (error) {
+         console.error(`[updateUser] ❌ Error updating user with ID ${id}:`, error);
+         throw new Error('Database error: failed to update user');
+      }
+
+      if (data) {
+         // Return the result conversion back to camelCase
+         console.log(`[updateUser] ✅ User with ID ${id} successfully updated`);
+         return mapKeys<User>(data, toCamel);
+      } else {
+         // Rare situation – the update went through but no result was returned
+         console.warn(`[updateUser] ⚠️ No data returned after updating user with ID ${id}`);
+         throw new Error('No data returned from database after update');
+      }
+   } catch (error) {
+      console.error('[updateUser] ❌ Unexpected error:', error);
+      throw error;
+   }
+}
+
+
+/**
+ * Links a Google account to an existing user by verifying the Google ID token
+ * and updating the user record with the Google ID.
+ *
+ * @param userId - The ID of the user in the database
+ * @param idToken - The Google ID token received from the client
+ * @returns An object containing the linked Google ID and email
+ * @throws Error if token is invalid, email is not verified, or DB errors occur
+ */
+export async function linkGoogleAccount(userId: string, idToken: string): Promise<{ googleId: string, email: string }> {
+   try {
+      console.log('[linkGoogleAccount] 🔍 Verifying Google ID token...');
+
+      const ticket = await client.verifyIdToken({
+         idToken,
+         audience: CLIENT_ID,
+      });
+
+      const payload = ticket.getPayload();
+      if (!payload) throw new Error('Invalid ID token');
+
+      const { sub: googleId, email, email_verified } = payload;
+
+      if (!email_verified) throw new Error('Email not verified by Google');
+
+      // Check if the Google ID is already linked to another user
+      const { data: existingUser, error: findError } = await supabase
+         .from(tableName)
+         .select('*')
+         .eq('google_id', googleId)
+         .single();
+
+      if (findError && findError.code !== 'PGRST116') {
+         console.error('[linkGoogleAccount] ❌ Error checking for existing Google ID:', findError);
+         throw new Error('Failed to check existing Google ID');
+      }
+
+      if (existingUser && existingUser.id !== userId) {
+         console.warn('[linkGoogleAccount] ⚠️ Google account already linked to another user');
+         throw new Error('This Google account is already linked to another user');
+      }
+
+      // Update the current user with the Google ID
+      await updateUser(userId, { googleId });
+
+      console.log('[linkGoogleAccount] ✅ Google account successfully linked');
+      if (!email_verified) throw new Error('Email not verified by Google');
+      if (!email) throw new Error('Email is missing in token payload');
+
+      return { googleId, email };
+   }
+   catch (error: any) {
+      console.error('[linkGoogleAccount] ❌ Error linking Google account:', error.message || error);
+      throw error;
+   }
+}
+
+export const unlinkGoogle = async (userId: string) => {
+   // await supabase
+   const { data, error } = await supabase
+   .from(tableName)
+   .update({ google_id: null })
+   .eq('id', userId)
+   .select()
+   .single();
+
+   if (error) {
+      console.error('Error unlinking Google ID:', error);
+      throw error;
+    }
+    return data;
+ };
