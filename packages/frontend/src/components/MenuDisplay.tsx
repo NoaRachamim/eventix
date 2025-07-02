@@ -111,13 +111,16 @@ const MenuDisplay: React.FC = () => {
                       {assignedUser?.name && (
                         <p className="text-sm text-blue-600 mt-2">{assignedUser.name}</p>
                       )}
+                      <div style={{border:"solid black 2px"}}>
 <ModalWithButton buttonLabel="עדכן מנה">
   <FrontEditDishForm dish={item} eventId={eventId!} />
 </ModalWithButton>
-
+</div>
+<div style={{border:"solid black 2px",marginTop:"10px"}}>
 <ModalWithButton buttonLabel="מחק מנה">
   <FronRemovebutton dish={item} eventId={eventId!}/>
 </ModalWithButton>
+</div>
                     </div>
                   ))}
                 </div>

@@ -4,6 +4,7 @@ import EventsList from './components/EventsList';
 import EventDetails from './components/EventDetails';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import { useTranslation  } from 'react-i18next';
+import MenuDisplay from './components/MenuDisplay';
 import './App.css';
 import i18n from './i18n/i18n';
 
@@ -26,6 +27,7 @@ function App() {
         <Routes>
           <Route path="/" element={<EventsList />} />
           <Route path="/event/:id" element={<EventDetails />} />
+          <Route path="/menu/:eventId" element={<MenuDisplay />} />
           <Route path="*" element={<div>404 Not Found</div>} />
         </Routes>
       </div>

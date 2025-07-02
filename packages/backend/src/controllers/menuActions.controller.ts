@@ -23,33 +23,28 @@ interface AuthenticatedRequest extends Request {
 
 
 export const postMenuAction = async (req: AuthenticatedRequest, res: Response) => {
-  // try {
-  //   // קליטת הנתונים שהגיעו מהקליינט
-  //   const { menuAction } = req.body;
-
-  //   // קליטת ה־access token מה־Authorization header
-  //   const authHeader = req.headers.authorization;
-  //   if (!authHeader) {
-  //     return res.status(401).json({ error: 'Missing Authorization header' });
-  //   }
-
-  //   const token = authHeader.split(' ')[1]; // Bearer <token>
-
-  //   // שולחת ל־service שיכניס את זה ל־Supabase
-  //   const result = await addMenuAction(menuAction, token);
-
-  //   if (result.error) {
-  //     return res.status(400).json({ error: result.error.message });
-  //   }
-
-  //   return res.status(201).json(result.data);
-  // } catch (err) {
-  //   console.error('Error in postMenuAction:', err);
-  //   return res.status(500).json({ error: 'Server error' });
-  // }
+  try {
+    const { menuAction } = req.body;
+    // וידוא שהמידע הדרוש אכן קיים
+    if (!menuAction) {
+      return res.status(400).json({ error: "לא סופקה פעולה" });
+    }
+    // שימוש בפרטי המשתמש שעבר אימות דרך המידלוואר
+    const userId = req.user?.userId;
+    if (!userId) {
+      return res.status(403).json({ error: "משתמש לא מאומת" });
+    }
+    // מצרפים את userId לפעולה לצורך הרשאות וכו'
+    const enrichedAction = { ...menuAction, userId };
+    // ממשיכים עם ההפניה לפונקציה הראשית
+    req.body.menuAction = enrichedAction;
+    // שליחה להמשך הטיפול בפונקציה המרכזית
+    return handleMenuAction(req, res);
+  } catch (err) {
+    console.error("שגיאה ב־postMenuAction:", err);
+    return res.status(500).json({ error: "שגיאת שרת" });
+  }
 };
-
-
 
 export async function handleMenuAction(req: AuthenticatedRequest, res: Response) {
   const { menuAction, userId } = req.body;

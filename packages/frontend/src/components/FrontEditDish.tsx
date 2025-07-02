@@ -1,7 +1,9 @@
 import React, { use } from "react";
 import { useEffect, useState } from "react";
-import { checkPermission } from "../services/apiServices";
+import { checkPermission, UseHandleMenuActionFunction } from "../services/apiServices";
 import Cookies from 'js-cookie';
+import { MenuActionType } from "@eventix/shared";
+import { error } from "console";
 
 const FrontEditDishForm = ({ dish, eventId, onClose }: {
     dish: any;
@@ -13,6 +15,9 @@ const FrontEditDishForm = ({ dish, eventId, onClose }: {
     const [dishName, setDishName] = useState(dish.name || '');
     const [dishNotes, setDishNotes] = useState(dish.notes || '');
     const userId = Cookies.get('userId') || '1ca62447-e5e3-4188-b18d-1a3373bd9100';
+    let flag: Boolean = false;
+    const myAction: MenuActionType = 'update_dish';
+    const today: Date = new Date();
 
     useEffect(() => {
         const check = async () => {
@@ -24,26 +29,29 @@ const FrontEditDishForm = ({ dish, eventId, onClose }: {
     const toggleTags = (value: string) => {
         setTags(prev => prev.includes(value) ? prev.filter(v => v !== value) : [...prev, value]);
     };
-
     const SaveChanges = async () => {
         try {
             const updatedRow = {
+                id:dish.id,
                 eventId: eventId,
                 userId,
-                actionType: 'update_dish',
-                itemId: dish.itemId,
-                name: dishName,
-                notes: dishNotes,
-                tags: Tags,
-                assignedTo: userId,
-                categoryId: dish.categoryId,
-                position: dish.position,
-                newPosition: dish.newPosition,
-                isCategory: false,
-                timestamp: Date.now()
+                actionType: myAction,
+                actionData: {
+                    itemId: dish.itemId,
+                    name: dishName,
+                    notes: dishNotes,
+                    tags: Tags,
+                    assignedTo: userId,
+                    categoryId: dish.categoryId,
+                    position: dish.position,
+                    newPosition: dish.newPosition,
+                    isCategory: false,
+                },
+                timestamp: today
             };
-            // await postMenuaction(updatedRow);
-            alert("השינויים נשמרו בהצלחה");
+            await UseHandleMenuActionFunction(updatedRow, userId);
+            if (flag)
+                alert("השינויים נשמרו בהצלחה");
             onClose?.();
         } catch (error) {
             console.error("שגיאה בשמירה:", error);

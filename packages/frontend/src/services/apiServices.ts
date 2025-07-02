@@ -1,5 +1,6 @@
 import axios, { AxiosInstance } from 'axios';
 import Cookies from 'js-cookie';
+import { MenuAction } from '@eventix/shared';
 import { promises } from 'dns';
 
 const BASE_URL = 'http://localhost:3001/api/';
@@ -73,7 +74,7 @@ export const checkHealth = async () => {
   return response.data;
 };
 
-export  const checkPermission = async (eventId: string, userId: string):Promise<boolean | null> => {
+export const checkPermission = async (eventId: string, userId: string): Promise<boolean | null> => {
   try {
     const result = await getRequest<CheckPermissionResponse>(`/menu-actions/createEditAndRemoveDishRoute/${eventId}/${userId}`);
     return result.canEdit;
@@ -81,5 +82,12 @@ export  const checkPermission = async (eventId: string, userId: string):Promise<
     console.error("שגיאה בבדיקת הרשאות:", error);
     return false;
   }
- 
 };
+export const UseHandleMenuActionFunction = async (menuAction: MenuAction,userId:string): Promise<void> => {
+  try {
+    const result = await postRequest<MenuAction>(`/menu-actions/`, { menuAction ,userId});
+  } catch (error) {
+    console.log("שגיאה בפעולה")
+  }
+};
+
