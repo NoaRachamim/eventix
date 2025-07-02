@@ -117,23 +117,6 @@ function EventsList() {
     }
   };
 
-  //   // Load current user once
-  //   useEffect(() => {
-  //     const fetchCurrentUser = async () => {
-  //       try {
-  //         const res = await fetch('/auth/user', {
-  //           method: 'GET',
-  //           credentials: 'include',
-  //         });
-  //         const data = await res.json();
-  //         setCurrentUserId(data?.id);
-  //       } catch (err) {
-  //         console.error('Failed to fetch current user', err);
-  //       }
-  //     };
-  //     fetchCurrentUser();
-  //     // setCurrentUserId("1ca62447-e5e3-4188-b18d-1a3373bd9100"); // Mock current user ID for testing
-  //   }, []);
   //כדי לדעת מי מחובר... דרך ה API
   useEffect(() => {
     const loadUser = async () => {
@@ -146,9 +129,11 @@ function EventsList() {
     };
     loadUser();
   }, []);
+
   const clearSelection = () => {
     setSelectedEvent(null);
   };
+
   return (
     <div>
       <header style={{
