@@ -1,16 +1,15 @@
 // controllers/menuActions.controller.ts
 import { Request, Response } from 'express';
 import { getAllMenuActions, getMenuActionById } from '../services/menuActions.service';
-import { AssignedMenuItem, MenuAction, MenuActionResponse, MenuActionsResponse, MenuItem, User } from '@eventix/shared/src';
+import { AssignedMenuItem, MenuAction, MenuActionResponse, MenuActionsResponse, MenuItem, User } from '@eventix/shared';
 import { get } from 'http';
 import { getAllUsers } from '../services/users.service';
-import { getAllEvents } from '../services/events.service';
+import {  getAllEvents } from '../services/events.service';
 import {
   addCategory, removeCategory, updateCategory,
   addDish, updateDish, removeDish,
   assignDish, unassignDish,moveItem
 } from "../services/menuActions.service";
-import { addMenuAction } from '../services/menuActions.service';
 
 
 interface AuthenticatedRequest extends Request {
@@ -22,31 +21,35 @@ interface AuthenticatedRequest extends Request {
 
 
 export const postMenuAction = async (req: AuthenticatedRequest, res: Response) => {
-  // try {
-  //   // קליטת הנתונים שהגיעו מהקליינט
-  //   const { menuAction } = req.body;
+  try {
+    const { menuAction } = req.body;
+    
+    // וידוא שהמידע הדרוש אכן קיים
+    if (!menuAction) {
+      return res.status(400).json({ error: "לא סופקה פעולה" });
+    }
 
-  //   // קליטת ה־access token מה־Authorization header
-  //   const authHeader = req.headers.authorization;
-  //   if (!authHeader) {
-  //     return res.status(401).json({ error: 'Missing Authorization header' });
-  //   }
+    // שימוש בפרטי המשתמש שעבר אימות דרך המידלוואר
+    const userId = req.user?.userId;
 
-  //   const token = authHeader.split(' ')[1]; // Bearer <token>
+    if (!userId) {
+      return res.status(403).json({ error: "משתמש לא מאומת" });
+    }
 
-  //   // שולחת ל־service שיכניס את זה ל־Supabase
-  //   const result = await addMenuAction(menuAction, token);
+    // מצרפים את userId לפעולה לצורך הרשאות וכו'
+    const enrichedAction = { ...menuAction, userId };
 
-  //   if (result.error) {
-  //     return res.status(400).json({ error: result.error.message });
-  //   }
+    // ממשיכים עם ההפניה לפונקציה הראשית
+    req.body.menuAction = enrichedAction;
 
-  //   return res.status(201).json(result.data);
-  // } catch (err) {
-  //   console.error('Error in postMenuAction:', err);
-  //   return res.status(500).json({ error: 'Server error' });
-  // }
+    // שליחה להמשך הטיפול בפונקציה המרכזית
+    return handleMenuAction(req, res);
+  } catch (err) {
+    console.error("שגיאה ב־postMenuAction:", err);
+    return res.status(500).json({ error: "שגיאת שרת" });
+  }
 };
+
 
 
 
@@ -58,55 +61,62 @@ export async function handleMenuAction(req: AuthenticatedRequest, res: Response)
   if (!menuAction) {
     return res.status(400).send("אירוע לא סופק.");
   }
-
   try {
+    let result;
     switch (menuAction.actionType) {
       case 'add_category':
-        await addCategory(menuAction);
-        res.send(`הקטגוריה ${menuAction.actionData.name} נוספה בהצלחה`);
-        break;
+        result=await addCategory(menuAction);
+        if(!result)
+          return res.status(500).send("שגיאה פנימית בעת הוספת הקטגוריה");
+        return res.status(result.status).send(result.body);
 
       case 'remove_category':
-        await removeCategory(menuAction);
-        res.send(`הקטגוריה ${menuAction.actionData.name} הוסרה בהצלחה`);
-        break;
+        result=await removeCategory(menuAction);
+        if(!result)
+          return res.status(500).send("שגיאה פנימית בעת הסרת הקטגוריה");
+        return res.status(result.status).send(result.body);
 
       case 'update_category':
-        await updateCategory(menuAction);
-        res.send(`הקטגוריה ${menuAction.actionData.name} עודכנה בהצלחה`);
-        break;
+        result=await updateCategory(menuAction);
+        if(!result)
+          return res.status(500).send("שגיאה פנימית בעת עדכון הקטגוריה");
+        return res.status(result.status).send(result.body);
 
       case 'add_dish':
-        await addDish(menuAction);
-        res.send(`המנה ${menuAction.actionData.name} נוספה בהצלחה`);
-        break;
+        result=await addDish(menuAction);
+        if(!result)
+          return res.status(500).send("שגיאה פנימית בעת הוספת המנה");
+        return res.status(result.status).send(result.body);
 
       case 'update_dish':
-        await updateDish(menuAction);
-        res.send(`המנה ${menuAction.actionData.name} עודכנה בהצלחה`);
-        break;
+        result=await updateDish(menuAction);
+        if(!result)
+          return res.status(500).send("שגיאה פנימית בעת עדכון המנה");
+        return res.status(result.status).send(result.body);
 
       case 'remove_dish':
-        await removeDish(menuAction);
-        res.send(`המנה ${menuAction.actionData.name} הוסרה בהצלחה`);
-        break;
+        result=await removeDish(menuAction);
+        if(!result)
+          return res.status(500).send("שגיאה פנימית בעת הסרת המנה");
+        return res.status(result.status).send(result.body);
 
       case 'assign_dish':
-        
-        await assignDish(menuAction);
-        res.send(`הפעולה ${menuAction.actionData.name} עודכנה בהצלחה`);
-        break;
+        result=await assignDish(menuAction);
+        if(!result)
+          return res.status(500).send("שגיאה פנימית בעת שיוך ךמנה");
+        return res.status(result.status).send(result.body);
 
       case 'unassign_dish':
-        console.log('unassignDish', menuAction);
-        await unassignDish(menuAction );
-        res.send(`הפעולה ${menuAction.actionData.name} עודכנה בהצלחה`);
-        break;
+        result=await unassignDish(menuAction);
+        if(!result)
+          return res.status(500).send("שגיאה פנימית בעת הסרת שיוך למנה");
+        return res.status(result.status).send(result.body);
 
       case 'move_item':
-        moveItem(menuAction);
-        res.send(`המנה ${menuAction.actionData.name} עודכנה בהצלחה`);
-        break;
+        result=await moveItem(menuAction);
+        if(!result)
+          return res.status(500).send("שגיאה פנימית בעת שינוי מיקום המנה/הקטגוריה");
+        return res.status(result.status).send(result.body);
 
       default:
         res.status(400).send("סוג פעולה לא מוכר");
@@ -120,6 +130,7 @@ export async function handleMenuAction(req: AuthenticatedRequest, res: Response)
 
 
 export const menuActionsController = {
+
   getAllMenuActions: async (req: Request, res: Response) => {
     try {
       const menuAction = await getAllMenuActions();
@@ -154,10 +165,10 @@ export const menuActionsController = {
       const events = await getAllEvents();//fetch all events
 
       //chech if this event exist
-      const matchedEvent = events.find(event => event.id === eventId);
+      const matchedEvent = events.data.find(event => event.id === eventId);
 
       if (!matchedEvent) {
-        return res.status(404).json({ message: 'האירוע לא נמצא' });
+        return res.status(404).json({ message: 'The event was not found' });
       }
 
       let assignedMenuItems: AssignedMenuItem[] = [];//result
