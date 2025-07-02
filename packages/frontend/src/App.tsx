@@ -11,7 +11,7 @@ import MenuDisplay from './components/MenuDisplay';
 import i18n from './i18n/i18n';
 //import { ToastContainer } from 'react-toastify';
 import SignupForm from './components/Signup/SignupForm';
-import EventShareRouter from './components/EventShareRouter';
+import EventShareRouter from './components/EventShare/EventShareRouter';
 
 
 function App() {

@@ -1,22 +1,20 @@
-import React from "react";
-import { Square2StackIcon } from "@heroicons/react/24/outline";//ייבוא האיקון המתאים
+import { Square2StackIcon } from "@heroicons/react/24/outline";
 import { useState } from "react";
-import { title } from "process";
 import { useTranslation } from "react-i18next";
-import { EventDetailsView } from "@eventix/shared";
+import {EventDetailsView} from '@eventix/shared'
 
 
 type EventSharedViewProps = {
-  myDetailsView: EventDetailsView,
+  event: EventDetailsView,
   token: string;
 };
 
-function EventSharedView({ myDetailsView ,token}: EventSharedViewProps) {
+function EventSharedView({ event ,token}: EventSharedViewProps) {
   const [copied, setCopied] = useState(false);
-  const { title, datetime, location, description,DietaryRestriction, joinedCount } = myDetailsView;
+  const { title, datetime, location,DietaryRestriction, joinedCount } = event;
   const { t }: { t: (key: string) => string } = useTranslation();
-  const BASE_URL = 'http://localhost:3001/api/event/share';
-  const fullUrl = `${BASE_URL}?token=${token}`;
+  const BASE_URL = 'http://localhost:3000/share';
+  const fullUrl = `${BASE_URL}/${token}`;
 
   const handleShare = async () => {
   try {
@@ -28,15 +26,15 @@ function EventSharedView({ myDetailsView ,token}: EventSharedViewProps) {
   }
 };
 
-  const date = new Date(datetime);
-  const formatte = date.toLocaleDateString("he-IL");
-  const time = datetime.toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" });
+ const date = new Date(datetime);
+const formattedDate = date.toLocaleDateString("he-IL");
+const formattedTime = date.toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" });
 
 return (
   <>
     <div className="max-w-md mx-auto bg-white shadow-lg rounded-2xl p-6 border border-gray-200">
       <h2 className="text-2xl font-bold text-gray-800 mb-2">{title}</h2>
-      <p className="text-sm text-gray-500 mb-1">⌚  {formatte} |  {time}</p>
+      <p className="text-sm text-gray-500 mb-1">⌚  {formattedDate} |  {formattedTime}</p>
       <p className="text-sm text-gray-500 mb-3"> 📍  {location}</p>
 
       {DietaryRestriction?.length > 0 && (

@@ -6,7 +6,7 @@ import {EventDetailsView} from '@eventix/shared'
 const EventFullView: React.FC = () => {
   return (
     <div>
-      <p>יש לך גישה מלאה לאירוע </p>
+      <p>יש לך גישה מלאה לאירוע - משתמש מחובר!</p>
     </div>
   );
 };

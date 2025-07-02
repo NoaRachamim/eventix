@@ -6,12 +6,13 @@ function EventPreview(){
      const { t }: { t: (key: string) => string } = useTranslation();
      const { id } = useParams<{ id: string }>();
     const navigate=useNavigate();
+    const { token = '' } = useParams();
 
-    const loginorsingin=(type:string)=>{ 
-      const eventUrl ="/event/share"; 
-      localStorage.setItem('eventShsredUrl', eventUrl);
-      if(type=="singup"){
-        navigate('/signup')
+    const loginorsignin=(type:string)=>{ 
+      const eventUrl =`/share/${token}`; 
+      localStorage.setItem('eventSharedUrl', eventUrl);
+      if(type=="signup"){
+        navigate('/register')
       }
       else{
         navigate('/login')
@@ -63,15 +64,15 @@ return<>
 <div className="flex flex-col items-center space-y-4">
   <button
     className="bg-[#2c2f36] p-4 hover:bg-gray-900 text-white font-bold py-2 px-4 rounded"
-    onClick={() => loginorsingin("singin")}
+    onClick={() => loginorsignin("signin")}
   >
-    {t('EventPreview.singin')}
+    {t('EventPreview.signin')}
   </button>
   <button
     className="bg-[#2c2f36] p-4 hover:bg-gray-900 text-white font-bold py-2 px-4 rounded"
-    onClick={() => loginorsingin("singup")}
+    onClick={() => loginorsignin("signup")}
   >
-    {t('EventPreview.singup')}
+    {t('EventPreview.signup')}
   </button>
 </div>
 

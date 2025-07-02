@@ -2,8 +2,6 @@ import { Request, Response } from 'express';
 import { getAllEvents,getEventAttendees ,getEventById } from '../services/events.service';
 import { EventsResponse, EventResponse ,AttendeesResponse} from '@eventix/shared/src/types';
 
-// import { getAllEvents ,getEventById } from '../services/events.service';
-// import { EventsResponse, EventResponse} from '@eventix/shared';
 
 export const eventsController = {
   getAllEvents: async (req: Request, res: Response) => {

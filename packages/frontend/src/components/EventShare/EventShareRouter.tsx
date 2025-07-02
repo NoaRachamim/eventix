@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { fetchEventByToken } from "../services/eventsService";
+import { fetchEventByToken } from "../../services/eventsService";
 import EventPreview from './EventPreview';
 import EventFullView from "./EventFullView";
 import EventExpired from "./EventExpired";
@@ -26,7 +26,6 @@ const EventShareRouter: React.FC = () => {
         setIsAuthenticated(res.isAuthenticated);
       })
       .catch((err) => {
-        console.log("error in front")
         console.warn("error:", err.message);
         setIsExpired(true);
       });

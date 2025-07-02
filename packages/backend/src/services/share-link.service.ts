@@ -22,7 +22,7 @@ export async function getEventByShareToken(
   }
 
   const link = links?.[0];
-  console.log("from service",link)
+  console.log("from service",link,token)
 
   if (!link) {
     return { error: 'Share link not found', status: 404 };
@@ -42,7 +42,7 @@ export async function getEventByShareToken(
 
   // שלב 4: בדיקת משתמש מחובר
   const isAuthenticated = !!userId;
-
+  console.log("is Authenticated ",isAuthenticated)
   if (isAuthenticated) {
     const participants = await getEventAttendees(link.event_id);
     return {

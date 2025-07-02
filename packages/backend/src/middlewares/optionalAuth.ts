@@ -12,9 +12,10 @@ export const optionalAuthMiddleware = (
   res: Response,
   next: NextFunction
 ) => {
-  const token = req.cookies?.token;
+  const token = req.cookies?.accessToken;
 
   if (!token) {
+    console.log("from middlware")
     return next(); // המשך בלי משתמש
   }
 
