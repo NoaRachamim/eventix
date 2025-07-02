@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { fetchAuthenticatedUser, verifyGoogleToken } from '../services/usersService';
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
+import { verifyGoogleToken } from '../services/usersService';
 //A TypeScript block that allows you to declare global variables or objects that are not automatically recognized by TypeScript.
 declare global {
     //Extending the global 'Window' interface in the browser.
@@ -19,23 +19,26 @@ const LoginPage: React.FC = () => {
         try {
             // Sending the ID Token to the Backend for verification.
             const data = await verifyGoogleToken(response.credential);
-            //Check if a user does not exist in the system
-            if (!data.success) {
-                toast.error("User does not exist. Proceeding to registration...");
-                setTimeout(() => navigate("/register"), 4000);
-                //Transfer to Google registration
-                
-                return;
-            }
-            console.log(':white_check_mark: Login succeeded');
+
+            console.log('✅ Login succeeded');
             toast.success('Registration successful! You are being redirected to your events page');
             setTimeout(() => navigate("/events"), 4000);
             //Take the user to their event page
-            
 
         } catch (error: any) {
-            console.error(':rotating_light: Error sending token to backend:', error);
-            toast.error(':rotating_light: Error verifying Google token: ' + (error.message || 'Unknown error'));
+            //Check if a user does not exist in the system
+            if (error.response?.status === 403) {
+                toast.error("You are not registered via Google. To log in, please change your profile settings.");
+                return;
+            }
+            else if (error.response?.status === 404) {
+                toast.error("User does not exist. Proceeding to registration...");
+                setTimeout(() => navigate("/register"), 4000);
+                //Transfer to Google registration
+                return;
+            }
+            console.error('Error sending token to backend:', error);
+            toast.error('Error verifying Google token: ' + (error.message || 'Unknown error'));
         }
     };
     // useEffect to initialize the Google library and display the button when the component loads.
@@ -80,9 +83,9 @@ const LoginPage: React.FC = () => {
             <h2>Sign in to continue</h2>
             {/* This is the HTML placeholder where Google's JS will draw the button  */}
             <div id="google-signin-button"></div>
-            
-           
-            
+
+
+
         </div >
     );
 };
