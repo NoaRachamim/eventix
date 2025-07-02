@@ -1,49 +1,17 @@
 import { OAuth2Client } from 'google-auth-library';
-import { createUser, findUserByGoogleId, getUserByEmail } from '../services/users.service';
+import { createUser, findUserByGoogleId, getUserByEmail, setAuthCookies } from '../services/users.service';
 import { saveUserDietaryRestrictions } from './dietaryRestriction.service';
+import { UserRole } from '@eventix/shared';
 import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
+// import jwt from 'jsonwebtoken';
 import { Response } from 'express';
-import { User, UserRole } from '@eventix/shared'; // Importing User type from shared package
+// import { User, UserRole } from '@eventix/shared'; // Importing User type from shared package
 
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
-const ACCESS_TOKEN_EXPIRES_IN = '15m';
-const REFRESH_TOKEN_EXPIRES_IN = '7d';
+// const ACCESS_TOKEN_EXPIRES_IN = '15m';
+// const REFRESH_TOKEN_EXPIRES_IN = '7d';
 
-export function setAuthCookies(res: Response, user: { id: string, email: string }) {
-  const accessToken = jwt.sign(
-    { userId: user.id, email: user.email },
-    process.env.JWT_SECRET!,
-    { expiresIn: ACCESS_TOKEN_EXPIRES_IN }
-  );
 
-  const refreshToken = jwt.sign(
-    { userId: user.id },
-    process.env.JWT_SECRET!,
-    { expiresIn: REFRESH_TOKEN_EXPIRES_IN }
-  );
-
-  res.cookie('accessToken', accessToken, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    maxAge: 15 * 60 * 1000,
-  });
-
-  res.cookie('refreshToken', refreshToken, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    maxAge: 7 * 24 * 60 * 60 * 1000,
-  });
-  //Saving last activity time:
-  res.cookie('lastActivity', Date.now().toString(), {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-  });
-  return accessToken
-}
 class AuthService {
 
   async registerGoogleUser(token: string, res: Response) {
@@ -78,13 +46,14 @@ class AuthService {
       language: 'he',
       createdAt: new Date(),
       updatedAt: new Date(),
-      role: 'user' as const, // Default role, can be changed later
-      dietaryRestrictions: [],
+      role:  'user' as const, // Default role, can be changed later
+      // dietaryRestrictions: [],
 
     });
 
     const jwtPayload = { id: newUser.id, email: newUser.email };
     setAuthCookies(res, jwtPayload);
+    
     return { isNewUser: true, user: newUser };
   }
 
@@ -122,7 +91,7 @@ class AuthService {
       createdAt: new Date(),
       updatedAt: new Date(),
       role: 'user' as const,
-      dietaryRestrictions: [], // ✅ הוספת שדה חובה
+      // dietaryRestrictions: [], // ✅ הוספת שדה חובה
 
       // Default role, can be changed later // Initialize empty array for dietary restrictions
     };
@@ -136,12 +105,11 @@ class AuthService {
     }
 
     // Set auth cookies and return access token
-    const accessToken = setAuthCookies(res, {
+    setAuthCookies(res, {
       id: createdUser.id,
       email: createdUser.email,
     });
-
-    return { success: true, accessToken };
+    return { success: true };
   }
 
 

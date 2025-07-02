@@ -1,15 +1,15 @@
-import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import EventsList from './components/EventsList';
-import EventDetails from './components/EventDetails';
-import LanguageSwitcher from './components/LanguageSwitcher';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import './App.css';
-import i18n from './i18n/i18n';
+import EventDetails from './components/EventDetails';
+import EventsList from './components/EventsList';
+import LanguageSwitcher from './components/LanguageSwitcher';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
+import i18n from './i18n/i18n';
+import { ToastContainer } from 'react-toastify';
 
-import { ok } from 'assert';
 import SignupForm from './components/Signup/SignupForm';
 
 
@@ -27,13 +27,17 @@ function App() {
     <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
       <Router>
         <header className="App-header">
+          <h1 style={{ fontSize: '48px', margin: 0 }}>Eventix</h1>
+          <div style={{ fontSize: '14px', opacity: 0.8 }}>
+            {/* סטטוס בריאות יועבר מהקומפוננטה הפנימית */}
+          </div>
           <h1>{t('title')}</h1>
           <LanguageSwitcher />
         </header>
         
         {/* להעביר לטופס הרשמה או התחברות של אביטל */}
         {/* הוספתי כפתור להרשמה דרך גוגל */}
-        <LoginPage />
+        
 
         <Routes>
           <Route path="/" element={<Login />} />
@@ -41,6 +45,9 @@ function App() {
           <Route path="/event/:id" element={<EventDetails />} />
           <Route path="/register" element={<SignupForm />} />
           <Route path="/login_page" element={<LoginPage />} />
+          <Route path="/login" element={<Login />} />
+          
+          {/* Add more routes as needed */}
           <Route path="*" element={<div>404 Not Found</div>} />
         </Routes>
       </Router>
@@ -49,13 +56,14 @@ function App() {
 
    
 
-          
+        
 
       </div>
     
 
 
   );
+  
 };
 
 export default App;

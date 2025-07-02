@@ -1,6 +1,6 @@
-import { supabase } from './database.service';
-import { columnMappings, mapKeys } from './column.mapper';
 import { User } from '@eventix/shared';
+import { columnMappings, mapKeys } from './column.mapper';
+import { supabase } from './database.service';
 
 import { Response } from 'express';
 
@@ -30,6 +30,21 @@ const client = new OAuth2Client(CLIENT_ID);
 
 const tableName = 'users';
 const { toCamel, toSnake } = columnMappings.users;
+
+export async function getAllUsers(): Promise<User[]> {
+  const { data, error } = await supabase
+    .from(tableName)
+    .select('*')
+    .order('created_at', { ascending: true });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  if (!data) return [];
+
+  return data.map(row => mapKeys<User>(row, toCamel));
+}
 
 export async function findUserByGoogleId(googleId: string): Promise<User | null> {
   const { data, error } = await supabase
@@ -89,6 +104,7 @@ export async function getUserById(id: string): Promise<User | null> {
 export function setAuthCookies(res: Response, user: { id: string, email: string }) {
    // Create an Access Token: Sign an access token (JWT)
    //containing the user ID and email, with a short validity.
+
    const accessToken = jwt.sign(
       { userId: user.id, email: user.email },
       process.env.JWT_SECRET!,
@@ -139,18 +155,11 @@ export function setAuthCookies(res: Response, user: { id: string, email: string 
  * @returns Basic user info object or null if not found
  */
 export async function getAuthenticatedUserInfo(id: string):
-Promise<Pick<User, 'id' | 'name' | 'email' | 'role'> & { imageUrl?: string } | null> {
+Promise<Pick<User, 'id' | 'name' | 'email' | 'role'> | null> {
    const user = await getUserById(id);
    if (!user) return null;
    const { id: userId, name, email, role } = user;
-   const profileImage = await getUserProfileImage(userId);
-   return {
-     id: userId,
-     name,
-     email,
-     role,
-     imageUrl: profileImage || undefined 
-   };
+   return { id: userId, name, email, role };
 }
 
 /**
@@ -207,7 +216,7 @@ export function clearAuthCookies(res: Response) {
 }
 
 /**
- * Verifies a Google ID token, updates the user's Google ID in the database if needed,
+ * Verifies a Google ID token,
  * and sets authentication tokens (JWT) as HttpOnly cookies.
  *
  * @param idToken - Google ID token received from the frontend
@@ -235,25 +244,33 @@ export async function verifyGoogleToken(idToken: string, res: Response): Promise
       }
 
       const email = payload['email'];  // User's email
-      const googleId = payload['sub']; // User's unique identifier according to Google
 
       console.log('[verifyGoogleToken] ✅ Token verified successfully.');
-      console.log('[verifyGoogleToken] 👤 Extracted user:', { email, googleId });
+      console.log('[verifyGoogleToken] 👤 Extracted user:', { email });
 
       let user;
       try {
          user = await getUserByEmail(email);
-         if (!user) return false;
+         if (!user) {
+            const err: any = new Error('User not found');
+            err.status = 404;
+            throw err;
+          }
+          
+          if (user.googleId == null) {
+            const err: any = new Error('User exists but has no linked Google account');
+            err.status = 403;
+            throw err;
+          }
          console.log(`[verifyGoogleToken] 👤 User found in DB: ${user.name} (${user.id})`);
-         // Update Google ID in database if needed
-         user = await updateUser(user.id, { googleId: googleId });
+
 
          // Creates access & refresh tokens and stores them in cookies
          setAuthCookies(res, { id: user.id, email: user.email });
          return true;
       } catch (dbError) {
          console.error('[verifyGoogleToken] ❌ DB error during user lookup:', dbError);
-         throw new Error('Database error during user lookup.');
+         throw dbError;
       }
    }
    catch (error: any) {
@@ -364,3 +381,75 @@ export async function getUserProfileImage(userId: string): Promise<string | null
 }
 
 
+/**
+ * Links a Google account to an existing user by verifying the Google ID token
+ * and updating the user record with the Google ID.
+ *
+ * @param userId - The ID of the user in the database
+ * @param idToken - The Google ID token received from the client
+ * @returns An object containing the linked Google ID and email
+ * @throws Error if token is invalid, email is not verified, or DB errors occur
+ */
+export async function linkGoogleAccount(userId: string, idToken: string): Promise<{ googleId: string, email: string }> {
+   try {
+      console.log('[linkGoogleAccount] 🔍 Verifying Google ID token...');
+
+      const ticket = await client.verifyIdToken({
+         idToken,
+         audience: CLIENT_ID,
+      });
+
+      const payload = ticket.getPayload();
+      if (!payload) throw new Error('Invalid ID token');
+
+      const { sub: googleId, email, email_verified } = payload;
+
+      if (!email_verified) throw new Error('Email not verified by Google');
+
+      // Check if the Google ID is already linked to another user
+      const { data: existingUser, error: findError } = await supabase
+         .from(tableName)
+         .select('*')
+         .eq('google_id', googleId)
+         .single();
+
+      if (findError && findError.code !== 'PGRST116') {
+         console.error('[linkGoogleAccount] ❌ Error checking for existing Google ID:', findError);
+         throw new Error('Failed to check existing Google ID');
+      }
+
+      if (existingUser && existingUser.id !== userId) {
+         console.warn('[linkGoogleAccount] ⚠️ Google account already linked to another user');
+         throw new Error('This Google account is already linked to another user');
+      }
+
+      // Update the current user with the Google ID
+      await updateUser(userId, { googleId });
+
+      console.log('[linkGoogleAccount] ✅ Google account successfully linked');
+      if (!email_verified) throw new Error('Email not verified by Google');
+      if (!email) throw new Error('Email is missing in token payload');
+
+      return { googleId, email };
+   }
+   catch (error: any) {
+      console.error('[linkGoogleAccount] ❌ Error linking Google account:', error.message || error);
+      throw error;
+   }
+}
+
+export const unlinkGoogle = async (userId: string) => {
+   // await supabase
+   const { data, error } = await supabase
+   .from(tableName)
+   .update({ google_id: null })
+   .eq('id', userId)
+   .select()
+   .single();
+
+   if (error) {
+      console.error('Error unlinking Google ID:', error);
+      throw error;
+    }
+    return data;
+ };

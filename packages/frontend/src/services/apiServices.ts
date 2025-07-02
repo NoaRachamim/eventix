@@ -1,15 +1,8 @@
+import { EventsResponse } from '@eventix/shared';
 // import axios, { AxiosInstance } from 'axios';
 // import Cookies from 'js-cookie';
 
-// const BASE_URL = 'http://localhost:3001/api/';
-
-// export const apiService: AxiosInstance = axios.create({
-//   baseURL: BASE_URL,
-//   headers: {
-//     'Content-Type': 'application/json',
-//   },
-// });
-
+ 
 
 
 // apiService.interceptors.request.use(
@@ -76,7 +69,7 @@ import Cookies from 'js-cookie';
 const BASE_URL = 'http://localhost:3001/api/';
 
 // Create a pre-configured Axios instance for API communication
-export const apiService: AxiosInstance = axios.create({
+export const apiService :AxiosInstance = axios.create({
   baseURL: BASE_URL,
   withCredentials: true,
   headers: {
@@ -84,21 +77,19 @@ export const apiService: AxiosInstance = axios.create({
   },
 });
 
+// בקשת טוקן מה־cookie והוספה לכותרת
+apiService.interceptors.request.use(
+  (config) => {
+    const token = Cookies.get('token');
+    if (token) {
+      config.headers['Authorization'] = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
 
-
-// apiService.interceptors.request.use(
-//   (config) => {
-//     const token = Cookies.get('token'); // לקרוא מה-cookie
-//     console.log(token);
-    
-//     if (token) {
-//       config.headers['Authorization'] = `Bearer ${token}`;
-//     }
-//     return config;
-//   },
-//   (error) => Promise.reject(error)
-// );
-
+// טיפול בתשובות שגיאה
 // Handle global response errors
 apiService.interceptors.response.use(
   (response) => response,
@@ -114,6 +105,9 @@ apiService.interceptors.response.use(
   }
 );
 
+
+
+
 // Basic GET request wrapper
 export const getRequest = async <T>(endpoint: string): Promise<T> => {
   const response = await apiService.get<T>(endpoint);
@@ -128,6 +122,7 @@ export const postRequest = async <T>(endpoint: string, data: any): Promise<T> =>
 
 // Basic PUT request wrapper
 export const putRequest = async <T>(endpoint: string, data: any): Promise<T> => {
+  console.log("PUT request to:", endpoint, "with data:", data);
   const response = await apiService.put<T>(endpoint, data);
   return response.data;
 };
@@ -139,7 +134,7 @@ export const deleteRequest = async <T>(endpoint: string): Promise<T> => {
 };
 
 // API health check endpoint
-export const checkHealth = async () => {
+export  const CheckHealth = async () => {
   const response = await apiService.get('/health');
   return response.data;
 };

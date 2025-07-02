@@ -1,5 +1,4 @@
-import { UserRole } from "@eventix/shared";
-import { Request, Response, NextFunction } from "express";
+import { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 //Defines what the information contained within the token looks like
 interface JwtPayload {
