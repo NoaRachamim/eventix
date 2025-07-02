@@ -6,6 +6,7 @@ import EditEvent from './EditEvent';
 import eventsService from '../services/eventsService';
 import { useTranslation } from 'react-i18next';
 import { fetchAuthenticatedUser } from '../services/usersService';
+import ShowMenu from './ShowMenu';
 
 const EventDetails = () => {
   const { id } = useParams();
@@ -122,7 +123,7 @@ const EventDetails = () => {
     <main className="max-w-5xl mx-auto p-6">
       <div>
         <button
-          onClick={() => navigate('/')}
+          onClick={() => navigate('/events')}
           className="mb-5 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
         >
           ← {t('EventDetails.back to events')}
@@ -131,6 +132,7 @@ const EventDetails = () => {
         {loading && <p>{t('EventDetails.loading details')}...</p>}
         {error && <p style={{ color: 'red' }}>{error}</p>}
         {selectedEvent && <EventCard event={selectedEvent} />}
+        <ShowMenu eventId={id!=undefined?id:"123"}/>
 
         {isOrganizer && (
           <button

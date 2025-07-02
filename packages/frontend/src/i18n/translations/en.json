@@ -18,7 +18,8 @@
     "loading details": "Loading details",
     "event details": "Event Details",
     "back to events": "Back to Events",
-    "edit event": "Edit Event"
+    "edit event": "Edit Event",
+    "menu":"Show Menu"
   },
   "EventList": {
     "event details": "Event Details",

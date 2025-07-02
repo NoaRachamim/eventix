@@ -10,6 +10,7 @@ import LoginPage from './components/LoginPage';
 import i18n from './i18n/i18n';
 import { ToastContainer } from 'react-toastify';
 import SignupForm from './components/Signup/SignupForm';
+import MenuDisplay from './components/MenuDisplay';
 function App() {
   const { t }: { t: (key: string) => string } = useTranslation();
   useEffect(() => {
@@ -38,6 +39,7 @@ function App() {
           <Route path="/login" element={<Login />} />
           {/* Add more routes as needed */}
           <Route path="*" element={<div>404 Not Found</div>} />
+          <Route path="/menu/:eventId" element={<MenuDisplay />} />
         </Routes>
       </Router>
       </div>
