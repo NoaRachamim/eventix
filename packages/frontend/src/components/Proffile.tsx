@@ -9,14 +9,19 @@ import { FcGoogle } from 'react-icons/fc';
 import { FaLock } from 'react-icons/fa';
 import { FaTrash } from 'react-icons/fa';
 import { FiLogOut } from 'react-icons/fi';
-import { fetchAuthenticatedUser } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
-// import { getMyProfile } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
+import { fetchAuthenticatedUser } from "../services/usersService";
+import DietaryRestrictionsList from "./DietaryRestrictionsList";
+import { useAuth } from '../context/AuothContext';
+import axios from "axios";
+import Swal from 'sweetalert2';
+
+
+//  import { getMyProfile } from "../services/usersService"; 
 
 const GoogleIcon = FcGoogle as unknown as React.FC;
 const LockIcon = FaLock as unknown as React.FC;
 const TrashIcon = FaTrash as unknown as React.FC;
 const LogoutIcon = FiLogOut as unknown as React.FC;
-
 function EditableField({
   label,
   value,
@@ -161,13 +166,14 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   const [loading, setLoading] = useState(true);
 
   const [image, setImage] = useState<string>("https://pin.it/3fBYJsM5B");
+  const { logout, isAuthenticated } = useAuth();
 
-  useEffect(() => {
-    const storedImage = localStorage.getItem("profileImage");
-    if (storedImage) {
-      setImage(storedImage);
-    }
-  }, []);
+  // useEffect(() => {
+  //   const storedImage = localStorage.getItem("profileImage");
+  //   if (storedImage) {
+  //     setImage(storedImage);
+  //   }
+  // }, []);
 
   // useEffect(() => {
   //   async function fetchProfile() {
@@ -190,14 +196,17 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     async function loadUser() {
       try {
         const userData = await fetchAuthenticatedUser();
+      
         setName(userData.name || "");
         setEmail(userData.email || "");
-        // כאן אם יש לך שדות נוספים, כמו role, שפה, מגבלות - הוסיפי בהתאם
-        // למשל:
-        // setLanguage(userData.language || "עברית");
+        setImage(userData.imageUrl || "");
         // setDietaryRestrictions(userData.dietaryRestrictions || []);
+        console.log("userData.imageUrl:", userData.imageUrl);
+        console.log("image:", image);
+
+        // המשך נתונים...
       } catch (error) {
-        toast.error("Failed to load profile");
+        toast.error("שגיאה בטעינת פרופיל");
         console.error(error);
       } finally {
         setLoading(false);
@@ -206,22 +215,34 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     loadUser();
   }, []);
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        if (reader.result) {
-          const img = reader.result.toString();
-          setImage(img);
-          localStorage.setItem("profileImage", img);
-          onImageChange?.(img);
-          toast.success("Image updated successfully!");
-        }
-      };
-      reader.readAsDataURL(file);
+
+  const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFile = e.target.files?.[0];
+    if (!selectedFile) return;
+
+    try {
+      const formData = new FormData();
+      formData.append("profileImage", selectedFile);
+
+      await axios.post('/api/users/upload-image', formData, {
+        withCredentials: true,
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+
+      const updatedUser = await fetchAuthenticatedUser();
+      if (updatedUser.imageUrl) {
+        setImage(updatedUser.imageUrl || ""); 
+        onImageChange?.(updatedUser.imageUrl);
+        toast.success("התמונה עודכנה בהצלחה ✅");
+      } else {
+        toast.error("⚠️ התמונה לא נשמרה בשרת");
+      }
+    } catch (error: any) {
+      console.error("שגיאה בהעלאת תמונה:", error);
+      toast.error("שגיאה בהעלאת תמונה ❌");
     }
   };
+
 
   const handleSaveAll = () => {
     if (!validateName(name)) {
@@ -233,6 +254,12 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
 
     if (validateName(name) && validateEmail(email)) {
       toast.success("All changes saved successfully!");
+    }
+   if(language=="עברית" ) {
+      
+    }
+    if(language=="English" ) {
+      
     }
   };
 
@@ -306,11 +333,11 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
           error={emailError}
         />
 
-        {/* אם תרצי להחזיר את מגבלות התזונה: */}
-        {/* <DietaryRestrictionsList
+      
+         <DietaryRestrictionsList
           selected={dietaryRestrictions}
           onChange={setDietaryRestrictions}
-        /> */}
+        />
 
         <EditableField
           label="Preferred Language"
@@ -347,12 +374,33 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
             <TrashIcon />
           </button>
           <button
-            onClick={() => navigate("/logout")}
+            onClick={() => {
+              Swal.fire({
+                title: "Are you sure you want to log out?",
+                text: "You will be logged out and redirected to the home page.",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#d33",
+                cancelButtonColor: "#3085d6",
+                confirmButtonText: "Yes, log me out",
+                cancelButtonText: "Cancel",
+                background: "#fff",
+                color: "#333",
+                backdrop: `rgba(0,0,0,0.6)`, 
+              }).then((result) => {
+                if (result.isConfirmed) {
+                  logout();
+                  toast.success("Logged out successfully");
+                  setTimeout(() => navigate("/"), 1000);
+                }
+              });
+            }}
             className="flex items-center justify-center gap-2 px-4 py-2 bg-red-600 text-white hover:bg-red-700 transition rounded-xl"
           >
             Logout
             <LogoutIcon />
           </button>
+
         </div>
 
         <div className="text-center mt-10">

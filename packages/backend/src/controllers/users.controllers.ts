@@ -1,10 +1,12 @@
 import { Request, Response } from 'express';
-import { getAuthenticatedUserInfo, getUserByEmail, verifyGoogleToken,setAuthCookies } from '../services/users.service';
+import { getAuthenticatedUserInfo, getUserByEmail, verifyGoogleToken, setAuthCookies } from '../services/users.service';
 import { UserRole } from '@eventix/shared';
 import bcrypt from 'bcryptjs';
+import { updateUserProfileImage } from '../services/users.service';
+
 export const usersController = {
     // Authenticated user info (GET /auth/user)
-    getAuthenticatedUser: async (req: Request & { user?: { userId: string,name?:string, email?: string, role?:UserRole } }, res: Response) => {
+    getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: string, email?: string, role?: UserRole } }, res: Response) => {
         if (!req.user?.userId) {
             return res.status(401).json({ success: false, message: 'Unauthorized' });
         }
@@ -81,6 +83,30 @@ export const usersController = {
             res.json({ success: true });
         } catch (error) {
             res.status(500).json({ success: false, error: 'Server error' });
+        }
+    },
+    uploadProfileImage: async (req: Request, res: Response) => {
+        console.log('uploadProfileImage - user:', (req as any).user);
+        console.log('uploadProfileImage - file:', req.file);
+
+        try {
+            const userId = (req as any).user?.userId; // ✅ נכון – זה מה שנמצא ב-JWT
+            if (!userId) {
+                return res.status(401).json({ message: 'Unauthorized' });
+            }
+
+            if (!req.file) {
+                return res.status(400).json({ message: 'No file uploaded' });
+            }
+
+            const buffer = req.file.buffer;
+            await updateUserProfileImage(userId, buffer);
+
+            // ניתן להחזיר את ה-Base64 או רק הודעה
+            return res.status(200).json({ message: 'Profile image updated successfully' });
+        } catch (error: any) {
+            console.error('[uploadProfileImage] ❌', error.message || error);
+            return res.status(500).json({ message: 'Failed to upload image' });
         }
     }
 }

@@ -1,6 +1,6 @@
 import { User } from '@eventix/shared';
 import { getRequest, postRequest } from './apiServices';
-
+import axios from 'axios';
 interface UserResponse {
   success: boolean;
   user: User;      
@@ -68,3 +68,4 @@ export const fetchAuthenticatedUser = async (): Promise<User> => {
 export const verifyGoogleToken = async (token: string): Promise<VerifyGoogleTokenResponse> => {
   return await postRequest<VerifyGoogleTokenResponse>('users/verifyGoogleToken', { token });
 };
+

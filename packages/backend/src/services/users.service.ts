@@ -139,11 +139,18 @@ export function setAuthCookies(res: Response, user: { id: string, email: string 
  * @returns Basic user info object or null if not found
  */
 export async function getAuthenticatedUserInfo(id: string):
-Promise<Pick<User, 'id' | 'name' | 'email' | 'role'> | null> {
+Promise<Pick<User, 'id' | 'name' | 'email' | 'role'> & { imageUrl?: string } | null> {
    const user = await getUserById(id);
    if (!user) return null;
    const { id: userId, name, email, role } = user;
-   return { id: userId, name, email, role };
+   const profileImage = await getUserProfileImage(userId);
+   return {
+     id: userId,
+     name,
+     email,
+     role,
+     imageUrl: profileImage || undefined 
+   };
 }
 
 /**
@@ -192,6 +199,11 @@ export async function getUserByEmail(email: string): Promise<User | null> {
       // Internal server error – forwarding
       throw error;
    }
+}
+export function clearAuthCookies(res: Response) {
+  res.clearCookie('accessToken', { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax' });
+  res.clearCookie('refreshToken', { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax' });
+  res.clearCookie('lastActivity', { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax' });
 }
 
 /**
@@ -291,6 +303,64 @@ export async function updateUser(id: string,
       console.error('[updateUser] ❌ Unexpected error:', error);
       throw error;
    }
+}
+/**
+ * Updates the user's profile image (stored as bytea) in the database
+ * @param userId - ID of the user
+ * @param imageBuffer - Buffer containing the binary image data
+ * @returns true if update succeeded
+ */
+export async function updateUserProfileImage(
+  userId: string,
+  imageBuffer: Buffer
+): Promise<boolean> {
+  try {
+    const { error } = await supabase
+      .from(tableName)
+      .update({ profile_image: imageBuffer })
+      .eq('id', userId);
+
+    if (error) {
+      console.error(`[updateUserProfileImage] ❌ DB Error:`, error);
+      throw new Error('Failed to update profile image');
+    }
+
+    console.log(`[updateUserProfileImage] ✅ Profile image updated for user ${userId}`);
+    return true;
+  } catch (err: any) {
+    console.error('[updateUserProfileImage] ❌ Unexpected error:', err.message || err);
+    throw err;
+  }
+}
+/**
+ * Retrieves the user's profile image as a base64 string (for frontend display)
+ * @param userId - ID of the user
+ * @returns base64 string or null
+ */
+export async function getUserProfileImage(userId: string): Promise<string | null> {
+  const { data, error } = await supabase
+    .from('users')
+    .select('profile_image')
+    .eq('id', userId)
+    .single();
+
+  if (error) {
+    console.error('[getUserProfileImage] ❌ DB error:', error.message || error);
+    return null;
+  }
+
+  const imageData = data?.profile_image;
+
+  if (!imageData) return null;
+
+  // 🟡 אם זה כבר string עם base64, אל תקודד שוב!
+  if (typeof imageData === 'string' && imageData.startsWith('data:image')) {
+    return imageData;
+  }
+
+  // 🟢 אחרת, נניח שזה Buffer
+  const base64Image = Buffer.from(imageData).toString('base64');
+  return `data:image/jpeg;base64,${base64Image}`;
 }
 
 

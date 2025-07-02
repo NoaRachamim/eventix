@@ -14,7 +14,7 @@ import SignupForm from './components/Signup/SignupForm';
 
 
 function App() {
-  const { t }: { t: (key: string) => string } = useTranslation();
+    const  { t }: { t: (key: string) => string } = useTranslation();
 
   useEffect(() => {
     const dir = i18n.language === 'he' ? 'rtl' : 'ltr';

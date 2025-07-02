@@ -5,6 +5,13 @@
     "title": "All Events"
   },
   "Login": {
-    "email": "Email"
+    "email": "Email",
+    "password": "Password",
+    "login": "Login",
+    "forgot_password": "Forgot the Password?",
+    "create_account": "Don't have an account?",
+    "email_error": "Please enter a valid email address",
+    "change_here": "Change here",
+    "create": "Register here"
   }
 }

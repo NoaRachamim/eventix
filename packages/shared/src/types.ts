@@ -12,6 +12,7 @@ export interface User {
   createdAt: Date;
   updatedAt: Date;
   role: UserRole;
+  imageUrl?: string; // Optional profile image URL
 }
 
 export type UserRole = 'administrator' | 'user';
