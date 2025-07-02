@@ -2,6 +2,7 @@ import React, { useTransition } from 'react';
 import { Event } from '@eventix/shared';
 import { useTranslation } from 'react-i18next';
 
+
 interface EventCardProps {
   event: Event;
   onClick?: (event: Event) => void;

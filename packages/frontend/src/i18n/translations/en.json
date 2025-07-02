@@ -97,5 +97,38 @@
     ,"no_dishes_in_category": "No dishes in this category."
       ,"no_event_id": "No event ID provided."
 
-  }
+  },
+  "EventExpired": {
+    "error_title": "Error",
+    "expired_message": "This event has been cancelled or has already passed.",
+    "apology_message": "We apologize for the inconvenience."
+  },
+  "EventPreview":{
+  "menu":"menu",
+  "signin":"sign in",
+  "signup":"sign up",
+  "seaMenu":"Please log in to access the menu"
+  },
+  "EventSharedView": {
+    "dietary": "Dietary restrictions",
+    "participants": "Number of participants",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied"
+},
+ "MealEventView ":{
+  "titleMealInvitation": "Go to the meal join screen",
+  "join_meal": "Join this meal",
+  "decline_meal": "No thanks",
+  "meal_menu": "Meal Menu",
+  "participants_list": "Participants",
+  "dish_name": "Dish Name",
+  "dish_brought_by": "Brought By",
+  "participant_name": "Participant",
+  "participant_diet": "Dietary Restriction",
+  "none": "—",
+  "error_prefix": "error",
+  "Unknown error":"Unknown error"
+
+}
+
 }
