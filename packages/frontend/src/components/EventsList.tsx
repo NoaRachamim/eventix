@@ -314,17 +314,19 @@ function EventsList() {
                   {Upcomingevents.map((event) => (
                     <tr key={event.id}>
                       <td style={{ padding: '10px', border: '1px solid #ddd', textAlign: 'center' }}>
-                        <button
-                          style={{
-                            padding: '4px 8px',
-                            backgroundColor: loading ? '#ccc' : 'red',
-                            color: 'white',
-                            border: 'none',
+                        {event.createdBy === currentUserId && (
+                          <button
+                            style={{
+                              padding: '4px 8px',
+                              backgroundColor: loading ? '#ccc' : 'red',
+                              color: 'white',
+                              border: 'none',
                             borderRadius: '4px',
                             cursor: loading ? 'not-allowed' : 'pointer'
                           }}
                           onClick={() => handleDelete(event.id)}
                         >{t('EventList.delete')}</button>
+                        )}
                       </td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.title}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{new Date(event.datetime).toLocaleString()}</td>
@@ -395,17 +397,19 @@ function EventsList() {
                   {PastEvents.map((event) => (
                     <tr key={event.id}>
                       <td style={{ padding: '10px', border: '1px solid #ddd', textAlign: 'center' }}>
-                        <button
-                          style={{
-                            padding: '4px 8px',
-                            backgroundColor: loading ? '#ccc' : 'red',
-                            color: 'white',
-                            border: 'none',
+                        {event.createdBy === currentUserId && (
+                          <button
+                            style={{
+                              padding: '4px 8px',
+                              backgroundColor: loading ? '#ccc' : 'red',
+                              color: 'white',
+                              border: 'none',
                             borderRadius: '4px',
                             cursor: loading ? 'not-allowed' : 'pointer'
                           }}
                           onClick={() => handleDelete(event.id)}
                         >{t('EventList.delete')}</button>
+                        )}
                       </td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.title}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{new Date(event.datetime).toLocaleString()}</td>
