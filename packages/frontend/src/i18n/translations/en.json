@@ -7,7 +7,6 @@
   "Login": {
     "email": "Email"
   },
-  
   "titleMealInvitation": "Go to the meal join screen",
   "join_meal": "Join this meal",
   "decline_meal": "No thanks",
@@ -19,8 +18,7 @@
   "participant_diet": "Dietary Restriction",
   "none": "—",
   "error_prefix": "error",
-  "Unknown error":"Unknown error",
-
+  "Unknown error": "Unknown error",
   "EventCard": {
     "id": "ID",
     "role": "Role",
@@ -45,7 +43,7 @@
     "date": "Date",
     "title": "Title",
     "upcoming events": "Upcoming Events",
-     "past events": "Past Events",
+    "past events": "Past Events",
     "error": "Error",
     "card display": "Card Display",
     "row display": "Row Display",
@@ -56,8 +54,7 @@
     "events": "Events",
     "add new event": "Add new event"
   },
-
-   "MenuDisplay": {
+  "MenuDisplay": {
     "loading": "Loading menu...",
     "title": "Menu for",
     "no_items": "No categories or dishes to display.",
@@ -67,9 +64,39 @@
     "not_assigned": "Not Assigned",
     "notes": "Notes:",
     "unassign": "Unassign",
-    "assign_to_user": "Assign"
-    ,"no_dishes_in_category": "No dishes in this category."
-      ,"no_event_id": "No event ID provided."
-
+    "assign_to_user": "Assign",
+    "no_dishes_in_category": "No dishes in this category.",
+    "no_event_id": "No event ID provided."
+  },
+  "EventExpired": {
+    "error_title": "Error",
+    "expired_message": "This event has been cancelled or has already passed.",
+    "apology_message": "We apologize for the inconvenience."
+  },
+  "EventPreview": {
+    "menu": "menu",
+    "signin": "sign in",
+    "signup": "sign up",
+    "seaMenu": "Please log in to access the menu"
+  },
+  "EventSharedView": {
+    "dietary": "Dietary restrictions",
+    "participants": "Number of participants",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied"
+  },
+  "MealEventView ": {
+    "titleMealInvitation": "Go to the meal join screen",
+    "join_meal": "Join this meal",
+    "decline_meal": "No thanks",
+    "meal_menu": "Meal Menu",
+    "participants_list": "Participants",
+    "dish_name": "Dish Name",
+    "dish_brought_by": "Brought By",
+    "participant_name": "Participant",
+    "participant_diet": "Dietary Restriction",
+    "none": "—",
+    "error_prefix": "error",
+    "Unknown error": "Unknown error"
   }
 }

@@ -1,13 +1,14 @@
 import { Request, Response } from 'express';
-import { createEvent, getAllEvents, getEventById, handleJoinEvent } from '../services/events.service';
+import { createEvent, getAllEvents, getEventAttendees, getEventById, handleJoinEvent } from '../services/events.service';
 import { EventsResponse, EventResponse } from '@eventix/shared';
 import { UserEvent } from '@eventix/shared';
 import { getParticipantOfEvent } from '../services/events.service';
-
-
 // import { EventsResponse, EventResponse } from '@eventix/shared';
+// import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent } from '../services/events.service';
+// import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 import { JwtPayload } from 'jsonwebtoken';
 import { UserEventService } from '../services/event_user.service';
+import { AttendeesResponse } from '@eventix/shared/src';
 
 const userEventService = new UserEventService();
 export const eventsController = {
@@ -164,5 +165,35 @@ export const eventsController = {
       console.log(error)
       return res.status(500).json({ success: false, error: 'אירעה שגיאה' })
     }
-  }
+  },
+
+  getEventAttendees: async (req: Request, res: Response) => {
+    try {
+      const { eventId } = req.params;
+      const attendees = await getEventAttendees(eventId);
+      const response: AttendeesResponse = { success: true, data: attendees };
+      res.json(response);
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message, data: [] } as AttendeesResponse);
+    }
+  },
+
+  //שלי
+//   joinEvent: async (req: Request, res: Response) => {
+//     try {
+//       const { userId, token } = req.body;
+
+//       if (!userId || !token) {
+//         return res.status(400).json({ success: false, error: 'Missing token or user' });
+//       }
+
+//       const result = await handleJoinEvent(userId, token);
+//       return res.status(result.status).json(result.body);
+
+//     } catch (err) {
+//       console.error('Join error:', err);
+//       return res.status(500).json({ success: false, error: 'Internal server error' });
+//     }
+//   }
 };
+
