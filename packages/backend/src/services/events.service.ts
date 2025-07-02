@@ -170,11 +170,6 @@ export async  function getAllEvents(page = 1, limit = 5): Promise<{
 
 
   }
-
-  return mapKeys<Event>(data, toCamel);
-}
-
-
 export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
   const { data, error } = await supabase
     .from('user_events')
