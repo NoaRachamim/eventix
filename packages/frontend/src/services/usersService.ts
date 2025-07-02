@@ -56,7 +56,7 @@ export const loginUser = async (email: string, password: string): Promise<boolea
 // };
 
 export const fetchAuthenticatedUser = async (): Promise<User> => {
-  debugger;
+  debugger
   const response = await getRequest<UserResponse>('users/auth/user');
   console.log('Response from /users/auth/user:', response);
 

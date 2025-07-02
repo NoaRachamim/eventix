@@ -28,11 +28,13 @@ app.use(cookieParser());
 // Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
-app.use('/api/auth', authRoutes);
+app.use('/api/auth', authRoutes); // ← זה מספיק
 app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
-app.use(cookieParser()); 
-app.use(authRoutes);
 app.use('/api/users', usersRoutes);
+
+
+
+
 console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
 
 

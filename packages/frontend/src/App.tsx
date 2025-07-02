@@ -52,7 +52,7 @@ function App() {
       
 
    
-      <ToastContainer position="top-center" autoClose={3000} />
+
         
 
       </div>

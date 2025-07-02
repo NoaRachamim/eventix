@@ -30,6 +30,7 @@ class AuthService {
     if (existingUser) {
       const jwtPayload = { id: existingUser.id, email: existingUser.email };
       setAuthCookies(res, jwtPayload);
+      console.log("userData from API:", payload);
       return { isNewUser: false, user: existingUser };
     }
 
@@ -53,6 +54,7 @@ class AuthService {
     const jwtPayload = { id: newUser.id, email: newUser.email };
     setAuthCookies(res, jwtPayload);
     
+    console.log("userData from API:", payload);
     return { isNewUser: true, user: newUser };
   }
 
