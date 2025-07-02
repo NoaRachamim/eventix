@@ -1,7 +1,7 @@
 // controllers/menuActions.controller.ts
 import { Request, Response } from 'express';
 import { getAllMenuActions, getMenuActionById } from '../services/menuActions.service';
-import { AssignedMenuItem, MenuAction, MenuActionResponse, MenuActionsResponse, MenuItem, User } from '@eventix/shared/src';
+import { AssignedMenuItem, MenuAction, MenuActionResponse, MenuActionsResponse, MenuItem, User } from '@eventix/shared';
 import { get } from 'http';
 import { getAllUsers } from '../services/users.service';
 import {  getAllEvents } from '../services/events.service';

@@ -75,6 +75,7 @@ export const apiService :AxiosInstance = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+   
 });
 
 // בקשת טוקן מה־cookie והוספה לכותרת
