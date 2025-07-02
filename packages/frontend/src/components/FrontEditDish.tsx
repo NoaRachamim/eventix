@@ -49,7 +49,7 @@ const FrontEditDishForm = ({ dish, eventId, onClose }: {
                 timestamp: today
             };
            const result= await UseHandleMenuActionFunction(updatedRow, userId);
-            if (result)
+            // if (result)
                 alert("השינויים נשמרו בהצלחה");
             onClose?.();
         } catch (error) {

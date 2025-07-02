@@ -28,7 +28,7 @@ const FronRemovebutton = ({
     const RemoveDish = async () => {
         try {
            const result= await UseHandleMenuActionFunction(dish,userId);
-           if(result)
+        //    if(result)
             alert("המנה נמחקה בהצלחה");
             onClose?.();
         } catch (error) {
