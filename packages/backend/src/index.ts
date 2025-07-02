@@ -23,12 +23,20 @@ app.use(cors({
   origin: CORS_ORIGIN,
   credentials: true
 }));
-app.use(express.json());
+app.use(express.json({ limit: '5mb' })); 
+app.use(express.urlencoded({ extended: true, limit: '5mb' }));
 app.use(cookieParser());
 
 // Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
+app.use('/api/auth', authRoutes); // ← זה מספיק
+app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
+app.use('/api/users', usersRoutes);
+
+
+
+
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
 app.use('/api/auth', authRoutes);

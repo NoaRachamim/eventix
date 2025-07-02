@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { fetchDietaryRestrictions } from "../../services/apiServices";
-
+import { useTranslation } from 'react-i18next';
 interface Props {
   selected: string[];
   onChange: (newList: string[]) => void;
@@ -17,7 +17,7 @@ const DietaryRestrictionsList: React.FC<Props> = ({ selected, onChange }) => {
   const [dietaryOptions, setDietaryOptions] = useState<string[]>([]);
   // State for error message
   const [error, setError] = useState<string>("");
-
+const { t } = useTranslation();
   // Fetch dietary restrictions from the server on mount
   useEffect(() => {
     const fetchOptions = async () => {
@@ -43,7 +43,9 @@ const DietaryRestrictionsList: React.FC<Props> = ({ selected, onChange }) => {
 
   return (
     <div className="space-y-2">
-      <label className="text-sm font-semibold">מגבלות תזונתיות:</label>
+      <label className="text-sm font-semibold">
+  {t('signupForm.dietary.label') /* או כל key שמתאים לך בקבצי התרגום */}
+</label>
       {/* Show error message if failed to fetch options */}
       {error && (
         <div className="text-red-600 text-xs mb-2">{error}</div>
