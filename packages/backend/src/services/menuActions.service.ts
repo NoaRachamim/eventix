@@ -1,10 +1,9 @@
 import { getEventById } from './events.service';
 import { uuidv7 } from 'uuidv7';
-
-import { MenuAction, MenuActionData } from "@eventix/shared";
-import { supabase } from './database.service'; 
-import { createSupabaseClientWithToken } from './database.service';
+import { MenuAction, MenuActionData } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
+import { supabase } from './database.service';
+import { createSupabaseClientWithToken } from './database.service';
 
 
 export const addMenuAction = async (menuAction: any, accessToken: string) => {

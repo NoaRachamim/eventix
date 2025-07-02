@@ -15,7 +15,6 @@ const FrontEditDishForm = ({ dish, eventId, onClose }: {
     const [dishName, setDishName] = useState(dish.name || '');
     const [dishNotes, setDishNotes] = useState(dish.notes || '');
     const userId = Cookies.get('userId') || '1ca62447-e5e3-4188-b18d-1a3373bd9100';
-    let flag: Boolean = false;
     const myAction: MenuActionType = 'update_dish';
     const today: Date = new Date();
 
@@ -49,8 +48,8 @@ const FrontEditDishForm = ({ dish, eventId, onClose }: {
                 },
                 timestamp: today
             };
-            await UseHandleMenuActionFunction(updatedRow, userId);
-            if (flag)
+           const result= await UseHandleMenuActionFunction(updatedRow, userId);
+            if (result)
                 alert("השינויים נשמרו בהצלחה");
             onClose?.();
         } catch (error) {
