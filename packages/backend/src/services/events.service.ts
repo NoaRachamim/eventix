@@ -37,6 +37,7 @@ export async  function getAllEvents(page = 1, limit = 5): Promise<{
     totalPages,
   };
 }
+
   // public async getAllEvents( page = 1, limit = 10): Promise<Event[]> {
   //   const { data, error } = await supabase
   //     .from(tableName)

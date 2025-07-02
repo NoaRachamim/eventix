@@ -1,8 +1,5 @@
-import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { checkPermission,UseHandleMenuActionFunction } from "../services/apiServices";
-import { useNavigate } from "react-router-dom";
-import { fetchAssignedMenuActions } from "../services/menuActionService";
 import Cookies from "js-cookie";
 
 const FronRemovebutton = ({
@@ -28,7 +25,7 @@ const FronRemovebutton = ({
     const RemoveDish = async () => {
         try {
            const result= await UseHandleMenuActionFunction(dish,userId);
-        //    if(result)
+           if(result)
             alert("המנה נמחקה בהצלחה");
             onClose?.();
         } catch (error) {

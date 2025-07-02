@@ -39,11 +39,13 @@ function App() {
 
         <Routes>
           <Route path="/" element={<Login />} />
+          <Route path="/menu/:eventId" element={<MenuDisplay />} />
           <Route path="/events" element={<EventsList />} />
           <Route path="/event/:id" element={<EventDetails />} />
           <Route path="/register" element={<SignupForm />} />
           <Route path="/login_page" element={<LoginPage />} />
           <Route path="/login" element={<Login />} />
+          
           
           {/* Add more routes as needed */}
           <Route path="*" element={<div>404 Not Found</div>} />

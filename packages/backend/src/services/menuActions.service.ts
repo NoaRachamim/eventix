@@ -1,11 +1,8 @@
 import { getEventById } from './events.service';
 import { MenuAction, MenuActionData } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
-<<<<<<< HEAD
 import { supabase } from './database.service';
 import { createSupabaseClientWithToken } from './database.service';
-=======
->>>>>>> team1
 
 
 export const addMenuAction = async (menuAction: any, accessToken: string) => {
@@ -454,13 +451,6 @@ export function flattenMenuAction3ForCategory(action: MenuAction) {
     iscategory: data.isCategory
   };
 }
-<<<<<<< HEAD
-=======
-
-
-
-
->>>>>>> team1
 const tableName = 'menuaction';
 
 const { toCamel, toSnake } = columnMappings.menuActions;

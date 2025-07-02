@@ -154,6 +154,7 @@ export const menuActionsController = {
   },
 
   getMenuActionsByEventId: async (req: Request, res: Response) => {
+   
     const { eventId } = req.params;
     try {
 

@@ -9,13 +9,14 @@ import ModalWithButton from './ModalWithButton';
 
 
 const MenuDisplay: React.FC = () => {
+  
   const { t }: any = useTranslation();
   const {eventId} = useParams<{ eventId: string }>();
   const [assignedMenuItems, setAssignedMenuItems] = useState<AssignedMenuItem[] | null>(null);
   const [eventName, setEventName] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-
+  console.log("eventId",eventId)
 
   useEffect(() => {
     if (!eventId) {

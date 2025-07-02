@@ -73,6 +73,14 @@ interface CheckPermissionResponse {
   success: boolean;
   canEdit: boolean;
 }
+interface menuActresponse{
+    status: number;
+    body: {
+      success: boolean;
+      error?: string;
+      data?: any;
+    }
+}
 
 // Create a pre-configured Axios instance for API communication
 export const apiService :AxiosInstance = axios.create({
@@ -143,24 +151,6 @@ export  const CheckHealth = async () => {
   const response = await apiService.get('/health');
   return response.data;
 };
-
-export const checkPermission = async (eventId: string, userId: string): Promise<boolean | null> => {
-  try {
-    const result = await getRequest<CheckPermissionResponse>(`/menu-actions/createEditAndRemoveDishRoute/${eventId}/${userId}`);
-    return result.canEdit;
-  } catch (error) {
-    console.error("שגיאה בבדיקת הרשאות:", error);
-    return false;
-  }
-};
-export const UseHandleMenuActionFunction = async (menuAction: MenuAction,userId:string): Promise<void> => {
-  try {
-    const result = await postRequest<MenuAction>(`/menu-actions/`, { menuAction ,userId});
-  } catch (error) {
-    console.log("שגיאה בפעולה")
-  }
-};
-
 // ✅ NEW: Fetch all dietary restriction names from the server
 export const fetchDietaryRestrictions = async (): Promise<string[]> => {
   try {
@@ -171,3 +161,29 @@ export const fetchDietaryRestrictions = async (): Promise<string[]> => {
     throw new Error('Could not fetch dietary restrictions');
   }
 };
+export const checkPermission = async (eventId: string, userId: string): Promise<boolean | null> => {
+  try {
+    const result = await getRequest<CheckPermissionResponse>(`/menu-actions/createEditAndRemoveDishRoute/${eventId}/${userId}`);
+    return result.canEdit;
+  } catch (error) {
+    console.error("שגיאה בבדיקת הרשאות:", error);
+    return false;
+  }
+};
+export const UseHandleMenuActionFunction = async (menuAction: MenuAction,userId:string): Promise<menuActresponse> => {
+  try {
+    const result = await postRequest<menuActresponse>(`/menu-actions/`, {
+      menuAction,
+      userId,
+    });
+    return result;
+  } catch (error) {
+    console.log("שגיאה בפעולה", error);
+    return { 
+    status: 500,
+    body: {
+      success: false,
+      error: "שגיאה בפעולה",
+      data: error
+    } };
+}};
