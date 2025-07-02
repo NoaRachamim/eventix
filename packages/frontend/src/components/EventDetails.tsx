@@ -7,6 +7,8 @@ import eventsService from '../services/eventsService';
 import { useTranslation } from 'react-i18next';
 import { fetchAuthenticatedUser } from '../services/usersService';
 import ShowMenu from './ShowMenu';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const EventDetails = () => {
   const { id } = useParams();
@@ -32,6 +34,7 @@ const EventDetails = () => {
       }
     };
     loadUser();
+    setCurrentUserId("1ca62447-e5e3-4188-b18d-1a3373bd9100");
   }, []);
 
   useEffect(() => {
@@ -52,6 +55,7 @@ const EventDetails = () => {
   }, [id]);
 
   const isOrganizer = selectedEvent?.createdBy === currentUserId;
+  // const isOrganizer = true;
 
   // Handle input changes in the edit dialog
   const handleInputChange = (
@@ -77,7 +81,7 @@ const EventDetails = () => {
     if (!id) return;
 
     if (Object.keys(editedEvent).length === 0) {
-      alert('No changes were made to the event');
+      toast.warn(t('EventDetails.no changes made'), { position: 'top-center', autoClose: 2500 });
       setEditDialogOpen(false);
       return;
     }
@@ -87,10 +91,10 @@ const EventDetails = () => {
       await eventsService.updateEvent(id, updatedEvent);
       setSelectedEvent(updatedEvent);
       setEditDialogOpen(false);
-      alert('Event updated successfully!');
+      toast.success(t('EventDetails.update success'), { position: 'top-center', autoClose: 2500 });
     } catch (error) {
       console.error(error);
-      alert('Error updating the event');
+      toast.error(t('EventDetails.update error'), { position: 'top-center', autoClose: 2500 });
     }
   };
 
@@ -110,12 +114,12 @@ const EventDetails = () => {
       const eventId = newEvent.data?.id || newEvent.id;
       console.log('New event created:', newEvent);
 
-      alert('New event created successfully!');
+      toast.success(t('EventDetails.duplicate success'), { position: 'top-center', autoClose: 2500 });
       setEditDialogOpen(false);
       navigate(`/event/${eventId}`);
     } catch (error) {
       console.error(error);
-      alert('Error creating new event');
+      toast.error(t('EventDetails.duplicate error'), { position: 'top-center', autoClose: 2500 });
     }
   };
 
@@ -155,6 +159,7 @@ const EventDetails = () => {
           onChange={handleInputChange}
         />
       )}
+      <ToastContainer />
     </main>
 
   );

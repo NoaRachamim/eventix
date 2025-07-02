@@ -1,7 +1,7 @@
 
 import { EventsResponse, EventResponse } from '@eventix/shared/src/types';
 import { Event } from '@eventix/shared/src/types';
-import { getRequest, putRequest } from './apiServices';
+import { deleteRequest, getRequest, putRequest } from './apiServices';
 
 // interface EventsResponse {
 //   success: boolean;
@@ -20,11 +20,12 @@ const eventService = {
     success: boolean;
     data: Event[];
     totalPages: number;
-    currentPage: number;}> => {
+    currentPage: number;
+  }> => {
 
-     const response = await getRequest<EventsResponse>(`/events/`);
-   console.log("aaa",response.data)
-     return {
+    const response = await getRequest<EventsResponse>(`/events?page=${page}&limit=${limit}`);
+    console.log("aaa", response.data)
+    return {
       success: response.success,
       data: response.data,
       totalPages: response.totalPages ?? 1,
@@ -47,6 +48,14 @@ const eventService = {
       return response.data;
     }
     throw new Error(response.error || 'Failed to update event');
+  },
+
+  // Delete event function
+  delete: async (id: string): Promise<void> => {
+    const response = await deleteRequest<EventResponse>(`/events/${id}`);
+    if (!response.success) {
+      throw new Error(response.error || 'Failed to delete event');
+    }
   },
 };
 
