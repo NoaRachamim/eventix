@@ -51,7 +51,7 @@ export const postMenuAction = async (req: AuthenticatedRequest, res: Response) =
 
 
 export async function handleMenuAction(req: AuthenticatedRequest, res: Response) {
-  const { menuAction, userId } = req.body;
+  const { menuAction } = req.body;
 
   console.log('התקבלה פעולה:', menuAction);
 
@@ -92,12 +92,14 @@ export async function handleMenuAction(req: AuthenticatedRequest, res: Response)
         break;
 
       case 'assign_dish':
+        
         await assignDish(menuAction);
         res.send(`הפעולה ${menuAction.actionData.name} עודכנה בהצלחה`);
         break;
 
       case 'unassign_dish':
-        await unassignDish(menuAction, userId);
+        console.log('unassignDish', menuAction);
+        await unassignDish(menuAction );
         res.send(`הפעולה ${menuAction.actionData.name} עודכנה בהצלחה`);
         break;
 

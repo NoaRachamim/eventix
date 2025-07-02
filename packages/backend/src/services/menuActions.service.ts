@@ -235,83 +235,88 @@ export async function removeDish(dish: MenuAction) {
 //בחירת מנה זמינה
 //כל המשתמשים בתנאי שהיא זמינה
 export async function assignDish(dish: MenuAction) {
-    try {
-      const dishId = dish.id;
+  try {
+    const dishId = dish.actionData.itemId;
 
-        // שליפת המנה מהטבלה
-      const { data: dishes, error: dishError } = await supabase.from('menuaction').select('*').eq('id', dishId);
-
-      if (dishError) {
-        throw new Error(`שגיאה בשליפת המנה: ${dishError.message}`);
-      }
-
-      if (!dishes || dishes.length === 0) {
-        throw new Error("המנה לא נמצאה");
-      }
-
-      const lastDish = dishes[0];
-
-      
-        // בדיקה שהמנה באמת זמינה
-      if (lastDish.actionData.assignedTo !== null) {
-        throw new Error("מנה זו כבר משוייכת לאדם אחר");
-      }
-
-
-      //הוספת הבאת המנה בטבלת menuAction
-      const toInsert = flattenMenuAction(dish);
-      const { data, error } = await supabase.from("menuaction").insert([toInsert]);
-
-      if (error) {
-        throw new Error(`שגיאה במימוש פעולה: ${error.message}`);
-      }
-
-      console.log("הפעולה הושלמה בהצלחה:", data);
-    } 
-    catch (err) {
-        const errorMessage = (err instanceof Error) ? err.message : "שגיאה לא מזוהה";
-        console.error(errorMessage);
+    if (!dishId) {
+      throw new Error("לא סופק מזהה מנה (id)");
     }
+
+    const { data: dishes, error: dishError } = await supabase
+      .from('menuaction')
+      .select('*')
+      .eq('itemid', dishId);
+
+    if (dishError) {
+      throw new Error(`שגיאה בשליפת המנה: ${dishError.message}`);
+    }
+
+    if (!dishes || dishes.length === 0) {
+      throw new Error("המנה לא נמצאה");
+    }
+
+    const lastDish = dishes[0];
+
+    if (lastDish.assignedTo !== undefined) {
+      throw new Error("מנה זו כבר משוייכת לאדם אחר");
+    }
+
+    const toInsert = flattenMenuAction(dish);
+    const { data, error } = await supabase.from("menuaction").insert([toInsert]);
+
+    if (error) {
+      throw new Error(`שגיאה במימוש פעולה: ${error.message}`);
+    }
+
+    console.log("הפעולה הושלמה בהצלחה:", data);
+
+  } catch (err) {
+    const errorMessage = (err instanceof Error) ? err.message : "שגיאה לא מזוהה";
+    console.error(errorMessage);
+  }
 }
 
 //הסרת הבאת מנה
 //מי שלקח את המנה על עצמו
-export async function unassignDish(dish: MenuAction,user:string) {
+
+//מי שלקח את המנה על עצמו
+export async function unassignDish(dish: MenuAction) {
     try {
-      const dishId = dish.id;
-
+      console.log("מנסה להסיר את הבאת המנה:", dish);
+      const dishId = dish.actionData.itemId;
+      console.log("מזהה המנה:", dishId);
+    const { data: dishes, error: dishError } = await supabase
+      .from('menuaction')
+      .select('*')
+      .eq('itemid', dishId);
+console.log("מנה שנמצאה:", dishes);
         // שליפת המנה מהטבלה
-      const { data: dishes, error: dishError } = await supabase.from('menuaction').select('*').eq('id', dishId);
-
+   
       if (dishError) {
-        throw new Error(`שגיאה בשליפת המנה: ${dishError.message}`);
+        return{status:404, body:{success:false,error:(`שגיאה בשליפת המנה: ${dishError.message}`)}};
       }
-
       if (!dishes || dishes.length === 0) {
-        throw new Error("המנה לא נמצאה");
+        return{status:404, body:{success:false,error:(`המנה לא נמצאה`)}};
       }
-
       const lastDish = dishes[0];
-
-      
+      console.log("מנה אחרונה שנמצאה:", lastDish);
         // בדיקה שהמנה באמת משוייכת לאותו משתמש
-      if (lastDish.actionData.assignedTo !== user) {
-        throw new Error("מנה זו לא משוייכת אליך");
+      if (lastDish.assignedTo !== dish.userId) {
+        return{status:404, body:{success:false,error:(`מנה זו לא משוייכת אליך`)}};
       }
-
       //הסרת הבאת המנה בטבלת menuAction
       const toInsert = flattenMenuAction(dish);
       const { data, error } = await supabase.from("menuaction").insert([toInsert]);
-
       if (error) {
-        throw new Error(`שגיאה במימוש פעולה: ${error.message}`);
+        return{status:404, body:{success:false,error:(`שגיאה במימוש פעולה: ${error.message}`)}};
       }
-
       console.log("הפעולה הושלמה בהצלחה:", data);
-    } 
+      return{status:200, body:{success:true,data:data}};
+    }
     catch (err) {
         const errorMessage = (err instanceof Error) ? err.message : "שגיאה לא מזוהה";
         console.error(errorMessage);
+        return { status: 500, body: { success: false, error: errorMessage } };
     }
 }
 

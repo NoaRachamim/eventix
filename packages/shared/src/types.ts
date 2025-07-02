@@ -39,7 +39,7 @@ export interface UserEvent {
 }
 export type UserRole = 'admin' | 'participant';
 export interface MenuAction {
-    id: string;
+    id?: string;
     eventId: string;
     userId: string;
     actionType: MenuActionType;
