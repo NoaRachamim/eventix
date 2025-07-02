@@ -1,28 +1,7 @@
+
 import { MenuAction, MenuActionData, User } from "@eventix/shared";
 import { time } from "console";
-
-// מיפויים לכל הטבלאות לפי הצורך
 export const columnMappings = {
-  events: {
-    toSnake: {
-      mealType: 'meal_type',
-      expectedCount: 'expected_count',
-      actualCount: 'actual_count',
-      createdBy: 'created_by',
-      createdAt: 'created_at',
-      updatedAt: 'updated_at',
-    } as const,
-    toCamel: {
-      meal_type: 'mealType',
-      expected_count: 'expectedCount',
-      actual_count: 'actualCount',
-      created_by: 'createdBy',
-      created_at: 'createdAt',
-      updated_at: 'updatedAt',
-    } as const,
-  },
-
-  users: {
     user_events:{
  toSnake: {
         id: 'id',
@@ -37,7 +16,6 @@ export const columnMappings = {
         event_id: 'eventId',
         role: 'role',
         joined_at: 'joinedAt',
-       
       } as const,
     }
     // ... אפשר להוסיף טבלאות נוספות כאן
@@ -49,10 +27,6 @@ export const columnMappings = {
       createdBy: 'created_by',
       createdAt: 'created_at',
       updatedAt: 'updated_at',
-      language: 'language',
-      imageUrl: 'image_url', // Optional profile image URL
-
-
     } as const,
     toCamel: {
       meal_type: 'mealType',
@@ -60,7 +34,6 @@ export const columnMappings = {
       created_by: 'createdBy',
       created_at: 'createdAt',
       updated_at: 'updatedAt',
-      image_url: 'imageUrl', // Optional profile image URL
     } as const,
   },
   userDietaryRestriction: {
@@ -88,6 +61,24 @@ export const columnMappings = {
       created_at: 'createdAt',
       updated_at: 'updatedAt'
     } as unknown as Record<string, keyof User>,
+  }, // סגירת האובייקט users
+  shareLinks: {
+    toCamel: {
+      event_id: 'eventId',
+      created_by: 'createdBy',
+      expiration_date: 'expirationDate',
+      access_level: 'accessLevel',
+      usage_count: 'usageCount',
+      created_at: 'createdAt',
+    },
+    toSnake: {
+      eventId: 'event_id',
+      createdBy: 'created_by',
+      expirationDate: 'expiration_date',
+      accessLevel: 'access_level',
+      usageCount: 'usage_count',
+      createdAt: 'created_at',
+    },
   },
   menuActions: {
     toSnake: {
@@ -120,12 +111,9 @@ export const columnMappings = {
       newposition: 'newPosition',
       iscategory: 'isCategory',
     } as const,
-  }
-
+  },
   // ... אפשר להוסיף טבלאות נוספות כאן
-}
-}
-
+};
 // פונקציה גנרית להמרת מפתחות
 export function mapKeys<T>(obj: any, map: Record<string, keyof T>): T {
   return Object.fromEntries(
