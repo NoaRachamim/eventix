@@ -3,7 +3,7 @@ import { getAllMenuActions, getMenuActionById } from '../services/menuActions.se
 import { AssignedMenuItem, MenuAction, MenuActionResponse, MenuActionsResponse, MenuItem, User } from '@eventix/shared/src';
 import { get } from 'http';
 import { getAllUsers } from '../services/users.service';
-import {  getAllEvents } from '../services/events.service';
+import {  getAllEvents, getEventById } from '../services/events.service';
 
 
 export const menuActionsController = {
@@ -39,17 +39,15 @@ export const menuActionsController = {
 
       const menuActions = await getAllMenuActions();//fetch all menu actions
       const users = await getAllUsers();//fetch all users
-      const events = await getAllEvents();//fetch all events
+      const event = await getEventById(eventId);//fetch all events
 
-      //chech if this event exist
-      const matchedEvent = events.data.find(event => event.id === eventId);
 
-      if (!matchedEvent) {
+      if (!event) {
         return res.status(404).json({ message: 'The event was not found' });
       }
 
       let assignedMenuItems: AssignedMenuItem[] = [];//result
-      const eventName=matchedEvent.title;//event's name
+      const eventName=event.title;//event's name
 
       //If no actions are found at all – returns an empty response without continuing processing.
       if (!menuActions || menuActions.length === 0) {
