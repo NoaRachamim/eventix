@@ -5,6 +5,7 @@ import EventCard from './EventCard';
 import EditEvent from './EditEvent';
 import eventsService from '../services/eventsService';
 import { useTranslation } from 'react-i18next';
+import { fetchAuthenticatedUser } from '../services/usersService';
 
 const EventDetails = () => {
   const { id } = useParams();
@@ -19,29 +20,21 @@ const EventDetails = () => {
   const [editedEvent, setEditedEvent] = useState<Partial<Event>>({});
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
 
-  // Load current user once
+  // Fetch the current user ID to check if the user is the organizer of the event
   useEffect(() => {
-    // const fetchCurrentUser = async () => {
-    //   try {
-    //     const res = await fetch('/auth/user', {
-    //       method: 'GET',
-    //       credentials: 'include',
-    //     });
-    //     const data = await res.json();
-    //     setCurrentUserId(data?.id);
-    //   } catch (err) {
-    //     console.error('Failed to fetch current user', err);
-    //   }
-    // };
-
-    // fetchCurrentUser();
-    setCurrentUserId("1ca62447-e5e3-4188-b18d-1a3373bd9100"); // Mock current user ID for testing
+    const loadUser = async () => {
+      try {
+        const user = await fetchAuthenticatedUser();
+        setCurrentUserId(user?.id);
+      } catch (err) {
+        console.error('Failed to fetch current user', err);
+      }
+    };
+    loadUser();
   }, []);
 
-  
   useEffect(() => {
     if (!id) return;
-
     const loadEventDetails = async () => {
       try {
         setLoading(true);
@@ -54,13 +47,12 @@ const EventDetails = () => {
         setLoading(false);
       }
     };
-
     loadEventDetails();
   }, [id]);
 
-  // const isOrganizer = selectedEvent?.createdBy === currentUserId;
-  const isOrganizer = true; // Mock organizer check for testing
+  const isOrganizer = selectedEvent?.createdBy === currentUserId;
 
+  // Handle input changes in the edit dialog
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
@@ -70,8 +62,8 @@ const EventDetails = () => {
       type === 'number'
         ? Number(value)
         : name === 'isLimited'
-        ? (e.target as HTMLInputElement).checked
-        : value;
+          ? (e.target as HTMLInputElement).checked
+          : value;
 
     setEditedEvent((prev) => ({
       ...prev,
@@ -79,6 +71,7 @@ const EventDetails = () => {
     }));
   };
 
+  // Handle saving changes in the edit dialog
   const handleSaveChanges = async () => {
     if (!id) return;
 
@@ -100,6 +93,8 @@ const EventDetails = () => {
     }
   };
 
+  // Handle creating a new event in the edit dialog
+  // This function is called when the user clicks "Create New Event" in the edit dialog
   const handleCreateNewEvent = async (eventData: Partial<Event>) => {
     try {
       const res = await fetch('http://localhost:3000/api/events', {

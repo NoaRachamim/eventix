@@ -1,8 +1,6 @@
 import { Event, MealType } from '@eventix/shared';
 import { useTranslation } from 'react-i18next';
 
-
-
 const mealTypes: MealType[] = ['meat', 'dairy', 'vegetarian', 'vegan', 'kosher', 'bbq', 'other'];
 
 interface EditEventProps {
@@ -29,12 +27,10 @@ const EditEvent = ({
 
   const handleCreateClick = () => {
     const combinedEvent = { ...originalEvent, ...editedEvent };
-
     if (!combinedEvent.title || !combinedEvent.datetime) {
-      alert('יש למלא כותרת ותאריך');
+      alert('Please fill in a title and date');
       return;
     }
-
     const newEventData: Partial<Event> = { ...combinedEvent };
     delete newEventData.id;
     onCreateNewEvent(newEventData);
