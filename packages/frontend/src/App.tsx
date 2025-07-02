@@ -10,6 +10,8 @@ import './App.css';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import i18n from './i18n/i18n';
+import { ToastContainer } from 'react-toastify';
+
 
 function App() {
   const { t }: { t: (key: string) => string } = useTranslation();
@@ -20,8 +22,6 @@ function App() {
   }, [i18n.language]);
 
   return (
-
-
     <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
       <Router>
         <header className="App-header">
@@ -49,17 +49,7 @@ function App() {
           <Route path="*" element={<div>404 Not Found</div>} />
         </Routes>
       </Router>
-
-      
-
-   
-
-        
-
       </div>
-    
-
-
   );
   
 };

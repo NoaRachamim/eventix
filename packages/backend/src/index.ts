@@ -32,7 +32,6 @@ app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
 app.use('/api/menu',authMiddleware, menuActionRoutes);
 app.use('/api/menu-actions', menuActionsRoutes);
-app.use('/api/users', usersRoutes);
 
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
@@ -48,6 +47,7 @@ app.use("/api/dietary-restrictions", dietaryRestrictionRoutes);
 console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
 
 // Routes
+app.use('/api/menu',authMiddleware, menuActionRoutes);
 app.use('/api/menu-actions', menuActionsRoutes);
 // Start server
 app.listen(PORT, () => {
