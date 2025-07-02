@@ -7,19 +7,19 @@
   "Login": {
     "email": "מייל"
   },
-  "EventCard":{
-    "id":"מזהה",
-    "role":"תפקיד",
-    "expected guests":"אורחים צפויים",
-    "where":"איפה",
-    "when":"מתי"
+  "EventCard": {
+    "id": "מזהה",
+    "role": "תפקיד",
+    "expected guests": "אורחים צפויים",
+    "where": "איפה",
+    "when": "מתי"
   },
-    "EventDetails":{
-    "loading details":"טוען נתונים",
-    "event details":"פרטי אירוע",
-    "back to events":"חזרה לאירועים"
+  "EventDetails": {
+    "loading details": "טוען נתונים",
+    "event details": "פרטי אירוע",
+    "back to events": "חזרה לאירועים"
   },
-    "EventList": {
+  "EventList": {
     "event details": "פרטי אירוע",
     "back to events": "חזרה לאירועים",
     "next": "הבא",
@@ -31,7 +31,7 @@
     "date": "תאריך",
     "title": "כותרת",
     "upcoming events": "אירועים קרובים",
-      "past events": "אירועים שעברו",
+    "past events": "אירועים שעברו",
     "error": "שגיאה",
     "card display": "תצוגת כרטיסים",
     "row display": "תצוגת שורות",
@@ -41,8 +41,7 @@
     "backend status": "מצב אחורי",
     "events": "אירועים",
     "add new event": "הוספת אירוע חדש"
-    }
-    ,
+  },
   "MenuDisplay": {
     "loading": "טוען תפריט...",
     "title": " תפריט",
@@ -54,7 +53,38 @@
     "notes": "הערות:",
     "unassign": "הסר שיוך",
     "assign_to_user": "שייך ",
-     "no_dishes_in_category": "אין מנות לקטגוריה זו."
-     ,"no_event_id": "לא סופק מזהה אירוע."
+    "no_dishes_in_category": "אין מנות לקטגוריה זו.",
+    "no_event_id": "לא סופק מזהה אירוע."
+  },
+  "EventPreview": {
+    "menu": "תפריט",
+    "singin": "התחבר",
+    "singup": "הרשם",
+    "seaMenu": "התפריט זמין לאחר התחברות"
+  },
+  "EventExpired": {
+    "error_title": "שגיאה",
+    "expired_message": "האירוע הזה בוטל או שכבר עבר.",
+    "apology_message": "מצטערים על אי הנוחות."
+  },
+  "EventSharedView": {
+    "dietary": "העדפות תזונה",
+    "participants": "מספר המשתתפים",
+    "copyLink": "העתק קישור",
+    "linkCopied": "הקישור הועתק"
+  },
+  "MealEventView": {
+    "titleMealInvitation": "עבור למסך ההצטרפות לארוחה",
+    "join_meal": "הצטרף לארוחה זו",
+    "decline_meal": "לא תודה",
+    "meal_menu": "תפריט הארוחה",
+    "participants_list": "רשימת משתתפים",
+    "dish_name": "שם המנה",
+    "dish_brought_by": "מי מביא",
+    "participant_name": "שם משתתף",
+    "participant_diet": "מגבלת תזונה",
+    "none": "—",
+    "error_prefix": "שגיאה",
+    "Unknown error": "נתקל בשגיאה"
   }
 }

@@ -14,9 +14,13 @@ import cookieParser from 'cookie-parser';
 import healthRoutes from './routes/health';
 import menuActionsRoutes from './routes/menuActions.router';
 import user_eventsRoutes from './routes/user_event.router';
+import shareLinkRoutes from './routes/share-link.routes';
 import usersRoutes from './routes/users.router';
 import { menuActionsController } from './controllers/menuActions.controller';
 const app = express();
+
+app.use(cookieParser());
+
 const PORT = process.env.PORT || 3000;
 const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
 // Middleware
@@ -47,8 +51,8 @@ app.use("/api/dietary-restrictions", dietaryRestrictionRoutes);
 console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
 
 // Routes
-app.use('/api/menu',authMiddleware, menuActionRoutes);
-app.use('/api/menu-actions', menuActionsRoutes);
+app.use('/api/share-link', shareLinkRoutes);
+
 // Start server
 app.listen(PORT, () => {
     console.log("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1");
