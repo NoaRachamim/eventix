@@ -6,6 +6,8 @@ import EventFullView from "./EventFullView";
 import EventExpired from "./EventExpired";
 import EventShareView from "./EventShareView";
 import {EventDetailsView} from '@eventix/shared'
+import MealEventView from './EventFullView'
+
 
 
 const EventShareRouter: React.FC = () => {
@@ -38,7 +40,7 @@ const EventShareRouter: React.FC = () => {
     <div>
       <EventShareView event={event} token={token}/>
       {isAuthenticated ? (
-        <EventFullView />
+        <MealEventView />
       ) : (
         <EventPreview />
       )}

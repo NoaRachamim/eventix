@@ -38,5 +38,20 @@
    "participants": "מספר המשתתפים",
    "copyLink": "העתק קישור",
    "linkCopied": "הקישור הועתק"
+ },
+ "MealEventView": {
+  "titleMealInvitation": "עבור למסך ההצטרפות לארוחה",
+  "join_meal": "הצטרף לארוחה זו",
+  "decline_meal": "לא תודה",
+  "meal_menu": "תפריט הארוחה",
+  "participants_list": "רשימת משתתפים",
+  "dish_name": "שם המנה",
+  "dish_brought_by": "מי מביא",
+  "participant_name": "שם משתתף",
+  "participant_diet": "מגבלת תזונה",
+  "none": "—",
+  "error_prefix": "שגיאה",
+  "Unknown error": "נתקל בשגיאה"
+
  }
 }

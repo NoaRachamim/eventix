@@ -28,8 +28,13 @@ function Login() {
       if (loginSuccessful) {
         toast.success("Login successful!");
         setTimeout(() => {
-        const redirectUrl = localStorage.getItem('eventSharedUrl') || '/events';
-        navigate(redirectUrl);}, 1000);
+          const s = localStorage.getItem('eventSharedUrl');
+          if (s != null) {
+            localStorage.removeItem('eventSharedUrl');
+            navigate(s);
+          } else {
+            navigate('/events');
+          }}, 1000);
       }
     } catch (error: any) {
       toast.error(error.message || "Something went wrong");
