@@ -69,7 +69,6 @@ export const columnMappings = {
       iscategory: 'isCategory',
     } as const,
   }
-
   // ... אפשר להוסיף טבלאות נוספות כאן
 };
 
@@ -79,3 +78,4 @@ export function mapKeys<T>(obj: any, map: Record<string, keyof T>): T {
     Object.entries(obj).map(([k, v]) => [map[k] || k, v])
   ) as T;
 }
+
