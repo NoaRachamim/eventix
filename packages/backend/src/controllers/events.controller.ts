@@ -25,6 +25,7 @@ export const eventsController = {
       res.status(500).json({ success: false, error: error.message });
     }
   },
+  
   //שלי
  joinEvent: async(req: Request, res: Response) =>{
   try {

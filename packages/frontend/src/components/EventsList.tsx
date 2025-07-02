@@ -4,13 +4,14 @@ import { fetchEvents } from '../services/eventsService';
 import { Event } from '@eventix/shared';
 import EventCard from './EventCard';
 import { checkHealth } from '../services/apiServices';
+import { useTranslation } from 'react-i18next';
 
 const EventsList = () => {
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [healthStatus, setHealthStatus] = useState<'healthy' | 'unhealthy'>('unhealthy');
-
+  const { t }: { t: (key: string) => string } = useTranslation();
   const navigate = useNavigate();
 
   const loadEvents = async () => {
@@ -26,18 +27,14 @@ const EventsList = () => {
     }
   };
 
-    const checkHealth = async () => {
-        try {
-            const health = await apiService.checkHealth();
-            setHealthStatus(health.success ? 'healthy' : 'unhealthy');
-        } catch (err) {
-            setHealthStatus('unhealthy');
-        }
-    };
-
-    const handleEventClick = (event: Event) => {
-        navigate(`/event/${event.id}`);
-    };
+  useEffect(() => {
+    loadEvents();
+    checkHealth().then((res) => {
+      setHealthStatus(res.success ? 'healthy' : 'unhealthy');
+    }).catch(() => {
+      setHealthStatus('unhealthy');
+    });
+  }, []);
 
   return (
     <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
@@ -85,31 +82,34 @@ const EventsList = () => {
         </div>
       )}
 
-            {loading ? (
-                <div style={{ textAlign: 'center', padding: '40px' }}>
-                    Loading events...
-                </div>
-            ) : events.length > 0 ? (
-                <div style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-                    gap: '16px'
-                }}>
-                    {events.map((event) => (
-                        <EventCard
-                            key={event.id}
-                            event={event}
-                            onClick={handleEventClick}
-                        />
-                    ))}
-                </div>
-            ) : (
-                <div style={{ textAlign: 'center', padding: '40px', color: '#666' }}>
-                    No events found
-                </div>
-            )}
-        </main>
-    );
-}
+      {loading ? (
+        <div style={{ textAlign: 'center', padding: '40px' }}>
+          Loading events...
+        </div>
+      ) : events.length > 0 ? (
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+          gap: '16px'
+        }}>
+          {events.map((event) => (
+            <EventCard
+              key={event.id}
+              event={event}
+              onClick={() => navigate(`/event/${event.id}`)}
+            />
+          ))}
+        </div>
+      ) : (
+        <div style={{ textAlign: 'center', padding: '40px', color: '#666' }}>
+          No events found
+        </div>
+      )}
+      <button onClick={() => navigate('/my')}>
+        {t('titleMealInvitation')}
+      </button>
+    </main>
+  );
+};
 
 export default EventsList;
