@@ -14,7 +14,6 @@ import { fetchAuthenticatedUser } from '../services/usersService';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Swal from 'sweetalert2';
-import FormTailwind from './Form';
 
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
@@ -32,7 +31,6 @@ function EventsList() {
   const [totalPages, setTotalPages] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState<number>(5); // ברירת מחדל 5
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
-   const [isModalOpen, setIsModalOpen] = useState(false); // מצב המודל
 
   const { t }: { t: (key: string) => string } = useTranslation();
   const navigate = useNavigate();
@@ -260,32 +258,8 @@ function EventsList() {
               borderRadius: '4px',
               cursor: 'pointer',
             }}
-            onClick={() => setIsModalOpen(true)} // פותח את המודל
+            onClick={() => alert("כאן תוסיפי לוגיקה לפתיחת טופס הוספת אירוע")}
           >
-             {isModalOpen && (
-  <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-70 z-50">
-    <div className="bg-white p-2 rounded-lg shadow-lg w-80">
-      <span className="absolute top-2 right-2 cursor-pointer" onClick={() => setIsModalOpen(false)}>&times;</span>
-      <FormTailwind onClose={() => setIsModalOpen(false)} /> {/* העבר את פונקציית הסגירה */}
-      
-      {/* הוספת כפתור ליציאה */}
-      <button
-        onClick={() => setIsModalOpen(false)}
-        style={{
-          marginTop: '20px',
-          padding: '8px 16px',
-          backgroundColor: '#28a745',
-          color: 'white',
-          border: 'none',
-          borderRadius: '4px',
-          cursor: 'pointer',
-        }}
-      >
-        חזרה לרשימת אירועים
-      </button>
-    </div>
-  </div>
-)}
             {t('EventList.add new event')}
           </button>
         </div>

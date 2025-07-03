@@ -1,24 +1,20 @@
+
 import React, { useState, ChangeEvent, FormEvent } from 'react';
-import { useTranslation } from 'react-i18next';
-import eventService from '../services/eventsService';
+import { useTranslation } from 'react-i18next'; // ייבוא של useTranslation
+
+
 
 type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 
-export interface Event {
-  id: string;
+interface FormData {
   title: string;
   description?: string;
   location: string;
-  datetime: Date;
+  datetime: string;
   language: 'en' | 'he';
-  mealType: MealType;
   expectedCount: number;
-  actualCount: number;
-  createdBy: string;
-  createdAt: Date;
-  updatedAt: Date;
-  islimited: boolean;
-  image?: string;
+  mealType: MealType;
+   hasRestriction: boolean ;
 }
 
 const getNowForInput = () => {
@@ -26,10 +22,12 @@ const getNowForInput = () => {
   now.setSeconds(0, 0);
   return now.toISOString().slice(0, 16);
 };
-
-const FormTailwind: React.FC<{ onClose: () => void }> = ({ onClose }) => {
-  const { t }: { t: (key: string) => string } = useTranslation();
-  const [formData, setFormData] = useState<Event>({
+interface FormTailwindProps {
+  onClose: () => void; 
+}
+const FormTailwind: React.FC<FormTailwindProps> = ({ onClose }) =>{
+const { t }: { t: (key: string) => string } = useTranslation();
+  const [formData, setFormData] = useState<FormData>({
     title: '',
     description: '',
     location: '',
@@ -37,17 +35,12 @@ const FormTailwind: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     language: 'en',
     expectedCount: 0,
     mealType: 'meat',
-    islimited: false,
-    image: ''
+    hasRestriction: false
   });
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    await eventService.createEvent(formData);
-    onClose(); // סגור את המודל לאחר ההגשה
-  };
-
-  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     const { name, value, type } = e.target;
     setFormData((prev) => ({
       ...prev,
@@ -55,30 +48,43 @@ const FormTailwind: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     }));
   };
 
-  const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    const reader = new FileReader();
+  const handleSubmit = async (e: FormEvent) => { 
+  e.preventDefault();
+  try {
+    const response = await fetch('/api/events', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData),
+    });
 
-    reader.onload = function (event) {
-      setFormData((prev) => ({
-        ...prev,
-        image: event.target?.result as string
-      }));
-    };
-
-    if (file) {
-      reader.readAsDataURL(file);
+    if (!response.ok) {
+      throw new Error('Network response was not ok');
     }
-  };
+console.log("formData", formData);
+
+    const data = await response.json();
+ console.log('Event created successfully:', data);
+  onClose(); 
+    return data;
+    
+  } catch (error) {
+    console.error('Error creating event:', error);
+  }
+ 
+};
+
 
   return (
-    <div className="flex justify-center items-center">
-      <form onSubmit={handleSubmit} className="w-full max-w-lg bg-white rounded-lg shadow-md p-6 mt-4 transition-shadow hover:shadow-xl">
-    <div className="bg-black">
-  <h3 className="text-xl font-bold text-center text-white p-4">create event</h3>
-</div>
+   
+      <form
+        onSubmit={handleSubmit}
+        className=" pt-0 pb-0 pl-0 pr-0 w-full max-w-md bg-white rounded-lg shadow-md p-4 mt-4 transition-shadow hover:shadow-xl max-h-[95vh] overflow-y-auto"
+      >
+        <h3 className="mb-4 text-xl font-bold text-center text-gray-800">new event</h3>
 
-        <div className="mb-4 ">
+        <div className="mb-2">
           <label htmlFor="title" className="block font-medium mb-1">{t('Create.title')}</label>
           <input
             type="text"
@@ -87,12 +93,22 @@ const FormTailwind: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             value={formData.title}
             onChange={handleChange}
             required
-            className="w-full h-[20px] p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
+            className="w-full p-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
             placeholder={t('Create.title')}
           />
         </div>
-
-        <div className="mb-4">
+        <div className="mb-2">
+          <label htmlFor="description" className="block font-medium mb-1">{t('Create.description')}</label>
+          <textarea
+            id="description"
+            name="description"
+            value={formData.description}
+            onChange={handleChange}
+            className="w-full min-h-[40px] p-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 resize-y text-sm"
+            placeholder={t('Create.description')}
+          />
+        </div>
+        <div className="mb-2">
           <label htmlFor="location" className="block font-medium mb-1">{t('Create.location')}</label>
           <input
             type="text"
@@ -101,24 +117,11 @@ const FormTailwind: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             value={formData.location}
             onChange={handleChange}
             required
-            className="w-full h-[20px] p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
+            className="w-full p-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
             placeholder={t('Create.location')}
           />
         </div>
-
-        <div className="mb-4">
-          <label htmlFor="description" className="block font-medium mb-1">{t('Create.description')}</label>
-          <textarea
-            id="description"
-            name="description"
-            value={formData.description}
-            onChange={handleChange}
-            className="w-full h-[30px] p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 resize-y text-sm"
-            placeholder={t('Create.description')}
-          />
-        </div>
-
-        <div className="mb-4">
+        <div className="mb-2">
           <label htmlFor="datetime" className="block font-medium mb-1">{t('Create.datetime')}</label>
           <input
             type="datetime-local"
@@ -127,11 +130,37 @@ const FormTailwind: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             value={formData.datetime}
             onChange={handleChange}
             required
-            className="w-full h-[20px] p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
+            className="w-full p-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
           />
         </div>
 
-        <div className="mb-4">
+        <div className="mb-3 flex items-center gap-2">
+          <label className="font-medium text-sm">{t('Create.language')}</label>
+          <button
+            type="button"
+            aria-pressed={formData.language === 'he'}
+            onClick={() =>
+              setFormData({
+                ...formData,
+                language: formData.language === 'en' ? 'he' : 'en',
+              })
+            }
+            className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none ${
+              formData.language === 'he' ? 'bg-blue-600' : 'bg-gray-300'
+            }`}
+          >
+            <span
+              className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
+                formData.language === 'he' ? 'translate-x-4' : 'translate-x-1'
+              }`}
+            />
+          </button>
+          <span className="font-bold text-sm">
+            {formData.language === 'he' ? 'עברית' : 'English'}
+          </span>
+        </div>
+
+        <div className="mb-2">
           <label htmlFor="expectedCount" className="block font-medium mb-1">{t('Create.expectedCount')}</label>
           <input
             type="number"
@@ -140,38 +169,50 @@ const FormTailwind: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             value={formData.expectedCount}
             onChange={handleChange}
             required
-            className="w-full h-[20px] p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
+            className="w-full p-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
             placeholder={t('Create.expectedCount')}
           />
         </div>
-
-       <div className="mb-4">
-  <label htmlFor="image" className="block font-medium mb-1">{t('Create.image')}</label>
-  <div className="relative">
+        <div className="mb-2">
+          <label htmlFor="mealType" className="block font-medium mb-1">{t('Create.mealType')}</label>
+          <select
+            id="mealType"
+            name="mealType"
+            value={formData.mealType}
+            onChange={handleChange}
+            className="w-full p-1 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"
+          >
+            <option value="meat">{t('Create.mealTypeOptions.meat')}</option>
+            <option value="dairy">{t('Create.mealTypeOptions.dairy')}</option>
+            <option value="vegetarian">{t('Create.mealTypeOptions.vegetarian')}</option>
+            <option value="vegan">{t('Create.mealTypeOptions.vegan')}</option>
+            <option value="kosher">{t('Create.mealTypeOptions.kosher')}</option>
+            <option value="bbq">{t('Create.mealTypeOptions.bbq')}</option>
+            <option value="other">{t('Create.mealTypeOptions.other')}</option>
+          </select>
+        </div>
+        <div className="mb-2">
+  <label className="flex items-center">
     <input
-      type="file"
-      id="image"
-      name="image"
-      accept="image/*"
-      onChange={handleImageChange}
-      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+      type="checkbox"
+      name="hasRestriction"
+      checked={formData.hasRestriction}
+      onChange={(e) => setFormData({ ...formData, hasRestriction: e.target.checked })}
+      className="mr-2"
     />
-    {formData.image && (
-      <div className="flex justify-center items-center w-full h-32 rounded-full cursor-pointer hover:border-blue-500 transition duration-300">
-        <img src={formData.image} alt="תצוגה מקדימה" className="w-20 h-20 object-cover rounded-full" />
-      </div>
-    )}
-   
-  </div>
+    {t('Create.hasRestriction')}
+  </label>
 </div>
-        <button type="submit" className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-2 rounded-lg shadow-lg transition-transform transform hover:scale-105">
+
+        <button
+          type="submit"
+          className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1 px-2 rounded transition-colors text-sm mt-3"
+        >
           {t('Create.submit')}
         </button>
       </form>
-    </div>
+    
   );
 };
 
 export default FormTailwind;
-
-
