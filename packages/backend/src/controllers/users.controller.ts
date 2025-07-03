@@ -1,26 +1,20 @@
 // import { Request, Response } from 'express';import { supabase } from '../services/database.service';
 const { validationResult } = require('express-validator');
-
-// 
-
-import { UserRole } from '@eventix/shared';
+import { UserRole ,UsersResponse, UserResponse} from '@eventix/shared/src/types';
 import { JwtPayload } from '@supabase/supabase-js';
 import bcrypt from 'bcryptjs';
 import { log } from 'console';
 import { Request, Response } from 'express';
 import { supabase } from '../services/database.service';
-import { getAuthenticatedUserInfo, getUserByEmail, setAuthCookies, unlinkGoogle } from '../services/users.service';
+import { getAuthenticatedUserInfo, getUserByEmail, setAuthCookies, unlinkGoogle, verifyGoogleToken } from '../services/users.service';
 
 import { OAuth2Client } from 'google-auth-library';
-// import { JwtPayload } from '../middlewares/authMiddleware';
-import { UserResponse, UsersResponse } from '@eventix/shared/src';
 import { getAllUsers, getUserById, linkGoogleAccount } from '../services/users.service';
-
 
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 if (!CLIENT_ID) {
-  console.error('❌ GOOGLE_CLIENT_ID is not defined in environment variables');
-  throw new Error('Missing Google Client ID');
+   console.error('❌ GOOGLE_CLIENT_ID is not defined in environment variables');
+   throw new Error('Missing Google Client ID');
 }
 const client = new OAuth2Client(CLIENT_ID);
 

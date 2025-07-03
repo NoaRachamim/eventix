@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { fetchEventDetails } from '../services/eventsService';
-import { Event } from '@eventix/shared/src/types';
+import eventsService from '../services/eventsService';
+import { Event } from '@eventix/shared';
 import EventCard from './EventCard';
+import { useTranslation } from 'react-i18next';
 
 const EventDetails = () => {
   const { id } = useParams();
@@ -11,14 +12,14 @@ const EventDetails = () => {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
+  const { t }: { t: (key: string) => string } = useTranslation();
   useEffect(() => {
     const loadEventDetails = async () => {
       if (!id) return;
       try {
         setLoading(true);
         setError(null);
-        const data = await fetchEventDetails(id);
+        const data = await eventsService.getEventById(id);
         setSelectedEvent(data);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'שגיאה בטעינת פרטי האירוע');
@@ -45,14 +46,15 @@ const EventDetails = () => {
             cursor: 'pointer'
           }}
         >
-          ← Back to Events
+          ← {t('EventDetails.back to events')}
         </button>
-        <h2>Event Details</h2>
-        {loading && <p>Loading details...</p>}
+        <h2>{t('EventDetails.event details')} </h2>
+        {loading && <p>{t('EventDetails.loading details')}...</p>}
         {error && <p style={{ color: 'red' }}>{error}</p>}
         {selectedEvent && <EventCard event={selectedEvent} />}
       </div>
     </main>
+
   );
 };
 
