@@ -217,5 +217,5 @@ export const menuActionsController = {
     } catch (error: any) {
       res.status(500).json({ success: false, error: error.message });
     }
-  } 
+  }
 };

@@ -48,11 +48,13 @@ app.use('/api/users', usersRoutes);
 console.log(":jigsaw: Users route loaded"); // ← אחרי app.use('/api/users', ...)
 app.use("/api/dietary-restrictions", dietaryRestrictionRoutes);
 console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
+<<<<<<< HEAD
 app.use('/api/share-link', shareLinkRoutes);
-
+=======
 
 // Routes
 app.use('/api/menu',authMiddleware, menuActionRoutes);
+>>>>>>> 99738c942eced260a4fa49d58f897a29a73ae444
 app.use('/api/menu-actions', menuActionsRoutes);
 
 // Start server
