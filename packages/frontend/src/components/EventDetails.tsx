@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Event } from '@eventix/shared';
 import EventCard from './EventCard';
 import EditEvent from './EditEvent';
@@ -9,6 +9,11 @@ import { fetchAuthenticatedUser } from '../services/usersService';
 import ShowMenu from './ShowMenu';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { Square2StackIcon } from '@heroicons/react/24/outline';
+
+interface EventDetailsProps {
+  token: string;
+}
 
 const EventDetails = () => {
   const { id } = useParams();
@@ -121,7 +126,21 @@ const EventDetails = () => {
       toast.error(t('EventDetails.duplicate error'), { position: 'top-center', autoClose: 2500 });
     }
   };
+      const location = useLocation();
+  const fullUrl = window.location.origin + location.pathname + location.search;
+const [copied, setCopied] = useState(false);
+  const handleShare = async () => {
 
+  try {
+    await navigator.clipboard.writeText(fullUrl);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000); // מחזיר את המצב לאחר 2 שניות
+  } catch (err) {
+    console.error("שגיאה בהעתקה", err);
+  }
+};
+
+ 
   return (
     <main className="max-w-5xl mx-auto p-6">
       <div>
@@ -135,7 +154,15 @@ const EventDetails = () => {
         {loading && <p>{t('EventDetails.loading details')}...</p>}
         {error && <p style={{ color: 'red' }}>{error}</p>}
         {selectedEvent && <EventCard event={selectedEvent} />}
-        <ShowMenu eventId={id!=undefined?id:"123"}/>
+        <ShowMenu eventId={id != undefined ? id : "123"} />
+
+
+        <div className="bg-gray-100 px-3 py-2 rounded-lg flex items-center justify-between">
+          <span className="text-sm text-gray-700 break-all">{fullUrl}</span>
+          <button onClick={handleShare} title="העתק קישור">
+            <Square2StackIcon className="h-5 w-5 text-gray-600 hover:text-gray-800 transition" />
+          </button>
+        </div>
 
         {isOrganizer && (
           <button
