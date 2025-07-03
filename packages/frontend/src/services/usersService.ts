@@ -1,5 +1,5 @@
 import { User } from '@eventix/shared';
-import { getRequest, postRequest,putRequest } from './apiServices';
+import { getRequest, postRequest,putRequest ,deleteRequest} from './apiServices';
 
 interface UserResponse {
   success: boolean;
@@ -99,4 +99,23 @@ export const linkGoogleAccount = async (token: string): Promise<{ googleId: stri
 
 export const unlinkGoogleAccount = async (): Promise<{ success: boolean; message: string }> => {
   return await postRequest<{ success: boolean; message: string }>('users/unlink-google', {});
+};
+export const deleteAccount = async (id: string): Promise<boolean> => {
+  try {
+    const response = await deleteRequest<UserResponse>(`/users/account/${id}`);
+    
+    if (response.success) {
+      return true;
+    } else {
+      throw new Error(response.error || 'Delete failed');
+    }
+  } catch (error: any) {
+    console.error("Delete account error:", error);
+
+    if (error.response && error.response.data && error.response.data.error) {
+      throw new Error(error.response.data.error);
+    }
+
+    throw new Error('Something went wrong');
+  }
 };

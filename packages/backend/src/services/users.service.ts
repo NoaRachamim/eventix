@@ -390,3 +390,14 @@ export const unlinkGoogle = async (userId: string) => {
     }
     return data;
  };
+ export async function deleteUserById(id: string): Promise<void> {
+  const { error } = await supabase
+    .from('users')
+    .delete()
+    .match({ id: id }); // מחק את הרשומה עם ה-ID המתאים
+
+  if (error) {
+    throw new Error(error.message);
+  }
+};
+ 

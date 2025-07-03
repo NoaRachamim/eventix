@@ -8,7 +8,7 @@ import { FiLogOut } from 'react-icons/fi';
 import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { fetchAuthenticatedUser, unlinkGoogleAccount } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
+import { deleteAccount, fetchAuthenticatedUser, unlinkGoogleAccount } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
 import LinkGoogleAccount from "./LinkGoogleAccount";
 // import { getMyProfile } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
 import { updateUser } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
@@ -229,45 +229,55 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
       reader.readAsDataURL(file);
     }
   };
-const handledeleteAccount = async () => {
+  const handleDeleteAccount = async () => {
+    try {
+      const user = await fetchAuthenticatedUser();
+      const id = user.id;
+      /////////////עשיתי את זה כדי שבהמשך אני אשלח אליו אימייל עם הודעה על מחיקת החשבון
+      const email = user.email;
+      const result = await deleteAccount(id); // כאן מתבצעת קריאת הפונקציה deleteAccount
+      console.log("User deleted successfully:", result); // עדכון ההודעה
+      if (result) {
+        toast.success("!Account deleted successfully"); // עדכון הודעת הצלחה
+      }
+    } catch (error) {
+      console.error('Error deleting account: ', error); // עדכון השגיאה
+      toast.error("Something went wrong. Please try again.");
+    }
+  };
 
-const user = await fetchAuthenticatedUser();
-const id = user.id;
-
-}
   const handleSaveAll = async () => {
     if (!validateName(name)) {
-        setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
+      setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
     }
     if (!validateEmail(email)) {
-        setEmailError("אימייל לא תקין");
+      setEmailError("אימייל לא תקין");
     }
-    let temp= language;
-    if(language=="עברית"){
-       temp="he" 
+    let temp = language;
+    if (language == "עברית") {
+      temp = "he"
     }
-    if(language=="English"){
-      temp="en"
+    if (language == "English") {
+      temp = "en"
     }
     if (validateName(name) && validateEmail(email)) {
-        try {
-            // המרה למערך מתאים עבור dietaryRestrictions
-            const dietaryRestrictionsIds = dietaryRestrictions.map((restriction) => restriction.toString());
+      try {
+        // המרה למערך מתאים עבור dietaryRestrictions
+        const dietaryRestrictionsIds = dietaryRestrictions.map((restriction) => restriction.toString());
 
-            const user = await fetchAuthenticatedUser();
-            const id = user.id; // Assuming user has an id field
-
-            const result = await updateUser(id, name, email, temp, dietaryRestrictionsIds);
-            console.log("User updated successfully:", result);
-            if (result) {
-                toast.success("All changes saved successfully!");
-            }
-        } catch (error) {
-            console.error('Error updating user: ', error);
-            toast.error("Something went wrong. Please try again.");
+        const user = await fetchAuthenticatedUser();
+        const id = user.id; // Assuming user has an id field
+        const result = await updateUser(id, name, email, temp, dietaryRestrictionsIds);
+        console.log("User updated successfully:", result);
+        if (result) {
+          toast.success("!All changes saved successfully");
         }
+      } catch (error) {
+        console.error('Error updating user: ', error);
+        toast.error("Something went wrong. Please try again.");
+      }
     }
-};
+  };
   const validateEmail = (email: string): boolean => {
     return /\S+@\S+\.\S+/.test(email);
   };
@@ -391,7 +401,7 @@ const id = user.id;
         <br />
         <div className="flex justify-center items-center text-center gap-4">
           <button
-            onClick={handledeleteAccount}
+            onClick={handleDeleteAccount}
             className="flex items-center justify-center gap-2 px-4 py-2 bg-red-600 text-white hover:bg-red-700 transition rounded-xl"
           >
             Delete Account
