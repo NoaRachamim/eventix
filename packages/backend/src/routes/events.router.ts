@@ -6,6 +6,7 @@ const router = Router();
 
 router.get('/', eventsController.getAllEvents);
 router.get('/:id', eventsController.getEventById);
+router.get('/:eventId/attendees', eventsController.getEventAttendees);
 router.get("/dashboard", authMiddleware, (req, res) => {
   res.json({ message: `Hello ${req.params?.email}` });
 });

@@ -8,7 +8,6 @@ import { fetchAssignedMenuItems } from '../services/menuActionService';
 const MenuDisplay: React.FC = () => {
   const { t }: any = useTranslation();
   const {eventId} = useParams<{ eventId: string }>();
-
   const [assignedMenuItems, setAssignedMenuItems] = useState<AssignedMenuItem[] | null>(null);
   const [eventName, setEventName] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);

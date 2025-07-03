@@ -62,6 +62,9 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick }) => {
       <p style={{ margin: '4px 0', color: '#666' }}>
         <strong>Expected Guests:</strong> {event.expectedCount}
       </p>
+      <p style={{ margin: '4px 0', color: '#666' }}>
+        <strong>Is Limited:</strong> {event.isLimited}
+      </p>
       <p style={{ margin: '4px 0', fontSize: '12px', color: '#999' }}>
         ID: {event.id}
       </p>

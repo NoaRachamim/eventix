@@ -32,6 +32,7 @@ export interface Event {
     createdBy: string;
     createdAt: Date;
     updatedAt: Date;
+    isLimited?:boolean;
 }
 export type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 export interface UserEvent {
@@ -141,5 +142,17 @@ export interface UsersResponse extends BaseResponse {
 }
 export interface UserResponse extends BaseResponse {
     data: User;
+}
+
+// מייצג משתתף בארוע עם העדפת התזונה שלו
+export interface Attendee {
+  name: string;
+  dietaryRestrictions?: string[];
+}
+// תגובה מהשרת שמכיל דטה של כל המשתתפים בארוע עם העדפות התזונה שלהם
+export interface AttendeesResponse {
+  success: boolean;
+  data: Attendee[];
+  error?: string;
 }
 //# sourceMappingURL=types.d.ts.map

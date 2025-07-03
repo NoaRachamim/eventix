@@ -12,6 +12,7 @@ import i18n from './i18n/i18n';
 import { ToastContainer } from 'react-toastify';
 
 import SignupForm from './components/Signup/SignupForm';
+import MenuDisplay from './components/MenuDisplay';
 
 
 function App() {
@@ -43,6 +44,7 @@ function App() {
           <Route path="/register" element={<SignupForm />} />
           <Route path="/login_page" element={<LoginPage />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/menu/:eventId" element={<MenuDisplay />} />
           
           {/* Add more routes as needed */}
           <Route path="*" element={<div>404 Not Found</div>} />
