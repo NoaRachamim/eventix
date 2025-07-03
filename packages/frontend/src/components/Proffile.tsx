@@ -16,11 +16,11 @@ import { RefreshCw } from "lucide-react";
 import { fetchDietaryRestrictions } from "../services/apiServices"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
 //  import { getMyProfile } from "../services/usersService"; 
 
-import { fetchAuthenticatedUser, unlinkGoogleAccount } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
-import LinkGoogleAccount from "./LinkGoogleAccount";
 // import { getMyProfile } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
-import { updateUser } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
 import { set } from "react-hook-form";
+import { fetchAuthenticatedUser, unlinkGoogleAccount } from "../services/usersService";
+import LinkGoogleAccount from "./LinkGoogleAccount";
+import { updateUser } from "../services/usersService";
 const GoogleIcon = FcGoogle as unknown as React.FC;
 const LockIcon = FaLock as unknown as React.FC;
 const TrashIcon = FaTrash as unknown as React.FC;
@@ -202,6 +202,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     }
     return str;
   }
+  const [password, setpassword] = useState<string | null>(null);
 
   useEffect(() => {
     async function loadUser() {
@@ -227,7 +228,8 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         setAllDietaryOptions(namesOnly);
 
         setGoogleId(userData.googleId || null);
-        setUserId(userData.id || null);
+        setpassword(userData.passwordHash || null);
+        console.log("~~~~~~~~~~~~~~~~~~~~"+password);
 
       } catch (error) {
         toast.error("שגיאה בטעינת פרופיל");
@@ -412,30 +414,34 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
             { value: "en", label: "English" },
           ]}
         />
-
-        <button
-          className="w-full sm:w-auto flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto"
-          onClick={() => navigate("/change-password")}
-        >
-          <LockIcon />
-          Change Password
-        </button>
+        {
+          password && password?.trim() !== "" && (
+          <button
+            className="w-full sm:w-auto flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto"
+            onClick={() => navigate("/change-password")}>
+            <LockIcon />
+            Change Password
+          </button>
+          )
+        }
 
 
         <br />
 
         <div>
-          {googleId === null ? (
-            <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID!}>
-              <div className="App">
-                <LinkGoogleAccount onLinked={(googleId: string) => setGoogleId(googleId)} />
-              </div>
-            </GoogleOAuthProvider>
-          ) : (
-            <button onClick={handleUnlinkGoogle}>
-              ❌ נתק חשבון גוגל
-            </button>
-          )}
+          {
+            googleId === null ? (
+              <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID!}>
+                <div className="App">
+                  <LinkGoogleAccount onLinked={(googleId: string) => setGoogleId(googleId)} />
+                </div>
+              </GoogleOAuthProvider>
+            ) : password && password?.trim() !== "" ? (
+              <button onClick={handleUnlinkGoogle}>
+                ❌ נתק חשבון גוגל
+              </button>
+            ) : null
+          }
         </div>
 
         <br />

@@ -112,6 +112,7 @@ export const columnMappings = {
       iscategory: 'isCategory',
     } as const,
   },
+
   // ... אפשר להוסיף טבלאות נוספות כאן
 };
 // פונקציה גנרית להמרת מפתחות

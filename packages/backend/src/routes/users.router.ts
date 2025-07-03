@@ -4,13 +4,18 @@ import { authMiddleware } from '../middlewares/authMiddleware';
 import { upload } from '../middlewares/upload.middleware';
 import { clearAuthCookies } from '../services/users.service';
 import { usersController } from '../controllers/users.controllers';
-const router = Router();
+
+
+
+const router: Router = Router();
 router.put('/update/:id', usersController.updateUser);
 router.get('/auth/user', authMiddleware, usersController.getAuthenticatedUser);
+router.get('/users/auth/user', authMiddleware, usersController.getAuthenticatedUser);
 router.post('/verifyGoogleToken', usersController.verifyGoogleToken);
 router.get('/:email', usersController.getUserByEmail);
 router.post('/:userId/uploadImage', upload.single('image'), usersController.uploadImage);
 
+router.get('/user', authMiddleware, usersController.getAuthenticatedUser);
 
 router.post('/login', usersController.login); // Assuming you have a loginUser method in your controller
 // router.post('/upload-image', authMiddleware, upload.single('profileImage'), usersController.uploadProfileImage);
