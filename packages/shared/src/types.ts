@@ -25,7 +25,7 @@ export interface Event {
     language: 'en' | 'he';
     mealType: MealType;
     expectedCount: number;
-    actualCount: number;
+    // actualCount: number;
     createdBy: string;
     createdAt: Date;
     updatedAt: Date;
