@@ -215,16 +215,19 @@ export async function updateDish(dish:MenuAction) {
 //רק מנהל
 export async function removeDish(dish: MenuAction) {
     try {
+      console.log("i am inside the function");
       const eventId = dish.eventId;
 
         // שליפת האירוע מהטבלה
       const { data: events, error: eventError } = await supabase.from('events').select('*').eq('id', eventId);
-
+      console.log("the eventid =",eventId);
       if (eventError) {
+        console.log("❌ eventError:", eventError.message);
         return{status:404, body:{success:false,error:(`שגיאה בשליפת האירוע: ${eventError.message}`)}};
       }
 
       if (!events || events.length === 0) {
+        console.log("❌ No event found with id:", eventId);
         return{status:404, body:{success:false,error:(`אירוע לא נמצא`)}};
       }
 
@@ -232,6 +235,7 @@ export async function removeDish(dish: MenuAction) {
 
         // בדיקת הרשאה לפי מי שיצר את הארוע
       if (dish.userId !== event.created_by) {
+        console.log("❌ No permission - userId:", dish.userId, "created_by:", event.created_by);
         return{status:404, body:{success:false,error:(`איך רשאי לבצע פעולה זו`)}};
       }
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { checkPermission,UseHandleMenuActionFunction } from "../services/apiServices";
+import { MenuActionType } from "@eventix/shared";
 import Cookies from "js-cookie";
 
 const FronRemovebutton = ({
@@ -13,6 +14,8 @@ const FronRemovebutton = ({
 }) => {
     const [canEditOrRemove, setCanEditOrRemove] = useState<boolean | null>(null);
     const userId = Cookies.get('userId') || '1ca62447-e5e3-4188-b18d-1a3373bd9100';
+    const myAction: MenuActionType = 'remove_dish';
+    const today: Date = new Date();
 
     useEffect(() => {
         const check = async () => {
@@ -24,7 +27,25 @@ const FronRemovebutton = ({
 
     const RemoveDish = async () => {
         try {
-           const result= await UseHandleMenuActionFunction(dish,userId);
+            const Removedish={
+                id:dish.id,
+                eventId: eventId,
+                userId,
+                actionType: myAction,
+                actionData: {
+                    itemId: dish.itemId,
+                    name: dish.name,
+                    notes: dish.notes,
+                    tags: dish.tags,
+                    assignedTo: userId,
+                    categoryId: dish.categoryId,
+                    position: dish.position,
+                    newPosition: dish.newPosition,
+                    isCategory: false,
+                },
+                timestamp: today
+           };
+           const result= await UseHandleMenuActionFunction(Removedish,userId);
            if(result)
             alert("המנה נמחקה בהצלחה");
             onClose?.();

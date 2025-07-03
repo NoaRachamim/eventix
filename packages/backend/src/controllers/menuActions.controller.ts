@@ -10,6 +10,7 @@ import {
   addDish, updateDish, removeDish,
   assignDish, unassignDish,moveItem
 } from "../services/menuActions.service";
+import { log } from 'console';
 
 
 interface AuthenticatedRequest extends Request {
@@ -52,11 +53,10 @@ export const postMenuAction = async (req: AuthenticatedRequest, res: Response) =
 export async function handleMenuAction(req: AuthenticatedRequest, res: Response) {
   const { menuAction } = req.body;
 
-  console.log('התקבלה פעולה:', menuAction);
-
   if (!menuAction) {
     return res.status(400).send("אירוע לא סופק.");
   }
+  console.log("my action:",menuAction);
   try {
     let result;
     switch (menuAction.actionType) {
@@ -91,7 +91,9 @@ export async function handleMenuAction(req: AuthenticatedRequest, res: Response)
         return res.status(result.status).send(result.body);
 
       case 'remove_dish':
+        console.log("in the remove function");
         result=await removeDish(menuAction);
+        console.log("after remove function");
         if(!result)
           return res.status(500).send("שגיאה פנימית בעת הסרת המנה");
         return res.status(result.status).send(result.body);
@@ -339,7 +341,6 @@ export const menuActionsController = {
   getAccessToEditOrRemove: async (req: Request, res: Response) => {
     try {
       console.log("in the server");
-      console.log("PARAMS:", req.params);
       const { eventId ,userId} = req.params;
       if ( !eventId || !userId) {
         return res.status(400).json({ success: false, error: "Missing parameters" });

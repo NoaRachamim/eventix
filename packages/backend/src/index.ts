@@ -8,7 +8,6 @@ import authRoutes from './routes/auth.router';
 import dietaryRestrictionRoutes from './routes/dietaryRestriction.routes';
 import emailRoutes from './routes/email.router';
 import eventsRoutes from './routes/events.router';
-import menuActionRoutes from './routes/menuActions.router';
 import { authMiddleware } from './middlewares/authMiddleware';
 import cookieParser from 'cookie-parser';
 import healthRoutes from './routes/health';
@@ -36,7 +35,7 @@ app.use(cookieParser());
 // Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
-app.use('/api/menu',authMiddleware, menuActionRoutes);
+app.use('/api/menu',authMiddleware, menuActionsRoutes);
 app.use('/api/menu-actions', menuActionsRoutes);
 
 app.use('/api/user_events', user_eventsRoutes);
