@@ -9,8 +9,6 @@ import authRoutes from './routes/auth.router';
 import dietaryRestrictionRoutes from './routes/dietaryRestriction.routes';
 import emailRoutes from './routes/email.router';
 import eventsRoutes from './routes/events.router';
-import menuActionRoutes from './routes/menuActions.router';
-import { authMiddleware } from './middlewares/authMiddleware';
 import healthRoutes from './routes/health';
 import menuActionsRoutes from './routes/menuActions.router';
 import user_eventsRoutes from './routes/user_event.router';
@@ -35,7 +33,6 @@ app.use(cookieParser());
 // Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
-
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
 app.use('/api/auth', authRoutes);
@@ -48,13 +45,7 @@ app.use('/api/users', usersRoutes);
 console.log(":jigsaw: Users route loaded"); // ← אחרי app.use('/api/users', ...)
 app.use("/api/dietary-restrictions", dietaryRestrictionRoutes);
 console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
-<<<<<<< HEAD
 app.use('/api/share-link', shareLinkRoutes);
-=======
-
-// Routes
-app.use('/api/menu',authMiddleware, menuActionRoutes);
->>>>>>> 99738c942eced260a4fa49d58f897a29a73ae444
 app.use('/api/menu-actions', menuActionsRoutes);
 
 // Start server
