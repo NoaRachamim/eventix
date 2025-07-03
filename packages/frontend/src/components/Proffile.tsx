@@ -229,7 +229,6 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
 
         setGoogleId(userData.googleId || null);
         setpassword(userData.passwordHash || null);
-        console.log("~~~~~~~~~~~~~~~~~~~~"+password);
 
       } catch (error) {
         toast.error("שגיאה בטעינת פרופיל");

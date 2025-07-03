@@ -1315,7 +1315,7 @@
   resolved "https://registry.npmjs.org/@eslint/js/-/js-8.57.1.tgz"
   integrity sha512-d9zaMRSTIKDLhctzH12MtXvJKSSUhaHcjV+2Z+GK+EEY7XKpP5yR4x+N3TAcHTcu963nIr+TMcCb4DBCYX1z6Q==
 
-"@eventix/backend@file:C:\\avital\\ProjectDiverstech\\packages\\backend":
+"@eventix/backend@file:C:\\בית\\אילה\\practicum\\eventix\\packages\\backend":
   version "1.0.0"
   resolved "file:packages/backend"
   dependencies:
@@ -1334,7 +1334,7 @@
     jwt-decode "^4.0.0"
     nodemailer "^7.0.4"
 
-"@eventix/shared@^1.0.0", "@eventix/shared@file:C:\\avital\\ProjectDiverstech\\packages\\shared":
+"@eventix/shared@^1.0.0", "@eventix/shared@file:C:\\בית\\אילה\\practicum\\eventix\\packages\\shared":
   version "1.0.0"
   resolved "file:packages/shared"
 
@@ -2417,6 +2417,13 @@
   integrity sha512-jGjmu/ZqS7FjSH6owMcD5qpq19+1RS9DeVRqfl1FeBMxTDQAGwlMWOcs52NDoXaNKyG3d1cYQFMs9rCrb88o9Q==
   dependencies:
     "@types/history" "^4.7.11"
+    "@types/react" "*"
+
+"@types/react-tooltip@^3.11.0":
+  version "3.11.0"
+  resolved "https://registry.npmjs.org/@types/react-tooltip/-/react-tooltip-3.11.0.tgz"
+  integrity sha512-TkXMgkZ5aAKkFE9Wvt8OlOiPtF9ufgBOL9xWlRSzLBaoL12qSOBiyMcU4/8TyED1fuWkm5VTVarScwOPLSArYw==
+  dependencies:
     "@types/react" "*"
 
 "@types/react-transition-group@^4.4.12":
@@ -5491,7 +5498,7 @@ fresh@0.5.2:
   resolved "https://registry.npmjs.org/fresh/-/fresh-0.5.2.tgz"
   integrity sha512-zJ2mQYM18rEFOudeV4GShTGIQ7RbzA7ozbU9I/XBpm7kqgMywgmylMwXHxZJmkVoYkna9d2pVXVXPdYTP9ej8Q==
 
-"frontend@file:C:\\avital\\ProjectDiverstech\\packages\\frontend":
+"frontend@file:C:\\בית\\אילה\\practicum\\eventix\\packages\\frontend":
   version "0.1.0"
   resolved "file:packages/frontend"
   dependencies:
