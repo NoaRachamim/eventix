@@ -126,21 +126,21 @@ const EventDetails = () => {
       toast.error(t('EventDetails.duplicate error'), { position: 'top-center', autoClose: 2500 });
     }
   };
-      const location = useLocation();
+  const location = useLocation();
   const fullUrl = window.location.origin + location.pathname + location.search;
-const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState(false);
   const handleShare = async () => {
 
-  try {
-    await navigator.clipboard.writeText(fullUrl);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000); // מחזיר את המצב לאחר 2 שניות
-  } catch (err) {
-    console.error("שגיאה בהעתקה", err);
-  }
-};
+    try {
+      await navigator.clipboard.writeText(fullUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000); // מחזיר את המצב לאחר 2 שניות
+    } catch (err) {
+      console.error("שגיאה בהעתקה", err);
+    }
+  };
 
- 
+
   return (
     <main className="max-w-5xl mx-auto p-6">
       <div>
@@ -156,13 +156,19 @@ const [copied, setCopied] = useState(false);
         {selectedEvent && <EventCard event={selectedEvent} />}
         <ShowMenu eventId={id != undefined ? id : "123"} />
 
-
+<div className="max-w-md mx-auto bg-white shadow-lg rounded-2xl p-6 border border-gray-200">
         <div className="bg-gray-100 px-3 py-2 rounded-lg flex items-center justify-between">
           <span className="text-sm text-gray-700 break-all">{fullUrl}</span>
           <button onClick={handleShare} title="העתק קישור">
             <Square2StackIcon className="h-5 w-5 text-gray-600 hover:text-gray-800 transition" />
           </button>
         </div>
+</div>
+        {copied && (
+          <div className="fixed bottom-4 right-4 bg-white text-600 text-sm px-4 py-2 rounded shadow-lg z-50">
+            הקישור הועתק
+          </div>
+        )}
 
         {isOrganizer && (
           <button
