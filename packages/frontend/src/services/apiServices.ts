@@ -71,9 +71,11 @@ const BASE_URL = 'http://localhost:3001/api/';
 // Create a pre-configured Axios instance for API communication
 export const apiService :AxiosInstance = axios.create({
   baseURL: BASE_URL,
+  withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
   },
+   
 });
 
 // בקשת טוקן מה־cookie והוספה לכותרת

@@ -34,7 +34,6 @@ const EventDetails = () => {
       }
     };
     loadUser();
-    setCurrentUserId("1ca62447-e5e3-4188-b18d-1a3373bd9100");
   }, []);
 
   useEffect(() => {
@@ -55,7 +54,7 @@ const EventDetails = () => {
   }, [id]);
 
   const isOrganizer = selectedEvent?.createdBy === currentUserId;
-  // const isOrganizer = true;
+  console.log('createdBy:', selectedEvent?.createdBy, 'currentUserId:', currentUserId);
 
   // Handle input changes in the edit dialog
   const handleInputChange = (

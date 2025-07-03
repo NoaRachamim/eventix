@@ -57,7 +57,6 @@
     "confirm delete": "האם אתה בטוח שברצונך למחוק אירוע זה?",
     "delete success": "האירוע נמחק בהצלחה",
     "delete error": "שגיאה במחיקת האירוע"
-
   },
   "EditEvent": {
     "edit event": "ערוך אירוע",
@@ -98,5 +97,36 @@
     "assign_to_user": "שייך ",
     "no_dishes_in_category": "אין מנות לקטגוריה זו.",
     "no_event_id": "לא סופק מזהה אירוע."
+  },
+  "EventPreview": {
+    "menu": "תפריט",
+    "singin": "התחבר",
+    "singup": "הרשם",
+    "seaMenu": "התפריט זמין לאחר התחברות"
+  },
+  "EventExpired": {
+    "error_title": "שגיאה",
+    "expired_message": "האירוע הזה בוטל או שכבר עבר.",
+    "apology_message": "מצטערים על אי הנוחות."
+  },
+  "EventSharedView": {
+    "dietary": "העדפות תזונה",
+    "participants": "מספר המשתתפים",
+    "copyLink": "העתק קישור",
+    "linkCopied": "הקישור הועתק"
+  },
+  "MealEventView": {
+    "titleMealInvitation": "עבור למסך ההצטרפות לארוחה",
+    "join_meal": "הצטרף לארוחה זו",
+    "decline_meal": "לא תודה",
+    "meal_menu": "תפריט הארוחה",
+    "participants_list": "רשימת משתתפים",
+    "dish_name": "שם המנה",
+    "dish_brought_by": "מי מביא",
+    "participant_name": "שם משתתף",
+    "participant_diet": "מגבלת תזונה",
+    "none": "—",
+    "error_prefix": "שגיאה",
+    "Unknown error": "נתקל בשגיאה"
   }
 }

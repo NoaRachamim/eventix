@@ -117,23 +117,6 @@ function EventsList() {
     }
   };
 
-  //   // Load current user once
-  //   useEffect(() => {
-  //     const fetchCurrentUser = async () => {
-  //       try {
-  //         const res = await fetch('/auth/user', {
-  //           method: 'GET',
-  //           credentials: 'include',
-  //         });
-  //         const data = await res.json();
-  //         setCurrentUserId(data?.id);
-  //       } catch (err) {
-  //         console.error('Failed to fetch current user', err);
-  //       }
-  //     };
-  //     fetchCurrentUser();
-  //     // setCurrentUserId("1ca62447-e5e3-4188-b18d-1a3373bd9100"); // Mock current user ID for testing
-  //   }, []);
   //כדי לדעת מי מחובר... דרך ה API
   useEffect(() => {
     const loadUser = async () => {
@@ -146,9 +129,11 @@ function EventsList() {
     };
     loadUser();
   }, []);
+
   const clearSelection = () => {
     setSelectedEvent(null);
   };
+
   return (
     <div>
       <header style={{
@@ -329,17 +314,19 @@ function EventsList() {
                   {Upcomingevents.map((event) => (
                     <tr key={event.id}>
                       <td style={{ padding: '10px', border: '1px solid #ddd', textAlign: 'center' }}>
-                        <button
-                          style={{
-                            padding: '4px 8px',
-                            backgroundColor: loading ? '#ccc' : 'red',
-                            color: 'white',
-                            border: 'none',
+                        {event.createdBy === currentUserId && (
+                          <button
+                            style={{
+                              padding: '4px 8px',
+                              backgroundColor: loading ? '#ccc' : 'red',
+                              color: 'white',
+                              border: 'none',
                             borderRadius: '4px',
                             cursor: loading ? 'not-allowed' : 'pointer'
                           }}
                           onClick={() => handleDelete(event.id)}
                         >{t('EventList.delete')}</button>
+                        )}
                       </td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.title}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{new Date(event.datetime).toLocaleString()}</td>
@@ -410,17 +397,19 @@ function EventsList() {
                   {PastEvents.map((event) => (
                     <tr key={event.id}>
                       <td style={{ padding: '10px', border: '1px solid #ddd', textAlign: 'center' }}>
-                        <button
-                          style={{
-                            padding: '4px 8px',
-                            backgroundColor: loading ? '#ccc' : 'red',
-                            color: 'white',
-                            border: 'none',
+                        {event.createdBy === currentUserId && (
+                          <button
+                            style={{
+                              padding: '4px 8px',
+                              backgroundColor: loading ? '#ccc' : 'red',
+                              color: 'white',
+                              border: 'none',
                             borderRadius: '4px',
                             cursor: loading ? 'not-allowed' : 'pointer'
                           }}
                           onClick={() => handleDelete(event.id)}
                         >{t('EventList.delete')}</button>
+                        )}
                       </td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.title}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{new Date(event.datetime).toLocaleString()}</td>
