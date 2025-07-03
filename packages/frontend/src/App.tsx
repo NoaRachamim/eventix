@@ -3,14 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import './App.css';
 import EventDetails from './components/EventDetails';
+import EventShareRouter from './components/EventShare/EventShareRouter';
 import EventsList from './components/EventsList';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import MenuDisplay from './components/MenuDisplay';
-import i18n from './i18n/i18n';
 import SignupForm from './components/Signup/SignupForm';
-import EventShareRouter from './components/EventShare/EventShareRouter';
+import i18n from './i18n/i18n';
 
 
 function App() {

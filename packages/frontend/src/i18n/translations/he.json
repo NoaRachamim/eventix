@@ -35,15 +35,13 @@
     "error": "שגיאה בהתחברות עם גוגל"
   }
 },
-
-
   "EventCard":{
     "id":"מזהה",
     "role":"תפקיד",
     "expected guests":"אורחים צפויים",
     "where":"איפה",
     "when":"מתי"
-    },
+  },
   "EventDetails": {
     "loading details": "טוען נתונים",
     "event details": "פרטי אירוע",

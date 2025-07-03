@@ -155,11 +155,11 @@ export function setAuthCookies(res: Response, user: { id: string, email: string 
  * @returns Basic user info object or null if not found
  */
 export async function getAuthenticatedUserInfo(id: string):
-Promise<Pick<User, 'id' | 'name' | 'email' | 'googleId' | 'role'> | null> {
+Promise<Pick<User, 'id' | 'name' | 'email' | 'passwordHash' | 'googleId' | 'role'> | null> {
    const user = await getUserById(id);
    if (!user) return null;
-   const { id: userId, name, email, googleId, role } = user;
-   return { id: userId, name, email, googleId, role };
+   const { id: userId, name, email, passwordHash, googleId, role } = user;
+   return { id: userId, name, email, passwordHash, googleId, role };
 }
 
 /**

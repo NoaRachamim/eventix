@@ -3,7 +3,7 @@ import { usersController } from '../controllers/users.controller';
 import { authMiddleware } from '../middlewares/authMiddleware';
 
 
-const router = Router();
+const router: Router = Router();
 router.put('/update/:id', usersController.updateUser);
 router.get('/auth/user', authMiddleware, usersController.getAuthenticatedUser);
 router.get('/users/auth/user', authMiddleware, usersController.getAuthenticatedUser);

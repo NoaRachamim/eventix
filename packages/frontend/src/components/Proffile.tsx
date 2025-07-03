@@ -8,10 +8,9 @@ import { FiLogOut } from 'react-icons/fi';
 import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { fetchAuthenticatedUser, unlinkGoogleAccount } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
+import { fetchAuthenticatedUser, unlinkGoogleAccount } from "../services/usersService";
 import LinkGoogleAccount from "./LinkGoogleAccount";
-// import { getMyProfile } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
-import { updateUser } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
+import { updateUser } from "../services/usersService";
 const GoogleIcon = FcGoogle as unknown as React.FC;
 const LockIcon = FaLock as unknown as React.FC;
 const TrashIcon = FaTrash as unknown as React.FC;
@@ -188,7 +187,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   // }, []);
 
   const [googleId, setGoogleId] = useState<string | null>(null);
-  const [userId, setUserId] = useState<string | null>(null);
+  const [password, setpassword] = useState<string | null>(null);
 
   useEffect(() => {
     async function loadUser() {
@@ -201,7 +200,8 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         // setLanguage(userData.language || "עברית");
         // setDietaryRestrictions(userData.dietaryRestrictions || []);
         setGoogleId(userData.googleId || null);
-        setUserId(userData.id || null);
+        setpassword(userData.passwordHash || null);
+        console.log("~~~~~~~~~~~~~~~~~~~~"+password);
 
       } catch (error) {
         toast.error("Failed to load profile");
@@ -232,43 +232,43 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
 
   const handleSaveAll = async () => {
     console.log("Saving all changes...");
-    
+
     if (!validateName(name)) {
-        setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
+      setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
     }
     if (!validateEmail(email)) {
-        setEmailError("אימייל לא תקין");
+      setEmailError("אימייל לא תקין");
     }
-    let temp= language;
-    if(language=="עברית"){
-       temp="he" 
+    let temp = language;
+    if (language == "עברית") {
+      temp = "he"
     }
-    if(language=="English"){
-      temp="en"
+    if (language == "English") {
+      temp = "en"
     }
-    console.log("Saving user data:",name,email);
-    
+    console.log("Saving user data:", name, email);
+
     if (validateName(name) && validateEmail(email)) {
-        try {
-          console.log("try to update user");
-          
-            // המרה למערך מתאים עבור dietaryRestrictions
-            const dietaryRestrictionsIds = dietaryRestrictions.map((restriction) => restriction.toString());
+      try {
+        console.log("try to update user");
 
-            const user = await fetchAuthenticatedUser();
-            const id = user.id; // Assuming user has an id field
+        // המרה למערך מתאים עבור dietaryRestrictions
+        const dietaryRestrictionsIds = dietaryRestrictions.map((restriction) => restriction.toString());
 
-            const result = await updateUser(id, name, email, temp, dietaryRestrictionsIds);
-            console.log("User updated successfully:", result);
-            if (result) {
-                toast.success("All changes saved successfully!");
-            }
-        } catch (error) {
-            console.error('Error updating user: ', error);
-            toast.error("Something went wrong. Please try again.");
+        const user = await fetchAuthenticatedUser();
+        const id = user.id; // Assuming user has an id field
+
+        const result = await updateUser(id, name, email, temp, dietaryRestrictionsIds);
+        console.log("User updated successfully:", result);
+        if (result) {
+          toast.success("All changes saved successfully!");
         }
+      } catch (error) {
+        console.error('Error updating user: ', error);
+        toast.error("Something went wrong. Please try again.");
+      }
     }
-};
+  };
   const validateEmail = (email: string): boolean => {
     return /\S+@\S+\.\S+/.test(email);
   };
@@ -364,29 +364,33 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
           onValidate={() => { }}
           options={["עברית", "English"]}
         />
-
-        <button
-          className="w-full sm:w-auto flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto"
-          onClick={() => navigate("/change-password")}
-        >
-          <LockIcon />
-          Change Password
-        </button>
+        {
+          password && password?.trim() !== "" && (
+          <button
+            className="w-full sm:w-auto flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto"
+            onClick={() => navigate("/change-password")}>
+            <LockIcon />
+            Change Password
+          </button>
+          )
+        }
 
         <br />
 
         <div>
-          {googleId === null ? (
-            <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID!}>
-              <div className="App">
-                <LinkGoogleAccount onLinked={(googleId: string) => setGoogleId(googleId)} />
-              </div>
-            </GoogleOAuthProvider>
-          ) : (
-            <button onClick={handleUnlinkGoogle}>
-              ❌ נתק חשבון גוגל
-            </button>
-          )}
+          {
+            googleId === null ? (
+              <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID!}>
+                <div className="App">
+                  <LinkGoogleAccount onLinked={(googleId: string) => setGoogleId(googleId)} />
+                </div>
+              </GoogleOAuthProvider>
+            ) : password && password?.trim() !== "" ? (
+              <button onClick={handleUnlinkGoogle}>
+                ❌ נתק חשבון גוגל
+              </button>
+            ) : null
+          }
         </div>
 
         <br />
