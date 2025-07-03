@@ -16,13 +16,12 @@ const DietaryRestrictionsList: React.FC<Props> = ({ selected, onChange }) => {
       const options = await fetchDietaryRestrictions();
       console.log("Fetched dietary options:", options);
 
-      const namesOnly = options.map((opt: any) => opt.name);
-      setDietaryOptions(namesOnly);
+      setDietaryOptions(options);
+
 
     };
     fetchDietaryOptions();
-    console.log("isEditing", isEditing);
-    console.log("dietaryOptions", dietaryOptions);
+
   }, []);
   const [isEditing, setIsEditing] = useState(false);
   const [dietaryOptions, setDietaryOptions] = useState<string[]>([]);

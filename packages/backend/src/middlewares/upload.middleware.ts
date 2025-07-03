@@ -1,8 +1,20 @@
+// src/middlewares/multer.middleware.ts
 import multer from 'multer';
+import path from 'path';
+import fs from 'fs';
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+// יצירת התיקייה אם לא קיימת
+const uploadDir = path.join(__dirname, '..', 'uploads');
+if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir);
 
-export const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: MAX_FILE_SIZE },
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, uploadDir);
+  },
+  filename: function (req, file, cb) {
+    const ext = path.extname(file.originalname);
+    cb(null, `${Date.now()}-${file.fieldname}${ext}`);
+  },
 });
+
+export const upload = multer({ storage });

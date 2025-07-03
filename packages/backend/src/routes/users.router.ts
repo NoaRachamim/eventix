@@ -1,14 +1,15 @@
 import { Router } from 'express';
-import { usersController } from '../controllers/users.controller';
+// import { usersController } from '../controllers/users.controller';
 import { authMiddleware } from '../middlewares/authMiddleware';
 import { upload } from '../middlewares/upload.middleware';
 import { clearAuthCookies } from '../services/users.service';
-
+import { usersController } from '../controllers/users.controllers';
 const router = Router();
 router.put('/update/:id', usersController.updateUser);
 router.get('/auth/user', authMiddleware, usersController.getAuthenticatedUser);
 router.post('/verifyGoogleToken', usersController.verifyGoogleToken);
 router.get('/:email', usersController.getUserByEmail);
+router.post('/:userId/uploadImage', upload.single('image'), usersController.uploadImage);
 
 
 router.post('/login', usersController.login); // Assuming you have a loginUser method in your controller
