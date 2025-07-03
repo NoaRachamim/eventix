@@ -7,8 +7,7 @@ import { registerWithGoogle, getAuthenticatedUser } from "../../services/authSer
 
 export function GoogleAuthButton() {
   const navigate = useNavigate();
-  const { t } = useTranslation();
-
+ const { t }: { t: (key: string) => string } = useTranslation();
   const handleGoogleSuccess = async (credentialResponse: any) => {
     if (credentialResponse.credential) {
       try {

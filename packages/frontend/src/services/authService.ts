@@ -1,8 +1,8 @@
 import { User } from "@eventix/shared";
 import { postRequest,getRequest  } from "./apiServices";
 // import  jwtDecode  from "jwt-decode";
-import { jwtDecode } from 'jwt-decode';
-// import * as jwtDecode from 'jwt-decode';
+import {jwtDecode}  from 'jwt-decode';
+ //import * as jwtDecode from 'jwt-decode';
 interface GoogleTokenPayload {
   email: string;
   name: string;

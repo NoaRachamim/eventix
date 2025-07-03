@@ -5,7 +5,14 @@
     "title": "כל האירועים"
   },
   "Login": {
-    "email": "מייל"
+    "email": "מייל",
+    "password": "סיסמה",
+    "login": "התחבר",
+    "forgot_password": "שכחת את הסיסמה?",
+    "create_account": "אין לך חשבון?",
+    "email_error": "אנא הכנס כתובת מייל תקינה",
+    "change_here": "שנה כאן",
+    "create": "הרשמה כאן"
   },
   "signupForm": {
   "title": "טופס הרשמה",
@@ -35,8 +42,6 @@
     "error": "שגיאה בהתחברות עם גוגל"
   }
 },
-
-
   "EventCard":{
     "id":"מזהה",
     "role":"תפקיד",
