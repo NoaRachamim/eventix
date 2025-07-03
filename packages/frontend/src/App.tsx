@@ -43,7 +43,7 @@ function App() {
           <Route path="/" element={<Login />} />
           <Route path="/events" element={<EventsList />} />
           <Route path="/event/:id" element={<EventDetails />} />
-          <Route path='menu/:eventId' element={<MenuDisplay />} />
+          <Route path="/menu/:eventId" element={<MenuDisplay />} />
           <Route path="/register" element={<SignupForm />} />
           <Route path="/login_page" element={<LoginPage />} />
           <Route path="/login" element={<Login />} />

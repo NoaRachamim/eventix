@@ -1,9 +1,8 @@
 
 import { EventsResponse } from '@eventix/shared';
-import { Event } from '@eventix/shared/src/types';
+import { Event } from '@eventix/shared';
 import { getRequest } from './apiServices';
 import { EventResponse } from '@eventix/shared';
-
 // interface EventsResponse {
 //   success: boolean;
 //   data: Event[];

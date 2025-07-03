@@ -627,6 +627,7 @@ export async function getMenuActionById(id: string): Promise<MenuAction | null> 
   };
 }
 
+
 export async function createMenuAction(menuAction: Omit<MenuAction, 'id'>): Promise<MenuAction> {
   const flatMenuAction = {
     eventId: menuAction.eventId,

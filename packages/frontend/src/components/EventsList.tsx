@@ -101,7 +101,6 @@ const UserIcon = FaUserCircle as React.FC;
       color: 'white'
     }}>
       <h2>{t('EventList.events')} ({events.length})</h2>
-
       <div style={{ fontSize: '14px', opacity: 0.8 }}>
         {t('EventList.backend status')}:
         <span style={{
