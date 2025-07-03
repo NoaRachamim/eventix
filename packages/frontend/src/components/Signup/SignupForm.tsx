@@ -13,7 +13,7 @@ import styles from '../../css/Login.module.css';
 import { ProfileImageUploader } from "./ProfileImageUploader";
 
 export default function SignupForm() {
-  const { t } = useTranslation();
+  const { t }: { t: (key: string) => string } = useTranslation();
   const [profileImageBase64, setProfileImageBase64] = useState<string | null>(null);
 
   const {

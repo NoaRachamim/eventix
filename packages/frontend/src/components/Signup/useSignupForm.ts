@@ -27,7 +27,7 @@ const schema = yup.object().shape({
 
 export function useSignupForm(profileImageBase64: string) {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t }: { t: (key: string) => string } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState("");
