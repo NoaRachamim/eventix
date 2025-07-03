@@ -15,44 +15,52 @@
     "create": "הרשמה כאן"
   },
   "signupForm": {
-  "title": "טופס הרשמה",
-  "username": "שם",
-  "email": "אימייל",
-  "password": "סיסמה",
-  "passwordHint": "לפחות 8 תווים, אות גדולה ותו מיוחד",
-  "confirmPassword": "אישור סיסמה",
-  "language": "שפה",
-  "submit": "הרשמה",
-  "sending": "שולח...",
-  "profileImage": "תמונת פרופיל",
-  "strength": {
-    "label": "חוזק סיסמה",
-    "weak": "חלשה",
-    "medium": "בינונית",
-    "strong": "חזקה"
+    "title": "טופס הרשמה",
+    "username": "שם",
+    "email": "אימייל",
+    "password": "סיסמה",
+    "passwordHint": "לפחות 8 תווים, אות גדולה ותו מיוחד",
+    "confirmPassword": "אישור סיסמה",
+    "language": "שפה",
+    "submit": "הרשמה",
+    "sending": "שולח...",
+    "profileImage": "תמונת פרופיל",
+    "strength": {
+      "label": "חוזק סיסמה",
+      "weak": "חלשה",
+      "medium": "בינונית",
+      "strong": "חזקה"
+    },
+    "dietary": {
+      "label": "מגבלות תזונתיות:",
+      "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
+    },
+    "google": {
+      "success": "ההרשמה בוצעה בהצלחה!",
+      "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
+      "emailExists": "האימייל כבר רשום. נא להתחבר",
+      "error": "שגיאה בהתחברות עם גוגל"
+    }
   },
-  "dietary": {
-    "label": "מגבלות תזונתיות:",
-    "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
-  },
-  "google": {
-    "success": "ההרשמה בוצעה בהצלחה!",
-    "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
-    "emailExists": "האימייל כבר רשום. נא להתחבר",
-    "error": "שגיאה בהתחברות עם גוגל"
-  }
-},
-  "EventCard":{
-    "id":"מזהה",
-    "role":"תפקיד",
-    "expected guests":"אורחים צפויים",
-    "where":"איפה",
-    "when":"מתי"
+  "EventCard": {
+    "id": "מזהה",
+    "role": "תפקיד",
+    "expected guests": "אורחים צפויים",
+    "where": "איפה",
+    "when": "מתי",
+    "delete": "מחק אירוע"
   },
   "EventDetails": {
     "loading details": "טוען נתונים",
     "event details": "פרטי אירוע",
-    "back to events": "חזרה לאירועים"
+    "back to events": "חזרה לאירועים",
+    "edit event": "ערוך אירוע",
+    "menu": "הצג תפריט",
+    "update success": "האירוע עודכן בהצלחה",
+    "update error": "שגיאה בעדכון האירוע",
+    "no changes made": "לא נעשו שינויים באירוע",
+    "duplicate success": "האירוע הועתק בהצלחה!",
+    "duplicate error": "שגיאה בהעתקת האירוע"
   },
   "EventList": {
     "event details": "פרטי אירוע",
@@ -75,7 +83,39 @@
     "loading": "טוען",
     "backend status": "מצב אחורי",
     "events": "אירועים",
-    "add new event": "הוספת אירוע חדש"
+    "add new event": "הוספת אירוע חדש",
+    "delete": "מחיקה ",
+    "show": "צפייה",
+    "cancel": "ביטול",
+    "confirm delete": "האם אתה בטוח שברצונך למחוק אירוע זה?",
+    "delete success": "האירוע נמחק בהצלחה",
+    "delete error": "שגיאה במחיקת האירוע"
+  },
+  "EditEvent": {
+    "edit event": "ערוך אירוע",
+    "title": "כותרת",
+    "description": "תיאור",
+    "location": "מיקום",
+    "date": "תאריך",
+    "time": "ושעה",
+    "language": "שפה",
+    "select language": "בחר שפה",
+    "meal type": "סוג ארוחה",
+    "select meal type": "בחר סוג ארוחה",
+    "meal types": {
+      "meat": "בשרי",
+      "dairy": "חלבי",
+      "vegetarian": "צמחוני",
+      "vegan": "טבעוני",
+      "kosher": "כשר",
+      "bbq": "על האש",
+      "other": "אחר"
+    },
+    "expected count": "מספר משתתפים צפוי",
+    "is limited": "האם מוגבל",
+    "duplicate event": "שיכפול אירוע",
+    "save": "שמור שינויים",
+    "cancel": "ביטול"
   },
   "MenuDisplay": {
     "loading": "טוען תפריט...",

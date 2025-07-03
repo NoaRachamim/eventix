@@ -15,6 +15,7 @@ import user_eventsRoutes from './routes/user_event.router';
 import shareLinkRoutes from './routes/share-link.routes';
 import usersRoutes from './routes/users.router';
 import path from 'path';
+import { authMiddleware } from './middlewares/authMiddleware';
 
 
 const app = express();
@@ -61,7 +62,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // הצג�
 
 // Routes
 app.use('/api/share-link', shareLinkRoutes);
-app.use('/api/menu-actions', menuActionsRoutes);
+app.use('/api/menu-actions',authMiddleware, menuActionsRoutes);
 
 // Start server
 app.listen(PORT, () => {
