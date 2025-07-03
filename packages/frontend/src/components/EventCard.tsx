@@ -6,11 +6,9 @@ import { useTranslation } from 'react-i18next';
 interface EventCardProps {
   event: Event;
   onClick?: (event: Event) => void;
-  onDelete?: (id: string) => void;
-  isOrganizer?: boolean;
 }
 
-const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrganizer }) => {
+const EventCard: React.FC<EventCardProps> = ({ event, onClick }) => {
   const { t }: { t: (key: string) => string } = useTranslation();
   const formatDate = (date: Date) => {
     return new Date(date).toLocaleString('en-US', {
@@ -22,12 +20,6 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrgan
       minute: '2-digit'
     });
   };
-
-  const handleDelete = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (onDelete)
-      onDelete?.(event.id);
-  }
 
   return (
     <div 
@@ -72,16 +64,8 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrgan
         <strong>{t('EventCard.role')}:</strong> participant
       </p>
       <p style={{ margin: '4px 0', fontSize: '12px', color: '#999' }}>
-        {t('EventCard.id')}: {event.id}
+        {t('EventCard.when')}: {event.id}
       </p>
-      {isOrganizer && (
-      <button
-        onClick={handleDelete}
-        className="mt-2 bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded shadow transition-colors duration-150"
-      >
-        {t('EventCard.delete')}
-      </button>
-    )}
        
     </div>
   );

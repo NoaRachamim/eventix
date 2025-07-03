@@ -13,7 +13,9 @@ export interface User {
   updatedAt: Date;
   role: UserRole;
 }
+
 export type UserRole = 'administrator' | 'user';
+
 export interface DietaryRestriction {
     id: string;
     name: string;
@@ -31,7 +33,6 @@ export interface Event {
     createdBy: string;
     createdAt: Date;
     updatedAt: Date;
-    isLimited: boolean;
 }
 export type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 export interface UserEvent {
@@ -41,7 +42,9 @@ export interface UserEvent {
   role: UserEventRole;
   joinedAt: Date;
 }
+
 export type UserEventRole = 'admin' | 'participant';
+
 // Menu and Dish Types
 export interface MenuAction {
     id: string;
@@ -51,7 +54,10 @@ export interface MenuAction {
     actionData: MenuActionData;
     timestamp: Date;
 }
-export type MenuActionType = 'add_category' | 'remove_category' |'update_category'| 'add_dish' | 'remove_dish' | 'update_dish' | 'update_category' | 'move_item' | 'assign_dish' | 'unassign_dish';
+
+export type MenuActionType = 'add_category' | 'update_category' | 'remove_category' | 'add_dish' | 'remove_dish' | 'update_dish' | 'move_item' | 'assign_dish' | 'unassign_dish';
+
+
 export interface MenuActionData {
     itemId?: string;
     name?: string;
@@ -79,6 +85,7 @@ export interface JwtPayload {
   userId: string;
   email?: string;
 }
+
 // Share Link Types
 export interface ShareLink {
     id: string;
@@ -180,9 +187,12 @@ export interface AssignedMenuResponse {
   assignedMenuItems: AssignedMenuItem[];
   error?: string;
 }
+
 export interface MenuActionsResponse extends BaseResponse {
     data: MenuAction[];
 }
+
+
 export interface EventsResponse extends BaseResponse {
   success: boolean;
   data: Event[];

@@ -1,7 +1,7 @@
 import { Square2StackIcon } from "@heroicons/react/24/outline";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import {EventDetailsView} from '@eventix/shared/src'
+import {EventDetailsView} from '@eventix/shared'
 
 
 type EventSharedViewProps = {

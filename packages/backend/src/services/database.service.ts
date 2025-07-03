@@ -7,4 +7,16 @@ if (!supabaseUrl || !supabaseKey) {
   throw new Error('Missing Supabase configuration.');
 }
 
+export const createSupabaseClientWithToken = (accessToken: string) => {
+  return createClient(supabaseUrl, supabaseKey, {
+    global: {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+    },
+  });
+};
+
 export const supabase = createClient(supabaseUrl, supabaseKey);
+
+

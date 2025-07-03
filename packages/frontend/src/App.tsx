@@ -9,7 +9,6 @@ import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import MenuDisplay from './components/MenuDisplay';
 import i18n from './i18n/i18n';
-import { ToastContainer } from 'react-toastify';
 import SignupForm from './components/Signup/SignupForm';
 import EventShareRouter from './components/EventShare/EventShareRouter';
 
@@ -42,13 +41,13 @@ function App() {
           <Route path="/login_page" element={<LoginPage />} />
           <Route path="/login" element={<Login />} />
           {/* <Route path="/event/:id/menu" element={<div>Menu Display Component</div>} /> */}
-          <Route path="/menu/:eventId/" element={<MenuDisplay />} />
+          <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
           {/* Add more routes as needed */}
           <Route path="*" element={<div>404 Not Found</div>} />
-          <Route path="/menu/:eventId" element={<MenuDisplay />} />
         </Routes>
       </Router>
       </div>
   );
 };
+
 export default App;

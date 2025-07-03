@@ -1,7 +1,7 @@
 import { Event, AccessLevel } from '@eventix/shared';
 import { EventResponse, EventsResponse } from '@eventix/shared';
 import { EventDetailsView } from '@eventix/shared/src';
-import { deleteRequest, getRequest, putRequest, postRequest} from './apiServices';
+import { getRequest, postRequest } from './apiServices';
 
 export interface SharedEventResponse {
   success: boolean;
@@ -26,14 +26,12 @@ const eventService = {
     totalPages: number;
     currentPage: number;
   }> => {
-
-    const response = await getRequest<EventsResponse>(`/events?page=${page}&limit=${limit}`);
-    console.log("aaa", response.data)
+    const response = await getRequest<EventsResponse>(`/events/`);
     return {
       success: response.success,
       data: response.data,
-      totalPages: response.totalPages ?? 1,
-      currentPage: response.currentPage ?? 1,
+      totalPages: response.totalPages || 1,
+      currentPage: response.currentPage || 1,
     };
   },
 
@@ -45,23 +43,6 @@ const eventService = {
     throw new Error(response.error || 'Failed to fetch event');
   },
 
-  // Update event function
-  updateEvent: async (id: string, updatedData: Partial<Event>): Promise<Event> => {
-    const response = await putRequest<EventResponse>(`/events/${id}`, updatedData);
-    if (response.success && response.data) {
-      return response.data;
-    }
-    throw new Error(response.error || 'Failed to update event');
-  },
-
-  // Delete event function
-  delete: async (id: string): Promise<void> => {
-    const response = await deleteRequest<EventResponse>(`/events/${id}`);
-    if (!response.success) {
-      throw new Error(response.error || 'Failed to delete event');
-    }
-  },
-  
   fetchEventDetails: async (eventId: string): Promise<Event> => {
     const response = await getRequest<EventResponse>(`/events/${eventId}`);
     if (response.success && response.data) {
