@@ -46,7 +46,7 @@ console.log(":jigsaw: Users route loaded"); // ← אחרי app.use('/api/users'
 app.use("/api/dietary-restrictions", dietaryRestrictionRoutes);
 console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
 app.use('/api/share-link', shareLinkRoutes);
-app.use('/api/menu-actions',authMiddleware, menuActionsRoutes);
+app.use('/api/menu-actions', menuActionsRoutes);
 
 // Start server
 app.listen(PORT, () => {
