@@ -1,132 +1,9 @@
-// controllers/menuActions.controller.ts
 import { Request, Response } from 'express';
 import { getAllMenuActions, getMenuActionById } from '../services/menuActions.service';
 import { AssignedMenuItem, MenuAction, MenuActionResponse, MenuActionsResponse, MenuItem, User } from '@eventix/shared';
 import { get } from 'http';
 import { getAllUsers } from '../services/users.service';
-import {  getAllEvents } from '../services/events.service';
-import {
-  addCategory, removeCategory, updateCategory,
-  addDish, updateDish, removeDish,
-  assignDish, unassignDish,moveItem
-} from "../services/menuActions.service";
-
-
-interface AuthenticatedRequest extends Request {
-  user?: {
-    userId: string;
-    email?: string;
-  };
-}
-
-
-export const postMenuAction = async (req: AuthenticatedRequest, res: Response) => {
-  try {
-    const { menuAction } = req.body;
-    
-    // וידוא שהמידע הדרוש אכן קיים
-    if (!menuAction) {
-      return res.status(400).json({ error: "לא סופקה פעולה" });
-    }
-
-    // שימוש בפרטי המשתמש שעבר אימות דרך המידלוואר
-    const userId = req.user?.userId;
-
-    if (!userId) {
-      return res.status(403).json({ error: "משתמש לא מאומת" });
-    }
-
-    // מצרפים את userId לפעולה לצורך הרשאות וכו'
-    const enrichedAction = { ...menuAction, userId };
-
-    // ממשיכים עם ההפניה לפונקציה הראשית
-    req.body.menuAction = enrichedAction;
-
-    // שליחה להמשך הטיפול בפונקציה המרכזית
-    return handleMenuAction(req, res);
-  } catch (err) {
-    console.error("שגיאה ב־postMenuAction:", err);
-    return res.status(500).json({ error: "שגיאת שרת" });
-  }
-};
-
-
-
-
-export async function handleMenuAction(req: AuthenticatedRequest, res: Response) {
-  const { menuAction } = req.body;
-
-  console.log('התקבלה פעולה:', menuAction);
-
-  if (!menuAction) {
-    return res.status(400).send("אירוע לא סופק.");
-  }
-  try {
-    let result;
-    switch (menuAction.actionType) {
-      case 'add_category':
-        result=await addCategory(menuAction);
-        if(!result)
-          return res.status(500).send("שגיאה פנימית בעת הוספת הקטגוריה");
-        return res.status(result.status).send(result.body);
-
-      case 'remove_category':
-        result=await removeCategory(menuAction);
-        if(!result)
-          return res.status(500).send("שגיאה פנימית בעת הסרת הקטגוריה");
-        return res.status(result.status).send(result.body);
-
-      case 'update_category':
-        result=await updateCategory(menuAction);
-        if(!result)
-          return res.status(500).send("שגיאה פנימית בעת עדכון הקטגוריה");
-        return res.status(result.status).send(result.body);
-
-      case 'add_dish':
-        result=await addDish(menuAction);
-        if(!result)
-          return res.status(500).send("שגיאה פנימית בעת הוספת המנה");
-        return res.status(result.status).send(result.body);
-
-      case 'update_dish':
-        result=await updateDish(menuAction);
-        if(!result)
-          return res.status(500).send("שגיאה פנימית בעת עדכון המנה");
-        return res.status(result.status).send(result.body);
-
-      case 'remove_dish':
-        result=await removeDish(menuAction);
-        if(!result)
-          return res.status(500).send("שגיאה פנימית בעת הסרת המנה");
-        return res.status(result.status).send(result.body);
-
-      case 'assign_dish':
-        result=await assignDish(menuAction);
-        if(!result)
-          return res.status(500).send("שגיאה פנימית בעת שיוך ךמנה");
-        return res.status(result.status).send(result.body);
-
-      case 'unassign_dish':
-        result=await unassignDish(menuAction);
-        if(!result)
-          return res.status(500).send("שגיאה פנימית בעת הסרת שיוך למנה");
-        return res.status(result.status).send(result.body);
-
-      case 'move_item':
-        result=await moveItem(menuAction);
-        if(!result)
-          return res.status(500).send("שגיאה פנימית בעת שינוי מיקום המנה/הקטגוריה");
-        return res.status(result.status).send(result.body);
-
-      default:
-        res.status(400).send("סוג פעולה לא מוכר");
-    }
-  } catch (err) {
-    const errorMessage = err instanceof Error ? err.message : "שגיאה לא מזוהה";
-    res.status(500).send(errorMessage);
-  }
-}
-
+import {  getAllEvents, getEventById } from '../services/events.service';
 
 
 export const menuActionsController = {
@@ -162,17 +39,15 @@ export const menuActionsController = {
 
       const menuActions = await getAllMenuActions();//fetch all menu actions
       const users = await getAllUsers();//fetch all users
-      const events = await getAllEvents();//fetch all events
+      const event = await getEventById(eventId);//fetch event by id
 
-      //chech if this event exist
-      const matchedEvent = events.data.find(event => event.id === eventId);
 
-      if (!matchedEvent) {
+      if (!event) {
         return res.status(404).json({ message: 'The event was not found' });
       }
 
       let assignedMenuItems: AssignedMenuItem[] = [];//result
-      const eventName=matchedEvent.title;//event's name
+      const eventName=event.title;//event's name
 
       //If no actions are found at all – returns an empty response without continuing processing.
       if (!menuActions || menuActions.length === 0) {
@@ -217,11 +92,11 @@ export const menuActionsController = {
               categoryMap.set(itemId, action);
               break;
 
-            // case 'update_category':
-            //   if (categoryMap.has(itemId)) {
-            //     categoryMap.set(itemId, action);
-            //   }
-            //   break;
+            case 'update_category':
+              if (categoryMap.has(itemId)) {
+                categoryMap.set(itemId, action);
+              }
+              break;
 
             //If remove_category – deletes the category from the Map.
             case 'remove_category':
