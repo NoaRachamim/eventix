@@ -139,6 +139,7 @@ const MenuDisplay: React.FC = () => {
                               <button
                                 onClick={async () => {
                                   const action = createMenuActionObject('assign_dish', item, user.id);
+                                  console.log("Sending menu action:", action);
                                   try {
                                     await sendMenuAction(action);
                                     setAssignedMenuItems(prev =>

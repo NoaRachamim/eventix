@@ -9,7 +9,6 @@ import MenuDisplay from './components/MenuDisplay';
 import './App.css';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
-import MenuDisplay from './components/MenuDisplay';
 import i18n from './i18n/i18n';
 import { ToastContainer } from 'react-toastify';
 import SignupForm from './components/Signup/SignupForm';
