@@ -34,7 +34,6 @@ const EventDetails = () => {
       }
     };
     loadUser();
-    setCurrentUserId("1ca62447-e5e3-4188-b18d-1a3373bd9100"); // Temporary hardcoded user ID for testing
   }, []);
 
   useEffect(() => {
