@@ -1,19 +1,20 @@
-import { MenuAction, MenuActionData } from "@eventix/shared";
-import { supabase } from './database.service'; 
-import { createSupabaseClientWithToken } from './database.service';
-import { columnMappings, mapKeys } from './column.mapper';
+import { getEventById } from './events.service';
+// import { MenuAction, MenuActionData } from '@eventix/shared';
+// import { columnMappings, mapKeys } from './column.mapper';
+// import { supabase } from './database.service';
+// import { createSupabaseClientWithToken } from './database.service';
 
 
-export const addMenuAction = async (menuAction: any, accessToken: string) => {
-  const supabase = createSupabaseClientWithToken(accessToken);
+// export const addMenuAction = async (menuAction: any, accessToken: string) => {
+//   const supabase = createSupabaseClientWithToken(accessToken);
 
-  const { data, error } = await supabase
-    .from('menuaction')
-    .insert(menuAction)
-    .select();
+//   const { data, error } = await supabase
+//     .from('menuaction')
+//     .insert(menuAction)
+//     .select();
 
-  return { data, error };
-};
+//   return { data, error };
+// };
 
 
 //הוספת קטגוריה
@@ -450,9 +451,9 @@ export function flattenMenuAction3ForCategory(action: MenuAction) {
     iscategory: data.isCategory
   };
 }
-
-
-
+import { MenuAction, MenuActionData } from '@eventix/shared';
+import { columnMappings, mapKeys } from './column.mapper';
+import { supabase } from './database.service';
 
 const tableName = 'menuaction';
 
@@ -516,7 +517,7 @@ export async function getMenuActionById(id: string): Promise<MenuAction | null> 
     .single(); 
 
   if (error) {
-    if (error.code === 'PGRST116') return null; 
+    if (error.code === 'PGRST116') return null; // לא נמצא
     throw new Error(error.message);
   }
 
@@ -592,3 +593,10 @@ export async function createMenuAction(menuAction: Omit<MenuAction, 'id'>): Prom
     },
   };
 }
+export async function canEditOrRemoveDish(eventId: string, userId: string): Promise<boolean> {
+  const isCreatedBy = await getEventById(eventId);
+  if (!isCreatedBy)
+    return false;
+  return isCreatedBy.createdBy === userId;
+}
+

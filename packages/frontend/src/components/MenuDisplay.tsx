@@ -3,16 +3,20 @@ import { useParams } from 'react-router-dom';
 import { AssignedMenuItem } from '../../../shared/src';
 import { useTranslation } from 'react-i18next';
 import { fetchAssignedMenuItems } from '../services/menuActionService';
+import FronRemovebutton from './FrontRemoveDish';
+import FrontEditDishForm from './FrontEditDish';
+import ModalWithButton from './ModalWithButton';
 
 
 const MenuDisplay: React.FC = () => {
+  
   const { t }: any = useTranslation();
   const {eventId} = useParams<{ eventId: string }>();
-
   const [assignedMenuItems, setAssignedMenuItems] = useState<AssignedMenuItem[] | null>(null);
   const [eventName, setEventName] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  console.log("eventId",eventId)
 
   useEffect(() => {
     if (!eventId) {
@@ -108,6 +112,16 @@ const MenuDisplay: React.FC = () => {
                       {assignedUser?.name && (
                         <p className="text-sm text-blue-600 mt-2">{assignedUser.name}</p>
                       )}
+                      <div style={{border:"solid black 2px"}}>
+<ModalWithButton buttonLabel="עדכן מנה">
+  <FrontEditDishForm dish={item} eventId={eventId!} />
+</ModalWithButton>
+</div>
+<div style={{border:"solid black 2px",marginTop:"10px"}}>
+<ModalWithButton buttonLabel="מחק מנה">
+  <FronRemovebutton dish={item} eventId={eventId!}/>
+</ModalWithButton>
+</div>
                     </div>
                   ))}
                 </div>

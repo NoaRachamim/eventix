@@ -2,7 +2,6 @@ import dotenv from 'dotenv';
 // Load environment variables
 dotenv.config();
 
-import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
 import authRoutes from './routes/auth.router';
@@ -11,13 +10,19 @@ import emailRoutes from './routes/email.router';
 import eventsRoutes from './routes/events.router';
 import menuActionRoutes from './routes/menuActions.router';
 import { authMiddleware } from './middlewares/authMiddleware';
+import cookieParser from 'cookie-parser';
 import healthRoutes from './routes/health';
 import menuActionsRoutes from './routes/menuActions.router';
 import user_eventsRoutes from './routes/user_event.router';
+import shareLinkRoutes from './routes/share-link.routes';
 import usersRoutes from './routes/users.router';
+import { menuActionsController } from './controllers/menuActions.controller';
 
 
 const app = express();
+
+app.use(cookieParser());
+
 const PORT = process.env.PORT || 3000;
 const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
 // Middleware
@@ -31,6 +36,8 @@ app.use(cookieParser());
 // Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
+app.use('/api/menu',authMiddleware, menuActionRoutes);
+app.use('/api/menu-actions', menuActionsRoutes);
 
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
@@ -46,8 +53,8 @@ app.use("/api/dietary-restrictions", dietaryRestrictionRoutes);
 console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
 
 // Routes
-app.use('/api/menu',authMiddleware, menuActionRoutes);
-app.use('/api/menu-actions', menuActionsRoutes);
+app.use('/api/share-link', shareLinkRoutes);
+
 // Start server
 app.listen(PORT, () => {
     console.log("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1");
