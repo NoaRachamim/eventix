@@ -5,7 +5,7 @@ import EventPreview from './EventPreview';
 import EventFullView from "./EventFullView";
 import EventExpired from "./EventExpired";
 import EventShareView from "./EventShareView";
-import {EventDetailsView} from '@eventix/shared'
+import {EventDetailsView} from "@eventix/shared";
 import MealEventView from './EventFullView'
 
 
