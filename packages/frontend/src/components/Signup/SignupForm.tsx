@@ -156,7 +156,7 @@ export default function SignupForm() {
             <ProfileImageUploader
               imageBase64={profileImageBase64}
               onImageChange={handleImageChange}
-               
+
             />
           </div>
 

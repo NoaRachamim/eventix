@@ -14,7 +14,8 @@ import i18n from './i18n/i18n';
 
 
 function App() {
-  const { t }: { t: (key: string) => string } = useTranslation();
+    const  { t }: { t: (key: string) => string } = useTranslation();
+
   useEffect(() => {
     const dir = i18n.language === 'he' ? 'rtl' : 'ltr';
     document.documentElement.dir = dir;
