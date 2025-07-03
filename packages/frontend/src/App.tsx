@@ -47,7 +47,6 @@ function App() {
           <Route path="/menu/:eventId/" element={<MenuDisplay />} />
           {/* Add more routes as needed */}
           <Route path="*" element={<div>404 Not Found</div>} />
-          <Route path="/menu/:eventId" element={<MenuDisplay />} />
         </Routes>
       </Router>
       </div>
