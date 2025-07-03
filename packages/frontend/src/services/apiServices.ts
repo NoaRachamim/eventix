@@ -1,5 +1,7 @@
+import { EventsResponse } from '@eventix/shared';
 // import axios, { AxiosInstance } from 'axios';
 // import Cookies from 'js-cookie';
+<<<<<<< HEAD
 // const BASE_URL = 'http://localhost:3001/api/';
 // export const apiService: AxiosInstance = axios.create({
 //   baseURL: BASE_URL,
@@ -7,6 +9,12 @@
 //     'Content-Type': 'application/json',
 //   },
 // });
+=======
+
+ 
+
+
+>>>>>>> origin/main
 // apiService.interceptors.request.use(
 //   (config) => {
 //     const token = Cookies.get('token'); // לקרוא מה-cookie
@@ -56,25 +64,30 @@ import axios from 'axios';
 import Cookies from 'js-cookie';
 const BASE_URL = 'http://localhost:3001/api/';
 // Create a pre-configured Axios instance for API communication
-export const apiService = axios.create({
+import { AxiosInstance } from 'axios';
+export const apiService :AxiosInstance = axios.create({
   baseURL: BASE_URL,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
   },
+   
 });
-// ========================================================
-// apiService.interceptors.request.use(
-//   (config) => {
-//     const token = Cookies.get('token'); // לקרוא מה-cookie
-//     console.log(token);
-//     if (token) {
-//       config.headers['Authorization'] = `Bearer ${token}`;
-//     }
-//     return config;
-//   },
-//   (error) => Promise.reject(error)
-// );
+
+// בקשת טוקן מה־cookie והוספה לכותרת
+import type { AxiosRequestConfig } from 'axios';
+apiService.interceptors.request.use(
+  (config: AxiosRequestConfig) => {
+    const token = Cookies.get('token');
+    if (token && config.headers) {
+      config.headers['Authorization'] = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error: any) => Promise.reject(error)
+);
+
+// טיפול בתשובות שגיאה
 // Handle global response errors
 // ==========================================================
 apiService.interceptors.response.use(
@@ -90,6 +103,10 @@ apiService.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
+
+
+
 // Basic GET request wrapper
 export const getRequest = async <T>(endpoint: string): Promise<T> => {
   const response = await apiService.get<T>(endpoint);
@@ -112,7 +129,7 @@ export const deleteRequest = async <T>(endpoint: string): Promise<T> => {
   return response.data;
 };
 // API health check endpoint
-export const checkHealth = async () => {
+export  const CheckHealth = async () => {
   const response = await apiService.get('/health');
   return response.data;
 };

@@ -3,11 +3,11 @@
  * Renders a button for Google authentication/signup.
  * Handles the Google OAuth flow and provides feedback to the user.
  */
-// כפתור התחברות עם גוגל שמבצע קריאה לשרת עם טוקן התחברות
+
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { GoogleLogin } from "@react-oauth/google";
-
+import { toast } from 'react-toastify';
 export function GoogleAuthButton() {
   const navigate = useNavigate();
 
@@ -21,8 +21,8 @@ export function GoogleAuthButton() {
         });
 
         if (response.status === 409) {
-          alert("האימייל כבר רשום. נא להתחבר.");
-          navigate("/login");
+          toast.error("האימייל כבר רשום. נא להתחבר");
+          setTimeout(() => navigate("/login"), 2000);
           return;
         }
 
@@ -33,10 +33,13 @@ export function GoogleAuthButton() {
         if (result.isNewUser) {
           
           localStorage.setItem("currentUser", JSON.stringify(result.user));
-          navigate("/");
+
+          toast.success("ההרשמה בוצעה בהצלחה!");
+              setTimeout(() => navigate("/events"), 2000);
         } else {
-          alert("המשתמש כבר קיים, מתבצע מעבר לדף התחברות");
-          navigate("/login");
+          toast.error("המשתמש כבר קיים, מתבצע מעבר לדף התחברות");
+          setTimeout(() => navigate("/login"), 2000);
+         
         }
       } catch (error) {
         alert("שגיאה בהתחברות עם גוגל");

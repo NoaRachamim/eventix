@@ -1,6 +1,7 @@
 import { OAuth2Client } from 'google-auth-library';
 import { createUser, findUserByGoogleId, getUserByEmail, setAuthCookies } from '../services/users.service';
 import { saveUserDietaryRestrictions } from './dietaryRestriction.service';
+import { UserRole } from '@eventix/shared';
 import bcrypt from 'bcryptjs';
 import { Response } from 'express';
 
@@ -42,8 +43,9 @@ class AuthService {
       language: 'he',
       createdAt: new Date(),
       updatedAt: new Date(),
-      // role: 'user' as const, // אם קיים במודל User
-      dietaryRestrictions: [], // חובה לפי המודל שלך
+      role:  'user' as const, // Default role, can be changed later
+      // dietaryRestrictions: [],
+
     });
 
     const jwtPayload = { id: newUser.id, email: newUser.email };

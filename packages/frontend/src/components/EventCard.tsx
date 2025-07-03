@@ -1,12 +1,17 @@
-import React from 'react';
+import React, { useTransition } from 'react';
 import { Event } from '@eventix/shared';
+import { useTranslation } from 'react-i18next';
+
 
 interface EventCardProps {
   event: Event;
   onClick?: (event: Event) => void;
+  onDelete?: (id: string) => void;
+  isOrganizer?: boolean;
 }
 
-const EventCard: React.FC<EventCardProps> = ({ event, onClick }) => {
+const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrganizer }) => {
+  const { t }: { t: (key: string) => string } = useTranslation();
   const formatDate = (date: Date) => {
     return new Date(date).toLocaleString('en-US', {
       weekday: 'long',
@@ -17,6 +22,12 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick }) => {
       minute: '2-digit'
     });
   };
+
+  const handleDelete = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (onDelete)
+      onDelete?.(event.id);
+  }
 
   return (
     <div 
@@ -47,24 +58,31 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick }) => {
       }}
     >
       <h3 style={{ margin: '0 0 8px 0', color: '#333' }}>{event.title}</h3>
-      {event.description && (
-        <p style={{ margin: '4px 0', color: '#666' }}>{event.description}</p>
-      )}
+
       <p style={{ margin: '4px 0', color: '#666' }}>
-        <strong>When:</strong> {formatDate(event.datetime)}
+        <strong>{t('EventCard.when')}:</strong> {formatDate(event.datetime)}
       </p>
       <p style={{ margin: '4px 0', color: '#666' }}>
-        <strong>Where:</strong> {event.location}
+        <strong>{t('EventCard.where')}:</strong> {event.location}
       </p>
       <p style={{ margin: '4px 0', color: '#666' }}>
-        <strong>Meal Type:</strong> {event.mealType}
-      </p>
+        <strong>{t('EventCard.expected guests')}:</strong> {event.expectedCount}
+      </p> 
       <p style={{ margin: '4px 0', color: '#666' }}>
-        <strong>Expected Guests:</strong> {event.expectedCount}
+        <strong>{t('EventCard.role')}:</strong> participant
       </p>
       <p style={{ margin: '4px 0', fontSize: '12px', color: '#999' }}>
-        ID: {event.id}
+        {t('EventCard.id')}: {event.id}
       </p>
+      {isOrganizer && (
+      <button
+        onClick={handleDelete}
+        className="mt-2 bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded shadow transition-colors duration-150"
+      >
+        {t('EventCard.delete')}
+      </button>
+    )}
+       
     </div>
   );
 };

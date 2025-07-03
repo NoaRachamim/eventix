@@ -1,17 +1,17 @@
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { GoogleOAuthProvider } from "@react-oauth/google";
+import { AnimatePresence, motion } from "framer-motion";
+import { Pencil, Save, X } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { FaCamera, FaLock, FaTrash } from "react-icons/fa";
+import { FcGoogle } from 'react-icons/fc';
+import { FiLogOut } from 'react-icons/fi';
+import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { Pencil, Save, X } from "lucide-react";
-import { FaCamera } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
-import { FcGoogle } from 'react-icons/fc';
-import { FaLock } from 'react-icons/fa';
-import { FaTrash } from 'react-icons/fa';
-import { FiLogOut } from 'react-icons/fi';
-import { fetchAuthenticatedUser } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
+import { fetchAuthenticatedUser, unlinkGoogleAccount } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
+import LinkGoogleAccount from "./LinkGoogleAccount";
 // import { getMyProfile } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
-
+import { updateUser } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
 const GoogleIcon = FcGoogle as unknown as React.FC;
 const LockIcon = FaLock as unknown as React.FC;
 const TrashIcon = FaTrash as unknown as React.FC;
@@ -155,7 +155,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   const [name, setName] = useState("אביטל בן שמחון");
   const [email, setEmail] = useState("avital@example.com");
   const [dietaryRestrictions, setDietaryRestrictions] = useState<string[]>([]);
-  const [language, setLanguage] = useState("עברית");
+  let [language, setLanguage] = useState("עברית");
   const [nameError, setNameError] = useState<string>("");
   const [emailError, setEmailError] = useState<string>("");
   const [loading, setLoading] = useState(true);
@@ -186,6 +186,10 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   //   }
   //   fetchProfile();
   // }, []);
+
+  const [googleId, setGoogleId] = useState<string | null>(null);
+  const [userId, setUserId] = useState<string | null>(null);
+
   useEffect(() => {
     async function loadUser() {
       try {
@@ -196,6 +200,9 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         // למשל:
         // setLanguage(userData.language || "עברית");
         // setDietaryRestrictions(userData.dietaryRestrictions || []);
+        setGoogleId(userData.googleId || null);
+        setUserId(userData.id || null);
+
       } catch (error) {
         toast.error("Failed to load profile");
         console.error(error);
@@ -223,19 +230,45 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     }
   };
 
-  const handleSaveAll = () => {
+  const handleSaveAll = async () => {
+    console.log("Saving all changes...");
+    
     if (!validateName(name)) {
-      setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
+        setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
     }
     if (!validateEmail(email)) {
-      setEmailError("אימייל לא תקין");
+        setEmailError("אימייל לא תקין");
     }
-
+    let temp= language;
+    if(language=="עברית"){
+       temp="he" 
+    }
+    if(language=="English"){
+      temp="en"
+    }
+    console.log("Saving user data:",name,email);
+    
     if (validateName(name) && validateEmail(email)) {
-      toast.success("All changes saved successfully!");
-    }
-  };
+        try {
+          console.log("try to update user");
+          
+            // המרה למערך מתאים עבור dietaryRestrictions
+            const dietaryRestrictionsIds = dietaryRestrictions.map((restriction) => restriction.toString());
 
+            const user = await fetchAuthenticatedUser();
+            const id = user.id; // Assuming user has an id field
+
+            const result = await updateUser(id, name, email, temp, dietaryRestrictionsIds);
+            console.log("User updated successfully:", result);
+            if (result) {
+                toast.success("All changes saved successfully!");
+            }
+        } catch (error) {
+            console.error('Error updating user: ', error);
+            toast.error("Something went wrong. Please try again.");
+        }
+    }
+};
   const validateEmail = (email: string): boolean => {
     return /\S+@\S+\.\S+/.test(email);
   };
@@ -246,6 +279,18 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
 
   if (loading) {
     return <div className="text-center mt-20">טוען פרופיל...</div>;
+  }
+
+  const handleUnlinkGoogle = async () => {
+    try {
+      await unlinkGoogleAccount();
+      setGoogleId(null);
+      toast.success("Google account unlinked successfully!");
+    }
+    catch (error) {
+      console.error("Unlink failed", error);
+      toast.error("Failed to unlink Google account");
+    }
   }
 
   return (
@@ -261,7 +306,6 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
           Personal Profile
         </h2>
       )}
-
       <div className="w-full max-w-xl mx-auto">
         <div className="flex justify-center mt-4 mb-8">
           <label className="relative cursor-pointer group w-24 h-24 sm:w-32 sm:h-32">
@@ -330,13 +374,21 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         </button>
 
         <br />
-        <button
-          className="w-full sm:w-auto flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto"
-          onClick={() => navigate("/change-password")}
-        >
-          <GoogleIcon />
-          Create account by Google
-        </button>
+
+        <div>
+          {googleId === null ? (
+            <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID!}>
+              <div className="App">
+                <LinkGoogleAccount onLinked={(googleId: string) => setGoogleId(googleId)} />
+              </div>
+            </GoogleOAuthProvider>
+          ) : (
+            <button onClick={handleUnlinkGoogle}>
+              ❌ נתק חשבון גוגל
+            </button>
+          )}
+        </div>
+
         <br />
         <div className="flex justify-center items-center text-center gap-4">
           <button
@@ -356,7 +408,9 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         </div>
 
         <div className="text-center mt-10">
+
           <button
+
             onClick={handleSaveAll}
             className="w-full sm:w-auto flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto"
           >
@@ -369,5 +423,4 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     </motion.div>
   );
 }
-
 export default Profile;
