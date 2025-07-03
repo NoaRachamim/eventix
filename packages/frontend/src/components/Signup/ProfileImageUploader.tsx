@@ -1,51 +1,89 @@
-// components/ProfileImageUploader.tsx
-import React, { useState, useRef, useEffect } from "react";
+import React, { useRef, useState } from "react";
 
 interface ProfileImageUploaderProps {
   imageBase64: string | null;
   onImageChange: (base64: string | null) => void;
-  defaultImage?: string;
 }
 
-const defaultProfileImage = "/default-profile.png"; // נתיב לתמונת ברירת מחדל שלך
+const defaultProfileImage =
+  "https://cdn-icons-png.flaticon.com/512/149/149071.png";
 
-export function ProfileImageUploader({ imageBase64, onImageChange, defaultImage }: ProfileImageUploaderProps) {
+export function ProfileImageUploader({
+  imageBase64,
+  onImageChange,
+}: ProfileImageUploaderProps) {
   const inputFileRef = useRef<HTMLInputElement | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const handleFile = (file: File) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      onImageChange(reader.result as string);
+    };
+    reader.readAsDataURL(file);
+  };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        onImageChange(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
+    if (file) handleFile(file);
   };
 
-  const onImageClick = () => {
-    inputFileRef.current?.click();
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setIsDragging(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file) handleFile(file);
   };
 
-  // אם המשתמש מוחק את התמונה (אפשרי להוסיף כפתור מחיקה), אפשר להגדיר כאן (רשות)
-  // למשל onImageChange(null);
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = () => {
+    setIsDragging(false);
+  };
+
+  const onDeleteImage = () => {
+    onImageChange(null);
+  };
 
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex flex-col items-center gap-2">
+      {/* תמונה עם Drag & Drop ואייקון פלוס */}
       <div
-        className="w-32 h-32 rounded-full overflow-hidden border-4 border-gray-300 cursor-pointer relative"
-        onClick={onImageClick}
-        title="לחץ להעלות תמונת פרופיל"
+        onClick={() => inputFileRef.current?.click()}
+        onDrop={handleDrop}
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
+        className={`relative w-24 h-24 rounded-full border-2 ${isDragging ? "border-blue-500 bg-blue-100" : "border-gray-300"
+          } cursor-pointer flex items-center justify-center overflow-hidden`}
+        title="לחץ כדי להעלות תמונה"
       >
         <img
-          src={imageBase64 || defaultImage || defaultProfileImage}
-          alt="Profile"
+          src={imageBase64 || defaultProfileImage}
+          alt="תמונת פרופיל"
           className="w-full h-full object-cover"
         />
-        <div className="absolute bottom-0 right-0 bg-blue-600 rounded-full p-2 m-2 text-white shadow-lg">
-          ✏️
+
+        {/* אייקון פלוס מעל התמונה (באמצע, חצי שקוף) */}
+        <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+          <div className="bg-white text-blue-600 rounded-full w-8 h-8 flex items-center justify-center text-xl font-bold shadow">
+            +
+          </div>
         </div>
       </div>
+
+
+      {/* כפתור מחיקה (רק אם יש תמונה) */}
+      {imageBase64 && (
+        <button
+          className="text-sm text-red-600 hover:underline"
+          onClick={onDeleteImage}
+        >
+          🗑️ מחק תמונה
+        </button>
+      )}
 
       <input
         type="file"
