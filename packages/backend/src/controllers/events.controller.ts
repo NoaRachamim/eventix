@@ -205,8 +205,8 @@ export const eventsController = {
 
   deleteEvent: async (req: Request, res: Response) => {
     const eventId = req.params.id;
-    // const userId = (req as any).user.userId;
-      const userId='1ca62447-e5e3-4188-b18d-1a3373bd9100'
+    const userId = (req as any).user.userId;
+      // const userId='1ca62447-e5e3-4188-b18d-1a3373bd9100'
     try {
       await deleteEvent(eventId, userId);
       res.status(204).send();

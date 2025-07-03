@@ -14,7 +14,7 @@ router.get('/:id', eventsController.getEventById);
 router.put('/:id', authMiddleware, eventsController.updateEvent);
 
 // מחיקת אירוע (רק למשתמש מחובר)
-router.delete('/:id',  eventsController.deleteEvent);
+router.delete('/:id', authMiddleware, eventsController.deleteEvent);
 
 router.post('/', eventsController.createEvent);
 router.get('/getParticipantOfEvent/:id', eventsController.getParticipantOfEvent);

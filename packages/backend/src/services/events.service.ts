@@ -166,51 +166,51 @@ export async  function getAllEvents(page = 1, limit = 5): Promise<{
   //   throw new Error('Permission denied: Only the organizer can delete this event');
   // }
 
-  // // שלב 3: שליפת כל המשתתפים לפני מחיקה
-  // const { data: participants, error: participantsError } = await supabase
-  //   .from('user_events')
-  //   .select('user_id, users(email)')
-  //   .eq('event_id', id);
-  // if (participantsError) throw new Error(participantsError.message);
+  // שלב 3: שליפת כל המשתתפים לפני מחיקה
+  const { data: participants, error: participantsError } = await supabase
+    .from('user_events')
+    .select('user_id, users(email)')
+    .eq('event_id', id);
+  if (participantsError) throw new Error(participantsError.message);
 
-  // // שלב 4: מחיקת user_events
-  // const { error: userEventsError } = await supabase
-  //   .from('user_events')
-  //   .delete()
-  //   .eq('event_id', id);
-  // if (userEventsError) throw new Error(userEventsError.message);
+  // שלב 4: מחיקת user_events
+  const { error: userEventsError } = await supabase
+    .from('user_events')
+    .delete()
+    .eq('event_id', id);
+  if (userEventsError) throw new Error(userEventsError.message);
 
-  // // שלב 5: מחיקת menuaction
-  // const { error: menuActionError } = await supabase
-  //   .from('menuaction')
-  //   .delete()
-  //   .eq('eventid', id);
-  // if (menuActionError) throw new Error(menuActionError.message);
+  // שלב 5: מחיקת menuaction
+  const { error: menuActionError } = await supabase
+    .from('menuaction')
+    .delete()
+    .eq('eventid', id);
+  if (menuActionError) throw new Error(menuActionError.message);
 
-  // // שלב 6: מחיקת shared_link
-  // const { error: sharedLinkError } = await supabase
-  //   .from('share_link')
-  //   .delete()
-  //   .eq('event_id', id);
-  // if (sharedLinkError) throw new Error(sharedLinkError.message+'shared_link'+id);
+  // שלב 6: מחיקת shared_link
+  const { error: sharedLinkError } = await supabase
+    .from('share_link')
+    .delete()
+    .eq('event_id', id);
+  if (sharedLinkError) throw new Error(sharedLinkError.message+'shared_link'+id);
 
-  // // שלב 7: מחיקת האירוע עצמו
-  // const { error } = await supabase
-  //   .from(tableName)
-  //   .delete()
-  //   .eq('id', id);
-  // if (error) {
-  //   throw new Error(error.message);
-  // }
+  // שלב 7: מחיקת האירוע עצמו
+  const { error } = await supabase
+    .from(tableName)
+    .delete()
+    .eq('id', id);
+  if (error) {
+    throw new Error(error.message);
+  }
 
-  // // שלב 8: שליחת עדכון במייל לכל המשתתפים
-  // const emails = participants
-  //   ?.map((p: any) => p.users?.email)
-  //   .filter((email: string | undefined) => !!email);
+  // שלב 8: שליחת עדכון במייל לכל המשתתפים
+  const emails = participants
+    ?.map((p: any) => p.users?.email)
+    .filter((email: string | undefined) => !!email);
 
-  // if (emails && emails.length > 0) {
-  //   // await sendEventDeletedEmail(event, emails);
-  // }
+  if (emails && emails.length > 0) {
+    // await sendEventDeletedEmail(event, emails);
+  }
 }
 // public async  updateEvent(id: string, updates: Partial<Event>, userId: string): Promise<Event> {
 //   // שלב 1: שליפת האירוע

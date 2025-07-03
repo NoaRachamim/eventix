@@ -1,7 +1,7 @@
 
 import { EventsResponse, EventResponse } from '@eventix/shared/src/types';
 import { Event } from '@eventix/shared/src/types';
-import { deleteRequest, getRequest, putRequest } from './apiServices';
+import { deleteRequest, getRequest, postRequest, putRequest } from './apiServices';
 
 // interface EventsResponse {
 //   success: boolean;
@@ -57,6 +57,14 @@ const eventService = {
       throw new Error(response.error || 'Failed to delete event');
     }
   },
+  // Create event function
+createEvent: async (eventData: Event): Promise<Event> => {
+  const response = await postRequest<EventResponse>(`/events`, eventData);
+  if (response.success && response.data) {
+    return response.data;
+  }
+  throw new Error(response.error || 'Failed to create event');
+},
 };
 
 export default eventService;
