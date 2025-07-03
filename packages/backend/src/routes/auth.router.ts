@@ -6,7 +6,7 @@ import { AuthController } from '../controllers/auth.controller';
 
 
 const router = Router();
-
+router.post('/forgot-password', AuthController.forgotPassword);
 router.post('/google/register', AuthController.googleRegister);
 router.post('/google/check', AuthController.checkIfUserExists);
 // הוספת הרישום הרגילה

@@ -2,17 +2,12 @@ import { OAuth2Client } from 'google-auth-library';
 import { createUser, findUserByGoogleId, getUserByEmail, setAuthCookies } from '../services/users.service';
 import { saveUserDietaryRestrictions } from './dietaryRestriction.service';
 import bcrypt from 'bcryptjs';
-// import jwt from 'jsonwebtoken';
 import { Response } from 'express';
-// import { User, UserRole } from '@eventix/shared'; // Importing User type from shared package
 
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
-// const ACCESS_TOKEN_EXPIRES_IN = '15m';
-// const REFRESH_TOKEN_EXPIRES_IN = '7d';
-
 
 class AuthService {
-
+  // רישום משתמש דרך גוגל
   async registerGoogleUser(token: string, res: Response) {
     const ticket = await client.verifyIdToken({
       idToken: token,
@@ -25,19 +20,21 @@ class AuthService {
       throw new Error('Invalid Google token');
     }
 
+    // בדיקה אם המשתמש כבר קיים לפי Google ID
     const existingUser = await findUserByGoogleId(payload.sub);
-
     if (existingUser) {
       const jwtPayload = { id: existingUser.id, email: existingUser.email };
       setAuthCookies(res, jwtPayload);
       return { isNewUser: false, user: existingUser };
     }
 
+    // בדיקה אם המייל כבר קיים במערכת
     const existingEmailUser = await getUserByEmail(payload.email);
     if (existingEmailUser) {
       throw new Error('Email is already registered with another account');
     }
 
+    // יצירת משתמש חדש
     const newUser = await createUser({
       name: payload.name,
       email: payload.email,
@@ -45,21 +42,18 @@ class AuthService {
       language: 'he',
       createdAt: new Date(),
       updatedAt: new Date(),
-      role: 'user' as const, // Default role, can be changed later
-      // dietaryRestrictions: [],
-
+      // role: 'user' as const, // אם קיים במודל User
+      dietaryRestrictions: [], // חובה לפי המודל שלך
     });
 
     const jwtPayload = { id: newUser.id, email: newUser.email };
     setAuthCookies(res, jwtPayload);
-    
+
     return { isNewUser: true, user: newUser };
   }
 
   /**
-   * Registers a new user with email, password, language, and dietary restrictions.
-   * Checks if the user already exists, hashes the password, saves the user, and links dietary restrictions if provided.
-   * Sets authentication cookies and returns the access token.
+   * רישום משתמש רגיל (אימייל+סיסמה)
    */
   async registerUser(
     payload: {
@@ -71,17 +65,17 @@ class AuthService {
     },
     res: Response
   ) {
-    // Check if user with email already exists
+    // בדיקה אם המשתמש כבר קיים
     const existingUser = await getUserByEmail(payload.email);
     if (existingUser) {
       throw new Error('User already exists');
     }
 
-    // Hash the user's password before saving
+    // הצפנת סיסמה
     const saltRounds = 10;
     const hashedPassword = await bcrypt.hash(payload.password, saltRounds);
 
-    // Prepare user object to store in database
+    // הכנת אובייקט משתמש לשמירה
     const userToSave = {
       name: payload.username,
       email: payload.email,
@@ -89,29 +83,25 @@ class AuthService {
       language: payload.language ?? 'he',
       createdAt: new Date(),
       updatedAt: new Date(),
-      role: 'user' as const,
-      // dietaryRestrictions: [], // ✅ הוספת שדה חובה
-
-      // Default role, can be changed later // Initialize empty array for dietary restrictions
+      role: 'user' as const, // אם קיים במודל User
+      dietaryRestrictions: [], // חובה לפי המודל שלך
     };
 
-    // Save the user to the database
+    // שמירת המשתמש במסד הנתונים
     const createdUser = await createUser(userToSave);
 
-    // ✅ Save dietary restrictions, if provided
+    // שמירת הגבלות תזונה אם יש
     if (payload.dietaryRestrictions && payload.dietaryRestrictions.length > 0) {
       await saveUserDietaryRestrictions(createdUser.id, payload.dietaryRestrictions);
     }
 
-    // Set auth cookies and return access token
+    // קביעת עוגיות התחברות
     setAuthCookies(res, {
       id: createdUser.id,
       email: createdUser.email,
     });
     return { success: true };
   }
-
-
 }
 
 export default new AuthService();

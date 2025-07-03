@@ -1,7 +1,10 @@
 import { Router } from 'express';
-import { usersController } from '../controllers/users.controllers';
+import { usersController} from '../controllers/users.controllers';
+ import { AuthController } from '../controllers/auth.controller';
+
 import { authMiddleware } from '../middlewares/authMiddleware';
 const router = Router();
+
 router.get('/:id', usersController.getUserById);
 //router.get('/', authMiddleware, usersController.getAllUsers);
 //router.post('/', usersController.createUser);
