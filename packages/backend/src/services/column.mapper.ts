@@ -111,10 +111,14 @@ export const columnMappings = {
       newposition: 'newPosition',
       iscategory: 'isCategory',
     } as const,
+<<<<<<< HEAD
   },
 
+=======
   }
+>>>>>>> 99738c942eced260a4fa49d58f897a29a73ae444
   // ... אפשר להוסיף טבלאות נוספות כאן
+};
 
 // פונקציה גנרית להמרת מפתחות
 export function mapKeys<T>(obj: any, map: Record<string, keyof T>): T {
