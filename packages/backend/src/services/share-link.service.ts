@@ -6,18 +6,6 @@ import { Attendee, Event, EventDetailsView, ShareLinkFullEvent,ShareLinkErrorRes
 // טבלת קישורים
 const tableName = 'share_link';
 
-type PublicEvent = Pick<Event, 'id' | 'title' | 'datetime' | 'location' | 'mealType'>;
-
-type ShareLinkSuccessResult = {
-  event: PublicEvent;
-  accessLevel: string;
-};
-
-// type ShareLinkErrorResult = {
-//   error: string;
-//   status: number;
-// };
-
 // הפונקציה הראשית
 export async function getEventByShareToken(
   token: string,
