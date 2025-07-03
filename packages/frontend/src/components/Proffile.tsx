@@ -7,6 +7,8 @@ import { FcGoogle } from 'react-icons/fc';
 import { FiLogOut } from 'react-icons/fi';
 import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
+import { sendAccountDeletedEmail } from "../services/usersService"; // הוסיפי ייבוא
+
 import "react-toastify/dist/ReactToastify.css";
 import { deleteAccount, fetchAuthenticatedUser, unlinkGoogleAccount } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
 import LinkGoogleAccount from "./LinkGoogleAccount";
@@ -230,22 +232,25 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     }
   };
   const handleDeleteAccount = async () => {
-    try {
-      const user = await fetchAuthenticatedUser();
-      const id = user.id;
-      /////////////עשיתי את זה כדי שבהמשך אני אשלח אליו אימייל עם הודעה על מחיקת החשבון
-      const email = user.email;
-      const result = await deleteAccount(id); // כאן מתבצעת קריאת הפונקציה deleteAccount
-      console.log("User deleted successfully:", result); // עדכון ההודעה
-      if (result) {
-        toast.success("!Account deleted successfully"); // עדכון הודעת הצלחה
-      }
-    } catch (error) {
-      console.error('Error deleting account: ', error); // עדכון השגיאה
-      toast.error("Something went wrong. Please try again.");
+  try {
+    const user = await fetchAuthenticatedUser();
+    const id = user.id;
+    const email = user.email;
+    const result = await deleteAccount(id);
+    if (result) {
+      // שליחת מייל מחיקת חשבון עם כל הפרמטרים
+      await sendAccountDeletedEmail(
+        email,
+        "Delete Account",
+        "החשבון שלך נמחק בהצלחה"
+      );
+      toast.success("!Account deleted successfully");
     }
-  };
-
+  } catch (error) {
+    console.error('Error deleting account: ', error);
+    toast.error("Something went wrong. Please try again.");
+  }
+};
   const handleSaveAll = async () => {
     if (!validateName(name)) {
       setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");

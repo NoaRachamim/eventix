@@ -119,3 +119,19 @@ export const deleteAccount = async (id: string): Promise<boolean> => {
     throw new Error('Something went wrong');
   }
 };
+export const sendAccountDeletedEmail = async (
+  to: string,
+  subject: string,
+  text: string
+): Promise<boolean> => {
+  try {
+    const response = await postRequest<{ message: string; error?: string }>(
+      '/email/',
+      { to, subject, text }
+    );
+    return !response.error;
+  } catch (error) {
+    console.error("Failed to send account deleted email:", error);
+    return false;
+  }
+};

@@ -45,6 +45,7 @@ export const eventsController = {
         return res.status(404).json({ success: false, error: 'you dont have access to see this event' });
       //שולחת לפעולה של הדתה לקבל את פרטי האירוע
       const event = await getEventById(req.params.id);
+      console.log(event)
       if (!event) {
         return res.status(404).json({ success: false, error: 'Event not found' });
       }
