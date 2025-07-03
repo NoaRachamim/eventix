@@ -10,8 +10,7 @@ interface Props {
 const DietaryRestrictionsTags: React.FC<Props> = ({ selected, onChange }) => {
   const [allOptions, setAllOptions] = useState<string[]>([]);
   const [error, setError] = useState<string>("");
-  const { t } = useTranslation();
-
+ const { t }: { t: (key: string) => string } = useTranslation();
   useEffect(() => {
     const fetchOptions = async () => {
       try {
