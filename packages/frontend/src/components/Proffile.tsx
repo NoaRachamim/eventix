@@ -1,6 +1,7 @@
 import { GoogleOAuthProvider } from "@react-oauth/google";
+import axios from "axios";
 import { AnimatePresence, motion } from "framer-motion";
-import { Pencil, Save, X } from "lucide-react";
+import { Pencil, RefreshCw, Save, X } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { FaCamera, FaLock, FaTrash } from "react-icons/fa";
 import { FcGoogle } from 'react-icons/fc';
@@ -8,19 +9,15 @@ import { FiLogOut } from 'react-icons/fi';
 import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import DietaryRestrictionsList from "./DietaryRestrictionsList";
-import { useAuth } from '../context/AuothContext';
-import axios from "axios";
 import Swal from 'sweetalert2';
-import { RefreshCw } from "lucide-react";
+import { useAuth } from '../context/AuothContext';
 import { fetchDietaryRestrictions } from "../services/apiServices"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
+import DietaryRestrictionsList from "./DietaryRestrictionsList";
 //  import { getMyProfile } from "../services/usersService"; 
 
 // import { getMyProfile } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
-import { set } from "react-hook-form";
-import { fetchAuthenticatedUser, unlinkGoogleAccount } from "../services/usersService";
+import { fetchAuthenticatedUser, unlinkGoogleAccount, updateUser } from "../services/usersService";
 import LinkGoogleAccount from "./LinkGoogleAccount";
-import { updateUser } from "../services/usersService";
 const GoogleIcon = FcGoogle as unknown as React.FC;
 const LockIcon = FaLock as unknown as React.FC;
 const TrashIcon = FaTrash as unknown as React.FC;
