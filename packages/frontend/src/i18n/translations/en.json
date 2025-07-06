@@ -32,7 +32,7 @@
     "event details": "Event Details",
     "back to events": "Back to Events",
     "edit event": "Edit Event",
-    "menu":"Show Menu",
+    "menu": "Show Menu",
     "update success": "Event updated successfully",
     "update error": "Error updating event",
     "no changes made": "No changes were made to the event",
@@ -137,6 +137,10 @@
     "participant_diet": "Dietary Restriction",
     "none": "—",
     "error_prefix": "error",
-    "Unknown error": "Unknown error"
+    "Unknown error": "Unknown error",
+    "event_details": "Full Event Details",
+    "join_success_message": "You have successfully joined the event",
+    "dietary_restrictions": "Dietary Restrictions",
+    "joining_loading": "Joining..."
   }
 }

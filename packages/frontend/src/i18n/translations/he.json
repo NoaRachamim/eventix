@@ -125,6 +125,10 @@
     "participant_diet": "מגבלת תזונה",
     "none": "—",
     "error_prefix": "שגיאה",
-    "Unknown error": "נתקל בשגיאה"
+    "Unknown error": "נתקל בשגיאה",
+    "event_details": "פרטי האירוע המלאים",
+    "join_success_message": "הצטרפת בהצלחה לאירוע",
+    "dietary_restrictions": "מגבלות תזונה",
+    "joining_loading": "מצטרף..."
   }
 }
