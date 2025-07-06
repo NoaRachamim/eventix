@@ -1,5 +1,5 @@
 import { EventsResponse } from '@eventix/shared';
-import axios, { AxiosInstance } from 'axios';
+import axios from 'axios';
 import Cookies from 'js-cookie';
 const BASE_URL = 'http://localhost:3001/api/';
 // Create a pre-configured Axios instance for API communication
@@ -12,20 +12,20 @@ export const apiService :AxiosInstance = axios.create({
 });
 // בקשת טוקן מה־cookie והוספה לכותרת
 apiService.interceptors.request.use(
-  (config) => {
+  (config:any) => {
     const token = Cookies.get('token');
     if (token) {
       config.headers['Authorization'] = `Bearer ${token}`;
     }
     return config;
   },
-  (error) => Promise.reject(error)
+  (error:any) => Promise.reject(error)
 );
 // טיפול בתשובות שגיאה
 // Handle global response errors
 apiService.interceptors.response.use(
-  (response) => response,
-  (error) => {
+  (response:any) => response,
+  (error:any) => {
     if (error.response) {
       console.error('Server Error:', error.response.data.message || error.response.statusText);
     } else if (error.request) {
