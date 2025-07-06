@@ -27,7 +27,7 @@ function EventsList() {
   const [itemsPerPage, setItemsPerPage] = useState<number>(5); // ברירת מחדל 5
   const { t }: { t: (key: string) => string } = useTranslation();
   const navigate = useNavigate();
-  const loadEvents = async (page: number = currentPage,perPage: number = itemsPerPage) => {
+  const loadEvents = async (page: number = currentPage, perPage: number = itemsPerPage) => {
     try {
       setLoading(true);
       setError(null);
@@ -37,7 +37,7 @@ function EventsList() {
         setEvents(response.data);
         setTotalPages(response.totalPages || 1);
         setCurrentPage(page);
-        console.log(" current page",page,"total pages",totalPages,"events",events)
+        console.log(" current page", page, "total pages", totalPages, "events", events)
         const upcoming: Event[] = [];
         const past: Event[] = [];
         const now = new Date()
@@ -82,7 +82,7 @@ function EventsList() {
 
   // כל פעם שמשתנה itemsPerPage
   useEffect(() => {
-    loadEvents(1,itemsPerPage); // חזרה לעמוד ראשון
+    loadEvents(1, itemsPerPage); // חזרה לעמוד ראשון
   }, [itemsPerPage]);
 
 
@@ -172,7 +172,7 @@ function EventsList() {
       </header>
       <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
 
-{/*מציג את התחבה מספר אירועים לעמוד*/}
+        {/*מציג את תיבה+++ מספר אירועים לעמוד*/}
         <div style={{ marginBottom: '20px', textAlign: 'left' }}>
           <label htmlFor="perPageSelect" style={{ marginRight: '8px', fontWeight: 'bold', direction: 'rtl' }}>
             {t('EventList.Number of events per page')}:
@@ -190,14 +190,14 @@ function EventsList() {
               border: '1px solid #ccc',
             }}
           >
-             {[5, 10, 20, 50].map((n) => (
-      <option key={n} value={n}>{n}</option>
-    ))}
+            {[5, 10, 20, 50].map((n) => (
+              <option key={n} value={n}>{n}</option>
+            ))}
           </select>
         </div>
 
 
-{/*כפתור להוספת אירוע*/}
+        {/*כפתור להוספת אירוע*/}
         <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
           <button
             style={{
@@ -362,12 +362,6 @@ function EventsList() {
           </div>
         )}
 
-
-
-
-
-
-
         {error && (
           <div style={{
             padding: '12px',
@@ -380,8 +374,6 @@ function EventsList() {
             Error: {error}
           </div>
         )}
-
-
 
         {/* פרופיל צידי */}
         {isProfileOpen && (
@@ -461,7 +453,7 @@ function EventsList() {
           </div>
         )}
 
-         {/*במקרה שלוחצים על אירוע*/}
+        {/*במקרה שלוחצים על אירוע*/}
         {selectedEvent && (
           <div>
             <button

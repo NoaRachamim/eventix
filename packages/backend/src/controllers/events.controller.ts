@@ -10,9 +10,32 @@ import { error } from 'console';
 import { JwtPayload } from 'jsonwebtoken';
 import { Event } from '@eventix/shared';
 import { createEvent, getAllEvents, getEventById, getParticipantOfEvent } from '../services/events.service';
+import path from 'path'
+import fs from 'fs'
+import multer from 'multer';
+
 
 const userEventService = new UserEventService();
+
+//הגדרת תקיית יעד לשמירת התמונות
+const uploadDir=path.join(__dirname,'../uploads')
+if(fs.existsSync(uploadDir)){
+  fs.mkdirSync(uploadDir)
+}
+
+const storage=multer.diskStorage({
+  destination:(req,file,cb)=>{
+    cb(null,uploadDir)//תקיית לשמירת התמונות
+  },
+  filename:(req,file,cb)=>{
+    const uniqueName=`${Date.now()}-${file.originalname}}`
+    cb(null,uniqueName)
+  }
+})
+const upload=multer({storage})
 export const eventsController = {
+
+uploadImage:upload.single('images'),
 
   getAllEvents: async (req: Request, res: Response) => {
     try {
@@ -72,6 +95,7 @@ export const eventsController = {
       language,
       mealType,
       expectedCount,
+      isLimited
     } = req.body;
 
     // ולידציה דינמית לשדות חובה
@@ -91,9 +115,13 @@ export const eventsController = {
     }
 
     try {
+const imagePath=req.file?`/uploads/${req.file.filename}`:null
+
+
+
       //שולפת את האירוע מהבודי
            // createdBy req.user?.userId,
-      const event = {...req.body,  createdBy:'04fc1787-e65f-43fc-bed9-4c6902d760ba'}
+      const event = {...req.body,  createdBy:'04fc1787-e65f-43fc-bed9-4c6902d760ba',thumbnail:imagePath}
   
       //שןלחת לפעולה שכתובה בדתה
       const newEvent = await createEvent(event)

@@ -14,6 +14,6 @@ router.get('/:id', eventsController.getEventById);
 // });
 
 
-router.post('/', eventsController.createEvent);
+router.post('/',eventsController.uploadImage, eventsController.createEvent);
 router.get('/getParticipantOfEvent/:id', eventsController.getParticipantOfEvent);
 export default router;
