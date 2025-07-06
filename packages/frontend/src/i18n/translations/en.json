@@ -1,4 +1,6 @@
 {
+  "menu":"Show Menu",
+  "participants":"Participants with dietary restrictions",
   "title": "Eventix",
   "not_found": "404 - Page not found",
   "Events": {
@@ -112,10 +114,13 @@
       "other": "Other"
     },
     "expected count": "Expected Count",
-    "is limited": "Is Limited",
+    "is limited": "is count of guests limited",
+    "yes": "Yes",
+    "no": "No",
     "duplicate event": "Duplicate Event",
     "save": "Save Changes",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "image": "Image"
   },
 
    "MenuDisplay": {
