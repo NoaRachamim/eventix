@@ -1,9 +1,10 @@
 import { log } from 'console';
-import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 import { Event } from '@eventix/shared';
 import jwt from 'jsonwebtoken';
 import { Attendee } from '@eventix/shared/src';
+import { columnMappings, mapKeys } from './column.mapper';
+
 
 // טבלת האירועים
 const tableName = 'events';

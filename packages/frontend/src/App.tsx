@@ -1,13 +1,14 @@
-import { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
-import './App.css';
-import EventDetails from './components/EventDetails';
+import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import EventsList from './components/EventsList';
+import EventDetails from './components/EventDetails';
 import LanguageSwitcher from './components/LanguageSwitcher';
+import { useTranslation } from 'react-i18next';
+import MenuDisplay from './components/MenuDisplay';
+
+import './App.css';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
-import MenuDisplay from './components/MenuDisplay';
 import i18n from './i18n/i18n';
 import MealInvitation from './components/EventFullView';
 import { ToastContainer } from 'react-toastify';
@@ -42,6 +43,7 @@ function App() {
           <Route path="/events" element={<EventsList />} />
           <Route path="/share/:token" element={<EventShareRouter />} />
           <Route path="/event/:id" element={<EventDetails />} />
+          <Route path="/menu/:eventId" element={<MenuDisplay />} />
           <Route path="/register" element={<SignupForm />} />
           <Route path="/login_page" element={<LoginPage />} />
           <Route path="/login" element={<Login />} />
@@ -49,7 +51,6 @@ function App() {
           <Route path="/menu/:eventId/" element={<MenuDisplay />} />
           {/* Add more routes as needed */}
           <Route path="*" element={<div>404 Not Found</div>} />
-          <Route path="/menu/:eventId" element={<MenuDisplay />} />
         </Routes>
       </Router>
       </div>

@@ -294,7 +294,7 @@ function EventsList() {
                     onClick={handleEventClick}
                     onDelete={handleDelete}
                     isOrganizer={currentUserId === event.createdBy}
-                    // isOrganizer={true}
+                  // isOrganizer={true}
                   />
                 ))}
               </div>
@@ -377,7 +377,7 @@ function EventsList() {
                     onClick={handleEventClick}
                     onDelete={handleDelete}
                     isOrganizer={currentUserId === event.createdBy}
-                    // isOrganizer={true}
+                  // isOrganizer={true}
                   />
                 ))}
               </div>

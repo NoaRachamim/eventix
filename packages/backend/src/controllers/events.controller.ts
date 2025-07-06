@@ -1,3 +1,4 @@
+
 import { Request, Response } from 'express';
 import { createEvent, getAllEvents, getEventAttendees, getEventById, handleJoinEvent, updateEvent } from '../services/events.service';
 import { EventsResponse, EventResponse } from '@eventix/shared';
@@ -12,7 +13,9 @@ import { JwtPayload } from 'jsonwebtoken';
 import { UserEventService } from '../services/event_user.service';
 import { AttendeesResponse } from '@eventix/shared/src';
 
+
 const userEventService = new UserEventService();
+
 
 export const eventsController = {
   getAllEvents: async (req: Request, res: Response) => {
@@ -79,6 +82,7 @@ export const eventsController = {
       return res.status(500).json({ success: false, error: 'Internal server error' });
     }
   },
+
 
   //  createEvent: async (req: Request& { user?: JwtPayload }, res: Response) => {
   // פעולה להוספת אירוע
