@@ -1,17 +1,14 @@
 import { UserRole } from "@eventix/shared";
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
-
 //Defines what the information contained within the token looks like
 interface JwtPayload {
     userId: string;
     email?: string;
-    role?: UserRole;
+    role?: string; // Optional, can be used for role-based access control
 }
-
 //Sets the maximum time without activity: 30 minutes.
 const MAX_INACTIVITY_MS = 30 * 60 * 1000;
-
 export const authMiddleware = async (
     req: Request & { user?: JwtPayload },
     res: Response,
@@ -21,6 +18,7 @@ export const authMiddleware = async (
     const refreshToken = req.cookies?.refreshToken;
     const lastActivity = req.cookies?.lastActivity;
     const now = Date.now();
+   
 
     console.log("🔐 Auth Middleware triggered");
     console.log("📦 Cookies received:", {
@@ -65,14 +63,12 @@ export const authMiddleware = async (
                 process.env.JWT_SECRET!,
                 { expiresIn: '15m' }
             );
-
             res.cookie('accessToken', newAccessToken, {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',
                 sameSite: 'lax',
                 maxAge: 15 * 60 * 1000,
             });
-
             res.cookie('lastActivity', now.toString(), {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',

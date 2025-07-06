@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
-import { getAuthenticatedUserInfo, getUserByEmail, verifyGoogleToken,getUserById, setAuthCookies , updateUserPasswordHashById, isStrongPassword, sendPasswordChangeEmail
+import {
+    getAuthenticatedUserInfo, getUserByEmail, verifyGoogleToken, getUserById, setAuthCookies, updateUserPasswordHashById, isStrongPassword, sendPasswordChangeEmail
 } from '../services/users.service';
 import { UserRole } from '@eventix/shared';
 import bcrypt from 'bcryptjs';
@@ -85,49 +86,49 @@ export const usersController = {
         }
     },
 
-changePassword: async (req: Request & { user?: { userId: string; name?: string; email?: string; role?: UserRole } }, res: Response) => {
-    const { oldPassword, newPassword } = req.body;
-    const userId = req.user?.userId;
-    console.log('Change password request:', req.body);
-    try {
-        // בדוק אם userId קיים
-        if (!userId) {
-            console.warn('Change password request without userId',{userId});
-            return res.status(401).json({ success: false, error: 'User ID is required' });
+    changePassword: async (req: Request & { user?: { userId: string; name?: string; email?: string; role?: UserRole } }, res: Response) => {
+        const { oldPassword, newPassword } = req.body;
+        const userId = req.user?.userId;
+        console.log('Change password request:', req.body);
+        try {
+            // בדוק אם userId קיים
+            if (!userId) {
+                console.warn('Change password request without userId', { userId });
+                return res.status(401).json({ success: false, error: 'User ID is required' });
+            }
+
+            // קבל את המשתמש על פי ה-userId
+            const user = await getUserById(userId);
+            if (!user || !user.passwordHash) {
+                return res.status(401).json({ success: false, error: 'User not found' });
+            }
+            console.log('Current password:', oldPassword);
+            console.log('Stored password hash:', user.passwordHash);
+
+            const isMatch = await bcrypt.compare(oldPassword, user.passwordHash);
+            if (!isMatch) {
+                return res.status(401).json({ success: false, error: 'Current password is incorrect' });
+            }
+
+            if (!isStrongPassword(newPassword)) {
+                return res.status(400).json({ success: false, error: 'Password too weak. Must be at least 8 chars, include uppercase, lowercase, number and special char.' });
+            }
+
+            const newHash = await bcrypt.hash(newPassword, 10);
+            console.log('New password hash:', newHash);
+            const updated = await updateUserPasswordHashById(userId, newHash);
+            console.log('Password update result:', { updated });
+            if (!updated) {
+                return res.status(500).json({ success: false, error: 'Failed to update password' });
+            }
+            //כאן צריך לשלוח מייל למשתמש שהסיסמא שלו שונתה - עדיין לא עובד
+            // שליחת מייל אישור
+            await sendPasswordChangeEmail(user.email);
+
+            res.json({ success: true });
+        } catch (error) {
+            console.error('Error during password change:', error);
+            res.status(500).json({ success: false, error: 'Server error' });
         }
-
-        // קבל את המשתמש על פי ה-userId
-        const user = await getUserById(userId); 
-        if (!user || !user.passwordHash) {
-            return res.status(401).json({ success: false, error: 'User not found' });
-        }
-        console.log('Current password:', oldPassword);
-        console.log('Stored password hash:', user.passwordHash);
-
-        const isMatch = await bcrypt.compare(oldPassword, user.passwordHash);
-        if (!isMatch) {
-            return res.status(401).json({ success: false, error: 'Current password is incorrect' });
-        }
-
-        if (!isStrongPassword(newPassword)) {
-            return res.status(400).json({ success: false, error: 'Password too weak. Must be at least 8 chars, include uppercase, lowercase, number and special char.' });
-        }
-
-        const newHash = await bcrypt.hash(newPassword, 10);
-        console.log('New password hash:', newHash);
-        const updated = await updateUserPasswordHashById(userId, newHash); 
-        console.log('Password update result:', { updated });
-        if (!updated) {
-            return res.status(500).json({ success: false, error: 'Failed to update password' });
-        }
-
-        // שליחת מייל אישור
-        await sendPasswordChangeEmail(user.email);
-
-        res.json({ success: true });
-    } catch (error) {
-        console.error('Error during password change:', error);
-        res.status(500).json({ success: false, error: 'Server error' });
     }
-}
 };

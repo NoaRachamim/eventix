@@ -6,5 +6,23 @@
   },
   "Login": {
     "email": "Email"
+  },
+  "ChangePassword": {
+    "title": "Change Password",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm New Password",
+    "changeButton": "Change Password",
+    "closeButton": "Close"
+  },
+  "error": {
+    "all_fields_required": "All fields are required.",
+    "passwords_do_not_match": "New passwords do not match.",
+    "password_too_short": "New password must be at least 6 characters long.",
+    "password_change_failed": "Password change failed.",
+    "something_went_wrong": "Something went wrong"
+  },
+  "success": {
+    "password_changed": "Password changed successfully!"
   }
 }

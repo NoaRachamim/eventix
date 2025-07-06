@@ -11,4 +11,6 @@ router.post('/login', usersController.login);
 router.post('/changePassword', authMiddleware, usersController.changePassword);
 router.get('/:email', usersController.getUserByEmail);
 
+
+router.post('/login', usersController.login); // Assuming you have a loginUser method in your controller
 export default router;
