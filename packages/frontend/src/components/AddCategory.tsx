@@ -17,7 +17,7 @@ const AddCategory: React.FC = () => {
     const { t }: { t: (key: string) => string } = useTranslation();
     const [userId, setUserId] = useState<string | null>(null);
     const [send, setSending] = useState<boolean>(false);
-    const { id } = useParams<{ id: string }>();
+    const { eventId } = useParams<{ eventId: string }>();
     useEffect(() => {
         if (incorrectInput) {
             checkAndSendInputValue();
@@ -56,7 +56,7 @@ const AddCategory: React.FC = () => {
     }
     const addCategorySend = async (nameCategory: string) => {
         try {
-            if (!id) {
+            if (!eventId) {
                 throw new Error(t('addCategory.alert.unknownEvent'));
             }
             if (!userId) {
@@ -72,13 +72,13 @@ const AddCategory: React.FC = () => {
             };
             const menuAction: MenuAction = {
                 id: "",
-                eventId: id,
+                eventId: eventId,
                 userId: userId,
                 actionType: 'add_category',
                 actionData: menuActionData,
                 timestamp: new Date()
             }
-            const menuActionResponse: string = await addMenuAction(menuAction);
+            const menuActionResponse: boolean = await addMenuAction(menuAction);
             setIsSucceeded(true);
             setAssignedMenuItems(null);
         }

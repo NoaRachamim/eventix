@@ -5,21 +5,18 @@ import { getRequest } from './apiServices';
 
 
 interface MenuActionResponse {
-  status: number,
-  data: {
-    success: boolean;
+  success: boolean,
     data?: string;
     error?: string;
-  }
 }
 
-export const addMenuAction = async (menuAction: MenuAction): Promise<string> => {
-  const addedMenuAction = await postRequest<MenuActionResponse>('/menu/', { menuAction });
-  if (addedMenuAction.status === 200) {
-    return addedMenuAction.data.data || "הקטגוריה נוספה בהצלחה";
+export const addMenuAction = async (menuAction: MenuAction): Promise<boolean> => {
+  const addedMenuAction = await postRequest<MenuActionResponse>('/menu-actions', { menuAction });
+  if (addedMenuAction.success) {
+    return addedMenuAction.success;
   }
   else {
-    throw new Error(addedMenuAction.data.error || 'Failed to add category');
+    throw new Error(addedMenuAction.error || 'Failed to add category');
   }
 }
 interface AssignedMenuResponse {

@@ -42,8 +42,8 @@ export const eventsController = {
 
       console.log(userEvent)
       //מוודא שלמשתמש יש גישה לראות את פרטי האירוע
-      if (userEvent.find(x => x.eventId == eventId && x.userId == userId) == null)
-        return res.status(404).json({ success: false, error: 'you dont have access to see this event' });
+      //if (userEvent.find(x => x.eventId == eventId && x.userId == userId) == null)
+        //return res.status(404).json({ success: false, error: 'you dont have access to see this event' });
       //שולחת לפעולה של הדתה לקבל את פרטי האירוע
       const event = await getEventById(req.params.id);
       if (!event) {
