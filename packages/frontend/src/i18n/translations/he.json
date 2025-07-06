@@ -44,12 +44,12 @@
     "error": "שגיאה בהתחברות עם גוגל"
   }
 },
-  "EventCard":{
-    "id":"מזהה",
-    "role":"תפקיד",
-    "expected guests":"אורחים צפויים",
-    "where":"איפה",
-    "when":"מתי",
+  "EventCard": {
+    "id": "מזהה",
+    "role": "תפקיד",
+    "expected guests": "אורחים צפויים",
+    "where": "איפה",
+    "when": "מתי",
     "delete": "מחק אירוע"
   },
   "EventDetails": {
