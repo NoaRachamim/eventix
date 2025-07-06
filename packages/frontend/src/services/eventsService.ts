@@ -1,19 +1,24 @@
+import { Event, AccessLevel } from '@eventix/shared';
+import { EventResponse, EventsResponse } from '@eventix/shared';
+import { EventDetailsView } from '@eventix/shared/src';
+import { deleteRequest, getRequest, putRequest, postRequest} from './apiServices';
 
-import { EventsResponse, EventResponse } from '@eventix/shared/src/types';
-import { Event } from '@eventix/shared/src/types';
-import { deleteRequest, getRequest, postRequest, putRequest } from './apiServices';
 
-// interface EventsResponse {
-//   success: boolean;
-//   data: Event[];
-//   error?: string;
-// }
+export interface SharedEventResponse {
+  success: boolean;
+  error?: string;
+  data: {
+    eventPreview: EventDetailsView;
+    isAuthenticated: boolean;
+    accessLevel: AccessLevel;
+  };
+}
 
-// interface EventResponse {
-//   success: boolean;
-//   data: Event;
-//   error?: string;
-// }
+interface JoinEventResponse {
+  success: boolean;
+  data: Event;
+  error?: string;
+}
 
 const eventService = {
   getEvents: async (page: number = 1, limit: number = 5): Promise<{
@@ -65,6 +70,88 @@ const eventService = {
     }
     throw new Error(response.error || 'Failed to create event');
   },
+  
+  fetchEventDetails: async (eventId: string): Promise<Event> => {
+    const response = await getRequest<EventResponse>(`/events/${eventId}`);
+    if (response.success && response.data) {
+      return response.data;
+    } else {
+      throw new Error(response.error || 'Failed to fetch event');
+    }
+  },
+
+  fetchEventByToken: async (token: string): Promise<{
+    event: EventDetailsView;
+    isAuthenticated: boolean;
+    accessLevel: AccessLevel;
+  }> => {
+    const response = await getRequest<SharedEventResponse>(`/share-link/by-token/${token}`);
+    if (response.success && response.data) {
+      return {
+        event: response.data.eventPreview,
+        isAuthenticated: response.data.isAuthenticated,
+        accessLevel: response.data.accessLevel,
+      };
+    } else {
+      throw new Error(response.error || 'event isn\'t exist or expired');
+    }
+  },
+
+  handleJoinEvent: async (userId: string, token: string): Promise<Event> => {
+    try {
+      const response = await postRequest<JoinEventResponse>(
+        '/events/JoiningTheEvent',
+        { userId, token }
+      );
+
+      if (response.success && response.data) {
+        return response.data;
+      } else {
+        throw new Error(response.error || 'Unknown error');
+      }
+
+    } catch (error: any) {
+      let errorMessage = 'Failed to join event: An unexpected error occurred.';
+
+      if (error.response && error.response.status) {
+        switch (error.response.status) {
+          case 400:
+            errorMessage = error.response.data?.error || 'Missing token or user data.';
+            break;
+          case 404:
+            errorMessage = error.response.data?.error || 'Invalid or expired link.';
+            break;
+          case 410:
+            errorMessage = error.response.data?.error || 'Link has expired.';
+            break;
+          case 403:
+            errorMessage = error.response.data?.error || 'Access denied or event is full.';
+            break;
+          case 409:
+            errorMessage = error.response.data?.error || 'You have already joined this event.';
+            break;
+          case 500:
+            errorMessage = error.response.data?.error || 'Internal server error.';
+            break;
+          default:
+            errorMessage = error.response.data?.error || `Server error: ${error.response.status}`;
+        }
+      } else if (error.message) {
+        errorMessage = error.message;
+      }
+
+      throw new Error(errorMessage);
+    }
+  },
 };
+
+// כאן מייצאים גם את הפונקציות עצמן
+export const {
+  getEvents,
+  getEventById,
+  fetchEventDetails,
+  fetchEventByToken,
+  handleJoinEvent,
+} = eventService;
 
 export default eventService;

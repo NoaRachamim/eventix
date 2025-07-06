@@ -27,7 +27,14 @@ function Login() {
       const loginSuccessful = await loginUser(email, password);
       if (loginSuccessful) {
         toast.success("Login successful!");
-        setTimeout(() => navigate("/events"), 1000);
+        setTimeout(() => {
+          const s = localStorage.getItem('eventSharedUrl');
+          if (s != null) {
+            localStorage.removeItem('eventSharedUrl');
+            navigate(s);
+          } else {
+            navigate('/events');
+          }}, 1000);
       }
     } catch (error: any) {
       toast.error(error.message || "Something went wrong");
@@ -41,6 +48,7 @@ function Login() {
   };
 
   return (
+  
     <div className={styles.container}>
       <div className={styles.card}>
         <h1 className={styles.title}>Eventix</h1>
