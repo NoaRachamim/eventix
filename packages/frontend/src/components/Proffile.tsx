@@ -238,18 +238,23 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     const email = user.email;
     const result = await deleteAccount(id);
     if (result) {
-      // שליחת מייל מחיקת חשבון עם כל הפרמטרים
       await sendAccountDeletedEmail(
         email,
         "Delete Account",
         "החשבון שלך נמחק בהצלחה"
       );
       toast.success("!Account deleted successfully");
+      setTimeout(() => {
+        navigate("/login");
+      }, 5000); 
+     
     }
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error deleting account: ', error);
-    toast.error("Something went wrong. Please try again.");
+    // אם יש error.message נציג אותו, אחרת הודעה כללית
+    toast.error(error.message || "Something went wrong. Please try again.");
   }
+  
 };
   const handleSaveAll = async () => {
     if (!validateName(name)) {

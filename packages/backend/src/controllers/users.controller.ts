@@ -10,7 +10,8 @@ import { getAuthenticatedUserInfo, getUserByEmail, setAuthCookies, unlinkGoogle,
 
 import { OAuth2Client } from 'google-auth-library';
 import { getAllUsers, getUserById, linkGoogleAccount } from '../services/users.service';
-
+import { UserEventService } from '../services/event_user.service';
+const userEventService = new UserEventService();
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 if (!CLIENT_ID) {
    console.error('❌ GOOGLE_CLIENT_ID is not defined in environment variables');
@@ -289,26 +290,35 @@ export const usersController = {
 
   // פונקציית מחיקת משתמש
   deleteAccount: async (req: Request, res: Response) => {
-    const userId = req.params.id; // קבלת ה-ID מהפרמטרים של הבקשה
-    console.log("Deleting user with ID:", userId);
-    
-    try {
-      const { data, error } = await supabase
-        .from('users') // החלף בשם הטבלה שלך
-        .delete()
-        .match({ id: userId }); // מחק את הרשומה עם ה-ID המתאים
+  const userId = req.params.id;
 
-      if (error) {
-        console.log("Error deleting user:", error);
-        return res.status(500).json({ message: 'Error deleting user from database' });
-      }
-
-      res.status(200).json({success: true, message: 'Account deleted successfully' });
-    } catch (error) {
-      console.error('Error occurred:', error);
-      res.status(500).json({ message: 'Something went wrong' });
+  try {
+    // בדיקה אם למשתמש יש אירועים משויכים
+    const userEvents = await userEventService.getUserEventByUserId(userId);
+    if (userEvents && userEvents.length > 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'A user associated with events cannot be deleted. Remove them from the events before deleting.'
+      });
     }
+
+    // ...המשך הקוד הקיים שלך...
+    const { data, error } = await supabase
+      .from('users')
+      .delete()
+      .match({ id: userId });
+
+    if (error) {
+      console.log("Error deleting user:", error);
+      return res.status(500).json({ message: 'Error deleting user from database' });
+    }
+
+    res.status(200).json({success: true, message: 'Account deleted successfully' });
+  } catch (error) {
+    console.error('Error occurred:', error);
+    res.status(500).json({ message: 'Something went wrong' });
   }
+}
 }
 
 
