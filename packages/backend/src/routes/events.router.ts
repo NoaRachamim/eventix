@@ -4,9 +4,6 @@ import { authMiddleware } from '../middlewares/authMiddleware';
 const router = Router();
 
 router.get('/', eventsController.getAllEvents);
-// router.get('/:id',authMiddleware, eventsController.getEventById);
-// router.post('/',authMiddleware, eventsController.createEvent);
-
 router.get('/:id', eventsController.getEventById);
 
 // router.get("/dashboard", authMiddleware, (req, res) => {
@@ -16,4 +13,12 @@ router.get('/:id', eventsController.getEventById);
 
 router.post('/',eventsController.uploadImage, eventsController.createEvent);
 router.get('/getParticipantOfEvent/:id', eventsController.getParticipantOfEvent);
+router.put('/:id', eventsController.updateEvent);
+
+
+router.get("/dashboard", authMiddleware, (req, res) => {
+  res.json({ message: `Hello ${req.params?.email}` });
+});
+router.get('/:eventId/attendees', eventsController.getEventAttendees);
+router.post('/JoiningTheEvent', eventsController.joinEvent);
 export default router;

@@ -9,6 +9,12 @@ import { FaUserCircle } from 'react-icons/fa';
 import 'react-tooltip/dist/react-tooltip.css';
 import Profile from '../components/Proffile';
 import { Tooltip } from 'react-tooltip';
+import eventsService from '../services/eventsService';
+import { fetchAuthenticatedUser } from '../services/usersService';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import Swal from 'sweetalert2';
+
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const UserIcon = FaUserCircle as React.FC;
@@ -21,7 +27,6 @@ function EventsList() {
   const [viewMode, setViewMode] = useState<'cards' | 'rows'>('cards');
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [profileImage, setProfileImage] = useState<string | null>(null);
-
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState<number>(5); // ברירת מחדל 5
@@ -49,7 +54,6 @@ function EventsList() {
             past.push(element);
           }
         }
-
         setUpcomingEvents(upcoming);
         setPastEvents(past);
         console.log("upcoming events", Upcomingevents)
@@ -73,28 +77,58 @@ function EventsList() {
       setHealthStatus('unhealthy');
     }
   };
-
   // בטעינה ראשונית
   useEffect(() => {
     loadEvents();
     checkHealth();
   }, []);
-
   // כל פעם שמשתנה itemsPerPage
   useEffect(() => {
     loadEvents(1, itemsPerPage); // חזרה לעמוד ראשון
   }, [itemsPerPage]);
 
 
-
-
-
   const handleEventClick = (event: Event) => {
     navigate(`/event/${event.id}`);
   };
+
+  const handleDelete = async (id: string) => {
+    const result = await Swal.fire({
+      title: t('EventList.confirm delete'),
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: t('EventList.delete'),
+      cancelButtonText: t('EventList.cancel'),
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+    });
+    if (!result.isConfirmed) return;
+    try {
+      await eventsService.delete(id);
+      await loadEvents();
+      toast.success(t('EventList.delete success'), { position: 'top-center', autoClose: 2500 });
+    } catch (err) {
+      toast.error(t('EventList.delete error'), { position: 'top-center', autoClose: 3000 });
+    }
+  };
+
+  //כדי לדעת מי מחובר... דרך ה API
+  useEffect(() => {
+    const loadUser = async () => {
+      try {
+        const user = await fetchAuthenticatedUser();
+        setCurrentUserId(user?.id);
+      } catch (err) {
+        console.error('Failed to fetch current user', err);
+      }
+    };
+    loadUser();
+  }, []);
+
   const clearSelection = () => {
     setSelectedEvent(null);
   };
+
   return (
     <div>
       <header style={{
@@ -198,6 +232,7 @@ function EventsList() {
 
 
         {/*כפתור להוספת אירוע*/}
+
         <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
           <button
             style={{
@@ -256,23 +291,46 @@ function EventsList() {
             {viewMode === 'cards' ? (
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '16px' }}>
                 {Upcomingevents.map((event) => (
-                  <EventCard key={event.id} event={event} onClick={handleEventClick} />
+                  <EventCard
+                    key={event.id}
+                    event={event}
+                    onClick={handleEventClick}
+                    onDelete={handleDelete}
+                    isOrganizer={currentUserId === event.createdBy}
+                    // isOrganizer={true}
+                  />
                 ))}
               </div>
             ) : (
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
                   <tr style={{ backgroundColor: '#f2f2f2' }}>
+                    <th></th> {/* עמודה למחיקה */}
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.title')}</th>
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.date')}</th>
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.location')}</th>
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.role')}</th>
-                    <th></th>
+                    <th></th> {/* עמודה לצפייה */}
                   </tr>
                 </thead>
                 <tbody>
                   {Upcomingevents.map((event) => (
                     <tr key={event.id}>
+                      <td style={{ padding: '10px', border: '1px solid #ddd', textAlign: 'center' }}>
+                        {event.createdBy === currentUserId && (
+                          <button
+                            style={{
+                              padding: '4px 8px',
+                              backgroundColor: loading ? '#ccc' : 'red',
+                              color: 'white',
+                              border: 'none',
+                            borderRadius: '4px',
+                            cursor: loading ? 'not-allowed' : 'pointer'
+                          }}
+                          onClick={() => handleDelete(event.id)}
+                        >{t('EventList.delete')}</button>
+                        )}
+                      </td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.title}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{new Date(event.datetime).toLocaleString()}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.location}</td>
@@ -288,7 +346,7 @@ function EventsList() {
                             cursor: loading ? 'not-allowed' : 'pointer'
                           }}
                           onClick={() => handleEventClick(event)}
-                        >צפייה</button>
+                        >{t('EventList.show')}</button>
                       </td>
                     </tr>
                   ))}
@@ -320,6 +378,9 @@ function EventsList() {
                     key={event.id}
                     event={event}
                     onClick={handleEventClick}
+                    onDelete={handleDelete}
+                    // isOrganizer={currentUserId === event.createdBy}
+                    // isOrganizer={true}
                   />
                 ))}
               </div>
@@ -327,15 +388,32 @@ function EventsList() {
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
                   <tr style={{ backgroundColor: '#f2f2f2' }}>
+                    <th></th> {/* עמודה למחיקה */}
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.title')}</th>
-                    <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.date')}</th>
+                    <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.datetime')}</th>
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.location')}</th>
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.role')}</th>
+                    <th></th> {/* עמודה לצפייה */}
                   </tr>
                 </thead>
                 <tbody>
                   {PastEvents.map((event) => (
                     <tr key={event.id}>
+                      <td style={{ padding: '10px', border: '1px solid #ddd', textAlign: 'center' }}>
+                        {event.createdBy === currentUserId && (
+                          <button
+                            style={{
+                              padding: '4px 8px',
+                              backgroundColor: loading ? '#ccc' : 'red',
+                              color: 'white',
+                              border: 'none',
+                            borderRadius: '4px',
+                            cursor: loading ? 'not-allowed' : 'pointer'
+                          }}
+                          onClick={() => handleDelete(event.id)}
+                        >{t('EventList.delete')}</button>
+                        )}
+                      </td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.title}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{new Date(event.datetime).toLocaleString()}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.location}</td>
@@ -350,6 +428,19 @@ function EventsList() {
                           cursor: loading ? 'not-allowed' : 'pointer'
                         }}
                         onClick={() => handleEventClick(event)}>צפייה</button>
+                      <td style={{ padding: '10px', border: '1px solid #ddd' }}>
+                        <button
+                          style={{
+                            padding: '4px 8px',
+                            backgroundColor: loading ? '#ccc' : '#28a745',
+                            color: 'white',
+                            border: 'none',
+                            borderRadius: '4px',
+                            cursor: loading ? 'not-allowed' : 'pointer'
+                          }}
+                          onClick={() => handleEventClick(event)}
+                        >{t('EventList.show')}</button>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -359,6 +450,29 @@ function EventsList() {
         ) : (
           <div style={{ textAlign: 'center', padding: '20px', color: '#666' }}>
             {t('EventList.there are no previous events')}
+          </div>
+        )}
+
+        {/* הצגת פרטי אירוע נבחר */}
+        {selectedEvent && (
+          <div>
+            <button
+              onClick={clearSelection}
+              style={{
+                marginBottom: '20px',
+                padding: '8px 16px',
+                backgroundColor: '#007bff',
+                color: 'white',
+                border: 'none',
+                borderRadius: '4px',
+                cursor: 'pointer',
+              }}
+            >
+              ← {t('EventList.back to events')}
+            </button>
+
+            <h2>{t('EventList.event details')}</h2>
+            <EventCard event={selectedEvent} />
           </div>
         )}
 
@@ -476,6 +590,7 @@ function EventsList() {
           </div>
         )}
       </main>
+      <ToastContainer />
     </div>
   );
 }

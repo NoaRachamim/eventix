@@ -1,4 +1,6 @@
 
+// Core TypeScript Types for Meals Together
+// User and Authentication Types
 export interface User {
   id: string;
   name: string;
@@ -11,9 +13,7 @@ export interface User {
   updatedAt: Date;
   role: UserRole;
 }
-
 export type UserRole = 'administrator' | 'user';
-
 export interface DietaryRestriction {
     id: string;
     name: string;
@@ -43,9 +43,7 @@ export interface UserEvent {
   role: UserEventRole;
   joinedAt: Date;
 }
-
 export type UserEventRole = 'admin' | 'participant';
-
 // Menu and Dish Types
 export interface MenuAction {
     id: string;
@@ -55,7 +53,7 @@ export interface MenuAction {
     actionData: MenuActionData;
     timestamp: Date;
 }
-export type MenuActionType = 'add_category' | 'remove_category' | 'add_dish' | 'remove_dish' | 'update_dish' | 'update_category' | 'move_item' | 'assign_dish' | 'unassign_dish';
+export type MenuActionType = 'add_category' | 'remove_category' |'update_category'| 'add_dish' | 'remove_dish' | 'update_dish' | 'update_category' | 'move_item' | 'assign_dish' | 'unassign_dish';
 export interface MenuActionData {
     itemId?: string;
     name?: string;
@@ -83,7 +81,6 @@ export interface JwtPayload {
   userId: string;
   email?: string;
 }
-
 // Share Link Types
 export interface ShareLink {
     id: string;
@@ -121,6 +118,7 @@ export type CreateUserRequest = Omit<User, 'id' | 'createdAt' | 'updatedAt'>;
 export type UpdateUserRequest = Partial<Pick<User, 'name' | 'language' | 'dietaryRestrictions'>>;
 export type CreateEventRequest = Omit<Event, 'id' | 'createdBy' | 'actualCount' | 'createdAt' | 'updatedAt'>;
 export type UpdateEventRequest = Partial<Pick<Event, 'title' | 'description' | 'location' | 'datetime' | 'mealType' | 'expectedCount'>>;
+
 export interface BaseResponse {
     success: boolean;
     error?: string;
@@ -128,6 +126,55 @@ export interface BaseResponse {
 export interface EventResponse extends BaseResponse {
     data: Event;
 }
+export interface EventsResponse extends BaseResponse {
+  success: boolean;
+  data: Event[];
+  totalItems?: number;     // סך כל האירועים במערכת
+  totalPages?: number;     // כמה עמודים יש בסה"כ
+  currentPage?: number;    // העמוד הנוכחי
+  error?: string;
+}
+// מייצג משתתף בארוע עם העדפת התזונה שלו
+export interface Attendee {
+  name: string;
+  dietaryRestrictions?: string[];
+}
+// תגובה מהשרת שמכיל דטה של כל המשתתפים בארוע עם העדפות התזונה שלהם
+export interface AttendeesResponse {
+  success: boolean;
+  data: Attendee[];
+  error?: string;
+}
+//מייצג פרטי אורע מקוצרים להצגה לכולם
+export interface EventDetailsView {
+  title: string;
+  datetime: Date;
+  location: string;
+  description: string;
+  DietaryRestriction:string[];
+  joinedCount: number;
+}
+
+//מחזיר פרטי ארוע מלאים + העדפות תזונה + רמת גישה והאים מחובר
+export type ShareLinkFullEvent = {
+  event: Event & {
+    participants: Attendee[];
+  };
+  accessLevel: string;
+  isAuthenticated: true;
+};
+
+//מחזיר שגיאה כאשר אין קישור שיתוף תקין
+export type ShareLinkErrorResult = {
+  error: string;
+  status: number;
+};
+//מחזיר את פרטי הארוע כאשר המשתמש לא מחובר
+export type ShareLinkNotAuthenticatedSuccess = {
+  event: EventDetailsView;
+  accessLevel: string;
+  isAuthenticated: false;
+};
 
 export interface AssignedMenuResponse {
   success: boolean;
@@ -135,12 +182,9 @@ export interface AssignedMenuResponse {
   assignedMenuItems: AssignedMenuItem[];
   error?: string;
 }
-
 export interface MenuActionsResponse extends BaseResponse {
     data: MenuAction[];
 }
-
-
 export interface EventsResponse extends BaseResponse {
   success: boolean;
   data: Event[];
@@ -158,9 +202,15 @@ export interface MenuActionResponse extends BaseResponse {
     data: MenuAction;
 }
 export interface UsersResponse extends BaseResponse {
-    data: User[];
+  data: User[];
 }
 export interface UserResponse extends BaseResponse {
-    data: User;
+  data: User;
+}
+export interface MenuActionsResponse extends BaseResponse {
+  data: MenuAction[];
+}
+export interface MenuActionResponse extends BaseResponse {
+  data: MenuAction;
 }
 //# sourceMappingURL=types.d.ts.map
