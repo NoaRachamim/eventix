@@ -1,6 +1,6 @@
-import { columnMappings,mapKeys } from './column.mapper';
+import { Attendee, Event } from '@eventix/shared/src/types';
+import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
-import { Event,Attendee } from '@eventix/shared/src';
 
 // טבלת האירועים
 const tableName = 'events';
