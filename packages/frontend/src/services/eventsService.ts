@@ -58,13 +58,13 @@ const eventService = {
     }
   },
   // Create event function
-createEvent: async (eventData: Event): Promise<Event> => {
-  const response = await postRequest<EventResponse>(`/events`, eventData);
-  if (response.success && response.data) {
-    return response.data;
-  }
-  throw new Error(response.error || 'Failed to create event');
-},
+  createEvent: async (eventData: any): Promise<Event> => {
+    const response = await postRequest<EventResponse>(`/events`, eventData);
+    if (response.success && response.data) {
+      return response.data;
+    }
+    throw new Error(response.error || 'Failed to create event');
+  },
 };
 
 export default eventService;

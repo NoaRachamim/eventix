@@ -1,10 +1,25 @@
-// FormTailwind.tsx
+
+
 import React, { useState, ChangeEvent, FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import eventService from '../services/eventsService';
+import  eventsService from '../services/eventsService';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { FaImage, FaCalendarAlt, FaMapMarkerAlt, FaLanguage, FaUtensils, FaUsers, FaTimes } from 'react-icons/fa';
+
+
+
+
+// אפשרות חלופית - שימוש בטקסט במקום אייקונים אם יש בעיה עם החבילה
+const CalendarIcon = () => <span className="inline-block mr-1 text-green-600">📅</span>;
+const MapIcon = () => <span className="inline-block mr-1 text-green-600">📍</span>;
+const LanguageIcon = () => <span className="inline-block mr-1 text-green-600">🌐</span>;
+const UtensilsIcon = () => <span className="inline-block mr-1 text-green-600">🍽️</span>;
+const UsersIcon = () => <span className="inline-block mr-1 text-green-600">👥</span>;
+const ImageIcon = () => <span className="inline-block mr-1 text-green-600">🖼️</span>;
+const CloseIcon = () => <span className="inline-block">✖️</span>;
+const ImageIconLarge = () => <span className="inline-block w-6 h-6 text-gray-400">🖼️</span>;
+
+
 
 type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 
@@ -18,7 +33,22 @@ interface FormData {
   mealType: MealType;
   expectedCount: number;
   islimited: boolean; // Note: different case than in Event interface
-  thumbnail?: string; // שינוי: image ל-thumbnail
+  thumbnail?: string;
+}
+
+// Interface for the Event type that matches the expected structure
+interface EventData {
+  title: string;
+  description: string;
+  location: string;
+  datetime: Date;
+  language: 'en' | 'he';
+  mealType: MealType;
+  expectedCount: number;
+  isLimited: boolean;
+  thumbnail?: string;
+  createdBy?: string;
+  updatedAt?: Date;
 }
 
 const getNowForInput = () => {
@@ -38,17 +68,17 @@ const initFormData = (): FormData => {
     expectedCount: 0,
     mealType: 'meat',
     islimited: false,
-    thumbnail: '' // שינוי: image ל-thumbnail
+    thumbnail: ''
   };
 };
 
-interface FormTailwindProps {
+interface FormProps {
   onClose: () => void;
   onSuccess?: () => void;
 }
 
-const FormTailwind: React.FC<FormTailwindProps> = ({ onClose, onSuccess }) => {
-  const { t } = useTranslation();
+const Form: React.FC<FormProps> = ({ onClose, onSuccess }) => {
+  const { t }: { t: (key: string) => string } = useTranslation();
   const [isLoading, setIsLoading] = useState(false);
   
   // Initialize form data using the helper function
@@ -86,7 +116,7 @@ const FormTailwind: React.FC<FormTailwindProps> = ({ onClose, onSuccess }) => {
     reader.onload = (event) => {
       setFormData({
         ...formData,
-        thumbnail: event.target?.result as string // שינוי: image ל-thumbnail
+        thumbnail: event.target?.result as string
       });
     };
     reader.readAsDataURL(file);
@@ -97,22 +127,26 @@ const FormTailwind: React.FC<FormTailwindProps> = ({ onClose, onSuccess }) => {
     setIsLoading(true);
     
     try {
-      const now = new Date();
       const datetimeObj = new Date(formData.datetime);
       
-      // For create, we need to provide all required fields
-      await eventService.createEvent({
+      // התאמת הנתונים לממשק של Event
+      const eventData: EventData = {
         title: formData.title,
-        description: formData.description,
+        description: formData.description || '',
         location: formData.location,
         datetime: datetimeObj,
         language: formData.language,
         mealType: formData.mealType,
         expectedCount: formData.expectedCount,
-        createdBy: 'current-user', // יש להחליף בערך אמיתי או להסיר אם לא נדרש
         isLimited: formData.islimited,
-        thumbnail: formData.thumbnail // שינוי: image ל-thumbnail ותיקון שגיאת הכתיב
-      });
+        thumbnail: formData.thumbnail,
+        createdBy: 'current-user',
+        updatedAt: new Date()
+      };
+      
+      console.log('Sending event data:', eventData);
+      
+      await eventsService.createEvent(eventData);
       
       toast.success(t('EditEvent.save'), {
         position: 'top-center',
@@ -122,11 +156,23 @@ const FormTailwind: React.FC<FormTailwindProps> = ({ onClose, onSuccess }) => {
       if (onSuccess) onSuccess();
       onClose();
     } catch (error: any) {
-      toast.error(t('EditEvent.error', 'Error creating event'), {
-        position: 'top-center',
-        autoClose: 3000,
-      });
       console.error('Error submitting form:', error);
+      
+      let errorMessage = t('EditEvent.error') || 'Error creating event';
+      if (error.response) {
+        errorMessage += ` (${error.response.status}): ${error.response.data?.message || 'Server error'}`;
+        console.log('Server response:', error.response);
+      } else if (error.request) {
+        errorMessage += ': No response from server';
+        console.log('Request was sent but no response:', error.request);
+      } else {
+        errorMessage += `: ${error.message}`;
+      }
+      
+      toast.error(errorMessage, {
+        position: 'top-center',
+        autoClose: 5000,
+      });
     } finally {
       setIsLoading(false);
     }
@@ -143,7 +189,7 @@ const FormTailwind: React.FC<FormTailwindProps> = ({ onClose, onSuccess }) => {
             className="text-white hover:text-gray-200 focus:outline-none transition-transform transform hover:scale-110"
             aria-label="Close"
           >
-            <FaTimes size={20} />
+            <CloseIcon />
           </button>
         </div>
         
@@ -172,7 +218,7 @@ const FormTailwind: React.FC<FormTailwindProps> = ({ onClose, onSuccess }) => {
               {/* Location */}
               <div>
                 <label htmlFor="location" className="block text-sm font-medium text-green-700 mb-1 flex items-center">
-                  <FaMapMarkerAlt className="mr-1 text-green-600" size={14} />
+                  <MapIcon />
                   {t('EditEvent.location')}
                 </label>
                 <input
@@ -209,7 +255,7 @@ const FormTailwind: React.FC<FormTailwindProps> = ({ onClose, onSuccess }) => {
               {/* Datetime */}
               <div>
                 <label htmlFor="datetime" className="block text-sm font-medium text-green-700 mb-1 flex items-center">
-                  <FaCalendarAlt className="mr-1 text-green-600" size={14} />
+                  <CalendarIcon />
                   {t('EditEvent.date')} {t('EditEvent.time')}
                 </label>
                 <input
@@ -226,7 +272,7 @@ const FormTailwind: React.FC<FormTailwindProps> = ({ onClose, onSuccess }) => {
               {/* Meal Type */}
               <div>
                 <label htmlFor="mealType" className="block text-sm font-medium text-green-700 mb-1 flex items-center">
-                  <FaUtensils className="mr-1 text-green-600" size={14} />
+                  <UtensilsIcon />
                   {t('EditEvent.meal type')}
                 </label>
                 <select
@@ -253,7 +299,7 @@ const FormTailwind: React.FC<FormTailwindProps> = ({ onClose, onSuccess }) => {
               {/* Expected Count */}
               <div>
                 <label htmlFor="expectedCount" className="block text-sm font-medium text-green-700 mb-1 flex items-center">
-                  <FaUsers className="mr-1 text-green-600" size={14} />
+                  <UsersIcon />
                   {t('EditEvent.expected count')}
                 </label>
                 <input
@@ -271,7 +317,7 @@ const FormTailwind: React.FC<FormTailwindProps> = ({ onClose, onSuccess }) => {
               {/* Language Switch */}
               <div>
                 <label className="block text-sm font-medium text-green-700 mb-1 flex items-center">
-                  <FaLanguage className="mr-1 text-green-600" size={14} />
+                  <LanguageIcon />
                   {t('EditEvent.language')}
                 </label>
                 <div className="flex items-center h-8 mt-1">
@@ -305,7 +351,7 @@ const FormTailwind: React.FC<FormTailwindProps> = ({ onClose, onSuccess }) => {
                   {t('EditEvent.is limited')}
                 </label>
                 <div className="flex items-center h-8 mt-1">
-                  <span className={`mr-2 ${!formData.islimited ? 'font-bold text-green-700' : 'text-gray-600'}`}>לא מוגבל</span>
+                  <span className={`mr-2 ${!formData.islimited ? 'font-bold text-green-700' : 'text-gray-600'}`}>{t('EditEvent.no')}</span>
                   <div className="relative inline-block w-12 align-middle select-none transition duration-200 ease-in">
                     <input
                       type="checkbox"
@@ -324,7 +370,7 @@ const FormTailwind: React.FC<FormTailwindProps> = ({ onClose, onSuccess }) => {
                       className={`toggle-label block overflow-hidden h-6 rounded-full cursor-pointer ${formData.islimited ? 'bg-green-600' : 'bg-gray-300'}`}
                     ></label>
                   </div>
-                  <span className={`ml-2 ${formData.islimited ? 'font-bold text-green-700' : 'text-gray-600'}`}>מוגבל</span>
+                  <span className={`ml-2 ${formData.islimited ? 'font-bold text-green-700' : 'text-gray-600'}`}>{t('EditEvent.yes')}</span>
                 </div>
               </div>
             </div>
@@ -334,8 +380,8 @@ const FormTailwind: React.FC<FormTailwindProps> = ({ onClose, onSuccess }) => {
               {/* Image */}
               <div>
                 <label htmlFor="thumbnail" className="block text-sm font-medium text-green-700 mb-1 flex items-center">
-                  <FaImage className="mr-1 text-green-600" size={14} />
-                  {t('EditEvent.image', 'Image')}
+                  <ImageIcon />
+                  {t('EditEvent.image')}
                 </label>
                 <div className="flex items-center">
                   <input
@@ -359,18 +405,14 @@ const FormTailwind: React.FC<FormTailwindProps> = ({ onClose, onSuccess }) => {
                             className="w-full h-full object-cover" 
                           />
                         </div>
-                        <span className="text-sm text-green-700 ml-3 hover:underline transition-colors">
-                          {t('EditEvent.change image', 'Change image')}
-                        </span>
+                     
                       </div>
                     ) : (
                       <div className="flex items-center">
                         <div className="flex items-center justify-center w-16 h-16 rounded-full bg-gray-100 border-2 border-dashed border-gray-300 hover:border-green-500 transition-colors">
-                          <FaImage className="w-6 h-6 text-gray-400" />
+                          <ImageIconLarge />
                         </div>
-                        <span className="text-sm text-green-700 ml-3 hover:underline transition-colors">
-                          {t('EditEvent.add image', 'Add image')}
-                        </span>
+                        
                       </div>
                     )}
                   </label>
@@ -397,7 +439,7 @@ const FormTailwind: React.FC<FormTailwindProps> = ({ onClose, onSuccess }) => {
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                       </svg>
-                      {t('EditEvent.saving', 'Saving...')}
+                      {t('EditEvent.saving')}
                     </div>
                   ) : (
                     t('EditEvent.save')
@@ -423,4 +465,4 @@ const FormTailwind: React.FC<FormTailwindProps> = ({ onClose, onSuccess }) => {
   );
 };
 
-export default FormTailwind;
+export default Form;
