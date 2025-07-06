@@ -3,6 +3,7 @@ import { postRequest } from "./apiServices";
 import { AssignedMenuItem} from '@eventix/shared/src'; // או הנתיב הרלוונטי שלך
 import { getRequest } from './apiServices';
 
+
 interface MenuActionResponse {
   status: number,
   data: {
@@ -38,5 +39,6 @@ export const fetchAssignedMenuItems = async (eventId?: string): Promise<Assigned
     throw new Error(response.error || 'Failed to fetch assigned menu items');
   }
 };
-
-
+export const sendMenuAction = async (menuAction: MenuAction, userId?: string) => {
+  return await postRequest('/menu-actions', { menuAction, userId });
+};
