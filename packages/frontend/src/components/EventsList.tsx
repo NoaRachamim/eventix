@@ -14,6 +14,7 @@ import { fetchAuthenticatedUser } from '../services/usersService';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Swal from 'sweetalert2';
+import styles from "../css/Login.module.css";
 
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
@@ -30,6 +31,8 @@ function EventsList() {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState<number>(5); // ברירת מחדל 5
+  const [totalItem,setTotalItem]=useState<number>();
+  const [currentUserId,setCurrentUserId]=useState("");
   const { t }: { t: (key: string) => string } = useTranslation();
   const navigate = useNavigate();
   const loadEvents = async (page: number = currentPage, perPage: number = itemsPerPage) => {
@@ -42,6 +45,7 @@ function EventsList() {
         setEvents(response.data);
         setTotalPages(response.totalPages || 1);
         setCurrentPage(page);
+          setTotalItem(response.totalItems);
         console.log(" current page", page, "total pages", totalPages, "events", events)
         const upcoming: Event[] = [];
         const past: Event[] = [];
@@ -139,7 +143,7 @@ function EventsList() {
         backgroundColor: '#282c34',
         color: 'white'
       }}>
-        <h2>{t('EventList.events')} ({events.length})</h2>
+        <h2>{t('EventList.events')} ({totalItem})</h2>
 
         <div style={{ fontSize: '14px', opacity: 0.8 }}>
           {t('EventList.backend status')}:
@@ -206,7 +210,7 @@ function EventsList() {
       </header>
       <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
 
-        {/*מציג את תיבה+++ מספר אירועים לעמוד*/}
+        {/*מציג את תיבה+ מספר אירועים לעמוד*/}
         <div style={{ marginBottom: '20px', textAlign: 'left' }}>
           <label htmlFor="perPageSelect" style={{ marginRight: '8px', fontWeight: 'bold', direction: 'rtl' }}>
             {t('EventList.Number of events per page')}:
@@ -235,16 +239,14 @@ function EventsList() {
 
         <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
           <button
-            style={{
-              fontWeight: 'bold',
-              margin: '20px',
-              fontSize: '26px',
-              padding: '8px 16px',
-              backgroundColor: '#28a745',
+               style={{
+              marginRight: '10px',
+              backgroundColor:'#28a745',
               color: 'white',
-              border: 'none',
+              padding: '6px 12px',
               borderRadius: '4px',
-              cursor: 'pointer',
+              border: 'none',
+              cursor: 'pointer'
             }}
             onClick={() => alert("כאן תוסיפי לוגיקה לפתיחת טופס הוספת אירוע")}
           >
@@ -400,7 +402,8 @@ function EventsList() {
                   {PastEvents.map((event) => (
                     <tr key={event.id}>
                       <td style={{ padding: '10px', border: '1px solid #ddd', textAlign: 'center' }}>
-                        {event.createdBy === currentUserId && (
+                     
+                       {  event.createdBy === currentUserId &&  (
                           <button
                             style={{
                               padding: '4px 8px',
@@ -453,28 +456,7 @@ function EventsList() {
           </div>
         )}
 
-        {/* הצגת פרטי אירוע נבחר */}
-        {selectedEvent && (
-          <div>
-            <button
-              onClick={clearSelection}
-              style={{
-                marginBottom: '20px',
-                padding: '8px 16px',
-                backgroundColor: '#007bff',
-                color: 'white',
-                border: 'none',
-                borderRadius: '4px',
-                cursor: 'pointer',
-              }}
-            >
-              ← {t('EventList.back to events')}
-            </button>
 
-            <h2>{t('EventList.event details')}</h2>
-            <EventCard event={selectedEvent} />
-          </div>
-        )}
 
         {error && (
           <div style={{

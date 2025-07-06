@@ -31,7 +31,8 @@ export interface Event {
     createdBy: string;
     createdAt: Date;
     updatedAt: Date;
-    isLimited:boolean
+    isLimited:boolean,
+    image:string
 
 
 }

@@ -12,7 +12,7 @@ const userEventService = new UserEventService();
 
 //הגדרת תקיית יעד לשמירת התמונות
 const uploadDir=path.join(__dirname,'../uploads')
-if(fs.existsSync(uploadDir)){
+if(!fs.existsSync(uploadDir)){
   fs.mkdirSync(uploadDir)
 }
 
@@ -21,7 +21,7 @@ const storage=multer.diskStorage({
     cb(null,uploadDir)//תקיית לשמירת התמונות
   },
   filename:(req,file,cb)=>{
-    const uniqueName=`${Date.now()}-${file.originalname}}`
+    const uniqueName=`${Date.now()}-${file.originalname}`
     cb(null,uniqueName)
   }
 })
@@ -101,12 +101,12 @@ uploadImage:upload.single('images'),
     }
 
     // בדיקת ערך לערך מספרי
-    if (typeof expectedCount != 'number') {
-      return res.status(400).json({
-        success: false,
-        error: 'Expected count must be a number',
-      });
-    }
+    // if (typeof expectedCount != 'number') {
+    //   return res.status(400).json({
+    //     success: false,
+    //     error: 'Expected count must be a number',
+    //   });
+    // }
 
     try {
 const imagePath=req.file?`/uploads/${req.file.filename}`:null
@@ -114,15 +114,9 @@ const imagePath=req.file?`/uploads/${req.file.filename}`:null
 
 
       //שולפת את האירוע מהבודי
-<<<<<<< HEAD
-           // createdBy req.user?.userId,
+          //  createdBy req.user?.userId,
       const event = {...req.body,  createdBy:'04fc1787-e65f-43fc-bed9-4c6902d760ba',thumbnail:imagePath}
   
-=======
-      // createdBy req.user?.userId,
-      const event = { ...req.body, createdBy: '04fc1787-e65f-43fc-bed9-4c6902d760ba' }
-
->>>>>>> a10cba96ca2f314ffa9454aeae27771021d0021e
       //שןלחת לפעולה שכתובה בדתה
       const newEvent = await createEvent(event)
       console.log(newEvent)

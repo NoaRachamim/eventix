@@ -15,6 +15,7 @@ import user_eventsRoutes from './routes/user_event.router';
 import shareLinkRoutes from './routes/share-link.routes';
 import usersRoutes from './routes/users.router';
 import { authMiddleware } from './middlewares/authMiddleware';
+import path from 'path';
 
 
 const app = express();
@@ -48,7 +49,7 @@ app.use("/api/dietary-restrictions", dietaryRestrictionRoutes);
 console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
 app.use('/api/share-link', shareLinkRoutes);
 app.use('/api/menu-actions',authMiddleware, menuActionsRoutes);
-
+app.use('/uploads',express.static(path.join(__dirname,'uploads')))
 // Start server
 app.listen(PORT, () => {
     console.log("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1");
