@@ -1,6 +1,6 @@
 {
-  "menu":"Show Menu",
-  "participants":"Participants with dietary restrictions",
+  "menu": "Show Menu",
+  "participants": "Participants with dietary restrictions",
   "title": "Eventix",
   "not_found": "404 - Page not found",
   "Events": {
@@ -16,7 +16,7 @@
     "change_here": "Change here",
     "create": "Register here"
   },
-   "signupForm": {
+  "signupForm": {
     "title": "Signup Form",
     "username": "Name",
     "email": "Email",
@@ -37,13 +37,37 @@
       "label": "Dietary Restrictions:",
       "error": "Unable to load dietary restrictions. Please try again later."
     },
+    "passwordStrength": {
+      "passwordStrengthLabel": "Password strength",
+      "passwordWeak": "Weak",
+      "passwordMedium": "Medium",
+      "passwordStrong": "Strong"
+    },
+
     "google": {
       "success": "Registration successful!",
       "alreadyExists": "User already exists, redirecting to login",
       "emailExists": "Email already registered. Please login",
       "error": "Google login error"
-    }
     },
+     "imageUploader": {
+      "uploadTooltip": "Click to upload image",
+      "altText": "Profile image",
+      "deleteButton": "Delete image"
+    },
+     "errors": {
+    "usernameRequired": "Username is required",
+    "emailRequired": "Email is required",
+    "invalidEmail": "Invalid email address",
+    "passwordRequired": "Password is required",
+    "passwordMin": "Password must be at least 8 characters",
+    "passwordUppercase": "Password must include at least one uppercase letter",
+    "passwordSpecial": "Password must include at least one special character",
+    "confirmPasswordRequired": "Please confirm your password",
+    "passwordsMismatch": "Passwords do not match",
+    "languageRequired": "Please select a language"
+  }
+  },
   "EventCard": {
     "id": "ID",
     "role": "Role",
@@ -57,7 +81,7 @@
     "event details": "Event Details",
     "back to events": "Back to Events",
     "edit event": "Edit Event",
-    "menu":"Show Menu",
+    "menu": "Show Menu",
     "update success": "Event updated successfully",
     "update error": "Error updating event",
     "no changes made": "No changes were made to the event",
@@ -76,7 +100,7 @@
     "date": "Date",
     "title": "Title",
     "upcoming events": "Upcoming Events",
-     "past events": "Past Events",
+    "past events": "Past Events",
     "error": "Error",
     "card display": "Card Display",
     "row display": "Row Display",
@@ -122,8 +146,7 @@
     "cancel": "Cancel",
     "image": "Image"
   },
-
-   "MenuDisplay": {
+  "MenuDisplay": {
     "loading": "Loading menu...",
     "title": "Menu for",
     "no_items": "No categories or dishes to display.",
@@ -133,10 +156,9 @@
     "not_assigned": "Not Assigned",
     "notes": "Notes:",
     "unassign": "Unassign",
-    "assign_to_user": "Assign"
-    ,"no_dishes_in_category": "No dishes in this category."
-      ,"no_event_id": "No event ID provided."
-
+    "assign_to_user": "Assign",
+    "no_dishes_in_category": "No dishes in this category.",
+    "no_event_id": "No event ID provided."
   },
   "EventExpired": {
     "error_title": "Error",
@@ -169,4 +191,4 @@
     "error_prefix": "error",
     "Unknown error": "Unknown error"
   }
-  }
+}
