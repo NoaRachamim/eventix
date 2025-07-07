@@ -53,7 +53,7 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
 
     const fetchEventAttendees = async (eventId: string): Promise<Attendee[]> => {
         const response = await axios.get(`${API_URL}/api/events/${eventId}/attendees`);
-        return response.data.data;
+        return (response.data as { data: Attendee[] }).data;
     };
 
     return (
