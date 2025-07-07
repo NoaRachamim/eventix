@@ -83,7 +83,6 @@ import { Request, Response } from 'express';
 
 import authService from '../services/auth.service';
 import { getAuthenticatedUserInfo } from '../services/users.service'; // פונקציה לקבלת מידע על המשתמש המחובר
-// 🆕  מוסיף גם getUserById
 import { getUserByEmail, getUserById } from '../services/users.service';
 
 export const AuthController = {
@@ -91,17 +90,16 @@ export const AuthController = {
   googleRegister: async (req: Request, res: Response) => {
     try {
       console.log('🔵 googleRegister called with body:', req.body);
-      const { token } = req.body;
+      const { token , profile_image} = req.body;
       if (!token) return res.status(400).json({ message: 'Missing Google token' });
 
-      const result = await authService.registerGoogleUser(token, res);
+      const result = await authService.registerGoogleUser(token, res, profile_image);
       return res.status(200).json(result);
     } catch (error: any) {
       console.error('Google register error:', error);
       res.status(500).json({ message: error.message || 'Something went wrong' });
     }
   },
-
 
   /* ---------- Classic register ---------- */
   /**
@@ -118,6 +116,7 @@ export const AuthController = {
         password,
         language,
         dietaryRestrictions, // ✅ NEW: Optional array of selected dietary restriction names
+        profileImage,        // ✅ NEW: תמונת פרופיל base64 מהטופס
       } = req.body;
 
       // Ensure required fields are present
@@ -126,7 +125,7 @@ export const AuthController = {
       }
 
       const result = await authService.registerUser(
-        { username, email, password, language, dietaryRestrictions }, // ✅ pass all to service
+        { username, email, password, language, dietaryRestrictions, profileImage }, // ✅ כולל תמונה
         res
       );
 
@@ -136,7 +135,6 @@ export const AuthController = {
       res.status(500).json({ message: error.message || 'Something went wrong' });
     }
   },
-
 
   /* ---------- Check if user exists by email ---------- */
   checkIfUserExists: async (req: Request, res: Response) => {
@@ -168,4 +166,4 @@ export const AuthController = {
       return res.status(500).json({ success: false, message: 'Internal server error' });
     }
   }
-}
+};

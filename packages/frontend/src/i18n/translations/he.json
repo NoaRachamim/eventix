@@ -5,7 +5,14 @@
     "title": "כל האירועים"
   },
   "Login": {
-    "email": "מייל"
+    "email": "מייל",
+    "password": "סיסמה",
+    "login": "התחבר",
+    "forgot_password": "שכחת את הסיסמה?",
+    "create_account": "אין לך חשבון?",
+    "email_error": "אנא הכנס כתובת מייל תקינה",
+    "change_here": "שנה כאן",
+    "create": "הרשמה כאן"
   },
   "ChangePassword": {
     "title": "שינוי סיסמה",
@@ -20,9 +27,158 @@
     "passwords_do_not_match": "הסיסמאות החדשות אינן תואמות.",
     "password_too_short": "הסיסמה החדשה חייבת להיות באורך של לפחות 6 תווים.",
     "password_change_failed": "שינוי הסיסמה נכשל.",
-    "something_went_wrong": "משהו השתבש"
+    "something_went_wrong": "משהו השתבש",
+    "current_password_incorrect": "הסיסמה הנוכחית שגויה."
   },
   "success": {
     "password_changed": "הסיסמה שונתה בהצלחה!"
+  },
+  "signupForm": {
+    "title": "טופס הרשמה",
+    "username": "שם",
+    "email": "אימייל",
+    "password": "סיסמה",
+    "passwordHint": "לפחות 8 תווים, אות גדולה ותו מיוחד",
+    "confirmPassword": "אישור סיסמה",
+    "language": "שפה",
+    "submit": "הרשמה",
+    "sending": "שולח...",
+    "profileImage": "תמונת פרופיל",
+    "strength": {
+      "label": "חוזק סיסמה",
+      "weak": "חלשה",
+      "medium": "בינונית",
+      "strong": "חזקה"
+    },
+    "dietary": {
+      "label": "מגבלות תזונתיות:",
+      "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
+    },
+    "google": {
+      "success": "ההרשמה בוצעה בהצלחה!",
+      "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
+      "emailExists": "האימייל כבר רשום. נא להתחבר",
+      "error": "שגיאה בהתחברות עם גוגל"
+    }
+  },
+  "EventCard": {
+    "id": "מזהה",
+    "role": "תפקיד",
+    "expected guests": "אורחים צפויים",
+    "where": "איפה",
+    "when": "מתי",
+    "delete": "מחק אירוע"
+  },
+  "EventDetails": {
+    "loading details": "טוען נתונים",
+    "event details": "פרטי אירוע",
+    "back to events": "חזרה לאירועים",
+    "edit event": "ערוך אירוע",
+    "menu": "הצג תפריט",
+    "update success": "האירוע עודכן בהצלחה",
+    "update error": "שגיאה בעדכון האירוע",
+    "no changes made": "לא נעשו שינויים באירוע",
+    "duplicate success": "האירוע הועתק בהצלחה!",
+    "duplicate error": "שגיאה בהעתקת האירוע"
+  },
+  "EventList": {
+    "event details": "פרטי אירוע",
+    "back to events": "חזרה לאירועים",
+    "next": "הבא",
+    "previous": "קודם",
+    "there are no previous events": "אין אירועים קודמים",
+    "there are no upcoming events": "אין אירועים קרובים",
+    "role": "תפקיד",
+    "location": "מיקום",
+    "date": "תאריך",
+    "title": "כותרת",
+    "upcoming events": "אירועים קרובים",
+    "past events": "אירועים שעברו",
+    "error": "שגיאה",
+    "card display": "תצוגת כרטיסים",
+    "row display": "תצוגת שורות",
+    "Number of events per page": "מספר אירועים לעמוד",
+    "refresh": "רענן",
+    "loading": "טוען",
+    "backend status": "מצב אחורי",
+    "events": "אירועים",
+    "add new event": "הוספת אירוע חדש",
+    "delete": "מחיקה",
+    "show": "צפייה",
+    "cancel": "ביטול",
+    "confirm delete": "האם אתה בטוח שברצונך למחוק אירוע זה?",
+    "delete success": "האירוע נמחק בהצלחה",
+    "delete error": "שגיאה במחיקת האירוע"
+  },
+  "EditEvent": {
+    "edit event": "ערוך אירוע",
+    "title": "כותרת",
+    "description": "תיאור",
+    "location": "מיקום",
+    "date": "תאריך",
+    "time": "ושעה",
+    "language": "שפה",
+    "select language": "בחר שפה",
+    "meal type": "סוג ארוחה",
+    "select meal type": "בחר סוג ארוחה",
+    "meal types": {
+      "meat": "בשרי",
+      "dairy": "חלבי",
+      "vegetarian": "צמחוני",
+      "vegan": "טבעוני",
+      "kosher": "כשר",
+      "bbq": "על האש",
+      "other": "אחר"
+    },
+    "expected count": "מספר משתתפים צפוי",
+    "is limited": "האם מוגבל",
+    "duplicate event": "שיכפול אירוע",
+    "save": "שמור שינויים",
+    "cancel": "ביטול"
+  },
+  "MenuDisplay": {
+    "loading": "טוען תפריט...",
+    "title": "תפריט",
+    "no_items": "אין קטגוריות או מנות להצגה.",
+    "tags": "תגיות",
+    "none": "אין",
+    "assigned_to": "מוקצה ל:",
+    "not_assigned": "לא הוקצה",
+    "notes": "הערות:",
+    "unassign": "הסר שיוך",
+    "assign_to_user": "שייך",
+    "no_dishes_in_category": "אין מנות לקטגוריה זו.",
+    "no_event_id": "לא סופק מזהה אירוע."
+  },
+  "EventPreview": {
+    "menu": "תפריט",
+    "singin": "התחבר",
+    "singup": "הרשם",
+    "seaMenu": "התפריט זמין לאחר התחברות"
+  },
+  "EventExpired": {
+    "error_title": "שגיאה",
+    "expired_message": "האירוע הזה בוטל או שכבר עבר.",
+    "apology_message": "מצטערים על אי הנוחות."
+  },
+  "EventSharedView": {
+    "dietary": "העדפות תזונה",
+    "participants": "מספר המשתתפים",
+    "copyLink": "העתק קישור",
+    "linkCopied": "הקישור הועתק"
+  },
+  "MealEventView": {
+    "titleMealInvitation": "עבור למסך ההצטרפות לארוחה",
+    "join_meal": "הצטרף לארוחה זו",
+    "decline_meal": "לא תודה",
+    "meal_menu": "תפריט הארוחה",
+    "participants_list": "רשימת משתתפים",
+    "dish_name": "שם המנה",
+    "dish_brought_by": "מי מביא",
+    "participant_name": "שם משתתף",
+    "participant_diet": "מגבלת תזונה",
+    "none": "—",
+    "error_prefix": "שגיאה",
+    "Unknown error": "נתקל בשגיאה"
   }
 }

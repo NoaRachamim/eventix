@@ -1,5 +1,5 @@
 import { User } from '@eventix/shared';
-import { getRequest, postRequest } from './apiServices';
+import { getRequest, postRequest,putRequest } from './apiServices';
 
 interface UserResponse {
   success: boolean;
@@ -49,6 +49,28 @@ export const loginUser = async (email: string, password: string): Promise<boolea
     throw new Error('Something went wrong');
   }
 };
+export const updateUser = async (id:string, name: string, email: string, language: string, dietary_restrictions_ids: string[]): Promise<boolean> => {
+
+  try {
+     const response = await putRequest<UserResponse>(`/users/update/${id}`, { name, email, language, dietary_restrictions_ids });
+    console.log("Update response:", response);
+    if (response.success) {
+      return true;
+    } else {
+     
+      throw new Error(response.error || 'Update failed');
+    }
+  } catch (error: any) {
+    console.error("Update error:", error);
+
+    if (error.response && error.response.data && error.response.data.error) {
+      throw new Error(error.response.data.error);
+    }
+
+    throw new Error('Something went wrong');
+  }
+
+};
 
 
 
@@ -64,9 +86,9 @@ export const loginUser = async (email: string, password: string): Promise<boolea
 // };
 
 export const fetchAuthenticatedUser = async (): Promise<User> => {
-  debugger;
+  debugger
   const response = await getRequest<UserResponse>('users/auth/user');
-  console.log('Response from /users/auth/user:', response);
+  //console.log('Response from /users/auth/user:', response);
 
   if (response.success && response.user) {
     return response.user;
@@ -77,4 +99,14 @@ export const fetchAuthenticatedUser = async (): Promise<User> => {
 
 export const verifyGoogleToken = async (token: string): Promise<VerifyGoogleTokenResponse> => {
   return await postRequest<VerifyGoogleTokenResponse>('users/verifyGoogleToken', { token });
+};
+// פונקציה לשחזור סיסמה
+
+
+export const linkGoogleAccount = async (token: string): Promise<{ googleId: string; email: string }> => {
+  return await postRequest<{ googleId: string; email: string }>('users/link-google', { idToken: token });
+};
+
+export const unlinkGoogleAccount = async (): Promise<{ success: boolean; message: string }> => {
+  return await postRequest<{ success: boolean; message: string }>('users/unlink-google', {});
 };

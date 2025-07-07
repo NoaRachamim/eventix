@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { fetchAuthenticatedUser, verifyGoogleToken } from '../services/usersService';
+import { toast } from "react-toastify";
+import { verifyGoogleToken } from '../services/usersService';
 //A TypeScript block that allows you to declare global variables or objects that are not automatically recognized by TypeScript.
 declare global {
     //Extending the global 'Window' interface in the browser.
@@ -14,24 +15,37 @@ const LoginPage: React.FC = () => {
     const navigate = useNavigate();
     // This is the function that will be automatically called by the Google library
     // after the user successfully logs in with Google and authorizes access to the app.
-    const handleCredentialResponse =async (response: any) => {
+    const handleCredentialResponse = async (response: any) => {
         try {
             // Sending the ID Token to the Backend for verification.
             const data = await verifyGoogleToken(response.credential);
+
+            console.log('✅ Login succeeded');
+            toast.success('Registration successful! You are being redirected to your events page');
+            setTimeout(() => {
+                const s = localStorage.getItem('eventSharedUrl');
+                if (s != null) {
+                  localStorage.removeItem('eventSharedUrl');
+                  navigate(s);
+                } else {
+                  navigate('/events');
+                }}, 4000);
+            //Take the user to their event page
+
+        } catch (error: any) {
             //Check if a user does not exist in the system
-            if (!data.success) {
-                alert("User does not exist. Proceeding to registration...");
-                //Transfer to the Google registration that Avigail created
-                // navigate('/register');
+            if (error.response?.status === 403) {
+                toast.error("You are not registered via Google. To log in, please change your profile settings.");
                 return;
             }
-            console.log(':white_check_mark: Login succeeded');
-            alert(':white_check_mark: Registration successful! You are being redirected to your events page');
-            //Take the user to their event page
-            // navigate('/');
-        } catch (error: any) {
-            console.error(':rotating_light: Error sending token to backend:', error);
-            alert(':rotating_light: Error verifying Google token: ' + (error.message || 'Unknown error'));
+            else if (error.response?.status === 404) {
+                toast.error("User does not exist. Proceeding to registration...");
+                setTimeout(() => navigate("/register"), 4000);
+                //Transfer to Google registration
+                return;
+            }
+            console.error('Error sending token to backend:', error);
+            toast.error('Error verifying Google token: ' + (error.message || 'Unknown error'));
         }
     };
     // useEffect to initialize the Google library and display the button when the component loads.
@@ -52,12 +66,12 @@ const LoginPage: React.FC = () => {
                     // The element where the button will be displayed
                     document.getElementById("google-signin-button")!,
                     {
-                        theme: "outline",     // Button style
-                        size: "large",        // Button size
-                        text: "continue_with",  // Button text
-                        shape: "rectangular", // Button shape
-                        width: "250",         // Custom width in pixels
-                        locale: "en",         // Button language
+                        theme: "outline",      // Button style
+                        size: "large",         // Button size
+                        text: "continue_with", // Button text
+                        shape: "rectangular",  // Button shape
+                        width: "250",          // Custom width in pixels
+                        locale: "en",          // Button language
                         logo_alignment: "left" // Logo alignment
                     }
                 );
@@ -76,9 +90,9 @@ const LoginPage: React.FC = () => {
             <h2>Sign in to continue</h2>
             {/* This is the HTML placeholder where Google's JS will draw the button  */}
             <div id="google-signin-button"></div>
-            {/* delete */}
-            {/* Example of calling the endpoint for logged-in user details */}
-            
+
+
+
         </div >
     );
 };

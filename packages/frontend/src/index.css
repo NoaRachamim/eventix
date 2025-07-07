@@ -15,15 +15,3 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
-
- /* תמיכה בכיוונים שונים  */
-html[dir="rtl"] {
-  direction: rtl;
-  text-align: right;
-}
-
-html[dir="ltr"] {
-  direction: ltr;
-  text-align: left;
-}
-
