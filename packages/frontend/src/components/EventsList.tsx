@@ -83,7 +83,11 @@ function EventsList() {
   const checkHealth = async () => {
     try {
       const health = await CheckHealth();
-      setHealthStatus(health.success ? 'healthy' : 'unhealthy');
+      if (typeof health === 'object' && health !== null && 'success' in health) {
+        setHealthStatus((health as { success: boolean }).success ? 'healthy' : 'unhealthy');
+      } else {
+        setHealthStatus('unhealthy');
+      }
     } catch (err) {
       setHealthStatus('unhealthy');
     }
