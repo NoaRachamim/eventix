@@ -5,16 +5,17 @@ import Cookies from 'js-cookie';
 import { MenuActionType } from "@eventix/shared";
 import { error } from "console";
 
-const FrontEditDishForm = ({ dish, eventId, onClose }: {
+const FrontEditDishForm = ({ dish, eventId, onClose, onUpdate }: {
     dish: any;
     eventId: string;
     onClose?: () => void;
+    onUpdate?: () => void;
 }) => {
     const [canEditOrRemove, setCanEditOrRemove] = useState<boolean | null>(null);
     const [Tags, setTags] = useState<string[]>(dish.tags || []);
     const [dishName, setDishName] = useState(dish.name || '');
     const [dishNotes, setDishNotes] = useState(dish.notes || '');
-    const userId = Cookies.get('userId') || '1ca62447-e5e3-4188-b18d-1a3373bd9100';
+    const userId = Cookies.get('userId') || '2760da30-1ae2-460d-b8ef-14a78f59da72';
     const myAction: MenuActionType = 'update_dish';
     const today: Date = new Date();
 
@@ -31,12 +32,12 @@ const FrontEditDishForm = ({ dish, eventId, onClose }: {
     const SaveChanges = async () => {
         try {
             const updatedRow = {
-                id:dish.id,
+                id: dish.id,
                 eventId: eventId,
                 userId,
                 actionType: myAction,
                 actionData: {
-                    itemId: dish.itemId,
+                    itemId: dish.id,
                     name: dishName,
                     notes: dishNotes,
                     tags: Tags,
@@ -48,9 +49,10 @@ const FrontEditDishForm = ({ dish, eventId, onClose }: {
                 },
                 timestamp: today
             };
-           const result= await UseHandleMenuActionFunction(updatedRow, userId);
+            const result = await UseHandleMenuActionFunction(updatedRow, userId);
             if (result)
                 alert("השינויים נשמרו בהצלחה");
+            onUpdate?.();
             onClose?.();
         } catch (error) {
             console.error("שגיאה בשמירה:", error);
@@ -61,50 +63,109 @@ const FrontEditDishForm = ({ dish, eventId, onClose }: {
     if (!canEditOrRemove) return <div>אין הרשאה לעריכה</div>;
 
     return (
-        <div style={{ border: "1px solid gray", padding: "10px", marginTop: "10px" }}>
-            <h4>עריכת מנה</h4>
-            <input type="text" value={dishName} onChange={(e) => setDishName(e.target.value)} placeholder="שם מנה" />
-            <input type="text" value={dishNotes} onChange={(e) => setDishNotes(e.target.value)} placeholder="הערות" />
-            <div>
-                {["Gluten", "peanuts", "soya", "milk", "eggs", "kosher", "vegan"].map(tag => (
-                    <label key={tag}>
-                        <input
-                            type="checkbox"
-                            checked={Tags.includes(tag)}
-                            onChange={() => toggleTags(tag)}
-                        /> {tag}
-                    </label>
-                ))}
-            </div>
-            <div style={{
-                display: 'flex',
-                gap: '10px',
-                justifyContent: 'center',
-                marginTop: '20px',
-
-            }}>
-                <button onClick={SaveChanges} style={{
-                    padding: '10px 20px',
-                    border: '2px solid #007bff',
-                    borderRadius: '8px',
-                    backgroundColor: '#f0f8ff',
-                    color: '#007bff',
-                    fontWeight: 'bold',
-                    cursor: 'pointer',
-                    boxShadow: '0 2px 6px rgba(0, 0, 0, 0.1)',
-                }}>שמור</button>
-                <button onClick={onClose} style={{
-                    padding: '10px 20px',
-                    border: '2px solid #007bff',
-                    borderRadius: '8px',
-                    backgroundColor: '#f0f8ff',
-                    color: '#007bff',
-                    fontWeight: 'bold',
-                    cursor: 'pointer',
-                    boxShadow: '0 2px 6px rgba(0, 0, 0, 0.1)',
-                }}>ביטול</button>
-            </div>
+    <div style={{
+        border: "1px solid #ccc",
+        borderRadius: "12px",
+        padding: "20px",
+        marginTop: "20px",
+        maxWidth: "500px",
+        marginInline: "auto",
+        backgroundColor: "#fdfdfd",
+        boxShadow: "0 4px 8px rgba(0,0,0,0.1)"
+      }}>
+        <h3 style={{ textAlign: 'center', marginBottom: '20px' }}>עריכת מנה</h3>
+      
+        <div style={{ marginBottom: "15px" }}>
+          <label style={{ display: "block", fontWeight: "bold", marginBottom: "5px" }}>שם מנה:</label>
+          <input
+            type="text"
+            value={dishName}
+            onChange={(e) => setDishName(e.target.value)}
+            placeholder="הכנס שם מנה"
+            style={{
+              width: "100%",
+              padding: "8px",
+              border: "1px solid #ccc",
+              borderRadius: "6px"
+            }}
+          />
         </div>
+      
+        <div style={{ marginBottom: "15px" }}>
+          <label style={{ display: "block", fontWeight: "bold", marginBottom: "5px" }}>הערות:</label>
+          <input
+            type="text"
+            value={dishNotes}
+            onChange={(e) => setDishNotes(e.target.value)}
+            placeholder="הכנס הערות"
+            style={{
+              width: "100%",
+              padding: "8px",
+              border: "1px solid #ccc",
+              borderRadius: "6px"
+            }}
+          />
+        </div>
+      
+        <div style={{ marginBottom: "15px" }}>
+          <label style={{ display: "block", fontWeight: "bold", marginBottom: "10px" }}>תגיות:</label>
+          <div style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '10px',
+          }}>
+            {["Gluten", "peanuts", "soya", "milk", "eggs", "kosher", "vegan"].map(tag => (
+              <label key={tag} style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '5px',
+                minWidth: '120px',
+                border: '1px solid #ccc',
+                padding: '5px 10px',
+                borderRadius: '6px',
+                backgroundColor: '#f9f9f9'
+              }}>
+                <input
+                  type="checkbox"
+                  checked={Tags.includes(tag)}
+                  onChange={() => toggleTags(tag)}
+                />
+                {tag}
+              </label>
+            ))}
+          </div>
+        </div>
+      
+        <div style={{
+          display: 'flex',
+          justifyContent: 'center',
+          gap: '20px',
+          marginTop: '20px'
+        }}>
+          <button onClick={SaveChanges} style={{
+            padding: '10px 20px',
+            border: '2px solid #007bff',
+            borderRadius: '8px',
+            backgroundColor: '#f0f8ff',
+            color: '#007bff',
+            fontWeight: 'bold',
+            cursor: 'pointer',
+            boxShadow: '0 2px 6px rgba(0, 0, 0, 0.1)'
+          }}>שמור</button>
+      
+          <button onClick={onClose} style={{
+            padding: '10px 20px',
+            border: '2px solid #dc3545',
+            borderRadius: '8px',
+            backgroundColor: '#fff0f0',
+            color: '#dc3545',
+            fontWeight: 'bold',
+            cursor: 'pointer',
+            boxShadow: '0 2px 6px rgba(0, 0, 0, 0.1)'
+          }}>ביטול</button>
+        </div>
+      </div>
+      
     );
 };
 

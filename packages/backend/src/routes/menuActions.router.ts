@@ -1,8 +1,7 @@
-import { Router } from 'express';
-import { menuActionsController } from '../controllers/menuActions.controller';
-import { Request, Response } from 'express';
+import { Router, Request, Response } from 'express';
 import { handleMenuAction } from '../controllers/menuActions.controller';
 import { postMenuAction } from '../controllers/menuActions.controller';
+import { menuActionsController } from '../controllers/menuActions.controller';
 import { authMiddleware } from '../middlewares/authMiddleware';
 
 const router = Router();

@@ -130,6 +130,7 @@ export const getRequest = async <T>(endpoint: string): Promise<T> => {
 
 // Basic POST request wrapper
 export const postRequest = async <T>(endpoint: string, data: any): Promise<T> => {
+  console.log("POST request to:", endpoint, "with data:", data);
   const response = await apiService.post<T>(endpoint, data);
   return response.data;
 };

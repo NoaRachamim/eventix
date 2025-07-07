@@ -1,7 +1,6 @@
 import React, { useTransition } from 'react';
-import { Event } from '@eventix/shared';
 import { useTranslation } from 'react-i18next';
-
+import { Event } from '@eventix/shared';
 
 interface EventCardProps {
   event: Event;
@@ -71,6 +70,9 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrgan
       <p style={{ margin: '4px 0', color: '#666' }}>
         <strong>{t('EventCard.role')}:</strong> participant
       </p>
+      {/* <p style={{ margin: '4px 0', color: '#666' }}>
+        <strong>Is Limited:</strong> {event.isLimited}
+      </p> */}
       <p style={{ margin: '4px 0', fontSize: '12px', color: '#999' }}>
         {t('EventCard.id')}: {event.id}
       </p>

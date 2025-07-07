@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { checkPermission,UseHandleMenuActionFunction } from "../services/apiServices";
+import { checkPermission, UseHandleMenuActionFunction } from "../services/apiServices";
 import { MenuActionType } from "@eventix/shared";
 import Cookies from "js-cookie";
 
@@ -7,13 +7,15 @@ const FronRemovebutton = ({
     dish,
     eventId,
     onClose,
+    onUpdate,
 }: {
     dish: any;
     eventId: string;
     onClose?: () => void;
+    onUpdate?: () => void;
 }) => {
     const [canEditOrRemove, setCanEditOrRemove] = useState<boolean | null>(null);
-    const userId = Cookies.get('userId') || '1ca62447-e5e3-4188-b18d-1a3373bd9100';
+    const userId = Cookies.get('userId') || '2760da30-1ae2-460d-b8ef-14a78f59da72';
     const myAction: MenuActionType = 'remove_dish';
     const today: Date = new Date();
 
@@ -27,13 +29,13 @@ const FronRemovebutton = ({
 
     const RemoveDish = async () => {
         try {
-            const Removedish={
-                id:dish.id,
+            const Removedish = {
+                id: dish.id,
                 eventId: eventId,
                 userId,
                 actionType: myAction,
                 actionData: {
-                    itemId: dish.itemId,
+                    itemId: dish.id,
                     name: dish.name,
                     notes: dish.notes,
                     tags: dish.tags,
@@ -44,10 +46,11 @@ const FronRemovebutton = ({
                     isCategory: false,
                 },
                 timestamp: today
-           };
-           const result= await UseHandleMenuActionFunction(Removedish,userId);
-           if(result)
-            alert("המנה נמחקה בהצלחה");
+            };
+            const result = await UseHandleMenuActionFunction(Removedish, userId);
+            if (result)
+                alert("המנה נמחקה בהצלחה");
+            onClose?.();
             onClose?.();
         } catch (error) {
             console.error("שגיאה במחיקה:", error);

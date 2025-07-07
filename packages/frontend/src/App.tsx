@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import EventsList from './components/EventsList';
 import EventDetails from './components/EventDetails';
 import LanguageSwitcher from './components/LanguageSwitcher';
-import { useTranslation  } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import MenuDisplay from './components/MenuDisplay';
-import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import SignupForm from './components/Signup/SignupForm';
 import './App.css';
 import Login from './components/Login';
@@ -39,6 +39,7 @@ function App() {
           <Route path="/events" element={<EventsList />} />
           <Route path="/share/:token" element={<EventShareRouter />} />
           <Route path="/event/:id" element={<EventDetails />} />
+          <Route path="/menu/:eventId" element={<MenuDisplay />} />
           <Route path="/register" element={<SignupForm />} />
           <Route path="/login_page" element={<LoginPage />} />
           <Route path="/login" element={<Login />} />
@@ -48,7 +49,6 @@ function App() {
           <Route path="/menu/:eventId/" element={<MenuDisplay />} />
           {/* Add more routes as needed */}
           <Route path="*" element={<div>404 Not Found</div>} />
-          <Route path="/menu/:eventId" element={<MenuDisplay />} />
         </Routes>
       </Router>
       </div>
