@@ -55,10 +55,10 @@ uploadImage:upload.single('images'),
   },
 
   getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
+    debugger
     try {
       //ברגד שיהיה middleWare מסודר
-      // const userId = req.user?.userId;
-      const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba'
+      const userId = req.user?.userId;
       const eventId = req.params.id
 
       //שולחים לפעולה של חיפש אירוע של משתמש
@@ -82,10 +82,10 @@ uploadImage:upload.single('images'),
   },
 
 
-
-  //  createEvent: async (req: Request& { user?: JwtPayload }, res: Response) => {
   // פעולה להוספת אירוע
-  createEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
+   createEvent: async (req: Request& { user?: JwtPayload }, res: Response) => {
+
+ 
     const {
       title,
       description,
@@ -119,8 +119,8 @@ const imagePath=req.file?`/uploads/${req.file.filename}`:null
 
 
       //שולפת את האירוע מהבודי
-          //  createdBy req.user?.userId,
-      const event = {...req.body,  createdBy:'04fc1787-e65f-43fc-bed9-4c6902d760ba',thumbnail:imagePath}
+          
+      const event = {...req.body,createdBy:req.user?.userId,thumbnail:imagePath}
   
       //שןלחת לפעולה שכתובה בדתה
       const newEvent = await createEvent(event)
@@ -129,8 +129,7 @@ const imagePath=req.file?`/uploads/${req.file.filename}`:null
       if (newEvent) {
         //לקחת את הuserId cookies
         const u: Omit<UserEvent, 'id'> = {
-          // userId: req.user?.userId,
-          userId: '04fc1787-e65f-43fc-bed9-4c6902d760ba',
+          userId: req.user?.userId,
           eventId: newEvent.id,
           role: 'admin',
           joinedAt: new Date()

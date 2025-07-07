@@ -4,7 +4,7 @@ import { authMiddleware } from '../middlewares/authMiddleware';
 const router = Router();
 
 router.get('/', eventsController.getAllEvents);
-router.get('/:id', eventsController.getEventById);
+router.get('/:id',authMiddleware, eventsController.getEventById);
 
 router.get('/:eventId/attendees', eventsController.getEventAttendees);
 
@@ -19,7 +19,7 @@ router.put('/:id', authMiddleware, eventsController.updateEvent);
 // מחיקת אירוע (רק למשתמש מחובר)
 router.delete('/:id', authMiddleware, eventsController.deleteEvent);
 //יצירת אירוע חדש
-router.post('/', eventsController.createEvent);
+router.post('/', authMiddleware,eventsController.createEvent);
 //מקבל את כמות המשתתפים לאירוע והדרישות שלהם
 router.get('/getParticipantOfEvent/:id', eventsController.getParticipantOfEvent);
 
