@@ -1,6 +1,6 @@
 {
-  "menu":"הצג תפריט",
-   "participants":"משתתפים עם הגבלות תזונה",
+  "menu": "הצג תפריט",
+  "participants": "משתתפים עם הגבלות תזונה",
   "title": "איבנטיקס",
   "not_found": "404 - הדף לא נמצא",
   "Events": {
@@ -17,33 +17,52 @@
     "create": "הרשמה כאן"
   },
   "signupForm": {
-  "title": "טופס הרשמה",
-  "username": "שם",
-  "email": "אימייל",
-  "password": "סיסמה",
-  "passwordHint": "לפחות 8 תווים, אות גדולה ותו מיוחד",
-  "confirmPassword": "אישור סיסמה",
-  "language": "שפה",
-  "submit": "הרשמה",
-  "sending": "שולח...",
-  "profileImage": "תמונת פרופיל",
-  "strength": {
-    "label": "חוזק סיסמה",
-    "weak": "חלשה",
-    "medium": "בינונית",
-    "strong": "חזקה"
+    "title": "טופס הרשמה",
+    "username": "שם",
+    "email": "אימייל",
+    "password": "סיסמה",
+    "passwordHint": "לפחות 8 תווים, אות גדולה ותו מיוחד",
+    "confirmPassword": "אישור סיסמה",
+    "language": "שפה",
+    "submit": "הרשמה",
+    "sending": "שולח...",
+    "profileImage": "תמונת פרופיל",
+    "passwordStrengthLabel": {
+      "label": "חוזק סיסמה",
+      "weak": "חלשה",
+      "medium": "בינונית",
+      "strong": "חזקה"
+    },
+    "dietary": {
+      "label": "מגבלות תזונתיות:",
+      "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
+    },
+    "google": {
+      "success": "ההרשמה בוצעה בהצלחה!",
+      "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
+      "emailExists": "האימייל כבר רשום. נא להתחבר",
+      "error": "שגיאה בהתחברות עם גוגל"
+    },
+    "imageUploader": {
+      "uploadTooltip": "לחץ כדי להעלות תמונה",
+      "altText": "תמונת פרופיל",
+      "deleteButton": "מחק תמונה"
+    },
+    
+      "errors": {
+        "usernameRequired": "נא להזין שם",
+        "emailRequired": "נא להזין אימייל",
+        "invalidEmail": "אימייל לא תקין",
+        "passwordRequired": "נא להזין סיסמה",
+        "passwordMin": "הסיסמה צריכה לכלול לפחות 8 תווים",
+        "passwordUppercase": "הסיסמה חייבת לכלול לפחות אות גדולה אחת",
+        "passwordSpecial": "הסיסמה חייבת לכלול לפחות תו מיוחד אחד",
+        "confirmPasswordRequired": "נא לאשר את הסיסמה",
+        "passwordsMismatch": "הסיסמאות לא תואמות",
+        "languageRequired": "יש לבחור שפה"
+      }
+    
   },
-  "dietary": {
-    "label": "מגבלות תזונתיות:",
-    "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
-  },
-  "google": {
-    "success": "ההרשמה בוצעה בהצלחה!",
-    "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
-    "emailExists": "האימייל כבר רשום. נא להתחבר",
-    "error": "שגיאה בהתחברות עם גוגל"
-  }
-},
   "EventCard": {
     "id": "מזהה",
     "role": "תפקיד",
@@ -120,7 +139,7 @@
     "duplicate event": "שיכפול אירוע",
     "save": "שמור שינויים",
     "cancel": "ביטול",
-     "image": "תמונה"
+    "image": "תמונה"
   },
   "MenuDisplay": {
     "loading": "טוען תפריט...",

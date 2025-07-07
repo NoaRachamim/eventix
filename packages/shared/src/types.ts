@@ -48,12 +48,12 @@ export interface UserEvent {
 export type UserEventRole = 'admin' | 'participant';
 // Menu and Dish Types
 export interface MenuAction {
-  id?: string;
-  eventId: string;
-  userId: string;
-  actionType: MenuActionType;
-  actionData: MenuActionData;
-  timestamp: Date;
+    id?: string;
+    eventId: string;
+    userId: string;
+    actionType: MenuActionType;
+    actionData: MenuActionData;
+    timestamp: Date;
 }
 export type MenuActionType = 'add_category' | 'remove_category' | 'update_category' | 'add_dish' | 'remove_dish' | 'update_dish' | 'update_category' | 'move_item' | 'assign_dish' | 'unassign_dish';
 export interface MenuActionData {
@@ -113,8 +113,8 @@ export interface JoinEventRequest {
   userId: string;
 }
 export interface AssignedMenuItem {
-  assignedUser?: User;
-  item: MenuItem;
+    assignedUser?: User;
+    item: MenuItem;
 }
 export type CreateUserRequest = Omit<User, 'id' | 'createdAt' | 'updatedAt'>;
 export type UpdateUserRequest = Partial<Pick<User, 'name' | 'language' | 'dietaryRestrictions'>>;
