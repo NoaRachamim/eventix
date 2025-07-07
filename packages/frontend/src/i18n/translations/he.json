@@ -114,10 +114,13 @@
       "other": "אחר"
     },
     "expected count": "מספר משתתפים צפוי",
-    "is limited": "האם מוגבל",
+    "is limited": "האם מספר המשתתפים מוגבל",
+    "yes": "כן",
+    "no": "לא",
     "duplicate event": "שיכפול אירוע",
     "save": "שמור שינויים",
-    "cancel": "ביטול"
+    "cancel": "ביטול",
+     "image": "תמונה"
   },
   "MenuDisplay": {
     "loading": "טוען תפריט...",
