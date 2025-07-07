@@ -1,8 +1,24 @@
 import { Request, Response } from 'express';
-import { getAuthenticatedUserInfo, getUserByEmail, verifyGoogleToken,setAuthCookies } from '../services/users.service';
+import { getAuthenticatedUserInfo, getUserByEmail, verifyGoogleToken, setAuthCookies } from '../services/users.service';
 import { UserRole } from '@eventix/shared';
 import bcrypt from 'bcryptjs';
+
 export const usersController = {
+    // ...הפונקציות הקיימות שלך...
+    updateUser: async (req: Request, res: Response) => {
+        res.status(501).json({ success: false, message: 'Not implemented' });
+    },
+    linkGoogleAccount: async (req: Request, res: Response) => {
+        res.status(501).json({ success: false, message: 'Not implemented' });
+    },
+    unlinkGoogle: async (req: Request, res: Response) => {
+        res.status(501).json({ success: false, message: 'Not implemented' });
+    },
+    getAllUsers: async (req: Request, res: Response) => {
+        res.status(501).json({ success: false, message: 'Not implemented' });
+    },
+    // ...שאר הפונקציות שלך...
+
     // Authenticated user info (GET /auth/user)
     getAuthenticatedUser: async (req: Request & { user?: { userId: string,name?:string, email?: string, role?:UserRole } }, res: Response) => {
         if (!req.user?.userId) {
@@ -108,6 +124,7 @@ interface UserResponse {
   data: User;
   error?: string;
 }
+
 
 //   getUserById: async (req: Request, res: Response) => {
 //     console.log("Fetching user by ID:", req.params.id);

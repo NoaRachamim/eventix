@@ -43,9 +43,8 @@ class AuthService {
       language: 'he',
       createdAt: new Date(),
       updatedAt: new Date(),
-      role:  'user' as const, // Default role, can be changed later
-      // dietaryRestrictions: [],
-
+      dietaryRestrictions: [],
+      role: 'user', // or UserRole.User if you prefer using the enum
     });
 
     const jwtPayload = { id: newUser.id, email: newUser.email };

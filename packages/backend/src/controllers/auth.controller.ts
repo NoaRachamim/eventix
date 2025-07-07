@@ -1,9 +1,36 @@
 import authService from '../services/auth.service';
 import { Request, Response } from 'express';
 import { getUserByEmail, getAuthenticatedUserInfo, getUserById } from '../services/users.service';
-import { sendMail } from '../services/Email.service';
+import { sendMail } from '../services/email.Service';
+
+function setAuthCookies(res: Response, payload: { id: string, email: string }) {
+ 
+  res.cookie('auth', JSON.stringify(payload), { httpOnly: true });
+}
 
 export const AuthController = {
+   login: async (req: Request, res: Response) => {
+    try {
+      const { email, password } = req.body;
+      if (!email || !password) {
+        return res.status(400).json({ success: false, error: 'Email and password are required' });
+      }
+      const user = await getUserByEmail(email);
+      if (!user || !user.passwordHash) {
+        return res.status(401).json({ success: false, error: 'User not found' });
+      }
+      const isMatch = await require('bcryptjs').compare(password, user.passwordHash);
+      if (!isMatch) {
+        return res.status(401).json({ success: false, error: 'Invalid password' });
+      }
+      // יצירת עוגיות התחברות
+      setAuthCookies(res, { id: user.id, email: user.email });
+      return res.json({ success: true });
+    } catch (error: any) {
+      return res.status(500).json({ success: false, error: error.message || 'Server error' });
+    }
+  },
+
   /* ---------- Google OAuth ---------- */
   googleRegister: async (req: Request, res: Response) => {
     try {
@@ -18,6 +45,7 @@ export const AuthController = {
 
   /* ---------- Forgot Password ---------- */
   forgotPassword: async (req: Request, res: Response) => {
+    console.log("Forgot password ");
     try {
       const { email } = req.body;
       if (!email) return res.status(400).json({ message: 'Email is required' });

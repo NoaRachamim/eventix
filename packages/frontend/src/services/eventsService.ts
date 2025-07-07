@@ -29,11 +29,15 @@ const eventService = {
 
     const response = await getRequest<EventsResponse>(`/events?page=${page}&limit=${limit}`);
     console.log("aaa", response.data)
+    // If totalPages and currentPage are not present in EventsResponse, calculate them or set defaults
+    const totalPages = ((response as any).totalPages ?? Math.ceil((response.data?.length ?? 0) / limit)) || 1;
+    const currentPage = (response as any).currentPage ?? page;
+
     return {
       success: response.success,
       data: response.data,
-      totalPages: response.totalPages ?? 1,
-      currentPage: response.currentPage ?? 1,
+      totalPages,
+      currentPage,
     };
   },
 
