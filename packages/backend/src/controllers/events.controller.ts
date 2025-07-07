@@ -5,14 +5,15 @@ import { getAllEvents
   , filterTitle
   ,filterByFromDate
   ,filterByToDate
-  ,filterByMealTypes, sortByname,
+  ,filterByMealTypes, 
+  sortByname,
   sortBynameDescending,
   sortByDate,
   sortByDateDescending,
   sortByMealType,
   sortByMealTypeDescending} from '../services/events.service';
-import { EventsResponse, EventResponse } from '@eventix/shared';
-import {  MealType } from '@eventix/shared';
+import { EventsResponse, EventResponse,MealType } from '@eventix/shared';
+
 
 export const eventsController = {
   getAllEvents: async (req: Request, res: Response) => {
@@ -75,11 +76,13 @@ export const eventsController = {
       }
 
       // מיון
-      switch (eventFilters.sort) {
+     switch (eventFilters.sort) {
         case 'name':
+        case 'title': // תיקון: תמיכה גם ב-title
           events = sortByname(events);
           break;
         case 'nameDescending':
+        case 'titleDescending': // תיקון: תמיכה גם ב-titleDescending
           events = sortBynameDescending(events);
           break;
         case 'date':
@@ -98,9 +101,12 @@ export const eventsController = {
           // לא למיין
           break;
       }
-
-
-      res.json({ success: true, data: events });
+       const total = events.length;
+       const start = (page - 1) * pageSize;
+       const end = start + pageSize;
+       const pagedEvents = events.slice(start, end);
+       
+      res.json({ success: true, data: pagedEvents, total });
     } catch (error: any) {
       console.error('Error fetching user events:', error);
       res.status(500).json({ success: false, error: error.message, data: [] });
