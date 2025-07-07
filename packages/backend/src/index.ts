@@ -16,7 +16,7 @@ import shareLinkRoutes from './routes/share-link.routes';
 import usersRoutes from './routes/users.router';
 import { authMiddleware } from './middlewares/authMiddleware';
 import path from 'path';
-
+import bodyParser from 'body-parser'
 
 const app = express();
 
@@ -42,7 +42,8 @@ app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
 app.use(cookieParser());
 app.use(authRoutes);
 
-
+app.use(bodyParser.json({ limit: '10mb' }));
+app.use(bodyParser.urlencoded({ extended: true, limit: '10mb' }));
 app.use('/api/users', usersRoutes);
 console.log(":jigsaw: Users route loaded"); // ← אחרי app.use('/api/users', ...)
 app.use("/api/dietary-restrictions", dietaryRestrictionRoutes);

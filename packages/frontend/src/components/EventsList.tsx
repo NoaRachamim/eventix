@@ -16,6 +16,8 @@ import 'react-toastify/dist/ReactToastify.css';
 import Swal from 'sweetalert2';
 import styles from "../css/Login.module.css";
 import FormTailwind from './Form'; // ייבוא הטופס
+import TablePagination from '@mui/material/TablePagination';
+
 import Form from './Form';
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
@@ -32,7 +34,7 @@ function EventsList() {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState<number>(5); // ברירת מחדל 5
-  const [totalItem,setTotalItem]=useState<number>();
+  const [totalItem, setTotalItem] = useState<number>();
 
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false); // מצב חדש לניהול פתיחת הטופס
@@ -49,7 +51,7 @@ function EventsList() {
         setEvents(response.data);
         setTotalPages(response.totalPages || 1);
         setCurrentPage(page);
-          setTotalItem(response.totalItems);
+        setTotalItem(response.totalItems);
         console.log(" current page", page, "total pages", totalPages, "events", events)
         const upcoming: Event[] = [];
         const past: Event[] = [];
@@ -77,7 +79,7 @@ function EventsList() {
       setLoading(false);
     }
   };
-  
+
   const checkHealth = async () => {
     try {
       const health = await CheckHealth();
@@ -86,18 +88,18 @@ function EventsList() {
       setHealthStatus('unhealthy');
     }
   };
-  
+
   // בטעינה ראשונית
   useEffect(() => {
     loadEvents();
     checkHealth();
   }, []);
-  
+
   // כל פעם שמשתנה itemsPerPage
   useEffect(() => {
     loadEvents(1, itemsPerPage); // חזרה לעמוד ראשון
   }, [itemsPerPage]);
-  
+
   const handleEventClick = (event: Event) => {
     navigate(`/event/${event.id}`);
   };
@@ -149,11 +151,11 @@ function EventsList() {
     };
     loadUser();
   }, []);
-  
+
   const clearSelection = () => {
     setSelectedEvent(null);
   };
-  
+
   return (
     <div>
       <header style={{
@@ -232,7 +234,7 @@ function EventsList() {
       <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
 
         {/*מציג את תיבה+ מספר אירועים לעמוד*/}
-        <div style={{ marginBottom: '20px', textAlign: 'left' }}>
+        {/* <div style={{ marginBottom: '20px', textAlign: 'left' }}>
           <label htmlFor="perPageSelect" style={{ marginRight: '8px', fontWeight: 'bold', direction: 'rtl' }}>
             {t('EventList.Number of events per page')}:
           </label>
@@ -253,16 +255,32 @@ function EventsList() {
               <option key={n} value={n}>{n}</option>
             ))}
           </select>
-        </div>
+        </div> */}
 
-
+        <TablePagination
+          component="div"
+          count={totalItem ?? 0}
+          page={currentPage - 1}
+          onPageChange={(event, newPage) => {
+            setCurrentPage(newPage + 1);
+            loadEvents(newPage + 1, itemsPerPage);
+          }}
+          rowsPerPage={itemsPerPage}
+          onRowsPerPageChange={(event) => {
+            const newSize = parseInt(event.target.value, 10);
+            setItemsPerPage(newSize);
+            setCurrentPage(1); // חזרה לעמוד ראשון
+            loadEvents(1, newSize);
+          }}
+           rowsPerPageOptions={[5, 10, 20, 50]}
+        />
         {/*כפתור להוספת אירוע*/}
 
         <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
           <button
-               style={{
+            style={{
               marginRight: '10px',
-              backgroundColor:'#28a745',
+              backgroundColor: '#28a745',
               color: 'white',
               padding: '6px 12px',
               borderRadius: '4px',
@@ -279,15 +297,15 @@ function EventsList() {
             {t('EventList.add new event')}
           </button>
         </div>
-        
+
         {/* טופס יצירת אירוע */}
         {isFormOpen && (
-          <Form 
-            onClose={closeForm} 
-            onSuccess={handleFormSuccess} 
+          <Form
+            onClose={closeForm}
+            onSuccess={handleFormSuccess}
           />
         )}
-        
+
         {/*הצגת שורות וכרטיסים*/}
         <div style={{ marginBottom: '20px' }}>
           {/*הצגת  וכרטיסים*/}
@@ -361,11 +379,11 @@ function EventsList() {
                               backgroundColor: loading ? '#ccc' : 'red',
                               color: 'white',
                               border: 'none',
-                            borderRadius: '4px',
-                            cursor: loading ? 'not-allowed' : 'pointer'
-                          }}
-                          onClick={() => handleDelete(event.id)}
-                        >{t('EventList.delete')}</button>
+                              borderRadius: '4px',
+                              cursor: loading ? 'not-allowed' : 'pointer'
+                            }}
+                            onClick={() => handleDelete(event.id)}
+                          >{t('EventList.delete')}</button>
                         )}
                       </td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.title}</td>
@@ -437,19 +455,19 @@ function EventsList() {
                   {PastEvents.map((event) => (
                     <tr key={event.id}>
                       <td style={{ padding: '10px', border: '1px solid #ddd', textAlign: 'center' }}>
-                     
-                       {  event.createdBy === currentUserId &&  (
+
+                        {event.createdBy === currentUserId && (
                           <button
                             style={{
                               padding: '4px 8px',
                               backgroundColor: loading ? '#ccc' : 'red',
                               color: 'white',
                               border: 'none',
-                            borderRadius: '4px',
-                            cursor: loading ? 'not-allowed' : 'pointer'
-                          }}
-                          onClick={() => handleDelete(event.id)}
-                        >{t('EventList.delete')}</button>
+                              borderRadius: '4px',
+                              cursor: loading ? 'not-allowed' : 'pointer'
+                            }}
+                            onClick={() => handleDelete(event.id)}
+                          >{t('EventList.delete')}</button>
                         )}
                       </td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.title}</td>
@@ -537,7 +555,7 @@ function EventsList() {
             <Profile embedded={true} onImageChange={setProfileImage} />
           </div>
         )}
-        
+
         {/*כל מה שקשור לPaging*/}
         {totalPages > 1 && (
           <div style={{ textAlign: 'center', marginTop: '40px' }}>

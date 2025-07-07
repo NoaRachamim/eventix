@@ -1,9 +1,11 @@
 import { EventsResponse } from '@eventix/shared';
-import axios,{AxiosInstance} from 'axios';
+import axios from 'axios';
+// import AxiosInstance } from 'axios';
+
 import Cookies from 'js-cookie';
 const BASE_URL = 'http://localhost:3001/api/';
 // Create a pre-configured Axios instance for API communication
-export const apiService :AxiosInstance = axios.create({
+export const apiService  = axios.create({
   baseURL: BASE_URL,
   withCredentials: true,
   headers: {
