@@ -140,6 +140,7 @@ export async function getUserEventsWithFilter(
 
 //   return events || []; // החזרת האירועים או מערך ריק אם אין אירועים
 // }
+
 // אפשר למקם בקובץ utils או services
 
 // אפשר להוסיף בקובץ events.service.ts או utils
