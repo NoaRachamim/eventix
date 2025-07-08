@@ -1,6 +1,6 @@
 
 import { Request, Response } from 'express';
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent } from '../services/events.service';
+import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
 import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 import { JwtPayload } from 'jsonwebtoken';
 import { UserEventService } from '../services/event_user.service';
@@ -42,8 +42,8 @@ export const eventsController = {
 
       console.log(userEvent)
       //מוודא שלמשתמש יש גישה לראות את פרטי האירוע
-      //if (userEvent.find(x => x.eventId == eventId && x.userId == userId) == null)
-        //return res.status(404).json({ success: false, error: 'you dont have access to see this event' });
+      if (userEvent.find(x => x.eventId == eventId && x.userId == userId) == null)
+        return res.status(404).json({ success: false, error: 'you dont have access to see this event' });
       //שולחת לפעולה של הדתה לקבל את פרטי האירוע
       const event = await getEventById(req.params.id);
       if (!event) {
@@ -132,22 +132,22 @@ export const eventsController = {
       return res.status(404).json(response);
     }
   },
-  getParticipantOfEvent :async (req: Request, res: Response) => {
-  try{
-    const eventId=req.params.id
-    const detailsParticipant=await getParticipantOfEvent(eventId)
-     console.log(detailsParticipant)
-    if(!detailsParticipant)
-      return res.status(400).json({success:false,error:'אין משתתפים באירוע שלך'})
-      return res.status(200).json({success:true,data:detailsParticipant})
-  }
-  catch(error){
-    console.log(error)
-      return res.status(500).json({success:false,error:'אירעה שגיאה'})
-  }
+  getParticipantOfEvent: async (req: Request, res: Response) => {
+    try {
+      const eventId = req.params.id
+      const detailsParticipant = await getParticipantOfEvent(eventId)
+      console.log(detailsParticipant)
+      if (!detailsParticipant)
+        return res.status(400).json({ success: false, error: 'אין משתתפים באירוע שלך' })
+      return res.status(200).json({ success: true, data: detailsParticipant })
+    }
+    catch (error) {
+      console.log(error)
+      return res.status(500).json({ success: false, error: 'אירעה שגיאה' })
+    }
   },
 
-    updateEvent: async (req: Request, res: Response) => {
+  updateEvent: async (req: Request, res: Response) => {
     try {
       const eventId = req.params.id;
       const {
@@ -193,7 +193,43 @@ export const eventsController = {
     }
   },
 
+  // updateEvent: async (req: Request, res: Response) => {
+  //   const eventId = req.params.id;
+  //   const updates = req.body;
+  //   const userId = (req as any).user.userId;
+  //   //  const userId='1ca62447-e5e3-4188-b18d-1a3373bd9100';
+  //   try {
+  //     const updatedEvent = await updateEvent(eventId, updates, userId);
+  //     const response: EventResponse = { success: true, data: updatedEvent };
+  //     res.json(response);
+  //   } catch (error: any) {
+  //     if (error.message === 'Event not found') {
+  //       return res.status(404).json({ success: false, error: 'Event not found' });
+  //     }
+  //     if (error.message.startsWith('Permission denied')) {
+  //       return res.status(403).json({ success: false, error: error.message });
+  //     }
+  //     res.status(500).json({ success: false, error: error.message });
+  //   }
+  // },
 
+  deleteEvent: async (req: Request, res: Response) => {
+    const eventId = req.params.id;
+    const userId = (req as any).user.userId;
+      // const userId='1ca62447-e5e3-4188-b18d-1a3373bd9100'
+    try {
+      await deleteEvent(eventId, userId);
+      res.status(204).send();
+    } catch (error: any) {
+      if (error.message === 'Event not found') {
+        return res.status(404).json({ success: false, error: 'Event not found' });
+      }
+      if (error.message.startsWith('Permission denied')) {
+        return res.status(403).json({ success: false, error: error.message });
+      }
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
   // getParticipantOfEvent: async (req: Request, res: Response) => {
   //   try {
   //     const eventId = req.params.id

@@ -88,8 +88,8 @@ const AddCategory: React.FC<AddCategoryProps> = ({ assignedMenuItemsProps, refre
                     id: "",
                     name: nameCategory,
                     notes: undefined,
-                    tags: [], 
-                    assignedTo: undefined, 
+                    tags: [],
+                    assignedTo: undefined,
                     categoryId: undefined,
                     position: menuActionData.position ? menuActionData.position : 1,
                     isCategory: true,
@@ -101,7 +101,7 @@ const AddCategory: React.FC<AddCategoryProps> = ({ assignedMenuItemsProps, refre
         }
         catch (err) {
             setIsClicked(false);
-            setError(err instanceof Error ? err.message :t('addCategory.alert.error'));
+            setError(err instanceof Error ? err.message : t('addCategory.alert.error'));
             console.error('Failed to add category:', err);
         }
         finally {
@@ -140,7 +140,8 @@ const AddCategory: React.FC<AddCategoryProps> = ({ assignedMenuItemsProps, refre
                         <label className="block text-gray-700 text-sm font-bold mb-2">
                             {t('addCategory.insertNewCategory')}
                         </label>
-                        <input type="text" placeholder={t('addCategory.newCategoryPlaceholder')} className="shadow appearance-none border rounded w-auto py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                        <input type="text" placeholder={t('addCategory.newCategoryPlaceholder')} onKeyDown={(event) => { if (event.key === 'Enter') checkAndSendInputValue() }}
+                            className="shadow appearance-none border rounded w-auto py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
                             onChange={
                                 (event) => setInputValue(event.currentTarget.value)
                             } />
