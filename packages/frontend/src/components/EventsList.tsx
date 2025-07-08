@@ -9,6 +9,16 @@ import { FaUserCircle } from 'react-icons/fa';
 import 'react-tooltip/dist/react-tooltip.css';
 import Profile from '../components/Proffile';
 import { Tooltip } from 'react-tooltip';
+<<<<<<< HEAD
+=======
+import eventsService from '../services/eventsService';
+import { fetchAuthenticatedUser } from '../services/usersService';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import Swal from 'sweetalert2';
+import FormTailwind from './Form'; // ייבוא הטופס
+
+>>>>>>> main
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
 const UserIcon = FaUserCircle as React.FC;
@@ -24,7 +34,14 @@ const UserIcon = FaUserCircle as React.FC;
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState<number>(5); // ברירת מחדל 5
+<<<<<<< HEAD
     const { t }: { t: (key: string) => string } = useTranslation();
+=======
+  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const [isFormOpen, setIsFormOpen] = useState(false); // מצב חדש לניהול פתיחת הטופס
+
+  const { t }: { t: (key: string) => string } = useTranslation();
+>>>>>>> main
   const navigate = useNavigate();
    const loadEvents = async (page: number = currentPage) => {
     try {
@@ -63,33 +80,97 @@ const UserIcon = FaUserCircle as React.FC;
       setLoading(false);
     }
   };
+<<<<<<< HEAD
     const checkHealth = async () => {
+=======
+  
+  const checkHealth = async () => {
+>>>>>>> main
     try {
       const health = await CheckHealth();
-      setHealthStatus(health.success ? 'healthy' : 'unhealthy');
+      if (typeof health === 'object' && health !== null && 'success' in health) {
+        setHealthStatus((health as { success: boolean }).success ? 'healthy' : 'unhealthy');
+      } else {
+        setHealthStatus('unhealthy');
+      }
     } catch (err) {
       setHealthStatus('unhealthy');
     }
   };
+  
   // בטעינה ראשונית
   useEffect(() => {
     loadEvents();
     checkHealth();
   }, []);
+  
   // כל פעם שמשתנה itemsPerPage
   useEffect(() => {
     loadEvents(1); // חזרה לעמוד ראשון
   }, [itemsPerPage]);
-  // const loadEvents = async (page: number = currentPage) => {
-  // useEffect(() => {
-  //   loadEvents();
-  // }, []);
+  
   const handleEventClick = (event: Event) => {
     navigate(`/event/${event.id}`);
   };
+<<<<<<< HEAD
   const clearSelection = () => {
     setSelectedEvent(null);
   };
+=======
+
+  const handleDelete = async (id: string) => {
+    const result = await Swal.fire({
+      title: t('EventList.confirm delete'),
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: t('EventList.delete'),
+      cancelButtonText: t('EventList.cancel'),
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+    });
+    if (!result.isConfirmed) return;
+    try {
+      await eventsService.delete(id);
+      await loadEvents();
+      toast.success(t('EventList.delete success'), { position: 'top-center', autoClose: 2500 });
+    } catch (err) {
+      toast.error(t('EventList.delete error'), { position: 'top-center', autoClose: 3000 });
+    }
+  };
+
+  // פתיחת הטופס
+  const openForm = () => {
+    setIsFormOpen(true);
+  };
+
+  // סגירת הטופס
+  const closeForm = () => {
+    setIsFormOpen(false);
+  };
+
+  // טיפול בהצלחת יצירת אירוע
+  const handleFormSuccess = () => {
+    loadEvents(); // טעינה מחדש של האירועים
+  };
+
+  //כדי לדעת מי מחובר... דרך ה API
+  useEffect(() => {
+    const loadUser = async () => {
+      try {
+        const user = await fetchAuthenticatedUser();
+        setCurrentUserId(user?.id);
+      } catch (err) {
+        console.error('Failed to fetch current user', err);
+      }
+    };
+    loadUser();
+  }, []);
+  
+  const clearSelection = () => {
+    setSelectedEvent(null);
+  };
+  
+>>>>>>> main
   return (
       <div>
     <header style={{
@@ -129,6 +210,7 @@ const UserIcon = FaUserCircle as React.FC;
           {loading ? t('EventList.loading') + '...' : t('EventList.refresh')}
         </button>
 
+<<<<<<< HEAD
         <button
           data-tooltip-id="profile-tooltip"
           data-tooltip-content="Go to Profile"
@@ -162,6 +244,66 @@ const UserIcon = FaUserCircle as React.FC;
       </div>
     </header>
           <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
+=======
+          <button
+            data-tooltip-id="profile-tooltip"
+            data-tooltip-content="Go to Profile"
+            onClick={() => setIsProfileOpen(true)}
+            style={{
+              background: 'none',
+              border: 'none',
+              cursor: 'pointer',
+              fontSize: '1.8em',
+              color: 'white',
+              padding: 0
+            }}
+          >
+            {profileImage ? (
+              <img
+                src={profileImage}
+                alt="Profile"
+                style={{
+                  width: '42px',
+                  height: '42px',
+                  borderRadius: '50%',
+                  objectFit: 'cover',
+                  border: '2px solid white'
+                }}
+              />
+            ) : (
+              <UserIcon />
+            )}
+          </button>
+          <Tooltip id="profile-tooltip" place="bottom" />
+        </div>
+      </header>
+      <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
+        {/*מציג את תיבה מספר אירועים לעמוד*/}
+        <div style={{ marginBottom: '20px', textAlign: 'left' }}>
+          <label htmlFor="perPageSelect" style={{ marginRight: '8px', fontWeight: 'bold', direction: 'rtl' }}>
+            {t('EventList.Number of events per page')}:
+          </label>
+          <select
+            id="perPageSelect"
+            value={itemsPerPage}
+            onChange={(e) => {
+              setItemsPerPage(Number(e.target.value));
+            }}
+            style={{
+              direction: 'ltr',
+              padding: '6px 12px',
+              borderRadius: '4px',
+              border: '1px solid #ccc',
+            }}
+          >
+            {[5, 10, 20, 50].map((n) => (
+              <option key={n} value={n}>{n}</option>
+            ))}
+          </select>
+        </div>
+        
+        {/* כפתור הוספת אירוע */}
+>>>>>>> main
         <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
           <button
             style={{
@@ -174,13 +316,31 @@ const UserIcon = FaUserCircle as React.FC;
               border: 'none',
               borderRadius: '4px',
               cursor: 'pointer',
+              transition: 'background-color 0.3s, transform 0.2s',
             }}
-            onClick={() => alert("כאן תוסיפי לוגיקה לפתיחת טופס הוספת אירוע")}
+            onClick={openForm} // פתיחת הטופס במקום alert
+            onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#218838'}
+            onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#28a745'}
+            onMouseDown={(e) => e.currentTarget.style.transform = 'scale(0.98)'}
+            onMouseUp={(e) => e.currentTarget.style.transform = 'scale(1)'}
           >
             {t('EventList.add new event')}
           </button>
         </div>
+<<<<<<< HEAD
 {/*הצגת שורות וכרטיסים*/}
+=======
+        
+        {/* טופס יצירת אירוע */}
+        {isFormOpen && (
+          <FormTailwind 
+            onClose={closeForm} 
+            onSuccess={handleFormSuccess} 
+          />
+        )}
+        
+        {/*הצגת שורות וכרטיסים*/}
+>>>>>>> main
         <div style={{ marginBottom: '20px' }}>
           {/*הצגת  וכרטיסים*/}
           <button
@@ -220,7 +380,18 @@ const UserIcon = FaUserCircle as React.FC;
             {viewMode === 'cards' ? (
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '16px' }}>
                 {Upcomingevents.map((event) => (
+<<<<<<< HEAD
                   <EventCard key={event.id} event={event} onClick={handleEventClick} />
+=======
+                  <EventCard
+                    key={event.id}
+                    event={event}
+                    onClick={handleEventClick}
+                    onDelete={handleDelete}
+                    isOrganizer={currentUserId === event.createdBy}
+                  // isOrganizer={true}
+                  />
+>>>>>>> main
                 ))}
               </div>
             ) : (
@@ -267,6 +438,7 @@ const UserIcon = FaUserCircle as React.FC;
         )}
 
 
+<<<<<<< HEAD
           {/* אירועים קודמים */}
           {PastEvents.length > 0 ? (
             <div>
@@ -279,6 +451,44 @@ const UserIcon = FaUserCircle as React.FC;
                     gap: '16px',
                   }}
                 >
+=======
+        {/* אירועים קודמים */}
+        {PastEvents.length > 0 ? (
+          <div>
+            <h2 style={{ marginBottom: '16px' }}>{t('EventList.past events')}</h2>
+            {viewMode === 'cards' ? (
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+                  gap: '16px',
+                }}
+              >
+                {PastEvents.map((event) => (
+                  <EventCard
+                    key={event.id}
+                    event={event}
+                    onClick={handleEventClick}
+                    onDelete={handleDelete}
+                    isOrganizer={currentUserId === event.createdBy}
+                  // isOrganizer={true}
+                  />
+                ))}
+              </div>
+            ) : (
+              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <thead>
+                  <tr style={{ backgroundColor: '#f2f2f2' }}>
+                    <th></th> {/* עמודה למחיקה */}
+                    <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.title')}</th>
+                    <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.datetime')}</th>
+                    <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.location')}</th>
+                    <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.role')}</th>
+                    <th></th> {/* עמודה לצפייה */}
+                  </tr>
+                </thead>
+                <tbody>
+>>>>>>> main
                   {PastEvents.map((event) => (
                     <EventCard
                       key={event.id}
@@ -383,6 +593,7 @@ const UserIcon = FaUserCircle as React.FC;
               />
             ))}
           </div>
+<<<<<<< HEAD
         ) : (
           <div style={{ textAlign: 'center', padding: '40px', color: '#666' }}>
             No events found
@@ -421,6 +632,10 @@ const UserIcon = FaUserCircle as React.FC;
           <Profile embedded={true} onImageChange={setProfileImage} />
         </div>
       )}
+=======
+        )}
+        
+>>>>>>> main
         {/*כל מה שקשור לPaging*/}
           {totalPages > 1 && (
             <div style={{ textAlign: 'center', marginTop: '40px' }}>

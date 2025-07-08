@@ -1,4 +1,6 @@
 {
+  "menu":"הצג תפריט",
+   "participants":"משתתפים עם הגבלות תזונה",
   "title": "איבנטיקס",
   "not_found": "404 - הדף לא נמצא",
   "Events": {
@@ -40,7 +42,42 @@
     "loading": "טוען",
     "backend status": "מצב אחורי",
     "events": "אירועים",
-    "add new event": "הוספת אירוע חדש"
+    "add new event": "הוספת אירוע חדש",
+    "delete": "מחיקה ",
+    "show": "צפייה",
+    "cancel": "ביטול",
+    "confirm delete": "האם אתה בטוח שברצונך למחוק אירוע זה?",
+    "delete success": "האירוע נמחק בהצלחה",
+    "delete error": "שגיאה במחיקת האירוע"
+  },
+  "EditEvent": {
+    "edit event": "ערוך אירוע",
+    "title": "כותרת",
+    "description": "תיאור",
+    "location": "מיקום",
+    "date": "תאריך",
+    "time": "ושעה",
+    "language": "שפה",
+    "select language": "בחר שפה",
+    "meal type": "סוג ארוחה",
+    "select meal type": "בחר סוג ארוחה",
+    "meal types": {
+      "meat": "בשרי",
+      "dairy": "חלבי",
+      "vegetarian": "צמחוני",
+      "vegan": "טבעוני",
+      "kosher": "כשר",
+      "bbq": "על האש",
+      "other": "אחר"
+    },
+    "expected count": "מספר משתתפים צפוי",
+    "is limited": "האם מספר המשתתפים מוגבל",
+    "yes": "כן",
+    "no": "לא",
+    "duplicate event": "שיכפול אירוע",
+    "save": "שמור שינויים",
+    "cancel": "ביטול",
+     "image": "תמונה"
   },
   "MenuDisplay": {
     "loading": "טוען תפריט...",

@@ -21,30 +21,22 @@ export const addMenuAction = async (menuAction: any, accessToken: string) => {
 export async function addCategory(cat: MenuAction) {
     try {
       const eventId = cat.eventId;
-
         // שליפת האירוע מהטבלה
       const { data: events, error: eventError } = await supabase.from('events').select('*').eq('id', eventId);
-
       if (eventError) {
         return{status:404, body:{success:false,error:(`שגיאה בשליפת האירוע: ${eventError.message}`)}};
       }
-
       if (!events || events.length === 0) {
         return{status:404, body:{success:false,error:(`אירוע לא נמצא`)}};
       }
-
       const event = events[0];
-
         // בדיקת הרשאה לפי מי שיצר את הארוע
       if (cat.userId !== event.created_by) {
         return{status:404, body:{success:false,error:(`אינך רשאי לבצע פעולה זו`)}};
-
       }
-
         // הוספת קטגוריה לטבלה menuaction
         const toInsert = flattenMenuAction3ForCategory(cat);
       const { data, error } = await supabase.from("menuaction").insert([toInsert]);
-
       if (error) {
         return{status:404, body:{success:false,error:(`שגיאה בהוספת הקטגוריה: ${error.message}`)}};
       }
@@ -63,37 +55,25 @@ export async function addCategory(cat: MenuAction) {
 export async function updateCategory(cat:MenuAction) {
     try {
       const eventId = cat.eventId;
-
         // שליפת האירוע מהטבלה
       const { data: events, error: eventError } = await supabase.from('events').select('*').eq('id', eventId);
-
       if (eventError) {
         return{status:404, body:{success:false,error:(`שגיאה בשליפת האירוע: ${eventError.message}`)}};
-
       }
-
       if (!events || events.length === 0) {
         return{status:404, body:{success:false,error:(`אירוע לא נמצא`)}};
-
       }
-
       const event = events[0];
-
         // בדיקת הרשאה לפי מי שיצר את הארוע
       if (cat.userId !== event.created_by) {
         return{status:404, body:{success:false,error:(`אינך רשאי לבצע פעולה זו`)}};
-
       }
-
         // הוספת שורה לעדכון קטגוריה בטבלת menuAction
         const toInsert = flattenMenuAction(cat);
       const { data, error } = await supabase.from("menuaction").insert([toInsert]);
-
       if (error) {
         return{status:404, body:{success:false,error:(`שגיאה בהשלמת פעולה: ${error.message}`)}};
-
       }
-
       console.log("הקטגוריה עודכנה בהצלחה:", data);
       return{status:200, body:{success:true,data:"הקטגוריה עודכנה בהצלחה"}};
     } 
@@ -109,36 +89,25 @@ export async function updateCategory(cat:MenuAction) {
 export async function removeCategory(cat: MenuAction) {
     try {
       const eventId = cat.eventId;
-
         // שליפת האירוע מהטבלה
       const { data: events, error: eventError } = await supabase.from('events').select('*').eq('id', eventId);
-
       if (eventError) {
         return{status:404, body:{success:false,error:(`שגיאה בשליפת האירוע: ${eventError.message}`)}};
-
       }
-
       if (!events || events.length === 0) {
         return{status:404, body:{success:false,error:(`אירוע לא נמצא`)}};
-
       }
-
       const event = events[0];
-
         // בדיקת הרשאה לפי מי שיצר את הארוע
       if (cat.userId !== event.created_by) {
         return{status:404, body:{success:false,error:(`אינך רשאי לבצע פעולה זו`)}};
-
       }
-
         // הוספת שורה להסרת קטגוריה מטבלת menuAction
         const toInsert = flattenMenuAction(cat);
       const { data, error } = await supabase.from("menuaction").insert([toInsert]);
-
       if (error) {
         return{status:404, body:{success:false,error:(`שגיאה בהשלמת פעולה: ${error.message}`)}};
       }
-
       console.log("הקטגוריה הוסרה בהצלחה:", data);
       return{status:200, body:{success:true,data:"הקטגוריה הוסרה בהצלחה"}};
     } 
@@ -153,14 +122,12 @@ export async function removeCategory(cat: MenuAction) {
 //כל המשתמשים
 export async function addDish(dish: MenuAction) {
   //אין צורך ביותר מדי בדיקה כי כולם יכולים להוסיף מנה
-
   console.log("מנסה להוסיף את הפעולה ל־Supabase:", dish);
   const toInsert = flattenMenuAction2ForDish(dish);
   const { data, error } = await supabase.from("menuaction").insert([toInsert]);
   if (error) {
       console.error(" שגיאה בהוספת המנה:", error);
       return{status:404, body:{success:false,error:(`שגיאה בהוספת מנה ${error.message}`)}};
-
   } else {
       console.log(" המנה נוספה בהצלחה:", data);
       return{status:200, body:{success:true,data:data}};
@@ -172,33 +139,25 @@ export async function addDish(dish: MenuAction) {
 export async function updateDish(dish:MenuAction) {
   try {
       const eventId = dish.eventId;
-
         // שליפת האירוע מהטבלה
       const { data: events, error: eventError } = await supabase.from('events').select('*').eq('id', eventId);
-
       if (eventError) {
         return{status:404, body:{success:false,error:(`שגיאה בשליפת האירוע: ${eventError.message}`)}};
       }
-
       if (!events || events.length === 0) {
         return{status:404, body:{success:false,error:(`אירוע לא נמצא`)}};
       }
-
       const event = events[0];
-
         //בדיקת הרשאה לפי מי שיצר את הארוע
       if (dish.userId !== event.created_by) {
         return{status:404, body:{success:false,error:(`אינך רשאי לבצע פעולה זו`)}};
       }
-
         // הוספת שורה לעדכון מנה בטבלת menuAction
         const toInsert = flattenMenuAction(dish);
       const { data, error } = await supabase.from("menuaction").insert([toInsert]);
-
       if (error) {
         return{status:404, body:{success:false,error:(`שגיאה בהשלמת פעולה: ${error.message}`)}};
       }
-
       console.log("המנה עודכנה בהצלחה:", data);
       return{status:200, body:{success:true,data:"המנה עודכנה בהצלחה"}};
     } 
@@ -214,33 +173,25 @@ export async function updateDish(dish:MenuAction) {
 export async function removeDish(dish: MenuAction) {
     try {
       const eventId = dish.eventId;
-
         // שליפת האירוע מהטבלה
       const { data: events, error: eventError } = await supabase.from('events').select('*').eq('id', eventId);
-
       if (eventError) {
         return{status:404, body:{success:false,error:(`שגיאה בשליפת האירוע: ${eventError.message}`)}};
       }
-
       if (!events || events.length === 0) {
         return{status:404, body:{success:false,error:(`אירוע לא נמצא`)}};
       }
-
       const event = events[0];
-
         // בדיקת הרשאה לפי מי שיצר את הארוע
       if (dish.userId !== event.created_by) {
         return{status:404, body:{success:false,error:(`איך רשאי לבצע פעולה זו`)}};
       }
-
         //הסרת מנה מטבלת menuAction
-        const toInsert = flattenMenuAction(dish);
+      const toInsert = flattenMenuAction(dish);
       const { data, error } = await supabase.from("menuaction").insert([toInsert]);
-
       if (error) {
         return{status:404, body:{success:false,error:(`שגיאה בהשלמת פעולה: ${error.message}`)}};
       }
-
       console.log("הפעולה הושלימה בהצלחה:", data);
       return{status:200, body:{success:true,data:"המנה הוסרה בהצלחה"}};
     } 
@@ -261,33 +212,24 @@ export async function assignDish(dish: MenuAction) {
       }
         // שליפת המנה מהטבלה
       const { data: dishes, error: dishError } = await supabase.from('menuaction').select('*').eq('itemid', dishId);
-
       if (dishError) {
         return{status:404, body:{success:false,error:(`שגיאה בשליפת המנה: ${dishError.message}`)}};
       }
-
       if (!dishes || dishes.length === 0) {
         return{status:404, body:{success:false,error:(`המנה לא נמצאה`)}};
       }
-
       const lastDish = dishes[0];
-
-      
         // בדיקה שהמנה באמת זמינה
       if (lastDish.assignedTo!== undefined) {
         return{status:404, body:{success:false,error:(`מנה זו כבר משוייכת לאדם אחר`)}};
       }
-
-
       //הוספת הבאת המנה בטבלת menuAction
       dish.actionData.assignedTo=dish.userId;
       const toInsert = flattenMenuAction(dish);
       const { data, error } = await supabase.from("menuaction").insert([toInsert]);
-
       if (error) {
         return{status:404, body:{success:false,error:(`שגיאה במימוש פעולה: ${error.message}`)}};
       }
-
       console.log("הפעולה הושלמה בהצלחה:", data);
       return{status:200, body:{success:true,data:"הפעולה הושלמה בהצלחה"}};
     } 
@@ -303,34 +245,25 @@ export async function assignDish(dish: MenuAction) {
 export async function unassignDish(dish: MenuAction) {
     try {
       const dishId = dish.actionData.itemId;
-
         // שליפת המנה מהטבלה
       const { data: dishes, error: dishError } = await supabase.from('menuaction').select('*').eq('itemid', dishId);
-
       if (dishError) {
         return{status:404, body:{success:false,error:(`שגיאה בשליפת המנה: ${dishError.message}`)}};
       }
-
       if (!dishes || dishes.length === 0) {
         return{status:404, body:{success:false,error:(`המנה לא נמצאה`)}};
       }
-
       const lastDish = dishes[0];
-
-      
         // בדיקה שהמנה באמת משוייכת לאותו משתמש
       if (lastDish.assignedTo!== undefined) {
         return{status:404, body:{success:false,error:(`מנה זו כבר משוייכת לאדם אחר`)}};
       }
-
       //הסרת הבאת המנה בטבלת menuAction
       const toInsert = flattenMenuAction(dish);
       const { data, error } = await supabase.from("menuaction").insert([toInsert]);
-
       if (error) {
         return{status:404, body:{success:false,error:(`שגיאה במימוש פעולה: ${error.message}`)}};
       }
-
       console.log("הפעולה הושלמה בהצלחה:", data);
       return{status:200, body:{success:true,data:"הפעולה הושלמה בהצלחה"}};
     } 
@@ -344,37 +277,27 @@ export async function unassignDish(dish: MenuAction) {
 //הזזת סדר כרונולוגי של מנה או קטגוריה
 //רק המנהל
 export async function moveItem(act:MenuAction) {
-
     try {
       const eventId = act.eventId;
-
         // שליפת האירוע מהטבלה
       const { data: events, error: eventError } = await supabase.from('events').select('*').eq('id', eventId);
-
       if (eventError) {
         return{status:404, body:{success:false,error:(`שגיאה בשליפת האירוע: ${eventError.message}`)}};
       }
-
       if (!events || events.length === 0) {
         return{status:404, body:{success:false,error:(`אירוע לא נמצא`)}};
-
       }
-
       const event = events[0];
-
         // בדיקת הרשאה לפי מי שיצר את הארוע
       if (act.userId !== event.created_by) {
         return{status:404, body:{success:false,error:(`אינך רשאי לבצע פעולה זו`)}};
       }
-
       // הוספת שורה לשינוי הפוזישן בטבלת MenuAction
       const toInsert = flattenMenuAction(act);
       const { data, error } = await supabase.from("menuaction").insert([toInsert]);
-
       if (error) {
         return{status:404, body:{success:false,error:(`שגיאה במימוש פעולה: ${error.message}`)}};
       }
-
       console.log("הפעולה הושלמה בהצלחה:", data);
       return{status:200, body:{success:true,data:"הפעולה הושלמה בהצלחה"}};
     } 
@@ -387,10 +310,8 @@ export async function moveItem(act:MenuAction) {
 
 
 //פונקציות להחזרת אובייקט שטוח של menuAction
-
 export function flattenMenuAction(action: MenuAction) {
   const data: MenuActionData = action.actionData;
-
   return {
     eventid: action.eventId,
     userid: action.userId,
@@ -409,10 +330,9 @@ export function flattenMenuAction(action: MenuAction) {
   };
 }
 
-
+//פונקציה להחזרת אובייקט שטוח למנה מסוג menuiten
 export function flattenMenuAction2ForDish(action: MenuAction) {
   const data: MenuActionData = action.actionData;
-
   return {
     eventid: action.eventId,
     userid: action.userId,
@@ -430,10 +350,9 @@ export function flattenMenuAction2ForDish(action: MenuAction) {
   };
 }
 
-
+//פונקציה להחזרת אובייקט שטוח לקטגוריה מסוג menuiten
 export function flattenMenuAction3ForCategory(action: MenuAction) {
   const data: MenuActionData = action.actionData;
-
   return {
     eventid: action.eventId,
     userid: action.userId,
@@ -450,109 +369,6 @@ export function flattenMenuAction3ForCategory(action: MenuAction) {
   };
 }
 
-
-
-
-const tableName = 'menuaction';
-
-const { toCamel, toSnake } = columnMappings.menuActions;
-const { toCamel: toCamelData, toSnake: toSnakeData } = columnMappings.menuActionsData;
-
-
-export async function getAllMenuActions(): Promise<MenuAction[]> {
-  const { data, error } = await supabase
-    .from(tableName)
-    .select('*')
-    .order('timestamp', { ascending: true });
-
-  if (error) {
-    console.log(error);
-    throw new Error(error.message);
-  }
-
-  if (!data) return [];
-
-  return data.map(row => {
-    const base = mapKeys(
-      {
-        id: row.id,
-        eventid: row.eventid,
-        userid: row.userid,
-        actiontype: row.actiontype,
-        timestamp: row.timestamp,
-      },
-      toCamel
-    );
-
-    const actionData = mapKeys(
-      {
-        itemid: row.itemid,
-        name: row.name,
-        notes: row.notes,
-        tags: row.tags,
-        assignedto: row.assignedto,
-        categoryid: row.categoryid,
-        position: row.position,
-        newposition: row.newposition,
-        iscategory: row.iscategory,
-      },
-      toCamelData
-    );
-
-    return {
-      ...base,
-      actionData,
-    };
-  });
-
-}
-
-export async function getMenuActionById(id: string): Promise<MenuAction | null> {
-  const { data, error } = await supabase
-    .from('menuaction')
-    .select('*')
-    .eq('id', id)
-    .single(); 
-
-  if (error) {
-    if (error.code === 'PGRST116') return null; 
-    throw new Error(error.message);
-  }
-
-  if (!data) return null;
-
-  const base = mapKeys(
-    {
-      id: data.id,
-      eventid: data.eventid,
-      userid: data.userid,
-      actiontype: data.actiontype,
-      timestamp: data.timestamp,
-    },
-    toCamel
-  );
-
-  const actionData = mapKeys(
-    {
-      itemid: data.itemid,
-      name: data.name,
-      notes: data.notes,
-      tags: data.tags,
-      assignedto: data.assignedto,
-      categoryid: data.categoryid,
-      position: data.position,
-      newposition: data.newposition,
-      iscategory: data.iscategory,
-    },
-    toCamelData
-  );
-
-  return {
-    ...base,
-    actionData,
-  };
-}
-
 export async function createMenuAction(menuAction: Omit<MenuAction, 'id'>): Promise<MenuAction> {
   const flatMenuAction = {
     eventId: menuAction.eventId,
@@ -561,24 +377,19 @@ export async function createMenuAction(menuAction: Omit<MenuAction, 'id'>): Prom
     timestamp: menuAction.timestamp,
     ...menuAction.actionData,
   };
-
   const snakeCaseMenuAction = mapKeys(flatMenuAction, {
     ...columnMappings.menuActions.toSnake,
     ...columnMappings.menuActionsData.toSnake,
   });
-
   const { data, error } = await supabase
     .from('menuaction')
     .insert([snakeCaseMenuAction])
     .select()
     .single();
-
   if (error) throw new Error(error.message);
   if (!data) throw new Error('Failed to create menu action');
-
   const base = mapKeys<MenuAction>(data, columnMappings.menuActions.toCamel);
   const actionData = mapKeys<MenuActionData>(data, columnMappings.menuActionsData.toCamel);
-
   return {
     ...base,
     timestamp: data.timestamp,
@@ -591,3 +402,49 @@ export async function createMenuAction(menuAction: Omit<MenuAction, 'id'>): Prom
     },
   };
 }
+
+// export async function getMenuActionById(id: string): Promise<MenuAction | null> {
+//   const { data, error } = await supabase
+//     .from('menuaction')
+//     .select('*')
+//     .eq('id', id)
+//     .single();
+//   if (error) {
+//     if (error.code === 'PGRST116') return null;
+//     throw new Error(error.message);
+//   }
+//   if (!data) return null;
+//   const base = mapKeys(
+//     {
+//       id: data.id,
+//       eventid: data.eventid,
+//       userid: data.userid,
+//       actiontype: data.actiontype,
+//       timestamp: data.timestamp,
+//     },
+//     toCamel
+//   );
+//   const actionData = mapKeys(
+//     {
+//       itemid: data.itemid,
+//       name: data.name,
+//       notes: data.notes,
+//       tags: data.tags,
+//       assignedto: data.assignedto,
+//       categoryid: data.categoryid,
+//       position: data.position,
+//       newposition: data.newposition,
+//       iscategory: data.iscategory,
+//     },
+//     toCamelData
+//   );
+//   return {
+//     ...base,
+//     actionData,
+//   };
+// }
+
+
+
+
+

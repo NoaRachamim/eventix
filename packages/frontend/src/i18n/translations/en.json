@@ -1,4 +1,6 @@
 {
+  "menu":"Show Menu",
+  "participants":"Participants with dietary restrictions",
   "title": "Eventix",
   "not_found": "404 - Page not found",
   "Events": {
@@ -40,7 +42,42 @@
     "loading": "Loading",
     "backend status": "Backend Status",
     "events": "Events",
-    "add new event": "Add new event"
+    "add new event": "Add new event",
+    "delete": "Delete",
+    "show": "Show",
+    "cancel": "Cancel",
+    "confirm delete": "Are you sure you want to delete this event?",
+    "delete success": "Event deleted successfully",
+    "delete error": "Error deleting event"
+  },
+  "EditEvent": {
+    "edit event": "Edit Event",
+    "title": "Title",
+    "description": "Description",
+    "location": "Location",
+    "date": "Date",
+    "time": "& Time",
+    "language": "Language",
+    "select language": "Select Language",
+    "meal type": "Meal Type",
+    "select meal type": "Select Meal Type",
+    "meal types": {
+      "meat": "Meat",
+      "dairy": "Dairy",
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan",
+      "kosher": "Kosher",
+      "bbq": "BBQ",
+      "other": "Other"
+    },
+    "expected count": "Expected Count",
+    "is limited": "is count of guests limited",
+    "yes": "Yes",
+    "no": "No",
+    "duplicate event": "Duplicate Event",
+    "save": "Save Changes",
+    "cancel": "Cancel",
+    "image": "Image"
   },
 
    "MenuDisplay": {

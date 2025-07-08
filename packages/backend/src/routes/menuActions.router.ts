@@ -3,7 +3,6 @@ import { handleMenuAction } from '../controllers/menuActions.controller';
  import { postMenuAction } from '../controllers/menuActions.controller';
 import { menuActionsController } from '../controllers/menuActions.controller';
 import { authMiddleware } from '../middlewares/authMiddleware';
-
 const router = Router();
 
 
