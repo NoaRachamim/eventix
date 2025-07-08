@@ -469,6 +469,7 @@ export async function createMenuAction(menuAction: Omit<MenuAction, 'id'>): Prom
     },
   };
 }
+  //בדיקת הרשאות
 export async function canEditOrRemoveDish(eventId: string, userId: string): Promise<boolean> {
   const isCreatedBy = await getEventById(eventId);
   if (!isCreatedBy)

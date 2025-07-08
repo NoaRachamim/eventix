@@ -283,6 +283,7 @@ export const menuActionsController = {
       res.status(500).json({ success: false, error: error.message });
     }
   },
+  //בדיקת הרשאות
   getAccessToEditOrRemove: async (req: Request, res: Response) => {
     try {
       console.log("in the server");

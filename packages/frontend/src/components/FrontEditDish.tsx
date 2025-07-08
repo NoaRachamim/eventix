@@ -1,10 +1,8 @@
 import React from "react";
 import { useEffect, useState } from "react";
 import { checkPermission, UseHandleMenuActionFunction } from "../services/apiServices";
-import Cookies from 'js-cookie';
 import { MenuActionType } from "@eventix/shared";
 import { fetchAuthenticatedUser } from "../services/usersService";
-import { error } from "console";
 import { User } from "@eventix/shared/src";
 
 const FrontEditDishForm = ({ dish, eventId, onClose, onUpdate }: {
@@ -23,38 +21,34 @@ const FrontEditDishForm = ({ dish, eventId, onClose, onUpdate }: {
     const [showNoPermission, setShowNoPermission] = useState(false);
 
     useEffect(() => {
-      const getUser = async () => {
+      const init = async () => {
         try {
           const u = await fetchAuthenticatedUser();
           setUser(u);
-          console.log('my userid===========',u);
+          console.log('my userid===========', u);
+    
+          const hasPermission = await checkPermission(eventId, u?.id ?? '');
+          setCanEditOrRemove(hasPermission);
+    
+          if (!hasPermission) {
+            setShowNoPermission(true);
+    
+            const timer = setTimeout(() => {
+              onClose?.();
+            }, 3000);
+    
+            return () => clearTimeout(timer); // יפנה את הטיימר אם הקומפוננטה תוסר
+          }
+    
         } catch (err) {
-          console.error('Failed to fetch user:', err);
+          console.error('Failed to fetch user or permission:', err);
           setUser(null);
         }
       };
-      getUser();
-    }, []);
-
-    useEffect(() => {
-        const check = async () => {
-            console.log('userId',userId);
-            const hasPermission = await checkPermission(eventId,userId?.id ?? '');
-            setCanEditOrRemove(hasPermission);
-        };
-        check();
-    }, [eventId, userId]);
-    useEffect(() => {
-      if (canEditOrRemove === false) {
-        setShowNoPermission(true);
     
-        const timer = setTimeout(() => {
-          onClose?.();
-        }, 3000);
+      init();
+    }, [eventId]);
     
-        return () => clearTimeout(timer);
-      }
-    }, [canEditOrRemove]);
     const toggleTags = (value: string) => {
         setTags(prev => prev.includes(value) ? prev.filter(v => v !== value) : [...prev, value]);
     };

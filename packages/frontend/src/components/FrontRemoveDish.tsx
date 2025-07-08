@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { checkPermission, UseHandleMenuActionFunction } from "../services/apiServices";
 import { MenuActionType } from "@eventix/shared";
-import Cookies from "js-cookie";
 import { User } from "@eventix/shared/src";
 import { fetchAuthenticatedUser } from "../services/usersService";
 
@@ -22,36 +21,32 @@ const FronRemovebutton = ({
     const [userId,setUser]=useState <User|null>(null);
     const [showNoPermission, setShowNoPermission] = useState(false);
     useEffect(() => {
-        const getUser = async () => {
+        const init = async () => {
           try {
             const u = await fetchAuthenticatedUser();
             setUser(u);
-            console.log('my userid===========',u);
+            console.log('my userid===========', u);
+      
+            const hasPermission = await checkPermission(eventId, u?.id ?? '');
+            setCanEditOrRemove(hasPermission);
+      
+            if (!hasPermission) {
+              setShowNoPermission(true);
+      
+              const timer = setTimeout(() => {
+                onClose?.();
+              }, 3000);
+      
+              return () => clearTimeout(timer); // יפנה את הטיימר אם הקומפוננטה תוסר
+            }
           } catch (err) {
-            console.error('Failed to fetch user:', err);
+            console.error('Failed to fetch user or permission:', err);
             setUser(null);
           }
         };
-        getUser();
-      }, []);
-    useEffect(() => {
-        const check = async () => {
-            const hasPermission = await checkPermission(eventId, userId?.id ?? '');
-            setCanEditOrRemove(hasPermission);
-        };
-        check();
-    }, [eventId, userId]);
-    useEffect(() => {
-        if (canEditOrRemove === false) {
-          setShowNoPermission(true);
       
-          const timer = setTimeout(() => {
-            onClose?.();
-          }, 3000);
-      
-          return () => clearTimeout(timer);
-        }
-      }, [canEditOrRemove]);
+        init();
+      }, [eventId]);
     const RemoveDish = async () => {
         try {
             const userIdStr = userId?.id ?? '';
