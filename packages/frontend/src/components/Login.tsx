@@ -160,6 +160,12 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
   const [showReset, setShowReset] = useState(false);
+   const resetFields = () => {
+    setEmail("");
+    setPassword("");
+    setEmailError("");
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
@@ -176,6 +182,7 @@ function Login() {
           }}, 1000);
       }
     } catch (error: any) {
+      console.log(error)
       toast.error(error.message || "Something went wrong");
     }
   };
@@ -256,7 +263,14 @@ function Login() {
     לחץ כאן
   </button>
 </p>
-{showReset && <PasswordReset onClose={() => setShowReset(false)} />}
+{showReset && (
+  <PasswordReset
+    onClose={() => {
+      setShowReset(false);
+      resetFields(); // איפוס השדות כאן!
+    }}
+  />
+)}
         
         <p className={styles.linkText}>
           Don't have an account?{" "}

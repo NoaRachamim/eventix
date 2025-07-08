@@ -10,6 +10,12 @@ const PasswordReset: React.FC<PasswordResetProps> = ({ onClose }) => {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
+const handleClose = () => {
+    setEmail("");
+    setSent(false);
+    setError("");
+    onClose();
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,7 +32,7 @@ const PasswordReset: React.FC<PasswordResetProps> = ({ onClose }) => {
     <div className={styles.overlay}>
       <div className={styles.card} style={{ maxWidth: 400, margin: "0 auto", position: "relative" }}>
         <button
-          onClick={onClose}
+          onClick={handleClose}
           style={{
             position: "absolute",
             left: 16,

@@ -34,6 +34,8 @@ class AuthService {
     if (existingEmailUser) {
       throw new Error('Email is already registered with another account');
     }
+    
+
 
     // יצירת משתמש חדש
     const newUser = await createUser({
