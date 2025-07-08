@@ -18,7 +18,7 @@ import { ToastContainer } from 'react-toastify';
 export const SocketContext = createContext<WebSocket | null>(null);
 
 function App() {
-  const { t } = useTranslation();
+  const { t }: { t: (key: string) => string } = useTranslation();
   const socketRef = useRef<WebSocket | null>(null);
 
   // שינוי כיוון טקסט לפי שפה
