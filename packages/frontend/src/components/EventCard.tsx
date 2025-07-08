@@ -6,6 +6,8 @@ import { useTranslation } from 'react-i18next';
 interface EventCardProps {
   event: Event;
   onClick?: (event: Event) => void;
+  onDelete?: (id: string) => void;
+  isOrganizer?: boolean;
 }
 
 const EventCard: React.FC<EventCardProps> = ({ event, onClick }) => {

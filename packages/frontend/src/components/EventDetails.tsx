@@ -1,15 +1,9 @@
 import { useEffect, useState } from 'react';
-<<<<<<< HEAD
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams,useLocation } from 'react-router-dom';
 import eventsService from '../services/eventsService';
-=======
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
->>>>>>> main
 import { Event } from '@eventix/shared';
 import EventCard from './EventCard';
 import { useTranslation } from 'react-i18next';
-<<<<<<< HEAD
-=======
 import { fetchAuthenticatedUser } from '../services/usersService';
 import ShowMenu from './ShowMenu';
 import { ToastContainer, toast } from 'react-toastify';
@@ -19,7 +13,6 @@ import { Square2StackIcon } from '@heroicons/react/24/outline';
 interface EventDetailsProps {
   token: string;
 }
->>>>>>> main
 
 const EventDetails = () => {
   const { id } = useParams();
@@ -47,8 +40,6 @@ const EventDetails = () => {
     loadEventDetails();
   }, [id]);
 
-<<<<<<< HEAD
-=======
   const isOrganizer = selectedEvent?.createdBy === currentUserId;
   console.log('createdBy:', selectedEvent?.createdBy, 'currentUserId:', currentUserId);
 
@@ -132,7 +123,6 @@ const EventDetails = () => {
   };
 
 
->>>>>>> main
   return (
     <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
       <div>
@@ -154,8 +144,6 @@ const EventDetails = () => {
         {loading && <p>{t('EventDetails.loading details')}...</p>}
         {error && <p style={{ color: 'red' }}>{error}</p>}
         {selectedEvent && <EventCard event={selectedEvent} />}
-<<<<<<< HEAD
-=======
         <ShowMenu eventId={id != undefined ? id : "123"} />
 
 <div className="max-w-md mx-auto bg-white shadow-lg rounded-2xl p-6 border border-gray-200">
@@ -180,7 +168,6 @@ const EventDetails = () => {
             {t('EventDetails.edit event')}
           </button>
         )}
->>>>>>> main
       </div>
     </main>
 
