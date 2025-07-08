@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams,useLocation } from 'react-router-dom';
-import eventsService from '../services/eventsService';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Event } from '@eventix/shared';
 import EventCard from './EventCard';
+import EditEvent from './EditEvent';
+import eventsService from '../services/eventsService';
 import { useTranslation } from 'react-i18next';
 import { fetchAuthenticatedUser } from '../services/usersService';
 import ShowMenu from './ShowMenu';
@@ -18,25 +19,42 @@ const EventDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
 
+  const { t }: { t: (key: string) => string } = useTranslation();
+
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const { t }: { t: (key: string) => string } = useTranslation();
+  const [isEditDialogOpen, setEditDialogOpen] = useState(false);
+  const [editedEvent, setEditedEvent] = useState<Partial<Event>>({});
+  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+
+  // Fetch the current user ID to check if the user is the organizer of the event
   useEffect(() => {
+    const loadUser = async () => {
+      try {
+        const user = await fetchAuthenticatedUser();
+        setCurrentUserId(user?.id);
+      } catch (err) {
+        console.error('Failed to fetch current user', err);
+      }
+    };
+    loadUser();
+  }, []);
+
+  useEffect(() => {
+    if (!id) return;
     const loadEventDetails = async () => {
-      if (!id) return;
       try {
         setLoading(true);
         setError(null);
         const data = await eventsService.getEventById(id);
         setSelectedEvent(data);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'שגיאה בטעינת פרטי האירוע');
+        setError(err instanceof Error ? err.message : 'Error loading event data');
       } finally {
         setLoading(false);
       }
     };
-
     loadEventDetails();
   }, [id]);
 
@@ -124,19 +142,11 @@ const EventDetails = () => {
 
 
   return (
-    <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
+    <main className="max-w-5xl mx-auto p-6">
       <div>
         <button
-          onClick={() => navigate('/')}
-          style={{
-            marginBottom: '20px',
-            padding: '8px 16px',
-            backgroundColor: '#007bff',
-            color: 'white',
-            border: 'none',
-            borderRadius: '4px',
-            cursor: 'pointer'
-          }}
+          onClick={() => navigate('/events')}
+          className="mb-5 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
         >
           ← {t('EventDetails.back to events')}
         </button>
@@ -169,6 +179,19 @@ const EventDetails = () => {
           </button>
         )}
       </div>
+
+      {selectedEvent && (
+        <EditEvent
+          open={isEditDialogOpen}
+          onClose={() => setEditDialogOpen(false)}
+          onSave={handleSaveChanges}
+          onCreateNewEvent={handleCreateNewEvent}
+          editedEvent={editedEvent}
+          originalEvent={selectedEvent}
+          onChange={handleInputChange}
+        />
+      )}
+      <ToastContainer />
     </main>
 
   );
