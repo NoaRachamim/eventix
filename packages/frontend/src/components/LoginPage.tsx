@@ -28,7 +28,7 @@ const LoginPage: React.FC = () => {
                   localStorage.removeItem('eventSharedUrl');
                   navigate(s);
                 } else {
-                  navigate('/my-events');
+                    navigate('/events'); //navigate('/my-events');
                 }}, 4000);
             //Take the user to their event page
 
