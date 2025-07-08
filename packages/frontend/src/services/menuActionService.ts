@@ -1,5 +1,5 @@
-import { AssignedMenuItem} from '@eventix/shared/src'; // או הנתיב הרלוונטי שלך
-import { getRequest } from './apiServices';
+import { AssignedMenuItem,MenuAction} from '@eventix/shared/src'; // או הנתיב הרלוונטי שלך
+import { getRequest ,postRequest} from './apiServices';
 interface AssignedMenuResponse {
   success: boolean;
   eventName?: string;
@@ -17,5 +17,6 @@ export const fetchAssignedMenuItems = async (eventId?: string): Promise<Assigned
     throw new Error(response.error || 'Failed to fetch assigned menu items');
   }
 };
-
-
+export const sendMenuAction = async (menuAction: MenuAction, userId?: string) => {
+  return await postRequest('/menu-actions', { menuAction, userId });
+};
