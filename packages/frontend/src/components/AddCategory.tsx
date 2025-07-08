@@ -3,12 +3,14 @@ import { AssignedMenuItem, MenuAction, MenuActionData, MenuActionType, User } fr
 import { useParams } from "react-router-dom";
 import { addMenuAction } from "../services/menuActionService";
 import { useTranslation } from "react-i18next";
-import i18next from "i18next";
 import i18n from "../i18n/i18n";
 import { fetchAuthenticatedUser } from "../services/usersService";
 
-const AddCategory: React.FC = () => {
-    const [assignedMenuItems, setAssignedMenuItems] = useState<AssignedMenuItem[] | null>(null);
+interface AddCategoryProps {
+    assignedMenuItemsProps: AssignedMenuItem[] | null;
+    refresh: (assignedMenuItem: AssignedMenuItem) => void;
+}
+const AddCategory: React.FC<AddCategoryProps> = ({ assignedMenuItemsProps, refresh }) => {
     const [isClicked, setIsClicked] = useState(false);
     const [inputValue, setInputValue] = useState<string | null>(null);
     const [incorrectInput, setIncorrectInput] = useState<string | null>(null);
@@ -32,7 +34,7 @@ const AddCategory: React.FC = () => {
     }, [])
     const getLastPosition: () => number = () => {
         let maxPosition: number = 0;
-        assignedMenuItems?.forEach((item) => {
+        assignedMenuItemsProps?.forEach((item) => {
             if (item.item.isCategory && item.item.position > maxPosition)
                 maxPosition = item.item.position;
         });
@@ -45,7 +47,7 @@ const AddCategory: React.FC = () => {
             if (inputValue.length == 1)
                 setIncorrectInput(t('addCategory.inCorrectInput.short'));
             else {
-                if (/^\d/.test(inputValue))
+                if (!/^[\u0590-\u05FFa-zA-Z]/.test(inputValue))
                     setIncorrectInput(t('addCategory.inCorrectInput.startDigit'))
                 else {
                     setIncorrectInput(null);
@@ -80,11 +82,26 @@ const AddCategory: React.FC = () => {
             }
             const menuActionResponse: boolean = await addMenuAction(menuAction);
             setIsSucceeded(true);
-            setAssignedMenuItems(null);
+            const menuItem: AssignedMenuItem = {
+                assignedUser: undefined,
+                item: {
+                    id: "",
+                    name: nameCategory,
+                    notes: undefined,
+                    tags: [], 
+                    assignedTo: undefined, 
+                    categoryId: undefined,
+                    position: menuActionData.position ? menuActionData.position : 1,
+                    isCategory: true,
+                    createdAt: new Date(),
+                    updatedAt: new Date()
+                }
+            };
+            refresh(menuItem);
         }
         catch (err) {
             setIsClicked(false);
-            setError(err instanceof Error ? err.message : 'Adding the category failed');
+            setError(err instanceof Error ? err.message :t('addCategory.alert.error'));
             console.error('Failed to add category:', err);
         }
         finally {

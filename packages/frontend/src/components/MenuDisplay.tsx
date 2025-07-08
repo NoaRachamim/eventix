@@ -18,7 +18,11 @@ const MenuDisplay: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
 
   const loggedInUserId = user ? user.id : '';
-
+  const refreshItems=(assignedMenuItem:AssignedMenuItem)=>{
+    setAssignedMenuItems(prevItems => 
+        prevItems ? [...prevItems, assignedMenuItem] : [assignedMenuItem]
+    );
+  }
   useEffect(() => {
     const getUser = async () => {
       try {
@@ -55,7 +59,7 @@ const MenuDisplay: React.FC = () => {
       return;
     }
     loadMenu();
-  }, [eventId, t]);
+  }, [eventId]);
 
   const createMenuActionObject = (
     actionType: 'assign_dish' | 'unassign_dish',
@@ -194,7 +198,7 @@ const MenuDisplay: React.FC = () => {
           })}
         </div>
       }
-      {loggedInUserId === createdBy && <AddCategory></AddCategory>}
+      {loggedInUserId === createdBy && <AddCategory refresh={refreshItems} assignedMenuItemsProps={assignedMenuItems}></AddCategory>}
     </main>
   );
 };

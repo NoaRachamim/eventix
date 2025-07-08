@@ -1,22 +1,20 @@
-import { MenuAction } from "@eventix/shared";
-import { postRequest } from "./apiServices";
-import { AssignedMenuItem} from '@eventix/shared/src'; // או הנתיב הרלוונטי שלך
-import { getRequest } from './apiServices';
-
-
+import { AssignedMenuItem } from '@eventix/shared/src'; // או הנתיב הרלוונטי שלך
+import { getRequest, postRequest } from './apiServices';
+import { MenuAction } from '@eventix/shared';
 interface MenuActionResponse {
-  success: boolean,
-    data?: string;
-    error?: string;
+  success: boolean;
+  data?: string;
+  error?: string;
 }
 
 export const addMenuAction = async (menuAction: MenuAction): Promise<boolean> => {
-  const addedMenuAction = await postRequest<MenuActionResponse>('/menu-actions', { menuAction });
-  if (addedMenuAction.success) {
+  try {
+    const addedMenuAction = await postRequest<MenuActionResponse>('/menu-actions', { menuAction });
     return addedMenuAction.success;
   }
-  else {
-    throw new Error(addedMenuAction.error || 'Failed to add category');
+  catch (err: any) {
+    console.log(err);
+    throw new Error(err.response.data.error || 'Failed to add category');
   }
 }
 interface AssignedMenuResponse {
