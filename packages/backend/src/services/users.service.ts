@@ -466,6 +466,7 @@ export const unlinkGoogle = async (userId: string) => {
    }
    return data;
 }
+
 export const saveImageUrl = async (userId: string, imageUrl: string) => {
    const { data, error } = await supabase
       .from("users")
