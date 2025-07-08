@@ -153,7 +153,6 @@ export async function removeCategory(cat: MenuAction) {
 //כל המשתמשים
 export async function addDish(dish: MenuAction) {
   //אין צורך ביותר מדי בדיקה כי כולם יכולים להוסיף מנה
-  //לבדוק אם לעשות בדיקת תקינות של השם של המנה
 
   console.log("מנסה להוסיף את הפעולה ל־Supabase:", dish);
   const toInsert = flattenMenuAction2ForDish(dish);
