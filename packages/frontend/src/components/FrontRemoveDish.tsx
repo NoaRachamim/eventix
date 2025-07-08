@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { checkPermission, UseHandleMenuActionFunction } from "../services/apiServices";
 import { MenuActionType } from "@eventix/shared";
 import Cookies from "js-cookie";
+import { User } from "@eventix/shared/src";
+import { fetchAuthenticatedUser } from "../services/usersService";
 
 const FronRemovebutton = ({
     dish,
@@ -15,31 +17,55 @@ const FronRemovebutton = ({
     onUpdate?: () => void;
 }) => {
     const [canEditOrRemove, setCanEditOrRemove] = useState<boolean | null>(null);
-    const userId = Cookies.get('userId') || '2760da30-1ae2-460d-b8ef-14a78f59da72';
     const myAction: MenuActionType = 'remove_dish';
     const today: Date = new Date();
-
+    const [userId,setUser]=useState <User|null>(null);
+    const [showNoPermission, setShowNoPermission] = useState(false);
+    useEffect(() => {
+        const getUser = async () => {
+          try {
+            const u = await fetchAuthenticatedUser();
+            setUser(u);
+            console.log('my userid===========',u);
+          } catch (err) {
+            console.error('Failed to fetch user:', err);
+            setUser(null);
+          }
+        };
+        getUser();
+      }, []);
     useEffect(() => {
         const check = async () => {
-            const hasPermission = await checkPermission(eventId, userId);
+            const hasPermission = await checkPermission(eventId, userId?.id ?? '');
             setCanEditOrRemove(hasPermission);
         };
         check();
     }, [eventId, userId]);
-
+    useEffect(() => {
+        if (canEditOrRemove === false) {
+          setShowNoPermission(true);
+      
+          const timer = setTimeout(() => {
+            onClose?.();
+          }, 3000);
+      
+          return () => clearTimeout(timer);
+        }
+      }, [canEditOrRemove]);
     const RemoveDish = async () => {
         try {
+            const userIdStr = userId?.id ?? '';
             const Removedish = {
                 id: dish.id,
                 eventId: eventId,
-                userId,
+                userId:userIdStr,
                 actionType: myAction,
                 actionData: {
                     itemId: dish.id,
                     name: dish.name,
                     notes: dish.notes,
                     tags: dish.tags,
-                    assignedTo: userId,
+                    assignedTo: userIdStr,
                     categoryId: dish.categoryId,
                     position: dish.position,
                     newPosition: dish.newPosition,
@@ -47,7 +73,7 @@ const FronRemovebutton = ({
                 },
                 timestamp: today
             };
-            const result = await UseHandleMenuActionFunction(Removedish, userId);
+            const result = await UseHandleMenuActionFunction(Removedish, userId?.id ?? '');
             if (result)
                 alert("המנה נמחקה בהצלחה");
             onClose?.();
@@ -58,7 +84,7 @@ const FronRemovebutton = ({
     };
 
     if (canEditOrRemove === null) return <div>טוען הרשאות...</div>;
-    if (!canEditOrRemove) return <div>אין לך הרשאה למחוק את המנה הזו</div>;
+    if (showNoPermission) return <div>אין לך הרשאה למחוק את המנה הזו</div>;
 
     return (
         <>

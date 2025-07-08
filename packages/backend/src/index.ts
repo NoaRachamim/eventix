@@ -42,14 +42,13 @@ app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
-app.use(cookieParser());
 app.use(authRoutes);
 
 
 app.use('/api/users', usersRoutes);
-console.log(":jigsaw: Users route loaded"); // ← אחרי app.use('/api/users', ...)
+console.log(":jigsaw: Users route loaded"); 
 app.use("/api/dietary-restrictions", dietaryRestrictionRoutes);
-console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
+console.log("🧩 Users route loaded");
 
 // Routes
 app.use('/api/share-link', shareLinkRoutes);

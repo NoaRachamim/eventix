@@ -1,9 +1,11 @@
-import React, { use } from "react";
+import React from "react";
 import { useEffect, useState } from "react";
 import { checkPermission, UseHandleMenuActionFunction } from "../services/apiServices";
 import Cookies from 'js-cookie';
 import { MenuActionType } from "@eventix/shared";
+import { fetchAuthenticatedUser } from "../services/usersService";
 import { error } from "console";
+import { User } from "@eventix/shared/src";
 
 const FrontEditDishForm = ({ dish, eventId, onClose, onUpdate }: {
     dish: any;
@@ -15,33 +17,61 @@ const FrontEditDishForm = ({ dish, eventId, onClose, onUpdate }: {
     const [Tags, setTags] = useState<string[]>(dish.tags || []);
     const [dishName, setDishName] = useState(dish.name || '');
     const [dishNotes, setDishNotes] = useState(dish.notes || '');
-    const userId = Cookies.get('userId') || '2760da30-1ae2-460d-b8ef-14a78f59da72';
+    const [userId,setUser]=useState <User|null>(null);
     const myAction: MenuActionType = 'update_dish';
     const today: Date = new Date();
+    const [showNoPermission, setShowNoPermission] = useState(false);
+
+    useEffect(() => {
+      const getUser = async () => {
+        try {
+          const u = await fetchAuthenticatedUser();
+          setUser(u);
+          console.log('my userid===========',u);
+        } catch (err) {
+          console.error('Failed to fetch user:', err);
+          setUser(null);
+        }
+      };
+      getUser();
+    }, []);
 
     useEffect(() => {
         const check = async () => {
-            const hasPermission = await checkPermission(eventId, userId);
+            console.log('userId',userId);
+            const hasPermission = await checkPermission(eventId,userId?.id ?? '');
             setCanEditOrRemove(hasPermission);
         };
         check();
     }, [eventId, userId]);
+    useEffect(() => {
+      if (canEditOrRemove === false) {
+        setShowNoPermission(true);
+    
+        const timer = setTimeout(() => {
+          onClose?.();
+        }, 3000);
+    
+        return () => clearTimeout(timer);
+      }
+    }, [canEditOrRemove]);
     const toggleTags = (value: string) => {
         setTags(prev => prev.includes(value) ? prev.filter(v => v !== value) : [...prev, value]);
     };
     const SaveChanges = async () => {
         try {
+          const userIdStr = userId?.id ?? '';
             const updatedRow = {
                 id: dish.id,
                 eventId: eventId,
-                userId,
+                userId:userIdStr,
                 actionType: myAction,
                 actionData: {
                     itemId: dish.id,
                     name: dishName,
                     notes: dishNotes,
                     tags: Tags,
-                    assignedTo: userId,
+                    assignedTo: userIdStr,
                     categoryId: dish.categoryId,
                     position: dish.position,
                     newPosition: dish.newPosition,
@@ -49,7 +79,7 @@ const FrontEditDishForm = ({ dish, eventId, onClose, onUpdate }: {
                 },
                 timestamp: today
             };
-            const result = await UseHandleMenuActionFunction(updatedRow, userId);
+            const result = await UseHandleMenuActionFunction(updatedRow, userId?.id ?? '');
             if (result)
                 alert("השינויים נשמרו בהצלחה");
             onUpdate?.();
@@ -60,7 +90,7 @@ const FrontEditDishForm = ({ dish, eventId, onClose, onUpdate }: {
     };
 
     if (canEditOrRemove === null) return <div>טוען הרשאות...</div>;
-    if (!canEditOrRemove) return <div>אין הרשאה לעריכה</div>;
+    if (showNoPermission) return <div>אין הרשאה לעריכה</div>;
 
     return (
     <div style={{

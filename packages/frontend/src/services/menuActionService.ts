@@ -1,4 +1,4 @@
-import { AssignedMenuItem,MenuAction,MenuActionData} from '@eventix/shared/src'; // או הנתיב הרלוונטי שלך
+import { AssignedMenuItem,MenuAction,MenuActionData} from '@eventix/shared/src'; 
 import { getRequest ,postRequest} from './apiServices';
 interface AssignedMenuResponse {
   success: boolean;
