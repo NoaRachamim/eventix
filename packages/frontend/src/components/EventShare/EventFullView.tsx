@@ -43,7 +43,6 @@ interface RawParticipant {
 }
 
 function MealEventView() {
-  
   const { t }: { t: (key: string) => string } = useTranslation();
   const rtlLanguages = ['he', 'ar', 'fa', 'ur'];
   const direction: 'rtl' | 'ltr' = rtlLanguages.includes(i18n.language) ? 'rtl' : 'ltr';
@@ -55,7 +54,7 @@ function MealEventView() {
   const [menuItems, setMenuItems] = useState<AssignedMenuItem[]>([]);
   const [eventId, setEventId] = useState<string | null>(null);
   const [participants, setParticipants] = useState<Participant[]>([]);
-  const navigate=useNavigate();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (token) {
@@ -65,61 +64,50 @@ function MealEventView() {
         console.log("🎉 eventId מהטוקן:", decoded.eventId);
       } catch (err) {
         console.error("שגיאה בפענוח הטוקן:", err);
-        setError("הטוקן שגוי או פגום");
+        setError(t('MealEventView.error_prefix') + ': ' + t('MealEventView.Unknown error'));
       }
     } else {
-      setError("לא נמצא טוקן");
+      setError(t('MealEventView.error_prefix') + ': ' + t('MealEventView.Unknown error'));
     }
   }, [token]);
 
   useEffect(() => {
     const fetchMenu = async () => {
       if (!eventId) return;
-
       setLoading(true);
       setError(null);
       try {
         const response = await getMenuActionsByEventId(eventId);
-        console.log("🍽️ Assigned menu items:", response.assignedMenuItems);
-
         setMenuItems(response.assignedMenuItems || []);
       } catch (err: any) {
-        setError(err.message || 'שגיאה בעת טעינת המנות');
+        setError(t('MealEventView.Unknown error'));
       } finally {
         setLoading(false);
       }
     };
-
     fetchMenu();
   }, [eventId]);
 
-  //מגבלות תזונה של המשתתפים
   useEffect(() => {
     const fetchParticipants = async () => {
       if (!eventId) return;
-
       setLoading(true);
       setError(null);
       try {
         const response = await getParticipantsWithDiets(eventId);
-        console.log("👥 Participants with dietary restrictions:", response);
         const rawData = response as unknown as RawParticipant[];
-
         const mappedParticipants: Participant[] = rawData.map((p) => ({
           userId: p.userId,
           name: p.userName,
           dietaryRestrictions: p.requirements?.map((r) => r.requirementName) || [],
         }));
-
         setParticipants(mappedParticipants);
-
       } catch (err: any) {
-        setError(err.message || 'שגיאה בעת טעינת המשתתפים');
+        setError(t('MealEventView.Unknown error'));
       } finally {
         setLoading(false);
       }
     };
-
     fetchParticipants();
   }, [eventId]);
 
@@ -129,30 +117,26 @@ function MealEventView() {
     setSuccessMessage(null);
     try {
       // const result = await handleJoinEvent(token);
-      // setSuccessMessage(result.message || t('join_success_message') || 'הצטרפת בהצלחה לאירוע!');
-      navigate('/event/${eventId}/menu')
-    } catch (err: any) {
-      // setError(err.message || 'שגיאה בעת ההצטרפות');
-      navigate('/MenuDisplay')
+      // setSuccessMessage(t('MealEventView.join_success_message'));
+      navigate(`/event/${eventId}/menu`);
+    } catch {
+      // setError(t('MealEventView.Unknown error'));
+      navigate('/MenuDisplay');
     } finally {
       setLoading(false);
     }
   };
 
-
   const handleDecline = () => {
-    console.log('המשתמש דחה את ההזמנה');
     setError(null);
     setSuccessMessage(null);
-    navigate('/events')
+    navigate('/events');
   };
 
   return (
     <div style={{ direction }}>
       <div style={{ maxWidth: 800, margin: '0 auto', padding: 30 }}>
-        <h2 style={{ textAlign: 'center' }}>
-          {t('event_details') || 'פרטי האירוע המלאים'}
-        </h2>
+        <h2 style={{ textAlign: 'center' }}>{t('MealEventView.event_details')}</h2>
 
         {error && (
           <div style={{
@@ -165,7 +149,7 @@ function MealEventView() {
             fontSize: 24,
             fontWeight: 'bold',
           }}>
-            {t('error_prefix') || 'שגיאה: '} {error}
+            {error}
           </div>
         )}
 
@@ -184,9 +168,7 @@ function MealEventView() {
           </div>
         )}
 
-        <h3 style={sectionTitleStyle}>
-          {t('meal_menu') || 'תפריט הארוחה'}
-        </h3>
+        <h3 style={sectionTitleStyle}>{t('MealEventView.meal_menu')}</h3>
 
         {menuItems.length > 0 && (
           <>
@@ -222,21 +204,20 @@ function MealEventView() {
                     textAlign: 'center',
                     fontSize: 18,
                   }}>
-                    {category?.item.name || 'קטגוריה ללא שם'}
+                    {category?.item.name || t('MealEventView.none')}
                   </div>
-
                   <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                     <thead>
                       <tr>
-                        <th style={thStyle}>{t('dish_name') || 'שם מנה'}</th>
-                        <th style={thStyle}>{t('dish_brought_by') || 'מי מביא'}</th>
+                        <th style={thStyle}>{t('MealEventView.dish_name')}</th>
+                        <th style={thStyle}>{t('MealEventView.dish_brought_by')}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {dishes.map((dish, i) => (
                         <tr key={i}>
                           <td style={tdStyle}>{dish.item.name}</td>
-                          <td style={tdStyle}>{dish.assignedUser?.name || '—'}</td>
+                          <td style={tdStyle}>{dish.assignedUser?.name || t('MealEventView.none')}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -247,9 +228,7 @@ function MealEventView() {
           </>
         )}
 
-        <h3 style={sectionTitleStyle}>
-          {t('participants_diet') || 'מגבלות תזונתיות'}
-        </h3>
+        <h3 style={sectionTitleStyle}>{t('MealEventView.dietary_restrictions')}</h3>
 
         {participants.length > 0 ? (
           <>
@@ -257,7 +236,7 @@ function MealEventView() {
               participants.reduce((map, participant) => {
                 const restrictions = Array.isArray(participant.dietaryRestrictions)
                   ? participant.dietaryRestrictions
-                  : [participant.dietaryRestrictions || 'ללא'];
+                  : [participant.dietaryRestrictions || t('MealEventView.none')];
                 restrictions.forEach((r) => {
                   if (!map.has(r)) map.set(r, []);
                   map.get(r)!.push(participant.name);
@@ -310,7 +289,7 @@ function MealEventView() {
           </>
         ) : (
           <p style={{ textAlign: 'center', marginTop: 40 }}>
-            לא נמצאו משתתפים
+            {t('MealEventView.none')}
           </p>
         )}
 
@@ -330,8 +309,8 @@ function MealEventView() {
               margin: 10,
             }}>
             {loading
-              ? t('joining_loading') || 'מצטרף...'
-              : t('join_meal') || 'הצטרף לארוחה זו'}
+              ? t('MealEventView.joining_loading')
+              : t('MealEventView.join_meal')}
           </button>
           <button
             onClick={handleDecline}
@@ -346,7 +325,7 @@ function MealEventView() {
               cursor: loading ? 'not-allowed' : 'pointer',
               margin: 10,
             }}>
-            {t('decline_meal') || 'לא תודה'}
+            {t('MealEventView.decline_meal')}
           </button>
         </div>
       </div>

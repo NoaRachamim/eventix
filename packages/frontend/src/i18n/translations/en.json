@@ -1,6 +1,6 @@
 {
-  "menu":"Show Menu",
-  "participants":"Participants with dietary restrictions",
+  "menu": "Show Menu",
+  "participants": "Participants with dietary restrictions",
   "title": "Eventix",
   "not_found": "404 - Page not found",
   "Events": {
@@ -127,22 +127,22 @@
     "copyLink": "Copy link",
     "linkCopied": "Link copied"
   },
-  "MealEventView ": {
+  "MealEventView": {
+    "meal_menu": "Meal Menu",
+    "dish_name": "Dish Name",
+    "dish_brought_by": "Brought By",
+    "participants_list": "Participants",
+    "participant_name": "Participant",
+    "participant_diet": "Dietary Restriction",
+    "dietary_restrictions": "Dietary Restrictions",
+    "none": "—",
     "titleMealInvitation": "Go to the meal join screen",
     "join_meal": "Join this meal",
     "decline_meal": "No thanks",
-    "meal_menu": "Meal Menu",
-    "participants_list": "Participants",
-    "dish_name": "Dish Name",
-    "dish_brought_by": "Brought By",
-    "participant_name": "Participant",
-    "participant_diet": "Dietary Restriction",
-    "none": "—",
-    "error_prefix": "error",
-    "Unknown error": "Unknown error",
     "event_details": "Full Event Details",
     "join_success_message": "You have successfully joined the event",
-    "dietary_restrictions": "Dietary Restrictions",
-    "joining_loading": "Joining..."
+    "joining_loading": "Joining...",
+    "error_prefix": "Error",
+    "Unknown error": "Unknown error"
   }
 }

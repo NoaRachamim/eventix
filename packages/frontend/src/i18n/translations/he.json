@@ -1,6 +1,6 @@
 {
-  "menu":"הצג תפריט",
-   "participants":"משתתפים עם הגבלות תזונה",
+  "menu": "הצג תפריט",
+  "participants": "משתתפים עם הגבלות תזונה",
   "title": "איבנטיקס",
   "not_found": "404 - הדף לא נמצא",
   "Events": {
@@ -116,21 +116,21 @@
     "linkCopied": "הקישור הועתק"
   },
   "MealEventView": {
+    "meal_menu": "תפריט הארוחה",
+    "dish_name": "שם המנה",
+    "dish_brought_by": "מי מביא",
+    "participants_list": "רשימת משתתפים",
+    "participant_name": "שם משתתף",
+    "participant_diet": "מגבלת תזונה",
+    "dietary_restrictions": "מגבלות תזונה",
+    "none": "—",
     "titleMealInvitation": "עבור למסך ההצטרפות לארוחה",
     "join_meal": "הצטרף לארוחה זו",
     "decline_meal": "לא תודה",
-    "meal_menu": "תפריט הארוחה",
-    "participants_list": "רשימת משתתפים",
-    "dish_name": "שם המנה",
-    "dish_brought_by": "מי מביא",
-    "participant_name": "שם משתתף",
-    "participant_diet": "מגבלת תזונה",
-    "none": "—",
-    "error_prefix": "שגיאה",
-    "Unknown error": "נתקל בשגיאה",
     "event_details": "פרטי האירוע המלאים",
     "join_success_message": "הצטרפת בהצלחה לאירוע",
-    "dietary_restrictions": "מגבלות תזונה",
-    "joining_loading": "מצטרף..."
+    "joining_loading": "מצטרף...",
+    "error_prefix": "שגיאה",
+    "Unknown error": "נתקל בשגיאה"
   }
 }
