@@ -18,6 +18,10 @@ import Swal from 'sweetalert2';
 import EventCreateModeDialog from './templatesDialog'; // ton dialog de choix
 import { eventTemplates, EventTemplateType, EventTemplate } from './eventTemplates'; // adapte le chemin si besoin
 import Form from './Form'; // <-- c'est ton vrai composant de formulaire
+import styles from "../css/Login.module.css";
+import FormTailwind from './Form'; // ייבוא הטופס
+import TablePagination from '@mui/material/TablePagination';
+
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const UserIcon = FaUserCircle as React.FC;
@@ -33,6 +37,8 @@ function EventsList() {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState<number>(5); // ברירת מחדל 5
+  const [totalItem, setTotalItem] = useState<number>();
+
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false); // מצב חדש לניהול פתיחת הטופס
   const [showCreateModeDialog, setShowCreateModeDialog] = useState(false);
@@ -40,23 +46,23 @@ function EventsList() {
 
   const { t }: { t: (key: string) => string } = useTranslation();
   const navigate = useNavigate();
-
-  const loadEvents = async (page: number = currentPage) => {
+  const loadEvents = async (page: number = currentPage, perPage: number = itemsPerPage) => {
     try {
       setLoading(true);
       setError(null);
-      const response = await eventService.getEvents(page, itemsPerPage);
+      const response = await eventService.getEvents(page, perPage);
       if (response.success) {
         const fetchedEvents = response.data;
         setEvents(response.data);
         setTotalPages(response.totalPages || 1);
         setCurrentPage(page);
+        setTotalItem(response.totalItems);
+        console.log(" current page", page, "total pages", totalPages, "events", events)
         const upcoming: Event[] = [];
         const past: Event[] = [];
         const now = new Date()
         for (let i = 0; i < fetchedEvents.length; i++) {
           const element = fetchedEvents[i];
-          // console.log("name:", element.title, "datetime:", element.datetime, "parsed:", new Date(element.datetime));
           if (new Date(element.datetime) > now) {
             upcoming.push(element);
           } else {
@@ -100,7 +106,7 @@ function EventsList() {
 
   // כל פעם שמשתנה itemsPerPage
   useEffect(() => {
-    loadEvents(1); // חזרה לעמוד ראשון
+    loadEvents(1, itemsPerPage); // חזרה לעמוד ראשון
   }, [itemsPerPage]);
 
   const handleEventClick = (event: Event) => {
@@ -169,7 +175,7 @@ function EventsList() {
         backgroundColor: '#282c34',
         color: 'white'
       }}>
-        <h2>{t('EventList.events')} ({events.length})</h2>
+        <h2>{t('EventList.events')} ({totalItem})</h2>
 
         <div style={{ fontSize: '14px', opacity: 0.8 }}>
           {t('EventList.backend status')}:
@@ -211,6 +217,8 @@ function EventsList() {
               padding: 0
             }}
           >
+
+
             {profileImage ? (
               <img
                 src={profileImage}
@@ -229,10 +237,13 @@ function EventsList() {
           </button>
           <Tooltip id="profile-tooltip" place="bottom" />
         </div>
+
+
       </header>
       <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
-        {/*מציג את תיבה מספר אירועים לעמוד*/}
-        <div style={{ marginBottom: '20px', textAlign: 'left' }}>
+
+        {/*מציג את תיבה+ מספר אירועים לעמוד*/}
+        {/* <div style={{ marginBottom: '20px', textAlign: 'left' }}>
           <label htmlFor="perPageSelect" style={{ marginRight: '8px', fontWeight: 'bold', direction: 'rtl' }}>
             {t('EventList.Number of events per page')}:
           </label>
@@ -256,17 +267,35 @@ function EventsList() {
         </div>
 
         {/* כפתור הוספת אירוע */}
+
+        <TablePagination
+          component="div"
+          count={totalItem ?? 0}
+          page={currentPage - 1}
+          onPageChange={(event, newPage) => {
+            setCurrentPage(newPage + 1);
+            loadEvents(newPage + 1, itemsPerPage);
+          }}
+          rowsPerPage={itemsPerPage}
+          onRowsPerPageChange={(event) => {
+            const newSize = parseInt(event.target.value, 10);
+            setItemsPerPage(newSize);
+            setCurrentPage(1); // חזרה לעמוד ראשון
+            loadEvents(1, newSize);
+          }}
+           rowsPerPageOptions={[5, 10, 20, 50]}
+        />
+        {/*כפתור להוספת אירוע*/}
+
         <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
           <button
             style={{
-              fontWeight: 'bold',
-              margin: '20px',
-              fontSize: '26px',
-              padding: '8px 16px',
+              marginRight: '10px',
               backgroundColor: '#28a745',
               color: 'white',
-              border: 'none',
+              padding: '6px 12px',
               borderRadius: '4px',
+              border: 'none',
               cursor: 'pointer',
               transition: 'background-color 0.3s, transform 0.2s',
             }}
@@ -370,7 +399,7 @@ function EventsList() {
                   <tr style={{ backgroundColor: '#f2f2f2' }}>
                     <th></th> {/* עמודה למחיקה */}
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.title')}</th>
-                    <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.datetime')}</th>
+                    <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.date')}</th>
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.location')}</th>
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.role')}</th>
                     <th></th> {/* עמודה לצפייה */}
@@ -463,6 +492,7 @@ function EventsList() {
                   {PastEvents.map((event) => (
                     <tr key={event.id}>
                       <td style={{ padding: '10px', border: '1px solid #ddd', textAlign: 'center' }}>
+
                         {event.createdBy === currentUserId && (
                           <button
                             style={{
@@ -481,6 +511,16 @@ function EventsList() {
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{new Date(event.datetime).toLocaleString()}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.location}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>participant</td>
+                      <button
+                        style={{
+                          padding: '4px 8px',
+                          backgroundColor: loading ? '#ccc' : '#28a745',
+                          color: 'white',
+                          border: 'none',
+                          borderRadius: '4px',
+                          cursor: loading ? 'not-allowed' : 'pointer'
+                        }}
+                        onClick={() => handleEventClick(event)}>צפייה</button>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>
                         <button
                           style={{
@@ -506,28 +546,7 @@ function EventsList() {
           </div>
         )}
 
-        {/* הצגת פרטי אירוע נבחר */}
-        {selectedEvent && (
-          <div>
-            <button
-              onClick={clearSelection}
-              style={{
-                marginBottom: '20px',
-                padding: '8px 16px',
-                backgroundColor: '#007bff',
-                color: 'white',
-                border: 'none',
-                borderRadius: '4px',
-                cursor: 'pointer',
-              }}
-            >
-              ← {t('EventList.back to events')}
-            </button>
 
-            <h2>{t('EventList.event details')}</h2>
-            <EventCard event={selectedEvent} />
-          </div>
-        )}
 
         {error && (
           <div style={{
@@ -618,6 +637,29 @@ function EventsList() {
             >
               {t('EventList.next')}
             </button>
+          </div>
+        )}
+
+        {/*במקרה שלוחצים על אירוע*/}
+        {selectedEvent && (
+          <div>
+            <button
+              onClick={clearSelection}
+              style={{
+                marginBottom: '20px',
+                padding: '8px 16px',
+                backgroundColor: '#007bff',
+                color: 'white',
+                border: 'none',
+                borderRadius: '4px',
+                cursor: 'pointer',
+              }}
+            >
+              ← {t('EventList.back to events')}
+            </button>
+
+            <h2>{t('EventList.event details')}</h2>
+            <EventCard event={selectedEvent} />
           </div>
         )}
       </main>
