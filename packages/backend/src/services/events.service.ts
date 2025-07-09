@@ -2,10 +2,13 @@ import dotenv from 'dotenv';
 dotenv.config();
 console.log('JWT_SECRET =', process.env.JWT_SECRET);
 
-import { columnMappings,mapKeys } from './column.mapper';
+import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 import { Event } from '@eventix/shared';
 import jwt from 'jsonwebtoken';
+import fs from 'fs';
+import path from 'path';
+
 
 
 // טבלת האירועים
@@ -45,6 +48,33 @@ export async function getEventById(id: string): Promise<Event | null> {
   return mapKeys<Event>(data, toCamel);
 }
 
+export async function getEventPreviewHtml(id: string): Promise<string> {
+  const { data: event, error } = await supabase
+    .from('events')
+    .select('id, title, description, thumbnail,linkevent')
+    .eq('id', id)
+    .single();
+
+  if (error || !event) {
+    throw new Error('אירוע לא נמצא');
+  }
+
+  
+  const templatePath = path.join(__dirname, '../../event-template.html');
+
+  if (!fs.existsSync(templatePath)) {
+    throw new Error('קובץ התבנית לא נמצא: ' + templatePath);
+  }
+
+  const htmlTemplate = fs.readFileSync(templatePath, 'utf-8');
+
+  return htmlTemplate
+    .replace(/{{TITLE}}/g, event.title)
+    .replace(/{{DESCRIPTION}}/g, event.description)
+    .replace(/{{IMAGE}}/g, event.thumbnail)
+    .replace(/{{URL}}/g, event.linkevent)
+    .replace(/{{ID}}/g, event.id);
+}
 
 
 
@@ -69,7 +99,7 @@ export async function createEventShareLink(
 
   const expiresAt = new Date(event.datetime);
 
-  // שלב 2: מייצר טוקן JWT עם פקיעת תוקף
+  // ש  מייצר טוקן JWT עם פקיעת תוקף
   const token = jwt.sign(
     {
       eventId,
@@ -80,7 +110,7 @@ export async function createEventShareLink(
     { expiresIn: Math.floor((expiresAt.getTime() - Date.now()) / 1000) } // שניות
   );
 
-  // שלב 3: שומר במסד הנתונים
+  //  שומר במסד הנתונים
   const { error: insertError } = await supabase
     .from('share_link')
     .insert([
@@ -95,11 +125,11 @@ export async function createEventShareLink(
     ]);
 
   if (insertError) {
-  console.error('Insert error full details:', insertError);
-  throw new Error(`Failed to save share link: ${insertError.message || JSON.stringify(insertError)}`);
-}
+    console.error('Insert error full details:', insertError);
+    throw new Error(`Failed to save share link: ${insertError.message || JSON.stringify(insertError)}`);
+  }
 
-  // שלב 4: מחזיר קישור וואטסאפ
+
   const link = `https://eventix.app/join?token=${token}`;
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(link)}`;
   return whatsappUrl;
@@ -121,40 +151,13 @@ export async function createEvent(event: Omit<Event, 'id' | 'actualCount'>): Pro
 
   if (!data) throw new Error('Failed to create event');
 
-   const newEvent = mapKeys<Event>(data, toCamel);
+  const newEvent = mapKeys<Event>(data, toCamel);
 
-  // אם created_by לא קיים ב-Event, תעבירי אותו כאן, לדוגמה event.createdBy
-  await createEventShareLink(newEvent.id, event.createdBy,'view_only');
+
 
   return newEvent;
 
 }
 
 
-async function testCreateEvent() {
-  const eventData: Omit<Event, 'id' | 'actualCount'> = {
-    title: "אירוע בדיקה",
-    description: "תיאור לבדיקה",
-    location: "תל אביב",
-    datetime: new Date('2025-07-01T18:30:00Z'),
-    language: "he",
-    mealType: "meat",
-    expectedCount: 50,
-    createdBy: "04fc1787-e65f-43fc-bed9-4c6902d760ba",
-    createdAt: new Date(),
-    updatedAt: new Date()
-  };
 
-  try {
-    const newEvent = await createEvent(eventData);
-    console.log('אירוע נוצר בהצלחה:', newEvent);
-  } catch (error) {
-    if (error instanceof Error) {
-      console.error('שגיאה ביצירת האירוע:', error.message);
-    } else {
-      console.error('שגיאה לא ידועה');
-    }
-  }
-}
-
-testCreateEvent();

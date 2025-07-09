@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { getAllEvents, getEventById } from '../services/events.service';
 import { EventsResponse, EventResponse } from '@eventix/shared';
+import { getEventPreviewHtml } from '../services/events.service';
 
 export const eventsController = {
   getAllEvents: async (req: Request, res: Response) => {
@@ -23,6 +24,15 @@ export const eventsController = {
       res.json(response);
     } catch (error: any) {
       res.status(500).json({ success: false, error: error.message });
+    }
+  },
+  previewEventHtml: async (req: Request, res: Response) => {
+    try {
+      const html = await getEventPreviewHtml(req.params.id);
+      res.setHeader('Content-Type', 'text/html');
+      res.send(html);
+    } catch (error: any) {
+      res.status(404).send(error.message || 'שגיאה בטעינת האירוע');
     }
   },
 };
