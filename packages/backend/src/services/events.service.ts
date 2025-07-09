@@ -167,7 +167,14 @@ export async  function getAllEvents(page = 1, limit = 5): Promise<{
 
 export async function updateEvent(id: string, updatedFields: Partial<Event>): Promise<Event> {
     const snakeFields = mapKeys(updatedFields, toSnake);
-
+    const { data, error } = await supabase
+      .from(tableName)
+      .update(snakeFields)
+      .eq('id', id)
+      .select()
+      .single();
+    if (error || !data) throw new Error(error?.message || 'Failed to update event');
+    return mapKeys<Event>(data, toCamel);
   }
 
  

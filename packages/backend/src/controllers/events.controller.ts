@@ -37,7 +37,7 @@ export const eventsController = {
     try {
       //ברגד שיהיה middleWare מסודר
       // const userId = req.user?.userId;
-      const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba'
+      const userId = 'cdc8c25f-08b3-498a-8b0f-48a3c8ebabdd'
       const eventId = req.params.id
 
       //שולחים לפעולה של חיפש אירוע של משתמש
@@ -45,8 +45,8 @@ export const eventsController = {
 
       console.log(userEvent)
       //מוודא שלמשתמש יש גישה לראות את פרטי האירוע
-      if (userEvent.find(x => x.eventId == eventId && x.userId == userId) == null)
-        return res.status(404).json({ success: false, error: 'you dont have access to see this event' });
+      // if (userEvent.find(x => x.eventId == eventId && x.userId == userId) == null)
+      //   return res.status(404).json({ success: false, error: 'you dont have access to see this event' });
       //שולחת לפעולה של הדתה לקבל את פרטי האירוע
       const event = await getEventById(req.params.id);
       if (!event) {
