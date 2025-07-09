@@ -7,7 +7,7 @@ import { log } from 'console';
 import { Request, Response } from 'express';
 import { supabase } from '../services/database.service';
 import { getAuthenticatedUserInfo, getUserByEmail, setAuthCookies, unlinkGoogle, verifyGoogleToken } from '../services/users.service';
-
+import {saveImageUrl} from '../services/users.service';
 import { OAuth2Client } from 'google-auth-library';
 import { getAllUsers, getUserById, linkGoogleAccount } from '../services/users.service';
 import { UserEventService } from '../services/event_user.service';
@@ -283,12 +283,31 @@ export const usersController = {
       res.status(500).json({ success: false, error: error.message });
     }
   },
+  uploadImage: async (req: Request, res: Response) => {
+  try {
+    const file = req.file;
+    const userId = req.params.userId;
 
+    console.log('uploadImage called with userId:', userId);
+    console.log('File received:', file);
 
+    if (!file) {
+      console.log('No file uploaded');
+      return res.status(400).json({ success: false, message: 'No file uploaded' });
+    }
 
-  // ... existing methods
+    const imageUrl = `/uploads/${file.filename}`;
+    console.log('Saving imageUrl:', imageUrl);
 
-  // פונקציית מחיקת משתמש
+    await saveImageUrl(userId, imageUrl);
+    console.log('Image URL saved to DB');
+
+    return res.status(200).json({ success: true, imageUrl });
+  } catch (err: any) {
+    console.error('uploadImage error:', err);
+    return res.status(500).json({ success: false, message: err.message });
+  }
+},
   deleteAccount: async (req: Request, res: Response) => {
   const userId = req.params.id;
 
@@ -319,7 +338,7 @@ export const usersController = {
     res.status(500).json({ message: 'Something went wrong' });
   }
 }
-}
+};
 
 
 

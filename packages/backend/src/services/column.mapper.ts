@@ -1,6 +1,41 @@
+
 import { MenuAction, MenuActionData, User } from "@eventix/shared";
 import { time } from "console";
 export const columnMappings = {
+    // events: {
+    //   toSnake: {
+    //     mealType: 'meal_type',
+    //     expectedCount: 'expected_count',
+    //     // actualCount: 'actual_count',
+    //     createdBy: 'created_by',
+    //     createdAt: 'created_at',
+    //     updatedAt: 'updated_at',
+    //     isLimited: 'is_limited',
+    //   } as const,
+    //   toCamel: {
+    //     meal_type: 'mealType',
+    //     expected_count: 'expectedCount',
+    //     // actual_count: 'actualCount',
+    //     created_by: 'createdBy',
+    //     created_at: 'createdAt',
+    //     updated_at: 'updatedAt',
+    //     is_limited: 'isLimited',
+    //   } as const,
+    // },
+
+
+    /*
+    users: {
+      toSnake: {
+        // ...
+      } as const,
+      toCamel: {
+        // ...
+      } as const,
+    },
+    */
+
+
     user_events:{
  toSnake: {
         id: 'id',
@@ -15,11 +50,12 @@ export const columnMappings = {
         event_id: 'eventId',
         role: 'role',
         joined_at: 'joinedAt',
-       
       } as const,
     }
     // ... אפשר להוסיף טבלאות נוספות כאן
 ,
+
+
   events: {
     toSnake: {
       mealType: 'meal_type',
@@ -28,6 +64,7 @@ export const columnMappings = {
       createdBy: 'created_by',
       createdAt: 'created_at',
       updatedAt: 'updated_at',
+      isLimited: 'is_limited',
     } as const,
     toCamel: {
       meal_type: 'mealType',
@@ -36,8 +73,12 @@ export const columnMappings = {
       created_by: 'createdBy',
       created_at: 'createdAt',
       updated_at: 'updatedAt',
+      is_limited: 'isLimited',
     } as const,
   },
+  
+
+
   userDietaryRestriction: {
     toSnake: {
       userId: 'user_id',
@@ -45,7 +86,7 @@ export const columnMappings = {
     } as const,
     toCamel: {
       user_id: 'userId',
-      dietary_restrictionId: 'dietaryRestrictionId',  
+      dietary_restrictionId: 'dietaryRestrictionId',
     } as const,
   },
   users: {
@@ -117,7 +158,6 @@ export const columnMappings = {
 
   // ... אפשר להוסיף טבלאות נוספות כאן
 };
-
 // פונקציה גנרית להמרת מפתחות
 export function mapKeys<T>(obj: any, map: Record<string, keyof T>): T {
   return Object.fromEntries(

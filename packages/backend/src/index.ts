@@ -14,6 +14,8 @@ import menuActionsRoutes from './routes/menuActions.router';
 import user_eventsRoutes from './routes/user_event.router';
 import shareLinkRoutes from './routes/share-link.routes';
 import usersRoutes from './routes/users.router';
+import path from 'path';
+import { authMiddleware } from './middlewares/authMiddleware';
 
 
 const app = express();
@@ -27,26 +29,40 @@ app.use(cors({
   origin: CORS_ORIGIN,
   credentials: true
 }));
-app.use(express.json());
+app.use(express.json({ limit: '5mb' })); 
+app.use(express.urlencoded({ extended: true, limit: '5mb' }));
 app.use(cookieParser());
 
 // Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
+app.use('/api/auth', authRoutes); // ← זה מספיק
+app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
+app.use('/api/users', usersRoutes);
+
+
+
+
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
 app.use('/api/auth', authRoutes);
+app.use(cookieParser()); 
+
 app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
 app.use(cookieParser());
 app.use(authRoutes);
 
 
 app.use('/api/users', usersRoutes);
+
 console.log(":jigsaw: Users route loaded"); // ← אחרי app.use('/api/users', ...)
 app.use("/api/dietary-restrictions", dietaryRestrictionRoutes);
 console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
+app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // הצגת קבצים סטטיים
+
+// Routes
 app.use('/api/share-link', shareLinkRoutes);
-app.use('/api/menu-actions', menuActionsRoutes);
+app.use('/api/menu-actions',authMiddleware, menuActionsRoutes);
 
 // Start server
 app.listen(PORT, () => {

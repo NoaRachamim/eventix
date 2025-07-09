@@ -12,14 +12,14 @@ export interface User {
   createdAt: Date;
   updatedAt: Date;
   role: UserRole;
+  imageUrl?: string; // Optional profile image URL
+  profile_image?: string;
 }
-
 export type UserRole = 'administrator' | 'user';
-
 export interface DietaryRestriction {
-    id: string;
-    name: string;
-    description?: string;
+  id: string;
+  name: string;
+  description?: string;
 }
 export interface Event {
     id: string;
@@ -30,87 +30,89 @@ export interface Event {
     language: 'en' | 'he';
     mealType: MealType;
     expectedCount: number;
+    // actualCount: number;
     createdBy: string;
     createdAt: Date;
     updatedAt: Date;
+    isLimited: boolean;
+    thumbnail:string;
 }
 export type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 export interface UserEvent {
-  id: string;
-  userId: string;
-  eventId: string;
-  role: UserEventRole;
-  joinedAt: Date;
+    id: string;
+    userId: string;
+    eventId: string;
+    role: UserEventRole;
+    joinedAt: Date;
 }
-
 export type UserEventRole = 'admin' | 'participant';
-
 // Menu and Dish Types
 export interface MenuAction {
-    id: string;
+    id?: string;
     eventId: string;
     userId: string;
     actionType: MenuActionType;
     actionData: MenuActionData;
     timestamp: Date;
 }
-export type MenuActionType = 'add_category' | 'remove_category' |'update_category'| 'add_dish' | 'remove_dish' | 'update_dish' | 'update_category' | 'move_item' | 'assign_dish' | 'unassign_dish';
+export type MenuActionType = 'add_category' | 'remove_category' | 'update_category' | 'add_dish' | 'remove_dish' | 'update_dish' | 'update_category' | 'move_item' | 'assign_dish' | 'unassign_dish';
 export interface MenuActionData {
-    itemId?: string;
-    name?: string;
-    notes?: string;
-    tags?: string[];
-    assignedTo?: string;
-    categoryId?: string;
-    position?: number;
-    newPosition?: number;
-    isCategory?: boolean;
+  itemId?: string;
+  name?: string;
+  notes?: string;
+  tags?: string[];
+  assignedTo?: string;
+  categoryId?: string;
+  position?: number;
+  newPosition?: number;
+  isCategory?: boolean;
 }
 export interface MenuItem {
-    id: string;
-    name: string;
-    notes?: string;
-    tags: string[];
-    assignedTo?: string;
-    categoryId?: string;
-    position: number;
-    isCategory: boolean;
-    createdAt: Date;
-    updatedAt: Date;
+  id: string;
+  name: string;
+  notes?: string;
+  tags: string[];
+  assignedTo?: string;
+  categoryId?: string;
+  position: number;
+  isCategory: boolean;
+  createdAt: Date;
+  updatedAt: Date;
 }
 export interface JwtPayload {
-  userId: string;
-  email?: string;
+    userId: string;
+    email?: string;
 }
+// Share Link Types
 export interface ShareLink {
-    id: string;
-    eventId: string;
-    token: string;
-    createdBy: string;
-    expirationDate?: Date;
-    accessLevel: AccessLevel;
-    usageCount: number;
-    createdAt: Date;
+  id: string;
+  eventId: string;
+  token: string;
+  createdBy: string;
+  expirationDate?: Date;
+  accessLevel: AccessLevel;
+  usageCount: number;
+  createdAt: Date;
 }
 export type AccessLevel = 'view_only' | 'join_and_edit';
 export interface EventWithDetails {
-  event: Event;
-  participants: UserEvent[];
-  menu: MenuItem[];
-  shareLink?: ShareLink;
-  UserEventRole?: UserEventRole; // Current user's role in this event
+    event: Event;
+    participants: UserEvent[];
+    menu: MenuItem[];
+    shareLink?: ShareLink;
+    UserEventRole?: UserEventRole; // Current user's role in this event
 }
 export interface EventPreview {
-    event: Pick<Event, 'id' | 'title' | 'datetime' | 'location' | 'mealType'>;
-    participantCount: number;
-    isPublic: boolean;
+  event: Pick<Event, 'id' | 'title' | 'datetime' | 'location' | 'mealType'>;
+  participantCount: number;
+  isPublic: boolean;
 }
 export interface JoinEventRequest {
-    eventId: string;
-    shareToken: string;
-    userId: string;
+  eventId: string;
+  shareToken: string;
+  userId: string;
 }
-export interface AssignedMenuItem{
+export interface AssignedMenuItem {
     assignedUser?: User;
     item: MenuItem;
 }
@@ -119,19 +121,19 @@ export type UpdateUserRequest = Partial<Pick<User, 'name' | 'language' | 'dietar
 export type CreateEventRequest = Omit<Event, 'id' | 'createdBy' | 'actualCount' | 'createdAt' | 'updatedAt'>;
 export type UpdateEventRequest = Partial<Pick<Event, 'title' | 'description' | 'location' | 'datetime' | 'mealType' | 'expectedCount'>>;
 export interface BaseResponse {
-    success: boolean;
-    error?: string;
+  success: boolean;
+  error?: string;
 }
 export interface EventResponse extends BaseResponse {
-    data: Event;
+  data: Event;
 }
 export interface EventsResponse extends BaseResponse {
-  success: boolean;
-  data: Event[];
-  totalItems?: number;     // סך כל האירועים במערכת
-  totalPages?: number;     // כמה עמודים יש בסה"כ
-  currentPage?: number;    // העמוד הנוכחי
-  error?: string;
+    success: boolean;
+    data: Event[];
+    totalItems?: number;     // סך כל האירועים במערכת
+    totalPages?: number;     // כמה עמודים יש בסה"כ
+    currentPage?: number;    // העמוד הנוכחי
+    error?: string;
 }
 // מייצג משתתף בארוע עם העדפת התזונה שלו
 export interface Attendee {
@@ -176,32 +178,30 @@ export type ShareLinkNotAuthenticatedSuccess = {
 };
 
 export interface AssignedMenuResponse {
-  success: boolean;
-  eventName?: string;
-  assignedMenuItems: AssignedMenuItem[];
-  error?: string;
+    success: boolean;
+    eventName?: string;
+    assignedMenuItems: AssignedMenuItem[];
+    error?: string;
 }
-
 export interface MenuActionsResponse extends BaseResponse {
-    data: MenuAction[];
+  data: MenuAction[];
 }
-
-
 export interface EventsResponse extends BaseResponse {
-  success: boolean;
-  data: Event[];
-  totalItems?: number;     // סך כל האירועים במערכת
-  totalPages?: number;     // כמה עמודים יש בסה"כ
-  currentPage?: number;    // העמוד הנוכחי
-  error?: string;
+    success: boolean;
+    data: Event[];
+    totalItems?: number;     // סך כל האירועים במערכת
+    totalPages?: number;     // כמה עמודים יש בסה"כ
+    currentPage?: number;    // העמוד הנוכחי
+    error?: string;
 }
 export interface UserEventResponse extends BaseResponse {
-  data: UserEvent;
+    data: UserEvent;
 }
 export interface UserEventsResponse extends BaseResponse {
-  data: UserEvent[];}
+    data: UserEvent[];
+}
 export interface MenuActionResponse extends BaseResponse {
-    data: MenuAction;
+  data: MenuAction;
 }
 export interface UsersResponse extends BaseResponse {
   data: User[];
@@ -214,5 +214,17 @@ export interface MenuActionsResponse extends BaseResponse {
 }
 export interface MenuActionResponse extends BaseResponse {
   data: MenuAction;
+}
+
+// מייצג משתתף בארוע עם העדפת התזונה שלו
+export interface Attendee {
+    name: string;
+    dietaryRestrictions?: string[];
+}
+// תגובה מהשרת שמכיל דטה של כל המשתתפים בארוע עם העדפות התזונה שלהם
+export interface AttendeesResponse {
+    success: boolean;
+    data: Attendee[];
+    error?: string;
 }
 //# sourceMappingURL=types.d.ts.map

@@ -77,7 +77,7 @@ export const updateUser = async (id:string, name: string, email: string,
 // };
 
 export const fetchAuthenticatedUser = async (): Promise<User> => {
-  debugger;
+  debugger
   const response = await getRequest<UserResponse>('users/auth/user');
   //console.log('Response from /users/auth/user:', response);
 
