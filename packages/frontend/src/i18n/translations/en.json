@@ -27,7 +27,7 @@
   "error": {
     "all_fields_required": "All fields are required.",
     "passwords_do_not_match": "New passwords do not match.",
-    "password_too_short": "New password must be at least 6 characters long.",
+    "password_too_short": "New password must be at least 8 characters long.",
     "password_change_failed": "Password change failed.",
     "something_went_wrong": "Something went wrong",
     "current_password_incorrect": "The current password is incorrect."

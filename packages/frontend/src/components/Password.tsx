@@ -35,7 +35,7 @@ function ChangePasswordPrompt({ onClose }: { onClose: () => void }) {
             setError(t('error.passwords_do_not_match'));
             return;
         }
-        if (newPassword.length < 6) {
+        if (newPassword.length < 8) {
             setError(t('error.password_too_short'));
             return;
         }
