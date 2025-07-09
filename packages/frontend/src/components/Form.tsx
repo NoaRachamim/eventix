@@ -50,7 +50,7 @@ interface EventData {
   expectedCount: number;
   isLimited: boolean;
   thumbnail?: string;
-  createdBy?: string;
+  // createdBy?: string;
   updatedAt?: Date;
 }
 
@@ -143,7 +143,6 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess }) => {
         expectedCount: formData.expectedCount,
         isLimited: formData.islimited,
         thumbnail: formData.thumbnail,
-        createdBy: 'current-user',
         updatedAt: new Date()
       };
       

@@ -65,7 +65,7 @@ function App() {
         {/* להעביר לטופס הרשמה או התחברות של אביטל */}
         {/* הוספתי כפתור להרשמה דרך גוגל */}
         <Routes>
-          <Route path="/" element={<MealTrainForm/> }/>
+          <Route path="/" element={<Login/> }/>
           <Route path="/events" element={
             <ThemeProvider theme={theme}>
                <CssBaseline />
