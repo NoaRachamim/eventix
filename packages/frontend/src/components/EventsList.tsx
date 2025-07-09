@@ -14,8 +14,10 @@ import { fetchAuthenticatedUser } from '../services/usersService';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Swal from 'sweetalert2';
-import FormTailwind from './Form'; // ייבוא הטופס
-
+// import FormTailwind from './Form'; // ייבוא הטופס
+import EventCreateModeDialog from './templatesDialog'; // ton dialog de choix
+import { eventTemplates, EventTemplateType, EventTemplate } from './eventTemplates'; // adapte le chemin si besoin
+import Form from './Form'; // <-- c'est ton vrai composant de formulaire
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const UserIcon = FaUserCircle as React.FC;
@@ -33,6 +35,8 @@ function EventsList() {
   const [itemsPerPage, setItemsPerPage] = useState<number>(5); // ברירת מחדל 5
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false); // מצב חדש לניהול פתיחת הטופס
+  const [showCreateModeDialog, setShowCreateModeDialog] = useState(false);
+  const [templateToUse, setTemplateToUse] = useState<Partial<EventTemplate> | null>(null);
 
   const { t }: { t: (key: string) => string } = useTranslation();
   const navigate = useNavigate();
@@ -74,7 +78,7 @@ function EventsList() {
       setLoading(false);
     }
   };
-  
+
   const checkHealth = async () => {
     try {
       const health = await CheckHealth();
@@ -87,18 +91,18 @@ function EventsList() {
       setHealthStatus('unhealthy');
     }
   };
-  
+
   // בטעינה ראשונית
   useEffect(() => {
     loadEvents();
     checkHealth();
   }, []);
-  
+
   // כל פעם שמשתנה itemsPerPage
   useEffect(() => {
     loadEvents(1); // חזרה לעמוד ראשון
   }, [itemsPerPage]);
-  
+
   const handleEventClick = (event: Event) => {
     navigate(`/event/${event.id}`);
   };
@@ -150,11 +154,11 @@ function EventsList() {
     };
     loadUser();
   }, []);
-  
+
   const clearSelection = () => {
     setSelectedEvent(null);
   };
-  
+
   return (
     <div>
       <header style={{
@@ -250,7 +254,7 @@ function EventsList() {
             ))}
           </select>
         </div>
-        
+
         {/* כפתור הוספת אירוע */}
         <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
           <button
@@ -266,7 +270,7 @@ function EventsList() {
               cursor: 'pointer',
               transition: 'background-color 0.3s, transform 0.2s',
             }}
-            onClick={openForm} // פתיחת הטופס במקום alert
+            onClick={() => setShowCreateModeDialog(true)} // <-- Ouvre le dialog de choix au lieu du formulaire direct
             onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#218838'}
             onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#28a745'}
             onMouseDown={(e) => e.currentTarget.style.transform = 'scale(0.98)'}
@@ -274,16 +278,42 @@ function EventsList() {
           >
             {t('EventList.add new event')}
           </button>
+          <EventCreateModeDialog
+            open={showCreateModeDialog}
+            onClose={() => setShowCreateModeDialog(false)}
+            onSelectClassic={() => {
+              setShowCreateModeDialog(false); // ferme le dialog
+              setTemplateToUse(null);         // pas de template
+              setIsFormOpen(true);            // ouvre le formulaire classique
+            }}
+            onSelectTemplate={(template) => {
+              setShowCreateModeDialog(false); // ferme le dialog
+              setTemplateToUse(template);     // stocke le template choisi
+              setIsFormOpen(true);            // ouvre le formulaire pré-rempli
+            }}
+          />
+
+
+
         </div>
-        
-        {/* טופס יצירת אירוע */}
         {isFormOpen && (
-          <FormTailwind 
-            onClose={closeForm} 
-            onSuccess={handleFormSuccess} 
+          <Form
+            onClose={() => {
+              setIsFormOpen(false);
+              setTemplateToUse(null); // <-- reset le template après fermeture
+            }}
+            onSuccess={handleFormSuccess}
+            templateData={templateToUse || undefined} // <-- passe le template au formulaire
           />
         )}
-        
+        {/* טופס יצירת אירוע
+        {isFormOpen && (
+          <FormTailwind
+            onClose={closeForm}
+            onSuccess={handleFormSuccess}
+          /> */}
+
+
         {/*הצגת שורות וכרטיסים*/}
         <div style={{ marginBottom: '20px' }}>
           {/*הצגת  וכרטיסים*/}
@@ -330,7 +360,7 @@ function EventsList() {
                     onClick={handleEventClick}
                     onDelete={handleDelete}
                     isOrganizer={currentUserId === event.createdBy}
-                   
+
                   />
                 ))}
               </div>
@@ -357,11 +387,11 @@ function EventsList() {
                               backgroundColor: loading ? '#ccc' : 'red',
                               color: 'white',
                               border: 'none',
-                            borderRadius: '4px',
-                            cursor: loading ? 'not-allowed' : 'pointer'
-                          }}
-                          onClick={() => handleDelete(event.id)}
-                        >{t('EventList.delete')}</button>
+                              borderRadius: '4px',
+                              cursor: loading ? 'not-allowed' : 'pointer'
+                            }}
+                            onClick={() => handleDelete(event.id)}
+                          >{t('EventList.delete')}</button>
                         )}
                       </td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.title}</td>
@@ -440,11 +470,11 @@ function EventsList() {
                               backgroundColor: loading ? '#ccc' : 'red',
                               color: 'white',
                               border: 'none',
-                            borderRadius: '4px',
-                            cursor: loading ? 'not-allowed' : 'pointer'
-                          }}
-                          onClick={() => handleDelete(event.id)}
-                        >{t('EventList.delete')}</button>
+                              borderRadius: '4px',
+                              cursor: loading ? 'not-allowed' : 'pointer'
+                            }}
+                            onClick={() => handleDelete(event.id)}
+                          >{t('EventList.delete')}</button>
                         )}
                       </td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.title}</td>
@@ -543,7 +573,7 @@ function EventsList() {
             <Profile embedded={true} onImageChange={setProfileImage} />
           </div>
         )}
-        
+
         {/*כל מה שקשור לPaging*/}
         {totalPages > 1 && (
           <div style={{ textAlign: 'center', marginTop: '40px' }}>
