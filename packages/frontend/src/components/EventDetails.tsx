@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Event } from '@eventix/shared';
+import { Event, EventDetailsView } from '@eventix/shared';
 import EventCard from './EventCard';
 import EditEvent from './EditEvent';
-import eventsService from '../services/eventsService';
+import eventsService, { fetchEventByToken } from '../services/eventsService';
 import { useTranslation } from 'react-i18next';
 import { fetchAuthenticatedUser } from '../services/usersService';
 import ShowMenu from './ShowMenu';
@@ -55,7 +55,7 @@ const EventDetails = () => {
         setLoading(false);
       }
     };
-    loadEventDetails();
+    loadEventDetails(); 
   }, [id]);
 
   const isOrganizer = selectedEvent?.createdBy === currentUserId;
@@ -127,7 +127,8 @@ const EventDetails = () => {
     }
   };
   const location = useLocation();
-  const fullUrl = window.location.origin + location.pathname + location.search;
+  const BASE_URL = 'http://localhost:3000/share';
+  const fullUrl = `${BASE_URL}/${id}`;
   const [copied, setCopied] = useState(false);
   const handleShare = async () => {
 
@@ -156,14 +157,14 @@ const EventDetails = () => {
         {selectedEvent && <EventCard event={selectedEvent} />}
         <ShowMenu eventId={id != undefined ? id : "123"} />
 
-<div className="max-w-md mx-auto bg-white shadow-lg rounded-2xl p-6 border border-gray-200">
-        <div className="bg-gray-100 px-3 py-2 rounded-lg flex items-center justify-between">
-          <span className="text-sm text-gray-700 break-all">{fullUrl}</span>
-          <button onClick={handleShare} title="העתק קישור">
-            <Square2StackIcon className="h-5 w-5 text-gray-600 hover:text-gray-800 transition" />
-          </button>
+        <div className="max-w-md mx-auto bg-white shadow-lg rounded-2xl p-6 border border-gray-200">
+          <div className="bg-gray-100 px-3 py-2 rounded-lg flex items-center justify-between">
+            <span className="text-sm text-gray-700 break-all">{fullUrl}</span>
+            <button onClick={handleShare} title="העתק קישור">
+              <Square2StackIcon className="h-5 w-5 text-gray-600 hover:text-gray-800 transition" />
+            </button>
+          </div>
         </div>
-</div>
         {copied && (
           <div className="fixed bottom-4 right-4 bg-white text-600 text-sm px-4 py-2 rounded shadow-lg z-50">
             הקישור הועתק

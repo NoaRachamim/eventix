@@ -10,7 +10,7 @@ interface EventCardProps {
   isOrganizer?: boolean;
 }
 
-const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrganizer }) => {
+const EventCard: React.FC<EventCardProps> = ({ event,  onClick, onDelete, isOrganizer }) => {
   const { t }: { t: (key: string) => string } = useTranslation();
   const formatDate = (date: Date) => {
     return new Date(date).toLocaleString('en-US', {
@@ -72,7 +72,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrgan
         <strong>{t('EventCard.role')}:</strong> participant
       </p>
       <p style={{ margin: '4px 0', color: '#666' }}>
-        <strong>Is Limited:</strong> {event.isLimited}
+        <strong>{t('EventCard.limited')}:</strong> {event.isLimited}
       </p>
       <p style={{ margin: '4px 0', fontSize: '12px', color: '#999' }}>
         {t('EventCard.id')}: {event.id}

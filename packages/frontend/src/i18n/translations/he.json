@@ -15,7 +15,8 @@
     "expected guests": "אורחים צפויים",
     "where": "איפה",
     "when": "מתי",
-    "delete": "מחק אירוע"
+    "delete": "מחק אירוע",
+    "limited":"מוגבל"
   },
   "EventDetails": {
     "loading details": "טוען נתונים",

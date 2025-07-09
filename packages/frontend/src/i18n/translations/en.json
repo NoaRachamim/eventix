@@ -15,7 +15,8 @@
     "expected guests": "Expected Guests",
     "where": "Where",
     "when": "When",
-    "delete": "Delete Event"
+    "delete": "Delete Event",
+    "limited":"Is Limited"
   },
   "EventDetails": {
     "loading details": "Loading details",
