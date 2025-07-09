@@ -84,7 +84,6 @@ uploadImage:upload.single('images'),
 
   // פעולה להוספת אירוע
    createEvent: async (req: Request& { user?: JwtPayload }, res: Response) => {
-
  
     const {
       title,
@@ -105,21 +104,12 @@ uploadImage:upload.single('images'),
       });
     }
 
-    // בדיקת ערך לערך מספרי
-    // if (typeof expectedCount != 'number') {
-    //   return res.status(400).json({
-    //     success: false,
-    //     error: 'Expected count must be a number',
-    //   });
-    // }
-
     try {
 const imagePath=req.file?`/uploads/${req.file.filename}`:null
 
 
 
       //שולפת את האירוע מהבודי
-          
       const event = {...req.body,createdBy:req.user?.userId,thumbnail:imagePath}
   
       //שןלחת לפעולה שכתובה בדתה

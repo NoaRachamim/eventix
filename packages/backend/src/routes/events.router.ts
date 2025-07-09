@@ -12,14 +12,19 @@ router.get('/:eventId/attendees', eventsController.getEventAttendees);
 //   res.json({ message: `Hello ${req.params?.email}` });
 // });
 
-
-router.post('/',eventsController.uploadImage, eventsController.createEvent);
+//יצירת אירוע חדש
+router.post(
+  '/',
+  authMiddleware, // אם נדרש שהמשתמש יהיה מחובר
+  eventsController.uploadImage, // כדי להעלות את התמונה
+  eventsController.createEvent // כדי לשמור את האירוע במסד
+);
 // עדכון אירוע (רק למשתמש מחובר)
 router.put('/:id', authMiddleware, eventsController.updateEvent);
 // מחיקת אירוע (רק למשתמש מחובר)
 router.delete('/:id', authMiddleware, eventsController.deleteEvent);
-//יצירת אירוע חדש
-router.post('/', authMiddleware,eventsController.createEvent);
+
+
 //מקבל את כמות המשתתפים לאירוע והדרישות שלהם
 router.get('/getParticipantOfEvent/:id', eventsController.getParticipantOfEvent);
 
