@@ -278,7 +278,6 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         const user = await fetchAuthenticatedUser();
         const id = user.id; // Assuming user has an id field
         const result = await updateUser(id, name, email, temp, dietaryRestrictionsIds);
-        console.log("User updated successfully:", result);
         if (result) {
           toast.success("!All changes saved successfully");
         }
