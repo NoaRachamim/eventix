@@ -17,7 +17,7 @@ export const authMiddleware = async (
     const refreshToken = req.cookies?.refreshToken;
     const lastActivity = req.cookies?.lastActivity;
     const now = Date.now();
-   
+
 
     console.log("🔐 Auth Middleware triggered");
     console.log("📦 Cookies received:", {
@@ -32,7 +32,7 @@ export const authMiddleware = async (
             const decoded = jwt.verify(accessToken, process.env.JWT_SECRET!) as JwtPayload;
             //Put the information that came from the JWT on the req object.
             req.user = decoded;
-            
+
             res.cookie('lastActivity', now.toString(), {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',

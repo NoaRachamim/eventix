@@ -6,7 +6,7 @@ const router = Router();
 
 router.get('/', eventsController.getAllEvents);
 router.get('/:id', eventsController.getEventById);
-router.post('/JoiningTheEvent', eventsController.joinEvent);
+router.post('/JoiningTheEvent', authMiddleware, eventsController.joinEvent);
 
 router.get('/:eventId/attendees', eventsController.getEventAttendees);
 

@@ -66,15 +66,15 @@ export const eventsController = {
   },
 
   //שלי
-  joinEvent: async (req: Request, res: Response) => {
+  joinEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
     try {
-      const { userId, token } = req.body;
+      const { token } = req.body;
 
-      if (!userId || !token) {
+      if (!token || !req.user?.userId) {
         return res.status(400).json({ success: false, error: 'Missing token or user' });
       }
 
-      const result = await handleJoinEvent(userId, token);
+      const result = await handleJoinEvent(req.user.userId, token);
       return res.status(result.status).json(result.body);
 
     } catch (err) {
@@ -82,7 +82,6 @@ export const eventsController = {
       return res.status(500).json({ success: false, error: 'Internal server error' });
     }
   },
-
 
   //  createEvent: async (req: Request& { user?: JwtPayload }, res: Response) => {
   // פעולה להוספת אירוע
@@ -157,22 +156,22 @@ export const eventsController = {
       return res.status(404).json(response);
     }
   },
-  getParticipantOfEvent :async (req: Request, res: Response) => {
-  try{
-    const eventId=req.params.id
-    const detailsParticipant=await getParticipantOfEvent(eventId)
-     console.log(detailsParticipant)
-    if(!detailsParticipant)
-      return res.status(400).json({success:false,error:'אין משתתפים באירוע שלך'})
-      return res.status(200).json({success:true,data:detailsParticipant})
-  }
-  catch(error){
-    console.log(error)
-      return res.status(500).json({success:false,error:'אירעה שגיאה'})
-  }
+  getParticipantOfEvent: async (req: Request, res: Response) => {
+    try {
+      const eventId = req.params.id
+      const detailsParticipant = await getParticipantOfEvent(eventId)
+      console.log(detailsParticipant)
+      if (!detailsParticipant)
+        return res.status(400).json({ success: false, error: 'אין משתתפים באירוע שלך' })
+      return res.status(200).json({ success: true, data: detailsParticipant })
+    }
+    catch (error) {
+      console.log(error)
+      return res.status(500).json({ success: false, error: 'אירעה שגיאה' })
+    }
   },
 
-    updateEvent: async (req: Request, res: Response) => {
+  updateEvent: async (req: Request, res: Response) => {
     try {
       const eventId = req.params.id;
       const {
@@ -246,21 +245,21 @@ export const eventsController = {
   },
 
   //שלי
-//   joinEvent: async (req: Request, res: Response) => {
-//     try {
-//       const { userId, token } = req.body;
+  //   joinEvent: async (req: Request, res: Response) => {
+  //     try {
+  //       const { userId, token } = req.body;
 
-//       if (!userId || !token) {
-//         return res.status(400).json({ success: false, error: 'Missing token or user' });
-//       }
+  //       if (!userId || !token) {
+  //         return res.status(400).json({ success: false, error: 'Missing token or user' });
+  //       }
 
-//       const result = await handleJoinEvent(userId, token);
-//       return res.status(result.status).json(result.body);
+  //       const result = await handleJoinEvent(userId, token);
+  //       return res.status(result.status).json(result.body);
 
-//     } catch (err) {
-//       console.error('Join error:', err);
-//       return res.status(500).json({ success: false, error: 'Internal server error' });
-//     }
-//   }
+  //     } catch (err) {
+  //       console.error('Join error:', err);
+  //       return res.status(500).json({ success: false, error: 'Internal server error' });
+  //     }
+  //   }
 };
 
