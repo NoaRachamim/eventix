@@ -13,11 +13,45 @@ const UserIcon = FaEnvelope as React.FC;
 const UserIcon2 = FaLock as React.FC;
 const EyeIcon = FaEye as React.FC;
 const EyeSlashIcon = FaEyeSlash as React.FC;
-
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [emailError, setEmailError] = useState("");
+//   const navigate = useNavigate();
+//  const handleSubmit = async (e: React.FormEvent) => {
+//   e.preventDefault();
+//   try {
+//     debugger;
+//     const response = await fetch("http://localhost:3000/api/users/login", {
+//       method: "POST",
+//       headers: {
+//         "Content-Type": "application/json"
+//       },
+//       credentials: "include",
+//       body: JSON.stringify({ email, password })
+//     });
+//     const data = await response.json();
+//     if (response.ok && data.success) {
+//       toast.success("Login successful!");
+//       setTimeout(() => {
+//     //     const s=localStorage.getItem('eventShsredUrl')
+//     // if(s!=null){
+//     //   localStorage.removeItem('eventShsredUrl')
+//     //  navigate(s)
+//     // }
+//     // else{
+//     //   navigate('/events')
+//     // }
+//         navigate("/ChangePassword");
+//       }, 1000);
+//     } else {
+//       toast.error(data.error || "Login failed");
+//     }
+//   } catch (error) {
+//     console.error("Login error:", error);
+//     toast.error("Something went wrong");
+//   }
+// };
   const [showPassword, setShowPassword] = useState(false);
   const { t }: { t: (key: string) => string } = useTranslation();
 
@@ -39,10 +73,11 @@ function Login() {
           }}, 1000);
       }
     } catch (error: any) {
+      console.log(error.message);
+      
       toast.error(error.message || "Something went wrong");
     }
   };
-
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setEmail(value);
@@ -138,11 +173,9 @@ function Login() {
             {t('Login.create')}
           </button>
         </p>
-
         <ToastContainer position="top-center" autoClose={3000} />
       </div>
     </div>
   );
 }
-
 export default Login;

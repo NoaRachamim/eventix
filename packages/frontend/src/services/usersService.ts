@@ -21,6 +21,16 @@ export interface UserProfile {
   dietaryRestrictions: string[];
   // שדות נוספים לפי השרת
 }
+interface ChangePasswordResponse {
+    success: boolean;
+    error?: string;
+    message?: string;
+}
+
+export const changePassword = async (userId: string, oldPassword: string, newPassword: string): Promise<ChangePasswordResponse> => {
+    return await postRequest<ChangePasswordResponse>('users/changePassword', { userId, oldPassword, newPassword });
+};
+
 export const loginUser = async (email: string, password: string): Promise<boolean> => {
   try {
     const response = await postRequest<UserResponse>('users/login', { email, password });

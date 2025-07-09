@@ -4,6 +4,7 @@ import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createE
 import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 import { JwtPayload } from 'jsonwebtoken';
 import { UserEventService } from '../services/event_user.service';
+//import { getAllUsers } from '../services/users.service';
 
 
 const userEventService = new UserEventService();
@@ -29,6 +30,19 @@ export const eventsController = {
       res.json({ success: false, error: error.message, data: [] } as EventsResponse);
     }
   },
+
+
+// getAllUser: async (req: Request, res: Response) => {
+//   try {
+//     console.log('Fetching all users');
+//     const users = await getAllUsers();
+//     res.status(200).json({ success: true, data: users });
+//   } catch (error: any) {
+//     res.status(500).json({ success: false, error: error.message, data: [] });
+//   }
+// },
+
+
 
   getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
     try {

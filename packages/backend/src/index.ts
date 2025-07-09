@@ -34,6 +34,7 @@ app.use(express.urlencoded({ extended: true, limit: '5mb' }));
 app.use(cookieParser());
 
 // Routes
+// ...
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
 app.use('/api/auth', authRoutes); // ← זה מספיק
@@ -60,9 +61,17 @@ app.use("/api/dietary-restrictions", dietaryRestrictionRoutes);
 console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
 app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // הצגת קבצים סטטיים
 
+
+
+// עבור כל בקשה שלא תואמת ל-API routes, החזר את קובץ index.html של ה-React
+// app.get('*', (req, res) => {
+//   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups'); // ודאי שהכותרת מוגדרת גם כאן
+//   res.sendFile(path.join(__dirname, '../../frontend/build', 'index.html'));
+// });
 // Routes
 app.use('/api/share-link', shareLinkRoutes);
 app.use('/api/menu-actions',authMiddleware, menuActionsRoutes);
+
 
 // Start server
 app.listen(PORT, () => {

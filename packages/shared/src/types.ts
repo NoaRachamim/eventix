@@ -2,18 +2,18 @@
 // Core TypeScript Types for Meals Together
 // User and Authentication Types
 export interface User {
-  id: string;
-  name: string;
-  email: string;
-  passwordHash?: string; // Optional for Google SSO users
-  googleId?: string; // For Google SSO
-  language: 'en' | 'he';
-  dietaryRestrictions?: DietaryRestriction[];
-  createdAt: Date;
-  updatedAt: Date;
-  role: UserRole;
-  imageUrl?: string; // Optional profile image URL
-  profile_image?: string;
+    id: string;
+    name: string;
+    email: string;
+    passwordHash?: string; // Optional for Google SSO users
+    googleId?: string; // For Google SSO
+    language: 'en' | 'he';
+    dietaryRestrictions?: DietaryRestriction[];
+    createdAt: Date;
+    updatedAt: Date;
+    role: UserRole;
+    imageUrl?: string;
+    profile_image?: string;
 }
 export type UserRole = 'administrator' | 'user';
 export interface DietaryRestriction {
@@ -30,7 +30,7 @@ export interface Event {
     language: 'en' | 'he';
     mealType: MealType;
     expectedCount: number;
-    // actualCount: number;
+    actualCount: number;
     createdBy: string;
     createdAt: Date;
     updatedAt: Date;

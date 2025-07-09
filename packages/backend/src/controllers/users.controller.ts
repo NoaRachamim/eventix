@@ -4,12 +4,10 @@ import { JwtPayload } from '@supabase/supabase-js';
 import bcrypt from 'bcryptjs';
 import { log } from 'console';
 import { Request, Response } from 'express';
-import { supabase } from '../services/database.service';
-import { getAuthenticatedUserInfo, getUserByEmail, saveImageUrl, setAuthCookies, unlinkGoogle } from '../services/users.service';
-
 import { OAuth2Client } from 'google-auth-library';
+import { supabase } from '../services/database.service';
 import { UserEventService } from '../services/event_user.service';
-import { getAllUsers, getUserById, linkGoogleAccount } from '../services/users.service';
+import { getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, isStrongPassword, linkGoogleAccount, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById } from '../services/users.service';
 const userEventService = new UserEventService();
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 if (!CLIENT_ID) {
@@ -338,7 +336,54 @@ getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: st
     console.error('Error occurred:', error);
     res.status(500).json({ message: 'Something went wrong' });
   }
-}
+},
+changePassword: async (req: Request & { user?: { userId: string; name?: string;
+         email?: string; role?: UserRole } }, res: Response) => {
+        const { oldPassword, newPassword } = req.body;
+        const userId = req.user?.userId;
+        console.log('Change password request:', req.body);
+        try {
+            // בדוק אם userId קיים
+            if (!userId) {
+                console.warn('Change password request without userId', { userId });
+                return res.status(401).json({ success: false, error: 'User ID is required' });
+            }
+
+            // קבל את המשתמש על פי ה-userId
+            const user = await getUserById(userId);
+            if (!user || !user.passwordHash) {
+                return res.status(401).json({ success: false, error: 'User not found' });
+            }
+            console.log('Current password:', oldPassword);
+            console.log('Stored password hash:', user.passwordHash);
+
+            const isMatch = await bcrypt.compare(oldPassword, user.passwordHash);
+            if (!isMatch) {
+                return res.status(401).json({ success: false, error: 'Current password is incorrect' });
+            }
+
+            if (!isStrongPassword(newPassword)) {
+                return res.status(400).json({ success: false, error: 'Password too weak. Must be at least 8 chars\n' +
+                    'include uppercase, lowercase, number and special char.' });
+            }
+
+            const newHash = await bcrypt.hash(newPassword, 10);
+            console.log('New password hash:', newHash);
+            const updated = await updateUserPasswordHashById(userId, newHash);
+            console.log('Password update result:', { updated });
+            if (!updated) {
+                return res.status(500).json({ success: false, error: 'Failed to update password' });
+            }
+            //כאן צריך לשלוח מייל למשתמש שהסיסמא שלו שונתה - עדיין לא עובד
+            // שליחת מייל אישור
+            await sendPasswordChangeEmail(user.email);
+
+            res.json({ success: true });
+        } catch (error) {
+            console.error('Error during password change:', error);
+            res.status(500).json({ success: false, error: 'Server error' });
+        }
+    },
 };
 
 

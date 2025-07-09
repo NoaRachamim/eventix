@@ -12,6 +12,8 @@ router.put('/update/:id', usersController.updateUser);
 router.get('/auth/user', authMiddleware, usersController.getAuthenticatedUser);
 router.get('/users/auth/user', authMiddleware, usersController.getAuthenticatedUser);
 router.post('/verifyGoogleToken', usersController.verifyGoogleToken);
+router.post('/login', usersController.login);
+router.post('/changePassword', authMiddleware, usersController.changePassword);
 router.get('/:email', usersController.getUserByEmail);
 router.post('/:userId/uploadImage', upload.single('image'), usersController.uploadImage);
 

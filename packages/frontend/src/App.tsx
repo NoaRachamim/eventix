@@ -9,9 +9,8 @@ import LanguageSwitcher from './components/LanguageSwitcher';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import MenuDisplay from './components/MenuDisplay';
-import i18n from './i18n/i18n';
-import { ToastContainer } from 'react-toastify';
 import SignupForm from './components/Signup/SignupForm';
+import i18n from './i18n/i18n';
 
 
 function App() {
@@ -33,7 +32,14 @@ function App() {
           <h1>{t('title')}</h1>
           <LanguageSwitcher />
         </header>
+
         <Routes>
+          {/* // <Route path="/events" element={<EventsList />} />
+          // <Route path="/event/:id" element={<EventDetails />} />
+          // <Route path="/ChangePassword" element={<ChangePassword />} />
+          // <Route path="/" element={<Login />} />
+          // <Route path="/" element={<LoginPage />} /> */}
+
           <Route path="/" element={<Login />} />
           <Route path="/events" element={<EventsList />} />
           <Route path="/share/:token" element={<EventShareRouter />} />

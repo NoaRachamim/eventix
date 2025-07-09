@@ -16,6 +16,25 @@
     "change_here": "Change here",
     "create": "Register here"
   },
+  "ChangePassword": {
+    "title": "Change Password",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm New Password",
+    "changeButton": "Change Password",
+    "closeButton": "Close"
+  },
+  "error": {
+    "all_fields_required": "All fields are required.",
+    "passwords_do_not_match": "New passwords do not match.",
+    "password_too_short": "New password must be at least 8 characters long.",
+    "password_change_failed": "Password change failed.",
+    "something_went_wrong": "Something went wrong",
+    "current_password_incorrect": "The current password is incorrect."
+  },
+  "success": {
+    "password_changed": "Password changed successfully!"
+  },
   "signupForm": {
     "title": "Signup Form",
     "username": "Name",
@@ -49,6 +68,7 @@
       "alreadyExists": "User already exists, redirecting to login",
       "emailExists": "Email already registered. Please login",
       "error": "Google login error"
+    }
     },
      "imageUploader": {
       "uploadTooltip": "Click to upload image",
@@ -67,7 +87,7 @@
     "passwordsMismatch": "Passwords do not match",
     "languageRequired": "Please select a language"
   }
-  },
+  ,
   "EventCard": {
     "id": "ID",
     "role": "Role",
@@ -177,7 +197,7 @@
     "copyLink": "Copy link",
     "linkCopied": "Link copied"
   },
-  "MealEventView ": {
+  "MealEventView": {
     "titleMealInvitation": "Go to the meal join screen",
     "join_meal": "Join this meal",
     "decline_meal": "No thanks",

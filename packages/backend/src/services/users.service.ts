@@ -461,21 +461,3 @@ export const saveImageUrl = async (userId: string, imageUrl: string) => {
    }
    return data;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
