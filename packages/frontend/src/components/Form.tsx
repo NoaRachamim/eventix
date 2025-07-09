@@ -17,6 +17,9 @@ const UtensilsIcon = () => <span className="inline-block mr-1 text-green-600">�
 const UsersIcon = () => <span className="inline-block mr-1 text-green-600">👥</span>;
 const ImageIcon = () => <span className="inline-block mr-1 text-green-600">🖼️</span>;
 const CloseIcon = () => <span className="inline-block">✖️</span>;
+const BinIcon = () => <span className="inline-block">🗑️</span>;
+
+
 const ImageIconLarge = () => <span className="inline-block w-6 h-6 text-gray-400">🖼️</span>;
 
 

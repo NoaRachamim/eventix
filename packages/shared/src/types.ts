@@ -226,4 +226,18 @@ export interface AttendeesResponse {
     data: Attendee[];
     error?: string;
 }
+export interface MealTrains {
+  id:string,
+  name:string,
+  address:string
+  startDate:Date
+  endDate:Date
+  peopleCount:number,
+  dietaryInfo:string
+  deliveryTime:string
+  adminUserId:string
+  shareToken:string
+  createdAt:Date
+}
+
 //# sourceMappingURL=types.d.ts.map

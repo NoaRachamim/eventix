@@ -15,6 +15,7 @@ import { ToastContainer } from 'react-toastify';
 import SignupForm from './components/Signup/SignupForm';
 import EventShareRouter from './components/EventShare/EventShareRouter';
 import { CssBaseline } from '@mui/material';
+import { MealTrainForm } from './components/MealTrainForm';
 
 
 
@@ -64,7 +65,7 @@ function App() {
         {/* להעביר לטופס הרשמה או התחברות של אביטל */}
         {/* הוספתי כפתור להרשמה דרך גוגל */}
         <Routes>
-          <Route path="/" element={<Login />} />
+          <Route path="/" element={<MealTrainForm/> }/>
           <Route path="/events" element={
             <ThemeProvider theme={theme}>
                <CssBaseline />
@@ -78,6 +79,7 @@ function App() {
           <Route path="/register" element={<SignupForm />} />
           <Route path="/login_page" element={<LoginPage />} />
           <Route path="/login" element={<Login />} />
+             <Route path="/login" element={<Login />} />
           {/* <Route path="/event/:id/menu" element={<div>Menu Display Component</div>} /> */}
           <Route path="/menu/:eventId/" element={<MenuDisplay />} />
           {/* Add more routes as needed */}
