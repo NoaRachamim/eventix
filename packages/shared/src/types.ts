@@ -12,8 +12,8 @@ export interface User {
     createdAt: Date;
     updatedAt: Date;
     role: UserRole;
-  //     imageUrl?: string; // Optional profile image URL
-  // profile_image?: string;
+    imageUrl?: string; // Optional profile image URL
+    profile_image?: string;
 }
 export type UserRole = 'administrator' | 'user';
 export interface DietaryRestriction {

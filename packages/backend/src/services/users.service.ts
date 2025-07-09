@@ -128,18 +128,19 @@ export function setAuthCookies(res: Response, user: { id: string, email: string 
  * @returns Basic user info object or null if not found
  */
 export async function getAuthenticatedUserInfo(id: string):
-   Promise<Pick<User, 'id' | 'name' | 'email' | 'role' | 'imageUrl' | 'language' | 'passwordHash' | 'dietaryRestrictions'> | null> {
+   Promise<Pick<User, 'id' | 'name' | 'email' | 'passwordHash' | 'googleId' | 'role' | 'imageUrl' | 'language' | 'dietaryRestrictions'> | null> {
    const user = await getUserById(id);
    if (!user) return null;
-   const { id: userId, name, email, role, profile_image, language, passwordHash, dietaryRestrictions } = user;
+   const { id: userId, name, email, passwordHash, googleId, role, profile_image, language, dietaryRestrictions } = user;
    return {
       id: userId,
       name,
       email,
+      passwordHash,
+      googleId,
       role,
       language: language || 'he', // Default to 'en' if not set
       imageUrl: profile_image || '',
-      passwordHash,  // אם רוצים אפשר להוסיף default
       dietaryRestrictions: dietaryRestrictions || [],
        // אם רוצים אפשר להוסיף default
    };
