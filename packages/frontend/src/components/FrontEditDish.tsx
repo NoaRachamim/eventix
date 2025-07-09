@@ -19,14 +19,11 @@ const FrontEditDishForm = ({ dish, eventId, onClose, onUpdate }: {
     const myAction: MenuActionType = 'update_dish';
     const today: Date = new Date();
     const [showNoPermission, setShowNoPermission] = useState(false);
-
     useEffect(() => {
       const init = async () => {
         try {
           const u = await fetchAuthenticatedUser();
-          setUser(u);
-          console.log('my userid===========', u);
-    
+          setUser(u);    
           const hasPermission = await checkPermission(eventId, u?.id ?? '');
           setCanEditOrRemove(hasPermission);
     
