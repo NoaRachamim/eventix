@@ -1,24 +1,20 @@
 import { GoogleOAuthProvider } from "@react-oauth/google";
+import axios from "axios";
 import { AnimatePresence, motion } from "framer-motion";
-import { Pencil, Save, X } from "lucide-react";
+import { Pencil, RefreshCw, Save, X } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { FaCamera, FaLock, FaTrash } from "react-icons/fa";
 import { FiLogOut } from 'react-icons/fi';
 import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
-import { sendAccountDeletedEmail } from "../services/usersService"; // הוסיפי ייבוא
-
 import "react-toastify/dist/ReactToastify.css";
-import { deleteAccount } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
-import DietaryRestrictionsList from "./DietaryRestrictionsList";
-import { useAuth } from '../context/AuothContext';
-import axios from "axios";
 import Swal from 'sweetalert2';
-import { RefreshCw } from "lucide-react";
-import { fetchDietaryRestrictions } from "../services/apiServices";
-import { fetchAuthenticatedUser, unlinkGoogleAccount, updateUser } from "../services/usersService";
+import { useAuth } from '../context/AuothContext';
+import { deleteAccount, fetchAuthenticatedUser, sendAccountDeletedEmail, unlinkGoogleAccount, updateUser } from "../services/usersService"; // הוסיפי ייבוא
+import DietaryRestrictionsList from "./DietaryRestrictionsList";
 import LinkGoogleAccount from "./LinkGoogleAccount";
 import ChangePassword from "./Password";
+
 
 const LockIcon = FaLock as unknown as React.FC;
 const TrashIcon = FaTrash as unknown as React.FC;
@@ -154,7 +150,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   const [loading, setLoading] = useState(true);
   const [showImageSavedModal, setShowImageSavedModal] = useState(false);
   const [image, setImage] = useState<string>("https://i.imgur.com/abc123.jpg");
-  const { logout } = useAuth();
+  const { logout, isAuthenticated } = useAuth();
   const [showChangePassword, setShowChangePassword] = useState(false);
   const [googleId, setGoogleId] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);

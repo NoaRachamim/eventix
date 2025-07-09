@@ -73,6 +73,8 @@ function Login() {
           }}, 1000);
       }
     } catch (error: any) {
+      console.log(error.message);
+      
       toast.error(error.message || "Something went wrong");
     }
   };

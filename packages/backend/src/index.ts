@@ -3,6 +3,8 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 import express from 'express';
+import path from 'path';
+import { authMiddleware } from './middlewares/authMiddleware';
 import cors from 'cors';
 import healthRoutes from './routes/health';
 import authRoutes from './routes/auth.router';
@@ -11,11 +13,9 @@ import eventsRoutes from './routes/events.router';
 import dietaryRestrictionRoutes from './routes/dietaryRestriction.routes';
 import emailRoutes from './routes/email.router';
 import menuActionsRoutes from './routes/menuActions.router';
-import user_eventsRoutes from './routes/user_event.router';
 import shareLinkRoutes from './routes/share-link.routes';
+import user_eventsRoutes from './routes/user_event.router';
 import usersRoutes from './routes/users.router';
-import path from 'path';
-import { authMiddleware } from './middlewares/authMiddleware';
 
 
 const app = express();

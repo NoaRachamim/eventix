@@ -12,7 +12,7 @@ export interface User {
     createdAt: Date;
     updatedAt: Date;
     role: UserRole;
-    imageUrl?: string; // Optional profile image URL
+    imageUrl?: string;
     profile_image?: string;
 }
 export type UserRole = 'administrator' | 'user';
@@ -30,7 +30,7 @@ export interface Event {
     language: 'en' | 'he';
     mealType: MealType;
     expectedCount: number;
-    // actualCount: number;
+    actualCount: number;
     createdBy: string;
     createdAt: Date;
     updatedAt: Date;

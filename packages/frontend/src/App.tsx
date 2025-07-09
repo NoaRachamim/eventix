@@ -1,18 +1,16 @@
+import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import './App.css';
 import EventDetails from './components/EventDetails';
 import EventShareRouter from './components/EventShare/EventShareRouter';
-import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import EventsList from './components/EventsList';
 import LanguageSwitcher from './components/LanguageSwitcher';
-import { useTranslation } from 'react-i18next';
-import MenuDisplay from './components/MenuDisplay';
-import './App.css';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
-import i18n from './i18n/i18n';
-import { ToastContainer } from 'react-toastify';
+import MenuDisplay from './components/MenuDisplay';
 import SignupForm from './components/Signup/SignupForm';
+import i18n from './i18n/i18n';
 
 
 function App() {

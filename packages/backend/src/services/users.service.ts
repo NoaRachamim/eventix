@@ -1,7 +1,7 @@
 import { User } from '@eventix/shared';
+import { Response } from 'express';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
-import { Response } from 'express';
 // Import the Google authentication library
 import { OAuth2Client } from 'google-auth-library';
 //A library that enables the creation and validation of JSON Web Tokens in JavaScript.
@@ -449,6 +449,7 @@ export const unlinkGoogle = async (userId: string) => {
    }
    return data;
 }
+
 export const saveImageUrl = async (userId: string, imageUrl: string) => {
    const { data, error } = await supabase
       .from("users")
