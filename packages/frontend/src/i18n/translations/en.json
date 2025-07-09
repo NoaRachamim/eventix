@@ -56,12 +56,12 @@
       "label": "Dietary Restrictions:",
       "error": "Unable to load dietary restrictions. Please try again later."
     },
-    "passwordStrength": {
-      "passwordStrengthLabel": "Password strength",
-      "passwordWeak": "Weak",
-      "passwordMedium": "Medium",
-      "passwordStrong": "Strong"
-    },
+     "passwordStrengthLabel": {
+    "label": "Password Strength",
+    "weak": "Weak",
+    "medium": "Medium",
+    "strong": "Strong"
+  },
 
     "google": {
       "success": "Registration successful!",
