@@ -108,7 +108,8 @@ export const usersController = {
         }
     },
 
-    changePassword: async (req: Request & { user?: { userId: string; name?: string; email?: string; role?: UserRole } }, res: Response) => {
+    changePassword: async (req: Request & { user?: { userId: string; name?: string;
+         email?: string; role?: UserRole } }, res: Response) => {
         const { oldPassword, newPassword } = req.body;
         const userId = req.user?.userId;
         console.log('Change password request:', req.body);
@@ -133,7 +134,8 @@ export const usersController = {
             }
 
             if (!isStrongPassword(newPassword)) {
-                return res.status(400).json({ success: false, error: 'Password too weak. Must be at least 8 chars, include uppercase, lowercase, number and special char.' });
+                return res.status(400).json({ success: false, error: 'Password too weak. Must be at least 8 chars\n' +
+                    'include uppercase, lowercase, number and special char.' });
             }
 
             const newHash = await bcrypt.hash(newPassword, 10);
@@ -152,8 +154,7 @@ export const usersController = {
             console.error('Error during password change:', error);
             res.status(500).json({ success: false, error: 'Server error' });
         }
-    }
-    ,
+    }    ,
 
     updateUser: async (req: Request, res: Response) => {
         log("Updating user with ID:", req.params.id);

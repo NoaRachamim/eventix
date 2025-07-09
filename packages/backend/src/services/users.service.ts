@@ -352,7 +352,8 @@ export async function sendPasswordChangeEmail(email: string) {
     from: process.env.EMAIL_USER,
     to: email,
     subject: 'Password Changed',
-    text: 'Your password was successfully changed. If you did not perform this action, please contact support immediately.'
+    text: 'Your password was successfully changed.' +
+    'If you did not perform this action, please contact support immediately.'
   };
 
   try {
@@ -363,7 +364,8 @@ export async function sendPasswordChangeEmail(email: string) {
     console.error('Failed to send email:', err);
   }
 }
-export async function updateUserPasswordHashById(userId: string, newHash: string) {
+export async function updateUserPasswordHashById(userId: string
+   , newHash: string) {
   try {
     const { data, error } = await supabase
       .from('users')
