@@ -15,6 +15,7 @@ router.post('/verifyGoogleToken', usersController.verifyGoogleToken);
 router.get('/:email', usersController.getUserByEmail);
 router.post('/:userId/uploadImage', upload.single('image'), usersController.uploadImage);
 
+router.delete('/account/:id', usersController.deleteAccount); 
 router.get('/user', authMiddleware, usersController.getAuthenticatedUser);
 
 router.post('/login', usersController.login); // Assuming you have a loginUser method in your controller

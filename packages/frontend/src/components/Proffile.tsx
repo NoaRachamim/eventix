@@ -12,12 +12,11 @@ import "react-toastify/dist/ReactToastify.css";
 import Swal from 'sweetalert2';
 import { useAuth } from '../context/AuothContext';
 import { fetchDietaryRestrictions } from "../services/apiServices"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
+import { deleteAccount, fetchAuthenticatedUser, sendAccountDeletedEmail, unlinkGoogleAccount, updateUser } from "../services/usersService"; // הוסיפי ייבוא
 import DietaryRestrictionsList from "./DietaryRestrictionsList";
-//  import { getMyProfile } from "../services/usersService"; 
-
-// import { getMyProfile } from "../services/usersService"; // תעדכני את הנתיב לפי מבנה הפרויקט שלך
-import { fetchAuthenticatedUser, unlinkGoogleAccount, updateUser } from "../services/usersService";
 import LinkGoogleAccount from "./LinkGoogleAccount";
+
+
 const GoogleIcon = FcGoogle as unknown as React.FC;
 const LockIcon = FaLock as unknown as React.FC;
 const TrashIcon = FaTrash as unknown as React.FC;
@@ -158,32 +157,6 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
 
   const [image, setImage] = useState<string>("https://i.imgur.com/abc123.jpg");
   const { logout, isAuthenticated } = useAuth();
-
-  // useEffect(() => {
-  //   const storedImage = localStorage.getItem("profileImage");
-  //   if (storedImage) {
-  //     setImage(storedImage);
-  //   }
-  // }, []);
-
-  // useEffect(() => {
-  //   async function fetchProfile() {
-  //     try {
-  //       // const profile = await getMyProfile();
-  //       setName(profile.fullName);
-  //       setEmail(profile.email);
-  //       setLanguage(profile.language);
-  //       setDietaryRestrictions(profile.dietaryRestrictions || []);
-  //     } catch (error) {
-  //       toast.error("Failed to load profile");
-  //       console.error(error);
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   }
-  //   fetchProfile();
-  // }, []);
-
   const [googleId, setGoogleId] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
   const [dietaryRestrictions, setDietaryRestrictions] = useState<string[]>([]);
@@ -267,52 +240,62 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
       toast.error("שגיאה בהעלאת תמונה ❌");
     }
   };
-
-
-
-
-
+  const handleDeleteAccount = async () => {
+  try {
+    const user = await fetchAuthenticatedUser();
+    const id = user.id;
+    const email = user.email;
+    const result = await deleteAccount(id);
+    if (result) {
+      await sendAccountDeletedEmail(
+        email,
+        "Delete Account",
+        "החשבון שלך נמחק בהצלחה"
+      );
+      toast.success("!Account deleted successfully");
+      setTimeout(() => {
+        navigate("/login");
+      }, 5000); 
+     
+    }
+  } catch (error: any) {
+    console.error('Error deleting account: ', error);
+    // אם יש error.message נציג אותו, אחרת הודעה כללית
+    toast.error(error.message || "Something went wrong. Please try again.");
+  }
+  
+};
   const handleSaveAll = async () => {
-    console.log("Saving all changes...");
-
     if (!validateName(name)) {
       setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
     }
     if (!validateEmail(email)) {
       setEmailError("אימייל לא תקין");
     }
-    // let temp = language;
-    // if (language == "עברית") {
-    //   temp = "he"
-    // }
-    // if (language == "English") {
-    //   temp = "en"
-    // }
-    // console.log("Language set to:", temp);
-    console.log("Saving user data:", name, email);
-
-    try {
-      console.log("try to update user");
-
-      // המרה למערך מתאים עבור dietaryRestrictions
-      const dietaryRestrictionsIds = dietaryRestrictions.map((restriction) => restriction.toString());
-
-      const user = await fetchAuthenticatedUser();
-      const id = user.id; // Assuming user has an id field
-
-      // const result = await updateUser(id, name, email, temp, dietaryRestrictionsIds);
-      const result = await updateUser(id, name, email, language, dietaryRestrictionsIds);
-
-      console.log("User updated successfully:", result);
-      if (result) {
-        toast.success("All changes saved successfully!");
-      }
-    } catch (error) {
-      console.error('Error updating user: ', error);
-      toast.error("Something went wrong. Please try again.");
+    let temp = language;
+    if (language == "עברית") {
+      temp = "he"
     }
-  }
+    if (language == "English") {
+      temp = "en"
+    }
+    if (validateName(name) && validateEmail(email)) {
+      try {
+        // המרה למערך מתאים עבור dietaryRestrictions
+        const dietaryRestrictionsIds = dietaryRestrictions.map((restriction) => restriction.toString());
 
+        const user = await fetchAuthenticatedUser();
+        const id = user.id; // Assuming user has an id field
+        const result = await updateUser(id, name, email, temp, dietaryRestrictionsIds);
+        if (result) {
+          toast.success("!All changes saved successfully");
+        }
+      } catch (error) {
+        console.error('Error updating user: ', error);
+        toast.error("Something went wrong. Please try again.");
+      }
+    }
+  };
   const validateEmail = (email: string): boolean => {
     return /\S+@\S+\.\S+/.test(email);
   };
@@ -444,7 +427,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         <br />
         <div className="flex justify-center items-center text-center gap-4">
           <button
-            onClick={() => navigate("/remove-account")}
+            onClick={handleDeleteAccount}
             className="flex items-center justify-center gap-2 px-4 py-2 bg-red-600 text-white hover:bg-red-700 transition rounded-xl"
           >
             Delete Account

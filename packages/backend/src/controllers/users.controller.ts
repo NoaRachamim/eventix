@@ -5,11 +5,12 @@ import bcrypt from 'bcryptjs';
 import { log } from 'console';
 import { Request, Response } from 'express';
 import { supabase } from '../services/database.service';
-import { getAuthenticatedUserInfo, getUserByEmail, saveImageUrl, setAuthCookies, unlinkGoogle, verifyGoogleToken } from '../services/users.service';
+import { getAuthenticatedUserInfo, getUserByEmail, saveImageUrl, setAuthCookies, unlinkGoogle } from '../services/users.service';
 
 import { OAuth2Client } from 'google-auth-library';
+import { UserEventService } from '../services/event_user.service';
 import { getAllUsers, getUserById, linkGoogleAccount } from '../services/users.service';
-
+const userEventService = new UserEventService();
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 if (!CLIENT_ID) {
     console.error('❌ GOOGLE_CLIENT_ID is not defined in environment variables');
@@ -18,176 +19,175 @@ if (!CLIENT_ID) {
 const client = new OAuth2Client(CLIENT_ID);
 
 export const usersController = {
-    // Authenticated user info (GET /auth/user)
-    getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: string, email?: string, role?: UserRole } }, res: Response) => {
-        if (!req.user?.userId) {
-            return res.status(401).json({ success: false, message: 'Unauthorized' });
-        }
-        try {
-            const user = await getAuthenticatedUserInfo(req.user.userId);
-            if (!user) {
-                return res.status(404).json({ success: false, message: 'User not found' });
-                console.log('User returned from getAuthenticatedUserInfo:', user);
-            }
-            console.log("from getAuthenticatedUser", user.id)
-            return res.status(200).json({ success: true, user });
-        } catch (error: any) {
-            console.error('[GET /auth/user] ❌ Error fetching authenticated user:', error.message || error);
-            return res.status(500).json({ success: false, message: 'Internal server error' });
-        }
-    },
-    // Verify Google ID token (POST /users/verifyGoogleToken)
-    // Input: ID token sent from the Frontend
-    // Output: Sets accessToken and refreshToken as cookies 
-    verifyGoogleToken: async (req: Request, res: Response) => {
-        const token = req.body.token;
+// Authenticated user info (GET /auth/user)
+getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: string, email?: string, role?: UserRole } }, res: Response) => {
+    if (!req.user?.userId) {
+      return res.status(401).json({ success: false, message: 'Unauthorized' });
+    }
+    try {
+      const user = await getAuthenticatedUserInfo(req.user.userId);
+      if (!user) {
+        return res.status(404).json({ success: false, message: 'User not found' });
+      }
+      console.log("from getAuthenticatedUser", user.id)
+      return res.status(200).json({ success: true, user });
+    } catch (error: any) {
+      console.error('[GET /auth/user] ❌ Error fetching authenticated user:', error.message || error);
+      return res.status(500).json({ success: false, message: 'Internal server error' });
+    }
+  },
+  // Verify Google ID token (POST /users/verifyGoogleToken)
+  // Input: ID token sent from the Frontend
+  // Output: Sets accessToken and refreshToken as cookies 
+  verifyGoogleToken: async (req: Request, res: Response) => {
+    const token = req.body.token;
 
-        if (!token) {
-            console.warn('[POST/users/verifyGoogleToken] ⚠️ Backend received request without ID Token.');
-            return res.status(400).json({ success: false, message: 'ID token missing in request body.' });
-        }
-        try {
-            console.log('[POST /users/verifyGoogleToken] 🔄 Verifying Google token...');
-            await verifyGoogleToken(token, res);
+    if (!token) {
+      console.warn('[POST/users/verifyGoogleToken] ⚠️ Backend received request without ID Token.');
+      return res.status(400).json({ success: false, message: 'ID token missing in request body.' });
+    }
+    try {
+      console.log('[POST /users/verifyGoogleToken] 🔄 Verifying Google token...');
 
-            console.log('[POST /users/verifyGoogleToken] ✅ Google token verified, cookies set');
-            return res.status(200).json({ success: true });
-        }
-        catch (error: any) {
-            console.error('[POST /users/verifyGoogleToken] ❌ Server error during verification:', error.message);
+      console.log('[POST /users/verifyGoogleToken] ✅ Google token verified, cookies set');
+      return res.status(200).json({ success: true });
 
-            if (error.status === 404) {
-                return res.status(404).json({ success: false, error: 'User not found' });
-            }
+    }
+    catch (error: any) {
+      console.error('[POST /users/verifyGoogleToken] ❌ Server error during verification:', error.message);
 
-            if (error.status === 403) {
-                return res.status(403).json({ success: false, error: 'Google account not linked' });
-            }
+      if (error.status === 404) {
+        return res.status(404).json({ success: false, error: 'User not found' });
+      }
 
-            return res.status(500).json({ success: false, error: 'Failed to verify Google token' });
-        }
-    },
-    // Retrieve user by email (GET /users/:email)
-    getUserByEmail: async (req: Request, res: Response) => {
-        const email = req.params.email;
-        try {
-            const user = await getUserByEmail(email);
-            if (!user) {
-                console.warn(`[GET/users/${email}] ⚠️ User not found`);
-                return res.status(404).json({ success: false, error: 'User not found' });
-            }
-            console.log(`[GET /users/${email}] ✅ User found`);
-            return res.status(200).json({ success: true, user });
+      if (error.status === 403) {
+        return res.status(403).json({ success: false, error: 'Google account not linked' });
+      }
 
-        } catch (error: any) {
-            console.error(`[GET /users/${email}] ❌ Server error:`, error.message);
-            res.status(500).json({ success: false, error: 'Internal server error' });
-        }
-    },
-    login: async (req: Request, res: Response) => {
-        console.log('Login request:', req.body);
-        const { email, password } = req.body;
-        try {
-            const user = await getUserByEmail(email);
-            if (!user || !user.passwordHash) {
-                return res.status(401).json({ success: false, error: 'User not found' });
-            }
-            console.log('User found:', { email: user.email, passwordHash: user.passwordHash });
-            const isMatch = await bcrypt.compare(password, user.passwordHash);
-            if (!isMatch) {
-                console.log('Password mismatch:', { password, passwordHash: user.passwordHash });
-                return res.status(401).json({ success: false, error: 'Invalid password' });
-            }
-            setAuthCookies(res, { id: user.id, email: user.email });
-            res.json({ success: true });
-        } catch (error) {
-            res.status(500).json({ success: false, error: 'Server error' });
-        }
-    },
-    updateUser: async (req: Request, res: Response) => {
-        log("Updating user with ID:", req.params.id);
-        console.log("Request body:", req.body);
-        // בדוק אם יש שגיאות אימות
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            return res.status(400).json({ errors: errors.array() });
-        }
+      return res.status(500).json({ success: false, error: 'Failed to verify Google token' });
+    }
+  },
+  // Retrieve user by email (GET /users/:email)
+  getUserByEmail: async (req: Request, res: Response) => {
+    const email = req.params.email;
+    try {
+      const user = await getUserByEmail(email);
+      if (!user) {
+        console.warn(`[GET/users/${email}] ⚠️ User not found`);
+        return res.status(404).json({ success: false, error: 'User not found' });
+      }
+      console.log(`[GET /users/${email}] ✅ User found`);
+      return res.status(200).json({ success: true, user });
 
-        const userId: string = req.params.id;
-        const { name, email, language, dietary_restrictions_ids }: { name: string; email: string; language: string; dietary_restrictions_ids: string[] } = req.body;
+    } catch (error: any) {
+      console.error(`[GET /users/${email}] ❌ Server error:`, error.message);
+      res.status(500).json({ success: false, error: 'Internal server error' });
+    }
+  },
+  login: async (req: Request, res: Response) => {
+    console.log('Login request:', req.body);
+    const { email, password } = req.body;
+    try {
+      const user = await getUserByEmail(email);
+      if (!user || !user.passwordHash) {
+        return res.status(401).json({ success: false, error: 'User not found' });
+      }
+      console.log('User found:', { email: user.email, passwordHash: user.passwordHash });
+      const isMatch = await bcrypt.compare(password, user.passwordHash);
+      if (!isMatch) {
+        console.log('Password mismatch:', { password, passwordHash: user.passwordHash });
+        return res.status(401).json({ success: false, error: 'Invalid password' });
+      }
+      setAuthCookies(res, { id: user.id, email: user.email });
+      res.json({ success: true });
+    } catch (error) {
+      res.status(500).json({ success: false, error: 'Server error' });
+    }
+  },
+  updateUser: async (req: Request, res: Response) => {
+    log("Updating user with ID:", req.params.id);
+    console.log("Request body:", req.body);
+    // בדוק אם יש שגיאות אימות
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() });
+    }
 
-        // קבל את הפרטים של המשתמש מהמאגר
-        const { data, error } = await
-            supabase.from('users')
-                .select('*')
-                .eq('id', userId)
-                .single();
-        console.log("error select:", error);
+    const userId: string = req.params.id;
+    const { name, email, language, dietary_restrictions_ids }: { name: string; email: string; language: string; dietary_restrictions_ids: string[] } = req.body;
 
-        if (error) {
-            console.log("Error fetching user:", error);
-            return res.status(404).json({ message: 'User not found in the database' });
-        }
+    // קבל את הפרטים של המשתמש מהמאגר
+    const { data, error } = await
+      supabase.from('users')
+        .select('*')
+        .eq('id', userId)
+        .single();
+    console.log("error select:", error);
 
-        // עדכון פרטי המשתמש
-        const updatedUser = { id: userId, name, email, language, updated_at: new Date() };
+    if (error) {
+      console.log("Error fetching user:", error);
+      return res.status(404).json({ message: 'User not found in the database' });
+    }
 
-        // עדכון הנתונים בטבלה ב-Supabase
-        const { error: updateError } = await supabase
-            .from('users')
-            .update(updatedUser)
-            .eq('id', userId);
+    // עדכון פרטי המשתמש
+    const updatedUser = { id: userId, name, email, language, updated_at: new Date() };
 
-        if (updateError) {
-            console.log("Error updating user:", updateError);
-            return res.status(500).json({ message: 'Error updating user in the database' });
-        }
+    // עדכון הנתונים בטבלה ב-Supabase
+    const { error: updateError } = await supabase
+      .from('users')
+      .update(updatedUser)
+      .eq('id', userId);
 
-        // עדכון טבלת user_dietary_restriction
-        const { data: currentRestrictions, error: fetchError } = await supabase
-            .from('user_dietary_restriction')
-            .select('*')
-            .eq('user_id', userId);
+    if (updateError) {
+      console.log("Error updating user:", updateError);
+      return res.status(500).json({ message: 'Error updating user in the database' });
+    }
 
-        if (fetchError) {
-            console.log("Error fetching dietary restrictions:", fetchError);
-            return res.status(500).json({ message: 'Error fetching dietary restrictions' });
-        }
+    // עדכון טבלת user_dietary_restriction
+    const { data: currentRestrictions, error: fetchError } = await supabase
+      .from('user_dietary_restriction')
+      .select('*')
+      .eq('user_id', userId);
 
-        // הפוך את ה-IDs הנוכחיים למערך
-        const currentIds: string[] = currentRestrictions.map(restriction => restriction.dietary_restrictionId.toString());
+    if (fetchError) {
+      console.log("Error fetching dietary restrictions:", fetchError);
+      return res.status(500).json({ message: 'Error fetching dietary restrictions' });
+    }
 
-        // חישוב אילו הזנות נוספו ונמחקו
-        const idsToAdd = dietary_restrictions_ids.filter((id: string) => !currentIds.includes(id));
-        const idsToRemove = currentIds.filter((id: string) => !dietary_restrictions_ids.includes(id));
+    // הפוך את ה-IDs הנוכחיים למערך
+    const currentIds: string[] = currentRestrictions.map(restriction => restriction.dietary_restrictionId.toString());
 
-        // הוספת הגבלות חדשות
-        if (idsToAdd.length > 0) {
-            const insertPromises = idsToAdd.map((id: string) =>
-                supabase
-                    .from('user_dietary_restriction')
-                    .insert([{ user_id: userId, dietary_restrictionId: id }])
-            );
+    // חישוב אילו הזנות נוספו ונמחקו
+    const idsToAdd = dietary_restrictions_ids.filter((id: string) => !currentIds.includes(id));
+    const idsToRemove = currentIds.filter((id: string) => !dietary_restrictions_ids.includes(id));
 
-            await Promise.all(insertPromises);
-        }
+    // הוספת הגבלות חדשות
+    if (idsToAdd.length > 0) {
+      const insertPromises = idsToAdd.map((id: string) =>
+        supabase
+          .from('user_dietary_restriction')
+          .insert([{ user_id: userId, dietary_restrictionId: id }])
+      );
 
-        // מחיקת הגבלות שאינן נדרשות
-        if (idsToRemove.length > 0) {
-            const deletePromises = idsToRemove.map((id: string) =>
-                supabase
-                    .from('user_dietary_restriction')
-                    .delete()
-                    .eq('user_id', userId)
-                    .eq('dietary_restrictionId', id)
-            );
+      await Promise.all(insertPromises);
+    }
 
-            await Promise.all(deletePromises);
-        }
+    // מחיקת הגבלות שאינן נדרשות
+    if (idsToRemove.length > 0) {
+      const deletePromises = idsToRemove.map((id: string) =>
+        supabase
+          .from('user_dietary_restriction')
+          .delete()
+          .eq('user_id', userId)
+          .eq('dietary_restrictionId', id)
+      );
 
-        res.status(200).json({ success: true, message: 'User updated successfully', user: updatedUser });
-        console.log(`User with ID ${userId} updated successfully:`, updatedUser);
-    },
+      await Promise.all(deletePromises);
+    }
+
+    res.status(200).json({ success: true, message: 'User updated successfully', user: updatedUser });
+    console.log(`User with ID ${userId} updated successfully:`, updatedUser);
+  },
 
     // Link Google account to an existing authenticated user
     linkGoogleAccount: async (req: Request & { user?: JwtPayload }, res: Response) => {
@@ -259,54 +259,87 @@ export const usersController = {
             res.status(500).json({ error: 'Failed to unlink Google account' });
         }
     },
+
     getAllUsers: async (req: Request, res: Response) => {
         try {
-            const users = await getAllUsers();
-            const response: UsersResponse = { success: true, data: users };
-            res.json(response);
+          const users = await getAllUsers();
+          const response: UsersResponse = { success: true, data: users };
+          res.json(response);
         } catch (error: any) {
-            res.json({ success: false, error: error.message, data: [] } as UsersResponse);
+          res.json({ success: false, error: error.message, data: [] } as UsersResponse);
         }
-    },
-
-    getUserById: async (req: Request, res: Response) => {
+      },
+    
+      getUserById: async (req: Request, res: Response) => {
         try {
-            const user = await getUserById(req.params.id);
-            if (!user) {
-                return res.status(404).json({ success: false, error: 'User not found' });
-            }
-            const response: UserResponse = { success: true, data: user };
-            res.json(response);
+          const user = await getUserById(req.params.id);
+          if (!user) {
+            return res.status(404).json({ success: false, error: 'User not found' });
+          }
+          const response: UserResponse = { success: true, data: user };
+          res.json(response);
         } catch (error: any) {
-            res.status(500).json({ success: false, error: error.message });
+          res.status(500).json({ success: false, error: error.message });
         }
+      },
+
+      uploadImage: async (req: Request, res: Response) => {
+      try {
+        const file = req.file;
+        const userId = req.params.userId;
+    
+        console.log('uploadImage called with userId:', userId);
+        console.log('File received:', file);
+    
+        if (!file) {
+          console.log('No file uploaded');
+          return res.status(400).json({ success: false, message: 'No file uploaded' });
+        }
+    
+        const imageUrl = `/uploads/${file.filename}`;
+        console.log('Saving imageUrl:', imageUrl);
+    
+        await saveImageUrl(userId, imageUrl);
+        console.log('Image URL saved to DB');
+    
+        return res.status(200).json({ success: true, imageUrl });
+      } catch (err: any) {
+        console.error('uploadImage error:', err);
+        return res.status(500).json({ success: false, message: err.message });
+      }
     },
+ 
+  deleteAccount: async (req: Request, res: Response) => {
+  const userId = req.params.id;
 
-    uploadImage: async (req: Request, res: Response) => {
-        try {
-            const file = req.file;
-            const userId = req.params.userId;
-
-            console.log('uploadImage called with userId:', userId);
-            console.log('File received:', file);
-
-            if (!file) {
-                console.log('No file uploaded');
-                return res.status(400).json({ success: false, message: 'No file uploaded' });
-            }
-
-            const imageUrl = `/uploads/${file.filename}`;
-            console.log('Saving imageUrl:', imageUrl);
-
-            await saveImageUrl(userId, imageUrl);
-            console.log('Image URL saved to DB');
-
-            return res.status(200).json({ success: true, imageUrl });
-        } catch (err: any) {
-            console.error('uploadImage error:', err);
-            return res.status(500).json({ success: false, message: err.message });
-        }
+  try {
+    // בדיקה אם למשתמש יש אירועים משויכים
+    const userEvents = await userEventService.getUserEventByUserId(userId);
+    if (userEvents && userEvents.length > 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'A user associated with events cannot be deleted. Remove them from the events before deleting.'
+      });
     }
+
+    // ...המשך הקוד הקיים שלך...
+    const { data, error } = await supabase
+      .from('users')
+      .delete()
+      .match({ id: userId });
+
+    if (error) {
+      console.log("Error deleting user:", error);
+      return res.status(500).json({ message: 'Error deleting user from database' });
+    }
+
+    res.status(200).json({success: true, message: 'Account deleted successfully' });
+  } catch (error) {
+    console.error('Error occurred:', error);
+    res.status(500).json({ message: 'Something went wrong' });
+  }
 }
+};
+
 
 

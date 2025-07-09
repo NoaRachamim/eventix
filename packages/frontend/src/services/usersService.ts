@@ -1,5 +1,5 @@
 import { User } from '@eventix/shared';
-import { getRequest, postRequest,putRequest } from './apiServices';
+import { getRequest, postRequest,putRequest ,deleteRequest} from './apiServices';
 
 interface UserResponse {
   success: boolean;
@@ -39,11 +39,12 @@ export const loginUser = async (email: string, password: string): Promise<boolea
     throw new Error('Something went wrong');
   }
 };
-export const updateUser = async (id:string, name: string, email: string, language: string, dietary_restrictions_ids: string[]): Promise<boolean> => {
+export const updateUser = async (id:string, name: string, email: string, 
+  language: string, dietary_restrictions_ids: string[]): Promise<boolean> => {
 
   try {
      const response = await putRequest<UserResponse>(`/users/update/${id}`, { name, email, language, dietary_restrictions_ids });
-    console.log("Update response:", response);
+    
     if (response.success) {
       return true;
     } else {
@@ -99,4 +100,45 @@ export const linkGoogleAccount = async (token: string): Promise<{ googleId: stri
 
 export const unlinkGoogleAccount = async (): Promise<{ success: boolean; message: string }> => {
   return await postRequest<{ success: boolean; message: string }>('users/unlink-google', {});
+};
+
+export const deleteAccount = async (id: string): Promise<boolean> => {
+  try {
+    const response = await deleteRequest<UserResponse>(`/users/account/${id}`);
+    if (response.success) {
+      return true;
+    } else {
+      // נעדיף להציג את message אם קיים, אחרת error, אחרת הודעה כללית
+      throw new Error(response.message || response.error || 'Delete failed');
+    }
+  } catch (error: any) {
+    console.error("Delete account error:", error);
+    // אם יש הודעת שגיאה מהשרת, נציג אותה
+    if (
+      error.response &&
+      error.response.data &&
+      (error.response.data.message || error.response.data.error)
+    ) {
+      throw new Error(error.response.data.message || error.response.data.error);
+    }
+    // אחרת, נציג את הודעת השגיאה הכללית
+    throw new Error(error.message || 'Something went wrong');
+  }
+  
+};
+export const sendAccountDeletedEmail = async (
+  to: string,
+  subject: string,
+  text: string
+): Promise<boolean> => {
+  try {
+    const response = await postRequest<{ message: string; error?: string }>(
+      '/email/',
+      { to, subject, text }
+    );
+    return !response.error;
+  } catch (error) {
+    console.error("Failed to send account deleted email:", error);
+    return false;
+  }
 };
