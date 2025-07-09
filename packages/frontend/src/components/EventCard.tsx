@@ -1,6 +1,8 @@
 import React, { useTransition } from 'react';
 import { Event } from '@eventix/shared';
 import { useTranslation } from 'react-i18next';
+import { ExclamationTriangleIcon } from '@heroicons/react/24/outline';
+import { CheckCircleIcon } from 'lucide-react';
 
 
 interface EventCardProps {
@@ -30,7 +32,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrgan
   }
 
   return (
-    <div 
+    <div
       className="event-card"
       onClick={() => onClick?.(event)}
       style={{
@@ -67,25 +69,34 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrgan
       </p>
       <p style={{ margin: '4px 0', color: '#666' }}>
         <strong>{t('EventCard.expected guests')}:</strong> {event.expectedCount}
-      </p> 
+      </p>
       <p style={{ margin: '4px 0', color: '#666' }}>
         <strong>{t('EventCard.role')}:</strong> participant
       </p>
-      <p style={{ margin: '4px 0', color: '#666' }}>
-        <strong>Is Limited:</strong> {event.isLimited}
-      </p>
+<p style={{ margin: '4px 0', color: '#666' }}
+ className={`flex items-center gap-2 mt-2 text-sm ${event.isLimited ? 'text-red-600' : 'text-gray-600'}`}>
+  {event.isLimited ? (
+    <ExclamationTriangleIcon className="w-5 h-5 text-red-600 shrink-0" />
+  ) : (
+    <CheckCircleIcon className="w-5 h-5 text-green-500 shrink-0" />
+  )}
+  <span className="leading-tight">
+    <strong>האם האירוע מוגבל:</strong>{' '}
+    {event.isLimited ? 'האירוע מוגבל' : 'לא מוגבל'}
+  </span>
+</p>
       <p style={{ margin: '4px 0', fontSize: '12px', color: '#999' }}>
         {t('EventCard.id')}: {event.id}
       </p>
       {isOrganizer && (
-      <button
-        onClick={handleDelete}
-        className="mt-2 bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded shadow transition-colors duration-150"
-      >
-        {t('EventCard.delete')}
-      </button>
-    )}
-       
+        <button
+          onClick={handleDelete}
+          className="mt-2 bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded shadow transition-colors duration-150"
+        >
+          {t('EventCard.delete')}
+        </button>
+      )}
+
     </div>
   );
 };
