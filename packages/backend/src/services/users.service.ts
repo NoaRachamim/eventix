@@ -1,71 +1,53 @@
 import { User } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
-
 import { Response } from 'express';
-
-
 // Import the Google authentication library
 import { OAuth2Client } from 'google-auth-library';
 //A library that enables the creation and validation of JSON Web Tokens in JavaScript.
 import jwt from 'jsonwebtoken';
 import nodemailer from 'nodemailer';
-
 //JWT_SECRET is the secret key used to sign and verify JWT tokens.
 const JWT_SECRET = process.env.JWT_SECRET;
-
 // ACCESS_TOKEN_EXPIRES_IN defines the expiration time of an access token.
 const ACCESS_TOKEN_EXPIRES_IN = '15m';
 // REFRESH_TOKEN_EXPIRES_IN defines the expiration time of a refresh token.
 const REFRESH_TOKEN_EXPIRES_IN = '7d';
-
 // Set the Google App ID that you received from Google Cloud
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 if (!CLIENT_ID) {
-   console.error('❌ SERVER ERROR: GOOGLE_CLIENT_ID is not defined in .env file!');
+   console.error(':x: SERVER ERROR: GOOGLE_CLIENT_ID is not defined in .env file!');
    throw new Error('Google Client ID is missing! Cannot initialize OAuth2Client.');
 }
-
 // This client will be used to verify the ID Token received from the Frontend.
 const client = new OAuth2Client(CLIENT_ID);
-
 const tableName = 'users';
 const { toCamel, toSnake } = columnMappings.users;
-
 export async function getAllUsers(): Promise<User[]> {
    const { data, error } = await supabase
       .from(tableName)
       .select('*')
       .order('created_at', { ascending: true });
-
    if (error) {
       throw new Error(error.message);
    }
-
    if (!data) return [];
-
    return data.map(row => mapKeys<User>(row, toCamel));
 }
-
 export async function findUserByGoogleId(googleId: string): Promise<User | null> {
    const { data, error } = await supabase
       .from(tableName)
       .select('*')
       .eq('google_id', googleId)
       .single();
-
    if (error?.code === 'PGRST116') return null;
    if (error) throw new Error(error.message);
-
    return data ? mapKeys<User>(data, toCamel) : null;
 }
-
-
 // Get basic authenticated user info (id, name, email) by token payload
 // @param id - The ID of the user extracted from the token
 // @returns Basic user info object or null if not found
 //
-
 export async function createUser(user: Omit<User, 'id'>): Promise<User> {
    const snakeUser = mapKeys(user, toSnake);
    const { data, error } = await supabase
@@ -73,10 +55,8 @@ export async function createUser(user: Omit<User, 'id'>): Promise<User> {
       .insert([snakeUser])
       .select()
       .single();
-
    if (error) throw new Error(error.message);
    if (!data) throw new Error('Failed to create user');
-
    return mapKeys<User>(data, toCamel);
 }
 export async function getUserById(id: string): Promise<User | null> {
@@ -86,19 +66,17 @@ export async function getUserById(id: string): Promise<User | null> {
          .select('*')
          .eq('id', id)
          .single();
-
       if (error) {
          if (error.code === 'PGRST116') {
-            console.warn(`[getUserById] ⚠️ No user found with ID: ${id}`);
+            console.warn(`[getUserById] :warning: No user found with ID: ${id}`);
             return null;
          }
-         console.error(`[getUserById] ❌ DB error:`, error);
+         console.error(`[getUserById] :x: DB error:`, error);
          throw new Error('Failed to fetch user by ID');
       }
-
       return data ? mapKeys<User>(data, toCamel) : null;
    } catch (error: any) {
-      console.error('[getUserById] ❌ Unexpected error:', error.message || error);
+      console.error('[getUserById] :x: Unexpected error:', error.message || error);
       throw error;
    }
 }
@@ -106,13 +84,11 @@ export async function getUserById(id: string): Promise<User | null> {
 export function setAuthCookies(res: Response, user: { id: string, email: string }) {
    // Create an Access Token: Sign an access token (JWT)
    //containing the user ID and email, with a short validity.
-
    const accessToken = jwt.sign(
       { userId: user.id, email: user.email },
       process.env.JWT_SECRET!,
       { expiresIn: ACCESS_TOKEN_EXPIRES_IN }
    );
-
    // Create Refresh Token: Signs a refresh token (JWT)
    // containing only the user ID, with a longer validity.
    const refreshToken = jwt.sign(
@@ -120,7 +96,6 @@ export function setAuthCookies(res: Response, user: { id: string, email: string 
       process.env.JWT_SECRET!,
       { expiresIn: REFRESH_TOKEN_EXPIRES_IN }
    );
-
    // Sets the Access Token as a client-side cookie with appropriate security settings
    res.cookie('accessToken', accessToken, {
       httpOnly: true,
@@ -128,7 +103,6 @@ export function setAuthCookies(res: Response, user: { id: string, email: string 
       sameSite: 'lax',
       maxAge: 15 * 60 * 1000,
    });
-
    //Defines the Refresh Token as a client-side cookie with security settings and a longer validity.
    res.cookie('refreshToken', refreshToken, {
       httpOnly: true,
@@ -136,7 +110,6 @@ export function setAuthCookies(res: Response, user: { id: string, email: string 
       sameSite: 'lax',
       maxAge: 7 * 24 * 60 * 60 * 1000,
    });
-
    //Saving last activity time:
    res.cookie('lastActivity', Date.now().toString(), {
       httpOnly: true,
@@ -144,13 +117,11 @@ export function setAuthCookies(res: Response, user: { id: string, email: string 
       sameSite: 'lax',
    });
 }
-
 /**
  * Retrieve a user by their unique ID
  * @param id - the ID of the user to search
  * @returns a user object in camelCase format or null if not found
  */
-
 /**
  * Get basic authenticated user info (id, name, email) by token payload
  * @param id - The ID of the user extracted from the token
@@ -161,7 +132,6 @@ export async function getAuthenticatedUserInfo(id: string):
    const user = await getUserById(id);
    if (!user) return null;
    const { id: userId, name, email, role, profile_image, language, passwordHash, dietaryRestrictions } = user;
-
    return {
       id: userId,
       name,
@@ -174,8 +144,6 @@ export async function getAuthenticatedUserInfo(id: string):
        // אם רוצים אפשר להוסיף default
    };
 }
-
-
 /**
 * Retrieve a user by email address
 * @param email - the email address to search
@@ -189,31 +157,29 @@ export async function getUserByEmail(email: string): Promise<User | null> {
          .select('*')
          .ilike('email', email)
          .single();
-
       //If there is an error in the query
       if (error) {
          // Known error – user does not exist
          if (error.code === 'PGRST116') {
-            console.warn(`[getUserByEmail] ⚠️ No user found with email: ${email}`);
+            console.warn(`[getUserByEmail] :warning: No user found with email: ${email}`);
             return null;
          }
          // Other error – database error
-         console.error('[getUserByEmail] ❌ Database error:', error.message || error);
+         console.error('[getUserByEmail] :x: Database error:', error.message || error);
          throw new Error('Failed to fetch user from database by email');
       }
-
       // If a valid answer with data was returned
       if (data) {
-         console.log(`[getUserByEmail] ✅ User found: ${email}`);
+         console.log(`[getUserByEmail] :white_check_mark: User found: ${email}`);
          // Convert from snake_case to camelCase
          return mapKeys<User>(data, toCamel);
       } else {
          // Rare edge cases – data=null without error
-         console.warn(`[getUserByEmail] ⚠️ Empty data returned for email: ${email}`);
+         console.warn(`[getUserByEmail] :warning: Empty data returned for email: ${email}`);
          return null;
       }
    } catch (error: any) {
-      console.error('[getUserByEmail] ❌ Unexpected error:', error.message || error);
+      console.error('[getUserByEmail] :x: Unexpected error:', error.message || error);
       // "Check if this is a "Not Found" error
       //Prevents returning a server error (500) on a case that is not really considered a "fault".
       if (error instanceof Error && error.message.includes('not found')) {
@@ -228,7 +194,6 @@ export function clearAuthCookies(res: Response) {
    res.clearCookie('refreshToken', { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax' });
    res.clearCookie('lastActivity', { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax' });
 }
-
 /**
  * Verifies a Google ID token,
  * and sets authentication tokens (JWT) as HttpOnly cookies.
@@ -240,28 +205,22 @@ export function clearAuthCookies(res: Response) {
  */
 export async function verifyGoogleToken(idToken: string, res: Response): Promise<boolean> {
    try {
-      console.log('[verifyGoogleToken] 🔍 Verifying Google ID token...');
-
+      console.log('[verifyGoogleToken] :mag: Verifying Google ID token...');
       // Verifying the ID Token against Google servers.Including checking for
       // signature, validity,and that the token was indeed created for our application
       const ticket = await client.verifyIdToken({
          idToken: idToken,
          audience: CLIENT_ID,
       });
-
       // The payload contains the user information
       const payload = ticket.getPayload();
-
       if (!payload || !payload.email) {
-         console.error('[verifyGoogleToken] ❌ Failed to extract payload from token');
+         console.error('[verifyGoogleToken] :x: Failed to extract payload from token');
          return false;
       }
-
       const email = payload['email'];  // User's email
-
-      console.log('[verifyGoogleToken] ✅ Token verified successfully.');
-      console.log('[verifyGoogleToken] 👤 Extracted user:', { email });
-
+      console.log('[verifyGoogleToken] :white_check_mark: Token verified successfully.');
+      console.log('[verifyGoogleToken] :bust_in_silhouette: Extracted user:', { email });
       let user;
       try {
          user = await getUserByEmail(email);
@@ -270,29 +229,25 @@ export async function verifyGoogleToken(idToken: string, res: Response): Promise
             err.status = 404;
             throw err;
          }
-
          if (user.googleId == null) {
             const err: any = new Error('User exists but has no linked Google account');
             err.status = 403;
             throw err;
          }
-         console.log(`[verifyGoogleToken] 👤 User found in DB: ${user.name} (${user.id})`);
-
-
+         console.log(`[verifyGoogleToken] :bust_in_silhouette: User found in DB: ${user.name} (${user.id})`);
          // Creates access & refresh tokens and stores them in cookies
          setAuthCookies(res, { id: user.id, email: user.email });
          return true;
       } catch (dbError) {
-         console.error('[verifyGoogleToken] ❌ DB error during user lookup:', dbError);
+         console.error('[verifyGoogleToken] :x: DB error during user lookup:', dbError);
          throw dbError;
       }
    }
    catch (error: any) {
-      console.error('[verifyGoogleToken] ❌ Unexpected error:', error.message || error);
+      console.error('[verifyGoogleToken] :x: Unexpected error:', error.message || error);
       throw error;
    }
 }
-
 /**
 * Updates a user by ID in the database.
 * @param id User ID
@@ -306,7 +261,6 @@ export async function updateUser(id: string,
    try {
       // Convert keys to snake_case before sending to DB
       const snakeCaseUpdates = mapKeys(updates, toSnake);
-
       // Send update to DB by ID
       const { data, error } = await supabase
          .from(tableName)
@@ -314,24 +268,22 @@ export async function updateUser(id: string,
          .eq('id', id)
          .select()
          .single();
-
       // Handling database errors
       if (error) {
-         console.error(`[updateUser] ❌ Error updating user with ID ${id}:`, error);
+         console.error(`[updateUser] :x: Error updating user with ID ${id}:`, error);
          throw new Error('Database error: failed to update user');
       }
-
       if (data) {
          // Return the result conversion back to camelCase
-         console.log(`[updateUser] ✅ User with ID ${id} successfully updated`);
+         console.log(`[updateUser] :white_check_mark: User with ID ${id} successfully updated`);
          return mapKeys<User>(data, toCamel);
       } else {
          // Rare situation – the update went through but no result was returned
-         console.warn(`[updateUser] ⚠️ No data returned after updating user with ID ${id}`);
+         console.warn(`[updateUser] :warning: No data returned after updating user with ID ${id}`);
          throw new Error('No data returned from database after update');
       }
    } catch (error) {
-      console.error('[updateUser] ❌ Unexpected error:', error);
+      console.error('[updateUser] :x: Unexpected error:', error);
       throw error;
    }
 }
@@ -347,7 +299,6 @@ export async function sendPasswordChangeEmail(email: string) {
       pass: process.env.EMAIL_PASS,
     },
   });
-
   const mailOptions = {
     from: process.env.EMAIL_USER,
     to: email,
@@ -355,7 +306,6 @@ export async function sendPasswordChangeEmail(email: string) {
     text: 'Your password was successfully changed.' +
     'If you did not perform this action, please contact support immediately.'
   };
-
   try {
     const info = await transporter.sendMail(mailOptions);
     console.log(`Password change confirmation sent to ${email}`);
@@ -375,13 +325,11 @@ export async function updateUserPasswordHashById(userId: string
       })
       .eq('id', userId)
       .single();
-
     if (error) {
       console.log('Error updating password hash:', error);
       console.error('Error code:', error.code);
       return false; // החזר false במקרה של שגיאה
     }
-
     return true; // החזר true אם העדכון הצליח
   } catch (err) {
     console.log('Unexpected error during password update:', err);
@@ -404,16 +352,14 @@ export async function updateUserProfileImage(
          .from(tableName)
          .update({ profile_image: imageBuffer })
          .eq('id', userId);
-
       if (error) {
-         console.error(`[updateUserProfileImage] ❌ DB Error:`, error);
+         console.error(`[updateUserProfileImage] :x: DB Error:`, error);
          throw new Error('Failed to update profile image');
       }
-
-      console.log(`[updateUserProfileImage] ✅ Profile image updated for user ${userId}`);
+      console.log(`[updateUserProfileImage] :white_check_mark: Profile image updated for user ${userId}`);
       return true;
    } catch (err: any) {
-      console.error('[updateUserProfileImage] ❌ Unexpected error:', err.message || err);
+      console.error('[updateUserProfileImage] :x: Unexpected error:', err.message || err);
       throw err;
    }
 }
@@ -428,27 +374,20 @@ export async function getUserProfileImage(userId: string): Promise<string | null
       .select('profile_image')
       .eq('id', userId)
       .single();
-
    if (error) {
-      console.error('[getUserProfileImage] ❌ DB error:', error.message || error);
+      console.error('[getUserProfileImage] :x: DB error:', error.message || error);
       return null;
    }
-
    const imageData = data?.profile_image;
-
    if (!imageData) return null;
-
-   // 🟡 אם זה כבר string עם base64, אל תקודד שוב!
+   // :large_yellow_circle: אם זה כבר string עם base64, אל תקודד שוב!
    if (typeof imageData === 'string' && imageData.startsWith('data:image')) {
       return imageData;
    }
-
-   // 🟢 אחרת, נניח שזה Buffer
+   // :large_green_circle: אחרת, נניח שזה Buffer
    const base64Image = Buffer.from(imageData).toString('base64');
    return `data:image/jpeg;base64,${base64Image}`;
 }
-
-
 /**
  * Links a Google account to an existing user by verifying the Google ID token
  * and updating the user record with the Google ID.
@@ -460,52 +399,41 @@ export async function getUserProfileImage(userId: string): Promise<string | null
  */
 export async function linkGoogleAccount(userId: string, idToken: string): Promise<{ googleId: string, email: string }> {
    try {
-      console.log('[linkGoogleAccount] 🔍 Verifying Google ID token...');
-
+      console.log('[linkGoogleAccount] :mag: Verifying Google ID token...');
       const ticket = await client.verifyIdToken({
          idToken,
          audience: CLIENT_ID,
       });
-
       const payload = ticket.getPayload();
       if (!payload) throw new Error('Invalid ID token');
-
       const { sub: googleId, email, email_verified } = payload;
-
       if (!email_verified) throw new Error('Email not verified by Google');
-
       // Check if the Google ID is already linked to another user
       const { data: existingUser, error: findError } = await supabase
          .from(tableName)
          .select('*')
          .eq('google_id', googleId)
          .single();
-
       if (findError && findError.code !== 'PGRST116') {
-         console.error('[linkGoogleAccount] ❌ Error checking for existing Google ID:', findError);
+         console.error('[linkGoogleAccount] :x: Error checking for existing Google ID:', findError);
          throw new Error('Failed to check existing Google ID');
       }
-
       if (existingUser && existingUser.id !== userId) {
-         console.warn('[linkGoogleAccount] ⚠️ Google account already linked to another user');
+         console.warn('[linkGoogleAccount] :warning: Google account already linked to another user');
          throw new Error('This Google account is already linked to another user');
       }
-
       // Update the current user with the Google ID
       await updateUser(userId, { googleId });
-
-      console.log('[linkGoogleAccount] ✅ Google account successfully linked');
+      console.log('[linkGoogleAccount] :white_check_mark: Google account successfully linked');
       if (!email_verified) throw new Error('Email not verified by Google');
       if (!email) throw new Error('Email is missing in token payload');
-
       return { googleId, email };
    }
    catch (error: any) {
-      console.error('[linkGoogleAccount] ❌ Error linking Google account:', error.message || error);
+      console.error('[linkGoogleAccount] :x: Error linking Google account:', error.message || error);
       throw error;
    }
 }
-
 export const unlinkGoogle = async (userId: string) => {
    // await supabase
    const { data, error } = await supabase
@@ -514,7 +442,6 @@ export const unlinkGoogle = async (userId: string) => {
       .eq('id', userId)
       .select()
       .single();
-
    if (error) {
       console.error('Error unlinking Google ID:', error);
       throw error;
@@ -526,7 +453,6 @@ export const saveImageUrl = async (userId: string, imageUrl: string) => {
       .from("users")
       .update({ profile_image: imageUrl }) // <-- שימי כאן את שם העמודה הנכון
       .eq("id", userId);
-
    if (error) {
       throw error;
    }

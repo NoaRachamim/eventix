@@ -120,7 +120,6 @@ export type CreateUserRequest = Omit<User, 'id' | 'createdAt' | 'updatedAt'>;
 export type UpdateUserRequest = Partial<Pick<User, 'name' | 'language' | 'dietaryRestrictions'>>;
 export type CreateEventRequest = Omit<Event, 'id' | 'createdBy' | 'actualCount' | 'createdAt' | 'updatedAt'>;
 export type UpdateEventRequest = Partial<Pick<Event, 'title' | 'description' | 'location' | 'datetime' | 'mealType' | 'expectedCount'>>;
-
 export interface BaseResponse {
   success: boolean;
   error?: string;

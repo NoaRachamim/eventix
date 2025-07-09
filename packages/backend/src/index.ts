@@ -2,14 +2,14 @@ import dotenv from 'dotenv';
 // Load environment variables
 dotenv.config();
 
-import cookieParser from 'cookie-parser';
-import cors from 'cors';
 import express from 'express';
+import cors from 'cors';
+import healthRoutes from './routes/health';
 import authRoutes from './routes/auth.router';
+import cookieParser from 'cookie-parser';
+import eventsRoutes from './routes/events.router';
 import dietaryRestrictionRoutes from './routes/dietaryRestriction.routes';
 import emailRoutes from './routes/email.router';
-import eventsRoutes from './routes/events.router';
-import healthRoutes from './routes/health';
 import menuActionsRoutes from './routes/menuActions.router';
 import user_eventsRoutes from './routes/user_event.router';
 import shareLinkRoutes from './routes/share-link.routes';

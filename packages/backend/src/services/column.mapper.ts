@@ -60,6 +60,7 @@ export const columnMappings = {
     toSnake: {
       mealType: 'meal_type',
       expectedCount: 'expected_count',
+      actualCount: 'actual_count',
       createdBy: 'created_by',
       createdAt: 'created_at',
       updatedAt: 'updated_at',
@@ -68,6 +69,7 @@ export const columnMappings = {
     toCamel: {
       meal_type: 'mealType',
       expected_count: 'expectedCount',
+      actual_count: 'actualCount',
       created_by: 'createdBy',
       created_at: 'createdAt',
       updated_at: 'updatedAt',

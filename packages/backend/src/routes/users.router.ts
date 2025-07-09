@@ -3,7 +3,9 @@ import { Router } from 'express';
 import { authMiddleware } from '../middlewares/authMiddleware';
 import { upload } from '../middlewares/upload.middleware';
 import { clearAuthCookies } from '../services/users.service';
-import { usersController } from '../controllers/users.controllers';
+import { usersController } from '../controllers/users.controller';
+// import { usersController } from '../controllers/users.controller'; // Assuming you have a usersController
+
 
 
 
@@ -17,6 +19,7 @@ router.post('/changePassword', authMiddleware, usersController.changePassword);
 router.get('/:email', usersController.getUserByEmail);
 router.post('/:userId/uploadImage', upload.single('image'), usersController.uploadImage);
 
+router.delete('/account/:id', usersController.deleteAccount); 
 router.get('/user', authMiddleware, usersController.getAuthenticatedUser);
 
 router.post('/login', usersController.login); // Assuming you have a loginUser method in your controller
