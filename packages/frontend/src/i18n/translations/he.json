@@ -1,6 +1,6 @@
 {
-  "menu":"הצג תפריט",
-   "participants":"משתתפים עם הגבלות תזונה",
+  "menu": "הצג תפריט",
+  "participants": "משתתפים עם הגבלות תזונה",
   "title": "איבנטיקס",
   "not_found": "404 - הדף לא נמצא",
   "Events": {
@@ -123,5 +123,23 @@
     "none": "—",
     "error_prefix": "שגיאה",
     "Unknown error": "נתקל בשגיאה"
+  },
+  "addCategory": {
+    "mainButtonName": "הוסף קטוגריה",
+    "insertNewCategory": "הכנס קטגוריה חדשה",
+    "newCategoryPlaceholder": "שם קטגוריה",
+    "addButton": "הוסף",
+    "cancelButton": "ביטול",
+    "inCorrectInput": {
+      "nothing": "עדיין לא הכנסת שם קטגוריה",
+      "short": "שם הקטגוריה מדי קצר",
+      "startDigit": "שם הקטגוריה אינו יכול להתחיל עם תו או מספר"
+    },
+    "alert": {
+      "unknownEvent": "האירוע אינו מזוהה",
+      "unknownUser": "אינך מזוהה",
+      "error": "הוספת הקטגוריה נכשלה :",
+      "success": "הקטגוריה החדשה נוספה בהצלחה"
+    }
   }
 }
