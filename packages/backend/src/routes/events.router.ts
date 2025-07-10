@@ -2,9 +2,10 @@ import { Router } from 'express';
 import { eventsController } from '../controllers/events.controller';
 import { authMiddleware } from '../middlewares/authMiddleware';
 
-const router = Router();
+const router: Router = Router();
 
 router.get('/', eventsController.getAllEvents);
+// router.get('/user', eventsController.getAllUser); 
 router.get('/:id', eventsController.getEventById);
 
 router.get('/:eventId/attendees', eventsController.getEventAttendees);

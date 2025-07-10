@@ -117,7 +117,11 @@ export function setAuthCookies(res: Response, user: { id: string, email: string 
       sameSite: 'lax',
    });
 }
-
+/**
+ * Retrieve a user by their unique ID
+ * @param id - the ID of the user to search
+ * @returns a user object in camelCase format or null if not found
+ */
 /**
  * Get basic authenticated user info (id, name, email) by token payload
  * @param id - The ID of the user extracted from the token

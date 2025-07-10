@@ -64,3 +64,22 @@
 .saveAllButton {
   @apply w-full sm:w-auto flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto;
 }
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5); /* צבע רקע שקוף */
+  display: flex;
+  justify-content: center; /* ממקם במרכז אופקית */
+  align-items: center; /* ממקם במרכז אנכית */
+}
+
+.modal-content {
+  background: white; /* צבע הרקע של התוכן */
+  padding: 20px; /* רווח פנימי */
+  border-radius: 8px; /* פינות מעוגלות */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* צל */
+}

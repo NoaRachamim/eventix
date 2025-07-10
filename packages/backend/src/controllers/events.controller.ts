@@ -4,6 +4,7 @@ import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createE
 import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 import { JwtPayload } from 'jsonwebtoken';
 import { UserEventService } from '../services/event_user.service';
+//import { getAllUsers } from '../services/users.service';
 
 
 const userEventService = new UserEventService();
@@ -30,6 +31,19 @@ export const eventsController = {
     }
   },
 
+
+// getAllUser: async (req: Request, res: Response) => {
+//   try {
+//     console.log('Fetching all users');
+//     const users = await getAllUsers();
+//     res.status(200).json({ success: true, data: users });
+//   } catch (error: any) {
+//     res.status(500).json({ success: false, error: error.message, data: [] });
+//   }
+// },
+
+
+
   getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
     try {
       //ברגד שיהיה middleWare מסודר
@@ -46,6 +60,7 @@ export const eventsController = {
         return res.status(404).json({ success: false, error: 'you dont have access to see this event' });
       //שולחת לפעולה של הדתה לקבל את פרטי האירוע
       const event = await getEventById(req.params.id);
+      console.log(event)
       if (!event) {
         return res.status(404).json({ success: false, error: 'Event not found' });
       }

@@ -14,19 +14,24 @@
     "install:all": "npm install && npm install --workspace=packages/backend && npm install --workspace=packages/frontend && npm install --workspace=packages/shared"
   },
   "devDependencies": {
+    "@heroicons/react": "^2.2.0",
+    "@types/cookie-parser": "^1.4.9",
     "@types/js-cookie": "^3.0.6",
     "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^1.4.13",
+    "@types/nodemailer": "^6.4.17",
     "@types/react-router-dom": "^5.3.3",
     "@types/react-tooltip": "^3.11.0",
-    "@types/cookie-parser": "^1.4.9",
-    "@heroicons/react": "^2.2.0",
     "autoprefixer": "^10.4.21",
     "concurrently": "^8.2.2",
-    "postcss": "^8.5.6"
+    "postcss": "^8.5.6",
+    "typescript": "^5.8.3"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
+    "@floating-ui/dom": "^1.7.2",
+    "@heroicons/react": "^2.2.0",
     "@react-oauth/google": "^0.12.2",
     "@types/cookie-parser": "^1.4.9",
     "@types/js-cookie": "^3.0.6",
@@ -36,7 +41,9 @@
     "@types/react-tooltip": "^3.11.0",
     "autoprefixer": "^10.4.21",
     "axios": "^1.10.0",
+    "bcrypt": "^6.0.0",
     "bcryptjs": "^3.0.2",
+    "cloudinary": "^2.7.0",
     "concurrently": "^8.2.2",
     "cookie-parser": "^1.4.7",
     "dotenv": "^17.0.0",
@@ -45,17 +52,18 @@
     "google-auth-library": "^10.1.0",
     "i18next-browser-languagedetector": "^8.2.0",
     "i18next-http-backend": "^3.0.2",
+    "js-cookie": "^3.0.5",
     "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.1",
     "nodemailer": "^7.0.3",
     "postcss": "^8.5.6",
-    "@floating-ui/dom": "^1.7.2",
-    "@heroicons/react": "^2.2.0",
-    "js-cookie": "^3.0.5",
-    "react-i18next": "^15.5.3",
+    "react-confirm-alert": "^3.0.6",
+    "react-i18next": "^15.6.0",
     "react-icons": "^5.5.0",
     "react-modal": "^3.16.3",
     "react-router-dom": "^7.6.2",
-    "sweetalert2": "^11.22.2",
-    "react-toastify": "^11.0.5"
+    "react-toastify": "^11.0.5",
+    "react-tooltip": "^5.29.1",
+    "sweetalert2": "^11.22.2"
   }
 }
