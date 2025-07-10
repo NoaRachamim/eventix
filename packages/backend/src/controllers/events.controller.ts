@@ -1,6 +1,6 @@
 
 import { Request, Response } from 'express';
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
+import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent } from '../services/events.service';
 import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 import { JwtPayload } from 'jsonwebtoken';
 import { Event } from '@eventix/shared';
@@ -13,25 +13,25 @@ import { UserEventService } from '../services/event_user.service';
 const userEventService = new UserEventService();
 
 //הגדרת תקיית יעד לשמירת התמונות
-const uploadDir=path.join(__dirname,'../uploads')
-if(!fs.existsSync(uploadDir)){
+const uploadDir = path.join(__dirname, '../uploads')
+if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir)
 }
 
-const storage=multer.diskStorage({
-  destination:(req,file,cb)=>{
-    cb(null,uploadDir)//תקיית לשמירת התמונות
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, uploadDir)//תקיית לשמירת התמונות
   },
-  filename:(req,file,cb)=>{
-    const uniqueName=`${Date.now()}-${file.originalname}`
-    cb(null,uniqueName)
+  filename: (req, file, cb) => {
+    const uniqueName = `${Date.now()}-${file.originalname}`
+    cb(null, uniqueName)
   }
 })
-const upload=multer({storage})
+const upload = multer({ storage })
 
 export const eventsController = {
 
-uploadImage:upload.single('images'),
+  uploadImage: upload.single('images'),
 
 
   getAllEvents: async (req: Request, res: Response) => {
@@ -83,8 +83,8 @@ uploadImage:upload.single('images'),
 
 
   // פעולה להוספת אירוע
-   createEvent: async (req: Request& { user?: JwtPayload }, res: Response) => {
- 
+  createEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
+
     const {
       title,
       description,
@@ -105,13 +105,13 @@ uploadImage:upload.single('images'),
     }
 
     try {
-const imagePath=req.file?`/uploads/${req.file.filename}`:null
+      const imagePath = req.file ? `/uploads/${req.file.filename}` : null
 
 
 
       //שולפת את האירוע מהבודי
-      const event = {...req.body,createdBy:req.user?.userId,thumbnail:imagePath}
-  
+      const event = { ...req.body, createdBy: req.user?.userId, thumbnail: imagePath }
+
       //שןלחת לפעולה שכתובה בדתה
       const newEvent = await createEvent(event)
       console.log(newEvent)
@@ -215,7 +215,7 @@ const imagePath=req.file?`/uploads/${req.file.filename}`:null
     const eventId = req.params.id;
     const updates = req.body;
     // const userId = (req as any).user.userId;
-     const userId='04fc1787-e65f-43fc-bed9-4c6902d760ba';
+    const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba';
     try {
       const updatedEvent = await updateEvent(eventId, updates, userId);
       const response: EventResponse = { success: true, data: updatedEvent };
@@ -233,8 +233,7 @@ const imagePath=req.file?`/uploads/${req.file.filename}`:null
 
   deleteEvent: async (req: Request, res: Response) => {
     const eventId = req.params.id;
-  // const userId = (req as any).user.userId;
-     const userId='04cd1f19-8800-494e-914a-e5256b876fab';
+    const userId = (req as any).user.userId;
     try {
       await deleteEvent(eventId, userId);
       res.status(204).send();
