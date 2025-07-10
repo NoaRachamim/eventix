@@ -6,29 +6,29 @@ import * as yup from "yup";
 import { registerUser } from "../../services/authService";
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import i18n from '../../i18n/i18n';
 import { useTranslation } from "react-i18next";
-
-const schema = yup.object().shape({
-  username: yup.string().required("נא להזין שם"),
-  email: yup.string().email("אימייל לא תקין").required("נא להזין אימייל"),
-  password: yup
-    .string()
-    .required("נא להזין סיסמה")
-    .min(8, "הסיסמה צריכה לכלול לפחות 8 תווים")
-    .matches(/[A-Z]/, "הסיסמה חייבת לכלול לפחות אות גדולה אחת")
-    .matches(/[^a-zA-Z0-9]/, "הסיסמה חייבת לכלול לפחות תו מיוחד אחד"),
-  confirmPassword: yup
-    .string()
-    .oneOf([yup.ref("password")], "הסיסמאות לא תואמות")
-    .required("נא לאשר את הסיסמה"),
-  language: yup.mixed<'he' | 'en'>().oneOf(['he', 'en']).required("יש לבחור שפה"),
-});
 
 export function useSignupForm(profileImageBase64: string) {
   const navigate = useNavigate();
- const { t }: { t: (key: string) => string } = useTranslation();
-   const [showPassword, setShowPassword] = useState(false);
+  const { t }: { t: (key: string) => string } = useTranslation();
+
+  const schema = yup.object().shape({
+    username: yup.string().required(t("signupForm.errors.usernameRequired")),
+    email: yup.string().email(t("signupForm.errors.invalidEmail")).required(t("signupForm.errors.emailRequired")),
+    password: yup
+      .string()
+      .required(t("signupForm.errors.passwordRequired"))
+      .min(8, t("signupForm.errors.passwordMin"))
+      .matches(/[A-Z]/, t("signupForm.errors.passwordUppercase"))
+      .matches(/[^a-zA-Z0-9]/, t("signupForm.errors.passwordSpecial")),
+    confirmPassword: yup
+      .string()
+      .oneOf([yup.ref("password")], t("signupForm.errors.passwordsMismatch"))
+      .required(t("signupForm.errors.confirmPasswordRequired")),
+    language: yup.mixed<'he' | 'en'>().oneOf(['he', 'en']).required(t("signupForm.errors.languageRequired")),
+  });
+
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState("");
   const [passwordStrength, setPasswordStrength] = useState(0);
@@ -71,7 +71,7 @@ export function useSignupForm(profileImageBase64: string) {
         password: data.password,
         language: data.language,
         dietaryRestrictions: selectedDietaryRestrictions,
-        profileImage: profileImageBase64 || null, // פה נוסף
+        profileImage: profileImageBase64 || null,
       };
 
       await registerUser(payload);

@@ -1,22 +1,17 @@
 import { GoogleOAuthProvider } from "@react-oauth/google";
+import axios from "axios";
 import { AnimatePresence, motion } from "framer-motion";
-import { Pencil, Save, X } from "lucide-react";
+import { Pencil, RefreshCw, Save, X } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { FaCamera, FaLock, FaTrash } from "react-icons/fa";
-import { FcGoogle } from 'react-icons/fc';
+import { FcGoogle } from "react-icons/fc"
 import { FiLogOut } from 'react-icons/fi';
 import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import DietaryRestrictionsList from "./DietaryRestrictionsList";
-import { useAuth } from '../context/AuothContext';
-import axios from "axios";
 import Swal from 'sweetalert2';
-import { RefreshCw } from "lucide-react";
 import { fetchDietaryRestrictions } from "../services/apiServices";
 import { set } from "react-hook-form";
-import { fetchAuthenticatedUser, unlinkGoogleAccount } from "../services/usersService";
-import LinkGoogleAccount from "./LinkGoogleAccount";
 import { updateUser } from "../services/usersService";
 import { getUserDietaryRestrictions } from "../services/usersService";
 import { removeProfileImage } from "../services/usersService";
@@ -24,11 +19,19 @@ import { FaUserCircle } from 'react-icons/fa';
 import NotificationPreferencesComponent from "./NotificationPreferences";
 
 const GoogleIcon = FcGoogle as unknown as React.FC;
+import { useAuth } from '../context/AuothContext';
+import { deleteAccount, fetchAuthenticatedUser, sendAccountDeletedEmail, unlinkGoogleAccount, updateUser } from "../services/usersService"; // הוסיפי ייבוא
+import DietaryRestrictionsList from "./DietaryRestrictionsList";
+import LinkGoogleAccount from "./LinkGoogleAccount";
+import ChangePassword from "./Password";
+
+
 const LockIcon = FaLock as unknown as React.FC;
 const TrashIcon = FaTrash as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const LogoutIcon = FiLogOut as unknown as React.FC;
 const RefreshCwIcon = RefreshCw as unknown as React.FC;
 const UserIcon = FaUserCircle as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+
 function EditableField({
   label,
   value,
@@ -74,7 +77,6 @@ function EditableField({
   return (
     <div className="bg-gray-100 rounded-xl p-4 mb-4 shadow-sm w-full">
       <label className="block font-semibold mb-2 text-gray-800">{label}</label>
-
       <AnimatePresence mode="wait" initial={false}>
         {!isEditing ? (
           <motion.div
@@ -135,13 +137,14 @@ function EditableField({
             {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
 
             <div className="flex justify-end gap-2">
-              <button
-                onClick={handleCancel}
-                className="flex items-center gap-2 bg-gray-300 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-400 transition"
-              >
-                <X size={16} />
-              </button>
-
+              <div className="flex justify-end">
+                <button
+                  onClick={handleCancel}
+                  className="flex items-center gap-2 bg-gray-300 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-400 transition"
+                >
+                  <X size={16} />
+                </button>
+              </div>
             </div>
           </motion.div>
         )}
@@ -149,12 +152,6 @@ function EditableField({
     </div>
   );
 }
-
-
-
-
-
-
 
 function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onImageChange?: (img: string) => void; }) {
   const navigate = useNavigate();
@@ -167,18 +164,17 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   const [showImageSavedModal, setShowImageSavedModal] = useState(false);
   const [showNotificationModal, setShowNotificationModal] = useState(false);
   const [image, setImage] = useState<string>("https://i.imgur.com/abc123.jpg");
-  const [dietaryRestrictions, setDietaryRestrictions] = useState<string[]>([]);
   const [allDietaryOptions, setAllDietaryOptions] = useState<DietaryOption[]>([]);
   const { logout, isAuthenticated } = useAuth();
   interface DietaryOption {
     id: string;
     name: string;
   }
-
-
+  const [showChangePassword, setShowChangePassword] = useState(false);
   const [googleId, setGoogleId] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
-
+  const [dietaryRestrictions, setDietaryRestrictions] = useState<string[]>([]);
+  const [password, setPassword] = useState<string | null>(null);
 
   function hexToString(hex: string): string {
     if (hex.startsWith('\\x')) {
@@ -190,17 +186,16 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     }
     return str;
   }
-  const [password, setpassword] = useState<string | null>(null);
 
   useEffect(() => {
     async function loadUser() {
       try {
         const userData = await fetchAuthenticatedUser();
+        console.log("userData טועןטיהעחבה", userData);
         setUserId(userData.id || null);
         setName(userData.name || "");
         setEmail(userData.email || "");
         setLanguage(userData.language || "he");
-
         let imageUrl = userData.imageUrl || "";
         if (imageUrl && (imageUrl.startsWith('\\x') || /^[0-9a-f]+$/i.test(imageUrl.replace(/\\x/g, '')))) {
           imageUrl = hexToString(imageUrl);
@@ -225,7 +220,13 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
 
         setDietaryRestrictions(matchedIds); // ← שמירה של IDs
         setGoogleId(userData.googleId || null);
-        setpassword(userData.passwordHash || null);
+
+        // const allOptions = await fetchDietaryRestrictions();
+        // const namesOnly = allOptions.map((opt: any) => opt.name);
+        // setAllDietaryOptions(namesOnly);
+        setGoogleId(userData.googleId || null);
+        setPassword(userData.passwordHash || null);
+        console.log("googleId: ", userData.googleId, "password: ", userData.passwordHash);
 
       } catch (error) {
         toast.error("שגיאה בטעינת פרופיל");
@@ -242,49 +243,25 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
     if (!selectedFile) return;
-
     if (!userId) {
       toast.error("User ID not found. Please try logging in again.");
       return;
     }
-
     try {
       const formData = new FormData();
       formData.append("image", selectedFile);
-
       const uploadUrl = `http://localhost:3001/api/users/${userId}/uploadImage`;
-
       await axios.post(uploadUrl, formData, {
         withCredentials: true,
         headers: { 'Content-Type': 'multipart/form-data' },
       });
-
-      // במקום לעדכן ישירות את התמונה, נפתח מודאל
       setShowImageSavedModal(true);
-
     } catch (error) {
       console.error("שגיאה בהעלאת תמונה:", error);
       toast.error("שגיאה בהעלאת תמונה ❌");
     }
   };
-  const handleSaveAll = async () => {
-    console.log("Saving all changes...");
-    if (!validateName(name)) setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
-    if (!validateEmail(email)) setEmailError("אימייל לא תקין");
 
-    try {
-      const user = await fetchAuthenticatedUser();
-      const id = user.id;
-      const result = await updateUser(id, name, email, language, dietaryRestrictions);
-
-      if (result) {
-        toast.success("השינויים נשמרו בהצלחה!");
-      }
-    } catch (error) {
-      console.error('Error updating user: ', error);
-      toast.error("אירעה שגיאה בעת שמירת הפרופיל");
-    }
-  };
 
   const handleRemoveImage = async () => {
     if (!userId) {
@@ -330,6 +307,62 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
       toast.error("Failed to unlink Google account");
     }
   }
+  const handleDeleteAccount = async () => {
+    try {
+      const user = await fetchAuthenticatedUser();
+      const id = user.id;
+      const email = user.email;
+      const result = await deleteAccount(id);
+      if (result) {
+        await sendAccountDeletedEmail(
+          email,
+          "Delete Account",
+          "החשבון שלך נמחק בהצלחה"
+        );
+        toast.success("!Account deleted successfully");
+        setTimeout(() => {
+          navigate("/login");
+        }, 5000);
+
+      }
+    } catch (error: any) {
+      console.error('Error deleting account: ', error);
+      // אם יש error.message נציג אותו, אחרת הודעה כללית
+      toast.error(error.message || "Something went wrong. Please try again.");
+    }
+
+  };
+  const handleSaveAll = async () => {
+    if (!validateName(name)) {
+      setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
+      return;
+    }
+    if (!validateEmail(email)) {
+      setEmailError("אימייל לא תקין");
+      return;
+    }
+    let temp = language;
+    if (language == "עברית") {
+      temp = "he"
+    }
+    if (language == "English") {
+      temp = "en"
+    }
+    if (validateName(name) && validateEmail(email)) {
+      try {
+        const dietaryRestrictionsIds = dietaryRestrictions.map((restriction) => restriction.toString());
+        const user = await fetchAuthenticatedUser();
+        const id = user.id;
+        const result = await updateUser(id, name, email, language, dietaryRestrictionsIds);
+        if (result) {
+          toast.success("All changes saved successfully!");
+        }
+      } catch (error) {
+        console.error('Error updating user: ', error);
+        toast.error("Something went wrong. Please try again.");
+      }
+    };
+  };
 
   return (
     <motion.div
@@ -366,7 +399,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
               onClick={handleRemoveImage}
               className="text-sm text-red-600 hover:underline absolute top-15 right-4"            >
               <TrashIcon className="inline-block mr-1" />
-                מחק תמונה
+              מחק תמונה
             </button>
 
             <input
@@ -439,15 +472,14 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
           password && password?.trim() !== "" && (
             <button
               className="w-full sm:w-auto flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto"
-              onClick={() => navigate("/change-password")}>
+              onClick={() => navigate("/change-password")}
+            >
               <LockIcon />
               Change Password
             </button>
           )
         }
 
-
-        <br />
 
         <div>
           {
@@ -465,10 +497,60 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
           }
         </div>
 
+
+
+
+
+        {/* שינוי סיסמה */}
+        {password && password.trim() !== "" ? (
+          <button
+            className="w-full sm:w-auto flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto"
+            onClick={() => setShowChangePassword(true)}
+          >
+            <LockIcon />
+            שינוי סיסמה
+          </button>
+        ) : (
+          // <div className="w-full flex flex-col items-center">
+          //   <button
+          //     className="w-full sm:w-auto flex items-center justify-center gap-2 bg-gray-400 text-white px-6 py-3 rounded-xl font-semibold mx-auto cursor-not-allowed"
+          //     disabled
+          //     type="button"
+          //     tabIndex={-1}
+          //     style={{ opacity: 0.7 }}
+          //   >
+          //     <LockIcon />
+          //     שינוי סיסמה
+          //   </button>
+          //   <p className="text-gray-500 text-center mt-2">
+          //     נרשמת באמצעות Google ולכן אין לך אפשרות לשנות סיסמה.<br />
+          //     אם תרצה להגדיר סיסמה, עבור ל-<b>שכחתי סיסמה</b> במסך ההתחברות.
+          //   </p>
+          // </div>
+          <></>
+        )}
+        {showChangePassword && (
+          <ChangePassword onClose={() => setShowChangePassword(false)} />
+        )}
+        <br />
+
+        <div>
+          {googleId === null ? (
+            <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID!}>
+              <div className="App">
+                <LinkGoogleAccount onLinked={(googleId: string) => setGoogleId(googleId)} />
+              </div>
+            </GoogleOAuthProvider>
+          ) : password && password?.trim() !== "" ? (
+            <button onClick={handleUnlinkGoogle}>
+              ❌ נתק חשבון גוגל
+            </button>
+          ) : null}
+        </div>
         <br />
         <div className="flex justify-center items-center text-center gap-4">
           <button
-            onClick={() => navigate("/remove-account")}
+            onClick={handleDeleteAccount}
             className="flex items-center justify-center gap-2 px-4 py-2 bg-red-600 text-white hover:bg-red-700 transition rounded-xl"
           >
             Delete Account
@@ -501,13 +583,9 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
             Logout
             <LogoutIcon />
           </button>
-
         </div>
-
         <div className="text-center mt-10">
-
           <button
-
             onClick={handleSaveAll}
             className="w-full sm:w-auto flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto"
           >
@@ -515,7 +593,6 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
           </button>
         </div>
       </div>
-
       <ToastContainer />
       {showImageSavedModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
@@ -526,13 +603,13 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
               onClick={() => window.location.reload()}
               className="px-5 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition"
             >
-              <RefreshCwIcon></RefreshCwIcon>
+              <RefreshCwIcon />
             </button>
           </div>
         </div>
       )}
-
-    </motion.div >
+    </motion.div>
   );
 }
+
 export default Profile;

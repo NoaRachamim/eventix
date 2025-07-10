@@ -119,3 +119,21 @@
 .buttonmodel{
   @apply px-5 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition;
 }
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5); /* צבע רקע שקוף */
+  display: flex;
+  justify-content: center; /* ממקם במרכז אופקית */
+  align-items: center; /* ממקם במרכז אנכית */
+}
+
+.modal-content {
+  background: white; /* צבע הרקע של התוכן */
+  padding: 20px; /* רווח פנימי */
+  border-radius: 8px; /* פינות מעוגלות */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* צל */
+}
