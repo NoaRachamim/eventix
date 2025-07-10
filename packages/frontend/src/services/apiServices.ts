@@ -1,5 +1,4 @@
 import { EventsResponse } from '@eventix/shared';
-<<<<<<< HEAD
 // import axios, { AxiosInstance } from 'axios';
 // import Cookies from 'js-cookie';
 
@@ -64,39 +63,28 @@ import { EventsResponse } from '@eventix/shared';
 //   const response = await apiService.get('/health');
 //   return response.data;
 // };
-import axios, { AxiosInstance } from 'axios';
-=======
 import axios from 'axios';
->>>>>>> team2
 import Cookies from 'js-cookie';
 const BASE_URL = 'http://localhost:3001/api/';
 // Create a pre-configured Axios instance for API communication
-<<<<<<< HEAD
-export const apiService: AxiosInstance = axios.create({
-=======
 export const apiService  = axios.create({
->>>>>>> team2
   baseURL: BASE_URL,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
   },
-<<<<<<< HEAD
-
-=======
->>>>>>> team2
 });
 // בקשת טוקן מה־cookie והוספה לכותרת
-apiService.interceptors.request.use(
-  (config:any) => {
-    const token = Cookies.get('token');
-    if (token) {
-      config.headers['Authorization'] = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error:any) => Promise.reject(error)
-);
+// apiService.interceptors.request.use(
+//   (config:any) => {
+//     const token = Cookies.get('token');
+//     if (token) {
+//       config.headers['Authorization'] = `Bearer ${token}`;
+//     }
+//     return config;
+//   },
+//   (error:any) => Promise.reject(error)
+// );
 // טיפול בתשובות שגיאה
 // Handle global response errors
 apiService.interceptors.response.use(
@@ -139,7 +127,6 @@ export const CheckHealth = async () => {
   const response = await apiService.get('/health');
   return response.data;
 };
-<<<<<<< HEAD
 
 // ✅ NEW: Fetch all dietary restriction names from the server
 export type DietaryOption = {
@@ -148,10 +135,8 @@ export type DietaryOption = {
 };
 
 export const fetchDietaryRestrictions = async (): Promise<DietaryOption[]> => {
-=======
 // :white_check_mark: NEW: Fetch all dietary restriction names from the server
-export const fetchDietaryRestrictions = async (): Promise<string[]> => {
->>>>>>> team2
+// export const fetchDietaryRestrictions = async (): Promise<string[]> => {
   try {
     const response = await apiService.get<DietaryOption[]>('/dietary-restrictions');
     return response.data;
@@ -159,10 +144,7 @@ export const fetchDietaryRestrictions = async (): Promise<string[]> => {
     console.error('Failed to fetch dietary restrictions:', error);
     throw new Error('Could not fetch dietary restrictions');
   }
-<<<<<<< HEAD
 };
 
 
-=======
-};
->>>>>>> team2
+

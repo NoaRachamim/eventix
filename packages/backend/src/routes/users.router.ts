@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { usersController } from '../controllers/users.controller';
+import { usersController } from '../controllers/users.controllers';
 import { authMiddleware } from '../middlewares/authMiddleware';
 import { upload } from '../middlewares/upload.middleware';
 import { clearAuthCookies } from '../services/users.service';

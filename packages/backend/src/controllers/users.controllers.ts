@@ -14,8 +14,9 @@ import { OAuth2Client } from 'google-auth-library';
 import { UserResponse, UsersResponse } from '@eventix/shared/src';
 import { getAllUsers, getUserById, linkGoogleAccount, getUserDietaryRestrictions } from '../services/users.service';
 import { get } from 'http';
-
-
+import {UserEventService} from '../services/event_user.service';
+import { isStrongPassword ,sendPasswordChangeEmail,updateUserPasswordHashById} from '../services/users.service';
+const userEventService=new UserEventService
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 if (!CLIENT_ID) {
     console.error('❌ GOOGLE_CLIENT_ID is not defined in environment variables');
@@ -106,90 +107,90 @@ export const usersController = {
         }
     },
 
-    updateUser: async (req: Request, res: Response) => {
-        log("Updating user with ID:", req.params.id);
-        console.log("Request body:", req.body);
-        // בדוק אם יש שגיאות אימות
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            return res.status(400).json({ errors: errors.array() });
-        }
+    // updateUser: async (req: Request, res: Response) => {
+    //     log("Updating user with ID:", req.params.id);
+    //     console.log("Request body:", req.body);
+    //     // בדוק אם יש שגיאות אימות
+    //     const errors = validationResult(req);
+    //     if (!errors.isEmpty()) {
+    //         return res.status(400).json({ errors: errors.array() });
+    //     }
 
-        const userId: string = req.params.id;
-        const { name, email, language, dietary_restrictions_ids }: { name: string; email: string; language: string; dietary_restrictions_ids: string[] } = req.body;
+    //     const userId: string = req.params.id;
+    //     const { name, email, language, dietary_restrictions_ids }: { name: string; email: string; language: string; dietary_restrictions_ids: string[] } = req.body;
 
-        // קבל את הפרטים של המשתמש מהמאגר
-        const { data, error } = await
-            supabase.from('users')
-                .select('*')
-                .eq('id', userId)
-                .single();
-        console.log("error select:", error);
+    //     // קבל את הפרטים של המשתמש מהמאגר
+    //     const { data, error } = await
+    //         supabase.from('users')
+    //             .select('*')
+    //             .eq('id', userId)
+    //             .single();
+    //     console.log("error select:", error);
 
-        if (error) {
-            console.log("Error fetching user:", error);
-            return res.status(404).json({ message: 'User not found in the database' });
-        }
+    //     if (error) {
+    //         console.log("Error fetching user:", error);
+    //         return res.status(404).json({ message: 'User not found in the database' });
+    //     }
 
-        // עדכון פרטי המשתמש
-        const updatedUser = { id: userId, name, email, language, updated_at: new Date() };
+    //     // עדכון פרטי המשתמש
+    //     const updatedUser = { id: userId, name, email, language, updated_at: new Date() };
 
-        // עדכון הנתונים בטבלה ב-Supabase
-        const { error: updateError } = await supabase
-            .from('users')
-            .update(updatedUser)
-            .eq('id', userId);
+    //     // עדכון הנתונים בטבלה ב-Supabase
+    //     const { error: updateError } = await supabase
+    //         .from('users')
+    //         .update(updatedUser)
+    //         .eq('id', userId);
 
-        if (updateError) {
-            console.log("Error updating user:", updateError);
-            return res.status(500).json({ message: 'Error updating user in the database' });
-        }
+    //     if (updateError) {
+    //         console.log("Error updating user:", updateError);
+    //         return res.status(500).json({ message: 'Error updating user in the database' });
+    //     }
 
-        // עדכון טבלת user_dietary_restriction
-        const { data: currentRestrictions, error: fetchError } = await supabase
-            .from('user_dietary_restriction')
-            .select('*')
-            .eq('user_id', userId);
+    //     // עדכון טבלת user_dietary_restriction
+    //     const { data: currentRestrictions, error: fetchError } = await supabase
+    //         .from('user_dietary_restriction')
+    //         .select('*')
+    //         .eq('user_id', userId);
 
-        if (fetchError) {
-            console.log("Error fetching dietary restrictions:", fetchError);
-            return res.status(500).json({ message: 'Error fetching dietary restrictions' });
-        }
+    //     if (fetchError) {
+    //         console.log("Error fetching dietary restrictions:", fetchError);
+    //         return res.status(500).json({ message: 'Error fetching dietary restrictions' });
+    //     }
 
-        // הפוך את ה-IDs הנוכחיים למערך
-        const currentIds: string[] = currentRestrictions.map(restriction => restriction.dietary_restrictionId.toString());
+    //     // הפוך את ה-IDs הנוכחיים למערך
+    //     const currentIds: string[] = currentRestrictions.map(restriction => restriction.dietary_restrictionId.toString());
 
-        // חישוב אילו הזנות נוספו ונמחקו
-        const idsToAdd = dietary_restrictions_ids.filter((id: string) => !currentIds.includes(id));
-        const idsToRemove = currentIds.filter((id: string) => !dietary_restrictions_ids.includes(id));
+    //     // חישוב אילו הזנות נוספו ונמחקו
+    //     const idsToAdd = dietary_restrictions_ids.filter((id: string) => !currentIds.includes(id));
+    //     const idsToRemove = currentIds.filter((id: string) => !dietary_restrictions_ids.includes(id));
 
-        // הוספת הגבלות חדשות
-        if (idsToAdd.length > 0) {
-            const insertPromises = idsToAdd.map((id: string) =>
-                supabase
-                    .from('user_dietary_restriction')
-                    .insert([{ user_id: userId, dietary_restrictionId: id }])
-            );
+    //     // הוספת הגבלות חדשות
+    //     if (idsToAdd.length > 0) {
+    //         const insertPromises = idsToAdd.map((id: string) =>
+    //             supabase
+    //                 .from('user_dietary_restriction')
+    //                 .insert([{ user_id: userId, dietary_restrictionId: id }])
+    //         );
 
-            await Promise.all(insertPromises);
-        }
+    //         await Promise.all(insertPromises);
+    //     }
 
-        // מחיקת הגבלות שאינן נדרשות
-        if (idsToRemove.length > 0) {
-            const deletePromises = idsToRemove.map((id: string) =>
-                supabase
-                    .from('user_dietary_restriction')
-                    .delete()
-                    .eq('user_id', userId)
-                    .eq('dietary_restrictionId', id)
-            );
+    //     // מחיקת הגבלות שאינן נדרשות
+    //     if (idsToRemove.length > 0) {
+    //         const deletePromises = idsToRemove.map((id: string) =>
+    //             supabase
+    //                 .from('user_dietary_restriction')
+    //                 .delete()
+    //                 .eq('user_id', userId)
+    //                 .eq('dietary_restrictionId', id)
+    //         );
 
-            await Promise.all(deletePromises);
-        }
+    //         await Promise.all(deletePromises);
+    //     }
 
-        res.status(200).json({ success: true, message: 'User updated successfully', user: updatedUser });
-        console.log(`User with ID ${userId} updated successfully:`, updatedUser);
-    },
+    //     res.status(200).json({ success: true, message: 'User updated successfully', user: updatedUser });
+    //     console.log(`User with ID ${userId} updated successfully:`, updatedUser);
+    // },
     linkGoogleAccount: async (req: Request & { user?: JwtPayload }, res: Response) => {
         console.log('[POST /users/linkGoogle] 🔗 Incoming request to link Google account');
         console.log('🔑 Request body:', req.body);
@@ -332,7 +333,150 @@ export const usersController = {
             console.error('[removeImage] ❌ Error:', err.message || err);
             return res.status(500).json({ success: false, message: 'Failed to remove image' });
         }
-    }
+    },
+    deleteAccount: async (req: Request, res: Response) => {
+        const userId = req.params.id;
+        try {
+            // בדיקה אם למשתמש יש אירועים משויכים
+            const userEvents = await userEventService.getUserEventByUserId(userId);
+            if (userEvents && userEvents.length > 0) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'A user associated with events cannot be deleted. Remove them from the events before deleting.'
+                });
+            }
+            // ...המשך הקוד הקיים שלך...
+            const { data, error } = await supabase
+                .from('users')
+                .delete()
+                .match({ id: userId });
+            if (error) {
+                console.log("Error deleting user:", error);
+                return res.status(500).json({ message: 'Error deleting user from database' });
+            }
+            res.status(200).json({ success: true, message: 'Account deleted successfully' });
+        } catch (error) {
+            console.error('Error occurred:', error);
+            res.status(500).json({ message: 'Something went wrong' });
+        }
+    },
+    changePassword: async (req: Request & {
+        user?: {
+            userId: string; name?: string;
+            email?: string; role?: UserRole
+        }
+    }, res: Response) => {
+        const { oldPassword, newPassword } = req.body;
+        const userId = req.user?.userId;
+        console.log('Change password request:', req.body);
+        try {
+            // בדוק אם userId קיים
+            if (!userId) {
+                console.warn('Change password request without userId', { userId });
+                return res.status(401).json({ success: false, error: 'User ID is required' });
+            }
+            // קבל את המשתמש על פי ה-userId
+            const user = await getUserById(userId);
+            if (!user || !user.passwordHash) {
+                return res.status(401).json({ success: false, error: 'User not found' });
+            }
+            console.log('Current password:', oldPassword);
+            console.log('Stored password hash:', user.passwordHash);
+            const isMatch = await bcrypt.compare(oldPassword, user.passwordHash);
+            if (!isMatch) {
+                return res.status(401).json({ success: false, error: 'Current password is incorrect' });
+            }
+            if (!isStrongPassword(newPassword)) {
+                return res.status(400).json({
+                    success: false, error: 'Password too weak. Must be at least 8 chars\n' +
+                        'include uppercase, lowercase, number and special char.'
+                });
+            }
+            const newHash = await bcrypt.hash(newPassword, 10);
+            console.log('New password hash:', newHash);
+            const updated = await updateUserPasswordHashById(userId, newHash);
+            console.log('Password update result:', { updated });
+            if (!updated) {
+                return res.status(500).json({ success: false, error: 'Failed to update password' });
+            }
+            //כאן צריך לשלוח מייל למשתמש שהסיסמא שלו שונתה - עדיין לא עובד
+            // שליחת מייל אישור
+            await sendPasswordChangeEmail(user.email);
+            res.json({ success: true });
+        } catch (error) {
+            console.error('Error during password change:', error);
+            res.status(500).json({ success: false, error: 'Server error' });
+        }
+    },
+    updateUser: async (req: Request, res: Response) => {
+        log("Updating user with ID:", req.params.id);
+        console.log("Request body:", req.body);
+        // בדוק אם יש שגיאות אימות
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            return res.status(400).json({ errors: errors.array() });
+        }
+        const userId: string = req.params.id;
+        const { name, email, language, dietary_restrictions_ids }: { name: string; email: string; language: string; dietary_restrictions_ids: string[] } = req.body;
+        // קבל את הפרטים של המשתמש מהמאגר
+        const { data, error } = await
+            supabase.from('users')
+                .select('*')
+                .eq('id', userId)
+                .single();
+        console.log("error select:", error);
+        if (error) {
+            console.log("Error fetching user:", error);
+            return res.status(404).json({ message: 'User not found in the database' });
+        }
+        // עדכון פרטי המשתמש
+        const updatedUser = { id: userId, name, email, language, updated_at: new Date() };
+        // עדכון הנתונים בטבלה ב-Supabase
+        const { error: updateError } = await supabase
+            .from('users')
+            .update(updatedUser)
+            .eq('id', userId);
+        if (updateError) {
+            console.log("Error updating user:", updateError);
+            return res.status(500).json({ message: 'Error updating user in the database' });
+        }
+        // עדכון טבלת user_dietary_restriction
+        const { data: currentRestrictions, error: fetchError } = await supabase
+            .from('user_dietary_restriction')
+            .select('*')
+            .eq('user_id', userId);
+        if (fetchError) {
+            console.log("Error fetching dietary restrictions:", fetchError);
+            return res.status(500).json({ message: 'Error fetching dietary restrictions' });
+        }
+        // הפוך את ה-IDs הנוכחיים למערך
+        const currentIds: string[] = currentRestrictions.map(restriction => restriction.dietary_restrictionId.toString());
+        // חישוב אילו הזנות נוספו ונמחקו
+        const idsToAdd = dietary_restrictions_ids.filter((id: string) => !currentIds.includes(id));
+        const idsToRemove = currentIds.filter((id: string) => !dietary_restrictions_ids.includes(id));
+        // הוספת הגבלות חדשות
+        if (idsToAdd.length > 0) {
+            const insertPromises = idsToAdd.map((id: string) =>
+                supabase
+                    .from('user_dietary_restriction')
+                    .insert([{ user_id: userId, dietary_restrictionId: id }])
+            );
+            await Promise.all(insertPromises);
+        }
+        // מחיקת הגבלות שאינן נדרשות
+        if (idsToRemove.length > 0) {
+            const deletePromises = idsToRemove.map((id: string) =>
+                supabase
+                    .from('user_dietary_restriction')
+                    .delete()
+                    .eq('user_id', userId)
+                    .eq('dietary_restrictionId', id)
+            );
+            await Promise.all(deletePromises);
+        }
+        res.status(200).json({ success: true, message: 'User updated successfully', user: updatedUser });
+        console.log(`User with ID ${userId} updated successfully:`, updatedUser);
+    },
 };
 
 

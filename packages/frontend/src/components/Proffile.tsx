@@ -12,20 +12,17 @@ import "react-toastify/dist/ReactToastify.css";
 import Swal from 'sweetalert2';
 import { fetchDietaryRestrictions } from "../services/apiServices";
 import { set } from "react-hook-form";
-import { updateUser } from "../services/usersService";
 import { getUserDietaryRestrictions } from "../services/usersService";
 import { removeProfileImage } from "../services/usersService";
 import { FaUserCircle } from 'react-icons/fa';
 import NotificationPreferencesComponent from "./NotificationPreferences";
-
-const GoogleIcon = FcGoogle as unknown as React.FC;
 import { useAuth } from '../context/AuothContext';
 import { deleteAccount, fetchAuthenticatedUser, sendAccountDeletedEmail, unlinkGoogleAccount, updateUser } from "../services/usersService"; // הוסיפי ייבוא
 import DietaryRestrictionsList from "./DietaryRestrictionsList";
 import LinkGoogleAccount from "./LinkGoogleAccount";
 import ChangePassword from "./Password";
 
-
+const GoogleIcon = FcGoogle as unknown as React.FC;
 const LockIcon = FaLock as unknown as React.FC;
 const TrashIcon = FaTrash as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const LogoutIcon = FiLogOut as unknown as React.FC;
@@ -55,22 +52,17 @@ function EditableField({
   const [tempValue, setTempValue] = useState(value);
 
   useEffect(() => {
-    setTempValue(value); // אם הערך החיצוני משתנה – נעדכן גם כאן
+    setTempValue(value); // כשמגיע ערך חדש מהפרופס – נעדכן
   }, [value]);
 
-  const handleCancel = () => {
-    setTempValue(value); // מחזיר למה שהיה
-    onValidate(value);   // מנקה שגיאה אם הייתה
-    setIsEditing(false);
-  };
-
   const handleInputChange = (val: string) => {
-    setTempValue(val);     // שינוי מקומי בלבד
-    onValidate(val);       // מבצעת ולידציה חיה
+    setTempValue(val); // ערך זמני
+    onValidate(val);   // ולידציה חיה
   };
 
-  const handleSave = () => {
-    onChange(tempValue);   // עכשיו מעדכן את ההורה
+  const handleBlur = () => {
+    onValidate(tempValue);
+    onChange(tempValue); // שומר את הערך גם אם לא לחצו ✓
     setIsEditing(false);
   };
 
@@ -110,6 +102,7 @@ function EditableField({
               <textarea
                 value={tempValue}
                 onChange={(e) => handleInputChange(e.target.value)}
+                onBlur={handleBlur}
                 rows={3}
                 className="w-full p-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500"
               />
@@ -117,6 +110,7 @@ function EditableField({
               <select
                 value={tempValue}
                 onChange={(e) => handleInputChange(e.target.value)}
+                onBlur={handleBlur}
                 className="w-full p-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500"
               >
                 {options.map((option) => (
@@ -130,28 +124,19 @@ function EditableField({
                 type="text"
                 value={tempValue}
                 onChange={(e) => handleInputChange(e.target.value)}
+                onBlur={handleBlur}
                 className="w-full p-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500"
               />
             )}
 
             {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
-
-            <div className="flex justify-end gap-2">
-              <div className="flex justify-end">
-                <button
-                  onClick={handleCancel}
-                  className="flex items-center gap-2 bg-gray-300 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-400 transition"
-                >
-                  <X size={16} />
-                </button>
-              </div>
-            </div>
           </motion.div>
         )}
       </AnimatePresence>
     </div>
   );
 }
+
 
 function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onImageChange?: (img: string) => void; }) {
   const navigate = useNavigate();
@@ -333,6 +318,8 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
 
   };
   const handleSaveAll = async () => {
+    console.log("Saving user data:", name, email, language, dietaryRestrictions);
+    
     if (!validateName(name)) {
       setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
       return;
@@ -341,13 +328,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
       setEmailError("אימייל לא תקין");
       return;
     }
-    let temp = language;
-    if (language == "עברית") {
-      temp = "he"
-    }
-    if (language == "English") {
-      temp = "en"
-    }
+  
     if (validateName(name) && validateEmail(email)) {
       try {
         const dietaryRestrictionsIds = dietaryRestrictions.map((restriction) => restriction.toString());
@@ -468,39 +449,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
           />
         )}
 
-        {
-          password && password?.trim() !== "" && (
-            <button
-              className="w-full sm:w-auto flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto"
-              onClick={() => navigate("/change-password")}
-            >
-              <LockIcon />
-              Change Password
-            </button>
-          )
-        }
-
-
-        <div>
-          {
-            googleId === null ? (
-              <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID!}>
-                <div className="bg-white p-4 rounded-xl flex justify-center ">
-                  <LinkGoogleAccount onLinked={(googleId: string) => setGoogleId(googleId)} />
-                </div>
-              </GoogleOAuthProvider>
-            ) : password && password?.trim() !== "" ? (
-              <button onClick={handleUnlinkGoogle}>
-                ❌ נתק חשבון גוגל
-              </button>
-            ) : null
-          }
-        </div>
-
-
-
-
-
+    
         {/* שינוי סיסמה */}
         {password && password.trim() !== "" ? (
           <button
@@ -511,22 +460,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
             שינוי סיסמה
           </button>
         ) : (
-          // <div className="w-full flex flex-col items-center">
-          //   <button
-          //     className="w-full sm:w-auto flex items-center justify-center gap-2 bg-gray-400 text-white px-6 py-3 rounded-xl font-semibold mx-auto cursor-not-allowed"
-          //     disabled
-          //     type="button"
-          //     tabIndex={-1}
-          //     style={{ opacity: 0.7 }}
-          //   >
-          //     <LockIcon />
-          //     שינוי סיסמה
-          //   </button>
-          //   <p className="text-gray-500 text-center mt-2">
-          //     נרשמת באמצעות Google ולכן אין לך אפשרות לשנות סיסמה.<br />
-          //     אם תרצה להגדיר סיסמה, עבור ל-<b>שכחתי סיסמה</b> במסך ההתחברות.
-          //   </p>
-          // </div>
+         
           <></>
         )}
         {showChangePassword && (
@@ -537,7 +471,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         <div>
           {googleId === null ? (
             <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID!}>
-              <div className="App">
+              <div className="bg-white p-4 rounded-xl flex justify-center ">
                 <LinkGoogleAccount onLinked={(googleId: string) => setGoogleId(googleId)} />
               </div>
             </GoogleOAuthProvider>
