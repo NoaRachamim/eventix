@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@eventix/shared": "^1.0.0",
+    "@hebcal/core": "^5.10.0",
     "@supabase/supabase-js": "^2.49.8",
     "axios": "^1.10.0",
     "bcryptjs": "^3.0.2",
@@ -29,7 +30,11 @@
     "@types/cors": "^2.8.13",
     "@types/express": "^4.17.17",
     "@types/express-validator": "^2.20.33",
+<<<<<<< HEAD
     "@types/multer": "^2.0.0",
+=======
+    "@types/gematriya": "^2.0.5",
+>>>>>>> 425ac6fe4d80e7a25c3eba1923c95bacff4ce2cf
     "@types/node": "^20.4.5",
     "google-auth-library": "^10.1.0",
     "jsonwebtoken": "^9.0.2",

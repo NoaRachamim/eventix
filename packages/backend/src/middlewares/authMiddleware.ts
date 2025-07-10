@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 //Defines what the information contained within the token looks like
-interface JwtPayload {
+export interface JwtPayload {
     userId: string;
     email?: string;
     role?: string; // Optional, can be used for role-based access control

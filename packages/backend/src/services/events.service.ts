@@ -257,7 +257,6 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
 }> {
   const JWT_SECRET = '9RlT$gJ2Wq3q!2pL5o7@vxLzD0eA6FR9v';
   let decodedToken: any;
-
   // שלב 1: פענוח הטוקן
   try {
     decodedToken = jwt.verify(token, JWT_SECRET);
@@ -268,13 +267,10 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
     }
     return { status: 401, body: { success: false, error: 'Invalid or malformed token' } };
   }
-
   const { eventId, accessLevel } = decodedToken;
-
   if (accessLevel === 'view_only') {
     return { status: 403, body: { success: false, error: 'View-only access' } };
   }
-
   // שלב 2: בדיקה אם המשתמש כבר הצטרף
   const { data: existing } = await supabase
     .from('user_events')
@@ -282,36 +278,28 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
     .eq('user_id', userId)
     .eq('event_id', eventId)
     .maybeSingle();
-
   if (existing) {
     return { status: 409, body: { success: false, error: 'User already joined this event' } };
   }
-
   // שלב 3: בדיקת מקסימום משתתפים לאירוע
   const { data: event, error: eventError } = await supabase
     .from('events')
     .select('expected_count')
     .eq('id', eventId)
     .maybeSingle();
-
   if (eventError || !event) {
     return { status: 404, body: { success: false, error: 'Event not found' } };
   }
-
   const maxParticipants = event.expected_count;
-
   // שלב 4: ספירת המשתמשים שכבר רשומים לאירוע
   const { count: currentCount, error: countError } = await supabase
     .from('user_events')
     .select('*', { count: 'exact', head: true })
     .eq('event_id', eventId);
-
   if (countError) {
     return { status: 500, body: { success: false, error: 'Failed to count participants' } };
   }
-
   const newCount = (currentCount || 0) + 1;
-
   // שלב 5: בדיקה אם יש מקום
   if (newCount <= maxParticipants) {
     // הכנסת המשתמש
@@ -326,11 +314,13 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
       .select()
       .single();
     console.log(insertError);
+<<<<<<< HEAD
 
+=======
+>>>>>>> 425ac6fe4d80e7a25c3eba1923c95bacff4ce2cf
     if (insertError) {
       return { status: 500, body: { success: false, error: 'Failed to join event' } };
     }
-
     return { status: 201, body: { success: true, data: inserted } };
   } else {
     // אין מקום – הוספה לרשימת המתנה
@@ -343,13 +333,95 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
       }])
       .select()
       .single();
-
     if (waitError) {
       return { status: 500, body: { success: false, error: 'Failed to join waiting list' } };
     }
-
     return { status: 202, body: { success: true, message: 'Added to waiting list', data: waitRow } };
   }
+}
+export async function getEventPreviewHtml(id: string): Promise<string> {
+  const { data: event, error } = await supabase
+    .from('events')
+    .select('id, title, description, thumbnail,linkevent')
+    .eq('id', id)
+    .single();
+
+  if (error || !event) {
+    throw new Error('אירוע לא נמצא');
+  }
+
+
+  const templatePath = path.join(__dirname, '../../event-template.html');
+
+  if (!fs.existsSync(templatePath)) {
+    throw new Error('קובץ התבנית לא נמצא: ' + templatePath);
+  }
+
+  const htmlTemplate = fs.readFileSync(templatePath, 'utf-8');
+
+  return htmlTemplate
+    .replace(/{{TITLE}}/g, event.title)
+    .replace(/{{DESCRIPTION}}/g, event.description)
+    .replace(/{{IMAGE}}/g, event.thumbnail)
+    .replace(/{{URL}}/g, event.linkevent)
+    .replace(/{{ID}}/g, event.id);
+}
+
+
+
+const JWT_SECRET = process.env.JWT_SECRET!;
+
+export async function createEventShareLink(
+  eventId: string,
+  createdBy: string,
+  accessLevel: string
+): Promise<string> {
+  // שלב 1: שולף את תאריך האירוע ממסד הנתונים
+  const { data: event, error: eventError } = await supabase
+    .from('events')
+    .select('datetime')
+    .eq('id', eventId)
+    .single();
+
+  if (eventError || !event) {
+    throw new Error('Failed to fetch event datetime');
+  }
+
+  const expiresAt = new Date(event.datetime);
+
+  // ש  מייצר טוקן JWT עם פקיעת תוקף
+  const token = jwt.sign(
+    {
+      eventId,
+      createdBy,
+      accessLevel,
+    },
+    JWT_SECRET,
+    { expiresIn: Math.floor((expiresAt.getTime() - Date.now()) / 1000) } // שניות
+  );
+
+  //  שומר במסד הנתונים
+  const { error: insertError } = await supabase
+    .from('share_link')
+    .insert([
+      {
+        event_id: eventId,
+        token: token,
+        expiration_date: expiresAt.toISOString(),
+        access_level: accessLevel,
+        usage_count: 0,
+        created_by: createdBy,
+      },
+    ]);
+
+  if (insertError) {
+    console.error('Insert error full details:', insertError);
+    throw new Error(`Failed to save share link: ${insertError.message || JSON.stringify(insertError)}`);
+  }
+
+  const link = `https://eventix.app/join?token=${token}`;
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(link)}`;
+  return whatsappUrl;
 }
 
 
