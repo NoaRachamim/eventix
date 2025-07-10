@@ -17,7 +17,6 @@ export const shabbatController = {
             if (!userId) {
                 return res.status(401).json({ message: 'Unauthorized: User ID not found.' });
             }
-
            
             // הגדרת ברירות מחדל למקרה שהפרמטרים לא נשלחו או לא תקינים
             let limit = 4; 

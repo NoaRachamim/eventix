@@ -65,7 +65,6 @@ export const shabbatService = {
             }
             const allUserLocations = locationsData || [];
 
-
             if (allUserLocations.length === 0) {
                 return selectedShabbats.map(shabbat => ({
                     dateEnglish: shabbat.dateEnglish,
