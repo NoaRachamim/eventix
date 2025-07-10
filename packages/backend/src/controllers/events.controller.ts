@@ -55,19 +55,23 @@ uploadImage:upload.single('images'),
   },
 
   getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
-    debugger
+    
     try {
       //ברגד שיהיה middleWare מסודר
       const userId = req.user?.userId;
       const eventId = req.params.id
+      // const userFlag=req.params?.flag? req.params.flag : false
+      const checkAuth = req.query.checkAuth !== 'false';
 
       //שולחים לפעולה של חיפש אירוע של משתמש
       const userEvent = await userEventService.getUserEventByUserId(userId);
 
       console.log(userEvent)
       //מוודא שלמשתמש יש גישה לראות את פרטי האירוע
+      if(checkAuth){
       if (userEvent.find(x => x.eventId == eventId && x.userId == userId) == null)
         return res.status(404).json({ success: false, error: 'you dont have access to see this event' });
+    }
       //שולחת לפעולה של הדתה לקבל את פרטי האירוע
       const event = await getEventById(req.params.id);
       if (!event) {

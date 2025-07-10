@@ -40,13 +40,15 @@ const eventService = {
     };
   },
 
-  getEventById: async (eventId: string): Promise<Event> => {
-    const response = await getRequest<EventResponse>(`/events/${eventId}`);
-    if (response.success && response.data) {
-      return response.data;
-    }
-    throw new Error(response.error || 'Failed to fetch event');
-  },
+  getEventById: async (eventId: string, checkAuth: boolean = true): Promise<Event> => {
+  const url = `/events/${eventId}?checkAuth=${checkAuth}`;
+  const response = await getRequest<EventResponse>(url);
+
+  if (response.success && response.data) {
+    return response.data;
+  }
+  throw new Error(response.error || 'Failed to fetch event');
+},
 
   // Update event function
   updateEvent: async (id: string, updatedData: Partial<Event>): Promise<Event> => {

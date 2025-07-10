@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Event, EventDetailsView } from '@eventix/shared';
+import { Event} from '@eventix/shared';
 import EventCard from './EventCard';
 import EditEvent from './EditEvent';
-import eventsService, { fetchEventByToken } from '../services/eventsService';
+import eventsService from '../services/eventsService';
 import { useTranslation } from 'react-i18next';
 import { fetchAuthenticatedUser } from '../services/usersService';
 import ShowMenu from './ShowMenu';
@@ -12,7 +12,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import { Square2StackIcon } from '@heroicons/react/24/outline';
 
 const EventDetails = () => {
-  const { id , token} = useParams();
+  const { id } = useParams();
   const navigate = useNavigate();
   const { t }: { t: (key: string) => string } = useTranslation();
 
@@ -36,48 +36,23 @@ const EventDetails = () => {
     loadUser();
   }, []);
 
-  // useEffect(() => {
-  //   if (!id) return;
-  //   const loadEventDetails = async () => {
-  //     try {
-  //       setLoading(true);
-  //       setError(null);
-  //       const data = await eventsService.getEventById(id);
-  //       setSelectedEvent(data);
-  //     } catch (err) {
-  //       setError(err instanceof Error ? err.message : 'Error loading event data');
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   };
-  //   loadEventDetails(); 
-  // }, [id]);
-
-    useEffect(() => {
-    const loadEvent = async () => {
+  useEffect(() => {
+    if (!id) return;
+    const loadEventDetails = async () => {
       try {
         setLoading(true);
         setError(null);
-
-        if (token) {
-          const res = await fetchEventByToken(token);
-          console.log(res.event);
-          setSelectedEvent(res.event);
-        } else if (id) {
-          const event = await eventsService.getEventById(id);
-          setSelectedEvent(event);
-        } else {
-          setError('Missing event identifier');
-        }
+        const data = await eventsService.getEventById(id);
+        setSelectedEvent(data);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Error loading event data');
       } finally {
         setLoading(false);
       }
     };
+    loadEventDetails(); 
+  }, [id]);
 
-    loadEvent();
-  }, [id, token]);
 
   const isOrganizer = selectedEvent?.createdBy === currentUserId;
   console.log('createdBy:', selectedEvent?.createdBy, 'currentUserId:', currentUserId);
@@ -147,9 +122,9 @@ const EventDetails = () => {
       toast.error(t('EventDetails.duplicate error'), { position: 'top-center', autoClose: 2500 });
     }
   };
-  // const location = useLocation();
-  const BASE_URL = 'http://localhost:3000/share';
-  const fullUrl = `${BASE_URL}/${token}`;
+ 
+   const location = useLocation();
+  const fullUrl = window.location.origin + location.pathname + location.search;
   const [copied, setCopied] = useState(false);
   const handleShare = async () => {
 
