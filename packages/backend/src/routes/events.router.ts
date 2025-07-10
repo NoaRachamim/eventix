@@ -20,7 +20,7 @@ router.post(
   eventsController.createEvent // כדי לשמור את האירוע במסד
 );
 // עדכון אירוע (רק למשתמש מחובר)
-router.put('/:id', authMiddleware, eventsController.updateEvent);
+router.put('/:id',authMiddleware, eventsController.updateEvent);
 // מחיקת אירוע (רק למשתמש מחובר)
 router.delete('/:id', authMiddleware, eventsController.deleteEvent);
 
