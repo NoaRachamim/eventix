@@ -14,7 +14,7 @@ import { fetchAuthenticatedUser } from '../services/usersService';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Swal from 'sweetalert2';
-import FormTailwind from './Form'; // ייבוא הטופס
+import Form from './Form'; // ייבוא הטופס
 
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
@@ -262,7 +262,7 @@ function EventsList() {
               cursor: 'pointer',
               transition: 'background-color 0.3s, transform 0.2s',
             }}
-            onClick={openForm} // פתיחת הטופס במקום alert
+            onClick={openForm}
             onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#218838'}
             onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#28a745'}
             onMouseDown={(e) => e.currentTarget.style.transform = 'scale(0.98)'}
@@ -274,7 +274,7 @@ function EventsList() {
         
         {/* טופס יצירת אירוע */}
         {isFormOpen && (
-          <FormTailwind 
+          <Form 
             onClose={closeForm} 
             onSuccess={handleFormSuccess} 
           />
@@ -333,7 +333,7 @@ function EventsList() {
             ) : (
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f2f2f2' }}>
+                  ל‚’<tr style={{ backgroundColor: '#f2f2f2' }}>
                     <th></th> {/* עמודה למחיקה */}
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.title')}</th>
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.datetime')}</th>

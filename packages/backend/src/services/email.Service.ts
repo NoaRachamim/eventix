@@ -33,6 +33,8 @@ export async function sendMail(
   text: string           // גוף המייל (טקסט פשוט)
 ): Promise<SendMailResult> {
   try {
+    console.log("user: "+process.env.EMAIL_USER)
+    console.log("pass: "+process.env.EMAIL_PASS)
     // שליחת המייל בפועל דרך Nodemailer
     await transporter.sendMail({
       from: `'מנהל אירועים' <${process.env.EMAIL_USER}>`, // שם השולח + כתובת

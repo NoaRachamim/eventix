@@ -90,8 +90,8 @@ export const eventsController = {
 
     try {
       //שולפת את האירוע מהבודי
-      // createdBy req.user?.userId,
-      const event = { ...req.body, createdBy: '04fc1787-e65f-43fc-bed9-4c6902d760ba' }
+      const createdBy =req.user?.userId
+      const event = { ...req.body, createdBy }
 
       //שןלחת לפעולה שכתובה בדתה
       const newEvent = await createEvent(event)
@@ -100,8 +100,8 @@ export const eventsController = {
       if (newEvent) {
         //לקחת את הuserId cookies
         const u: Omit<UserEvent, 'id'> = {
-          // userId: req.user?.userId,
-          userId: '04fc1787-e65f-43fc-bed9-4c6902d760ba',
+          userId: req.user?.userId,
+          // userId: '04fc1787-e65f-43fc-bed9-4c6902d760ba',
           eventId: newEvent.id,
           role: 'admin',
           joinedAt: new Date()
@@ -147,76 +147,76 @@ export const eventsController = {
     }
   },
 
-  updateEvent: async (req: Request, res: Response) => {
-    try {
-      const eventId = req.params.id;
-      const {
-        title,
-        description,
-        location,
-        datetime,
-        language,
-        mealType,
-        expectedCount,
-        isLimited
-      } = req.body;
-
-      if (!title || !datetime) {
-        return res.status(400).json({
-          success: false,
-          error: 'Missing required fields: title or datetime',
-        });
-      }
-
-      const updatedData = {
-        title,
-        description,
-        location,
-        datetime,
-        language,
-        mealType,
-        expectedCount,
-        isLimited,
-        updatedAt: new Date(),
-      };
-
-      const updatedEvent = await updateEvent(eventId, updatedData);
-
-      if (!updatedEvent) {
-        return res.status(404).json({ success: false, error: 'Event not found or not updated' });
-      }
-
-      return res.status(200).json({ success: true, data: updatedEvent });
-    } catch (error: any) {
-      console.error('Update error:', error);
-      return res.status(500).json({ success: false, error: 'Failed to update event' });
-    }
-  },
-
   // updateEvent: async (req: Request, res: Response) => {
-  //   const eventId = req.params.id;
-  //   const updates = req.body;
-  //   const userId = (req as any).user.userId;
-  //   //  const userId='1ca62447-e5e3-4188-b18d-1a3373bd9100';
   //   try {
-  //     const updatedEvent = await updateEvent(eventId, updates, userId);
-  //     const response: EventResponse = { success: true, data: updatedEvent };
-  //     res.json(response);
+  //     const eventId = req.params.id;
+  //     const {
+  //       title,
+  //       description,
+  //       location,
+  //       datetime,
+  //       language,
+  //       mealType,
+  //       expectedCount,
+  //       isLimited
+  //     } = req.body;
+
+  //     if (!title || !datetime) {
+  //       return res.status(400).json({
+  //         success: false,
+  //         error: 'Missing required fields: title or datetime',
+  //       });
+  //     }
+
+  //     const updatedData = {
+  //       title,
+  //       description,
+  //       location,
+  //       datetime,
+  //       language,
+  //       mealType,
+  //       expectedCount,
+  //       isLimited,
+  //       updatedAt: new Date(),
+  //     };
+
+  //     const updatedEvent = await updateEvent(eventId, updatedData);
+
+  //     if (!updatedEvent) {
+  //       return res.status(404).json({ success: false, error: 'Event not found or not updated' });
+  //     }
+
+  //     return res.status(200).json({ success: true, data: updatedEvent });
   //   } catch (error: any) {
-  //     if (error.message === 'Event not found') {
-  //       return res.status(404).json({ success: false, error: 'Event not found' });
-  //     }
-  //     if (error.message.startsWith('Permission denied')) {
-  //       return res.status(403).json({ success: false, error: error.message });
-  //     }
-  //     res.status(500).json({ success: false, error: error.message });
+  //     console.error('Update error:', error);
+  //     return res.status(500).json({ success: false, error: 'Failed to update event' });
   //   }
   // },
 
+  updateEvent: async (req: Request, res: Response) => {
+    const eventId = req.params.id;
+    const updates = req.body;
+    // const userId = (req as any).user.userId;
+     const userId='04fc1787-e65f-43fc-bed9-4c6902d760ba';
+    try {
+      const updatedEvent = await updateEvent(eventId, updates, userId);
+      const response: EventResponse = { success: true, data: updatedEvent };
+      res.json(response);
+    } catch (error: any) {
+      if (error.message === 'Event not found') {
+        return res.status(404).json({ success: false, error: 'Event not found' });
+      }
+      if (error.message.startsWith('Permission denied')) {
+        return res.status(403).json({ success: false, error: error.message });
+      }
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
+
   deleteEvent: async (req: Request, res: Response) => {
     const eventId = req.params.id;
-    const userId = (req as any).user.userId;
-      // const userId='1ca62447-e5e3-4188-b18d-1a3373bd9100'
+  // const userId = (req as any).user.userId;
+     const userId='04cd1f19-8800-494e-914a-e5256b876fab';
     try {
       await deleteEvent(eventId, userId);
       res.status(204).send();

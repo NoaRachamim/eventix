@@ -13,10 +13,10 @@ router.get('/:eventId/attendees', eventsController.getEventAttendees);
 //   res.json({ message: `Hello ${req.params?.email}` });
 // });
 // עדכון אירוע (רק למשתמש מחובר)
-router.put('/:id', authMiddleware, eventsController.updateEvent);
+router.put('/:id',authMiddleware, eventsController.updateEvent);
 // מחיקת אירוע (רק למשתמש מחובר)
-router.delete('/:id', authMiddleware, eventsController.deleteEvent);
-router.post('/', eventsController.createEvent);
+router.delete('/:id',authMiddleware, eventsController.deleteEvent);
+router.post('/',authMiddleware, eventsController.createEvent);
 router.get('/getParticipantOfEvent/:id', eventsController.getParticipantOfEvent);
 router.put('/:id', eventsController.updateEvent);
 router.get("/dashboard", authMiddleware, (req, res) => {
