@@ -114,7 +114,7 @@ export const unlinkGoogleAccount = async (): Promise<{ success: boolean; message
 
 export const deleteAccount = async (id: string): Promise<boolean> => {
   try {
-    const response = await deleteRequest<UserResponse>(`/users/account/${id}`);
+    const response = await deleteRequest<UserResponse>(`users/account/${id}`);
     if (response.success) {
       return true;
     } else {
@@ -152,3 +152,26 @@ export const sendAccountDeletedEmail = async (
     return false;
   }
 };
+
+// export const fetchMonthlyActiveUsersByApp = async (startDate: string, endDate: string): Promise<{ [key: string]: number }> => {
+//   try {
+//     const response = await fetch(`/api/user-activity/monthly-active-users?startDate=${startDate}&endDate=${endDate}`);
+//     if (!response.ok) {
+//       throw new Error('Failed to fetch data');
+//     }
+//     return await response.json();
+//   } catch (error: any) {
+//     throw new Error(error.message || 'Unknown error');
+//   }
+// };
+// export const fetchMonthlyActiveUsersByApp = async (): Promise<any> => {
+//   try {
+//     const response = await fetch('/user_activity/monthly-active-users-by-app');
+//     if (!response.ok) {
+//       throw new Error('Failed to fetch data');
+//     }
+//     return await response.json();
+//   } catch (error: any) {
+//     throw new Error(error.message || 'An error occurred while fetching data');
+//   }
+// };

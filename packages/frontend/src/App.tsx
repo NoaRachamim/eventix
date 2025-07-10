@@ -9,6 +9,7 @@ import LanguageSwitcher from './components/LanguageSwitcher';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import MenuDisplay from './components/MenuDisplay';
+import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
 import SignupForm from './components/Signup/SignupForm';
 import i18n from './i18n/i18n';
 
@@ -32,6 +33,7 @@ function App() {
           <h1>{t('title')}</h1>
           <LanguageSwitcher />
         </header>
+        <MonthlyActiveUsersByApp></MonthlyActiveUsersByApp>
 
         <Routes>
           {/* // <Route path="/events" element={<EventsList />} />

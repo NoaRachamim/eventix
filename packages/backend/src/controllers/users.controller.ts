@@ -7,7 +7,7 @@ import { Request, Response } from 'express';
 import { OAuth2Client } from 'google-auth-library';
 import { supabase } from '../services/database.service';
 import { UserEventService } from '../services/event_user.service';
-import { getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, isStrongPassword, linkGoogleAccount, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById } from '../services/users.service';
+import { getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, isStrongPassword, linkGoogleAccount, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById, verifyGoogleToken } from '../services/users.service';
 const userEventService = new UserEventService();
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 if (!CLIENT_ID) {
@@ -47,7 +47,7 @@ getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: st
     }
     try {
       console.log('[POST /users/verifyGoogleToken] 🔄 Verifying Google token...');
-
+      await verifyGoogleToken(token, res);
       console.log('[POST /users/verifyGoogleToken] ✅ Google token verified, cookies set');
       return res.status(200).json({ success: true });
 

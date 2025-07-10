@@ -1,12 +1,11 @@
 import { Request, Response } from 'express';
-import { addUserActivity } from "../services/user_activity.service";
+import { addUserActivity, getMonthlyActiveUsersByApp } from "../services/user_activity.service";
 
 export const userActinityController = {
 
-addUserActivity: async (req: Request, res: Response) => {
-  
+  addUserActivity: async (req: Request, res: Response) => {
     try {
-        const { appName, userId } = req.body;
+      const { appName, userId } = req.body;
       // קריאה לשירות להוסיף את הנתונים
       const result = await addUserActivity(appName, userId);
       res.status(200).json({ message: 'Activity added successfully', data: result });
@@ -14,5 +13,15 @@ addUserActivity: async (req: Request, res: Response) => {
       res.status(500).json({ error: error.message });
     }
   },
-  
+
+  getMonthlyActiveUsersByApp: async (req: Request, res: Response) => {
+    try {
+      const data = await getMonthlyActiveUsersByApp();
+      res.status(200).json(data); // מחזיר את נתוני המשתמשים הפעילים לאפליקציות
+    } catch (error: any) {
+      console.error('Error fetching monthly active users by app:', error);
+      res.status(500).json({ error: error.message || 'An unknown error occurred' });
+    }
+  },
+
 };
