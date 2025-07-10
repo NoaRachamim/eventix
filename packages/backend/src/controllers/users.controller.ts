@@ -34,6 +34,7 @@ getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: st
       return res.status(500).json({ success: false, message: 'Internal server error' });
     }
   },
+
   // Verify Google ID token (POST /users/verifyGoogleToken)
   // Input: ID token sent from the Frontend
   // Output: Sets accessToken and refreshToken as cookies 
@@ -65,6 +66,7 @@ getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: st
       return res.status(500).json({ success: false, error: 'Failed to verify Google token' });
     }
   },
+
   // Retrieve user by email (GET /users/:email)
   getUserByEmail: async (req: Request, res: Response) => {
     const email = req.params.email;
@@ -82,6 +84,7 @@ getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: st
       res.status(500).json({ success: false, error: 'Internal server error' });
     }
   },
+
   login: async (req: Request, res: Response) => {
     console.log('Login request:', req.body);
     const { email, password } = req.body;
@@ -102,6 +105,7 @@ getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: st
       res.status(500).json({ success: false, error: 'Server error' });
     }
   },
+
   updateUser: async (req: Request, res: Response) => {
     log("Updating user with ID:", req.params.id);
     console.log("Request body:", req.body);
@@ -337,6 +341,7 @@ getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: st
     res.status(500).json({ message: 'Something went wrong' });
   }
 },
+
 changePassword: async (req: Request & { user?: { userId: string; name?: string;
          email?: string; role?: UserRole } }, res: Response) => {
         const { oldPassword, newPassword } = req.body;

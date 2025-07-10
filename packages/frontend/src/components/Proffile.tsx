@@ -187,7 +187,9 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         // const namesOnly = allOptions.map((opt: any) => opt.name);
         // setAllDietaryOptions(namesOnly);
         setGoogleId(userData.googleId || null);
-        setPassword(userData.passwordHash || null); // <-- רק זה!
+        setPassword(userData.passwordHash || null);
+        console.log("googleId: ", userData.googleId, "password: ", userData.passwordHash);
+        
       } catch (error) {
         toast.error("שגיאה בטעינת פרופיל");
         console.error(error);
@@ -379,22 +381,23 @@ return (
           שינוי סיסמה
         </button>
       ) : (
-        <div className="w-full flex flex-col items-center">
-          <button
-            className="w-full sm:w-auto flex items-center justify-center gap-2 bg-gray-400 text-white px-6 py-3 rounded-xl font-semibold mx-auto cursor-not-allowed"
-            disabled
-            type="button"
-            tabIndex={-1}
-            style={{ opacity: 0.7 }}
-          >
-            <LockIcon />
-            שינוי סיסמה
-          </button>
-          <p className="text-gray-500 text-center mt-2">
-            נרשמת באמצעות Google ולכן אין לך אפשרות לשנות סיסמה.<br />
-            אם תרצה להגדיר סיסמה, עבור ל-<b>שכחתי סיסמה</b> במסך ההתחברות.
-          </p>
-        </div>
+        // <div className="w-full flex flex-col items-center">
+        //   <button
+        //     className="w-full sm:w-auto flex items-center justify-center gap-2 bg-gray-400 text-white px-6 py-3 rounded-xl font-semibold mx-auto cursor-not-allowed"
+        //     disabled
+        //     type="button"
+        //     tabIndex={-1}
+        //     style={{ opacity: 0.7 }}
+        //   >
+        //     <LockIcon />
+        //     שינוי סיסמה
+        //   </button>
+        //   <p className="text-gray-500 text-center mt-2">
+        //     נרשמת באמצעות Google ולכן אין לך אפשרות לשנות סיסמה.<br />
+        //     אם תרצה להגדיר סיסמה, עבור ל-<b>שכחתי סיסמה</b> במסך ההתחברות.
+        //   </p>
+        // </div>
+        <></>
       )}
       {showChangePassword && (
         <ChangePassword onClose={() => setShowChangePassword(false)} />
