@@ -7,8 +7,8 @@ import { authMiddleware } from '../middlewares/authMiddleware'; // חשוב שה
 const router = Router();
 
 
-router.get('/', shabbatController.getAllShabbat); 
+// router.get('/', shabbatController.getAllShabbat); 
 //עבור בדיקה בפוסטמן ללק קבלת טוקן- להחליף בשורת ההערה
-// router.get('/', authMiddleware, shabbatController.getAllShabbat);
+router.get('/', authMiddleware, shabbatController.getAllShabbat);
 export default router;
 

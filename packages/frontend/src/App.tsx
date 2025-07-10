@@ -25,7 +25,6 @@ function App() {
     <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
       <Router>
         <header className="App-header">
-          <h1 style={{ fontSize: '48px', margin: 0 }}>Eventix</h1>
           <div style={{ fontSize: '14px', opacity: 0.8 }}>
             {/* סטטוס בריאות יועבר מהקומפוננטה הפנימית */}
           </div>
