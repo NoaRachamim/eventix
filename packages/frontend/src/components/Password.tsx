@@ -17,7 +17,6 @@ function ChangePasswordPrompt({ onClose }: { onClose: () => void }) {
     const [confirmPassword, setConfirmPassword] = useState('');
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
-
     // RTL/LTR
     const isRTL = i18n.language === 'he';
     const dir = isRTL ? "rtl" : "ltr";
@@ -80,7 +79,8 @@ function ChangePasswordPrompt({ onClose }: { onClose: () => void }) {
                 {success && <p className={styles.successText} style={{ textAlign: "center" }}>{success}</p>}
                 <form onSubmit={handleSubmit} className={styles.form}>
                     <div>
-                        <label htmlFor="currentPassword" className={styles.label} style={{ display: "block", textAlign: "center" }}>
+                        <label htmlFor="currentPassword" className={styles.label}
+                            style={{ display: "block", textAlign: "center" }}>
                             {t('ChangePassword.currentPassword')}
                         </label>
                         <div className={styles.inputWrapper} style={{ position: "relative" }}>
