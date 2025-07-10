@@ -164,12 +164,12 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
   status: number;
   body: object;
 }> {
-  const SECRET = '9RlT$gJ2Wq3q!2pL5o7@vxLzD0eA6FR9v';
+  const JWT_SECRET = '9RlT$gJ2Wq3q!2pL5o7@vxLzD0eA6FR9v';
   let decodedToken: any;
 
   // שלב 1: פענוח הטוקן
   try {
-    decodedToken = jwt.verify(token, SECRET);
+    decodedToken = jwt.verify(token, JWT_SECRET);
   }
   catch (error: any) {
     if (error.name === 'TokenExpiredError') {
@@ -199,7 +199,7 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
   // שלב 3: בדיקת מקסימום משתתפים לאירוע
   const { data: event, error: eventError } = await supabase
     .from('events')
-    .select('expected_count') // ודא שזה השם הנכון של העמודה
+    .select('expected_count') 
     .eq('id', eventId)
     .maybeSingle();
 

@@ -29,7 +29,7 @@ const sectionTitleStyle: React.CSSProperties = {
 
 interface TokenPayload {
   eventId: string;
-};
+}
 
 interface Participant {
   userId: string;
@@ -79,6 +79,7 @@ function MealEventView() {
       try {
         const response = await getMenuActionsByEventId(eventId);
         setMenuItems(response.assignedMenuItems || []);
+        console.log("מנות:", response.assignedMenuItems);
       } catch (err: any) {
         setError(t('MealEventView.Unknown error'));
       } finally {
@@ -101,6 +102,7 @@ function MealEventView() {
           name: p.userName,
           dietaryRestrictions: p.requirements?.map((r) => r.requirementName) || [],
         }));
+        console.log("משתתפים:", mappedParticipants);
         setParticipants(mappedParticipants);
       } catch (err: any) {
         setError(t('MealEventView.Unknown error'));
@@ -111,21 +113,43 @@ function MealEventView() {
     fetchParticipants();
   }, [eventId]);
 
-  const handleJoin = async () => {
-    setLoading(true);
-    setError(null);
-    setSuccessMessage(null);
-    try {
-      // const result = await handleJoinEvent(token);
-      // setSuccessMessage(t('MealEventView.join_success_message'));
-      navigate(`/event/${eventId}/menu`);
-    } catch {
-      // setError(t('MealEventView.Unknown error'));
-      navigate('/MenuDisplay');
-    } finally {
-      setLoading(false);
+  // const handleJoin = async () => {
+  //   setLoading(true);
+  //   setError(null);
+  //   setSuccessMessage(null);
+  //   try {
+  //     await handleJoinEvent(token);
+  //     setSuccessMessage(t('MealEventView.join_success_message'));
+  //     // navigate(`/event/{eventId}`);
+  //   } catch {
+  //     navigate('/MenuDisplay');
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+
+const handleJoin = async () => {
+  setLoading(true);
+  setError(null);
+  setSuccessMessage(null);
+  try {
+    const response = await handleJoinEvent(token);
+
+    if (response?.status === 201) {
+      setSuccessMessage('נוספת לרשימת המשתתפים!');
+    } else if (response?.status === 202) {
+      setSuccessMessage('הצטרפת לרשימת ממתינים לאירוע.');
+    } else {
+      setSuccessMessage('הצטרפות בוצעה בהצלחה!');
     }
-  };
+  } catch (err: any) {
+    setError(err.message || 'שגיאה בעת ההצטרפות');
+  } finally {
+    setLoading(false);
+  }
+};
+
+
 
   const handleDecline = () => {
     setError(null);
@@ -232,24 +256,13 @@ function MealEventView() {
 
         {participants.length > 0 ? (
           <>
-            {Array.from(
-              participants.reduce((map, participant) => {
-                const restrictions = Array.isArray(participant.dietaryRestrictions)
-                  ? participant.dietaryRestrictions
-                  : [participant.dietaryRestrictions || t('MealEventView.none')];
-                restrictions.forEach((r) => {
-                  if (!map.has(r)) map.set(r, []);
-                  map.get(r)!.push(participant.name);
-                });
-                return map;
-              }, new Map<string, string[]>())
-            ).map(([restriction, names]) => (
+            {participants.map((participant) => (
               <div
-                key={restriction}
+                key={participant.userId}
                 style={{
                   display: 'flex',
                   alignItems: 'flex-start',
-                  marginBottom: 30,
+                  marginBottom: 20,
                   gap: 20,
                   flexDirection: direction === 'rtl' ? 'row-reverse' : 'row',
                 }}>
@@ -263,7 +276,7 @@ function MealEventView() {
                     textAlign: 'center',
                     fontSize: 18,
                   }}>
-                  {restriction}
+                  {participant.name}
                 </div>
                 <div
                   style={{
@@ -272,17 +285,31 @@ function MealEventView() {
                     flexWrap: 'wrap',
                     gap: '10px',
                   }}>
-                  {names.map((name, i) => (
+                  {participant.dietaryRestrictions.length > 0 ? (
+                    (Array.isArray(participant.dietaryRestrictions)
+                      ? participant.dietaryRestrictions
+                      : [participant.dietaryRestrictions]
+                    ).map((restriction, i) => (
+                      <div
+                        key={i}
+                        style={{
+                          backgroundColor: '#e9ecef',
+                          padding: '6px 12px',
+                          borderRadius: 6,
+                        }}>
+                        {restriction}
+                      </div>
+                    ))
+                  ) : (
                     <div
-                      key={i}
                       style={{
                         backgroundColor: '#e9ecef',
                         padding: '6px 12px',
                         borderRadius: 6,
                       }}>
-                      {name}
+                      {t('MealEventView.none')}
                     </div>
-                  ))}
+                  )}
                 </div>
               </div>
             ))}

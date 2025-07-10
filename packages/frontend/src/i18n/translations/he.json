@@ -124,8 +124,8 @@
     "dish_brought_by": "מי מביא",
     "participants_list": "רשימת משתתפים",
     "participant_name": "שם משתתף",
-    "participant_diet": "מגבלת תזונה",
-    "dietary_restrictions": "מגבלות תזונה",
+    "participant_diet": "משתתפים ומגבלות תזונה",
+    "dietary_restrictions": "משתתפים ומגבלות תזונה",
     "none": "—",
     "titleMealInvitation": "עבור למסך ההצטרפות לארוחה",
     "join_meal": "הצטרף לארוחה זו",
@@ -134,6 +134,7 @@
     "join_success_message": "הצטרפת בהצלחה לאירוע",
     "joining_loading": "מצטרף...",
     "error_prefix": "שגיאה",
-    "Unknown error": "נתקל בשגיאה"
+    "Unknown error": "נתקל בשגיאה",
+    "Participants and dietary restrictions":"משתתפים ומגבלות תזונה"
   }
 }

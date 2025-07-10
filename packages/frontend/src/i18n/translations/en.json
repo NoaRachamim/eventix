@@ -146,6 +146,7 @@
     "join_success_message": "You have successfully joined the event",
     "joining_loading": "Joining...",
     "error_prefix": "Error",
-    "Unknown error": "Unknown error"
+    "Unknown error": "Unknown error",
+    "Participants and dietary restrictions":"Participants and dietary restrictions"
   }
 }
