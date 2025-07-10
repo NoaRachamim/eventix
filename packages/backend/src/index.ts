@@ -50,11 +50,8 @@ app.use("/api/dietary-restrictions", dietaryRestrictionRoutes);
 console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
 app.use('/api/share-link', shareLinkRoutes);
 app.use('/api/menu-actions',authMiddleware, menuActionsRoutes);
-<<<<<<< HEAD
 app.use('/uploads',express.static(path.join(__dirname,'uploads')))
-=======
 app.use('/api/shabbat', shabbatRoutes);
->>>>>>> 425ac6fe4d80e7a25c3eba1923c95bacff4ce2cf
 
 
 // Start server
