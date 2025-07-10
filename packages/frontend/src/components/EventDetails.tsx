@@ -42,7 +42,7 @@ const EventDetails = () => {
       try {
         setLoading(true);
         setError(null);
-        const data = await eventsService.getEventById(id);
+        const data = await eventsService.getEventById(id,false);
         setSelectedEvent(data);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Error loading event data');
