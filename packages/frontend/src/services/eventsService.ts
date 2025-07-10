@@ -24,6 +24,7 @@ interface EventResponse {
   error?: string;
 }
 
+
 export interface SharedEventResponse {
   success: boolean;
   error?: string;
@@ -98,7 +99,15 @@ const eventService = {
       throw new Error(response.error || 'Failed to delete event');
     }
   },
-
+  // Create event function
+  createEvent: async (eventData: any): Promise<Event> => {
+    const response = await postRequest<EventResponse>(`/events`, eventData);
+    if (response.success && response.data) {
+      return response.data;
+    }
+    throw new Error(response.error || 'Failed to create event');
+  },
+  
   fetchEventDetails: async (eventId: string): Promise<Event> => {
     const response = await getRequest<EventResponse>(`/events/${eventId}`);
     if (response.success && response.data) {
