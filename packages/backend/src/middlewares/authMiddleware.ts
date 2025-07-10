@@ -35,7 +35,7 @@ export const authMiddleware = async (
             const decoded = jwt.verify(accessToken, process.env.JWT_SECRET!) as JwtPayload;
             //Put the information that came from the JWT on the req object.
             req.user = decoded;
-            
+
             res.cookie('lastActivity', now.toString(), {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',
@@ -84,9 +84,9 @@ export const authMiddleware = async (
             console.log(`🔁 Access token refreshed - userId: ${decodedRefresh.userId}`);
             return next();
         }
-
         console.log("❌ No valid tokens provided - access denied");
         return res.status(401).json({ message: "Missing token" });
+
     } catch (err) {
         console.log("🚫 Token verification failed:", err);
         return res.status(403).json({ message: "Invalid or expired token" });

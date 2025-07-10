@@ -18,7 +18,7 @@ export type UserRole = 'administrator' | 'user';
 
 export interface DietaryRestriction {
   id: string;
-  name: string; // 'vegan', 'vegetarian', 'kosher', 'gluten-free', etc.
+  name: string;
   description?: string;
 }
 
@@ -109,7 +109,7 @@ export interface EventWithDetails {
   participants: UserEvent[];
   menu: MenuItem[];
   shareLink?: ShareLink;
-  UserEventRole?: UserEventRole; // Current user's role in this event
+  userRole?: UserEventRole; // Current user's role in this event
 }
 
 // Join/Share Flow Types

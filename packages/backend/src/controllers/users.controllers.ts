@@ -4,7 +4,8 @@ import { UserRole } from '@eventix/shared';
 
 export const usersController = {
     // Authenticated user info (GET /auth/user)
-    getAuthenticatedUser: async (req: Request & { user?: { userId: string,name?:string, email?: string, role?:UserRole } }, res: Response) => {
+    getAuthenticatedUser: async (req: Request & 
+        { user?: { userId: string, name?: string, email?: string, role?: UserRole } }, res: Response) => {
         if (!req.user?.userId) {
             return res.status(401).json({ success: false, message: 'Unauthorized' });
         }
@@ -32,17 +33,22 @@ export const usersController = {
         }
         try {
             console.log('[POST /users/verifyGoogleToken] 🔄 Verifying Google token...');
-            const isSuccess = await verifyGoogleToken(token, res);
-            if (!isSuccess) {
-                console.warn('[POST /users/verifyGoogleToken] ⚠️ Verification failed or user not found');
-                return res.status(404).json({ success: false, error: 'User not found or verification failed' });
-            }
-
+    
+            await verifyGoogleToken(token, res);
             console.log('[POST /users/verifyGoogleToken] ✅ Google token verified, cookies set');
             return res.status(200).json({ success: true });
-
-        } catch (error: any) {
+        }
+        catch (error: any) {
             console.error('[POST /users/verifyGoogleToken] ❌ Server error during verification:', error.message);
+
+            if (error.status === 404) {
+                return res.status(404).json({ success: false, error: 'User not found' });
+            }
+
+            if (error.status === 403) {
+                return res.status(403).json({ success: false, error: 'Google account not linked' });
+            }
+
             return res.status(500).json({ success: false, error: 'Failed to verify Google token' });
         }
     },
