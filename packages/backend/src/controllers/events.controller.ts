@@ -3,13 +3,37 @@ import { Request, Response } from 'express';
 import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
 import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 import { JwtPayload } from 'jsonwebtoken';
+import { Event } from '@eventix/shared';
+import path from 'path'
+import fs from 'fs'
+import multer from 'multer';
 import { UserEventService } from '../services/event_user.service';
 
 
 const userEventService = new UserEventService();
 
+//הגדרת תקיית יעד לשמירת התמונות
+const uploadDir=path.join(__dirname,'../uploads')
+if(!fs.existsSync(uploadDir)){
+  fs.mkdirSync(uploadDir)
+}
+
+const storage=multer.diskStorage({
+  destination:(req,file,cb)=>{
+    cb(null,uploadDir)//תקיית לשמירת התמונות
+  },
+  filename:(req,file,cb)=>{
+    const uniqueName=`${Date.now()}-${file.originalname}`
+    cb(null,uniqueName)
+  }
+})
+const upload=multer({storage})
 
 export const eventsController = {
+
+uploadImage:upload.single('images'),
+
+
   getAllEvents: async (req: Request, res: Response) => {
     try {
       // קבלת page ו-limit מה-query עם ערכים ברירת מחדל
@@ -31,10 +55,10 @@ export const eventsController = {
   },
 
   getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
+    debugger
     try {
       //ברגד שיהיה middleWare מסודר
-      // const userId = req.user?.userId;
-      const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba'
+      const userId = req.user?.userId;
       const eventId = req.params.id
 
       //שולחים לפעולה של חיפש אירוע של משתמש
@@ -58,10 +82,9 @@ export const eventsController = {
   },
 
 
-
-  //  createEvent: async (req: Request& { user?: JwtPayload }, res: Response) => {
   // פעולה להוספת אירוע
-  createEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
+   createEvent: async (req: Request& { user?: JwtPayload }, res: Response) => {
+ 
     const {
       title,
       description,
@@ -70,6 +93,7 @@ export const eventsController = {
       language,
       mealType,
       expectedCount,
+      isLimited
     } = req.body;
 
     // ולידציה דינמית לשדות חובה
@@ -80,19 +104,14 @@ export const eventsController = {
       });
     }
 
-    // בדיקת ערך לערך מספרי
-    if (typeof expectedCount != 'number') {
-      return res.status(400).json({
-        success: false,
-        error: 'Expected count must be a number',
-      });
-    }
-
     try {
-      //שולפת את האירוע מהבודי
-      const createdBy =req.user?.userId
-      const event = { ...req.body, createdBy }
+const imagePath=req.file?`/uploads/${req.file.filename}`:null
 
+
+
+      //שולפת את האירוע מהבודי
+      const event = {...req.body,createdBy:req.user?.userId,thumbnail:imagePath}
+  
       //שןלחת לפעולה שכתובה בדתה
       const newEvent = await createEvent(event)
       console.log(newEvent)
@@ -101,7 +120,6 @@ export const eventsController = {
         //לקחת את הuserId cookies
         const u: Omit<UserEvent, 'id'> = {
           userId: req.user?.userId,
-          // userId: '04fc1787-e65f-43fc-bed9-4c6902d760ba',
           eventId: newEvent.id,
           role: 'admin',
           joinedAt: new Date()

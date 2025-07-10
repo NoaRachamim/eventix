@@ -53,6 +53,7 @@ export async  function getAllEvents(page = 1, limit = 5): Promise<{
   //   return data.map(row => mapKeys<Event>(row, toCamel));
   // }
 
+
   export async  function getEventById(id: string): Promise<Event | null> {
     const { data, error } = await supabase
       .from(tableName)
@@ -153,21 +154,24 @@ export async  function getAllEvents(page = 1, limit = 5): Promise<{
     throw new Error('Event not found');
   }
   // שלב 2: בדיקת הרשאה
-    const { data: user, error: userError } = await supabase
-    .from('user_events').select('user_id')
-    .eq('event_id', id).eq('user_id', userId).eq('role', 'admin');
+  //   const { data: user, error: userError } = await supabase
+  //   .from('user_events').select('user_id')
+  //   .eq('event_id', id).eq('user_id', userId).eq('role', 'admin');
+  //   console.log("user:"+user+"-----------------------------"+"userError:"+userError);
+  // // console.log("user:"+user+"-----------------------------"+"userError:"+userError);
     
-  if (userError) {
-  
-    throw new Error(userError.message);
-  }
-  if (!user || user.length === 0) {
-    
-    throw new Error('Permission denied: User is not registered for this event'+user);
-  }
-  // if (event.createdBy.toString() !== userId) {
-  //   throw new Error('Permission denied: Only the organizer can delete this event');
+  // if (userError) {
+  //    console.log("-------------------4444"+user+"123456");
+  //   throw new Error(userError.message);
   // }
+  // if (!user || user.length === 0) {
+  //   console.log("-------------------------"+user+"123456");
+    
+  //   throw new Error('Permission denied: User is not registered for this event'+user);
+  // }
+  if (event.createdBy.toString() !== userId) {
+    throw new Error('Permission denied: Only the organizer can delete this event');
+  }
 
   // שלב 3: שליפת כל המשתתפים לפני מחיקה
   const { data: participants, error: participantsError } = await supabase

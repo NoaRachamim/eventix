@@ -2,9 +2,11 @@
 
 import React, { useState, ChangeEvent, FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import  eventsService from '../services/eventsService';
+import eventsService from '../services/eventsService';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { EventTemplate } from './eventTemplates';
+import { useEffect } from 'react';
 
 
 
@@ -18,6 +20,9 @@ const UtensilsIcon = () => <span className="inline-block mr-1 text-green-600">�
 const UsersIcon = () => <span className="inline-block mr-1 text-green-600">👥</span>;
 const ImageIcon = () => <span className="inline-block mr-1 text-green-600">🖼️</span>;
 const CloseIcon = () => <span className="inline-block">✖️</span>;
+const BinIcon = () => <span className="inline-block">🗑️</span>;
+
+
 const ImageIconLarge = () => <span className="inline-block w-6 h-6 text-gray-400">🖼️</span>;
 
 
@@ -33,7 +38,7 @@ interface FormData {
   language: 'en' | 'he';
   mealType: MealType;
   expectedCount: number;
-  islimited: boolean; // Note: different case than in Event interface
+  isLimited: boolean; // Note: different case than in Event interface
   thumbnail?: string;
 }
 
@@ -48,7 +53,7 @@ interface EventData {
   expectedCount: number;
   isLimited: boolean;
   thumbnail?: string;
-  createdBy?: string;
+  // createdBy?: string;
   updatedAt?: Date;
 }
 
@@ -68,7 +73,7 @@ const initFormData = (): FormData => {
     language: 'he', // Default to Hebrew
     expectedCount: 0,
     mealType: 'meat',
-    islimited: false,
+    isLimited: false,
     thumbnail: ''
   };
 };
@@ -76,18 +81,51 @@ const initFormData = (): FormData => {
 interface FormProps {
   onClose: () => void;
   onSuccess?: () => void;
+  templateData?: Partial<EventTemplate>; //j ai ajouté cette ligne pour permettre l'utilisation de données de modèle/optionel
 }
 
-const Form: React.FC<FormProps> = ({ onClose, onSuccess }) => {
+
+
+const Form: React.FC<FormProps> = ({ onClose, onSuccess, templateData }) => {
   const { t }: { t: (key: string) => string } = useTranslation();
   const [isLoading, setIsLoading] = useState(false);
-  
+
   // Initialize form data using the helper function
   const [formData, setFormData] = useState<FormData>(initFormData());
 
+
+
+const isValidLanguage = (lang: any): lang is 'en' | 'he' => ['en', 'he'].includes(lang);
+const mealTypes: MealType[] = ['meat', 'dairy', 'vegetarian', 'vegan', 'kosher', 'bbq', 'other'];
+
+const isMealType = (value: any): value is MealType => mealTypes.includes(value);
+
+
+
+useEffect(() => {
+  if (templateData) {
+    const rawDatetime = templateData.datetime;
+    const formattedDatetime =
+      rawDatetime && !isNaN(Date.parse(rawDatetime))
+        ? new Date(rawDatetime).toISOString().slice(0, 16)
+        : getNowForInput();
+
+    setFormData(prevData => ({
+      ...prevData,
+      ...templateData,
+      language: isValidLanguage(templateData.language) ? templateData.language : 'he',
+      mealType: isMealType(templateData.mealType) ? templateData.mealType : 'meat',
+      datetime: formattedDatetime,
+    }));
+  } else {
+    setFormData(initFormData());
+  }
+}, [templateData]);
+
+
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
-    
+
     if (type === 'checkbox') {
       const target = e.target as HTMLInputElement;
       setFormData({
@@ -126,10 +164,10 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess }) => {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    
+
     try {
       const datetimeObj = new Date(formData.datetime);
-      
+
       // התאמת הנתונים לממשק של Event
       const eventData: EventData = {
         title: formData.title,
@@ -139,26 +177,24 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess }) => {
         language: formData.language,
         mealType: formData.mealType,
         expectedCount: formData.expectedCount,
-        isLimited: formData.islimited,
+        isLimited: formData.isLimited,
         thumbnail: formData.thumbnail,
-        createdBy: 'current-user',
         updatedAt: new Date()
       };
-      
+
       console.log('Sending event data:', eventData);
-      
+
       await eventsService.createEvent(eventData);
-     
       toast.success(t('EditEvent.save'), {
         position: 'top-center',
         autoClose: 2500,
       });
-      
+
       if (onSuccess) onSuccess();
       onClose();
     } catch (error: any) {
       console.error('Error submitting form:', error);
-      
+
       let errorMessage = t('EditEvent.error') || 'Error creating event';
       if (error.response) {
         errorMessage += ` (${error.response.status}): ${error.response.data?.message || 'Server error'}`;
@@ -169,7 +205,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess }) => {
       } else {
         errorMessage += `: ${error.message}`;
       }
-      
+
       toast.error(errorMessage, {
         position: 'top-center',
         autoClose: 5000,
@@ -185,7 +221,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess }) => {
         {/* Header */}
         <div className="bg-gradient-to-r from-green-700 to-green-900 text-white py-3 px-6 flex justify-between items-center sticky top-0 z-10">
           <h2 className="text-xl font-bold">{t('EditEvent.edit event')}</h2>
-          <button 
+          <button
             onClick={onClose}
             className="text-white hover:text-gray-200 focus:outline-none transition-transform transform hover:scale-110"
             aria-label="Close"
@@ -193,7 +229,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess }) => {
             <CloseIcon />
           </button>
         </div>
-        
+
         {/* Form */}
         <div className="p-5">
           <form onSubmit={handleSubmit} className="space-y-3">
@@ -215,7 +251,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess }) => {
                   className="w-full px-3 py-1.5 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 bg-white text-black transition-colors"
                 />
               </div>
-              
+
               {/* Location */}
               <div>
                 <label htmlFor="location" className="block text-sm font-medium text-green-700 mb-1 flex items-center">
@@ -234,7 +270,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess }) => {
                 />
               </div>
             </div>
-            
+
             {/* Row 2: Description */}
             <div>
               <label htmlFor="description" className="block text-sm font-medium text-green-700 mb-1">
@@ -250,7 +286,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess }) => {
                 className="w-full px-3 py-1.5 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 bg-white text-black transition-colors resize-none"
               />
             </div>
-            
+
             {/* Row 3: Datetime and Meal Type */}
             <div className="grid grid-cols-2 gap-3">
               {/* Datetime */}
@@ -269,7 +305,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess }) => {
                   className="w-full px-3 py-1.5 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 bg-white text-black transition-colors"
                 />
               </div>
-              
+
               {/* Meal Type */}
               <div>
                 <label htmlFor="mealType" className="block text-sm font-medium text-green-700 mb-1 flex items-center">
@@ -294,7 +330,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess }) => {
                 </select>
               </div>
             </div>
-            
+
             {/* Row 4: Expected Count, Language and Is Limited */}
             <div className="grid grid-cols-3 gap-3">
               {/* Expected Count */}
@@ -314,7 +350,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess }) => {
                   className="w-full px-3 py-1.5 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 bg-white text-black transition-colors"
                 />
               </div>
-              
+
               {/* Language Switch */}
               <div>
                 <label className="block text-sm font-medium text-green-700 mb-1 flex items-center">
@@ -345,37 +381,37 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess }) => {
                   <span className={`ml-2 ${formData.language === 'en' ? 'font-bold text-green-700' : 'text-gray-600'}`}>English</span>
                 </div>
               </div>
-              
+
               {/* Is Limited */}
               <div>
                 <label className="block text-sm font-medium text-green-700 mb-1">
                   {t('EditEvent.is limited')}
                 </label>
                 <div className="flex items-center h-8 mt-1">
-                  <span className={`mr-2 ${!formData.islimited ? 'font-bold text-green-700' : 'text-gray-600'}`}>{t('EditEvent.no')}</span>
+                  <span className={`mr-2 ${!formData.isLimited ? 'font-bold text-green-700' : 'text-gray-600'}`}>{t('EditEvent.no')}</span>
                   <div className="relative inline-block w-12 align-middle select-none transition duration-200 ease-in">
                     <input
                       type="checkbox"
-                      id="islimited"
-                      name="islimited"
-                      checked={formData.islimited}
+                      id="isLimited"
+                      name="isLimited"
+                      checked={formData.isLimited}
                       onChange={handleChange}
                       className="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-gray-300 appearance-none cursor-pointer"
                       style={{
-                        right: formData.islimited ? '0' : '6px',
+                        right: formData.isLimited ? '0' : '6px',
                         transition: 'right 0.2s'
                       }}
                     />
                     <label
                       htmlFor="islimited"
-                      className={`toggle-label block overflow-hidden h-6 rounded-full cursor-pointer ${formData.islimited ? 'bg-green-600' : 'bg-gray-300'}`}
+                      className={`toggle-label block overflow-hidden h-6 rounded-full cursor-pointer ${formData.isLimited ? 'bg-green-600' : 'bg-gray-300'}`}
                     ></label>
                   </div>
-                  <span className={`ml-2 ${formData.islimited ? 'font-bold text-green-700' : 'text-gray-600'}`}>{t('EditEvent.yes')}</span>
+                  <span className={`ml-2 ${formData.isLimited ? 'font-bold text-green-700' : 'text-gray-600'}`}>{t('EditEvent.yes')}</span>
                 </div>
               </div>
             </div>
-            
+
             {/* Row 5: Image and Submit Button */}
             <div className="grid grid-cols-2 gap-3 pt-1">
               {/* Image */}
@@ -400,26 +436,26 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess }) => {
                     {formData.thumbnail ? (
                       <div className="flex items-center">
                         <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-green-500 shadow-lg">
-                          <img 
-                            src={formData.thumbnail} 
-                            alt="תצוגה מקדימה" 
-                            className="w-full h-full object-cover" 
+                          <img
+                            src={formData.thumbnail}
+                            alt="תצוגה מקדימה"
+                            className="w-full h-full object-cover"
                           />
                         </div>
-                     
+
                       </div>
                     ) : (
                       <div className="flex items-center">
                         <div className="flex items-center justify-center w-16 h-16 rounded-full bg-gray-100 border-2 border-dashed border-gray-300 hover:border-green-500 transition-colors">
                           <ImageIconLarge />
                         </div>
-                        
+
                       </div>
                     )}
                   </label>
                 </div>
               </div>
-              
+
               {/* Submit and Cancel Buttons */}
               <div className="flex items-end justify-end h-full gap-2">
                 <button
@@ -451,7 +487,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess }) => {
           </form>
         </div>
       </div>
-      
+
       {/* CSS for toggle switches */}
       <style>{`
         .toggle-checkbox:checked {

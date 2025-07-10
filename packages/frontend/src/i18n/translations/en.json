@@ -45,7 +45,7 @@
     "error": "Error",
     "card display": "Card Display",
     "row display": "Row Display",
-    "Number of events per page": "number of events per page",
+    "Rows per page": "Rows per page",
     "refresh": "refresh",
     "loading": "Loading",
     "backend status": "Backend Status",
@@ -134,6 +134,21 @@
   "error_prefix": "error",
   "Unknown error":"Unknown error"
 
+},
+"Template":{
+   "create_event": "Create Event",
+   "choose_template": "Choose a Template",
+   "hide_a_peek": "Hide a Peek",
+   "template_choosen": "Template Chosen",
+   "peek": "Peek",
+   "to_create_event":"To Create Event",
+   "choose": "-- Choose --", 
+   "party": "Party",
+   "army": "Army",
+    "birthday": "Birthday", 
+    "cancel": "Cancel"
+
 }
+
 
 }
