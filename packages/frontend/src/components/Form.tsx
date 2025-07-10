@@ -12,6 +12,7 @@ import { useEffect } from 'react';
 
 
 
+
 // אפשרות חלופית - שימוש בטקסט במקום אייקונים אם יש בעיה עם החבילה
 const CalendarIcon = () => <span className="inline-block mr-1 text-green-600">📅</span>;
 const MapIcon = () => <span className="inline-block mr-1 text-green-600">📍</span>;
@@ -183,7 +184,6 @@ useEffect(() => {
       };
 
       console.log('Sending event data:', eventData);
-
       await eventsService.createEvent(eventData);
       toast.success(t('EditEvent.save'), {
         position: 'top-center',
