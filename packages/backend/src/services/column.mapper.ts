@@ -63,7 +63,9 @@ export const columnMappings = {
       createdBy: 'created_by',
       createdAt: 'created_at',
       updatedAt: 'updated_at',
-      isLimited: 'is_limited',
+      isLimited:'is_limited'
+
+
     } as const,
     toCamel: {
       meal_type: 'mealType',
@@ -71,7 +73,9 @@ export const columnMappings = {
       created_by: 'createdBy',
       created_at: 'createdAt',
       updated_at: 'updatedAt',
-      is_limited: 'isLimited',
+      is_limited:'isLimited'
+
+
     } as const,
   },
   

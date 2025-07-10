@@ -1,16 +1,10 @@
-
 import { Request, Response } from 'express';
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent } from '../services/events.service';
+import { getEventPreviewHtml } from '../services/events.service';
+import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
 import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 import { JwtPayload } from 'jsonwebtoken';
 import { UserEventService } from '../services/event_user.service';
-// import { AttendeesResponse } from '@eventix/shared/src';
-
-
-
 const userEventService = new UserEventService();
-
-
 export const eventsController = {
   getAllEvents: async (req: Request, res: Response) => {
     try {
@@ -18,7 +12,6 @@ export const eventsController = {
       const page = parseInt(req.query.page as string) || 1;
       const limit = parseInt(req.query.limit as string) || 5;
       const { data, totalItems, totalPages } = await getAllEvents(page, limit);
-
       const response: EventsResponse = {
         success: true,
         data: data,
@@ -31,17 +24,14 @@ export const eventsController = {
       res.json({ success: false, error: error.message, data: [] } as EventsResponse);
     }
   },
-
   getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
     try {
       //ברגד שיהיה middleWare מסודר
       // const userId = req.user?.userId;
       const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba'
       const eventId = req.params.id
-
       //שולחים לפעולה של חיפש אירוע של משתמש
       const userEvent = await userEventService.getUserEventByUserId(userId);
-
       console.log(userEvent)
       //מוודא שלמשתמש יש גישה לראות את פרטי האירוע
       if (userEvent.find(x => x.eventId == eventId && x.userId == userId) == null)
@@ -51,32 +41,21 @@ export const eventsController = {
       if (!event) {
         return res.status(404).json({ success: false, error: 'Event not found' });
       }
-
       const response: EventResponse = { success: true, data: event };
       res.json(response);
     } catch (error: any) {
       res.status(500).json({ success: false, error: error.message });
     }
   },
-
-  //שלי
-  joinEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
+  previewEventHtml: async (req: Request, res: Response) => {
     try {
-      const { token } = req.body;
-
-      if (!token || !req.user?.userId) {
-        return res.status(400).json({ success: false, error: 'Missing token or user' });
-      }
-
-      const result = await handleJoinEvent(req.user.userId, token);
-      return res.status(result.status).json(result.body);
-
-    } catch (err) {
-      console.error('Join error:', err);
-      return res.status(500).json({ success: false, error: 'Internal server error' });
+      const html = await getEventPreviewHtml(req.params.id);
+      res.setHeader('Content-Type', 'text/html');
+      res.send(html);
+    } catch (error: any) {
+      res.status(404).send(error.message || 'שגיאה בטעינת האירוע');
     }
   },
-
   //  createEvent: async (req: Request& { user?: JwtPayload }, res: Response) => {
   // פעולה להוספת אירוע
   createEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
@@ -89,7 +68,6 @@ export const eventsController = {
       mealType,
       expectedCount,
     } = req.body;
-
     // ולידציה דינמית לשדות חובה
     if (!title || !datetime) {
       return res.status(400).json({
@@ -97,7 +75,6 @@ export const eventsController = {
         error: 'Missing required fields: title, datetime',
       });
     }
-
     // בדיקת ערך לערך מספרי
     if (typeof expectedCount != 'number') {
       return res.status(400).json({
@@ -105,12 +82,10 @@ export const eventsController = {
         error: 'Expected count must be a number',
       });
     }
-
     try {
       //שולפת את האירוע מהבודי
       // createdBy req.user?.userId,
       const event = { ...req.body, createdBy: '04fc1787-e65f-43fc-bed9-4c6902d760ba' }
-
       //שןלחת לפעולה שכתובה בדתה
       const newEvent = await createEvent(event)
       console.log(newEvent)
@@ -164,7 +139,6 @@ export const eventsController = {
       return res.status(500).json({ success: false, error: 'אירעה שגיאה' })
     }
   },
-
   updateEvent: async (req: Request, res: Response) => {
     try {
       const eventId = req.params.id;
@@ -178,14 +152,12 @@ export const eventsController = {
         expectedCount,
         isLimited
       } = req.body;
-
       if (!title || !datetime) {
         return res.status(400).json({
           success: false,
           error: 'Missing required fields: title or datetime',
         });
       }
-
       const updatedData = {
         title,
         description,
@@ -197,20 +169,16 @@ export const eventsController = {
         isLimited,
         updatedAt: new Date(),
       };
-
       const updatedEvent = await updateEvent(eventId, updatedData);
-
       if (!updatedEvent) {
         return res.status(404).json({ success: false, error: 'Event not found or not updated' });
       }
-
       return res.status(200).json({ success: true, data: updatedEvent });
     } catch (error: any) {
       console.error('Update error:', error);
       return res.status(500).json({ success: false, error: 'Failed to update event' });
     }
   },
-
   // updateEvent: async (req: Request, res: Response) => {
   //   const eventId = req.params.id;
   //   const updates = req.body;
@@ -230,7 +198,6 @@ export const eventsController = {
   //     res.status(500).json({ success: false, error: error.message });
   //   }
   // },
-
   deleteEvent: async (req: Request, res: Response) => {
     const eventId = req.params.id;
     const userId = (req as any).user.userId;
@@ -262,7 +229,6 @@ export const eventsController = {
   //     return res.status(500).json({ success: false, error: 'אירעה שגיאה' })
   //   }
   // },
-
   getEventAttendees: async (req: Request, res: Response) => {
     try {
       const { eventId } = req.params;
@@ -273,23 +239,18 @@ export const eventsController = {
       res.status(500).json({ success: false, error: error.message, data: [] } as AttendeesResponse);
     }
   },
-
-  //שלי
-  //   joinEvent: async (req: Request, res: Response) => {
-  //     try {
-  //       const { userId, token } = req.body;
-
-  //       if (!userId || !token) {
-  //         return res.status(400).json({ success: false, error: 'Missing token or user' });
-  //       }
-
-  //       const result = await handleJoinEvent(userId, token);
-  //       return res.status(result.status).json(result.body);
-
-  //     } catch (err) {
-  //       console.error('Join error:', err);
-  //       return res.status(500).json({ success: false, error: 'Internal server error' });
-  //     }
-  //   }
+  //אפרת עזאני
+  joinEvent: async (req: Request, res: Response) => {
+    try {
+      const { userId, token } = req.body;
+      if (!userId || !token) {
+        return res.status(400).json({ success: false, error: 'Missing token or user' });
+      }
+      const result = await handleJoinEvent(userId, token);
+      return res.status(result.status).json(result.body);
+    } catch (err) {
+      console.error('Join error:', err);
+      return res.status(500).json({ success: false, error: 'Internal server error' });
+    }
+  }
 };
-
