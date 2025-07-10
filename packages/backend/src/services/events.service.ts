@@ -255,13 +255,12 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
   status: number;
   body: object;
 }> {
-  const JWT_SECRET = '9RlT$gJ2Wq3q!2pL5o7@vxLzD0eA6FR9v';
+  const SECRET = '9RlT$gJ2Wq3q!2pL5o7@vxLzD0eA6FR9v';
   let decodedToken: any;
   // שלב 1: פענוח הטוקן
   try {
-    decodedToken = jwt.verify(token, JWT_SECRET);
-  }
-  catch (error: any) {
+    decodedToken = jwt.verify(token, SECRET);
+  } catch (error: any) {
     if (error.name === 'TokenExpiredError') {
       return { status: 410, body: { success: false, error: 'Link has expired' } };
     }
@@ -314,10 +313,6 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
       .select()
       .single();
     console.log(insertError);
-<<<<<<< HEAD
-
-=======
->>>>>>> 425ac6fe4d80e7a25c3eba1923c95bacff4ce2cf
     if (insertError) {
       return { status: 500, body: { success: false, error: 'Failed to join event' } };
     }
@@ -423,91 +418,3 @@ export async function createEventShareLink(
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(link)}`;
   return whatsappUrl;
 }
-
-
-export async function getEventPreviewHtml(id: string): Promise<string> {
-  const { data: event, error } = await supabase
-    .from('events')
-    .select('id, title, description, thumbnail,linkevent')
-    .eq('id', id)
-    .single();
-
-  if (error || !event) {
-    throw new Error('אירוע לא נמצא');
-  }
-
-
-  const templatePath = path.join(__dirname, '../../event-template.html');
-
-  if (!fs.existsSync(templatePath)) {
-    throw new Error('קובץ התבנית לא נמצא: ' + templatePath);
-  }
-
-  const htmlTemplate = fs.readFileSync(templatePath, 'utf-8');
-
-  return htmlTemplate
-    .replace(/{{TITLE}}/g, event.title)
-    .replace(/{{DESCRIPTION}}/g, event.description)
-    .replace(/{{IMAGE}}/g, event.thumbnail)
-    .replace(/{{URL}}/g, event.linkevent)
-    .replace(/{{ID}}/g, event.id);
-}
-
-
-
-const JWT_SECRET = process.env.JWT_SECRET!;
-
-export async function createEventShareLink(
-  eventId: string,
-  createdBy: string,
-  accessLevel: string
-): Promise<string> {
-  // שלב 1: שולף את תאריך האירוע ממסד הנתונים
-  const { data: event, error: eventError } = await supabase
-    .from('events')
-    .select('datetime')
-    .eq('id', eventId)
-    .single();
-
-  if (eventError || !event) {
-    throw new Error('Failed to fetch event datetime');
-  }
-
-  const expiresAt = new Date(event.datetime);
-
-  // ש  מייצר טוקן JWT עם פקיעת תוקף
-  const token = jwt.sign(
-    {
-      eventId,
-      createdBy,
-      accessLevel,
-    },
-    JWT_SECRET,
-    { expiresIn: Math.floor((expiresAt.getTime() - Date.now()) / 1000) } // שניות
-  );
-
-  //  שומר במסד הנתונים
-  const { error: insertError } = await supabase
-    .from('share_link')
-    .insert([
-      {
-        event_id: eventId,
-        token: token,
-        expiration_date: expiresAt.toISOString(),
-        access_level: accessLevel,
-        usage_count: 0,
-        created_by: createdBy,
-      },
-    ]);
-
-  if (insertError) {
-    console.error('Insert error full details:', insertError);
-    throw new Error(`Failed to save share link: ${insertError.message || JSON.stringify(insertError)}`);
-  }
-
-  const link = `https://eventix.app/join?token=${token}`;
-  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(link)}`;
-  return whatsappUrl;
-}
-
-
