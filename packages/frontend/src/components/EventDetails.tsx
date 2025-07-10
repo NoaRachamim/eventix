@@ -11,14 +11,9 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { Square2StackIcon } from '@heroicons/react/24/outline';
 
-interface EventDetailsProps {
-  token: string;
-}
-
 const EventDetails = () => {
-  const { id } = useParams();
+  const { id , token} = useParams();
   const navigate = useNavigate();
-
   const { t }: { t: (key: string) => string } = useTranslation();
 
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
@@ -41,22 +36,48 @@ const EventDetails = () => {
     loadUser();
   }, []);
 
-  useEffect(() => {
-    if (!id) return;
-    const loadEventDetails = async () => {
+  // useEffect(() => {
+  //   if (!id) return;
+  //   const loadEventDetails = async () => {
+  //     try {
+  //       setLoading(true);
+  //       setError(null);
+  //       const data = await eventsService.getEventById(id);
+  //       setSelectedEvent(data);
+  //     } catch (err) {
+  //       setError(err instanceof Error ? err.message : 'Error loading event data');
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
+  //   loadEventDetails(); 
+  // }, [id]);
+
+    useEffect(() => {
+    const loadEvent = async () => {
       try {
         setLoading(true);
         setError(null);
-        const data = await eventsService.getEventById(id);
-        setSelectedEvent(data);
+
+        if (token) {
+          const res = await fetchEventByToken(token);
+          console.log(res.event);
+          setSelectedEvent(res.event);
+        } else if (id) {
+          const event = await eventsService.getEventById(id);
+          setSelectedEvent(event);
+        } else {
+          setError('Missing event identifier');
+        }
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Error loading event data');
       } finally {
         setLoading(false);
       }
     };
-    loadEventDetails(); 
-  }, [id]);
+
+    loadEvent();
+  }, [id, token]);
 
   const isOrganizer = selectedEvent?.createdBy === currentUserId;
   console.log('createdBy:', selectedEvent?.createdBy, 'currentUserId:', currentUserId);
@@ -126,9 +147,9 @@ const EventDetails = () => {
       toast.error(t('EventDetails.duplicate error'), { position: 'top-center', autoClose: 2500 });
     }
   };
-  const location = useLocation();
+  // const location = useLocation();
   const BASE_URL = 'http://localhost:3000/share';
-  const fullUrl = `${BASE_URL}/${id}`;
+  const fullUrl = `${BASE_URL}/${token}`;
   const [copied, setCopied] = useState(false);
   const handleShare = async () => {
 
