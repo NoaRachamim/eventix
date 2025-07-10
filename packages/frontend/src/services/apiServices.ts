@@ -2,7 +2,7 @@ import { EventsResponse } from '@eventix/shared';
 // import axios, { AxiosInstance } from 'axios';
 // import Cookies from 'js-cookie';
 
- 
+
 
 
 // apiService.interceptors.request.use(
@@ -32,7 +32,7 @@ import { EventsResponse } from '@eventix/shared';
 // );
 
 
- 
+
 
 // export const getRequest = async <T>(endpoint: string): Promise<T> => {
 //   const response = await apiService.get<T>(endpoint);
@@ -69,13 +69,13 @@ import Cookies from 'js-cookie';
 const BASE_URL = 'http://localhost:3001/api/';
 
 // Create a pre-configured Axios instance for API communication
-export const apiService :AxiosInstance = axios.create({
+export const apiService: AxiosInstance = axios.create({
   baseURL: BASE_URL,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
   },
-   
+
 });
 
 // בקשת טוקן מה־cookie והוספה לכותרת
@@ -135,18 +135,25 @@ export const deleteRequest = async <T>(endpoint: string): Promise<T> => {
 };
 
 // API health check endpoint
-export  const CheckHealth = async () => {
+export const CheckHealth = async () => {
   const response = await apiService.get('/health');
   return response.data;
 };
 
 // ✅ NEW: Fetch all dietary restriction names from the server
-export const fetchDietaryRestrictions = async (): Promise<string[]> => {
+export type DietaryOption = {
+  id: string;
+  name: string;
+};
+
+export const fetchDietaryRestrictions = async (): Promise<DietaryOption[]> => {
   try {
-    const response = await apiService.get<string[]>('/dietary-restrictions');
+    const response = await apiService.get<DietaryOption[]>('/dietary-restrictions');
     return response.data;
   } catch (error) {
     console.error('Failed to fetch dietary restrictions:', error);
     throw new Error('Could not fetch dietary restrictions');
   }
 };
+
+

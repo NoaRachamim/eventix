@@ -33,5 +33,7 @@ router.post('/unlink-google', authMiddleware, usersController.unlinkGoogle);
 
 router.get('/', usersController.getAllUsers);
 router.get('/:id', usersController.getUserById);
+router.get('/getUserDietaryRestrictions/:id', usersController.getUserDietaryRestrictions);
+router.delete('/:userId/removeImage', usersController.removeImage);
 
 export default router;

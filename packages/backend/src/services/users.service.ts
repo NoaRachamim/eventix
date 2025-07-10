@@ -474,4 +474,39 @@ export const saveImageUrl = async (userId: string, imageUrl: string) => {
       throw error;
    }
    return data;
+}
+export const getUserDietaryRestrictions = async (userId: string) => {
+   console.log("userId:", userId); // האם הוא undefined?
+
+   const { data, error } = await supabase
+      .from("user_dietary_restriction")
+      .select(`
+      dietary_restriction (
+        id,
+        name,
+        description
+      )
+    `)
+      .eq("user_id", userId);
+
+   if (error) {
+      throw new Error("Failed to fetch user's dietary restrictions: " + error.message);
+   }
+
+   // החזרת רק את המגבלות עצמן (מתוך אובייקט עטוף)
+   return data.map((item) => item.dietary_restriction);
+};
+export const removeProfileImage = async (userId: string): Promise<boolean> => {
+   const { error } = await supabase
+      .from("users")
+      .update({ profile_image: null }) // או '' אם את מעדיפה מחרוזת ריקה
+      .eq("id", userId);
+
+   if (error) {
+      console.error(`[removeProfileImage] ❌ Error:`, error.message);
+      throw new Error("Failed to remove profile image");
+   }
+
+   console.log(`[removeProfileImage] ✅ Image removed for user ${userId}`);
+   return true;
 };

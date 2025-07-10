@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { getAuthenticatedUserInfo, getUserByEmail, verifyGoogleToken, setAuthCookies,saveImageUrl } from '../services/users.service';
+import { getAuthenticatedUserInfo, getUserByEmail, verifyGoogleToken, setAuthCookies, saveImageUrl } from '../services/users.service';
 import { UserRole } from '@eventix/shared';
 import bcrypt from 'bcryptjs';
 import { updateUserProfileImage } from '../services/users.service';
@@ -8,17 +8,18 @@ import { JwtPayload } from '@supabase/supabase-js';
 import { log } from 'console';
 import { supabase } from '../services/database.service';
 import { unlinkGoogle } from '../services/users.service';
-
+import { removeProfileImage } from '../services/users.service';
 import { OAuth2Client } from 'google-auth-library';
 // import { JwtPayload } from '../middlewares/authMiddleware';
 import { UserResponse, UsersResponse } from '@eventix/shared/src';
-import { getAllUsers, getUserById, linkGoogleAccount } from '../services/users.service';
+import { getAllUsers, getUserById, linkGoogleAccount, getUserDietaryRestrictions } from '../services/users.service';
+import { get } from 'http';
 
 
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 if (!CLIENT_ID) {
-   console.error('❌ GOOGLE_CLIENT_ID is not defined in environment variables');
-   throw new Error('Missing Google Client ID');
+    console.error('❌ GOOGLE_CLIENT_ID is not defined in environment variables');
+    throw new Error('Missing Google Client ID');
 }
 const client = new OAuth2Client(CLIENT_ID);
 export const usersController = {
@@ -104,7 +105,7 @@ export const usersController = {
             res.status(500).json({ success: false, error: 'Server error' });
         }
     },
-    
+
     updateUser: async (req: Request, res: Response) => {
         log("Updating user with ID:", req.params.id);
         console.log("Request body:", req.body);
@@ -116,7 +117,7 @@ export const usersController = {
 
         const userId: string = req.params.id;
         const { name, email, language, dietary_restrictions_ids }: { name: string; email: string; language: string; dietary_restrictions_ids: string[] } = req.body;
-       
+
         // קבל את הפרטים של המשתמש מהמאגר
         const { data, error } = await
             supabase.from('users')
@@ -189,46 +190,46 @@ export const usersController = {
         res.status(200).json({ success: true, message: 'User updated successfully', user: updatedUser });
         console.log(`User with ID ${userId} updated successfully:`, updatedUser);
     },
-      linkGoogleAccount: async (req: Request & { user?: JwtPayload }, res: Response) => {
-          console.log('[POST /users/linkGoogle] 🔗 Incoming request to link Google account');
-          console.log('🔑 Request body:', req.body);
-          console.log('👤 Authenticated user:', req.user);
-    
-          const { idToken } = req.body;
-          if (!idToken) {
-             console.warn('[POST /users/linkGoogle] ⚠️ Missing idToken in request');
-             return res.status(400).json({ success: false, message: 'Missing idToken in request body' });
-          }
-    
-          try {
-             // Verify the ID token with Google
-             const ticket = await client.verifyIdToken({
+    linkGoogleAccount: async (req: Request & { user?: JwtPayload }, res: Response) => {
+        console.log('[POST /users/linkGoogle] 🔗 Incoming request to link Google account');
+        console.log('🔑 Request body:', req.body);
+        console.log('👤 Authenticated user:', req.user);
+
+        const { idToken } = req.body;
+        if (!idToken) {
+            console.warn('[POST /users/linkGoogle] ⚠️ Missing idToken in request');
+            return res.status(400).json({ success: false, message: 'Missing idToken in request body' });
+        }
+
+        try {
+            // Verify the ID token with Google
+            const ticket = await client.verifyIdToken({
                 idToken,
                 audience: CLIENT_ID,
-             });
-    
-             const payload = ticket.getPayload();
-             if (!payload) {
+            });
+
+            const payload = ticket.getPayload();
+            if (!payload) {
                 console.warn('[POST /users/linkGoogle] ⚠️ Invalid ID token payload');
                 return res.status(400).json({ success: false, message: 'Invalid ID token' });
-             }
-    
-             const googleId = payload.sub;
-             const email = payload.email;
-             const emailVerified = payload.email_verified;
-    
-             if (!googleId || !email || !emailVerified) {
+            }
+
+            const googleId = payload.sub;
+            const email = payload.email;
+            const emailVerified = payload.email_verified;
+
+            if (!googleId || !email || !emailVerified) {
                 console.warn('[POST /users/linkGoogle] ⚠️ Missing or unverified email in payload');
                 return res.status(400).json({ success: false, message: 'Invalid or unverified email from Google' });
-             }
-    
-             const userId = req.user?.userId;
-             if (!userId) {
+            }
+
+            const userId = req.user?.userId;
+            if (!userId) {
                 console.warn('[POST /users/linkGoogle] ⚠️ User not authenticated');
                 return res.status(401).json({ success: false, message: 'User not authenticated' });
-             }
-    
-             // Link the account in the DB
+            }
+
+            // Link the account in the DB
             //  await linkGoogleAccount(userId, idToken);
             await linkGoogleAccount(userId, idToken);
             console.log('[POST /users/linkGoogle] ✅ Google account linked successfully');
@@ -238,73 +239,100 @@ export const usersController = {
                 message: 'Google account linked successfully',
                 googleId,
                 email,
-              });
+            });
         } catch (error: any) {
-             console.error('[POST /users/linkGoogle] ❌ Error linking Google account:', error.message || error);
-             return res.status(500).json({ success: false, message: 'Failed to link Google account' });
-          }
-       },
-    
-       unlinkGoogle: async (req: Request, res: Response) => {
-            const { user } = req as Request & { user: { userId: string } };
-            const userId = user.userId; // נניח ש־requireAuth שם את ה־user ב־req.user
-        
-            try {
+            console.error('[POST /users/linkGoogle] ❌ Error linking Google account:', error.message || error);
+            return res.status(500).json({ success: false, message: 'Failed to link Google account' });
+        }
+    },
+
+    unlinkGoogle: async (req: Request, res: Response) => {
+        const { user } = req as Request & { user: { userId: string } };
+        const userId = user.userId; // נניח ש־requireAuth שם את ה־user ב־req.user
+
+        try {
             await unlinkGoogle(userId);
             res.status(200).json({ message: 'Google account unlinked successfully' });
-            }
-            catch (error) {
+        }
+        catch (error) {
             console.error('Failed to unlink Google account:', error);
             res.status(500).json({ error: 'Failed to unlink Google account' });
-            }
-        },
-    getAllUsers: async (req: Request, res: Response) => {
-      try {
-        const users = await getAllUsers();
-        const response: UsersResponse = { success: true, data: users };
-        res.json(response);
-      } catch (error: any) {
-        res.json({ success: false, error: error.message, data: [] } as UsersResponse);
-      }
-    },
-    
-    getUserById: async (req: Request, res: Response) => {
-      try {
-        const user = await getUserById(req.params.id);
-        if (!user) {
-          return res.status(404).json({ success: false, error: 'User not found' });
         }
-        const response: UserResponse = { success: true, data: user };
-        res.json(response);
-      } catch (error: any) {
-        res.status(500).json({ success: false, error: error.message });
-      }
+    },
+    getAllUsers: async (req: Request, res: Response) => {
+        try {
+            const users = await getAllUsers();
+            const response: UsersResponse = { success: true, data: users };
+            res.json(response);
+        } catch (error: any) {
+            res.json({ success: false, error: error.message, data: [] } as UsersResponse);
+        }
+    },
+
+    getUserById: async (req: Request, res: Response) => {
+        try {
+            const user = await getUserById(req.params.id);
+            if (!user) {
+                return res.status(404).json({ success: false, error: 'User not found' });
+            }
+            const response: UserResponse = { success: true, data: user };
+            res.json(response);
+        } catch (error: any) {
+            res.status(500).json({ success: false, error: error.message });
+        }
     },
     uploadImage: async (req: Request, res: Response) => {
-  try {
-    const file = req.file;
-    const userId = req.params.userId;
+        try {
+            const file = req.file;
+            const userId = req.params.userId;
 
-    console.log('uploadImage called with userId:', userId);
-    console.log('File received:', file);
+            console.log('uploadImage called with userId:', userId);
+            console.log('File received:', file);
 
-    if (!file) {
-      console.log('No file uploaded');
-      return res.status(400).json({ success: false, message: 'No file uploaded' });
+            if (!file) {
+                console.log('No file uploaded');
+                return res.status(400).json({ success: false, message: 'No file uploaded' });
+            }
+
+            const imageUrl = `/uploads/${file.filename}`;
+            console.log('Saving imageUrl:', imageUrl);
+
+            await saveImageUrl(userId, imageUrl);
+            console.log('Image URL saved to DB');
+
+            return res.status(200).json({ success: true, imageUrl });
+        } catch (err: any) {
+            console.error('uploadImage error:', err);
+            return res.status(500).json({ success: false, message: err.message });
+        }
+    },
+    getUserDietaryRestrictions: async (req: Request, res: Response) => {
+        console.log(req.params);
+        const userId = req.params.id;
+        console.log("userId:", userId); // האם הוא undefined?
+
+        const dietary_restriction = await getUserDietaryRestrictions(userId);
+        console.log("diatary_restriction:", dietary_restriction);
+
+        if (!dietary_restriction) {
+            return res.status(404).json({ success: false, error: 'User dietary restrictions not found' });
+        }
+        const response = { success: true, data: dietary_restriction };
+        res.json(response);
+
+    },
+    removeImage: async (req: Request, res: Response) => {
+        try {
+            const userId = req.params.userId;
+            console.log(`[removeImage] Removing image for user: ${userId}`);
+
+            await removeProfileImage(userId);
+            return res.status(200).json({ success: true, message: 'Image removed successfully' });
+        } catch (err: any) {
+            console.error('[removeImage] ❌ Error:', err.message || err);
+            return res.status(500).json({ success: false, message: 'Failed to remove image' });
+        }
     }
-
-    const imageUrl = `/uploads/${file.filename}`;
-    console.log('Saving imageUrl:', imageUrl);
-
-    await saveImageUrl(userId, imageUrl);
-    console.log('Image URL saved to DB');
-
-    return res.status(200).json({ success: true, imageUrl });
-  } catch (err: any) {
-    console.error('uploadImage error:', err);
-    return res.status(500).json({ success: false, message: err.message });
-  }
-}
-}
+};
 
 

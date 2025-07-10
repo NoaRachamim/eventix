@@ -16,6 +16,27 @@ export interface User {
   profile_image?: string;
 }
 export type UserRole = 'administrator' | 'user';
+export interface NotificationPreferences {
+  id: number;
+  created_at: Date;
+  updated_at: Date;
+  user_id: string; // UUID
+
+  notify_event_created: boolean;
+  notify_event_updated: boolean;
+  notify_reminder: boolean;
+  notify_menu_changed: boolean;
+}
+export interface NotificationPreferencesResponse extends BaseResponse {
+  data: NotificationPreferences;
+}
+
+export interface UpdateNotificationPreferencesDto {
+  notify_event_created?: boolean;
+  notify_event_updated?: boolean;
+  notify_reminder?: boolean;
+  notify_menu_changed?: boolean;
+}
 export interface DietaryRestriction {
   id: string;
   name: string;

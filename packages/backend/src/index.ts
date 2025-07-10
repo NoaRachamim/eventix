@@ -16,7 +16,7 @@ import shareLinkRoutes from './routes/share-link.routes';
 import usersRoutes from './routes/users.router';
 import path from 'path';
 import { authMiddleware } from './middlewares/authMiddleware';
-
+import notificationroutes from './routes/notification.routes';
 
 const app = express();
 
@@ -36,10 +36,10 @@ app.use(cookieParser());
 // Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
-app.use('/api/auth', authRoutes); // ← זה מספיק
+app.use('/api/auth', authRoutes); 
 app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
 app.use('/api/users', usersRoutes);
-
+app.use('/api/notification', notificationroutes);
 
 
 
@@ -63,7 +63,6 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // הצג�
 // Routes
 app.use('/api/share-link', shareLinkRoutes);
 app.use('/api/menu-actions',authMiddleware, menuActionsRoutes);
-
 // Start server
 app.listen(PORT, () => {
     console.log("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1");

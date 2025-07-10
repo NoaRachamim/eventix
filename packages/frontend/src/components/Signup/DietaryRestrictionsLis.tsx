@@ -15,7 +15,7 @@ const DietaryRestrictionsTags: React.FC<Props> = ({ selected, onChange }) => {
     const fetchOptions = async () => {
       try {
         const options = await fetchDietaryRestrictions();
-        setAllOptions(options);
+        // setAllOptions(options);
       } catch (err) {
         setError("לא ניתן לטעון מגבלות תזונתיות.");
       }
