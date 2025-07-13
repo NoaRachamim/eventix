@@ -68,8 +68,32 @@
       "alreadyExists": "User already exists, redirecting to login",
       "emailExists": "Email already registered. Please login",
       "error": "Google login error"
-    }
     },
+   
+   
+ 
+
+ 
+ 
+   
+    "MealEventView ": {
+      "titleMealInvitation": "Go to the meal join screen",
+      "join_meal": "Join this meal",
+      "decline_meal": "No thanks",
+      "meal_menu": "Meal Menu",
+      "participants_list": "Participants",
+      "dish_name": "Dish Name",
+      "dish_brought_by": "Brought By",
+      "participant_name": "Participant",
+      "participant_diet": "Dietary Restriction",
+      "none": "—",
+      "error_prefix": "error",
+      "Unknown error": "Unknown error"
+    }
+  ,
+
+    
+    
      "imageUploader": {
       "uploadTooltip": "Click to upload image",
       "altText": "Profile image",
@@ -87,7 +111,7 @@
     "passwordsMismatch": "Passwords do not match",
     "languageRequired": "Please select a language"
   }
-  ,
+  },
   "EventCard": {
     "id": "ID",
     "role": "Role",
@@ -96,6 +120,7 @@
     "when": "When",
     "delete": "Delete Event"
   },
+ 
   "EventDetails": {
     "loading details": "Loading details",
     "event details": "Event Details",

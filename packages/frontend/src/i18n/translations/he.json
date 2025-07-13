@@ -46,6 +46,7 @@
     "submit": "הרשמה",
     "sending": "שולח...",
     "profileImage": "תמונת פרופיל",
+    "strength": {
     "passwordStrengthLabel": {
       "label": "חוזק סיסמה",
       "weak": "חלשה",
@@ -61,6 +62,7 @@
       "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
       "emailExists": "האימייל כבר רשום. נא להתחבר",
       "error": "שגיאה בהתחברות עם גוגל"
+    }
     },
     "imageUploader": {
       "uploadTooltip": "לחץ כדי להעלות תמונה",
