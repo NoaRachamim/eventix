@@ -27,14 +27,6 @@ const eventService = {
     currentPage: number;
     totalItems:number
   }> => {
-<<<<<<< HEAD
-    const response = await getRequest<EventsResponse>(`/events/`);
-    return {
-      success: response.success,
-      data: response.data,
-      totalPages: response.totalPages || 1,
-      currentPage: response.currentPage || 1,
-=======
 
      const response = await getRequest<EventsResponse>(`/events?page=${page}&limit=${limit}`);
    console.log("aaa",response.data)
@@ -44,7 +36,6 @@ const eventService = {
       totalPages: response.totalPages ?? 1,
       currentPage: response.currentPage ?? 1,
       totalItems:response.totalItems??0
->>>>>>> main
     };
   },
 

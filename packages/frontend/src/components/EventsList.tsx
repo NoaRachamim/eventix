@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import eventService from '../services/eventsService';
 import { Event } from '@eventix/shared';
 import EventCard from './EventCard';
-import {apiService, CheckHealth} from '../services/apiServices';
+import { apiService, CheckHealth } from '../services/apiServices';
 import { useTranslation } from 'react-i18next';
 import { FaUserCircle } from 'react-icons/fa';
 import 'react-tooltip/dist/react-tooltip.css';
@@ -21,10 +21,9 @@ import Form from './Form'; // <-- c'est ton vrai composant de formulaire
 import styles from "../css/Login.module.css";
 import FormTailwind from './Form'; // ייבוא הטופס
 import TablePagination from '@mui/material/TablePagination';
-
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
-const UserIcon = FaUserCircle as React.FC;
+  const UserIcon = FaUserCircle as React.FC;
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -38,19 +37,13 @@ const UserIcon = FaUserCircle as React.FC;
   const [totalPages, setTotalPages] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState<number>(5); // ברירת מחדל 5
   const [totalItem, setTotalItem] = useState<number>();
-
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false); // מצב חדש לניהול פתיחת הטופס
   const [showCreateModeDialog, setShowCreateModeDialog] = useState(false);
   const [templateToUse, setTemplateToUse] = useState<Partial<EventTemplate> | null>(null);
-
   const { t }: { t: (key: string) => string } = useTranslation();
   const navigate = useNavigate();
-<<<<<<< HEAD
-   const loadEvents = async (page: number = currentPage) => {
-=======
   const loadEvents = async (page: number = currentPage, perPage: number = itemsPerPage) => {
->>>>>>> main
     try {
       setLoading(true);
       setError(null);
@@ -75,8 +68,8 @@ const UserIcon = FaUserCircle as React.FC;
         }
         setUpcomingEvents(upcoming);
         setPastEvents(past);
-        console.log("upcoming events",Upcomingevents)
-         console.log("past events",PastEvents)
+        console.log("upcoming events", Upcomingevents)
+        console.log("past events", PastEvents)
       }
       else {
         setError('Failed to fetch events');
@@ -88,7 +81,6 @@ const UserIcon = FaUserCircle as React.FC;
       setLoading(false);
     }
   };
-
   const checkHealth = async () => {
     try {
       const health = await CheckHealth();
@@ -101,22 +93,18 @@ const UserIcon = FaUserCircle as React.FC;
       setHealthStatus('unhealthy');
     }
   };
-
   // בטעינה ראשונית
   useEffect(() => {
     loadEvents();
     checkHealth();
   }, []);
-
   // כל פעם שמשתנה itemsPerPage
   useEffect(() => {
     loadEvents(1, itemsPerPage); // חזרה לעמוד ראשון
   }, [itemsPerPage]);
-
   const handleEventClick = (event: Event) => {
     navigate(`/event/${event.id}`);
   };
-
   const handleDelete = async (id: string) => {
     const result = await Swal.fire({
       title: t('EventList.confirm delete'),
@@ -125,7 +113,7 @@ const UserIcon = FaUserCircle as React.FC;
       confirmButtonText: t('EventList.delete'),
       cancelButtonText: t('EventList.cancel'),
       confirmButtonColor: '#d33',
-      cancelButtonColor: '#3085d6',
+      cancelButtonColor: '#3085D6',
     });
     if (!result.isConfirmed) return;
     try {
@@ -136,22 +124,18 @@ const UserIcon = FaUserCircle as React.FC;
       toast.error(t('EventList.delete error'), { position: 'top-center', autoClose: 3000 });
     }
   };
-
   // פתיחת הטופס
   const openForm = () => {
     setIsFormOpen(true);
   };
-
   // סגירת הטופס
   const closeForm = () => {
     setIsFormOpen(false);
   };
-
   // טיפול בהצלחת יצירת אירוע
   const handleFormSuccess = () => {
     loadEvents(); // טעינה מחדש של האירועים
   };
-
   //כדי לדעת מי מחובר... דרך ה API
   useEffect(() => {
     const loadUser = async () => {
@@ -164,63 +148,45 @@ const UserIcon = FaUserCircle as React.FC;
     };
     loadUser();
   }, []);
-
   const clearSelection = () => {
     setSelectedEvent(null);
   };
-
   return (
-<<<<<<< HEAD
-      <div>
-    <header style={{
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      padding: '8px 10px',
-      backgroundColor: '#282c34',
-      color: 'white'
-    }}>
-      <h2>{t('EventList.events')} ({events.length})</h2>
-=======
     <div>
       <header style={{
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
         padding: '8px 10px',
-        backgroundColor: '#282c34',
+        backgroundColor: '#282C34',
         color: 'white'
       }}>
         <h2>{t('EventList.events')} ({totalItem})</h2>
->>>>>>> main
-
-      <div style={{ fontSize: '14px', opacity: 0.8 }}>
-        {t('EventList.backend status')}:
-        <span style={{
-          color: healthStatus === 'healthy' ? 'lightgreen' : 'salmon',
-          fontWeight: 'bold',
-          marginLeft: '6px'
-        }}>
-          {healthStatus}
-        </span>
-      </div>
-
-      <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-        <button
-          onClick={() => loadEvents(currentPage)}
-          disabled={loading}
-          style={{
-            padding: '8px 16px',
-            backgroundColor: loading ? '#ccc' : '#28a745',
-            color: 'white',
-            border: 'none',
-            borderRadius: '4px',
-            cursor: loading ? 'not-allowed' : 'pointer'
-          }}
-        >
-          {loading ? t('EventList.loading') + '...' : t('EventList.refresh')}
-        </button>
-
+        <div style={{ fontSize: '14px', opacity: 0.8 }}>
+          {t('EventList.backend status')}:
+          <span style={{
+            color: healthStatus === 'healthy' ? 'lightgreen' : 'salmon',
+            fontWeight: 'bold',
+            marginLeft: '6px'
+          }}>
+            {healthStatus}
+          </span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+          <button
+            onClick={() => loadEvents(currentPage)}
+            disabled={loading}
+            style={{
+              padding: '8px 16px',
+              backgroundColor: loading ? '#ccc' : '#28A745',
+              color: 'white',
+              border: 'none',
+              borderRadius: '4px',
+              cursor: loading ? 'not-allowed' : 'pointer'
+            }}
+          >
+            {loading ? t('EventList.loading') + '...' : t('EventList.refresh')}
+          </button>
           <button
             data-tooltip-id="profile-tooltip"
             data-tooltip-content="Go to Profile"
@@ -234,8 +200,6 @@ const UserIcon = FaUserCircle as React.FC;
               padding: 0
             }}
           >
-
-
             {profileImage ? (
               <img
                 src={profileImage}
@@ -254,11 +218,8 @@ const UserIcon = FaUserCircle as React.FC;
           </button>
           <Tooltip id="profile-tooltip" place="bottom" />
         </div>
-
-
       </header>
       <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
-
         {/*מציג את תיבה+ מספר אירועים לעמוד*/}
         {/* <div style={{ marginBottom: '20px', textAlign: 'left' }}>
           <label htmlFor="perPageSelect" style={{ marginRight: '8px', fontWeight: 'bold', direction: 'rtl' }}>
@@ -282,9 +243,7 @@ const UserIcon = FaUserCircle as React.FC;
             ))}
           </select>
         </div>
-
         {/* כפתור הוספת אירוע */}
-
         <TablePagination
           component="div"
           count={totalItem ?? 0}
@@ -303,12 +262,11 @@ const UserIcon = FaUserCircle as React.FC;
            rowsPerPageOptions={[5, 10, 20, 50]}
         />
         {/*כפתור להוספת אירוע*/}
-
         <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
           <button
             style={{
               marginRight: '10px',
-              backgroundColor: '#28a745',
+              backgroundColor: '#28A745',
               color: 'white',
               padding: '6px 12px',
               borderRadius: '4px',
@@ -318,7 +276,7 @@ const UserIcon = FaUserCircle as React.FC;
             }}
             onClick={() => setShowCreateModeDialog(true)} // <-- Ouvre le dialog de choix au lieu du formulaire direct
             onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#218838'}
-            onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#28a745'}
+            onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#28A745'}
             onMouseDown={(e) => e.currentTarget.style.transform = 'scale(0.98)'}
             onMouseUp={(e) => e.currentTarget.style.transform = 'scale(1)'}
           >
@@ -338,10 +296,7 @@ const UserIcon = FaUserCircle as React.FC;
               setIsFormOpen(true);            // ouvre le formulaire pré-rempli
             }}
           />
-
-
-
-        </div>
+          </div>
         {isFormOpen && (
           <Form
             onClose={() => {
@@ -358,8 +313,6 @@ const UserIcon = FaUserCircle as React.FC;
             onClose={closeForm}
             onSuccess={handleFormSuccess}
           /> */}
-
-
         {/*הצגת שורות וכרטיסים*/}
         <div style={{ marginBottom: '20px' }}>
           {/*הצגת  וכרטיסים*/}
@@ -367,7 +320,7 @@ const UserIcon = FaUserCircle as React.FC;
             onClick={() => setViewMode('cards')}
             style={{
               marginRight: '10px',
-              backgroundColor: viewMode === 'cards' ? '#007bff' : '#ccc',
+              backgroundColor: viewMode === 'cards' ? '#007BFF' : '#ccc',
               color: 'white',
               padding: '6px 12px',
               borderRadius: '4px',
@@ -381,7 +334,7 @@ const UserIcon = FaUserCircle as React.FC;
           <button
             onClick={() => setViewMode('rows')}
             style={{
-              backgroundColor: viewMode === 'rows' ? '#007bff' : '#ccc',
+              backgroundColor: viewMode === 'rows' ? '#007BFF' : '#ccc',
               color: 'white',
               padding: '6px 12px',
               borderRadius: '4px',
@@ -392,7 +345,6 @@ const UserIcon = FaUserCircle as React.FC;
             {t('EventList.row display')}
           </button>
         </div>
-
         {/* אירועים עתידיים */}
         {Upcomingevents.length > 0 ? (
           <div style={{ marginBottom: '40px' }}>
@@ -406,34 +358,24 @@ const UserIcon = FaUserCircle as React.FC;
                     onClick={handleEventClick}
                     onDelete={handleDelete}
                     isOrganizer={currentUserId === event.createdBy}
-<<<<<<< HEAD
-=======
-
->>>>>>> main
                   />
                 ))}
               </div>
             ) : (
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
-<<<<<<< HEAD
-                  <tr style={{ backgroundColor: '#f2f2f2' }}>
-=======
-                  ל‚’<tr style={{ backgroundColor: '#f2f2f2' }}>
+                  ל‚’<tr style={{ backgroundColor: '#F2F2F2' }}>
                     <th></th> {/* עמודה למחיקה */}
->>>>>>> main
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.title')}</th>
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.date')}</th>
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.location')}</th>
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.role')}</th>
-                    <th></th>
+                    <th></th> {/* עמודה לצפייה */}
                   </tr>
                 </thead>
                 <tbody>
                   {Upcomingevents.map((event) => (
                     <tr key={event.id}>
-<<<<<<< HEAD
-=======
                       <td style={{ padding: '10px', border: '1px solid #ddd', textAlign: 'center' }}>
                         {event.createdBy === currentUserId && (
                           <button
@@ -449,7 +391,6 @@ const UserIcon = FaUserCircle as React.FC;
                           >{t('EventList.delete')}</button>
                         )}
                       </td>
->>>>>>> main
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.title}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{new Date(event.datetime).toLocaleString()}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.location}</td>
@@ -458,14 +399,14 @@ const UserIcon = FaUserCircle as React.FC;
                         <button
                           style={{
                             padding: '4px 8px',
-                            backgroundColor: loading ? '#ccc' : '#28a745',
+                            backgroundColor: loading ? '#ccc' : '#28A745',
                             color: 'white',
                             border: 'none',
                             borderRadius: '4px',
                             cursor: loading ? 'not-allowed' : 'pointer'
                           }}
                           onClick={() => handleEventClick(event)}
-                        >צפייה</button>
+                        >{t('EventList.show')}</button>
                       </td>
                     </tr>
                   ))}
@@ -502,28 +443,9 @@ const UserIcon = FaUserCircle as React.FC;
                 ))}
               </div>
             ) : (
-<<<<<<< HEAD
-                <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                  <thead>
-                    <tr style={{ backgroundColor: '#f2f2f2' }}>
-                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.title')}</th>
-                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.datetime')}</th>
-                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.location')}</th>
-                      <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.role')}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {PastEvents.map((event) => (
-                      <tr key={event.id}>
-                        <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.title}</td>
-                        <td style={{ padding: '10px', border: '1px solid #ddd' }}>{new Date(event.datetime).toLocaleString()}</td>
-                        <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.location}</td>
-                        <td style={{ padding: '10px', border: '1px solid #ddd' }}>participant</td>
-                          <button
-=======
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f2f2f2' }}>
+                  <tr style={{ backgroundColor: '#F2F2F2' }}>
                     <th></th> {/* עמודה למחיקה */}
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.title')}</th>
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.datetime')}</th>
@@ -536,7 +458,6 @@ const UserIcon = FaUserCircle as React.FC;
                   {PastEvents.map((event) => (
                     <tr key={event.id}>
                       <td style={{ padding: '10px', border: '1px solid #ddd', textAlign: 'center' }}>
-
                         {event.createdBy === currentUserId && (
                           <button
                             style={{
@@ -558,7 +479,7 @@ const UserIcon = FaUserCircle as React.FC;
                       <button
                         style={{
                           padding: '4px 8px',
-                          backgroundColor: loading ? '#ccc' : '#28a745',
+                          backgroundColor: loading ? '#ccc' : '#28A745',
                           color: 'white',
                           border: 'none',
                           borderRadius: '4px',
@@ -567,180 +488,104 @@ const UserIcon = FaUserCircle as React.FC;
                         onClick={() => handleEventClick(event)}>צפייה</button>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>
                         <button
->>>>>>> main
                           style={{
                             padding: '4px 8px',
-                            backgroundColor: loading ? '#ccc' : '#28a745',
+                            backgroundColor: loading ? '#ccc' : '#28A745',
                             color: 'white',
                             border: 'none',
                             borderRadius: '4px',
                             cursor: loading ? 'not-allowed' : 'pointer'
                           }}
-                          onClick={() => handleEventClick(event)}>צפייה</button>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-            </div>
-          ) : (
-            <div style={{ textAlign: 'center', padding: '20px', color: '#666' }}>
-             {t('EventList.there are no previous events')}
-            </div>
-          )}
-
-
-<<<<<<< HEAD
-    
-     
-=======
->>>>>>> main
-
-      {selectedEvent && (
-        <div>
-          <button
-            onClick={clearSelection}
-            style={{
-              marginBottom: '20px',
-              padding: '8px 16px',
-              backgroundColor: '#007bff',
-              color: 'white',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: 'pointer',
-            }}
-          >
-            ← {t('EventList.back to events')}
-          </button>
-
-          <h2>{t('EventList.event details')}</h2>
-          <EventCard event={selectedEvent} />
-        </div>
-      )}
-  
+                          onClick={() => handleEventClick(event)}
+                        >{t('EventList.show')}</button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        ) : (
+          <div style={{ textAlign: 'center', padding: '20px', color: '#666' }}>
+            {t('EventList.there are no previous events')}
+          </div>
+        )}
         {error && (
           <div style={{
             padding: '12px',
-            backgroundColor: '#f8d7da',
-            color: '#721c24',
-            border: '1px solid #f5c6cb',
+            backgroundColor: '#F8D7DA',
+            color: '#721C24',
+            border: '1px solid #F5C6CB',
             borderRadius: '4px',
             marginBottom: '20px'
           }}>
             Error: {error}
           </div>
         )}
-
-        {/* {loading ? (
-          <div style={{ textAlign: 'center', padding: '40px' }}>
-            Loading events...
-          </div>
-<<<<<<< HEAD
-        ) : events.length > 0 ? (
+        {/* פרופיל צידי */}
+        {isProfileOpen && (
           <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-            gap: '16px'
+            position: 'fixed',
+            top: 0,
+            right: 0,
+            width: '400px',
+            height: '100%',
+            backgroundColor: 'white',
+            boxShadow: '-2px 0 5px rgba(0,0,0,0.3)',
+            zIndex: 1000,
+            overflowY: 'auto',
+            transition: 'transform 0.3s ease-in-out'
           }}>
-            {events.map((event) => (
-              <EventCard
-                key={event.id}
-                event={event}
-                onClick={() => navigate(`/event/${event.id}`)}
-              />
-            ))}
+            <button
+              onClick={() => setIsProfileOpen(false)}
+              style={{
+                position: 'absolute',
+                top: 10,
+                right: 10,
+                fontSize: '1.5em',
+                border: 'none',
+                background: 'none',
+                cursor: 'pointer'
+              }}
+            >
+              ✕
+            </button>
+            <Profile embedded={true} onImageChange={setProfileImage} />
           </div>
-        ) : (
-          <div style={{ textAlign: 'center', padding: '40px', color: '#666' }}>
-            No events found
-          </div>
-        )} */}
-      
-
-      {/* פרופיל צידי */}
-      {isProfileOpen && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          right: 0,
-          width: '400px',
-          height: '100%',
-          backgroundColor: 'white',
-          boxShadow: '-2px 0 5px rgba(0,0,0,0.3)',
-          zIndex: 1000,
-          overflowY: 'auto',
-          transition: 'transform 0.3s ease-in-out'
-        }}>
-          <button
-            onClick={() => setIsProfileOpen(false)}
-            style={{
-              position: 'absolute',
-              top: 10,
-              right: 10,
-              fontSize: '1.5em',
-              border: 'none',
-              background: 'none',
-              cursor: 'pointer'
-            }}
-          >
-            ✕
-          </button>
-          <Profile embedded={true} onImageChange={setProfileImage} />
-        </div>
-      )}
-        
-=======
         )}
-
->>>>>>> main
         {/*כל מה שקשור לPaging*/}
-          {totalPages > 1 && (
-            <div style={{ textAlign: 'center', marginTop: '40px' }}>
-              <button
-                onClick={() => loadEvents(currentPage - 1)}
-                disabled={currentPage === 1}
-                style={{
-                  marginRight: '10px',
-                  padding: '6px 12px',
-                  cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
-                }}
-              >
-                {t('EventList.previous')}
-              </button>
-
-              {[...Array(totalPages)].map((_, index) => {
-                const pageNum = index + 1;
-                return (
-                  <button
-                    key={pageNum}
-                    onClick={() => loadEvents(pageNum)}
-                    style={{
-                      margin: '0 4px',
-                      fontWeight: currentPage === pageNum ? 'bold' : 'normal',
-                      textDecoration: currentPage === pageNum ? 'underline' : 'none',
-                      padding: '6px 12px',
-                    }}
-                  >
-                    {pageNum}
-                  </button>
-                );
-              })}
-
-<<<<<<< HEAD
-              <button
-                onClick={() => loadEvents(currentPage + 1)}
-                disabled={currentPage === totalPages}
-                style={{
-                  marginLeft: '10px',
-                  padding: '6px 12px',
-                  cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
-                }}
-              >
-                {t('EventList.next')}
-              </button>
-            </div>
-          )}
-=======
+        {totalPages > 1 && (
+          <div style={{ textAlign: 'center', marginTop: '40px' }}>
+            <button
+              onClick={() => loadEvents(currentPage - 1)}
+              disabled={currentPage === 1}
+              style={{
+                marginRight: '10px',
+                padding: '6px 12px',
+                cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
+              }}
+            >
+              {t('EventList.previous')}
+            </button>
+New
+1:27
+{[...Array(totalPages)].map((_, index) => {
+              const pageNum = index + 1;
+              return (
+                <button
+                  key={pageNum}
+                  onClick={() => loadEvents(pageNum)}
+                  style={{
+                    margin: '0 4px',
+                    fontWeight: currentPage === pageNum ? 'bold' : 'normal',
+                    textDecoration: currentPage === pageNum ? 'underline' : 'none',
+                    padding: '6px 12px',
+                  }}
+                >
+                  {pageNum}
+                </button>
+              );
+            })}
             <button
               onClick={() => loadEvents(currentPage + 1)}
               disabled={currentPage === totalPages}
@@ -754,7 +599,6 @@ const UserIcon = FaUserCircle as React.FC;
             </button>
           </div>
         )}
-
         {/*במקרה שלוחצים על אירוע*/}
         {selectedEvent && (
           <div>
@@ -763,7 +607,7 @@ const UserIcon = FaUserCircle as React.FC;
               style={{
                 marginBottom: '20px',
                 padding: '8px 16px',
-                backgroundColor: '#007bff',
+                backgroundColor: '#007BFF',
                 color: 'white',
                 border: 'none',
                 borderRadius: '4px',
@@ -772,15 +616,13 @@ const UserIcon = FaUserCircle as React.FC;
             >
               ← {t('EventList.back to events')}
             </button>
-
             <h2>{t('EventList.event details')}</h2>
             <EventCard event={selectedEvent} />
           </div>
         )}
->>>>>>> main
       </main>
+      <ToastContainer />
     </div>
   );
 }
-
 export default EventsList;

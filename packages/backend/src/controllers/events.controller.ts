@@ -32,12 +32,9 @@ const upload = multer({ storage })
 
 export const eventsController = {
 
-<<<<<<< HEAD
-=======
   uploadImage: upload.single('images'),
 
 
->>>>>>> main
   getAllEvents: async (req: Request, res: Response) => {
     try {
       // קבלת page ו-limit מה-query עם ערכים ברירת מחדל
@@ -77,12 +74,7 @@ export const eventsController = {
     
     try {
       //ברגד שיהיה middleWare מסודר
-<<<<<<< HEAD
-      // const userId = req.user?.userId;
-      const userId = 'cdc8c25f-08b3-498a-8b0f-48a3c8ebabdd'
-=======
       const userId = req.user?.userId;
->>>>>>> main
       const eventId = req.params.id
       // const userFlag=req.params?.flag? req.params.flag : false
       const checkAuth = req.query.checkAuth !== 'false';
@@ -92,15 +84,10 @@ export const eventsController = {
 
       console.log(userEvent)
       //מוודא שלמשתמש יש גישה לראות את פרטי האירוע
-<<<<<<< HEAD
-      // if (userEvent.find(x => x.eventId == eventId && x.userId == userId) == null)
-      //   return res.status(404).json({ success: false, error: 'you dont have access to see this event' });
-=======
       if(checkAuth){
       if (userEvent.find(x => x.eventId == eventId && x.userId == userId) == null)
         return res.status(404).json({ success: false, error: 'you dont have access to see this event' });
     }
->>>>>>> main
       //שולחת לפעולה של הדתה לקבל את פרטי האירוע
       const event = await getEventById(req.params.id);
       console.log(event)
@@ -137,7 +124,6 @@ export const eventsController = {
       });
     }
 
-<<<<<<< HEAD
     // בדיקת ערך לערך מספרי
     if (typeof expectedCount != 'number') {
       return res.status(400).json({
@@ -146,8 +132,6 @@ export const eventsController = {
       });
     }
 
-=======
->>>>>>> main
     try {
       const imagePath = req.file ? `/uploads/${req.file.filename}` : null
 
@@ -209,24 +193,6 @@ export const eventsController = {
     }
   },
 
-<<<<<<< HEAD
-  updateEvent: async (req: Request, res: Response) => {
-    try {
-      const eventId = req.params.id
-      const detailsParticipant = await getParticipantOfEvent(eventId)
-      console.log(detailsParticipant)
-      if (!detailsParticipant)
-        return res.status(400).json({ success: false, error: 'אין משתתפים באירוע שלך' })
-      return res.status(200).json({ success: true, data: detailsParticipant })
-    }
-    catch (error) {
-      console.log(error)
-      return res.status(500).json({ success: false, error: 'אירעה שגיאה' })
-    }
-  },
-
-=======
->>>>>>> main
   // updateEvent: async (req: Request, res: Response) => {
   //   try {
   //     const eventId = req.params.id;

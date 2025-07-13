@@ -1,21 +1,11 @@
 import { Router } from 'express';
 import { eventsController } from '../controllers/events.controller';
 import { authMiddleware } from '../middlewares/authMiddleware';
-<<<<<<< HEAD
-const router = Router();
-
-router.get('/', eventsController.getAllEvents);
-// router.get('/:id',authMiddleware, eventsController.getEventById);
-// router.post('/',authMiddleware, eventsController.createEvent);
-
-router.get('/:id', eventsController.getEventById);
-=======
 
 const router: Router = Router();
 
 router.get('/', eventsController.getAllEvents);
 router.get('/:id',authMiddleware, eventsController.getEventById);
->>>>>>> main
 
 router.get('/:eventId/attendees', eventsController.getEventAttendees);
 
