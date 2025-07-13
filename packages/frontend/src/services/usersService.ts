@@ -76,12 +76,12 @@ export const updateUser = async (id:string, name: string, email: string, languag
 // };
 
 export const fetchAuthenticatedUser = async (): Promise<User> => {
-  debugger;
   const response = await getRequest<UserResponse>('users/auth/user');
   //console.log('Response from /users/auth/user:', response);
 
   if (response.success && response.user) {
-    return response.user;
+    console.log('userid=====',response.user);
+    return response.user;   
   } else {
     throw new Error(response.error || response.message || 'Failed to fetch authenticated user');
   }

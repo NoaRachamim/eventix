@@ -1,7 +1,6 @@
 import { Request,Response } from "express";
 import { sendMail } from "../services/Email.service";
 
-
 export const EmailController={
 
 sendMail:async(req:Request,res:Response)=>{

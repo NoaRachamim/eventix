@@ -5,11 +5,10 @@ import { MenuActionType } from "@eventix/shared";
 import { fetchAuthenticatedUser } from "../services/usersService";
 import { User } from "@eventix/shared/src";
 
-const FrontEditDishForm = ({ dish, eventId, onClose, onUpdate }: {
+const FrontEditDishForm = ({ dish, eventId, onClose }: {
     dish: any;
     eventId: string;
     onClose?: () => void;
-    onUpdate?: () => void;
 }) => {
     const [canEditOrRemove, setCanEditOrRemove] = useState<boolean | null>(null);
     const [Tags, setTags] = useState<string[]>(dish.tags || []);
@@ -32,9 +31,9 @@ const FrontEditDishForm = ({ dish, eventId, onClose, onUpdate }: {
     
             const timer = setTimeout(() => {
               onClose?.();
-            }, 3000);
+            }, 1000);
     
-            return () => clearTimeout(timer); // יפנה את הטיימר אם הקומפוננטה תוסר
+            return () => clearTimeout(timer);
           }
     
         } catch (err) {
@@ -73,7 +72,6 @@ const FrontEditDishForm = ({ dish, eventId, onClose, onUpdate }: {
             const result = await UseHandleMenuActionFunction(updatedRow, userId?.id ?? '');
             if (result)
                 alert("השינויים נשמרו בהצלחה");
-            onUpdate?.();
             onClose?.();
         } catch (error) {
             console.error("שגיאה בשמירה:", error);

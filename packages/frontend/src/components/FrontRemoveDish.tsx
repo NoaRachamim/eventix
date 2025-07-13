@@ -8,12 +8,10 @@ const FronRemovebutton = ({
     dish,
     eventId,
     onClose,
-    onUpdate,
 }: {
     dish: any;
     eventId: string;
     onClose?: () => void;
-    onUpdate?: () => void;
 }) => {
     const [canEditOrRemove, setCanEditOrRemove] = useState<boolean | null>(null);
     const myAction: MenuActionType = 'remove_dish';
@@ -35,7 +33,7 @@ const FronRemovebutton = ({
       
               const timer = setTimeout(() => {
                 onClose?.();
-              }, 3000);
+              }, 1000);
       
               return () => clearTimeout(timer); // יפנה את הטיימר אם הקומפוננטה תוסר
             }
@@ -70,8 +68,6 @@ const FronRemovebutton = ({
             };
             const result = await UseHandleMenuActionFunction(Removedish, userId?.id ?? '');
             if (result)
-                alert("המנה נמחקה בהצלחה");
-            onClose?.();
             onClose?.();
         } catch (error) {
             console.error("שגיאה במחיקה:", error);

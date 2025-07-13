@@ -1,6 +1,6 @@
 {
-  "menu":"Show Menu",
-  "participants":"Participants with dietary restrictions",
+  "menu": "Show Menu",
+  "participants": "Participants with dietary restrictions",
   "title": "Eventix",
   "not_found": "404 - Page not found",
   "Events": {
@@ -14,15 +14,14 @@
     "role": "Role",
     "expected guests": "Expected Guests",
     "where": "Where",
-    "when": "When",
-    "delete": "Delete Event"
+    "when": "When"
   },
   "EventDetails": {
     "loading details": "Loading details",
     "event details": "Event Details",
     "back to events": "Back to Events",
     "edit event": "Edit Event",
-    "menu":"Show Menu",
+    "menu": "Show Menu",
     "update success": "Event updated successfully",
     "update error": "Error updating event",
     "no changes made": "No changes were made to the event",
@@ -41,7 +40,7 @@
     "date": "Date",
     "title": "Title",
     "upcoming events": "Upcoming Events",
-     "past events": "Past Events",
+    "past events": "Past Events",
     "error": "Error",
     "card display": "Card Display",
     "row display": "Row Display",
@@ -87,8 +86,7 @@
     "cancel": "Cancel",
     "image": "Image"
   },
-
-   "MenuDisplay": {
+  "MenuDisplay": {
     "loading": "Loading menu...",
     "title": "Menu for",
     "no_items": "No categories or dishes to display.",
@@ -98,42 +96,57 @@
     "not_assigned": "Not Assigned",
     "notes": "Notes:",
     "unassign": "Unassign",
-    "assign_to_user": "Assign"
-    ,"no_dishes_in_category": "No dishes in this category."
-      ,"no_event_id": "No event ID provided."
-
+    "assign_to_user": "Assign",
+    "no_dishes_in_category": "No dishes in this category.",
+    "no_event_id": "No event ID provided."
   },
   "EventExpired": {
     "error_title": "Error",
     "expired_message": "This event has been cancelled or has already passed.",
     "apology_message": "We apologize for the inconvenience."
   },
-  "EventPreview":{
-  "menu":"menu",
-  "signin":"sign in",
-  "signup":"sign up",
-  "seaMenu":"Please log in to access the menu"
+  "EventPreview": {
+    "menu": "menu",
+    "signin": "sign in",
+    "signup": "sign up",
+    "seaMenu": "Please log in to access the menu"
   },
   "EventSharedView": {
     "dietary": "Dietary restrictions",
     "participants": "Number of participants",
     "copyLink": "Copy link",
     "linkCopied": "Link copied"
-},
- "MealEventView ":{
-  "titleMealInvitation": "Go to the meal join screen",
-  "join_meal": "Join this meal",
-  "decline_meal": "No thanks",
-  "meal_menu": "Meal Menu",
-  "participants_list": "Participants",
-  "dish_name": "Dish Name",
-  "dish_brought_by": "Brought By",
-  "participant_name": "Participant",
-  "participant_diet": "Dietary Restriction",
-  "none": "—",
-  "error_prefix": "error",
-  "Unknown error":"Unknown error"
-
-}
-
+  },
+  "MealEventView ": {
+    "titleMealInvitation": "Go to the meal join screen",
+    "join_meal": "Join this meal",
+    "decline_meal": "No thanks",
+    "meal_menu": "Meal Menu",
+    "participants_list": "Participants",
+    "dish_name": "Dish Name",
+    "dish_brought_by": "Brought By",
+    "participant_name": "Participant",
+    "participant_diet": "Dietary Restriction",
+    "none": "—",
+    "error_prefix": "error",
+    "Unknown error": "Unknown error"
+  },
+  "addCategory": {
+    "mainButtonName": "Add Category",
+    "insertNewCategory": "Insert New Category",
+    "newCategoryPlaceholder": "Category Name",
+    "addButton": "Add",
+    "cancelButton": "Cancel",
+    "inCorrectInput": {
+      "nothing": "You have not yet entered a category name",
+      "short": "Category name is too short",
+      "startDigit": "Category name can't start with char or digit"
+    },
+    "alert": {
+      "unknownEvent": "unknown event",
+      "unknownUser": "You are not yet identified",
+      "error": "Adding the category failed :",
+      "success": "new category added successfully"
+    }
+  }
 }
