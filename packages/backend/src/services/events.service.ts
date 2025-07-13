@@ -310,7 +310,7 @@ export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
 
 import jwt from 'jsonwebtoken';
 import { send } from 'process';
-import { sendMail } from './email.Service';
+import { sendMail } from './Email.service';
 //פונקציה להצטרפות לאירוע מסויים
 export async function handleJoinEvent(userId: string, token: string): Promise<{
   status: number;
