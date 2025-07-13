@@ -1,6 +1,6 @@
 
 import { Request, Response } from 'express';
-import { addUserActivity, getMonthlyActiveUsersByApp } from "../services/user_activity.service";
+import { addUserActivity, getMonthlyActiveUsersByApp,getUserAcquisitionAnalytics } from "../services/user_activity.service";
 export const userActinityController = {
   addUserActivity: async (req: Request, res: Response) => {
     try {
