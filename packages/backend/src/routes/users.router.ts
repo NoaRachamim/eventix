@@ -5,7 +5,6 @@ import { upload } from '../middlewares/upload.middleware';
 import { clearAuthCookies } from '../services/users.service';
 
 
-
 const router: Router = Router();
 router.put('/update/:id', usersController.updateUser);
 router.get('/auth/user', authMiddleware, usersController.getAuthenticatedUser);
@@ -35,5 +34,7 @@ router.post('/unlink-google', authMiddleware, usersController.unlinkGoogle);
 
 router.get('/', usersController.getAllUsers);
 router.get('/:id', usersController.getUserById);
+router.get('/getUserDietaryRestrictions/:id', usersController.getUserDietaryRestrictions);
+router.delete('/:userId/removeImage', usersController.removeImage);
 
 export default router;

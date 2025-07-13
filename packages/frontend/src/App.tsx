@@ -9,9 +9,9 @@ import LanguageSwitcher from './components/LanguageSwitcher';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import MenuDisplay from './components/MenuDisplay';
-import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
-import SignupForm from './components/Signup/SignupForm';
 import i18n from './i18n/i18n';
+import { ToastContainer } from 'react-toastify';
+import SignupForm from './components/Signup/SignupForm';
 
 
 function App() {

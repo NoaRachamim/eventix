@@ -1,5 +1,5 @@
-import { User } from '@eventix/shared';
-import { getRequest, postRequest,putRequest ,deleteRequest} from './apiServices';
+import { DietaryRestriction, User } from '@eventix/shared';
+import { getRequest, postRequest,putRequest,deleteRequest } from './apiServices';
 
 interface UserResponse {
   success: boolean;
@@ -20,6 +20,12 @@ export interface UserProfile {
   language: string;
   dietaryRestrictions: string[];
   // שדות נוספים לפי השרת
+}
+interface DietaryRestrictionsResponse {
+  success: boolean;
+  data: DietaryRestriction[];
+  error?: string;
+  message?: string;
 }
 interface ChangePasswordResponse {
     success: boolean;
@@ -111,6 +117,19 @@ export const linkGoogleAccount = async (token: string): Promise<{ googleId: stri
 export const unlinkGoogleAccount = async (): Promise<{ success: boolean; message: string }> => {
   return await postRequest<{ success: boolean; message: string }>('users/unlink-google', {});
 };
+export const getUserDietaryRestrictions = async (userId: string): Promise<DietaryRestriction[]> => {
+  const response = await getRequest<DietaryRestrictionsResponse>(`users/getUserDietaryRestrictions/${userId}`);
+  console.log('Response from /users/getUserDietaryRestrictions:', response);
+
+  if (response.success && response.data) {
+    return response.data;
+  } else {
+    throw new Error(response.error || response.message || 'Failed to fetch user dietary restrictions');
+  }
+}
+export const removeProfileImage = async (userId: string): Promise<{ success: boolean; message: string }> => {
+  return await deleteRequest<{ success: boolean; message: string }>(`users/${userId}/removeImage`);
+};///api/users/:userId/removeImage
 
 export const deleteAccount = async (id: string): Promise<boolean> => {
   try {
