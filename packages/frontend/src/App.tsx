@@ -16,6 +16,7 @@ import { ToastContainer } from 'react-toastify';
 import SignupForm from './components/Signup/SignupForm';
 import { CssBaseline } from '@mui/material';
 import { MealTrainForm } from './components/MealTrainForm';
+import AddUserActivity from './components/addUserActivity';
 
 
 
@@ -58,8 +59,7 @@ function App() {
           </div>
           <h1>{t('title')}</h1>
               <LanguageSwitcher />
-
-
+              <AddUserActivity></AddUserActivity>
         </header>
 
         <Routes>
