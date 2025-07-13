@@ -31,7 +31,7 @@ const EventShareRouter: React.FC = () => {
         console.warn("error:", err.message);
         setIsExpired(true);
       });
-  }, [token]);
+  }, [token]) ;
 
   if (isExpired) return <EventExpired />;
   if (!event) return <div>טוען את פרטי האירוע...</div>;

@@ -85,7 +85,8 @@
     "expected guests": "אורחים צפויים",
     "where": "איפה",
     "when": "מתי",
-    "delete": "מחק אירוע"
+    "delete": "מחק אירוע",
+    "limited": "מוגבל"
   },
   "EventDetails": {
     "loading details": "טוען נתונים",
@@ -115,7 +116,7 @@
     "error": "שגיאה",
     "card display": "תצוגת כרטיסים",
     "row display": "תצוגת שורות",
-    "Number of events per page": "מספר אירועים לעמוד",
+    "Rows per page": "כמות אירועים לעמוד",
     "refresh": "רענן",
     "loading": "טוען",
     "backend status": "מצב אחורי",
@@ -201,5 +202,18 @@
     "none": "—",
     "error_prefix": "שגיאה",
     "Unknown error": "נתקל בשגיאה"
+  },
+  "Template": {
+    "create_event": "יצירת אירוע",
+    "choose_template": "בחר טמפלט",
+    "hide_a_peek": "הסתר הצצה",
+    "template_choosen": "בחירת טמפלט זה",
+    "peek": "הצצה",
+    "to_create_event": "ליצירת אירוע",
+    "choose": "-- בחר --",
+    "party": "מסיבה",
+    "army": "צבא",
+    "birthday": "יום הולדת",
+    "cancel": "ביטול"
   }
 }

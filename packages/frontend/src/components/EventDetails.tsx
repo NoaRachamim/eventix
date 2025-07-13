@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Event } from '@eventix/shared';
+import { Event} from '@eventix/shared';
 import EventCard from './EventCard';
 import EditEvent from './EditEvent';
 import eventsService from '../services/eventsService';
@@ -11,14 +11,9 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { Square2StackIcon } from '@heroicons/react/24/outline';
 
-interface EventDetailsProps {
-  token: string;
-}
-
 const EventDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-
   const { t }: { t: (key: string) => string } = useTranslation();
 
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
@@ -47,7 +42,7 @@ const EventDetails = () => {
       try {
         setLoading(true);
         setError(null);
-        const data = await eventsService.getEventById(id);
+        const data = await eventsService.getEventById(id,false);
         setSelectedEvent(data);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Error loading event data');
@@ -55,8 +50,9 @@ const EventDetails = () => {
         setLoading(false);
       }
     };
-    loadEventDetails();
+    loadEventDetails(); 
   }, [id]);
+
 
   const isOrganizer = selectedEvent?.createdBy === currentUserId;
   console.log('createdBy:', selectedEvent?.createdBy, 'currentUserId:', currentUserId);
@@ -126,7 +122,8 @@ const EventDetails = () => {
       toast.error(t('EventDetails.duplicate error'), { position: 'top-center', autoClose: 2500 });
     }
   };
-  const location = useLocation();
+ 
+   const location = useLocation();
   const fullUrl = window.location.origin + location.pathname + location.search;
   const [copied, setCopied] = useState(false);
   const handleShare = async () => {
@@ -156,14 +153,14 @@ const EventDetails = () => {
         {selectedEvent && <EventCard event={selectedEvent} />}
         <ShowMenu eventId={id != undefined ? id : "123"} />
 
-<div className="max-w-md mx-auto bg-white shadow-lg rounded-2xl p-6 border border-gray-200">
-        <div className="bg-gray-100 px-3 py-2 rounded-lg flex items-center justify-between">
-          <span className="text-sm text-gray-700 break-all">{fullUrl}</span>
-          <button onClick={handleShare} title="העתק קישור">
-            <Square2StackIcon className="h-5 w-5 text-gray-600 hover:text-gray-800 transition" />
-          </button>
+        <div className="max-w-md mx-auto bg-white shadow-lg rounded-2xl p-6 border border-gray-200">
+          <div className="bg-gray-100 px-3 py-2 rounded-lg flex items-center justify-between">
+            <span className="text-sm text-gray-700 break-all">{fullUrl}</span>
+            <button onClick={handleShare} title="העתק קישור">
+              <Square2StackIcon className="h-5 w-5 text-gray-600 hover:text-gray-800 transition" />
+            </button>
+          </div>
         </div>
-</div>
         {copied && (
           <div className="fixed bottom-4 right-4 bg-white text-600 text-sm px-4 py-2 rounded shadow-lg z-50">
             הקישור הועתק
