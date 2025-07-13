@@ -16,6 +16,8 @@ import { ToastContainer } from 'react-toastify';
 import SignupForm from './components/Signup/SignupForm';
 import { CssBaseline } from '@mui/material';
 import { MealTrainForm } from './components/MealTrainForm';
+import AppHome from './components/HomePage';
+import Navbar from './components/Navbar';
 
 
 
@@ -51,18 +53,10 @@ function App() {
   return (
     <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
       <Router>
-        <header  className="App-header">
-          <h1 style={{ fontSize: '48px', margin: 0 }}>Eventix</h1>
-          <div style={{ fontSize: '14px', opacity: 0.8 }}>
-            {/* סטטוס בריאות יועבר מהקומפוננטה הפנימית */}
-          </div>
-          <h1>{t('title')}</h1>
-              <LanguageSwitcher />
-
-
-        </header>
+        <Navbar></Navbar>
 
         <Routes>
+          <Route path="/AppHome" element={<AppHome/> }/>
           <Route path="/" element={<Login/> }/>
           <Route path="/events" element={
             <ThemeProvider theme={theme}>

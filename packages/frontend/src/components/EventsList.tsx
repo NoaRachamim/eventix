@@ -176,69 +176,6 @@ function EventsList() {
         color: 'white'
       }}>
         <h2>{t('EventList.events')} ({totalItem})</h2>
-
-        <div style={{ fontSize: '14px', opacity: 0.8 }}>
-          {t('EventList.backend status')}:
-          <span style={{
-            color: healthStatus === 'healthy' ? 'lightgreen' : 'salmon',
-            fontWeight: 'bold',
-            marginLeft: '6px'
-          }}>
-            {healthStatus}
-          </span>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-          <button
-            onClick={() => loadEvents(currentPage)}
-            disabled={loading}
-            style={{
-              padding: '8px 16px',
-              backgroundColor: loading ? '#ccc' : '#28a745',
-              color: 'white',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: loading ? 'not-allowed' : 'pointer'
-            }}
-          >
-            {loading ? t('EventList.loading') + '...' : t('EventList.refresh')}
-          </button>
-
-          <button
-            data-tooltip-id="profile-tooltip"
-            data-tooltip-content="Go to Profile"
-            onClick={() => setIsProfileOpen(true)}
-            style={{
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              fontSize: '1.8em',
-              color: 'white',
-              padding: 0
-            }}
-          >
-
-
-            {profileImage ? (
-              <img
-                src={profileImage}
-                alt="Profile"
-                style={{
-                  width: '42px',
-                  height: '42px',
-                  borderRadius: '50%',
-                  objectFit: 'cover',
-                  border: '2px solid white'
-                }}
-              />
-            ) : (
-              <UserIcon />
-            )}
-          </button>
-          <Tooltip id="profile-tooltip" place="bottom" />
-        </div>
-
-
       </header>
       <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
 
@@ -558,38 +495,6 @@ function EventsList() {
             marginBottom: '20px'
           }}>
             Error: {error}
-          </div>
-        )}
-
-        {/* פרופיל צידי */}
-        {isProfileOpen && (
-          <div style={{
-            position: 'fixed',
-            top: 0,
-            right: 0,
-            width: '400px',
-            height: '100%',
-            backgroundColor: 'white',
-            boxShadow: '-2px 0 5px rgba(0,0,0,0.3)',
-            zIndex: 1000,
-            overflowY: 'auto',
-            transition: 'transform 0.3s ease-in-out'
-          }}>
-            <button
-              onClick={() => setIsProfileOpen(false)}
-              style={{
-                position: 'absolute',
-                top: 10,
-                right: 10,
-                fontSize: '1.5em',
-                border: 'none',
-                background: 'none',
-                cursor: 'pointer'
-              }}
-            >
-              ✕
-            </button>
-            <Profile embedded={true} onImageChange={setProfileImage} />
           </div>
         )}
 

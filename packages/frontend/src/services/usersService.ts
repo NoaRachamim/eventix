@@ -170,3 +170,7 @@ export const sendAccountDeletedEmail = async (
     return false;
   }
 };
+
+export const userAccount = async (id: string): Promise<{ accountId: string }> => {
+  return await getRequest<{ accountId: string }>(`/users/accountNum/${id}`);
+};
