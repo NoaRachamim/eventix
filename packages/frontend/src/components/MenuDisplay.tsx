@@ -286,6 +286,7 @@ const MenuDisplay: React.FC = () => {
                     {categoryDishes?.map(({ item, assignedUser }) => {
                       const isAssigned = !!assignedUser;
                       const isMine = assignedUser?.id === loggedInUserId;
+
                       return (
                         <div key={item.id} className="flex justify-between items-center px-4 py-3 rounded-lg border bg-gray-50 hover:bg-gray-100 transition">
                           <div className="flex flex-col sm:flex-row sm:items-center sm:gap-6 w-full">

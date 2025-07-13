@@ -38,6 +38,7 @@ app.use(cookieParser());
 // Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
+app.use('/api/menu',authMiddleware, menuActionRoutes);
 
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
@@ -54,7 +55,6 @@ app.use("/api/dietary-restrictions", dietaryRestrictionRoutes);
 console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
 
 // Routes
-app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
 app.use('/api/share-link', shareLinkRoutes);
 
 
