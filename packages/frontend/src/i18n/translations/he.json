@@ -30,7 +30,8 @@
     "password_too_short": "הסיסמה החדשה חייבת להיות באורך של לפחות 6 תווים.",
     "password_change_failed": "שינוי הסיסמה נכשל.",
     "something_went_wrong": "משהו השתבש",
-    "current_password_incorrect": "הסיסמה הנוכחית שגויה."
+    "current_password_incorrect": "הסיסמה הנוכחית שגויה.",
+    "password_strength_weak": "הסיסמה חלשה מדי. היא חייבת להיות באורך של לפחות 8 תווים, לכלול אות גדולה ותו מיוחד."
   },
   "success": {
     "password_changed": "הסיסמה שונתה בהצלחה!"
