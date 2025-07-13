@@ -1,4 +1,4 @@
-import { Attendee, Event } from '@eventix/shared/src/types';
+import { Attendee, Event, UserEventRole } from '@eventix/shared/src/types';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 import {  MealType } from '@eventix/shared';
@@ -431,7 +431,7 @@ export async function getUserEventsWithFilter(
   // שלב 1: שליפת כל האירועים של המשתמש (בלי paging)
   const { data: userEvents, error } = await supabase
     .from('user_events')
-    .select('event_id')
+    .select('event_id, role')
     .eq('user_id', user_id);
 
   if (error) throw new Error(error.message);
@@ -439,6 +439,12 @@ export async function getUserEventsWithFilter(
 
   const eventIds = userEvents.map(ue => ue.event_id);
   if (!eventIds || eventIds.length === 0) return [];
+
+  // יצירת מפה של event_id לrole
+  const eventRoleMap = userEvents.reduce((map, ue) => {
+    map[ue.event_id] = ue.role;
+    return map;
+  }, {} as Record<string, string>);
 
   // שלב 2: שליפת כל האירועים עצמם (בלי paging)
   const { data: events, error: eventsError } = await supabase
@@ -450,8 +456,14 @@ export async function getUserEventsWithFilter(
   if (eventsError) throw new Error(eventsError.message);
   if (!events) return [];
 
-  // שלב 3: סינון ומיון (ב-controller)
-  return events.map(row => mapKeys<Event>(row, columnMappings.events.toCamel));
+  // שלב 3: סינון ומיון (ב-controller) והוספת userRole
+  return events.map(row => {
+    const event = mapKeys<Event>(row, columnMappings.events.toCamel);
+    return {
+      ...event,
+      userRole: eventRoleMap[row.id] as UserEventRole
+    };
+  });
 }
 
 // export async function getUserEventsWithFilter(

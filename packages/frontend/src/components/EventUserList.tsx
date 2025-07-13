@@ -1,6 +1,3 @@
-
-         
-
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Event, MealType } from '@eventix/shared';
@@ -84,6 +81,21 @@ const UserEventsList: React.FC = () => {
       setTotal(0);
     } finally {
       setLoading(false);
+    }
+  };
+
+  // מחיקת אירוע
+  const handleDeleteEvent = async (eventId: string) => {
+    if (!window.confirm('האם את בטוחה שברצונך למחוק את האירוע? פעולה זו אינה ניתנת לביטול.')) {
+      return;
+    }
+
+    try {
+      await apiService.delete(`/events/${eventId}`);
+      setEvents(prevEvents => prevEvents.filter(event => event.id !== eventId));
+      setTotal(prevTotal => prevTotal - 1);
+    } catch (e: any) {
+      setError(e?.message || 'שגיאה במחיקת האירוע');
     }
   };
 
@@ -325,6 +337,8 @@ const UserEventsList: React.FC = () => {
                   key={event.id}
                   event={event}
                   onClick={() => navigate(`/event/${event.id}`)}
+                  isOrganizer={event.userRole === 'admin'}
+                  onDelete={handleDeleteEvent}
                 />
               ))}
             </div>
