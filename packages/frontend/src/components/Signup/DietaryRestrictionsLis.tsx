@@ -16,8 +16,9 @@ const DietaryRestrictionsTags: React.FC<Props> = ({ selected, onChange }) => {
     const fetchOptions = async () => {
       try {
         const options = await fetchDietaryRestrictions();
-        // setAllOptions(options);
+        setAllOptions(options.map(opt => opt.name)); // ✅ כאן המיפוי לתוך מחרוזות
       } catch (err) {
+        console.error("שגיאה בעת טעינת מגבלות תזונה:", err);
         setError("לא ניתן לטעון מגבלות תזונתיות.");
       }
     };
@@ -69,11 +70,11 @@ const DietaryRestrictionsTags: React.FC<Props> = ({ selected, onChange }) => {
         <select
           onChange={(e) => {
             addTag(e.target.value);
-            e.target.selectedIndex = 0; // מחזיר ל־"בחר תגית"
+            e.target.selectedIndex = 0; // מחזיר ל־"בחר"
           }}
           className="border border-gray-300 rounded px-3 py-2 text-sm w-full focus:outline-none"
         >
-          <option value="">בחר</option>
+          <option value="">{t("signupForm.dietary.selectPlaceholder") || "בחר"}</option>
           {availableOptions.map((opt) => (
             <option key={opt} value={opt}>
               {opt}

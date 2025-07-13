@@ -46,14 +46,9 @@
     "submit": "Sign Up",
     "sending": "Sending...",
     "profileImage": "Profile Image",
-    "strength": {
-      "label": "Password Strength",
-      "weak": "Weak",
-      "medium": "Medium",
-      "strong": "Strong"
-    },
     "dietary": {
-      "label": "Dietary Restrictions:",
+      "selectPlaceholder": "Select Dietary Restrictions",
+      "label": "Dietary Restrictions",
       "error": "Unable to load dietary restrictions. Please try again later."
     },
      "passwordStrengthLabel": {

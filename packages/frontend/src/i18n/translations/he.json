@@ -46,14 +46,8 @@
     "submit": "הרשמה",
     "sending": "שולח...",
     "profileImage": "תמונת פרופיל",
-    "strength": {
-    "passwordStrengthLabel": {
-      "label": "חוזק סיסמה",
-      "weak": "חלשה",
-      "medium": "בינונית",
-      "strong": "חזקה"
-    },
     "dietary": {
+      "selectPlaceholder": "בחר מגבלות תזונתיות",
       "label": "מגבלות תזונתיות:",
       "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
     },
@@ -62,8 +56,8 @@
       "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
       "emailExists": "האימייל כבר רשום. נא להתחבר",
       "error": "שגיאה בהתחברות עם גוגל"
-    }
     },
+    
     "imageUploader": {
       "uploadTooltip": "לחץ כדי להעלות תמונה",
       "altText": "תמונת פרופיל",
