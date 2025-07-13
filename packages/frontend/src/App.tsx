@@ -11,6 +11,7 @@ import LoginPage from './components/LoginPage';
 import MenuDisplay from './components/MenuDisplay';
 import SignupForm from './components/Signup/SignupForm';
 import i18n from './i18n/i18n';
+import AcquisitionChart from './components/AcquisitionChart';
 
 
 function App() {
@@ -49,6 +50,7 @@ function App() {
           <Route path="/login_page" element={<LoginPage />} />
           <Route path="/login" element={<Login />} />
           <Route path="/menu/:eventId/" element={<MenuDisplay />} />
+          <Route path='/graph' element={<AcquisitionChart />} />
           <Route path="*" element={<div>404 Not Found</div>} />
         </Routes>
       </Router>

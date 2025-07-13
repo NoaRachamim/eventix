@@ -5,4 +5,6 @@ const router: Router = Router();
 
 router.post('/add', userActinityController.addUserActivity);
 
+router.get('/analytics/user-acquisition', userActinityController.getUserAcquisitionAnalytics);
+
 export default router;
