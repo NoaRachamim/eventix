@@ -14,12 +14,12 @@
     "install:all": "npm install && npm install --workspace=packages/backend && npm install --workspace=packages/frontend && npm install --workspace=packages/shared"
   },
   "devDependencies": {
+    "@heroicons/react": "^2.2.0",
+    "@types/cookie-parser": "^1.4.9",
     "@types/js-cookie": "^3.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/react-router-dom": "^5.3.3",
     "@types/react-tooltip": "^3.11.0",
-    "@types/cookie-parser": "^1.4.9",
-    "@heroicons/react": "^2.2.0",
     "autoprefixer": "^10.4.21",
     "concurrently": "^8.2.2",
     "postcss": "^8.5.6"
@@ -27,6 +27,8 @@
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
+    "@floating-ui/dom": "^1.7.2",
+    "@heroicons/react": "^2.2.0",
     "@react-oauth/google": "^0.12.2",
     "@types/cookie-parser": "^1.4.9",
     "@types/js-cookie": "^3.0.6",
@@ -35,6 +37,7 @@
     "@types/react-router-dom": "^5.3.3",
     "@types/react-tooltip": "^3.11.0",
     "autoprefixer": "^10.4.21",
+    "axios": "^1.10.0",
     "bcryptjs": "^3.0.2",
     "concurrently": "^8.2.2",
     "cookie-parser": "^1.4.7",
@@ -44,17 +47,14 @@
     "google-auth-library": "^10.1.0",
     "i18next-browser-languagedetector": "^8.2.0",
     "i18next-http-backend": "^3.0.2",
+    "js-cookie": "^3.0.5",
     "jsonwebtoken": "^9.0.2",
     "nodemailer": "^7.0.3",
     "postcss": "^8.5.6",
-    "@floating-ui/dom": "^1.7.2",
-    "@heroicons/react": "^2.2.0",
-    "axios": "^1.10.0",
-    "js-cookie": "^3.0.5",
     "react-i18next": "^15.5.3",
     "react-icons": "^5.5.0",
     "react-router-dom": "^7.6.2",
-    "sweetalert2": "^11.22.2",
-    "react-toastify": "^11.0.5"
+    "react-toastify": "^11.0.5",
+    "sweetalert2": "^11.22.2"
   }
 }
