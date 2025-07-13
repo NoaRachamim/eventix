@@ -134,6 +134,41 @@
   "error_prefix": "error",
   "Unknown error":"Unknown error"
 
-}
+},
+ "CreateMealTrain":{
+      "next":"Next" ,
+    "address example" :"Street Ben Yeuda 15 Tel Aviv",
+     "family address":"Family Address",
+    "We will create a meal train to support the family":" We will create a meal train to support the family",
+   "Basic details":"Basic Details",
+"Name of the meal train":"Name of the Meal Train",
+"Cohen family":"Cohen Family",
+  "back":"Back",
+"childrens":"Childrens",
+"adults":"Adults",
+"How many people to cook for?":"How many people to cook for?",
+"morning":"Morning",
+"afternoon":"Afternoon",
+"evening":"Evening",
+"Preffered time delvery":"Preffered time delvery",
+"When and for how many people to cook":"When and for how many people to cook?",
+"logistique":"Logistics",
+    "months": [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ],
+    "days": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "Selected dates":"Selected Dates",
+  "On what dates does the family need meals?":"On what dates does the family need meals?",
+ "Select dates":"Select Dates",
+ "Dates":"Dates",
+"optional":"Optinal",
+"for example...":"For example: pasta, oven-baked chicken, vegetable soup",
+"Favorite foods":" Favorite Foods",
+"For example: nut allergy, kosher, vegetarian...":"For example: nut allergy, kosher, vegetarian...",
+"Allergies and dietary restrictions":"Allergies and dietary restrictions",
+"Help volunteers know what to cook":"Help volunteers know what to cook",
+"Dietary preferences":"Dietary preferences"
+  }
 
 }

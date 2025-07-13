@@ -237,6 +237,18 @@ export interface MealTrains {
   deliveryTime:string
   adminUserId:string
   shareToken:string
+  createdAt:Date,
+  photo:File
+}
+export interface MealTrainDates {
+  id:string
+  mealTrainId:string,
+  date:Date,
+  volunteerUserId:string,
+  volunteerName:string,
+  mealDescription:string,
+  notes:string,
+  reminderDays:1|2|3,
   createdAt:Date
 }
 

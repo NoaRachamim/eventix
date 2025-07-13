@@ -131,5 +131,42 @@
     "none": "—",
     "error_prefix": "שגיאה",
     "Unknown error": "נתקל בשגיאה"
-  }
+  },
+  "CreateMealTrain":{
+      "next":"המשך" ,
+    "address example" :"רחוב בן יהודה 15, תל אביב",
+     "family address":"כתובת המשפחה",
+    "We will create a meal train to support the family":" ניצור רכבת ארוחות כדי לתמוך במשפחה",
+   "Basic details":"פרטים בסיסיים",
+   "Name of the meal train":"שם רכבת הארוחות",
+   "Cohen family":"משפחת כהן",
+  "back":"חזרה",
+"childrens":"ילדים",
+"adults":"מבוגרים",
+"How many people to cook for?":" ?כמה אנשים לבשל עבורם",
+"morning":"בוקר",
+"afternoon":"אחה\"צ",
+"evening":"ערב",
+"Preffered time delvery":"זמן משלוח מועדף",
+"When and for how many people to cook":"? מתי ולכמה אנשים לבשל",
+"logistique":"לוגיסטיקה",
+  "months": [
+      "ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני",
+      "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"
+    ],
+    "days": ["א", "ב", "ג", "ד", "ה", "ו", "ש"],
+  "Selected dates":"תאריכים נבחרים",
+  "On what dates does the family need meals?":"? באילו תאריכים המשפחה צריכה ארוחות",
+ "Select dates":" בחירת תאריכים",
+  "Dates":"תאריכים",
+  "optional":" רשות",
+"for example...":"למשל: פסטה, עוף בתנור, מרק ירקות",
+"Favorite foods":" מאכלים מועדפים ",
+"For example: nut allergy, kosher, vegetarian...":"....למשל: אלרגיה לאגוזים, כשר, צמחוני",
+"Allergies and dietary restrictions":"אלרגיות והגבלות תזונה",
+"Help volunteers know what to cook":"עזרו למתנדבים לדעת מה לבשל",
+"Dietary preferences":"העדפות תזונה"
+
+  
+}
 }

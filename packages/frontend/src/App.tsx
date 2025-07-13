@@ -16,12 +16,16 @@ import SignupForm from './components/Signup/SignupForm';
 import EventShareRouter from './components/EventShare/EventShareRouter';
 import { CssBaseline } from '@mui/material';
 import { MealTrainForm } from './components/MealTrainForm';
+import 'react-toastify/dist/ReactToastify.css';
 
 
-
-function App() {
+function App() { const { i18n } = useTranslation();
   const { t }: { t: (key: string) => string } = useTranslation();
-    const { i18n } = useTranslation();
+  useEffect(() => {
+  document.documentElement.dir = i18n.dir();
+}, [i18n.language]);
+
+   
   // יוצרים את ה-theme דינמית לפי השפה הנוכחית
   const theme = useMemo(() => {
     const direction = i18n.language === 'he' ? 'rtl' : 'ltr';
@@ -51,6 +55,7 @@ function App() {
 
   return (
     <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
+      <ToastContainer/>
       <Router>
         <header  className="App-header">
           <h1 style={{ fontSize: '48px', margin: 0 }}>Eventix</h1>
@@ -65,7 +70,7 @@ function App() {
         {/* להעביר לטופס הרשמה או התחברות של אביטל */}
         {/* הוספתי כפתור להרשמה דרך גוגל */}
         <Routes>
-          <Route path="/" element={<Login/> }/>
+          <Route path="/" element={<MealTrainForm/>  }/>
           <Route path="/events" element={
             <ThemeProvider theme={theme}>
                <CssBaseline />
