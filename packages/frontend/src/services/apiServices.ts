@@ -1,7 +1,23 @@
 import { EventsResponse } from '@eventix/shared';
 import axios from 'axios';
 import Cookies from 'js-cookie';
+import { MenuAction } from '@eventix/shared';
+import { promises } from 'dns';
+
 const BASE_URL = 'http://localhost:3001/api/';
+interface CheckPermissionResponse {
+  success: boolean;
+  canEdit: boolean;
+}
+interface menuActresponse{
+    status: number;
+    body: {
+      success: boolean;
+      error?: string;
+      data?: any;
+    }
+}
+
 // Create a pre-configured Axios instance for API communication
 export const apiService  = axios.create({
   baseURL: BASE_URL,
@@ -10,6 +26,7 @@ export const apiService  = axios.create({
     'Content-Type': 'application/json',
   },
 });
+
 // בקשת טוקן מה־cookie והוספה לכותרת
 apiService.interceptors.request.use(
   (config:any) => {
@@ -63,6 +80,7 @@ export  const CheckHealth = async () => {
   const response = await apiService.get('/health');
   return response.data;
 };
+// ✅ NEW: Fetch all dietary restriction names from the server
 // :white_check_mark: NEW: Fetch all dietary restriction names from the server
 export const fetchDietaryRestrictions = async (): Promise<string[]> => {
   try {
@@ -73,3 +91,29 @@ export const fetchDietaryRestrictions = async (): Promise<string[]> => {
     throw new Error('Could not fetch dietary restrictions');
   }
 };
+export const checkPermission = async (eventId: string, userId: string): Promise<boolean | null> => {
+  try {
+    const result = await getRequest<CheckPermissionResponse>(`/menu-actions/createEditAndRemoveDishRoute/${eventId}/${userId}`);
+    return result.canEdit;
+  } catch (error) {
+    console.error("שגיאה בבדיקת הרשאות:", error);
+    return false;
+  }
+};
+export const UseHandleMenuActionFunction = async (menuAction: MenuAction,userId:string): Promise<menuActresponse> => {
+  try {
+    const result = await postRequest<menuActresponse>(`/menu-actions/`, {
+      menuAction,
+      userId,
+    });
+    return result;
+  } catch (error) {
+    console.log("שגיאה בפעולה", error);
+    return { 
+    status: 500,
+    body: {
+      success: false,
+      error: "שגיאה בפעולה",
+      data: error
+    } };
+}};

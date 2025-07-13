@@ -14,20 +14,12 @@
     "role": "תפקיד",
     "expected guests": "אורחים צפויים",
     "where": "איפה",
-    "when": "מתי",
-    "delete": "מחק אירוע"
+    "when": "מתי"
   },
   "EventDetails": {
     "loading details": "טוען נתונים",
     "event details": "פרטי אירוע",
-    "back to events": "חזרה לאירועים",
-    "edit event": "ערוך אירוע",
-    "menu": "הצג תפריט",
-    "update success": "האירוע עודכן בהצלחה",
-    "update error": "שגיאה בעדכון האירוע",
-    "no changes made": "לא נעשו שינויים באירוע",
-    "duplicate success": "האירוע הועתק בהצלחה!",
-    "duplicate error": "שגיאה בהעתקת האירוע"
+    "back to events": "חזרה לאירועים"
   },
   "EventList": {
     "event details": "פרטי אירוע",

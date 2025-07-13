@@ -1,36 +1,48 @@
+// controllers/menuActions.controller.ts
 import { Request, Response } from 'express';
 import { getAllMenuActions, getMenuActionById} from '../services/menuActions.service';
 import { AssignedMenuItem, MenuAction, MenuActionResponse, MenuActionsResponse, MenuItem, User } from '@eventix/shared';
 import { get } from 'http';
 import { getAllUsers } from '../services/users.service';
-import { getEventById } from '../services/events.service';
+import { getAllEvents,getEventById } from '../services/events.service';
+import { canEditOrRemoveDish } from '../services/menuActions.service';
 import {
   addCategory, removeCategory, updateCategory,
   addDish, updateDish, removeDish,
   assignDish, unassignDish, moveItem
 } from "../services/menuActions.service";
+
+
 interface AuthenticatedRequest extends Request {
   user?: {
     userId: string;
     email?: string;
   };
 }
+
+
 export const postMenuAction = async (req: AuthenticatedRequest, res: Response) => {
   try {
     const { menuAction } = req.body;
+    
     // וידוא שהמידע הדרוש אכן קיים
     if (!menuAction) {
       return res.status(400).json({ error: "לא סופקה פעולה" });
     }
+
     // שימוש בפרטי המשתמש שעבר אימות דרך המידלוואר
     const userId = req.user?.userId;
+
     if (!userId) {
       return res.status(403).json({ error: "משתמש לא מאומת" });
     }
+
     // מצרפים את userId לפעולה לצורך הרשאות וכו'
     const enrichedAction = { ...menuAction, userId };
+
     // ממשיכים עם ההפניה לפונקציה הראשית
     req.body.menuAction = enrichedAction;
+
     // שליחה להמשך הטיפול בפונקציה המרכזית
     return handleMenuAction(req, res);
   } catch (err) {
@@ -38,9 +50,15 @@ export const postMenuAction = async (req: AuthenticatedRequest, res: Response) =
     return res.status(500).json({ error: "שגיאת שרת" });
   }
 };
+
+
+
+
 export async function handleMenuAction(req: AuthenticatedRequest, res: Response) {
   const { menuAction } = req.body;
+
   console.log('התקבלה פעולה:', menuAction);
+
   if (!menuAction) {
     return res.status(400).send("אירוע לא סופק.");
   }
@@ -100,6 +118,7 @@ export async function handleMenuAction(req: AuthenticatedRequest, res: Response)
     res.status(500).send(errorMessage);
   }
 }
+
 export const menuActionsController = {
   getAllMenuActions: async (req: Request, res: Response) => {
     try {
@@ -125,6 +144,7 @@ export const menuActionsController = {
     }
   },
   getMenuActionsByEventId: async (req: Request, res: Response) => {
+   
     const { eventId } = req.params;
     try {
       const menuActions = await getAllMenuActions();//fetch all menu actions
@@ -280,5 +300,21 @@ export const menuActionsController = {
     } catch (error: any) {
       res.status(500).json({ success: false, error: error.message });
     }
-  }
+  },
+  //בדיקת הרשאות
+  getAccessToEditOrRemove: async (req: Request, res: Response) => {
+    try {
+      console.log("in the server");
+      const { eventId ,userId} = req.params;
+      if ( !eventId || !userId) {
+        return res.status(400).json({ success: false, error: "Missing parameters" });
+      }  
+      const hasPermission = await canEditOrRemoveDish(eventId, userId);
+      res.status(200).json({ success: true, canEdit: hasPermission });
+    } catch (error) {
+      console.error("שגיאה בשרת:", error);
+      res.status(500).json({ success: false, error: "Internal Server Error" });
+    }  
+      
+    }
 };

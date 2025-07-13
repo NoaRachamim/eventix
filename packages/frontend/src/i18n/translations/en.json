@@ -14,8 +14,7 @@
     "role": "Role",
     "expected guests": "Expected Guests",
     "where": "Where",
-    "when": "When",
-    "delete": "Delete Event"
+    "when": "When"
   },
   "EventDetails": {
     "loading details": "Loading details",
