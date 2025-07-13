@@ -1,4 +1,3 @@
-
 {
     "compilerOptions": {
       "target": "ES2020",
@@ -15,7 +14,7 @@
       "declarationMap": true,
       "sourceMap": true
     },
-    "include": ["src/**/*"],
+   "include": ["src/**/*", "../../shared/src/types"],
     "exclude": ["node_modules", "dist"],
     "ts-node": {
       "esm": false

@@ -2,7 +2,7 @@ import { MenuAction, MenuActionData } from "@eventix/shared";
 import { supabase } from './database.service'; 
 import { createSupabaseClientWithToken } from './database.service';
 import { columnMappings, mapKeys } from './column.mapper';
-
+import { broadcastMessage } from './socket.service';
 
 export const addMenuAction = async (menuAction: any, accessToken: string) => {
   const supabase = createSupabaseClientWithToken(accessToken);
@@ -41,6 +41,14 @@ export async function addCategory(cat: MenuAction) {
         return{status:404, body:{success:false,error:(`שגיאה בהוספת הקטגוריה: ${error.message}`)}};
       }
       console.log("הקטגוריה נוספה בהצלחה:", data);
+      broadcastMessage({
+        type: 'category',
+        action: 'add',
+        payload: {
+          itemId: cat.actionData.itemId,
+          name: cat.actionData.name
+        }
+      });
       return{status:200, body:{success:true,data:"הקטגוריה נוספה בהצלחה"}};
     } 
     catch (err) {
@@ -75,6 +83,14 @@ export async function updateCategory(cat:MenuAction) {
         return{status:404, body:{success:false,error:(`שגיאה בהשלמת פעולה: ${error.message}`)}};
       }
       console.log("הקטגוריה עודכנה בהצלחה:", data);
+      broadcastMessage({
+        type: 'category',
+        action: 'update',
+        payload: {
+          itemId: cat.actionData.itemId,
+          name: cat.actionData.name
+        }
+      });
       return{status:200, body:{success:true,data:"הקטגוריה עודכנה בהצלחה"}};
     } 
     catch (err) {
@@ -109,6 +125,13 @@ export async function removeCategory(cat: MenuAction) {
         return{status:404, body:{success:false,error:(`שגיאה בהשלמת פעולה: ${error.message}`)}};
       }
       console.log("הקטגוריה הוסרה בהצלחה:", data);
+      broadcastMessage({
+        type: 'category',
+        action: 'delete',
+        payload: {
+          itemId: cat.actionData.itemId
+        }
+      });
       return{status:200, body:{success:true,data:"הקטגוריה הוסרה בהצלחה"}};
     } 
     catch (err) {
@@ -127,6 +150,14 @@ export async function addDish(dish: MenuAction) {
   const { data, error } = await supabase.from("menuaction").insert([toInsert]);
   if (error) {
       console.error(" שגיאה בהוספת המנה:", error);
+      broadcastMessage({
+        type: 'dish',
+        action: 'add',
+        payload: {
+          itemId: dish.actionData.itemId,
+          name: dish.actionData.name
+        }
+      });
       return{status:404, body:{success:false,error:(`שגיאה בהוספת מנה ${error.message}`)}};
   } else {
       console.log(" המנה נוספה בהצלחה:", data);
@@ -159,6 +190,17 @@ export async function updateDish(dish:MenuAction) {
         return{status:404, body:{success:false,error:(`שגיאה בהשלמת פעולה: ${error.message}`)}};
       }
       console.log("המנה עודכנה בהצלחה:", data);
+      broadcastMessage({
+        type: 'dish',
+        action: 'update',
+        payload: {
+          itemId: dish.actionData.itemId,
+          name: dish.actionData.name,
+          notes: dish.actionData.notes,
+          tags: dish.actionData.tags,
+          position: dish.actionData.position
+        }
+      });
       return{status:200, body:{success:true,data:"המנה עודכנה בהצלחה"}};
     } 
     catch (err) {
@@ -193,6 +235,13 @@ export async function removeDish(dish: MenuAction) {
         return{status:404, body:{success:false,error:(`שגיאה בהשלמת פעולה: ${error.message}`)}};
       }
       console.log("הפעולה הושלימה בהצלחה:", data);
+      broadcastMessage({
+        type: 'dish',
+        action: 'delete',
+        payload: {
+          itemId: dish.actionData.itemId
+        }
+      });
       return{status:200, body:{success:true,data:"המנה הוסרה בהצלחה"}};
     } 
     catch (err) {
@@ -231,6 +280,19 @@ export async function assignDish(dish: MenuAction) {
         return{status:404, body:{success:false,error:(`שגיאה במימוש פעולה: ${error.message}`)}};
       }
       console.log("הפעולה הושלמה בהצלחה:", data);
+
+      broadcastMessage({
+        type: 'dish',
+        action: 'assign',
+        payload: {
+          itemId: dish.actionData.itemId,
+          assignedUser: {
+            id: dish.userId,
+            name: dish.userId
+          }
+        }
+      });
+
       return{status:200, body:{success:true,data:"הפעולה הושלמה בהצלחה"}};
     } 
     catch (err) {
@@ -265,6 +327,13 @@ export async function unassignDish(dish: MenuAction) {
         return{status:404, body:{success:false,error:(`שגיאה במימוש פעולה: ${error.message}`)}};
       }
       console.log("הפעולה הושלמה בהצלחה:", data);
+      broadcastMessage({
+        type: 'dish',
+        action: 'unassign',
+        payload: {
+          itemId: dish.actionData.itemId
+        }
+      });
       return{status:200, body:{success:true,data:"הפעולה הושלמה בהצלחה"}};
     } 
     catch (err) {

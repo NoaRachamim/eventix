@@ -1,4 +1,4 @@
-import { useEffect, useRef, createContext } from 'react';
+import { useEffect, useRef, useState, createContext } from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import './App.css';
@@ -20,6 +20,7 @@ export const SocketContext = createContext<WebSocket | null>(null);
 function App() {
   const { t }: { t: (key: string) => string } = useTranslation();
   const socketRef = useRef<WebSocket | null>(null);
+  const [isSocketConnected, setIsSocketConnected] = useState(false);
 
   // שינוי כיוון טקסט לפי שפה
   useEffect(() => {
@@ -33,6 +34,7 @@ function App() {
 
     socketRef.current.onopen = () => {
       console.log('✅ התחברנו ל־WebSocket');
+      setIsSocketConnected(true);
       socketRef.current?.send('שלום מהקליינט 🎉');
     };
 
@@ -42,14 +44,17 @@ function App() {
 
     socketRef.current.onclose = () => {
       console.log('🔒 נותק מהשרת');
+      setIsSocketConnected(false);
     };
 
     socketRef.current.onerror = (error) => {
       console.error('❗ שגיאת WebSocket:', error);
+      setIsSocketConnected(false);
     };
 
     return () => {
       socketRef.current?.close();
+      setIsSocketConnected(false);
     };
   }, []);
 
@@ -61,6 +66,24 @@ function App() {
             <h1 style={{ fontSize: '48px', margin: 0 }}>Eventix</h1>
             <h1>{t('title')}</h1>
             <LanguageSwitcher />
+
+            {/* ✅ סטטוס WebSocket בזמן אמת */}
+            <span
+              style={{
+                marginTop: '10px',
+                padding: '4px 8px',
+                borderRadius: '8px',
+                fontSize: '14px',
+                backgroundColor: isSocketConnected ? '#d1f7d6' : '#f7d6d6',
+                color: isSocketConnected ? 'green' : 'red',
+                fontWeight: 'bold',
+                display: 'inline-block'
+              }}
+            >
+              {isSocketConnected
+                ? '🟢 מחובר'
+                : '🔴 אין חיבור'}
+            </span>
           </header>
 
           <Routes>
@@ -83,6 +106,3 @@ function App() {
 }
 
 export default App;
-
-
-

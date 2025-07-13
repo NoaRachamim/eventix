@@ -16,6 +16,8 @@ import healthRoutes from './routes/health';
 import user_eventsRoutes from './routes/user_event.router';
 import shareLinkRoutes from './routes/share-link.routes';
 import usersRoutes from './routes/users.router';
+import './services/socket.service'; 
+
 
 
 
@@ -32,18 +34,6 @@ app.use(cors({
   credentials: true
 }));
 app.use(express.json());
-app.use(cookieParser());
-
-// Routes
-app.use('/api/health', healthRoutes);
-app.use('/api/events', eventsRoutes);
-
-app.use('/api/user_events', user_eventsRoutes);
-app.use('/api/email', emailRoutes);
-app.use('/api/auth', authRoutes);
-app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
-app.use(cookieParser());
-app.use(authRoutes);
 
 
 app.use('/api/users', usersRoutes);
@@ -55,17 +45,16 @@ console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ..
 app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
 app.use('/api/share-link', shareLinkRoutes);
 
+// Routes
+app.use('/api/health', healthRoutes);
+app.use('/api/events', eventsRoutes);
 
-const wss = new WebSocketServer({ port: 8080 });
-
-wss.on('connection', (ws) => {
-  console.log('לקוח התחבר ל־WebSocket');
-
-  ws.on('message', (msg) => {
-    console.log('התקבל:', msg.toString());
-    ws.send('השרת קיבל את ההודעה!');
-  });
-});
+app.use('/api/user_events', user_eventsRoutes);
+app.use('/api/email', emailRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
+app.use(cookieParser());
+app.use(authRoutes);
 
 
 

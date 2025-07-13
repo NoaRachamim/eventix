@@ -6,6 +6,7 @@ import { fetchAuthenticatedUser } from '../services/usersService';
 import { useParams } from 'react-router-dom';
 import AddCategory from './AddCategory';
 import eventService from '../services/eventsService';
+import { useSendSocketMessage } from '../components/hooks/useSendSocketMessage';
 
 const MenuDisplay: React.FC = () => {
   const { t }: any = useTranslation();
@@ -23,6 +24,7 @@ const MenuDisplay: React.FC = () => {
         prevItems ? [...prevItems, assignedMenuItem] : [assignedMenuItem]
     );
   }
+
   useEffect(() => {
     const getUser = async () => {
       try {
