@@ -425,7 +425,7 @@ export async function getUserEventsWithFilter(
   pageSize: number = 15, 
   eventFilters?: Record<string, any> 
 ): Promise<Event[]> { 
-  const user_id = "04fc1787-e65f-43fc-bed9-4c6902d760ba";
+  const user_id = req.user?.userId; // שליפת userId מה-Middleware
   if (!user_id) throw new Error('Unauthorized');
 
   // שלב 1: שליפת כל האירועים של המשתמש (בלי paging)
