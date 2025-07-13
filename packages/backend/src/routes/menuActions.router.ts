@@ -11,16 +11,6 @@ const router = Router();
 router.get('/', menuActionsController.getAllMenuActions);
 router.get('/:id', menuActionsController.getMenuActionById);
 router.get('/event-menu/:eventId', menuActionsController.getMenuActionsByEventId);
-<<<<<<< HEAD
-router.get('/createEditAndRemoveDishRoute/:eventId/:userId',menuActionsController.getAccessToEditOrRemove);
-router.post('/', (req: Request, res: Response) => {
-    const { menuAction } = req.body;
-    if (!menuAction) {
-      return res.status(400).send("אירוע לא סופק.");
-    }
-    handleMenuAction(req,res)
-  });
-=======
 
 //router.post('/',authMiddleware ,postMenuAction);
 
@@ -36,7 +26,6 @@ router.post('/', (req: Request, res: Response) => {
   handleMenuAction(req,res)
 });
 
->>>>>>> 75fdcf941577fed75f5a6f112c93c3641d87b753
 export default router;
 
 
