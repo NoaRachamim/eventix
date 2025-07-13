@@ -14,11 +14,14 @@ import { fetchAuthenticatedUser } from '../services/usersService';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Swal from 'sweetalert2';
+// import FormTailwind from './Form'; // ייבוא הטופס
+import EventCreateModeDialog from './templatesDialog'; // ton dialog de choix
+import { eventTemplates, EventTemplateType, EventTemplate } from './eventTemplates'; // adapte le chemin si besoin
+import Form from './Form'; // <-- c'est ton vrai composant de formulaire
 import styles from "../css/Login.module.css";
 import FormTailwind from './Form'; // ייבוא הטופס
 import TablePagination from '@mui/material/TablePagination';
 
-import Form from './Form';
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const UserIcon = FaUserCircle as React.FC;
@@ -38,6 +41,8 @@ function EventsList() {
 
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false); // מצב חדש לניהול פתיחת הטופס
+  const [showCreateModeDialog, setShowCreateModeDialog] = useState(false);
+  const [templateToUse, setTemplateToUse] = useState<Partial<EventTemplate> | null>(null);
 
   const { t }: { t: (key: string) => string } = useTranslation();
   const navigate = useNavigate();
@@ -259,7 +264,9 @@ function EventsList() {
               <option key={n} value={n}>{n}</option>
             ))}
           </select>
-        </div> */}
+        </div>
+
+        {/* כפתור הוספת אירוע */}
 
         <TablePagination
           component="div"
@@ -292,7 +299,7 @@ function EventsList() {
               cursor: 'pointer',
               transition: 'background-color 0.3s, transform 0.2s',
             }}
-            onClick={openForm} // פתיחת הטופס במקום alert
+            onClick={() => setShowCreateModeDialog(true)} // <-- Ouvre le dialog de choix au lieu du formulaire direct
             onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#218838'}
             onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#28a745'}
             onMouseDown={(e) => e.currentTarget.style.transform = 'scale(0.98)'}
@@ -300,15 +307,41 @@ function EventsList() {
           >
             {t('EventList.add new event')}
           </button>
-        </div>
+          <EventCreateModeDialog
+            open={showCreateModeDialog}
+            onClose={() => setShowCreateModeDialog(false)}
+            onSelectClassic={() => {
+              setShowCreateModeDialog(false); // ferme le dialog
+              setTemplateToUse(null);         // pas de template
+              setIsFormOpen(true);            // ouvre le formulaire classique
+            }}
+            onSelectTemplate={(template) => {
+              setShowCreateModeDialog(false); // ferme le dialog
+              setTemplateToUse(template);     // stocke le template choisi
+              setIsFormOpen(true);            // ouvre le formulaire pré-rempli
+            }}
+          />
 
-        {/* טופס יצירת אירוע */}
+
+
+        </div>
         {isFormOpen && (
           <Form
-            onClose={closeForm}
+            onClose={() => {
+              setIsFormOpen(false);
+              setTemplateToUse(null); // <-- reset le template après fermeture
+            }}
             onSuccess={handleFormSuccess}
+            templateData={templateToUse || undefined} // <-- passe le template au formulaire
           />
         )}
+        {/* טופס יצירת אירוע
+        {isFormOpen && (
+          <FormTailwind
+            onClose={closeForm}
+            onSuccess={handleFormSuccess}
+          /> */}
+
 
         {/*הצגת שורות וכרטיסים*/}
         <div style={{ marginBottom: '20px' }}>
@@ -356,14 +389,14 @@ function EventsList() {
                     onClick={handleEventClick}
                     onDelete={handleDelete}
                     isOrganizer={currentUserId === event.createdBy}
-                  // isOrganizer={true}
+
                   />
                 ))}
               </div>
             ) : (
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#f2f2f2' }}>
+                  ל‚’<tr style={{ backgroundColor: '#f2f2f2' }}>
                     <th></th> {/* עמודה למחיקה */}
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.title')}</th>
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.date')}</th>

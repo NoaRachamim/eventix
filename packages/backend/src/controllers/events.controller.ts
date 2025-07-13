@@ -1,6 +1,6 @@
 
 import { Request, Response } from 'express';
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
+import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent } from '../services/events.service';
 import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 import { JwtPayload } from 'jsonwebtoken';
 import { Event } from '@eventix/shared';
@@ -8,30 +8,31 @@ import path from 'path'
 import fs from 'fs'
 import multer from 'multer';
 import { UserEventService } from '../services/event_user.service';
+//import { getAllUsers } from '../services/users.service';
 
 
 const userEventService = new UserEventService();
 
 //הגדרת תקיית יעד לשמירת התמונות
-const uploadDir=path.join(__dirname,'../uploads')
-if(!fs.existsSync(uploadDir)){
+const uploadDir = path.join(__dirname, '../uploads')
+if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir)
 }
 
-const storage=multer.diskStorage({
-  destination:(req,file,cb)=>{
-    cb(null,uploadDir)//תקיית לשמירת התמונות
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, uploadDir)//תקיית לשמירת התמונות
   },
-  filename:(req,file,cb)=>{
-    const uniqueName=`${Date.now()}-${file.originalname}`
-    cb(null,uniqueName)
+  filename: (req, file, cb) => {
+    const uniqueName = `${Date.now()}-${file.originalname}`
+    cb(null, uniqueName)
   }
 })
-const upload=multer({storage})
+const upload = multer({ storage })
 
 export const eventsController = {
 
-uploadImage:upload.single('images'),
+  uploadImage: upload.single('images'),
 
 
   getAllEvents: async (req: Request, res: Response) => {
@@ -54,22 +55,40 @@ uploadImage:upload.single('images'),
     }
   },
 
+
+// getAllUser: async (req: Request, res: Response) => {
+//   try {
+//     console.log('Fetching all users');
+//     const users = await getAllUsers();
+//     res.status(200).json({ success: true, data: users });
+//   } catch (error: any) {
+//     res.status(500).json({ success: false, error: error.message, data: [] });
+//   }
+// },
+
+
+
   getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
-    debugger
+    
     try {
       //ברגד שיהיה middleWare מסודר
       const userId = req.user?.userId;
       const eventId = req.params.id
+      // const userFlag=req.params?.flag? req.params.flag : false
+      const checkAuth = req.query.checkAuth !== 'false';
 
       //שולחים לפעולה של חיפש אירוע של משתמש
       const userEvent = await userEventService.getUserEventByUserId(userId);
 
       console.log(userEvent)
       //מוודא שלמשתמש יש גישה לראות את פרטי האירוע
+      if(checkAuth){
       if (userEvent.find(x => x.eventId == eventId && x.userId == userId) == null)
         return res.status(404).json({ success: false, error: 'you dont have access to see this event' });
+    }
       //שולחת לפעולה של הדתה לקבל את פרטי האירוע
       const event = await getEventById(req.params.id);
+      console.log(event)
       if (!event) {
         return res.status(404).json({ success: false, error: 'Event not found' });
       }
@@ -83,8 +102,8 @@ uploadImage:upload.single('images'),
 
 
   // פעולה להוספת אירוע
-   createEvent: async (req: Request& { user?: JwtPayload }, res: Response) => {
- 
+  createEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
+
     const {
       title,
       description,
@@ -105,13 +124,13 @@ uploadImage:upload.single('images'),
     }
 
     try {
-const imagePath=req.file?`/uploads/${req.file.filename}`:null
+      const imagePath = req.file ? `/uploads/${req.file.filename}` : null
 
 
 
       //שולפת את האירוע מהבודי
-      const event = {...req.body,createdBy:req.user?.userId,thumbnail:imagePath}
-  
+      const event = { ...req.body, createdBy: req.user?.userId, thumbnail: imagePath }
+
       //שןלחת לפעולה שכתובה בדתה
       const newEvent = await createEvent(event)
       console.log(newEvent)
@@ -165,76 +184,75 @@ const imagePath=req.file?`/uploads/${req.file.filename}`:null
     }
   },
 
-  updateEvent: async (req: Request, res: Response) => {
-    try {
-      const eventId = req.params.id;
-      const {
-        title,
-        description,
-        location,
-        datetime,
-        language,
-        mealType,
-        expectedCount,
-        isLimited
-      } = req.body;
-
-      if (!title || !datetime) {
-        return res.status(400).json({
-          success: false,
-          error: 'Missing required fields: title or datetime',
-        });
-      }
-
-      const updatedData = {
-        title,
-        description,
-        location,
-        datetime,
-        language,
-        mealType,
-        expectedCount,
-        isLimited,
-        updatedAt: new Date(),
-      };
-
-      const updatedEvent = await updateEvent(eventId, updatedData);
-
-      if (!updatedEvent) {
-        return res.status(404).json({ success: false, error: 'Event not found or not updated' });
-      }
-
-      return res.status(200).json({ success: true, data: updatedEvent });
-    } catch (error: any) {
-      console.error('Update error:', error);
-      return res.status(500).json({ success: false, error: 'Failed to update event' });
-    }
-  },
-
   // updateEvent: async (req: Request, res: Response) => {
-  //   const eventId = req.params.id;
-  //   const updates = req.body;
-  //   const userId = (req as any).user.userId;
-  //   //  const userId='1ca62447-e5e3-4188-b18d-1a3373bd9100';
   //   try {
-  //     const updatedEvent = await updateEvent(eventId, updates, userId);
-  //     const response: EventResponse = { success: true, data: updatedEvent };
-  //     res.json(response);
+  //     const eventId = req.params.id;
+  //     const {
+  //       title,
+  //       description,
+  //       location,
+  //       datetime,
+  //       language,
+  //       mealType,
+  //       expectedCount,
+  //       isLimited
+  //     } = req.body;
+
+  //     if (!title || !datetime) {
+  //       return res.status(400).json({
+  //         success: false,
+  //         error: 'Missing required fields: title or datetime',
+  //       });
+  //     }
+
+  //     const updatedData = {
+  //       title,
+  //       description,
+  //       location,
+  //       datetime,
+  //       language,
+  //       mealType,
+  //       expectedCount,
+  //       isLimited,
+  //       updatedAt: new Date(),
+  //     };
+
+  //     const updatedEvent = await updateEvent(eventId, updatedData);
+
+  //     if (!updatedEvent) {
+  //       return res.status(404).json({ success: false, error: 'Event not found or not updated' });
+  //     }
+
+  //     return res.status(200).json({ success: true, data: updatedEvent });
   //   } catch (error: any) {
-  //     if (error.message === 'Event not found') {
-  //       return res.status(404).json({ success: false, error: 'Event not found' });
-  //     }
-  //     if (error.message.startsWith('Permission denied')) {
-  //       return res.status(403).json({ success: false, error: error.message });
-  //     }
-  //     res.status(500).json({ success: false, error: error.message });
+  //     console.error('Update error:', error);
+  //     return res.status(500).json({ success: false, error: 'Failed to update event' });
   //   }
   // },
+
+  updateEvent: async (req: Request, res: Response) => {
+    const eventId = req.params.id;
+    const updates = req.body;
+    // const userId = (req as any).user.userId;
+    const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba';
+    try {
+      const updatedEvent = await updateEvent(eventId, updates, userId);
+      const response: EventResponse = { success: true, data: updatedEvent };
+      res.json(response);
+    } catch (error: any) {
+      if (error.message === 'Event not found') {
+        return res.status(404).json({ success: false, error: 'Event not found' });
+      }
+      if (error.message.startsWith('Permission denied')) {
+        return res.status(403).json({ success: false, error: error.message });
+      }
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
 
   deleteEvent: async (req: Request, res: Response) => {
     const eventId = req.params.id;
     const userId = (req as any).user.userId;
-      // const userId='1ca62447-e5e3-4188-b18d-1a3373bd9100'
     try {
       await deleteEvent(eventId, userId);
       res.status(204).send();

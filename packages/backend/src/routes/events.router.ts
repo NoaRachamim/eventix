@@ -1,7 +1,8 @@
 import { Router } from 'express';
 import { eventsController } from '../controllers/events.controller';
 import { authMiddleware } from '../middlewares/authMiddleware';
-const router = Router();
+
+const router: Router = Router();
 
 router.get('/', eventsController.getAllEvents);
 router.get('/:id',authMiddleware, eventsController.getEventById);
@@ -20,7 +21,7 @@ router.post(
   eventsController.createEvent // כדי לשמור את האירוע במסד
 );
 // עדכון אירוע (רק למשתמש מחובר)
-router.put('/:id', authMiddleware, eventsController.updateEvent);
+router.put('/:id',authMiddleware, eventsController.updateEvent);
 // מחיקת אירוע (רק למשתמש מחובר)
 router.delete('/:id', authMiddleware, eventsController.deleteEvent);
 

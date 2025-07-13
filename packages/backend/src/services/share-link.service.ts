@@ -54,7 +54,7 @@ export async function getEventByShareToken(
       isAuthenticated: true,
     };
   } else {
-    const fullMappedEvent = mapKeys<Event>(event, columnMappings.events.toCamel);
+    const fullMappedEvent = mapKeys<Event>(event, columnMappings.events.toCamel as unknown as Record<string, keyof Event>);
     const attendees = await getEventAttendees(link.event_id);
 
     const joinedCount = attendees.length;
