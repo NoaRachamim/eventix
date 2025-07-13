@@ -18,9 +18,9 @@ const MenuDisplay: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
 
   const loggedInUserId = user ? user.id : '';
-  const refreshItems=(assignedMenuItem:AssignedMenuItem)=>{
-    setAssignedMenuItems(prevItems => 
-        prevItems ? [...prevItems, assignedMenuItem] : [assignedMenuItem]
+  const refreshItems = (assignedMenuItem: AssignedMenuItem) => {
+    setAssignedMenuItems(prevItems =>
+      prevItems ? [...prevItems, assignedMenuItem] : [assignedMenuItem]
     );
   }
   useEffect(() => {
@@ -102,6 +102,11 @@ const MenuDisplay: React.FC = () => {
         {t('MenuDisplay.title')}
         {eventName && <span className="font-medium text-gray-500"> {eventName}</span>}
       </h1>
+        <div className={`flex ${t('language') === 'he' ? 'justify-start' : 'justify-end'} mb-4`}>
+        {loggedInUserId === createdBy && (
+          <AddCategory refresh={refreshItems} assignedMenuItemsProps={assignedMenuItems} />
+        )}
+      </div>
       {!assignedMenuItems || assignedMenuItems.length === 0 ? <div className="p-6 text-gray-600">{t('MenuDisplay.no_items')}</div> :
         <div className="flex flex-wrap gap-6">
           {categories?.map(category => {
@@ -198,7 +203,6 @@ const MenuDisplay: React.FC = () => {
           })}
         </div>
       }
-      {loggedInUserId === createdBy && <AddCategory refresh={refreshItems} assignedMenuItemsProps={assignedMenuItems}></AddCategory>}
     </main>
   );
 };
