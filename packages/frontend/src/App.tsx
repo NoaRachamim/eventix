@@ -1,18 +1,25 @@
 import { useEffect, useRef, useState, createContext } from 'react';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 import './App.css';
 
+import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
+import React, {  useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
+import { enUS, heIL } from '@mui/material/locale';
+import './App.css';
 import EventDetails from './components/EventDetails';
+import EventShareRouter from './components/EventShare/EventShareRouter';
 import EventsList from './components/EventsList';
 import LanguageSwitcher from './components/LanguageSwitcher';
-import MenuDisplay from './components/MenuDisplay';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
-import SignupForm from './components/Signup/SignupForm';
-import EventShareRouter from './components/EventShare/EventShareRouter';
+import MenuDisplay from './components/MenuDisplay';
 import i18n from './i18n/i18n';
 import { ToastContainer } from 'react-toastify';
+import SignupForm from './components/Signup/SignupForm';
+import { CssBaseline } from '@mui/material';
+import { MealTrainForm } from './components/MealTrainForm';
+
 
 // 🧩 Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
@@ -23,9 +30,31 @@ function App() {
   const [isSocketConnected, setIsSocketConnected] = useState(false);
 
   // שינוי כיוון טקסט לפי שפה
+    const { i18n } = useTranslation();
+  // יוצרים את ה-theme דינמית לפי השפה הנוכחית
+  const theme = useMemo(() => {
+    const direction = i18n.language === 'he' ? 'rtl' : 'ltr';
+    const locale = i18n.language === 'he' ? heIL : enUS;
+
+    return createTheme(
+      {
+        direction,
+        // typography: {
+        //   // אפשר לשים פה הגדרות גופן לפי שפה אם רוצים
+        // },
+      },
+      locale
+    );
+  }, [i18n.language]);
+
+
+
+
+
   useEffect(() => {
     const dir = i18n.language === 'he' ? 'rtl' : 'ltr';
     document.documentElement.dir = dir;
+        document.documentElement.lang = i18n.language;
   }, [i18n.language]);
 
   // יצירת חיבור ל־WebSocket
@@ -88,7 +117,14 @@ function App() {
 
           <Routes>
             <Route path="/" element={<Login />} />
-            <Route path="/events" element={<EventsList />} />
+            {/* <Route path="/events" element={<EventsList />} /> */}
+            <Route path="/events" element={
+            <ThemeProvider theme={theme}>
+               <CssBaseline />
+                <EventsList />
+            </ThemeProvider>
+
+          } />
             <Route path="/share/:token" element={<EventShareRouter />} />
             <Route path="/event/:id" element={<EventDetails />} />
             <Route path="/register" element={<SignupForm />} />
