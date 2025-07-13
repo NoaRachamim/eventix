@@ -1,26 +1,27 @@
 
 import { Request, Response } from 'express';
-<<<<<<< HEAD
-import { getAllEvents
-  , getEventById
-  , getUserEventsWithFilter
-  , filterTitle
-  ,filterByFromDate
-  ,filterByToDate
-  ,filterByMealTypes, 
+import { 
+  getAllEvents,
+  getEventById,
+  getUserEventsWithFilter,
+  filterTitle,
+  filterByFromDate,
+  filterByToDate,
+  filterByMealTypes, 
   sortByname,
   sortBynameDescending,
   sortByDate,
   sortByDateDescending,
   sortByMealType,
-  sortByMealTypeDescending} from '../services/events.service';
-import { EventsResponse,MealType } from '@eventix/shared';
-import {  getEventAttendees, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
-import {  EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
-=======
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent } from '../services/events.service';
-import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
->>>>>>> team4
+  sortByMealTypeDescending,
+  getEventAttendees, 
+  handleJoinEvent, 
+  createEvent, 
+  getParticipantOfEvent, 
+  updateEvent,
+  deleteEvent 
+} from '../services/events.service';
+import { EventsResponse, MealType, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared';
 import { JwtPayload } from 'jsonwebtoken';
 import { Event } from '@eventix/shared';
 import path from 'path'
