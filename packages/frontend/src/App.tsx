@@ -33,7 +33,6 @@ function App() {
           <h1>{t('title')}</h1>
           <LanguageSwitcher />
         </header>
-        <MonthlyActiveUsersByApp></MonthlyActiveUsersByApp>
 
         <Routes>
           {/* // <Route path="/events" element={<EventsList />} />
