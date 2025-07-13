@@ -7,7 +7,7 @@ import { Request, Response } from 'express';
 import { OAuth2Client } from 'google-auth-library';
 import { supabase } from '../services/database.service';
 import { UserEventService } from '../services/event_user.service';
-import { getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, isStrongPassword, linkGoogleAccount, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById } from '../services/users.service';
+import { getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, getUserDietaryRestrictions, isStrongPassword, linkGoogleAccount, removeProfileImage, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById, verifyGoogleToken } from '../services/users.service';
 const userEventService = new UserEventService();
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 if (!CLIENT_ID) {
@@ -34,6 +34,7 @@ getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: st
       return res.status(500).json({ success: false, message: 'Internal server error' });
     }
   },
+
   // Verify Google ID token (POST /users/verifyGoogleToken)
   // Input: ID token sent from the Frontend
   // Output: Sets accessToken and refreshToken as cookies 
@@ -46,7 +47,7 @@ getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: st
     }
     try {
       console.log('[POST /users/verifyGoogleToken] 🔄 Verifying Google token...');
-
+      await verifyGoogleToken(token, res);
       console.log('[POST /users/verifyGoogleToken] ✅ Google token verified, cookies set');
       return res.status(200).json({ success: true });
 
@@ -65,6 +66,7 @@ getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: st
       return res.status(500).json({ success: false, error: 'Failed to verify Google token' });
     }
   },
+
   // Retrieve user by email (GET /users/:email)
   getUserByEmail: async (req: Request, res: Response) => {
     const email = req.params.email;
@@ -82,6 +84,7 @@ getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: st
       res.status(500).json({ success: false, error: 'Internal server error' });
     }
   },
+
   login: async (req: Request, res: Response) => {
     console.log('Login request:', req.body);
     const { email, password } = req.body;
@@ -102,6 +105,7 @@ getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: st
       res.status(500).json({ success: false, error: 'Server error' });
     }
   },
+
   updateUser: async (req: Request, res: Response) => {
     log("Updating user with ID:", req.params.id);
     console.log("Request body:", req.body);
@@ -337,6 +341,7 @@ getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: st
     res.status(500).json({ message: 'Something went wrong' });
   }
 },
+
 changePassword: async (req: Request & { user?: { userId: string; name?: string;
          email?: string; role?: UserRole } }, res: Response) => {
         const { oldPassword, newPassword } = req.body;
@@ -384,6 +389,35 @@ changePassword: async (req: Request & { user?: { userId: string; name?: string;
             res.status(500).json({ success: false, error: 'Server error' });
         }
     },
+
+    getUserDietaryRestrictions: async (req: Request, res: Response) => {
+      console.log(req.params);
+      const userId = req.params.id;
+      console.log("userId:", userId); // האם הוא undefined?
+
+      const dietary_restriction = await getUserDietaryRestrictions(userId);
+      console.log("diatary_restriction:", dietary_restriction);
+
+      if (!dietary_restriction) {
+          return res.status(404).json({ success: false, error: 'User dietary restrictions not found' });
+      }
+      const response = { success: true, data: dietary_restriction };
+      res.json(response);
+
+  },
+
+  removeImage: async (req: Request, res: Response) => {
+      try {
+          const userId = req.params.userId;
+          console.log(`[removeImage] Removing image for user: ${userId}`);
+
+          await removeProfileImage(userId);
+          return res.status(200).json({ success: true, message: 'Image removed successfully' });
+      } catch (err: any) {
+          console.error('[removeImage] ❌ Error:', err.message || err);
+          return res.status(500).json({ success: false, message: 'Failed to remove image' });
+      }
+  },
 };
 
 

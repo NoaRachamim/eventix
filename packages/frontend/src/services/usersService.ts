@@ -1,5 +1,5 @@
-import { User } from '@eventix/shared';
-import { getRequest, postRequest,putRequest ,deleteRequest} from './apiServices';
+import { DietaryRestriction, User } from '@eventix/shared';
+import { getRequest, postRequest,putRequest,deleteRequest } from './apiServices';
 
 interface UserResponse {
   success: boolean;
@@ -20,6 +20,12 @@ export interface UserProfile {
   language: string;
   dietaryRestrictions: string[];
   // שדות נוספים לפי השרת
+}
+interface DietaryRestrictionsResponse {
+  success: boolean;
+  data: DietaryRestriction[];
+  error?: string;
+  message?: string;
 }
 interface ChangePasswordResponse {
     success: boolean;
@@ -111,10 +117,23 @@ export const linkGoogleAccount = async (token: string): Promise<{ googleId: stri
 export const unlinkGoogleAccount = async (): Promise<{ success: boolean; message: string }> => {
   return await postRequest<{ success: boolean; message: string }>('users/unlink-google', {});
 };
+export const getUserDietaryRestrictions = async (userId: string): Promise<DietaryRestriction[]> => {
+  const response = await getRequest<DietaryRestrictionsResponse>(`users/getUserDietaryRestrictions/${userId}`);
+  console.log('Response from /users/getUserDietaryRestrictions:', response);
+
+  if (response.success && response.data) {
+    return response.data;
+  } else {
+    throw new Error(response.error || response.message || 'Failed to fetch user dietary restrictions');
+  }
+}
+export const removeProfileImage = async (userId: string): Promise<{ success: boolean; message: string }> => {
+  return await deleteRequest<{ success: boolean; message: string }>(`users/${userId}/removeImage`);
+};///api/users/:userId/removeImage
 
 export const deleteAccount = async (id: string): Promise<boolean> => {
   try {
-    const response = await deleteRequest<UserResponse>(`/users/account/${id}`);
+    const response = await deleteRequest<UserResponse>(`users/account/${id}`);
     if (response.success) {
       return true;
     } else {
@@ -152,3 +171,26 @@ export const sendAccountDeletedEmail = async (
     return false;
   }
 };
+
+// export const fetchMonthlyActiveUsersByApp = async (startDate: string, endDate: string): Promise<{ [key: string]: number }> => {
+//   try {
+//     const response = await fetch(`/api/user-activity/monthly-active-users?startDate=${startDate}&endDate=${endDate}`);
+//     if (!response.ok) {
+//       throw new Error('Failed to fetch data');
+//     }
+//     return await response.json();
+//   } catch (error: any) {
+//     throw new Error(error.message || 'Unknown error');
+//   }
+// };
+// export const fetchMonthlyActiveUsersByApp = async (): Promise<any> => {
+//   try {
+//     const response = await fetch('/user_activity/monthly-active-users-by-app');
+//     if (!response.ok) {
+//       throw new Error('Failed to fetch data');
+//     }
+//     return await response.json();
+//   } catch (error: any) {
+//     throw new Error(error.message || 'An error occurred while fetching data');
+//   }
+// };

@@ -1,10 +1,8 @@
 import { Router } from 'express';
-// import { usersController } from '../controllers/users.controller';
 import { usersController } from '../controllers/users.controller';
 import { authMiddleware } from '../middlewares/authMiddleware';
 import { upload } from '../middlewares/upload.middleware';
 import { clearAuthCookies } from '../services/users.service';
-
 
 
 const router: Router = Router();
@@ -36,5 +34,7 @@ router.post('/unlink-google', authMiddleware, usersController.unlinkGoogle);
 
 router.get('/', usersController.getAllUsers);
 router.get('/:id', usersController.getUserById);
+router.get('/getUserDietaryRestrictions/:id', usersController.getUserDietaryRestrictions);
+router.delete('/:userId/removeImage', usersController.removeImage);
 
 export default router;

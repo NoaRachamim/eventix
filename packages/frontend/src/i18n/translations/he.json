@@ -53,6 +53,7 @@
       "medium": "בינונית",
       "strong": "חזקה"
     },
+
     "dietary": {
       "label": "מגבלות תזונתיות:",
       "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
@@ -62,6 +63,7 @@
       "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
       "emailExists": "האימייל כבר רשום. נא להתחבר",
       "error": "שגיאה בהתחברות עם גוגל"
+    }
     },
     "imageUploader": {
       "uploadTooltip": "לחץ כדי להעלות תמונה",
@@ -80,9 +82,7 @@
         "confirmPasswordRequired": "נא לאשר את הסיסמה",
         "passwordsMismatch": "הסיסמאות לא תואמות",
         "languageRequired": "יש לבחור שפה"
-      }
-    
-  },
+      },
   "EventCard": {
     "id": "מזהה",
     "role": "תפקיד",

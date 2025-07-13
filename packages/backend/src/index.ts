@@ -2,21 +2,23 @@ import dotenv from 'dotenv';
 // Load environment variables
 dotenv.config();
 
+import cookieParser from 'cookie-parser';
+import cors from 'cors';
 import express from 'express';
 import path from 'path';
 import { authMiddleware } from './middlewares/authMiddleware';
-import cors from 'cors';
-import healthRoutes from './routes/health';
 import authRoutes from './routes/auth.router';
-import cookieParser from 'cookie-parser';
-import eventsRoutes from './routes/events.router';
 import dietaryRestrictionRoutes from './routes/dietaryRestriction.routes';
 import emailRoutes from './routes/email.router';
+import eventsRoutes from './routes/events.router';
+import healthRoutes from './routes/health';
 import menuActionsRoutes from './routes/menuActions.router';
 import shareLinkRoutes from './routes/share-link.routes';
+import userActivityRoutes from './routes/user_activity.router';
 import user_eventsRoutes from './routes/user_event.router';
 import usersRoutes from './routes/users.router';
 
+import notificationroutes from './routes/notification.routes';
 
 const app = express();
 
@@ -37,10 +39,11 @@ app.use(cookieParser());
 // ...
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
-app.use('/api/auth', authRoutes); // ← זה מספיק
+app.use('/api/auth', authRoutes); 
 app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
 app.use('/api/users', usersRoutes);
-
+app.use('/api/user-activity', userActivityRoutes);
+app.use('/api/notification', notificationroutes);
 
 
 
@@ -54,7 +57,6 @@ app.use(cookieParser());
 app.use(authRoutes);
 
 
-app.use('/api/users', usersRoutes);
 
 console.log(":jigsaw: Users route loaded"); // ← אחרי app.use('/api/users', ...)
 app.use("/api/dietary-restrictions", dietaryRestrictionRoutes);
