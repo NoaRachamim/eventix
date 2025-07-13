@@ -1,5 +1,4 @@
 import dotenv from 'dotenv';
-// Load environment variables
 dotenv.config();
 
 import cookieParser from 'cookie-parser';
@@ -15,6 +14,8 @@ import user_eventsRoutes from './routes/user_event.router';
 import shareLinkRoutes from './routes/share-link.routes';
 import usersRoutes from './routes/users.router';
 import { authMiddleware } from './middlewares/authMiddleware';
+import shabbatRoutes from './routes/shabbat.router';
+
 
 
 const app = express();
@@ -30,6 +31,7 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use(cookieParser());
+
 
 // Routes
 app.use('/api/health', healthRoutes);
@@ -48,6 +50,8 @@ app.use("/api/dietary-restrictions", dietaryRestrictionRoutes);
 console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
 app.use('/api/share-link', shareLinkRoutes);
 app.use('/api/menu-actions',authMiddleware, menuActionsRoutes);
+app.use('/api/shabbat', shabbatRoutes);
+
 
 // Start server
 app.listen(PORT, () => {

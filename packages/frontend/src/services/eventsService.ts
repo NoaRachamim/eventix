@@ -3,6 +3,7 @@ import { EventResponse, EventsResponse } from '@eventix/shared';
 import { EventDetailsView } from '@eventix/shared/src';
 import { deleteRequest, getRequest, putRequest, postRequest} from './apiServices';
 
+
 export interface SharedEventResponse {
   success: boolean;
   error?: string;
@@ -60,6 +61,14 @@ const eventService = {
     if (!response.success) {
       throw new Error(response.error || 'Failed to delete event');
     }
+  },
+  // Create event function
+  createEvent: async (eventData: any): Promise<Event> => {
+    const response = await postRequest<EventResponse>(`/events`, eventData);
+    if (response.success && response.data) {
+      return response.data;
+    }
+    throw new Error(response.error || 'Failed to create event');
   },
   
   fetchEventDetails: async (eventId: string): Promise<Event> => {
@@ -142,7 +151,7 @@ export const {
   getEventById,
   fetchEventDetails,
   fetchEventByToken,
-  handleJoinEvent
+  handleJoinEvent,
 } = eventService;
 
 export default eventService;
