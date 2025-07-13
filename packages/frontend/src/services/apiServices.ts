@@ -1,5 +1,7 @@
 import { EventsResponse } from '@eventix/shared';
 import axios from 'axios';
+// import AxiosInstance } from 'axios';
+
 import Cookies from 'js-cookie';
 const BASE_URL = 'http://localhost:3001/api/';
 // Create a pre-configured Axios instance for API communication
@@ -55,7 +57,11 @@ export const putRequest = async <T>(endpoint: string, data: any): Promise<T> => 
 };
 // Basic DELETE request wrapper
 export const deleteRequest = async <T>(endpoint: string): Promise<T> => {
-  const response = await apiService.delete<T>(endpoint);
+  const response = await apiService.delete<T>(endpoint, { withCredentials: true });
+  // אם אין תוכן (204), נחזיר אובייקט הצלחה ריק
+  if (response.status === 204) {
+    return { success: true } as T;
+  }
   return response.data;
 };
 // API health check endpoint

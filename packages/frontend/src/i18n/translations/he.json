@@ -18,6 +18,8 @@
     "when": "מתי",
     "delete": "מחק אירוע"
   },
+ 
+   
   "EventDetails": {
     "loading details": "טוען נתונים",
     "event details": "פרטי אירוע",
@@ -28,8 +30,10 @@
     "update error": "שגיאה בעדכון האירוע",
     "no changes made": "לא נעשו שינויים באירוע",
     "duplicate success": "האירוע הועתק בהצלחה!",
-    "duplicate error": "שגיאה בהעתקת האירוע"
+    "duplicate error": "שגיאה בהעתקת האירוע",
+     "duplicate event": "שכפל אירוע"
   },
+    "EventList": {
   "EventList": {
     "event details": "פרטי אירוע",
     "back to events": "חזרה לאירועים",
@@ -133,4 +137,4 @@
     "error_prefix": "שגיאה",
     "Unknown error": "נתקל בשגיאה"
   }
-}
+}}
