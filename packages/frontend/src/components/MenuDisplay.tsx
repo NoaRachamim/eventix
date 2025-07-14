@@ -127,6 +127,69 @@ const MenuDisplay: React.FC = () => {
       isCategory: false,
       createdAt: new Date(),
       updatedAt: new Date()
+    }, {
+      id: '',
+      name: 'Spaghetti Carbonara',
+      notes: 'Classic Italian pasta with eggs, cheese, pancetta, and pepper',
+      tags: ['kosher,eggs'],
+      position: 9,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }, {
+      id: '',
+      name: 'Beef Stroganoff',
+      notes: 'Sautéed pieces of beef in a sour cream mushroom sauce, served over noodles.',
+      tags: ['kosher,soya'],
+      position: 10,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }, {
+      id: '',
+      name: 'Caesar Salad ',
+      notes: 'Romaine lettuce with croutons, Parmesan cheese, and Caesar dressing',
+      tags: ['kosher,'],
+      position: 11,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }, {
+      id: '',
+      name: 'Miso Soup',
+      notes: ' Traditional Japanese soup with tofu, seaweed, and miso paste',
+      tags: ['eggs'],
+      position: 12,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }, {
+      id: '',
+      name: 'Falafel Wrap',
+      notes: 'Fried chickpea balls wrapped in pita with salad and tahini sauce',
+      tags: ['Gluten,kosher'],
+      position: 13,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }, {
+      id: '',
+      name: 'Chocolate Lava Cake',
+      notes: ' Warm chocolate cake with a gooey melted center',
+      tags: ['Gluten'],
+      position: 14,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }, {
+      id: '',
+      name: 'Margherita Pizza',
+      notes: 'Pizza topped with tomato, mozzarella, and fresh basil',
+      tags: ['Gluten,kosher'],
+      position: 15,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
     }
   ]
 
@@ -268,221 +331,185 @@ const MenuDisplay: React.FC = () => {
       </h1>
       {!assignedMenuItems || assignedMenuItems.length === 0 ? <div className="p-6 text-gray-600">{t('MenuDisplay.no_items')}</div> :
         <div className="flex flex-wrap gap-6">
-          {categories?.map(category => {
-            const categoryDishes = dishes
-              ?.filter(d => d.item.categoryId === category.id)
-              .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
-            return (
-              <div key={category.id}
-                className="w-full lg:w-[calc(33%-1rem)] p-5 bg-white shadow-md rounded-2xl border border-gray-200"
-                onDragOver={(e) => e.preventDefault()} //ככה אני מאפשרת גרירה לקטגוריה
-                onDrop={(e) => handleDropOnCategory(e, category.id)}>
-                <h2 className="text-xl font-semibold text-gray-700 mb-5 border-b pb-2">{category.name}</h2>
+          <div className="w-full lg:w-[20%] p-5 bg-white shadow-md rounded-2xl border border-gray-200 max-h-100 overflow-y-auto"
+            style={{ height: '100vh', position: 'sticky', top: 0 }}>
+            <label className="block font-bold text-lg text-green-600 mb-4 bg-white z-10 "            //הפרונט של כל המנות של החירה
+              style={{
+                position: 'sticky',
+                top: 0,
+                zIndex: 10,
+                padding: '8px 16px',
+                border: '2px solid #4ade80', // ירוק יפה – Tailwind green-400
+                borderRadius: '6px',
+                boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+                backgroundColor: 'white',
+              }}>
+              🍽️ Menu suggestions:
+            </label>
 
-                {categoryDishes?.length === 0 ? (
-                  <p className="text-sm text-gray-400 italic">{t('MenuDisplay.no_dishes_in_category')}</p>
-                ) : (
-                  <div className="space-y-3">
-                    {categoryDishes?.map(({ item, assignedUser }) => {
-                      const isAssigned = !!assignedUser;
-                      const isMine = assignedUser?.id === loggedInUserId;
+            <ul
+              className="flex flex-col gap-3"
+              style={{ maxHeight: 'calc(100vh - 60px)' }}
+            >
+              {meals.map((meal) => (
+                <li
+                  key={meal.name}
+                  draggable
+                  onDragStart={(e) => {
+                    e.dataTransfer.setData("text/plain", meal.name);
+                  }}
+                  onMouseEnter={() => handleHover(meal.name)}
+                  onMouseLeave={handleLeave}
+                  className="relative bg-slate-100 px-4 py-2 rounded-lg border text-blue-600 font-medium text-sm shadow-sm cursor-grab"
+                >
+                  {meal.name}
+                  {hoveredMeal?.name === meal.name && (
+                    <div className="absolute top-full left-0 mt-2 bg-white border p-2 rounded-md text-xs text-gray-800 shadow-lg min-w-[150px] z-50">
+                      <strong>Tags:</strong> {hoveredMeal.tags.join(", ")}<br />
+                      <strong>Note:</strong> {hoveredMeal.note}
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="flex-1 flex flex-wrap gap-6">
+            {categories?.map(category => {
+              const categoryDishes = dishes
+                ?.filter(d => d.item.categoryId === category.id)
+                .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
+              return (
+                <div key={category.id}
+                  className="lg:w-[calc(50%-1rem)] p-5 bg-white shadow-md rounded-2xl border border-gray-200"
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={(e) => handleDropOnCategory(e, category.id)}>
+                  <h2 className="text-xl font-semibold text-gray-700 mb-5 border-b pb-2">{category.name}</h2>
 
-                      return (
-                        <div key={item.id} className="flex justify-between items-center px-4 py-3 rounded-lg border bg-gray-50 hover:bg-gray-100 transition">
-                          <div className="flex flex-col sm:flex-row sm:items-center sm:gap-6 w-full">
-                            <div className="flex-1">
-                              <span className="text-base font-medium text-gray-800">{item.name}</span>
-                              {item.notes && <p className="text-sm text-gray-500 mt-1">{item.notes}</p>}
-                              {item.tags.length > 0 && (
-                                <div className="mt-1 flex flex-wrap gap-1">
-                                  {item.tags.map((tag, idx) => (
-                                    <span key={idx} className="text-xs bg-gray-200 text-gray-600 px-2 py-0.5 rounded-full">{tag}</span>
-                                  ))}
-                                </div>
-                              )}
-                              <span className="text-sm text-gray-500 block mt-2">
-                                {assignedUser?.name || t('MenuDisplay.not_assigned')}
-                              </span>
-                              <div style={{ textAlign: 'center', marginRight: '20px' }}>
-                                <div style={{
-                                  padding: '10px 20px',
-                                  border: 'none',
-                                  borderRadius: '8px',
-                                  backgroundColor: '#eaf3ff',
-                                  color: '#0056b3',
-                                  fontWeight: 'bold',
-                                  fontSize: '16px',
-                                  cursor: 'pointer',
-                                  transition: 'background-color 0.2s',
-                                  boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)'
-                                }}>
-                                  <ModalWithButton buttonLabel="עדכן מנה">
-                                    <FrontEditDishForm
-                                      dish={item}
-                                      eventId={eventId!}
-                                    />
-                                  </ModalWithButton>
-                                </div>
-                                <div style={{
-                                  padding: '10px 20px',
-                                  border: 'none',
-                                  borderRadius: '8px',
-                                  backgroundColor: '#fcebea',
-                                  color: '#a94442',
-                                  fontWeight: 'bold',
-                                  fontSize: '16px',
-                                  cursor: 'pointer',
-                                  transition: 'background-color 0.2s',
-                                  boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)'
-                                }}>
-                                  <ModalWithButton buttonLabel="מחק מנה">
-                                    <FronRemovebutton
-                                      dish={item}
-                                      eventId={eventId!}
-                                    />
-                                  </ModalWithButton>
-                                </div>
+                  {categoryDishes?.length === 0 ? (
+                    <p className="text-sm text-gray-400 italic">{t('MenuDisplay.no_dishes_in_category')}</p>
+                  ) : (
+                    <div className="space-y-3">
+                      {categoryDishes?.map(({ item, assignedUser }) => {
+                        const isAssigned = !!assignedUser;
+                        const isMine = assignedUser?.id === loggedInUserId;
+
+                        return (
+                          <div key={item.id} className="flex justify-between items-center px-4 py-3 rounded-lg border bg-gray-50 hover:bg-gray-100 transition">
+                            <div className="flex flex-col sm:flex-row sm:items-center sm:gap-6 w-full">
+                              <div className="flex-1">
+                                <span className="text-base font-medium text-gray-800">{item.name}</span>
+                                {item.notes && <p className="text-sm text-gray-500 mt-1">{item.notes}</p>}
+                                {item.tags.length > 0 && (
+                                  <div className="mt-1 flex flex-wrap gap-1">
+                                    {item.tags.map((tag, idx) => (
+                                      <span key={idx} className="text-xs bg-gray-200 text-gray-600 px-2 py-0.5 rounded-full">{tag}</span>
+                                    ))}
+                                  </div>
+                                )}
+                                <span className="text-sm text-gray-500 block mt-2">
+                                  {assignedUser?.name || t('MenuDisplay.not_assigned')}
+                                </span>
+                                {loggedInUserId === createdBy &&
+                                  <div style={{ textAlign: 'center', marginRight: '20px' }}>
+                                    <div style={{
+                                      padding: '10px 20px',
+                                      border: 'none',
+                                      borderRadius: '8px',
+                                      backgroundColor: '#eaf3ff',
+                                      color: '#0056b3',
+                                      fontWeight: 'bold',
+                                      fontSize: '16px',
+                                      cursor: 'pointer',
+                                      transition: 'background-color 0.2s',
+                                      boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)'
+                                    }}>
+                                      <ModalWithButton buttonLabel="עדכן מנה">
+                                        <FrontEditDishForm
+                                          dish={item}
+                                          eventId={eventId!}
+                                        />
+                                      </ModalWithButton>
+                                    </div>
+                                    <div style={{
+                                      padding: '10px 20px',
+                                      border: 'none',
+                                      borderRadius: '8px',
+                                      backgroundColor: '#fcebea',
+                                      color: '#a94442',
+                                      fontWeight: 'bold',
+                                      fontSize: '16px',
+                                      cursor: 'pointer',
+                                      transition: 'background-color 0.2s',
+                                      boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)'
+                                    }}>
+                                      <ModalWithButton buttonLabel="מחק מנה">
+                                        <FronRemovebutton
+                                          dish={item}
+                                          eventId={eventId!}
+                                        />
+                                      </ModalWithButton>
+                                    </div>
+                                  </div>
+                                }
+                              </div>
+                              <div className="flex gap-2">
+                                {!isAssigned && user && (
+                                  <button
+                                    onClick={async () => {
+                                      const action = createMenuActionObject('assign_dish', item, user.id);
+                                      console.log("Sending menu action:", action);
+                                      try {
+                                        await sendMenuAction(action);
+                                        setAssignedMenuItems(prev =>
+                                          prev ? prev.map(i =>
+                                            i.item.id === item.id
+                                              ? { ...i, assignedUser: user }
+                                              : i
+                                          ) : prev
+                                        );
+                                      } catch (err) {
+                                        console.error('שגיאה בשיבוץ:', err);
+                                      }
+                                    }}
+                                    className="px-4 py-1.5 text-sm rounded-md font-medium bg-green-600 hover:bg-green-700 text-white"
+                                  >
+                                    {t('MenuDisplay.assign_to_user')}
+                                  </button>
+                                )}
+
+                                {isAssigned && isMine && (
+                                  <button
+                                    onClick={async () => {
+                                      const action = createMenuActionObject('unassign_dish', item, null);
+                                      try {
+                                        await sendMenuAction(action);
+                                        setAssignedMenuItems(prev =>
+                                          prev ? prev.map(i =>
+                                            i.item.id === item.id
+                                              ? { ...i, assignedUser: undefined }
+                                              : i
+                                          ) : prev
+                                        );
+                                      } catch (err) {
+                                        console.error('שגיאה בשחרור:', err);
+                                      }
+                                    }}
+                                    className="px-4 py-1.5 text-sm rounded-md font-medium bg-red-500 hover:bg-red-600 text-white"
+                                  >
+                                    {t('MenuDisplay.unassign')}
+                                  </button>
+                                )}
                               </div>
                             </div>
-
-                            <div className="flex gap-2">
-                              {!isAssigned && user && (
-                                <button
-                                  onClick={async () => {
-                                    const action = createMenuActionObject('assign_dish', item, user.id);
-                                    console.log("Sending menu action:", action);
-                                    try {
-                                      await sendMenuAction(action);
-                                      setAssignedMenuItems(prev =>
-                                        prev ? prev.map(i =>
-                                          i.item.id === item.id
-                                            ? { ...i, assignedUser: user }
-                                            : i
-                                        ) : prev
-                                      );
-                                    } catch (err) {
-                                      console.error('שגיאה בשיבוץ:', err);
-                                    }
-                                  }}
-                                  className="px-4 py-1.5 text-sm rounded-md font-medium bg-green-600 hover:bg-green-700 text-white"
-                                >
-                                  {t('MenuDisplay.assign_to_user')}
-                                </button>
-                              )}
-
-                              {isAssigned && isMine && (
-                                <button
-                                  onClick={async () => {
-                                    const action = createMenuActionObject('unassign_dish', item, null);
-                                    try {
-                                      await sendMenuAction(action);
-                                      setAssignedMenuItems(prev =>
-                                        prev ? prev.map(i =>
-                                          i.item.id === item.id
-                                            ? { ...i, assignedUser: undefined }
-                                            : i
-                                        ) : prev
-                                      );
-                                    } catch (err) {
-                                      console.error('שגיאה בשחרור:', err);
-                                    }
-                                  }}
-                                  className="px-4 py-1.5 text-sm rounded-md font-medium bg-red-500 hover:bg-red-600 text-white"
-                                >
-                                  {t('MenuDisplay.unassign')}
-                                </button>
-                              )}
-                            </div>
                           </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
 
-            );
-            //הפרונט של כל המנות של החירה
-          })}
-          <div style={{
-            display: "flex",
-            justifyContent: "center",
-            width: "100%"
-          }}>
-            <div style={{
-              backgroundColor: "#fff",
-              borderRadius: "12px",
-              padding: "20px",
-              boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
-              maxWidth: "100%",
-              marginTop: "20px"
-            }}>
-              <label style={{
-                display: "block",
-                fontWeight: "bold",
-                fontSize: "18px",
-                color: "green",
-                marginBottom: "12px"
-              }}>
-                🍽️ Menu suggestions:
-              </label>
-
-              <ul style={{
-                display: "flex",
-                flexDirection: "row",
-                flexWrap: "wrap",
-                gap: "12px",
-                listStyle: "none",
-                padding: "0",
-                margin: "0"
-              }}>
-                {meals.map((meal) => (
-                  <li
-                    key={meal.name}
-                    draggable
-                    onDragStart={(e) => {
-                      e.dataTransfer.setData("text/plain", meal.name);
-                    }}
-                    onMouseEnter={() => handleHover(meal.name)}
-                    onMouseLeave={handleLeave}
-                    style={{
-                      position: "relative",
-                      backgroundColor: "#f1f5f9",
-                      padding: "10px 16px",
-                      borderRadius: "16px",
-                      border: "1px solid #d1d5db",
-                      fontSize: "15px",
-                      color: "#007bff",
-                      fontWeight: "500",
-                      boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
-                      whiteSpace: "nowrap",
-                      cursor: "grab"
-                    }}
-                  >
-                    {meal.name}
-                    {hoveredMeal?.name === meal.name && (
-                      <div style={{
-                        position: "absolute",
-                        top: "110%",
-                        left: 0,
-                        backgroundColor: "#fff",
-                        border: "1px solid #ccc",
-                        padding: "8px",
-                        borderRadius: "6px",
-                        fontSize: "13px",
-                        color: "#333",
-                        zIndex: 100,
-                        boxShadow: "0 2px 6px rgba(0,0,0,0.1)",
-                        minWidth: "150px"
-                      }}>
-                        <strong>Tags:</strong> {hoveredMeal.tags.join(", ")}<br />
-                        <strong>Note:</strong> {hoveredMeal.note}
-                      </div>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
+              );
+            })}
           </div>
         </div>
       }
