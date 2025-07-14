@@ -10,6 +10,8 @@ import { fetchAuthenticatedUser } from '../services/usersService';
 import { useParams } from 'react-router-dom';
 import AddCategory from './AddCategory';
 import eventService from '../services/eventsService';
+import { useSendSocketMessage } from '../components/hooks/useSendSocketMessage';
+
 import { UseHandleMenuActionFunction } from '../services/apiServices';
 import { textAlign } from '@mui/system';
 const MenuDisplay: React.FC = () => {
@@ -199,12 +201,13 @@ const MenuDisplay: React.FC = () => {
       prevItems ? [...prevItems, assignedMenuItem] : [assignedMenuItem]
     );
   }
+
   useEffect(() => {
     const getUser = async () => {
       try {
         const currentUser = await fetchAuthenticatedUser();
         setUser(currentUser);
-        const data = await eventService.getEventById(eventId ? eventId : "");
+        const data = await eventService.getEventById(eventId ? eventId : "",false);
         console.log(data);
         setCreatedBy(data.createdBy);
       } catch (error) {
@@ -329,6 +332,11 @@ const MenuDisplay: React.FC = () => {
         {t('MenuDisplay.title')}
         {eventName && <span className="font-medium text-gray-500"> {eventName}</span>}
       </h1>
+        <div className={`flex ${t('language') === 'he' ? 'justify-start' : 'justify-end'} mb-4`}>
+        {loggedInUserId === createdBy && (
+          <AddCategory refresh={refreshItems} assignedMenuItemsProps={assignedMenuItems} />
+        )}
+      </div>
       {!assignedMenuItems || assignedMenuItems.length === 0 ? <div className="p-6 text-gray-600">{t('MenuDisplay.no_items')}</div> :
         <div className="flex flex-wrap gap-6">
           <div className="w-full lg:w-[20%] p-5 bg-white shadow-md rounded-2xl border border-gray-200 max-h-100 overflow-y-auto"
@@ -513,7 +521,6 @@ const MenuDisplay: React.FC = () => {
           </div>
         </div>
       }
-      {loggedInUserId === createdBy && <AddCategory refresh={refreshItems} assignedMenuItemsProps={assignedMenuItems}></AddCategory>}
     </main>
   );
 };

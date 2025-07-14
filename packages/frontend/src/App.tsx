@@ -7,11 +7,12 @@ import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { enUS, heIL } from '@mui/material/locale';
 import './App.css';
 import EventDetails from './components/EventDetails';
+import EventShareRouter from './components/EventShare/EventShareRouter';
 import EventsList from './components/EventsList';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
-import EventShareRouter from './components/EventShare/EventShareRouter';
+import { MealTrainForm } from './components/MealTrainForm';
 
 // 🧩 Context לשיתוף WebSocket
 import MenuDisplay from './components/MenuDisplay';
@@ -50,19 +51,19 @@ function App() {
   useEffect(() => {
     socketRef.current = new WebSocket('ws://localhost:8080');
     socketRef.current.onopen = () => {
-      console.log(':white_check_mark: התחברנו ל־WebSocket');
+      console.log('✅ התחברנו ל־WebSocket');
       setIsSocketConnected(true);
-      socketRef.current?.send('שלום מהקליינט :tada:');
+      socketRef.current?.send('שלום מהקליינט 🎉');
     };
     socketRef.current.onmessage = (event) => {
       console.log(':incoming_envelope: הודעה מהשרת:', event.data);
     };
     socketRef.current.onclose = () => {
-      console.log(':lock: נותק מהשרת');
+      console.log('🔒 נותק מהשרת');
       setIsSocketConnected(false);
     };
     socketRef.current.onerror = (error) => {
-      console.error(':exclamation: שגיאת WebSocket:', error);
+      console.error('❗ שגיאת WebSocket:', error);
       setIsSocketConnected(false);
     };
     return () => {
@@ -78,23 +79,24 @@ function App() {
             <h1 style={{ fontSize: '48px', margin: 0 }}>Eventix</h1>
             <h1>{t('title')}</h1>
             <LanguageSwitcher />
-            {/* :white_check_mark: סטטוס WebSocket בזמן אמת */}
-            <span
+
+            {/* ✅ סטטוס WebSocket בזמן אמת */}
+            {/* <span
               style={{
                 marginTop: '10px',
                 padding: '4px 8px',
                 borderRadius: '8px',
                 fontSize: '14px',
-                backgroundColor: isSocketConnected ? '#D1F7D6' : '#F7D6D6',
+                backgroundColor: isSocketConnected ? '#d1f7d6' : '#f7d6d6',
                 color: isSocketConnected ? 'green' : 'red',
                 fontWeight: 'bold',
                 display: 'inline-block'
               }}
             >
               {isSocketConnected
-                ? ':large_green_circle: מחובר'
-                : ':red_circle: אין חיבור'}
-            </span>
+                ? '🟢 מחובר'
+                : '🔴 אין חיבור'}
+            </span> */}
           </header>
           <Routes>
             <Route path="/" element={<Login />} />
