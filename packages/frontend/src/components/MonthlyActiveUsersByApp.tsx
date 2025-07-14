@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import Modal from 'react-modal';
 import { toast } from 'react-toastify';
 import { Bar, BarChart, CartesianGrid, Cell, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { fetchMonthlyActiveUsersByApp } from '../services/userActivityService';
 
-interface ActiveUsers {
-  [key: string]: number; // מייצג אפליקציה עם מספר המשתמשים הפעילים בה
+type ActiveUsers = {
+  [appName: string]: number; // מייצג אפליקציה עם מספר המשתמשים הפעילים בה
 }
 
 const MonthlyActiveUsersByApp = () => {
@@ -19,14 +20,13 @@ const MonthlyActiveUsersByApp = () => {
     setError(null); // ננקה שגיאות קודם
 
     try {
-      const response = await fetch('http://localhost:3001/api/user-activity/monthly-active-users-by-app');
-      // const response = await fetchMonthlyActiveUsersByApp();
-      if (!response.ok) {
-        throw new Error('Failed to fetch data');
+      // const response = await fetch('http://localhost:3001/api/user-activity/monthly-active-users-by-app');
+      const response = await fetchMonthlyActiveUsersByApp();
+      console.log("API Response:", response);
+      if (!response) {
+        throw new Error('No response from API');
       }
-      const data = await response.json();
-      setActiveUsers(data);
-      // toast.success('Data fetched successfully!');
+      setActiveUsers(response);
       setIsModalOpen(true); // פותחים את המודאל אחרי שליפה מוצלחת
     } catch (error: any) {
       setError(error.message);
@@ -61,10 +61,23 @@ const MonthlyActiveUsersByApp = () => {
     return colors[index % colors.length]; // אם יש יותר עמודות מאשר צבעים, היא תחזור על הצבעים
   };
 
+  // מגדיר צבעים לאפליקציות
+  // const colorMap: Record<string, string> = {
+  //   Shabbat: '#FF5733',
+  //   Event: '#33FF57',
+  //   MealTrain: '#3357FF',
+  // };
+  const colorMap: { [key: string]: string } = {
+    Shabbat: '#FF5733',
+    Event: '#33FF57',
+    MealTrain: '#3357FF',
+  };
+  // const getColor = (appName: keyof typeof colorMap) => {
+  //   // אם אין צבע מוכל עבור אפליקציה, מחזיר צבע ברירת מחדל
+  //   return colorMap[appName] || '#FFD700'; // ברירת מחדל לצהוב
+  // };
   return (
     <div>
-      <h2>Monthly Active Users by App</h2>
-
       {/* כפתור לרענן את הנתונים */}
       {/* <button onClick={fetchMonthlyActiveUsers} disabled={loading}>
         {loading ? 'Loading...' : 'Fetch Data'}
@@ -136,7 +149,7 @@ const MonthlyActiveUsersByApp = () => {
         </button>
 
         {/* הצגת הנתונים בגרף */}
-        {dataForChart.length > 0 && (
+        {/* {dataForChart.length > 0 && (
           <ResponsiveContainer width="100%" height={400}>
             <BarChart data={dataForChart}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -151,7 +164,94 @@ const MonthlyActiveUsersByApp = () => {
               </Bar>
             </BarChart>
           </ResponsiveContainer>
-        )}
+        )} */}
+        <div style={{ textAlign: 'center', padding: '20px', backgroundColor: '#f9f9f9', borderRadius: '8px' }}>
+          <h2 style={{ fontSize: '24px', marginBottom: '20px', color: '#333', fontWeight: 'bold' }}>
+            מספר המשתמשים הפעילים החודש לכל אפליקציה
+          </h2>
+
+          {dataForChart.length > 0 && (
+            <ResponsiveContainer width="100%" height={400}>
+              <BarChart data={dataForChart} margin={{ top: 50, right: 30, left: 20, bottom: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="app_name" angle={-30} textAnchor="end" style={{ fontSize: '14px', fontWeight: 'bold', fill: '#888' }} />
+                <YAxis style={{ fontSize: '14px', fontWeight: 'bold', fill: '#888' }} />
+                <Tooltip
+                  contentStyle={{ backgroundColor: '#fff', border: '1px solid #ccc', borderRadius: '8px' }}
+                  labelStyle={{ fontWeight: 'bold' }}
+                  itemStyle={{ color: '#000', fontSize: '14px' }}
+                />
+                <Legend
+                  iconType="circle"
+                  iconSize={10}
+                  layout="horizontal"
+                  verticalAlign="top"
+                  align="center"
+                  wrapperStyle={{ paddingTop: '10px', fontSize: '12px' }}
+                  // formatter={(value) => value}
+                  formatter={(value) => {
+                    return (
+                      <span style={{ color: colorMap[value] }}>
+                        {value}
+                      </span>
+                    );
+                  }}
+                />
+                <Bar dataKey="active_users" animationDuration={1500} animationEasing="ease-in-out">
+                  {dataForChart.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={getColor(index)} />
+                  ))}
+                </Bar>
+                {/* {dataForChart.map((entry, index) => (
+                  <Bar
+                    key={`bar-${index}`}
+                    dataKey="active_users"  // מייצג את המשתמשים הפעילים עבור כל אפליקציה
+                    name={entry.app_name}  // מציג את שם האפליקציה ב־Legend
+                    animationDuration={1500}
+                    animationEasing="ease-in-out"
+                    fill={getColor(index)} // צבע ייחודי לכל אפליקציה
+                  />
+                ))} */}
+                {/* שורה של ברים
+                {dataForChart.map((entry, index) => {
+                  const color = getColor(index);  // כאן אתה מקבל צבע שונה לכל אפליקציה
+                  return (
+                    <Bar key={`bar-${index}`} dataKey="active_users" name={entry.app_name} animationDuration={1500} animationEasing="ease-in-out">
+                      <Cell key={`cell-${index}`} fill={color} />
+                    </Bar>
+                  );
+                })} */}
+                {/* יצירת Bar נפרד לכל אפליקציה
+                {dataForChart.map((entry, index) => {
+                  const color = getColor(index);  // קבל צבע יחודי לכל אפליקציה
+                  return (
+                    <Bar key={`bar-${index}`} dataKey="active_users" name={entry.app_name} animationDuration={1500} animationEasing="ease-in-out">
+                      <Cell key={`cell-${index}`} fill={color} />
+                    </Bar>
+                  );
+                })} */}
+                {/* מוצגים ברים נפרדים לכל אפליקציה
+                {dataForChart.map((entry, index) => (
+                  <Bar key={`bar-${index}`} dataKey="active_users" name={entry.app_name} animationDuration={1500} animationEasing="ease-in-out">
+                    <Cell key={`cell-${index}`} fill={getColor(index)} />
+                  </Bar>
+                ))} */}
+                {/* ה־Bar הוספתי אותו בלי להשתמש ב־map בחוץ */}
+                {/* <Bar dataKey="active_users" name="Active Users" animationDuration={1500} animationEasing="ease-in-out">
+                  {dataForChart.map((entry, index) => (
+                    <Cell key={`cell-${entry.app_name}`} fill={getColor(entry.app_name)} />
+                  ))}
+                </Bar> */}
+                {/* <Bar dataKey="active_users" animationDuration={1500} animationEasing="ease-in-out">
+                  {dataForChart.map((entry, index) => {
+                    const appName: keyof typeof colorMap = entry.app_name;  // app_name מתוך הנתונים
+                    return <Cell key={`cell-${index}`} fill={getColor(appName)} />;
+                  })}
+                </Bar> */}
+              </BarChart>
+            </ResponsiveContainer>
+          )}
+        </div>
       </Modal>
     </div>
   );

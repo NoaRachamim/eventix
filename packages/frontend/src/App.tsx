@@ -1,9 +1,12 @@
-import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
-import React, { useEffect, useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
+import { CssBaseline } from '@mui/material';
 import { enUS, heIL } from '@mui/material/locale';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
+import { useEffect, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import './App.css';
+import AcquisitionChart from './components/AcquisitionChart';
+import AddUserActivity from './components/addUserActivity';
 import EventDetails from './components/EventDetails';
 import EventShareRouter from './components/EventShare/EventShareRouter';
 import EventsList from './components/EventsList';
@@ -11,13 +14,8 @@ import LanguageSwitcher from './components/LanguageSwitcher';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import MenuDisplay from './components/MenuDisplay';
-import i18n from './i18n/i18n';
-import AcquisitionChart from './components/AcquisitionChart';
-import { ToastContainer } from 'react-toastify';
+import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
 import SignupForm from './components/Signup/SignupForm';
-import { CssBaseline } from '@mui/material';
-import { MealTrainForm } from './components/MealTrainForm';
-import AddUserActivity from './components/addUserActivity';
 
 
 
@@ -61,6 +59,7 @@ function App() {
           <h1>{t('title')}</h1>
               <LanguageSwitcher />
               <AddUserActivity></AddUserActivity>
+              <MonthlyActiveUsersByApp></MonthlyActiveUsersByApp>
         </header>
 
         <Routes>

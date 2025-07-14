@@ -1,5 +1,5 @@
 import { DietaryRestriction, User } from '@eventix/shared';
-import { getRequest, postRequest,putRequest,deleteRequest } from './apiServices';
+import { deleteRequest, getRequest, postRequest, putRequest } from './apiServices';
 
 interface UserResponse {
   success: boolean;
