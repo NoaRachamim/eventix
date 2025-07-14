@@ -132,32 +132,42 @@ const handleJoin = async () => {
   setLoading(true);
   setError(null);
   setSuccessMessage(null);
+
   try {
     const response = await handleJoinEvent(token);
 
     if (response?.status === 201) {
-      setSuccessMessage('נוספת לרשימת המשתתפים!');
-      navigate('/event/{eventId}')
+      setSuccessMessage('🎉 הצטרפת בהצלחה! נשלח אליך מייל אישור...');
+
+      setTimeout(() => {
+        navigate(`/event/${eventId}`);
+      }, 10000);
+
     } else if (response?.status === 202) {
-      setSuccessMessage('הצטרפת לרשימת ממתינים לאירוע.');
+      setSuccessMessage('⏳ האירוע מלא כרגע. נרשמת לרשימת ההמתנה, ונשלח אליך מייל. נחזיר אותך לדף האירוע בעוד 10 שניות...');
+
+      setTimeout(() => {
+        navigate(`/event/${eventId}`);
+      }, 10000);
+
     } else {
       setSuccessMessage('הצטרפות בוצעה בהצלחה!');
     }
   } catch (err: any) {
     setError(err.message || 'שגיאה בעת ההצטרפות');
-    // navigate('/event/{eventId}')
   } finally {
     setLoading(false);
   }
 };
 
-
-
-  const handleDecline = () => {
-    setError(null);
-    setSuccessMessage(null);
+ const handleDecline = () => {
+  setError(null);
+  setSuccessMessage('החלטת לא להצטרף. נחזיר אותך למסך הראשי בעוד 5 שניות...');
+  
+  setTimeout(() => {
     navigate('/events');
-  };
+  }, 5000); // 5 שניות
+};
 
   return (
     <div style={{ direction }}>

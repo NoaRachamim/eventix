@@ -9,6 +9,7 @@ dotenv.config();
 console.log('JWT_SECRET =', process.env.JWT_SECRET);
 import { send } from 'process';
 import { sendMail } from './email.Service';
+import { createClient } from '@supabase/supabase-js';
 
 
 // טבלת האירועים
@@ -49,7 +50,7 @@ export async function getAllEvents(page = 1, limit = 5): Promise<{
 }
 
 
-export async  function getEventById(id: string): Promise<Event | null> {
+export async function getEventById(id: string): Promise<Event | null> {
   const { data, error } = await supabase
     .from(tableName)
     .select('*')
@@ -139,7 +140,7 @@ export async function getParticipantOfEvent(id: string): Promise<Object[] | unde
 
   return result;
 }
-  export async function deleteEvent(id: string, userId: string): Promise<void> {
+export async function deleteEvent(id: string, userId: string): Promise<void> {
   // שלב 1: שליפת האירוע
   const event = await getEventById(id);
   if (!event) {
@@ -274,12 +275,13 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
   status: number;
   body: object;
 }> {
- 
+
   let decodedToken: any;
   // שלב 1: פענוח הטוקן
   try {
     decodedToken = jwt.verify(token, JWT_SECRET);
-  } catch (error: any) {
+  } 
+  catch (error: any) {
     if (error.name === 'TokenExpiredError') {
       return { status: 410, body: { success: false, error: 'Link has expired' } };
     }
@@ -302,7 +304,7 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
   // שלב 3: בדיקת מקסימום משתתפים לאירוע
   const { data: event, error: eventError } = await supabase
     .from('events')
-    .select('expected_count')
+    .select('expected_count,title, datetime')
     .eq('id', eventId)
     .maybeSingle();
   if (eventError || !event) {
@@ -341,6 +343,24 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
     if (insertError) {
       return { status: 500, body: { success: false, error: 'Failed to join event' } };
     }
+    // שלב 6: שליחת מייל אישור הצטרפות
+    const { data: userData, error: userError } = await supabase
+      .from('users')
+      .select('email, name')
+      .eq('id', userId)
+      .maybeSingle();
+
+    if (!userError && userData?.email) {
+      const subject = `🎉 הצטרפת לאירוע: ${event.title}`;
+      const text = `שלום ${userData.name || ''},\n\nהצטרפת בהצלחה לאירוע "${event.title}".\n\nתאריך האירוע: ${new Date(event.datetime).toLocaleString()}\n\nנתראה שם!`;
+      const result = await sendMail(userData.email, subject, text);
+      if (result.success) {
+        console.log(`📧 מייל נשלח ל־${userData.email}`);
+      } else {
+        console.error(`❌ כשלון בשליחת מייל ל־${userData.email}`);
+      }
+    }
+
     return { status: 201, body: { success: true, data: inserted } };
   } else {
     // אין מקום – הוספה לרשימת המתנה
@@ -356,9 +376,29 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
     if (waitError) {
       return { status: 500, body: { success: false, error: 'Failed to join waiting list' } };
     }
+
+    // שליחת מייל הצטרפות לרשימת המתנה
+    const { data: userData, error: userError } = await supabase
+      .from('users')
+      .select('email, name')
+      .eq('id', userId)
+      .maybeSingle();
+
+    if (!userError && userData?.email) {
+      const subject = `📋 נרשמת לרשימת המתנה: ${event.title}`;
+      const text = `שלום ${userData.name || ''},\n\nנרשמת לרשימת ההמתנה לאירוע "${event.title}". נעדכן אותך אם יתפנה מקום.\n\nתודה!`;
+      const result = await sendMail(userData.email, subject, text);
+      if (result.success) {
+        console.log(`📧 מייל רשימת המתנה נשלח ל־${userData.email}`);
+      } else {
+        console.error(`❌ כשלון בשליחת מייל ל־${ userData.email}`);
+      }
+    }
+
     return { status: 202, body: { success: true, message: 'Added to waiting list', data: waitRow } };
   }
 }
+
 export async function getEventPreviewHtml(id: string): Promise<string> {
   const { data: event, error } = await supabase
     .from('events')
