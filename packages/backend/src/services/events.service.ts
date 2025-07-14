@@ -18,7 +18,6 @@ const shareLinksTableName = 'share_link';
 const { toCamel, toSnake } = columnMappings.events;
 const { toCamel: shareLinkToCamel, toSnake: shareLinkToSnake } = columnMappings.shareLinks;
 
-
 //גיטי צריכה לעשות את זה
 export async function getAllEvents(page = 1, limit = 5): Promise<{
   data: Event[];
