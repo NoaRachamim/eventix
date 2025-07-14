@@ -144,7 +144,7 @@ const MenuDisplay: React.FC = () => {
       try {
         const currentUser = await fetchAuthenticatedUser();
         setUser(currentUser);
-        const data = await eventService.getEventById(eventId ? eventId : "");
+        const data = await eventService.getEventById(eventId ? eventId : "",false);
         console.log(data);
         setCreatedBy(data.createdBy);
       } catch (error) {
