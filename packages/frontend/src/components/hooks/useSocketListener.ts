@@ -1,20 +1,16 @@
 import { useEffect, useContext } from 'react';
 import { SocketContext } from '../../App';
-import { AssignedMenuItem } from '@eventix/shared/src';
+import { AssignedMenuItem, User } from '@eventix/shared/src';
 
-// טיפוסים לחיזוק הקוד
-export type WebSocketAction =
-  | 'assign'
-  | 'unassign'
-  | 'add'
-  | 'update'
-  | 'delete';
-
+export type WebSocketAction = 'assign' | 'unassign' | 'add' | 'update' | 'delete';
 export type WebSocketType = 'dish' | 'category';
 
 export type WebSocketPayload = {
   itemId: string;
-  assignedUser?: any;
+  assignedUser?: {
+    id: string;
+    name?: string;
+  };
   name?: string;
   notes?: string;
   tags?: string[];
@@ -51,7 +47,25 @@ export function useSocketListener(
               setAssignedMenuItems(prev =>
                 prev?.map(i =>
                   i.item.id === payload.itemId
-                    ? { ...i, assignedUser: payload.assignedUser }
+                    ? {
+                        ...i,
+                        assignedUser: {
+                          ...(i.assignedUser ?? {
+                            id: payload.assignedUser?.id ?? '',
+                            email: '',
+                            role: 'user',
+                            language: 'he',
+                            createdAt: new Date(),
+                            updatedAt: new Date(),
+                            imageUrl: '',
+                            profile_image: '',
+                            passwordHash: '',
+                            googleId: '',
+                            dietaryRestrictions: []
+                          }),
+                          name: payload.assignedUser?.name ?? ''
+                        }
+                      }
                     : i
                 ) ?? []
               );
@@ -97,7 +111,7 @@ export function useSocketListener(
               break;
 
             case 'add':
-              // אפשר להוסיף לוגיקת קטגוריה בעתיד
+              // לעתיד
               break;
 
             default:
