@@ -285,6 +285,28 @@ export const usersController = {
     }
   },
 
+  // uploadImage: async (req: Request, res: Response) => {
+  //   try {
+  //     const file = req.file;
+  //     const userId = req.params.userId;
+
+  //     console.log('uploadImage called with userId:', userId);
+  //     console.log('File received:', file);
+
+  //     if (!file) {
+  //       console.log('No file uploaded');
+  //        res.status(400).json({ success: false, message: 'No file uploaded' });
+  //     }
+
+  //     const imageUrl = `/uploads/${file.filename}`;
+  //     console.log('Saving imageUrl:', imageUrl);
+
+  //           res.json({ success: true });
+  //       } catch (error) {
+  //           console.error('Error during password change:', error);
+  //         res.status(500).json({ success: false, error: 'Server error' });
+  //       }
+  //   },
   uploadImage: async (req: Request, res: Response) => {
     try {
       const file = req.file;
@@ -301,40 +323,124 @@ export const usersController = {
       const imageUrl = `/uploads/${file.filename}`;
       console.log('Saving imageUrl:', imageUrl);
 
-            res.json({ success: true });
-        } catch (error) {
-            console.error('Error during password change:', error);
-            res.status(500).json({ success: false, error: 'Server error' });
-        }
-    },
+      await saveImageUrl(userId, imageUrl);
+      console.log('Image URL saved to DB');
 
-    getUserDietaryRestrictions: async (req: Request, res: Response) => {
-      console.log(req.params);
-      const userId = req.params.id;
-      console.log("userId:", userId); // האם הוא undefined?
+      return res.status(200).json({ success: true, imageUrl });
+    } catch (err: any) {
+      console.error('uploadImage error:', err);
+      return res.status(500).json({ success: false, message: err.message });
+    }
+  },
 
-      const dietary_restriction = await getUserDietaryRestrictions(userId);
-      console.log("diatary_restriction:", dietary_restriction);
+   deleteAccount: async (req: Request, res: Response) => {
+    const userId = req.params.id;
 
-      if (!dietary_restriction) {
-          return res.status(404).json({ success: false, error: 'User dietary restrictions not found' });
+    try {
+      // בדיקה אם למשתמש יש אירועים משויכים
+      const userEvents = await userEventService.getUserEventByUserId(userId);
+      if (userEvents && userEvents.length > 0) {
+        return res.status(400).json({
+          success: false,
+          message: 'A user associated with events cannot be deleted. Remove them from the events before deleting.'
+        });
       }
-      const response = { success: true, data: dietary_restriction };
-      res.json(response);
+
+      // ...המשך הקוד הקיים שלך...
+      const { data, error } = await supabase
+        .from('users')
+        .delete()
+        .match({ id: userId });
+
+      if (error) {
+        console.log("Error deleting user:", error);
+        return res.status(500).json({ message: 'Error deleting user from database' });
+      }
+
+      res.status(200).json({ success: true, message: 'Account deleted successfully' });
+    } catch (error) {
+      console.error('Error occurred:', error);
+      res.status(500).json({ message: 'Something went wrong' });
+    }
+  },
+
+  changePassword: async (req: Request & { user?: { userId: string; name?: string; email?: string; role?: UserRole } }, res: Response) => {
+    const { oldPassword, newPassword } = req.body;
+    const userId = req.user?.userId;
+    console.log('Change password request:', req.body);
+    try {
+      // בדוק אם userId קיים
+      if (!userId) {
+        console.warn('Change password request without userId', { userId });
+        return res.status(401).json({ success: false, error: 'User ID is required' });
+      }
+
+      // קבל את המשתמש על פי ה-userId
+      const user = await getUserById(userId);
+      if (!user || !user.passwordHash) {
+        return res.status(401).json({ success: false, error: 'User not found' });
+      }
+      console.log('Current password:', oldPassword);
+      console.log('Stored password hash:', user.passwordHash);
+
+      const isMatch = await bcrypt.compare(oldPassword, user.passwordHash);
+      if (!isMatch) {
+        return res.status(401).json({ success: false, error: 'Current password is incorrect' });
+      }
+
+      if (!isStrongPassword(newPassword)) {
+        return res.status(400).json({
+          success: false, error: 'Password too weak. Must be at least 8 chars\n' +
+            'include uppercase, lowercase, number and special char.'
+        });
+      }
+
+      const newHash = await bcrypt.hash(newPassword, 10);
+      console.log('New password hash:', newHash);
+      const updated = await updateUserPasswordHashById(userId, newHash);
+      console.log('Password update result:', { updated });
+      if (!updated) {
+        return res.status(500).json({ success: false, error: 'Failed to update password' });
+      }
+      //כאן צריך לשלוח מייל למשתמש שהסיסמא שלו שונתה - עדיין לא עובד
+      // שליחת מייל אישור
+      await sendPasswordChangeEmail(user.email);
+
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error during password change:', error);
+      res.status(500).json({ success: false, error: 'Server error' });
+    }
+  },
+
+
+  getUserDietaryRestrictions: async (req: Request, res: Response) => {
+    console.log(req.params);
+    const userId = req.params.id;
+    console.log("userId:", userId); // האם הוא undefined?
+
+    const dietary_restriction = await getUserDietaryRestrictions(userId);
+    console.log("diatary_restriction:", dietary_restriction);
+
+    if (!dietary_restriction) {
+      return res.status(404).json({ success: false, error: 'User dietary restrictions not found' });
+    }
+    const response = { success: true, data: dietary_restriction };
+    res.json(response);
 
   },
 
   removeImage: async (req: Request, res: Response) => {
-      try {
-          const userId = req.params.userId;
-          console.log(`[removeImage] Removing image for user: ${userId}`);
+    try {
+      const userId = req.params.userId;
+      console.log(`[removeImage] Removing image for user: ${userId}`);
 
-          await removeProfileImage(userId);
-          return res.status(200).json({ success: true, message: 'Image removed successfully' });
-      } catch (err: any) {
-          console.error('[removeImage] ❌ Error:', err.message || err);
-          return res.status(500).json({ success: false, message: 'Failed to remove image' });
-      }
+      await removeProfileImage(userId);
+      return res.status(200).json({ success: true, message: 'Image removed successfully' });
+    } catch (err: any) {
+      console.error('[removeImage] ❌ Error:', err.message || err);
+      return res.status(500).json({ success: false, message: 'Failed to remove image' });
+    }
   },
 };
 
