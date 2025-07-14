@@ -347,7 +347,7 @@ const MenuDisplay: React.FC = () => {
                 top: 0,
                 zIndex: 10,
                 padding: '8px 16px',
-                border: '2px solid #4ade80', // ירוק יפה – Tailwind green-400
+                border: '2px solid #4ade80', 
                 borderRadius: '6px',
                 boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
                 backgroundColor: 'white',
