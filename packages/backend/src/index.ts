@@ -15,7 +15,7 @@ import menuActionsRoutes from './routes/menuActions.router';
 import user_eventsRoutes from './routes/user_event.router';
 import shareLinkRoutes from './routes/share-link.routes';
 import usersRoutes from './routes/users.router';
-
+import  meal_trainRouter  from "./routes/meal_train.router";
 import { authMiddleware } from './middlewares/authMiddleware';
 
 const app = express();
@@ -39,6 +39,7 @@ app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
+app.use('/api/meal_train', meal_trainRouter);
 app.use('/api/auth', authRoutes);
 app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
 app.use('/api/users', usersRoutes);

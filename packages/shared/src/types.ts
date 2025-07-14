@@ -241,3 +241,46 @@ export interface MealTrains {
 }
 
 //# sourceMappingURL=types.d.ts.map
+// Meal Train Types
+export interface MealTrain {
+    id: string;
+    name: string;                  // "Cohen Family"
+    address: string;               // "123 Ben Yehuda St, Tel Aviv"
+    startDate: Date;               // "2024-12-18"
+    endDate: Date;                 // "2024-12-25"
+    peopleCount: number;           // "2 adults + 2 kids"
+    dietaryInfo: string;           // "Kosher, no nuts"
+    deliveryTime: string;          // "12:00-17:00"
+    adminUserId: string;           // Who created/manages it
+    shareToken: string;            // For share links
+    createdAt: Date;
+}
+
+export interface MealTrainDate {
+    id: string;
+    mealTrainId: string;          // ID of the associated meal train
+    date: Date;                   // "2024-12-18"
+    volunteerUserId?: string;     // NULL if nobody volunteered
+    volunteerName?: string;       // "David & Sarah"
+    mealDescription: string;      // "Chicken and rice"
+    notes?: string;               // Optional message
+    reminderDays: number;         // 1, 2, or 3
+    createdAt: Date;
+}
+
+// Responses for Meal Train
+export interface MealTrainResponse extends BaseResponse {
+    data: MealTrain;
+}
+
+export interface MealTrainsResponse extends BaseResponse {
+    data: MealTrain[];
+}
+
+export interface MealTrainDateResponse extends BaseResponse {
+    data: MealTrainDate;
+}
+
+export interface MealTrainDatesResponse extends BaseResponse {
+    data: MealTrainDate[];
+}
