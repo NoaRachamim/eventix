@@ -17,18 +17,15 @@ import user_eventsRoutes from './routes/user_event.router';
 import menuActionsRoutes from './routes/menuActions.router';
 import notificationroutes from './routes/notification.routes';
 import shareLinkRoutes from './routes/share-link.routes';
-<<<<<<< HEAD
-import user_eventsRoutes from './routes/user_event.router';
+
 import usersRoutes from './routes/users.router';
 import userActivityRoutes from './routes/user_activity.router';
-=======
-import userActivityRoutes from './routes/user_activity.router';
-import usersRoutes from './routes/users.router';
+
+
 import './services/socket.service'; 
 import { menuActionsController } from './controllers/menuActions.controller';
 
 
->>>>>>> main
 
 
 const app = express();
