@@ -7,7 +7,7 @@ import { Request, Response } from 'express';
 import { OAuth2Client } from 'google-auth-library';
 import { supabase } from '../services/database.service';
 import { UserEventService } from '../services/event_user.service';
-import { getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, getUserDietaryRestrictions, isStrongPassword, linkGoogleAccount, removeProfileImage, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById, verifyGoogleToken } from '../services/users.service';
+import { getAccount, getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, getUserDietaryRestrictions, isStrongPassword, linkGoogleAccount, removeProfileImage, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById, verifyGoogleToken } from '../services/users.service';
 const userEventService = new UserEventService();
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 if (!CLIENT_ID) {
@@ -442,6 +442,17 @@ export const usersController = {
       return res.status(500).json({ success: false, message: 'Failed to remove image' });
     }
   },
+  getUserAccountNumber:async(req: Request, res: Response)=>{
+    try {
+      const userId = req.params.id;
+      const accountIds = await getAccount(userId);
+      res.status(200).json({ accountIds });
+    } 
+    catch (error) {
+      res.status(500).json({ error: (error as Error).message });
+    }
+  },
+
 };
 
 

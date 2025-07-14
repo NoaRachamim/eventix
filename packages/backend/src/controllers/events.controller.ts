@@ -54,6 +54,8 @@ export const eventsController = {
       res.json({ success: false, error: error.message, data: [] } as EventsResponse);
     }
   },
+  //ברגד שיהיה middleWare מסודר
+  //  getEventById: async (req: Request& { user?: JwtPayload }, res: Response) => {
 
 
 // getAllUser: async (req: Request, res: Response) => {
@@ -92,7 +94,6 @@ export const eventsController = {
       if (!event) {
         return res.status(404).json({ success: false, error: 'Event not found' });
       }
-
       const response: EventResponse = { success: true, data: event };
       res.json(response);
     } catch (error: any) {
@@ -119,7 +120,15 @@ export const eventsController = {
     if (!title || !datetime) {
       return res.status(400).json({
         success: false,
-        error: 'Missing required fields: title, datetime',
+        error: 'Missing required fields: title, datetime, or createdBy'
+      });
+    }
+
+    // בדיקת ערך לערך מספרי
+    if (typeof expectedCount != 'number') {
+      return res.status(400).json({
+        success: false,
+        error: 'The type of expectedCount and actualCount must be a number'
       });
     }
 

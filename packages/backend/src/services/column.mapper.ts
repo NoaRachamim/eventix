@@ -1,7 +1,6 @@
 
 import { MenuAction, User } from "@eventix/shared";
 export const columnMappings = {
-
     user_events:{
  toSnake: {
         id: 'id',
@@ -19,7 +18,6 @@ export const columnMappings = {
       } as const,
     },
     // ... אפשר להוסיף טבלאות נוספות כאן
-
   events: {
     toSnake: {
       mealType: 'meal_type',
@@ -144,3 +142,4 @@ export function mapKeys<T>(obj: any, map: Record<string, keyof T>): T {
     Object.entries(obj).map(([k, v]) => [map[k] || k, v])
   ) as T;
 }
+
