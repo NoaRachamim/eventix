@@ -1,17 +1,19 @@
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useEffect, useRef, useState, createContext } from 'react';
 import './App.css';
-import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import React, {  useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { enUS, heIL } from '@mui/material/locale';
 import './App.css';
 import EventDetails from './components/EventDetails';
-import EventShareRouter from './components/EventShare/EventShareRouter';
 import EventsList from './components/EventsList';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
+import EventShareRouter from './components/EventShare/EventShareRouter';
+
+// 🧩 Context לשיתוף WebSocket
 import MenuDisplay from './components/MenuDisplay';
 import i18n from './i18n/i18n';
 import { ToastContainer } from 'react-toastify';

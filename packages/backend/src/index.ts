@@ -38,7 +38,7 @@ app.use(cookieParser());
 // Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
-app.use('/api/menu',authMiddleware, menuActionRoutes);
+app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
 
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
