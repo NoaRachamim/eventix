@@ -1,13 +1,86 @@
 {
-  "menu":"הצג תפריט",
-   "participants":"משתתפים עם הגבלות תזונה",
+  "menu": "הצג תפריט",
+  "participants": "משתתפים עם הגבלות תזונה",
   "title": "איבנטיקס",
   "not_found": "404 - הדף לא נמצא",
   "Events": {
     "title": "כל האירועים"
   },
   "Login": {
-    "email": "מייל"
+    "email": "מייל",
+    "password": "סיסמה",
+    "login": "התחבר",
+    "forgot_password": "שכחת את הסיסמה?",
+    "create_account": "אין לך חשבון?",
+    "email_error": "אנא הכנס כתובת מייל תקינה",
+    "change_here": "שנה כאן",
+    "create": "הרשמה כאן"
+  },
+  "ChangePassword": {
+    "title": "שינוי סיסמה",
+    "currentPassword": "סיסמה נוכחית",
+    "newPassword": "סיסמה חדשה",
+    "confirmPassword": "אשר סיסמה חדשה",
+    "changeButton": "שנה סיסמה",
+    "closeButton": "סגור"
+  },
+  "error": {
+    "all_fields_required": "כל השדות נדרשים.",
+    "passwords_do_not_match": "הסיסמאות החדשות אינן תואמות.",
+    "password_too_short": "הסיסמה החדשה חייבת להיות באורך של לפחות 6 תווים.",
+    "password_change_failed": "שינוי הסיסמה נכשל.",
+    "something_went_wrong": "משהו השתבש",
+    "current_password_incorrect": "הסיסמה הנוכחית שגויה."
+  },
+  "success": {
+    "password_changed": "הסיסמה שונתה בהצלחה!"
+  },
+  "signupForm": {
+    "title": "טופס הרשמה",
+    "username": "שם",
+    "email": "אימייל",
+    "password": "סיסמה",
+    "passwordHint": "לפחות 8 תווים, אות גדולה ותו מיוחד",
+    "confirmPassword": "אישור סיסמה",
+    "language": "שפה",
+    "submit": "הרשמה",
+    "sending": "שולח...",
+    "profileImage": "תמונת פרופיל",
+    "strength": {
+      "passwordStrengthLabel": {
+        "label": "חוזק סיסמה",
+        "weak": "חלשה",
+        "medium": "בינונית",
+        "strong": "חזקה"
+      },
+      "dietary": {
+        "label": "מגבלות תזונתיות:",
+        "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
+      },
+      "google": {
+        "success": "ההרשמה בוצעה בהצלחה!",
+        "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
+        "emailExists": "האימייל כבר רשום. נא להתחבר",
+        "error": "שגיאה בהתחברות עם גוגל"
+      }
+    },
+    "imageUploader": {
+      "uploadTooltip": "לחץ כדי להעלות תמונה",
+      "altText": "תמונת פרופיל",
+      "deleteButton": "מחק תמונה"
+    },
+    "errors": {
+      "usernameRequired": "נא להזין שם",
+      "emailRequired": "נא להזין אימייל",
+      "invalidEmail": "אימייל לא תקין",
+      "passwordRequired": "נא להזין סיסמה",
+      "passwordMin": "הסיסמה צריכה לכלול לפחות 8 תווים",
+      "passwordUppercase": "הסיסמה חייבת לכלול לפחות אות גדולה אחת",
+      "passwordSpecial": "הסיסמה חייבת לכלול לפחות תו מיוחד אחד",
+      "confirmPasswordRequired": "נא לאשר את הסיסמה",
+      "passwordsMismatch": "הסיסמאות לא תואמות",
+      "languageRequired": "יש לבחור שפה"
+    }
   },
   "EventCard": {
     "id": "מזהה",
@@ -16,10 +89,9 @@
     "meal type": "סוג ארוחה",
     "where": "איפה",
     "when": "מתי",
-    "delete": "מחק אירוע"
+    "delete": "מחק אירוע",
+    "limited": "מוגבל"
   },
- 
-   
   "EventDetails": {
     "loading details": "טוען נתונים",
     "event details": "פרטי אירוע",
@@ -31,9 +103,8 @@
     "no changes made": "לא נעשו שינויים באירוע",
     "duplicate success": "האירוע הועתק בהצלחה!",
     "duplicate error": "שגיאה בהעתקת האירוע",
-     "duplicate event": "שכפל אירוע"
+    "duplicate event": "שכפל אירוע"
   },
-    "EventList": {
   "EventList": {
     "event details": "פרטי אירוע",
     "back to events": "חזרה לאירועים",
@@ -56,7 +127,7 @@
     "backend status": "מצב אחורי",
     "events": "אירועים",
     "add new event": "הוספת אירוע חדש",
-    "delete": "מחיקה ",
+    "delete": "מחיקה",
     "show": "צפייה",
     "cancel": "ביטול",
     "confirm delete": "האם אתה בטוח שברצונך למחוק אירוע זה?",
@@ -90,11 +161,11 @@
     "duplicate event": "שיכפול אירוע",
     "save": "שמור שינויים",
     "cancel": "ביטול",
-     "image": "תמונה"
+    "image": "תמונה"
   },
   "MenuDisplay": {
     "loading": "טוען תפריט...",
-    "title": " תפריט",
+    "title": "תפריט",
     "no_items": "אין קטגוריות או מנות להצגה.",
     "tags": "תגיות",
     "none": "אין",
@@ -102,7 +173,7 @@
     "not_assigned": "לא הוקצה",
     "notes": "הערות:",
     "unassign": "הסר שיוך",
-    "assign_to_user": "שייך ",
+    "assign_to_user": "שייך",
     "no_dishes_in_category": "אין מנות לקטגוריה זו.",
     "no_event_id": "לא סופק מזהה אירוע."
   },
@@ -136,5 +207,36 @@
     "none": "—",
     "error_prefix": "שגיאה",
     "Unknown error": "נתקל בשגיאה"
+  },
+  "addCategory": {
+    "mainButtonName": "הוסף קטוגריה",
+    "insertNewCategory": "הכנס קטגוריה חדשה",
+    "newCategoryPlaceholder": "שם קטגוריה",
+    "addButton": "הוסף",
+    "cancelButton": "ביטול",
+    "inCorrectInput": {
+      "nothing": "עדיין לא הכנסת שם קטגוריה",
+      "short": "שם הקטגוריה מדי קצר",
+      "startDigit": "שם הקטגוריה אינו יכול להתחיל עם תו או מספר"
+    },
+    "alert": {
+      "unknownEvent": "האירוע אינו מזוהה",
+      "unknownUser": "אינך מזוהה",
+      "error": "הוספת הקטגוריה נכשלה :",
+      "success": "הקטגוריה החדשה נוספה בהצלחה"
+    }
+  },
+  "Template": {
+    "create_event": "יצירת אירוע",
+    "choose_template": "בחר טמפלט",
+    "hide_a_peek": "הסתר הצצה",
+    "template_choosen": "בחירת טמפלט זה",
+    "peek": "הצצה",
+    "to_create_event": "ליצירת אירוע",
+    "choose": "-- בחר --",
+    "party": "מסיבה",
+    "army": "צבא",
+    "birthday": "יום הולדת",
+    "cancel": "ביטול"
   }
-}}
+}

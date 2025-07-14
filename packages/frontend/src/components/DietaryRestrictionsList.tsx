@@ -1,73 +1,74 @@
 import React, { useEffect, useState } from "react";
 import { FaPen } from "react-icons/fa";
-// import { apiService } from "../services/api";
-const Icon = FaPen as any;
-
-
-
+import { fetchDietaryRestrictions, DietaryOption } from "../services/apiServices";
+const FaPenIcon = FaPen as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 interface Props {
-  selected: string[];
+  selected: string[]; // array of selected dietary restriction IDs
   onChange: (newList: string[]) => void;
 }
 
 const DietaryRestrictionsList: React.FC<Props> = ({ selected, onChange }) => {
-//   useEffect(() => {
-//     const fetchDietaryOptions = async () => {
-//       const options = await apiService.fetchDietaryRestrictions();
-//       const namesOnly = options.map((opt: any) => opt.name);
-//       setDietaryOptions(namesOnly);
+  const [isEditing, setIsEditing] = useState(false);
+  const [dietaryOptions, setDietaryOptions] = useState<DietaryOption[]>([]);
 
-//     };
-//     fetchDietaryOptions();
-//   }, []);
-//   const [isEditing, setIsEditing] = useState(false);
-//   const [dietaryOptions, setDietaryOptions] = useState<string[]>([]);
-//   const toggleOption = (option: string) => {
-//     if (selected.includes(option)) {
-//       onChange(selected.filter((item) => item !== option));
-//     } else {
-//       onChange([...selected, option]);
-//     }
-//   };
+  useEffect(() => {
+    const loadOptions = async () => {
+      try {
+        const options = await fetchDietaryRestrictions();
+        setDietaryOptions(options);
+      } catch (error) {
+        console.error("Failed to load dietary restrictions", error);
+      }
+    };
+    loadOptions();
+  }, []);
 
-//   return (
-//     <div className="space-y-2">
-//       <div className="flex items-center justify-between">
-//         <label className="text-sm font-semibold">מגבלות תזונתיות:</label>
-//         <Icon
-//           className="text-gray-500 hover:text-green-600 cursor-pointer"
-//           onClick={() => setIsEditing(!isEditing)}
-//         />
-//       </div>
+  const toggleOption = (id: string) => {
+    if (selected.includes(id)) {
+      onChange(selected.filter((item) => item !== id));
+    } else {
+      onChange([...selected, id]);
+    }
+  };
 
-//       {!isEditing ? (
-//         <div className="text-sm text-gray-700">
-//           {selected.length > 0
-//             ? selected.join(", ")
-//             : "לא נבחרו מגבלות תזונתיות"}
-//         </div>
-//       ) : (
-//         <div className="space-y-1">
-//           {dietaryOptions.map((option) => (
-//             <div key={option} className="flex items-center gap-2">
-//               <input
-//                 type="checkbox"
-//                 id={option}
-//                 checked={selected.includes(option)}
-//                 onChange={() => toggleOption(option)}
-//                 className="accent-green-600"
-//               />
-//               <label htmlFor={option} className="text-gray-700">
-//                 {option}
-//               </label>
-//             </div>
-//           ))}
-//         </div>
-//       )}
-//     </div>
   return (
-    <></>
-  );
- };
+    <div className="space-y-2">
+      <div className="flex items-center justify-between">
+        <label className="text-sm font-semibold">מגבלות תזונתיות:</label>
+        <FaPenIcon
+          className="text-gray-500 hover:text-green-600 cursor-pointer"
+          onClick={() => setIsEditing((prev) => !prev)}
+        />
+      </div>
 
- export default DietaryRestrictionsList;
+      {!isEditing ? (
+        <div className="text-sm text-gray-700">
+          {selected.length > 0
+            ? selected
+              .map((id) => dietaryOptions.find((opt) => opt.id === id)?.name || id)
+              .join(", ")
+            : "לא נבחרו מגבלות תזונתיות"}
+        </div>
+      ) : (
+        <div className="space-y-1">
+          {dietaryOptions.map((option) => (
+            <div key={option.id} className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                id={`diet-${option.id}`}
+                checked={selected.includes(option.id)}
+                onChange={() => toggleOption(option.id)}
+                className="accent-green-600"
+              />
+              <label htmlFor={`diet-${option.id}`} className="text-gray-700">
+                {option.name}
+              </label>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default DietaryRestrictionsList;

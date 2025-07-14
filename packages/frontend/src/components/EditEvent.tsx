@@ -147,7 +147,7 @@ const EditEvent = ({
               <input
                 name="isLimited"
                 type="checkbox"
-                checked={editedEvent.isLimited ?? originalEvent.isLimited ?? false}
+                // checked={editedEvent.isLimited ?? originalEvent.isLimited ?? false}
                 onChange={(e) =>
                   onChange({
                     ...e,
