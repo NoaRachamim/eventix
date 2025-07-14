@@ -21,6 +21,11 @@ import LanguageSwitcher from './components/LanguageSwitcher';
 import EventsList from './components/EventsList';
 import EventShareRouter from './components/EventShare/EventShareRouter';
 import EventDetails from './components/EventDetails';
+import AppHome from './components/HomePage';
+import Navbar from './components/Navbar';
+
+
+
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
 function App() {
@@ -74,35 +79,14 @@ function App() {
   }, []);
   return (
     <SocketContext.Provider value={socketRef.current}>
-      <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
-        <Router>
-          <header className="App-header">
-            <h1 style={{ fontSize: '48px', margin: 0 }}>Eventix</h1>
-            <h1>{t('title')}</h1>
-            <LanguageSwitcher />
+    <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
+      <Router>
+        <Navbar></Navbar>
 
-            {/* ✅ סטטוס WebSocket בזמן אמת */}
-            {/* <span
-              style={{
-                marginTop: '10px',
-                padding: '4px 8px',
-                borderRadius: '8px',
-                fontSize: '14px',
-                backgroundColor: isSocketConnected ? '#d1f7d6' : '#f7d6d6',
-                color: isSocketConnected ? 'green' : 'red',
-                fontWeight: 'bold',
-                display: 'inline-block'
-              }}
-            >
-              {isSocketConnected
-                ? '🟢 מחובר'
-                : '🔴 אין חיבור'}
-            </span> */}
-          </header>
-          <Routes>
-            <Route path="/" element={<Login />} />
-            {/* <Route path="/events" element={<EventsList />} /> */}
-            <Route path="/events" element={
+        <Routes>
+          <Route path="/AppHome" element={<AppHome/> }/>
+          <Route path="/" element={<Login/> }/>
+          <Route path="/events" element={
             <ThemeProvider theme={theme}>
                <CssBaseline />
                 <EventsList />
