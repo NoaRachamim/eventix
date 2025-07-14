@@ -516,7 +516,7 @@ export const getAccount=async (userId:string | null)=>{
      const { data, error } = await supabase
     .from(tableName)
     .select('account_id')
-    .eq('id', userId); // תנאי לפי המשתמש
+    .eq('id', userId);
 
   if (error) {
     throw new Error(`Error fetching account IDs: ${error.message}`);

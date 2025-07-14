@@ -423,11 +423,10 @@ changePassword: async (req: Request & { user?: { userId: string; name?: string;
       const userId = req.params.id; // מתוך הפרמטר בנתיב
       const accountIds = await getAccount(userId);
       res.status(200).json({ accountIds });
-    } catch (error) {
+    } 
+    catch (error) {
       res.status(500).json({ error: (error as Error).message });
     }
-
-
   },
 
 };
