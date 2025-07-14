@@ -567,8 +567,7 @@ function EventsList() {
             >
               {t('EventList.previous')}
             </button>
-New
-1:27
+
 {[...Array(totalPages)].map((_, index) => {
               const pageNum = index + 1;
               return (

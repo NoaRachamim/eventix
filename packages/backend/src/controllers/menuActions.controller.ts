@@ -20,7 +20,6 @@ interface AuthenticatedRequest extends Request {
   };
 }
 
-
 export const postMenuAction = async (req: AuthenticatedRequest, res: Response) => {
   try {
     const { menuAction } = req.body;
