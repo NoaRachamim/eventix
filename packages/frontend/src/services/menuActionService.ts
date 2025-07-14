@@ -41,3 +41,4 @@ export const fetchAssignedMenuItems = async (eventId?: string): Promise<Assigned
 export const sendMenuAction = async (menuAction: MenuAction, userId?: string) => {
   return await postRequest('/menu-actions', { menuAction, userId });
 };
+
