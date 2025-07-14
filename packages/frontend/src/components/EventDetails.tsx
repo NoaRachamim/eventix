@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Event} from '@eventix/shared';
+import { Event } from '@eventix/shared';
 import EventCard from './EventCard';
 import EditEvent from './EditEvent';
 import eventsService from '../services/eventsService';
@@ -10,6 +10,7 @@ import ShowMenu from './ShowMenu';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { Square2StackIcon } from '@heroicons/react/24/outline';
+import { getTokenForEvent } from '../services/shareLinkService';
 
 const EventDetails = () => {
   const { id } = useParams();
@@ -22,6 +23,11 @@ const EventDetails = () => {
   const [isEditDialogOpen, setEditDialogOpen] = useState(false);
   const [editedEvent, setEditedEvent] = useState<Partial<Event>>({});
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+
+
+  const [token, setToken] = useState<string | null>(null);
+
+
 
   // Fetch the current user ID to check if the user is the organizer of the event
   useEffect(() => {
@@ -42,15 +48,18 @@ const EventDetails = () => {
       try {
         setLoading(true);
         setError(null);
-        const data = await eventsService.getEventById(id,false);
+        const data = await eventsService.getEventById(id, false);
         setSelectedEvent(data);
+        const tokenFromServer = await getTokenForEvent(id); 
+        console.log("Fetched token:", tokenFromServer); 
+        setToken(tokenFromServer); 
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Error loading event data');
       } finally {
         setLoading(false);
       }
     };
-    loadEventDetails(); 
+    loadEventDetails();
   }, [id]);
 
 
@@ -122,12 +131,11 @@ const EventDetails = () => {
       toast.error(t('EventDetails.duplicate error'), { position: 'top-center', autoClose: 2500 });
     }
   };
- 
-   const location = useLocation();
-  const fullUrl = window.location.origin + location.pathname + location.search;
+
+  const BASE_URL = 'http://localhost:3000/share';
+  const fullUrl = `${BASE_URL}/${token}`;
   const [copied, setCopied] = useState(false);
   const handleShare = async () => {
-
     try {
       await navigator.clipboard.writeText(fullUrl);
       setCopied(true);
@@ -153,11 +161,17 @@ const EventDetails = () => {
         {selectedEvent && <EventCard event={selectedEvent} />}
         <ShowMenu eventId={id != undefined ? id : "123"} />
 
-        <div className="max-w-md mx-auto bg-white shadow-lg rounded-2xl p-6 border border-gray-200">
-          <div className="bg-gray-100 px-3 py-2 rounded-lg flex items-center justify-between">
-            <span className="text-sm text-gray-700 break-all">{fullUrl}</span>
-            <button onClick={handleShare} title="העתק קישור">
-              <Square2StackIcon className="h-5 w-5 text-gray-600 hover:text-gray-800 transition" />
+        <div className="max-w-md mx-auto bg-gray-50 p-4 rounded-xl shadow-lg border border-gray-200">
+          <div className="flex items-center justify-between bg-white px-4 py-3 rounded-lg">
+            <span className="text-sm text-gray-700 break-all bg-gray-100 px-3 py-1.5 rounded-full">
+              {fullUrl}
+            </span>
+            <button 
+              onClick={handleShare} 
+              title="העתק קישור"
+              className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
+            >
+              <Square2StackIcon className="h-6 w-6 text-gray-600 hover:text-gray-800 transition-colors" />
             </button>
           </div>
         </div>
