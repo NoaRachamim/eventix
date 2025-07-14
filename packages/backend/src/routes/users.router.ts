@@ -14,6 +14,8 @@ router.post('/login', usersController.login);
 router.post('/changePassword', authMiddleware, usersController.changePassword);
 router.get('/:email', usersController.getUserByEmail);
 router.post('/:userId/uploadImage', upload.single('image'), usersController.uploadImage);
+router.get('/bla/bla/getNewUsersCount', usersController.getNewUsersCount);
+
 
 // router.delete('/account/:id', usersController.deleteAccount); 
 router.get('/user', authMiddleware, usersController.getAuthenticatedUser);

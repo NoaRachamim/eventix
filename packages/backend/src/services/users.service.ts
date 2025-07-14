@@ -511,3 +511,20 @@ export const removeProfileImage = async (userId: string): Promise<boolean> => {
    console.log(`[removeProfileImage] ✅ Image removed for user ${userId}`);
    return true;
 };
+export async function getNewUsersCount() {
+   console.log('[getNewUsersCount] :mag: Fetching new users count for the current month');
+   const startOfMonth = new Date();
+   startOfMonth.setDate(1); // מתחיל מהיום הראשון של החודש
+
+   const { data, error } = await supabase
+      .from('users') // החלף בשם הטבלה שלך
+      .select('id', { count: 'exact' })
+      .gte('created_at', startOfMonth.toISOString());
+   console.log('[getNewUsersCount] :mag: Query executed:', { startOfMonth: startOfMonth.toISOString() });
+   if (error) {
+      throw error;
+   }
+
+   return data.length;
+};
+

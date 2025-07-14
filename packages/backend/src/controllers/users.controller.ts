@@ -7,7 +7,7 @@ import { Request, Response } from 'express';
 import { OAuth2Client } from 'google-auth-library';
 import { supabase } from '../services/database.service';
 import { UserEventService } from '../services/event_user.service';
-import { getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, getUserDietaryRestrictions, isStrongPassword, linkGoogleAccount, removeProfileImage, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById, verifyGoogleToken } from '../services/users.service';
+import { getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, getUserDietaryRestrictions, isStrongPassword, linkGoogleAccount, removeProfileImage, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById, verifyGoogleToken,getNewUsersCount } from '../services/users.service';
 const userEventService = new UserEventService();
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 if (!CLIENT_ID) {
@@ -440,6 +440,17 @@ export const usersController = {
     } catch (err: any) {
       console.error('[removeImage] ❌ Error:', err.message || err);
       return res.status(500).json({ success: false, message: 'Failed to remove image' });
+    }
+  },
+
+  getNewUsersCount: async (req: Request, res: Response) => {
+    try {
+      const count = await getNewUsersCount();
+      console.log(`Number of new users this month: ${count}`);
+      return res.status(200).json({ success: true, count });
+    } catch (error) {
+      console.error('Error retrieving user count:', error);
+      return res.status(500).json({ success: false, error: 'Error retrieving user count' });
     }
   },
 };
