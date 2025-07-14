@@ -227,3 +227,20 @@ export interface AttendeesResponse {
     error?: string;
 }
 //# sourceMappingURL=types.d.ts.map
+export interface ShabbatDataForFrontend {
+    dateEnglish: string;
+    dateHebrew: string;
+    parasha: string;
+    locations: LocationDataForFrontend[];
+}
+
+export interface LocationDataForFrontend {
+    type: string;
+    name: string;
+    subtitle: string;
+    myStatus: string;
+    confirmedCount: number;
+    pendingCount: number;
+    confirmedNames: string[];
+    pendingNames: string[];
+}

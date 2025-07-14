@@ -1,26 +1,8 @@
 import { getUpcomingShabbatsFromCalendar } from './calendar.service';
 import { supabase } from './database.service';
 import moment from 'moment-timezone';
-
-// ממשקים עבור מבנה הנתונים הסופי לפרונטאנד
-export interface ShabbatDataForFrontend {
-    dateEnglish: string;
-    dateHebrew: string;
-    parasha: string;
-    locations: LocationDataForFrontend[];
-}
-
-export interface LocationDataForFrontend {
-    type: string;
-    name: string;
-    subtitle: string;
-    myStatus: string;
-    confirmedCount: number;
-    pendingCount: number;
-    confirmedNames: string[];
-    pendingNames: string[];
-}
-
+import {ShabbatDataForFrontend} from '../../../shared/src/types'
+import {LocationDataForFrontend} from '../../../shared/src/types'
 
 export const shabbatService = {
     getAllUpcomingShabbats: async (userId: string, limit: number = 4, offset: number = 0): Promise<ShabbatDataForFrontend[]> => {
