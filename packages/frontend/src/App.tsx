@@ -8,7 +8,7 @@ import MenuDisplay from './components/MenuDisplay';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { enUS, heIL } from '@mui/material/locale';
 import './App.css';
-import UserEventsList from '../src/components/EventUserList';
+import UserEventsList from './components/EventUserList';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import i18n from './i18n/i18n';

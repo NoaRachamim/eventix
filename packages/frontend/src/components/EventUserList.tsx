@@ -10,6 +10,8 @@ import {
   MenuItem, Select, Checkbox, ListItemText, TextField, FormControl, InputLabel
 } from '@mui/material';
 import Swal from 'sweetalert2';
+import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 
 const MEAL_TYPES: MealType[] = [
   'meat', 'dairy', 'vegetarian', 'vegan', 'kosher', 'bbq', 'other'
@@ -33,6 +35,7 @@ const SORT_OPTIONS = [
 ];
 
 const UserEventsList: React.FC = () => {
+  const { t } = useTranslation();
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -104,8 +107,10 @@ const UserEventsList: React.FC = () => {
       await apiService.delete(`/events/${eventId}`);
       setEvents(prevEvents => prevEvents.filter(event => event.id !== eventId));
       setTotal(prevTotal => prevTotal - 1);
+      toast.success('האירוע נמחק בהצלחה', { position: 'top-center', autoClose: 2500 });
     } catch (e: any) {
       setError(e?.message || 'שגיאה במחיקת האירוע');
+      toast.error('שגיאה במחיקת האירוע', { position: 'top-center', autoClose: 3000 });
     }
   };
 
