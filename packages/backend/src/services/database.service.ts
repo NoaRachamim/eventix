@@ -14,3 +14,5 @@ export const createSupabaseClientWithToken = (accessToken: string) => {
   });
 };
 export const supabase = createClient(supabaseUrl, supabaseKey);
+
+

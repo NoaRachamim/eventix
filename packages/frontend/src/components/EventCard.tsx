@@ -1,9 +1,8 @@
 import React, { useTransition } from 'react';
-import { Event } from '@eventix/shared';
 import { useTranslation } from 'react-i18next';
 import { ExclamationTriangleIcon } from '@heroicons/react/24/outline';
 import { CheckCircleIcon } from 'lucide-react';
-
+import { Event } from '@eventix/shared';
 
 interface EventCardProps {
   event: Event;
@@ -11,7 +10,6 @@ interface EventCardProps {
   onDelete?: (id: string) => void;
   isOrganizer?: boolean;
 }
-
 const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrganizer }) => {
   const { t }: { t: (key: string) => string } = useTranslation();
   const formatDate = (date: Date) => {
@@ -24,13 +22,11 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrgan
       minute: '2-digit'
     });
   };
-
   const handleDelete = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (onDelete)
       onDelete?.(event.id);
   }
-
   return (
     <div
       className="event-card"
@@ -40,27 +36,26 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrgan
         borderRadius: '8px',
         padding: '16px',
         margin: '8px',
-        backgroundColor: '#f9f9f9',
+        backgroundColor: '#F9F9F9',
         cursor: onClick ? 'pointer' : 'default',
         transition: 'all 0.2s ease',
       }}
       onMouseEnter={(e) => {
         if (onClick) {
-          e.currentTarget.style.backgroundColor = '#f0f0f0';
+          e.currentTarget.style.backgroundColor = '#F0F0F0';
           e.currentTarget.style.transform = 'translateY(-2px)';
           e.currentTarget.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
         }
       }}
       onMouseLeave={(e) => {
         if (onClick) {
-          e.currentTarget.style.backgroundColor = '#f9f9f9';
+          e.currentTarget.style.backgroundColor = '#F9F9F9';
           e.currentTarget.style.transform = 'translateY(0)';
           e.currentTarget.style.boxShadow = 'none';
         }
       }}
     >
       <h3 style={{ margin: '0 0 8px 0', color: '#333' }}>{event.title}</h3>
-
       <p style={{ margin: '4px 0', color: '#666' }}>
         <strong>{t('EventCard.when')}:</strong> {formatDate(event.datetime)}
       </p>
@@ -108,9 +103,14 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrgan
           {t('EventCard.delete')}
         </button>
       )}
-
+      {/* <p style={{ margin: '4px 0', color: '#666' }}>
+        <strong>Is Limited:</strong> {event.isLimited}
+      </p> */}
+      <p style={{ margin: '4px 0', fontSize: '12px', color: '#999' }}>
+        {t('EventCard.when')}: {event.id}
+      </p>
+       
     </div>
   );
 };
-
-export default EventCard; 
+export default EventCard;
