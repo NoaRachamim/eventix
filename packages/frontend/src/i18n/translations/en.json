@@ -31,7 +31,7 @@
     "password_change_failed": "Password change failed.",
     "something_went_wrong": "Something went wrong",
     "current_password_incorrect": "The current password is incorrect.",
-    "password_strength_weak": "Password is too weak. It must be at least 8 characters long, include an uppercase letter, and a special character."
+    "password_strength_weak": "The password is too weak."
   },
   "success": {
     "password_changed": "Password changed successfully!"
@@ -47,7 +47,7 @@
     "submit": "Sign Up",
     "sending": "Sending...",
     "profileImage": "Profile Image",
-    "passwordStrengthLabel": {
+    "strength": {
       "label": "Password Strength",
       "weak": "Weak",
       "medium": "Medium",
@@ -57,28 +57,17 @@
       "label": "Dietary Restrictions:",
       "error": "Unable to load dietary restrictions. Please try again later."
     },
+    "passwordStrengthLabel": {
+      "label": "Password Strength",
+      "weak": "Weak",
+      "medium": "Medium",
+      "strong": "Strong"
+    },
     "google": {
       "success": "Registration successful!",
       "alreadyExists": "User already exists, redirecting to login",
       "emailExists": "Email already registered. Please login",
       "error": "Google login error"
-    },
-    "imageUploader": {
-      "uploadTooltip": "Click to upload image",
-      "altText": "Profile image",
-      "deleteButton": "Delete image"
-    },
-    "errors": {
-      "usernameRequired": "Username is required",
-      "emailRequired": "Email is required",
-      "invalidEmail": "Invalid email address",
-      "passwordRequired": "Password is required",
-      "passwordMin": "Password must be at least 8 characters",
-      "passwordUppercase": "Password must include at least one uppercase letter",
-      "passwordSpecial": "Password must include at least one special character",
-      "confirmPasswordRequired": "Please confirm your password",
-      "passwordsMismatch": "Passwords do not match",
-      "languageRequired": "Please select a language"
     },
     "EventCard": {
       "id": "ID",
@@ -86,7 +75,8 @@
       "expected guests": "Expected Guests",
       "where": "Where",
       "when": "When",
-      "delete": "Delete Event"
+      "delete": "Delete Event",
+      "limited": "Is Limited"
     },
     "EventDetails": {
       "loading details": "Loading details",
@@ -129,6 +119,20 @@
       "delete success": "Event deleted successfully",
       "delete error": "Error deleting event"
     },
+    "MenuDisplay": {
+      "loading": "Loading menu...",
+      "title": "Menu for",
+      "no_items": "No categories or dishes to display.",
+      "tags": "Tags",
+      "none": "None",
+      "assigned_to": "Assigned to:",
+      "not_assigned": "Not Assigned",
+      "notes": "Notes:",
+      "unassign": "Unassign",
+      "assign_to_user": "Assign",
+      "no_dishes_in_category": "No dishes in this category.",
+      "no_event_id": "No event ID provided."
+    },
     "EditEvent": {
       "edit event": "Edit Event",
       "title": "Title",
@@ -150,27 +154,10 @@
         "other": "Other"
       },
       "expected count": "Expected Count",
-      "is limited": "is count of guests limited",
-      "yes": "Yes",
-      "no": "No",
+      "is limited": "Is Limited",
       "duplicate event": "Duplicate Event",
       "save": "Save Changes",
-      "cancel": "Cancel",
-      "image": "Image"
-    },
-    "MenuDisplay": {
-      "loading": "Loading menu...",
-      "title": "Menu for",
-      "no_items": "No categories or dishes to display.",
-      "tags": "Tags",
-      "none": "None",
-      "assigned_to": "Assigned to:",
-      "not_assigned": "Not Assigned",
-      "notes": "Notes:",
-      "unassign": "Unassign",
-      "assign_to_user": "Assign",
-      "no_dishes_in_category": "No dishes in this category.",
-      "no_event_id": "No event ID provided."
+      "cancel": "Cancel"
     },
     "EventExpired": {
       "error_title": "Error",
@@ -189,7 +176,7 @@
       "copyLink": "Copy link",
       "linkCopied": "Link copied"
     },
-    "MealEventView": {
+    "MealEventView ": {
       "titleMealInvitation": "Go to the meal join screen",
       "join_meal": "Join this meal",
       "decline_meal": "No thanks",
@@ -202,6 +189,58 @@
       "none": "—",
       "error_prefix": "error",
       "Unknown error": "Unknown error"
-    }
+    },
+    "imageUploader": {
+      "uploadTooltip": "Click to upload image",
+      "altText": "Profile image",
+      "deleteButton": "Delete image"
+    },
+    "errors": {
+      "usernameRequired": "Username is required",
+      "emailRequired": "Email is required",
+      "invalidEmail": "Invalid email address",
+      "passwordRequired": "Password is required",
+      "passwordMin": "Password must be at least 8 characters",
+      "passwordUppercase": "Password must include at least one uppercase letter",
+      "passwordSpecial": "Password must include at least one special character",
+      "confirmPasswordRequired": "Please confirm your password",
+      "passwordsMismatch": "Passwords do not match",
+      "languageRequired": "Please select a language"
+    },
+      "expected count": "Expected Count",
+      "is limited": "is count of guests limited",
+      "yes": "Yes",
+      "no": "No",
+      "duplicate event": "Duplicate Event",
+      "save": "Save Changes",
+      "cancel": "Cancel",
+      "image": "Image"
+  },
+  "MealEventView ": {
+    "titleMealInvitation": "Go to the meal join screen",
+    "join_meal": "Join this meal",
+    "decline_meal": "No thanks",
+    "meal_menu": "Meal Menu",
+    "participants_list": "Participants",
+    "dish_name": "Dish Name",
+    "dish_brought_by": "Brought By",
+    "participant_name": "Participant",
+    "participant_diet": "Dietary Restriction",
+    "none": "—",
+    "error_prefix": "error",
+    "Unknown error": "Unknown error"
+  },
+  "Template": {
+    "create_event": "Create Event",
+    "choose_template": "Choose a Template",
+    "hide_a_peek": "Hide a Peek",
+    "template_choosen": "Template Chosen",
+    "peek": "Peek",
+    "to_create_event": "To Create Event",
+    "choose": "-- Choose --",
+    "party": "Party",
+    "army": "Army",
+    "birthday": "Birthday",
+    "cancel": "Cancel"
   }
 }

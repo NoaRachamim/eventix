@@ -27,11 +27,11 @@
   "error": {
     "all_fields_required": "כל השדות נדרשים.",
     "passwords_do_not_match": "הסיסמאות החדשות אינן תואמות.",
-    "password_too_short": "הסיסמה החדשה חייבת להיות באורך של לפחות 6 תווים.",
+    "password_too_short": "הסיסמה החדשה חייבת להיות באורך של לפחות 8 תווים.",
     "password_change_failed": "שינוי הסיסמה נכשל.",
     "something_went_wrong": "משהו השתבש",
     "current_password_incorrect": "הסיסמה הנוכחית שגויה.",
-    "password_strength_weak": "הסיסמה חלשה מדי. היא חייבת להיות באורך של לפחות 8 תווים, לכלול אות גדולה ותו מיוחד."
+    "password_strength_weak": "הסיסמה חלשה מדי."
   },
   "success": {
     "password_changed": "הסיסמה שונתה בהצלחה!"
@@ -47,49 +47,50 @@
     "submit": "הרשמה",
     "sending": "שולח...",
     "profileImage": "תמונת פרופיל",
-    "passwordStrengthLabel": {
-      "label": "חוזק סיסמה",
-      "weak": "חלשה",
-      "medium": "בינונית",
-      "strong": "חזקה"
-    },
-
-    "dietary": {
-      "label": "מגבלות תזונתיות:",
-      "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
-    },
-    "google": {
-      "success": "ההרשמה בוצעה בהצלחה!",
-      "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
-      "emailExists": "האימייל כבר רשום. נא להתחבר",
-      "error": "שגיאה בהתחברות עם גוגל"
-    }
+    "strength": {
+      "passwordStrengthLabel": {
+        "label": "חוזק סיסמה",
+        "weak": "חלשה",
+        "medium": "בינונית",
+        "strong": "חזקה"
+      },
+      "dietary": {
+        "label": "מגבלות תזונתיות:",
+        "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
+      },
+      "google": {
+        "success": "ההרשמה בוצעה בהצלחה!",
+        "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
+        "emailExists": "האימייל כבר רשום. נא להתחבר",
+        "error": "שגיאה בהתחברות עם גוגל"
+      }
     },
     "imageUploader": {
       "uploadTooltip": "לחץ כדי להעלות תמונה",
       "altText": "תמונת פרופיל",
       "deleteButton": "מחק תמונה"
     },
-    
-      "errors": {
-        "usernameRequired": "נא להזין שם",
-        "emailRequired": "נא להזין אימייל",
-        "invalidEmail": "אימייל לא תקין",
-        "passwordRequired": "נא להזין סיסמה",
-        "passwordMin": "הסיסמה צריכה לכלול לפחות 8 תווים",
-        "passwordUppercase": "הסיסמה חייבת לכלול לפחות אות גדולה אחת",
-        "passwordSpecial": "הסיסמה חייבת לכלול לפחות תו מיוחד אחד",
-        "confirmPasswordRequired": "נא לאשר את הסיסמה",
-        "passwordsMismatch": "הסיסמאות לא תואמות",
-        "languageRequired": "יש לבחור שפה"
-      },
+    "errors": {
+      "usernameRequired": "נא להזין שם",
+      "emailRequired": "נא להזין אימייל",
+      "invalidEmail": "אימייל לא תקין",
+      "passwordRequired": "נא להזין סיסמה",
+      "passwordMin": "הסיסמה צריכה לכלול לפחות 8 תווים",
+      "passwordUppercase": "הסיסמה חייבת לכלול לפחות אות גדולה אחת",
+      "passwordSpecial": "הסיסמה חייבת לכלול לפחות תו מיוחד אחד",
+      "confirmPasswordRequired": "נא לאשר את הסיסמה",
+      "passwordsMismatch": "הסיסמאות לא תואמות",
+      "languageRequired": "יש לבחור שפה"
+    }
+  },
   "EventCard": {
     "id": "מזהה",
     "role": "תפקיד",
     "expected guests": "אורחים צפויים",
     "where": "איפה",
     "when": "מתי",
-    "delete": "מחק אירוע"
+    "delete": "מחק אירוע",
+    "limited": "מוגבל"
   },
   "EventDetails": {
     "loading details": "טוען נתונים",
@@ -119,7 +120,7 @@
     "error": "שגיאה",
     "card display": "תצוגת כרטיסים",
     "row display": "תצוגת שורות",
-    "Number of events per page": "מספר אירועים לעמוד",
+    "Rows per page": "כמות אירועים לעמוד",
     "refresh": "רענן",
     "loading": "טוען",
     "backend status": "מצב אחורי",
@@ -205,5 +206,18 @@
     "none": "—",
     "error_prefix": "שגיאה",
     "Unknown error": "נתקל בשגיאה"
+  },
+  "Template": {
+    "create_event": "יצירת אירוע",
+    "choose_template": "בחר טמפלט",
+    "hide_a_peek": "הסתר הצצה",
+    "template_choosen": "בחירת טמפלט זה",
+    "peek": "הצצה",
+    "to_create_event": "ליצירת אירוע",
+    "choose": "-- בחר --",
+    "party": "מסיבה",
+    "army": "צבא",
+    "birthday": "יום הולדת",
+    "cancel": "ביטול"
   }
 }
