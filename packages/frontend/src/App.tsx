@@ -12,7 +12,6 @@ import EventsList from './components/EventsList';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
-import EventShareRouter from './components/EventShare/EventShareRouter';
 import { MealTrainForm } from './components/MealTrainForm';
 
 // 🧩 Context לשיתוף WebSocket
@@ -82,7 +81,7 @@ function App() {
             <LanguageSwitcher />
 
             {/* ✅ סטטוס WebSocket בזמן אמת */}
-            <span
+            {/* <span
               style={{
                 marginTop: '10px',
                 padding: '4px 8px',
@@ -97,7 +96,7 @@ function App() {
               {isSocketConnected
                 ? '🟢 מחובר'
                 : '🔴 אין חיבור'}
-            </span>
+            </span> */}
           </header>
           <Routes>
             <Route path="/" element={<Login />} />
