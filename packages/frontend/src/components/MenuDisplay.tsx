@@ -8,7 +8,7 @@ import ModalWithButton from './ModalWithButton';
 import { sendMenuAction } from '../services/menuActionService';
 import { fetchAuthenticatedUser } from '../services/usersService';
 import { useParams } from 'react-router-dom';
-import AddCategory from './AddCategory';
+import AddCategoryButton from './AddCategoryButton';
 import eventService from '../services/eventsService';
 import { useSendSocketMessage } from '../components/hooks/useSendSocketMessage';
 
@@ -271,7 +271,7 @@ const MenuDisplay: React.FC = () => {
       </h1>
         <div className={`flex ${t('language') === 'he' ? 'justify-start' : 'justify-end'} mb-4`}>
         {loggedInUserId === createdBy && (
-          <AddCategory refresh={refreshItems} assignedMenuItemsProps={assignedMenuItems} />
+          <AddCategoryButton refresh={refreshItems} assignedMenuItemsProps={assignedMenuItems} />
         )}
       </div>
       {!assignedMenuItems || assignedMenuItems.length === 0 ? <div className="p-6 text-gray-600">{t('MenuDisplay.no_items')}</div> :
