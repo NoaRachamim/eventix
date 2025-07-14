@@ -162,87 +162,9 @@ function EventsList() {
         color: 'white'
       }}>
         <h2>{t('EventList.events')} ({totalItem})</h2>
-        <div style={{ fontSize: '14px', opacity: 0.8 }}>
-          {t('EventList.backend status')}:
-          <span style={{
-            color: healthStatus === 'healthy' ? 'lightgreen' : 'salmon',
-            fontWeight: 'bold',
-            marginLeft: '6px'
-          }}>
-            {healthStatus}
-          </span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-          <button
-            onClick={() => loadEvents(currentPage)}
-            disabled={loading}
-            style={{
-              padding: '8px 16px',
-              backgroundColor: loading ? '#ccc' : '#28A745',
-              color: 'white',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: loading ? 'not-allowed' : 'pointer'
-            }}
-          >
-            {loading ? t('EventList.loading') + '...' : t('EventList.refresh')}
-          </button>
-          <button
-            data-tooltip-id="profile-tooltip"
-            data-tooltip-content="Go to Profile"
-            onClick={() => setIsProfileOpen(true)}
-            style={{
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              fontSize: '1.8em',
-              color: 'white',
-              padding: 0
-            }}
-          >
-            {profileImage ? (
-              <img
-                src={profileImage}
-                alt="Profile"
-                style={{
-                  width: '42px',
-                  height: '42px',
-                  borderRadius: '50%',
-                  objectFit: 'cover',
-                  border: '2px solid white'
-                }}
-              />
-            ) : (
-              <UserIcon />
-            )}
-          </button>
-          <Tooltip id="profile-tooltip" place="bottom" />
-        </div>
       </header>
       <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
-        {/*מציג את תיבה+ מספר אירועים לעמוד*/}
-        {/* <div style={{ marginBottom: '20px', textAlign: 'left' }}>
-          <label htmlFor="perPageSelect" style={{ marginRight: '8px', fontWeight: 'bold', direction: 'rtl' }}>
-            {t('EventList.Number of events per page')}:
-          </label>
-          <select
-            id="perPageSelect"
-            value={itemsPerPage}
-            onChange={(e) => {
-              setItemsPerPage(Number(e.target.value));
-            }}
-            style={{
-              direction: 'ltr',
-              padding: '6px 12px',
-              borderRadius: '4px',
-              border: '1px solid #ccc',
-            }}
-          >
-            {[5, 10, 20, 50].map((n) => (
-              <option key={n} value={n}>{n}</option>
-            ))}
-          </select>
-        </div>
+
         {/* כפתור הוספת אירוע */}
         <TablePagination
           component="div"
@@ -259,7 +181,7 @@ function EventsList() {
             setCurrentPage(1); // חזרה לעמוד ראשון
             loadEvents(1, newSize);
           }}
-           rowsPerPageOptions={[5, 10, 20, 50]}
+          rowsPerPageOptions={[5, 10, 20, 50]}
         />
         {/*כפתור להוספת אירוע*/}
         <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
@@ -296,7 +218,7 @@ function EventsList() {
               setIsFormOpen(true);            // ouvre le formulaire pré-rempli
             }}
           />
-          </div>
+        </div>
         {isFormOpen && (
           <Form
             onClose={() => {
@@ -522,37 +444,6 @@ function EventsList() {
             Error: {error}
           </div>
         )}
-        {/* פרופיל צידי */}
-        {isProfileOpen && (
-          <div style={{
-            position: 'fixed',
-            top: 0,
-            right: 0,
-            width: '400px',
-            height: '100%',
-            backgroundColor: 'white',
-            boxShadow: '-2px 0 5px rgba(0,0,0,0.3)',
-            zIndex: 1000,
-            overflowY: 'auto',
-            transition: 'transform 0.3s ease-in-out'
-          }}>
-            <button
-              onClick={() => setIsProfileOpen(false)}
-              style={{
-                position: 'absolute',
-                top: 10,
-                right: 10,
-                fontSize: '1.5em',
-                border: 'none',
-                background: 'none',
-                cursor: 'pointer'
-              }}
-            >
-              ✕
-            </button>
-            <Profile embedded={true} onImageChange={setProfileImage} />
-          </div>
-        )}
         {/*כל מה שקשור לPaging*/}
         {totalPages > 1 && (
           <div style={{ textAlign: 'center', marginTop: '40px' }}>
@@ -567,8 +458,7 @@ function EventsList() {
             >
               {t('EventList.previous')}
             </button>
-
-{[...Array(totalPages)].map((_, index) => {
+            {[...Array(totalPages)].map((_, index) => {
               const pageNum = index + 1;
               return (
                 <button
