@@ -5,7 +5,7 @@ import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import path from 'path';
-
+import mealTrainRouter from './routes/meal_train.router';
 import authRoutes from './routes/auth.router';
 import dietaryRestrictionRoutes from './routes/dietaryRestriction.routes';
 import emailRoutes from './routes/email.router';
@@ -46,6 +46,7 @@ console.log(":jigsaw: Users route loaded"); // ← אחרי app.use('/api/users'
 app.use("/api/dietary-restrictions", dietaryRestrictionRoutes);
 console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
 app.use('/api/share-link', shareLinkRoutes);
+app.use('/api/meal_train', mealTrainRouter);
 app.use('/api/menu-actions',authMiddleware, menuActionsRoutes);
 app.use('/uploads',express.static(path.join(__dirname,'uploads')))
 

@@ -232,7 +232,7 @@ const emails = participants
   if (emails && emails.length > 0) {
     for (const email of emails) {
       console.log(`Sending email to ${email}: The event with ID ${id} has been deleted.`);
-      sendMail(email, 'Event Deleted', `The event with ID ${id} has been deleted.`);
+      sendMail(email, 'Event Deleted', `The event ${event.title} has been deleted. 😕`);
 
     }
   }
