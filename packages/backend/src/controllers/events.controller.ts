@@ -184,51 +184,7 @@ export const eventsController = {
     }
   },
 
-  // updateEvent: async (req: Request, res: Response) => {
-  //   try {
-  //     const eventId = req.params.id;
-  //     const {
-  //       title,
-  //       description,
-  //       location,
-  //       datetime,
-  //       language,
-  //       mealType,
-  //       expectedCount,
-  //       isLimited
-  //     } = req.body;
 
-  //     if (!title || !datetime) {
-  //       return res.status(400).json({
-  //         success: false,
-  //         error: 'Missing required fields: title or datetime',
-  //       });
-  //     }
-
-  //     const updatedData = {
-  //       title,
-  //       description,
-  //       location,
-  //       datetime,
-  //       language,
-  //       mealType,
-  //       expectedCount,
-  //       isLimited,
-  //       updatedAt: new Date(),
-  //     };
-
-  //     const updatedEvent = await updateEvent(eventId, updatedData);
-
-  //     if (!updatedEvent) {
-  //       return res.status(404).json({ success: false, error: 'Event not found or not updated' });
-  //     }
-
-  //     return res.status(200).json({ success: true, data: updatedEvent });
-  //   } catch (error: any) {
-  //     console.error('Update error:', error);
-  //     return res.status(500).json({ success: false, error: 'Failed to update event' });
-  //   }
-  // },
 
   updateEvent: async (req: Request, res: Response) => {
     const eventId = req.params.id;
@@ -266,20 +222,7 @@ export const eventsController = {
       res.status(500).json({ success: false, error: error.message });
     }
   },
-  // getParticipantOfEvent: async (req: Request, res: Response) => {
-  //   try {
-  //     const eventId = req.params.id
-  //     const detailsParticipant = await getParticipantOfEvent(eventId)
-  //     console.log(detailsParticipant)
-  //     if (!detailsParticipant)
-  //       return res.status(400).json({ success: false, error: 'אין משתתפים באירוע שלך' })
-  //     return res.status(200).json({ success: true, data: detailsParticipant })
-  //   }
-  //   catch (error) {
-  //     console.log(error)
-  //     return res.status(500).json({ success: false, error: 'אירעה שגיאה' })
-  //   }
-  // },
+
 
   getEventAttendees: async (req: Request, res: Response) => {
     try {

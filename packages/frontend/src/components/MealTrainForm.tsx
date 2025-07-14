@@ -138,9 +138,27 @@ const CalendarScreen = ({
   setSelectedDates: (dates: string[]) => void;
 }) => {
         const { t }: { t: (key: string) => string } = useTranslation();
-  const hebrewMonths = t('CreateMealTrain.months') as unknown as string[];
+   const { i18n } = useTranslation();
 
-  const daysOfWeek = t('CreateMealTrain.days') as unknown as string[];
+  const [months, setMonths] = useState<string[]>([]);
+  const [days, setDays] = useState<string[]>([]);
+    useEffect(() => {
+    if (i18n.language === "he") {
+      setMonths([
+        "ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני",
+        "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"
+      ]);
+
+      setDays(["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"]);
+    } else {
+      setMonths([
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ]);
+
+      setDays(["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
+    }
+  }, [i18n.language]); // מופעל כל פעם שהשפה משתנה
   const [currentMonth, setCurrentMonth] = React.useState<number>(0); // 0 = ינואר
 
 
@@ -167,14 +185,7 @@ const CalendarScreen = ({
     ...Array(leadingEmptyDays).fill(null),
     ...Array.from({ length: daysInMonth }, (_, i) => i + 1)
   ];
-//     "months": [
-//       "January", "February", "March", "April", "May", "June",
-//       "July", "August", "September", "October", "November", "December"
-//     ],
-//     "days": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-//     "Selected dates":"Selected Dates",
-//   "":"On what dates does the family need meals?",
-//  "Select dates":"Select Dates"
+
   return (
     <div className={styles.container}>
       <StepIndicator current={2} />
@@ -184,13 +195,13 @@ const CalendarScreen = ({
       <div style={{ textAlign: 'center', margin: '12px 0' }}>
         <button onClick={() => setCurrentMonth((prev) => Math.max(0, prev - 1))}>←</button>
         <strong style={{ margin: '0 12px' }}>
-          {hebrewMonths[currentMonth]} {year}
+          {months[currentMonth]} {year}
         </strong>
         <button onClick={() => setCurrentMonth((prev) => Math.min(11, prev + 1))}>→</button>
       </div>
 
       <div className={styles.calendar_grid}>
-        {daysOfWeek.map(day => (
+        {days.map(day => (
           <div key={day} className={styles.calendar_header}>{day}</div>
         ))}
         {dates.map((day, idx) => {
@@ -218,7 +229,7 @@ const CalendarScreen = ({
             const [y, m, d] = date.split('-');
             return (
               <span className={styles.date_tag} key={date}>
-               {`${+d} ב${hebrewMonths[+m - 1]} ${y}`}
+               {`${+d} ב${months[+m - 1]} ${y}`}
               </span>
             );
           })}
@@ -259,7 +270,7 @@ const DietaryPreferencesScreen = ({
         <label className={styles.form_label}> {t('CreateMealTrain.Allergies and dietary restrictions')} </label>
         <textarea
           className={styles.form_textarea}
-          placeholder={t('CreateMealTrain.For example: nut allergy, kosher, vegetarian...')}
+          placeholder={t('CreateMealTrain.For example nut allergy kosher vegetarian')}
           value={allergies}
           onChange={(e) => setAllergies(e.target.value)}
         />
@@ -309,40 +320,41 @@ const ExtraDetailsScreen = ({
     };
     input.click();
   };
-
+         const { t }: { t: (key: string) => string } = useTranslation();
   return (
+
     <div className={styles.container}>
       <StepIndicator current={4} />
-      <div className={styles.screen_title}>פרטים נוספים</div>
-      <div className={styles.screen_subtitle}>מידע נוסף שיעזור למתנדבים</div>
+      <div className={styles.screen_title}> {t('CreateMealTrain.more details')}</div>
+      <div className={styles.screen_subtitle}>{t('CreateMealTrain.Additional information to help volunteers')}</div>
 
       <div className={styles.form_group}>
-        <label className={styles.form_label_optional}>פרטים נוספים</label>
+        <label className={styles.form_label_optional}>{t('CreateMealTrain.more details')} </label>
         <textarea
           className={styles.form_textarea}
-          placeholder="למשל: יש כלבים בחצר, נבדא לתאם עם השכן..."
+          placeholder={t('CreateMealTrain.For example There are dogs in the yard we need to coordinate with the neighbor')}
           value={extraDetails}
           onChange={(e) => setExtraDetails(e.target.value)}
         />
       </div>
 
       <div className={styles.form_group}>
-        <label className={styles.form_label_optional}>תמונה של המשפחה</label>
+        <label className={styles.form_label_optional}> {t('CreateMealTrain.Photo of the family')} </label>
         <div
           className={styles.photo_upload}
           onClick={handlePhotoUpload}
           style={{ cursor: 'pointer' }}
-          title="לחץ להוספת תמונה"
+          title={t('CreateMealTrain.Click to add a picture')}
         >
           <div className={styles.photo_upload_icon}>📷</div>
           <div className={styles.photo_upload_text}>
-            {photo ? photo.name : 'הוסף תמונה (רשות)'}
+            {photo ? photo.name : `${t('CreateMealTrain.Add image (optionnaly)')}`}
           </div>
         </div>
       </div>
 
-      <button className={styles.primary_btn} onClick={onNext}>המשך</button>
-      <button className={styles.back_btn} onClick={onBack}>← חזרה</button>
+      <button className={styles.primary_btn} onClick={onNext}>{t('CreateMealTrain.next')}</button>
+      <button className={styles.back_btn} onClick={onBack}>← {t('CreateMealTrain.back')}</button>
     </div>
   );
 };
@@ -396,28 +408,29 @@ const ReviewScreen = ({
       return `${days.join(', ')} ב${hebrewMonths[Number(month) - 1]}`;
     }).join('; ');
   };
-
+ const { t }: { t: (key: string) => string } = useTranslation();
   const timeLabels: Record<string, string> = {
-    morning: 'בוקר (09:00-12:00)',
-    afternoon: 'אחר הצהריים (12:00-17:00)',
-    evening: 'ערב (17:00-20:00)',
+    morning: ` (09:00-12:00)' ${t('CreateMealTrain.morning')}`,
+    afternoon:` (12:00-17:00) ${t('CreateMealTrain.after noon')}'`,
+    evening: ` (17:00-20:00)  ${t('CreateMealTrain.evening')}`,
   };
 
+ 
   return (
     <div className={styles.container}>
       <StepIndicator current={5} />
-      <div className={styles.screen_title}>סיכום ויצירה</div>
-      <div className={styles.screen_subtitle}>בדקו את הפרטים לפני יצירת רכבת הארוחות</div>
+      <div className={styles.screen_title}> {t('CreateMealTrain.Creation and summary')}</div>
+      <div className={styles.screen_subtitle}>{t('CreateMealTrain.Check the details before creating the meal train')}</div>
 
       <div className={styles.meal_train_preview}>
-        <div className={styles.preview_title}>{basicInfo.mealTrainName || 'שם משפחה'}</div>
-        <div className={styles.preview_detail}>📍 {basicInfo.address || 'כתובת'}</div>
-        <div className={styles.preview_detail}>🕐 משלוח ב{timeLabels[logistics.selectedTime]}</div>
+        <div className={styles.preview_title}>{basicInfo.mealTrainName || `${t('CreateMealTrain.Last Name')}`}</div>
+        <div className={styles.preview_detail}>📍 {basicInfo.address || `${t('CreateMealTrain.address')}`}</div>
+        <div className={styles.preview_detail}>🕐  {t('CreateMealTrain.delivery in')}{timeLabels[logistics.selectedTime]}</div>
         <div className={styles.preview_detail}>
-          👥 {logistics.adultCount} מבוגרים + {logistics.kidCount} ילדים
+          👥 {logistics.adultCount} {t('CreateMealTrain.adults')} + {logistics.kidCount} {t('CreateMealTrain.childrens')}
         </div>
         <div className={styles.preview_detail}>
-          📅 {selectedDates.length} ארוחות: {groupDatesByMonth()}
+          📅 {selectedDates.length} {t('CreateMealTrain.meals')}: {groupDatesByMonth()}
         </div>
         <div className={styles.preview_detail}>
           🥗 {dietaryPreferences.allergies || '-'} {dietaryPreferences.preferredFoods ? `, ${dietaryPreferences.preferredFoods}` : ''}
@@ -429,13 +442,13 @@ const ReviewScreen = ({
         )}
         {photo && (
           <div className={styles.preview_detail}>
-            📷 תמונה: {photo.name}
+            📷 {t('CreateMealTrain.picture')}: {photo.name}
           </div>
         )}
       </div>
 
-      <button className={styles.primary_btn} onClick={onNext}>צור רכבת ארוחות</button>
-      <button className={styles.back_btn} onClick={onBack}>← חזרה</button>
+      <button className={styles.primary_btn} onClick={onNext}>{t('CreateMealTrain.Create a meal train')}</button>
+      <button className={styles.back_btn} onClick={onBack}>← {t('CreateMealTrain.next')}</button>
     </div>
   );
 };
@@ -452,7 +465,7 @@ const SuccessScreen = ({ shareLink, onGoToMealTrain }: SuccessScreenProps) => {
     const whatsappUrl = `https://wa.me/?text=${encodedLink}`;
     window.open(whatsappUrl, '_blank');
   };
-
+ const { t }: { t: (key: string) => string } = useTranslation();
 const notifySuccess = (message: string) => {
   toast(message, {
     position: "top-center",
@@ -474,7 +487,7 @@ const notifySuccess = (message: string) => {
   });
 };
 const notifyError = (message: string) => {
-  toast('העתקת הקישור נכשלה 😞', {
+  toast(`${t('CreateMealTrain.copy link failed')} 😞`, {
   position: "top-center",
   icon: <span>❌</span>,
   style: {
@@ -490,24 +503,25 @@ const notifyError = (message: string) => {
 }
   const copyLink = () => {
     navigator.clipboard.writeText(shareLink).then(() => {
-      notifySuccess('הקישור הועתק בהצלחה!');
+      notifySuccess(`${t('CreateMealTrain.The link was copied successfully!')}`);
     }, () => {
-     notifyError('העתקת הקישור נכשלה');
+     notifyError(`${t('CreateMealTrain.copy link failed')}`);
+
     });
   };
 
   return (
     <div className={`${styles.screen} ${styles.screen_active}`} >
       <div className={styles.header}>
-        <div className={styles.header_title}>רכבת ארוחות נוצרה</div>
+        <div className={styles.header_title}>{t('CreateMealTrain.Meal train created')}  </div>
       </div>
 
       <div className={styles.container}>
         <div className={styles.share_container}>
           <div className={styles.success_icon}>🎉</div>
-          <div className={styles.share_title}>רכבת הארוחות נוצרה בהצלחה!</div>
+          <div className={styles.share_title}>{t('CreateMealTrain.The meal train has been successfully created!')}</div>
           <div className={styles.share_subtitle}>
-            שתפו את הקישור עם החברים והמשפחה כדי שיוכלו להירשם לארוחות
+        {t('CreateMealTrain.Share the link with friends and family so they can sign up for meals.')}
           </div>
 
           <div className={styles.share_link}>
@@ -516,16 +530,16 @@ const notifyError = (message: string) => {
 
           <div className={styles.share_buttons}>
             <button className={`${styles.share_btn} ${styles.whatsapp_btn}`} onClick={shareWhatsApp}>
-              📱 שתף בוואטסאפ
+              📱 {t('CreateMealTrain.Share on WhatsApp')}
             </button>
             <button className={`${styles.share_btn} ${styles.copy_btn}`} onClick={copyLink}>
-              📋 העתק קישור
+              📋 {t('CreateMealTrain.Copy link')}
             </button>
           </div>
         </div>
 
         <button className={styles.primary_btn} onClick={onGoToMealTrain}>
-          עבור לרכבת הארוחות
+           {t('CreateMealTrain.Go to the meal train')}  
         </button>
       </div>
     </div>

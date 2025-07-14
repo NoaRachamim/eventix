@@ -242,49 +242,10 @@ function EventsList() {
       </header>
       <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
 
-        {/*מציג את תיבה+ מספר אירועים לעמוד*/}
-        {/* <div style={{ marginBottom: '20px', textAlign: 'left' }}>
-          <label htmlFor="perPageSelect" style={{ marginRight: '8px', fontWeight: 'bold', direction: 'rtl' }}>
-            {t('EventList.Number of events per page')}:
-          </label>
-          <select
-            id="perPageSelect"
-            value={itemsPerPage}
-            onChange={(e) => {
-              setItemsPerPage(Number(e.target.value));
-            }}
-            style={{
-              direction: 'ltr',
-              padding: '6px 12px',
-              borderRadius: '4px',
-              border: '1px solid #ccc',
-            }}
-          >
-            {[5, 10, 20, 50].map((n) => (
-              <option key={n} value={n}>{n}</option>
-            ))}
-          </select>
-        </div>
+        
 
-        {/* כפתור הוספת אירוע */}
+     
 
-        <TablePagination
-          component="div"
-          count={totalItem ?? 0}
-          page={currentPage - 1}
-          onPageChange={(event, newPage) => {
-            setCurrentPage(newPage + 1);
-            loadEvents(newPage + 1, itemsPerPage);
-          }}
-          rowsPerPage={itemsPerPage}
-          onRowsPerPageChange={(event) => {
-            const newSize = parseInt(event.target.value, 10);
-            setItemsPerPage(newSize);
-            setCurrentPage(1); // חזרה לעמוד ראשון
-            loadEvents(1, newSize);
-          }}
-           rowsPerPageOptions={[5, 10, 20, 50]}
-        />
         {/*כפתור להוספת אירוע*/}
 
         <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
@@ -355,12 +316,14 @@ function EventsList() {
               padding: '6px 12px',
               borderRadius: '4px',
               border: 'none',
-              cursor: 'pointer'
+              cursor: 'pointer',
+              margin:'7px'
             }}
           >
             {t('EventList.card display')}
           </button>
           {/*הצגת  שורות*/}
+          
           <button
             onClick={() => setViewMode('rows')}
             style={{
@@ -482,7 +445,7 @@ function EventsList() {
                   <tr style={{ backgroundColor: '#f2f2f2' }}>
                     <th></th> {/* עמודה למחיקה */}
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.title')}</th>
-                    <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.datetime')}</th>
+                    <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.date')}</th>
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.location')}</th>
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.role')}</th>
                     <th></th> {/* עמודה לצפייה */}
@@ -511,16 +474,7 @@ function EventsList() {
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{new Date(event.datetime).toLocaleString()}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.location}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>participant</td>
-                      <button
-                        style={{
-                          padding: '4px 8px',
-                          backgroundColor: loading ? '#ccc' : '#28a745',
-                          color: 'white',
-                          border: 'none',
-                          borderRadius: '4px',
-                          cursor: loading ? 'not-allowed' : 'pointer'
-                        }}
-                        onClick={() => handleEventClick(event)}>צפייה</button>
+                  
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>
                         <button
                           style={{
@@ -594,51 +548,88 @@ function EventsList() {
         )}
 
         {/*כל מה שקשור לPaging*/}
-        {totalPages > 1 && (
-          <div style={{ textAlign: 'center', marginTop: '40px' }}>
-            <button
-              onClick={() => loadEvents(currentPage - 1)}
-              disabled={currentPage === 1}
-              style={{
-                marginRight: '10px',
-                padding: '6px 12px',
-                cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
-              }}
-            >
-              {t('EventList.previous')}
-            </button>
 
-            {[...Array(totalPages)].map((_, index) => {
-              const pageNum = index + 1;
-              return (
-                <button
-                  key={pageNum}
-                  onClick={() => loadEvents(pageNum)}
-                  style={{
-                    margin: '0 4px',
-                    fontWeight: currentPage === pageNum ? 'bold' : 'normal',
-                    textDecoration: currentPage === pageNum ? 'underline' : 'none',
-                    padding: '6px 12px',
-                  }}
-                >
-                  {pageNum}
-                </button>
-              );
-            })}
+    {/* רווח מתחתית הדף כדי למנוע חפיפה עם הפאג'ינציה */}
+    <div className="pb-40" />
 
+{/* אזור הפאג'ינציה הקבוע במסך */}
+<div className="fixed bottom-0 left-0 w-full bg-white shadow-md z-50 px-4 py-4 border-t border-gray-200 rtl:text-right">
+  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+
+    {/* TablePagination */}
+    <div className="overflow-x-auto">
+      <TablePagination
+        component="div"
+        count={totalItem ?? 0}
+        page={currentPage - 1}
+        onPageChange={(event, newPage) => {
+          setCurrentPage(newPage + 1);
+          loadEvents(newPage + 1, itemsPerPage);
+        }}
+        rowsPerPage={itemsPerPage}
+        onRowsPerPageChange={(event) => {
+          const newSize = parseInt(event.target.value, 10);
+          setItemsPerPage(newSize);
+          setCurrentPage(1);
+          loadEvents(1, newSize);
+        }}
+        rowsPerPageOptions={[5, 10, 20, 50]}
+        labelRowsPerPage={t('EventList.Number of events per page')}
+      />
+    </div>
+
+    {/* כפתורי עמודים */}
+    {totalPages > 1 && (
+      <div className="flex flex-wrap justify-center items-center gap-2">
+        <button
+          onClick={() => loadEvents(currentPage - 1)}
+          disabled={currentPage === 1}
+          className={`px-4 py-1 rounded ${
+            currentPage === 1
+              ? 'text-gray-400 cursor-not-allowed'
+              : 'hover:bg-gray-100'
+          }`}
+        >
+          {t('EventList.previous')}
+        </button>
+
+        {[...Array(totalPages)].map((_, index) => {
+          const pageNum = index + 1;
+          return (
             <button
-              onClick={() => loadEvents(currentPage + 1)}
-              disabled={currentPage === totalPages}
-              style={{
-                marginLeft: '10px',
-                padding: '6px 12px',
-                cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
-              }}
+              key={pageNum}
+              onClick={() => loadEvents(pageNum)}
+              className={`px-3 py-1 rounded ${
+                currentPage === pageNum
+                  ? 'font-bold underline text-blue-600'
+                  : 'text-gray-700 hover:bg-gray-100'
+              }`}
             >
-              {t('EventList.next')}
+              {pageNum}
             </button>
-          </div>
-        )}
+          );
+        })}
+
+        <button
+          onClick={() => loadEvents(currentPage + 1)}
+          disabled={currentPage === totalPages}
+          className={`px-4 py-1 rounded ${
+            currentPage === totalPages
+              ? 'text-gray-400 cursor-not-allowed'
+              : 'hover:bg-gray-100'
+          }`}
+        >
+          {t('EventList.next')}
+        </button>
+      </div>
+    )}
+  </div>
+</div>
+
+
+
+
+
 
         {/*במקרה שלוחצים על אירוע*/}
         {selectedEvent && (
