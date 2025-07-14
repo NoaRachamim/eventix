@@ -18,6 +18,13 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 // 🧩 יצירת Context ל־WebSocket
+
+import AppHome from './components/HomePage';
+import Navbar from './components/Navbar';
+
+
+
+// :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
 
 function App() {
@@ -64,20 +71,16 @@ function App() {
 
   return (
     <SocketContext.Provider value={socketRef.current}>
-      <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
-        <Router>
-          <header className="App-header">
-            <h1 style={{ fontSize: '48px', margin: 0 }}>Eventix</h1>
-            <h1>{t('title')}</h1>
-            <LanguageSwitcher />
-            {/* ✅ ניתן להחזיר סטטוס WebSocket אם תרצה */}
-          </header>
+    <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
+      <Router>
+        <Navbar></Navbar>
 
-          <Routes>
-            <Route path="/" element={<Login />} />
-            <Route path="/events" element={
-              <ThemeProvider theme={theme}>
-                <CssBaseline />
+        <Routes>
+          <Route path="/AppHome" element={<AppHome/> }/>
+          <Route path="/" element={<Login/> }/>
+          <Route path="/events" element={
+            <ThemeProvider theme={theme}>
+               <CssBaseline />
                 <EventsList />
               </ThemeProvider>
             } />
@@ -93,7 +96,7 @@ function App() {
         </Router>
         <ToastContainer />
       </div>
-    </SocketContext.Provider>
+        </SocketContext.Provider>
   );
 }
 

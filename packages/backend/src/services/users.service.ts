@@ -509,3 +509,19 @@ export const removeProfileImage = async (userId: string): Promise<boolean> => {
    console.log(`[removeProfileImage] ✅ Image removed for user ${userId}`);
    return true;
 };
+
+export const getAccount=async (userId:string | null)=>{
+
+
+     const { data, error } = await supabase
+    .from(tableName)
+    .select('account_id')
+    .eq('id', userId);
+
+  if (error) {
+    throw new Error(`Error fetching account IDs: ${error.message}`);
+  }
+
+  return data.map((row) => row.account_id);
+
+ };
