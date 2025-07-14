@@ -1,16 +1,13 @@
 import { Router } from 'express';
 import { AuthController } from '../controllers/auth.controller';
-import { authMiddleware } from '../middlewares/authMiddleware';
 // import { authMiddleware } from '../middlewares/authMiddleware';
 
 
 
 
-const router: Router = Router();
-router.get('/user', authMiddleware, AuthController.getAuthenticatedUser);
+const router = Router();
 
 router.post('/google/register', AuthController.googleRegister);
-
 router.post('/google/check', AuthController.checkIfUserExists);
 // הוספת הרישום הרגילה
 router.post('/register', AuthController.register);
