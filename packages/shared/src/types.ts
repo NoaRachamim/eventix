@@ -1,6 +1,8 @@
 
 // Core TypeScript Types for Meals Together
 // User and Authentication Types
+
+
 export interface User {
     id: string;
     name: string;
@@ -81,6 +83,13 @@ export interface JwtPayload {
     userId: string;
     email?: string;
 }
+
+declare module 'express' {
+  interface Request {
+    user?: JwtPayload;
+  }
+}
+
 // Share Link Types
 export interface ShareLink {
     id: string;
@@ -239,5 +248,9 @@ export interface MealTrains {
   shareToken:string
   createdAt:Date
 }
+
+
+
+
 
 //# sourceMappingURL=types.d.ts.map

@@ -137,6 +137,7 @@ const handleJoin = async () => {
 
     if (response?.status === 201) {
       setSuccessMessage('נוספת לרשימת המשתתפים!');
+      navigate('/event/{eventId}')
     } else if (response?.status === 202) {
       setSuccessMessage('הצטרפת לרשימת ממתינים לאירוע.');
     } else {
@@ -144,6 +145,7 @@ const handleJoin = async () => {
     }
   } catch (err: any) {
     setError(err.message || 'שגיאה בעת ההצטרפות');
+    // navigate('/event/{eventId}')
   } finally {
     setLoading(false);
   }

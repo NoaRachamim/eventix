@@ -249,17 +249,18 @@ export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
     ) || []
   }));
 }
+const JWT_SECRET = process.env.JWT_SECRET!;
 
 //פונקציה להצטרפות לאירוע מסויים
 export async function handleJoinEvent(userId: string, token: string): Promise<{
   status: number;
   body: object;
 }> {
-  const SECRET = '9RlT$gJ2Wq3q!2pL5o7@vxLzD0eA6FR9v';
+ 
   let decodedToken: any;
   // שלב 1: פענוח הטוקן
   try {
-    decodedToken = jwt.verify(token, SECRET);
+    decodedToken = jwt.verify(token, JWT_SECRET);
   } catch (error: any) {
     if (error.name === 'TokenExpiredError') {
       return { status: 410, body: { success: false, error: 'Link has expired' } };
@@ -362,9 +363,6 @@ export async function getEventPreviewHtml(id: string): Promise<string> {
     .replace(/{{ID}}/g, event.id);
 }
 
-
-
-const JWT_SECRET = process.env.JWT_SECRET!;
 
 export async function createEventShareLink(
   eventId: string,

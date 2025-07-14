@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { getEventPreviewHtml } from '../services/events.service';
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
+import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent } from '../services/events.service';
 import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 import { JwtPayload } from 'jsonwebtoken';
 import { UserEventService } from '../services/event_user.service';
@@ -201,7 +201,7 @@ export const eventsController = {
   deleteEvent: async (req: Request, res: Response) => {
     const eventId = req.params.id;
     const userId = (req as any).user.userId;
-      // const userId='1ca62447-e5e3-4188-b18d-1a3373bd9100'
+    // const userId='1ca62447-e5e3-4188-b18d-1a3373bd9100'
     try {
       await deleteEvent(eventId, userId);
       res.status(204).send();
@@ -242,7 +242,11 @@ export const eventsController = {
   //אפרת עזאני
   joinEvent: async (req: Request, res: Response) => {
     try {
-      const { userId, token } = req.body;
+      const { token } = req.body;
+      const userId = req.user?.userId;
+      console.log("userId",userId);
+      
+
       if (!userId || !token) {
         return res.status(400).json({ success: false, error: 'Missing token or user' });
       }
