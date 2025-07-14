@@ -10,9 +10,10 @@ function AppHome() {
       const [userId,setUserId]=useState<string>("");
 
     const navigate=useNavigate();
-    const goToPage= async(s:string)=>{
 
-        if(s=="shabat"){
+    const goToPage= async(appName:string)=>{
+        
+        if(appName=="shabat"){
            const result = await userAccount(userId);
            const r=JSON.stringify(result.accountId)
            if(r=="" || r==undefined)
@@ -21,10 +22,10 @@ function AppHome() {
               alert("כאן צריך לנתב לשבתות")
             }
         }
-        if(s=="events"){
+        if(appName=="events"){
             navigate("/events")
         }
-        if(s=="mealTrain"){
+        if(appName=="mealTrain"){
             alert("לנתב לרכבת אירועים")
         } 
     }

@@ -420,7 +420,7 @@ changePassword: async (req: Request & { user?: { userId: string; name?: string;
   },
   getUserAccountNumber:async(req: Request, res: Response)=>{
     try {
-      const userId = req.params.id; // מתוך הפרמטר בנתיב
+      const userId = req.params.id;
       const accountIds = await getAccount(userId);
       res.status(200).json({ accountIds });
     } 
