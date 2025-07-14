@@ -80,6 +80,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import type { FC } from "react";
 
 
+
 type EventSharedViewProps = {
   event: EventDetailsView,
   token: string;

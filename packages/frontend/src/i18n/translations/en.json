@@ -1,28 +1,34 @@
 {
-  "menu":"Show Menu",
-  "participants":"Participants with dietary restrictions",
+  "menu": "Show Menu",
+  "participants": "Participants with dietary restrictions",
   "title": "Eventix",
   "not_found": "404 - Page not found",
   "Events": {
     "title": "All Events"
   },
   "Login": {
-    "email": "Email"
+    "email": "Email",
+    "password": "Password",
+    "login": "Login",
+    "forgot_password": "Forgot the Password?",
+    "create_account": "Don't have an account?",
+    "email_error": "Please enter a valid email address",
+    "change_here": "Change here",
+    "create": "Register here"
   },
   "EventCard": {
     "id": "ID",
     "role": "Role",
     "expected guests": "Expected Guests",
     "where": "Where",
-    "when": "When",
-    "delete": "Delete Event"
+    "when": "When"
   },
   "EventDetails": {
     "loading details": "Loading details",
     "event details": "Event Details",
     "back to events": "Back to Events",
     "edit event": "Edit Event",
-    "menu":"Show Menu",
+    "menu": "Show Menu",
     "update success": "Event updated successfully",
     "update error": "Error updating event",
     "no changes made": "No changes were made to the event",
@@ -41,7 +47,7 @@
     "date": "Date",
     "title": "Title",
     "upcoming events": "Upcoming Events",
-     "past events": "Past Events",
+    "past events": "Past Events",
     "error": "Error",
     "card display": "Card Display",
     "row display": "Row Display",
@@ -58,37 +64,206 @@
     "delete success": "Event deleted successfully",
     "delete error": "Error deleting event"
   },
-  "EditEvent": {
-    "edit event": "Edit Event",
-    "title": "Title",
-    "description": "Description",
-    "location": "Location",
-    "date": "Date",
-    "time": "& Time",
-    "language": "Language",
-    "select language": "Select Language",
-    "meal type": "Meal Type",
-    "select meal type": "Select Meal Type",
-    "meal types": {
-      "meat": "Meat",
-      "dairy": "Dairy",
-      "vegetarian": "Vegetarian",
-      "vegan": "Vegan",
-      "kosher": "Kosher",
-      "bbq": "BBQ",
-      "other": "Other"
-    },
-    "expected count": "Expected Count",
-    "is limited": "is count of guests limited",
-    "yes": "Yes",
-    "no": "No",
-    "duplicate event": "Duplicate Event",
-    "save": "Save Changes",
-    "cancel": "Cancel",
-    "image": "Image"
+  "ChangePassword": {
+    "title": "Change Password",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm New Password",
+    "changeButton": "Change Password",
+    "closeButton": "Close"
   },
-
-   "MenuDisplay": {
+  "error": {
+    "all_fields_required": "All fields are required.",
+    "passwords_do_not_match": "New passwords do not match.",
+    "password_too_short": "New password must be at least 8 characters long.",
+    "password_change_failed": "Password change failed.",
+    "something_went_wrong": "Something went wrong",
+    "current_password_incorrect": "The current password is incorrect."
+  },
+  "success": {
+    "password_changed": "Password changed successfully!"
+  },
+  "signupForm": {
+    "title": "Signup Form",
+    "username": "Name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters, an uppercase letter, and a special character",
+    "confirmPassword": "Confirm Password",
+    "language": "Language",
+    "submit": "Sign Up",
+    "sending": "Sending...",
+    "profileImage": "Profile Image",
+    "strength": {
+      "label": "Password Strength",
+      "weak": "Weak",
+      "medium": "Medium",
+      "strong": "Strong"
+    },
+    "dietary": {
+      "label": "Dietary Restrictions:",
+      "error": "Unable to load dietary restrictions. Please try again later."
+    },
+    "passwordStrengthLabel": {
+      "label": "Password Strength",
+      "weak": "Weak",
+      "medium": "Medium",
+      "strong": "Strong"
+    },
+    "google": {
+      "success": "Registration successful!",
+      "alreadyExists": "User already exists, redirecting to login",
+      "emailExists": "Email already registered. Please login",
+      "error": "Google login error"
+    },
+    "EventCard": {
+      "id": "ID",
+      "role": "Role",
+      "expected guests": "Expected Guests",
+      "where": "Where",
+      "when": "When",
+      "delete": "Delete Event",
+      "limited": "Is Limited"
+    },
+    "EventDetails": {
+      "loading details": "Loading details",
+      "event details": "Event Details",
+      "back to events": "Back to Events",
+      "edit event": "Edit Event",
+      "menu": "Show Menu",
+      "update success": "Event updated successfully",
+      "update error": "Error updating event",
+      "no changes made": "No changes were made to the event",
+      "duplicate success": "New event duplicated successfully!",
+      "duplicate error": "Error duplicating new event"
+    },
+    "EventList": {
+      "event details": "Event Details",
+      "back to events": "Back to Events",
+      "next": "Next",
+      "previous": "Previous",
+      "there are no previous events": "There are no previous events",
+      "there are no upcoming events": "There are no upcoming events",
+      "role": "Role",
+      "location": "Location",
+      "date": "Date",
+      "title": "Title",
+      "upcoming events": "Upcoming Events",
+      "past events": "Past Events",
+      "error": "Error",
+      "card display": "Card Display",
+      "row display": "Row Display",
+      "Number of events per page": "number of events per page",
+      "refresh": "refresh",
+      "loading": "Loading",
+      "backend status": "Backend Status",
+      "events": "Events",
+      "add new event": "Add new event",
+      "delete": "Delete",
+      "show": "Show",
+      "cancel": "Cancel",
+      "confirm delete": "Are you sure you want to delete this event?",
+      "delete success": "Event deleted successfully",
+      "delete error": "Error deleting event"
+    },
+    "MenuDisplay": {
+      "loading": "Loading menu...",
+      "title": "Menu for",
+      "no_items": "No categories or dishes to display.",
+      "tags": "Tags",
+      "none": "None",
+      "assigned_to": "Assigned to:",
+      "not_assigned": "Not Assigned",
+      "notes": "Notes:",
+      "unassign": "Unassign",
+      "assign_to_user": "Assign",
+      "no_dishes_in_category": "No dishes in this category.",
+      "no_event_id": "No event ID provided."
+    },
+    "EditEvent": {
+      "edit event": "Edit Event",
+      "title": "Title",
+      "description": "Description",
+      "location": "Location",
+      "date": "Date",
+      "time": "& Time",
+      "language": "Language",
+      "select language": "Select Language",
+      "meal type": "Meal Type",
+      "select meal type": "Select Meal Type",
+      "meal types": {
+        "meat": "Meat",
+        "dairy": "Dairy",
+        "vegetarian": "Vegetarian",
+        "vegan": "Vegan",
+        "kosher": "Kosher",
+        "bbq": "BBQ",
+        "other": "Other"
+      },
+      "expected count": "Expected Count",
+      "is limited": "Is Limited",
+      "duplicate event": "Duplicate Event",
+      "save": "Save Changes",
+      "cancel": "Cancel"
+    },
+    "EventExpired": {
+      "error_title": "Error",
+      "expired_message": "This event has been cancelled or has already passed.",
+      "apology_message": "We apologize for the inconvenience."
+    },
+    "EventPreview": {
+      "menu": "menu",
+      "signin": "sign in",
+      "signup": "sign up",
+      "seaMenu": "Please log in to access the menu"
+    },
+    "EventSharedView": {
+      "dietary": "Dietary restrictions",
+      "participants": "Number of participants",
+      "copyLink": "Copy link",
+      "linkCopied": "Link copied"
+    },
+    "MealEventView ": {
+      "titleMealInvitation": "Go to the meal join screen",
+      "join_meal": "Join this meal",
+      "decline_meal": "No thanks",
+      "meal_menu": "Meal Menu",
+      "participants_list": "Participants",
+      "dish_name": "Dish Name",
+      "dish_brought_by": "Brought By",
+      "participant_name": "Participant",
+      "participant_diet": "Dietary Restriction",
+      "none": "—",
+      "error_prefix": "error",
+      "Unknown error": "Unknown error"
+    },
+    "imageUploader": {
+      "uploadTooltip": "Click to upload image",
+      "altText": "Profile image",
+      "deleteButton": "Delete image"
+    },
+    "errors": {
+      "usernameRequired": "Username is required",
+      "emailRequired": "Email is required",
+      "invalidEmail": "Invalid email address",
+      "passwordRequired": "Password is required",
+      "passwordMin": "Password must be at least 8 characters",
+      "passwordUppercase": "Password must include at least one uppercase letter",
+      "passwordSpecial": "Password must include at least one special character",
+      "confirmPasswordRequired": "Please confirm your password",
+      "passwordsMismatch": "Passwords do not match",
+      "languageRequired": "Please select a language"
+    },
+      "expected count": "Expected Count",
+      "is limited": "is count of guests limited",
+      "yes": "Yes",
+      "no": "No",
+      "duplicate event": "Duplicate Event",
+      "save": "Save Changes",
+      "cancel": "Cancel",
+      "image": "Image"
+  },
+  "MenuDisplay": {
     "loading": "Loading menu...",
     "title": "Menu for",
     "no_items": "No categories or dishes to display.",
@@ -98,42 +273,97 @@
     "not_assigned": "Not Assigned",
     "notes": "Notes:",
     "unassign": "Unassign",
-    "assign_to_user": "Assign"
-    ,"no_dishes_in_category": "No dishes in this category."
-      ,"no_event_id": "No event ID provided."
-
+    "assign_to_user": "Assign",
+    "no_dishes_in_category": "No dishes in this category.",
+    "no_event_id": "No event ID provided."
   },
   "EventExpired": {
     "error_title": "Error",
     "expired_message": "This event has been cancelled or has already passed.",
     "apology_message": "We apologize for the inconvenience."
   },
-  "EventPreview":{
-  "menu":"menu",
-  "signin":"sign in",
-  "signup":"sign up",
-  "seaMenu":"Please log in to access the menu"
+  "EventPreview": {
+    "menu": "menu",
+    "signin": "sign in",
+    "signup": "sign up",
+    "seaMenu": "Please log in to access the menu"
   },
   "EventSharedView": {
     "dietary": "Dietary restrictions",
     "participants": "Number of participants",
     "copyLink": "Copy link",
     "linkCopied": "Link copied"
+  },
+  "MealEventView ": {
+    "titleMealInvitation": "Go to the meal join screen",
+    "join_meal": "Join this meal",
+    "decline_meal": "No thanks",
+    "meal_menu": "Meal Menu",
+    "participants_list": "Participants",
+    "dish_name": "Dish Name",
+    "dish_brought_by": "Brought By",
+    "participant_name": "Participant",
+    "participant_diet": "Dietary Restriction",
+    "none": "—",
+    "error_prefix": "error",
+    "Unknown error": "Unknown error"
+  },
+  "addCategory": {
+    "mainButtonName": "Add Category",
+    "insertNewCategory": "Insert New Category",
+    "newCategoryPlaceholder": "Category Name",
+    "addButton": "Add",
+    "cancelButton": "Cancel",
+    "inCorrectInput": {
+      "nothing": "You have not yet entered a category name",
+      "short": "Category name is too short",
+      "startDigit": "Category name can't start with char or digit"
+    },
+    "alert": {
+      "unknownEvent": "unknown event",
+      "unknownUser": "You are not yet identified",
+      "error": "Adding the category failed :",
+      "success": "new category added successfully"
+    },
+  "MealEventView ": {
+    "titleMealInvitation": "Go to the meal join screen",
+    "join_meal": "Join this meal",
+    "decline_meal": "No thanks",
+    "meal_menu": "Meal Menu",
+    "participants_list": "Participants",
+    "dish_name": "Dish Name",
+    "dish_brought_by": "Brought By",
+    "participant_name": "Participant",
+    "participant_diet": "Dietary Restriction",
+    "none": "—",
+    "error_prefix": "error",
+    "Unknown error": "Unknown error"
+  },
+  "Template": {
+    "create_event": "Create Event",
+    "choose_template": "Choose a Template",
+    "hide_a_peek": "Hide a Peek",
+    "template_choosen": "Template Chosen",
+    "peek": "Peek",
+    "to_create_event": "To Create Event",
+    "choose": "-- Choose --",
+    "party": "Party",
+    "army": "Army",
+    "birthday": "Birthday",
+    "cancel": "Cancel"
+  }
 },
- "MealEventView ":{
-  "titleMealInvitation": "Go to the meal join screen",
-  "join_meal": "Join this meal",
-  "decline_meal": "No thanks",
-  "meal_menu": "Meal Menu",
-  "participants_list": "Participants",
-  "dish_name": "Dish Name",
-  "dish_brought_by": "Brought By",
-  "participant_name": "Participant",
-  "participant_diet": "Dietary Restriction",
-  "none": "—",
-  "error_prefix": "error",
-  "Unknown error":"Unknown error"
+"AppHome":{
+  "shabat_title": "Shabbat Synchronization",
+  "shabat_second_title": "Weekly Coordination",
+  "shabat_description": "Coordinate with family and friends where to spend Shabbat and holidays",
 
+  "event_title": "Event Planning",
+  "event_second_title": "Potluck Coordination",
+  "event_description": "Organize potluck events with smart food coordination and avoid duplication",
+
+  "meal_train_title": "Meal Train",
+  "meal_train_second_title": "Care Coordination",
+  "meal_train_description": "Support families during challenging times with coordinated meal delivery"
 }
-
 }
