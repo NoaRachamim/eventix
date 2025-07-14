@@ -63,17 +63,17 @@ const eventService = {
     data: Event[];
     totalPages: number;
     currentPage: number;
-    totalItems:number
+    totalItems: number
   }> => {
 
-     const response = await getRequest<EventsResponse>(`/events?page=${page}&limit=${limit}`);
-   console.log("aaa",response.data)
-     return {
+    const response = await getRequest<EventsResponse>(`/events?page=${page}&limit=${limit}`);
+    console.log("aaa", response.data)
+    return {
       success: response.success,
       data: response.data,
       totalPages: response.totalPages ?? 1,
       currentPage: response.currentPage ?? 1,
-      totalItems:response.totalItems??0
+      totalItems: response.totalItems ?? 0
     };
   },
 
@@ -109,7 +109,7 @@ const eventService = {
     }
     throw new Error(response.error || 'Failed to create event');
   },
-  
+
   fetchEventDetails: async (eventId: string): Promise<Event> => {
     const response = await getRequest<EventResponse>(`/events/${eventId}`);
     if (response.success && response.data) {
@@ -144,8 +144,6 @@ const eventService = {
         '/events/JoiningTheEvent',
         { token }
       );
-
-
       if (response.success) {
         const role = response.data?.role;
         const msg =
