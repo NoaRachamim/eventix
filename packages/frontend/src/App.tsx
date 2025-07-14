@@ -1,7 +1,7 @@
 import { CssBaseline } from '@mui/material';
 import { enUS, heIL } from '@mui/material/locale';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
-import { useEffect, useMemo } from 'react';
+import { createContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import './App.css';
@@ -13,20 +13,29 @@ import EventsList from './components/EventsList';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
+
+// 🧩 Context לשיתוף WebSocket
+import { ToastContainer } from 'react-toastify';
+import AppHome from './components/HomePage';
 import MenuDisplay from './components/MenuDisplay';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
+import Navbar from './components/Navbar';
 import SignupForm from './components/Signup/SignupForm';
 
 
 
+// :jigsaw: Context לשיתוף WebSocket
+export const SocketContext = createContext<WebSocket | null>(null);
 function App() {
   const { t }: { t: (key: string) => string } = useTranslation();
+  const socketRef = useRef<WebSocket | null>(null);
+  const [isSocketConnected, setIsSocketConnected] = useState(false);
+  // שינוי כיוון טקסט לפי שפה
     const { i18n } = useTranslation();
   // יוצרים את ה-theme דינמית לפי השפה הנוכחית
   const theme = useMemo(() => {
     const direction = i18n.language === 'he' ? 'rtl' : 'ltr';
     const locale = i18n.language === 'he' ? heIL : enUS;
-
     return createTheme(
       {
         direction,
@@ -37,18 +46,37 @@ function App() {
       locale
     );
   }, [i18n.language]);
-
-
-
-
-
   useEffect(() => {
     const dir = i18n.language === 'he' ? 'rtl' : 'ltr';
     document.documentElement.dir = dir;
         document.documentElement.lang = i18n.language;
   }, [i18n.language]);
-
+  // יצירת חיבור ל־WebSocket
+  useEffect(() => {
+    socketRef.current = new WebSocket('ws://localhost:8080');
+    socketRef.current.onopen = () => {
+      console.log('✅ התחברנו ל־WebSocket');
+      setIsSocketConnected(true);
+      socketRef.current?.send('שלום מהקליינט 🎉');
+    };
+    socketRef.current.onmessage = (event) => {
+      console.log(':incoming_envelope: הודעה מהשרת:', event.data);
+    };
+    socketRef.current.onclose = () => {
+      console.log('🔒 נותק מהשרת');
+      setIsSocketConnected(false);
+    };
+    socketRef.current.onerror = (error) => {
+      console.error('❗ שגיאת WebSocket:', error);
+      setIsSocketConnected(false);
+    };
+    return () => {
+      socketRef.current?.close();
+      setIsSocketConnected(false);
+    };
+  }, []);
   return (
+    <SocketContext.Provider value={socketRef.current}>
     <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
       <Router>
         <header  className="App-header">
@@ -61,29 +89,31 @@ function App() {
               <AddUserActivity></AddUserActivity>
               <MonthlyActiveUsersByApp></MonthlyActiveUsersByApp>
         </header>
+        <Navbar></Navbar>
 
         <Routes>
+          <Route path="/AppHome" element={<AppHome/> }/>
           <Route path="/" element={<Login/> }/>
           <Route path="/events" element={
             <ThemeProvider theme={theme}>
                <CssBaseline />
                 <EventsList />
             </ThemeProvider>
-
           } />
-          <Route path="/share/:token" element={<EventShareRouter />} />
-          <Route path="/event/:id" element={<EventDetails />} />
-          <Route path="/menu/:eventId" element={<MenuDisplay />} />
-          <Route path="/register" element={<SignupForm />} />
-          <Route path="/login_page" element={<LoginPage />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/menu/:eventId/" element={<MenuDisplay />} />
-          <Route path='/graph' element={<AcquisitionChart />} />
-          <Route path="*" element={<div>404 Not Found</div>} />
-        </Routes>
-      </Router>
-    </div>
+            <Route path="/share/:token" element={<EventShareRouter />} />
+            <Route path="/event/:id" element={<EventDetails />} />
+            <Route path="/register" element={<SignupForm />} />
+            <Route path="/login_page" element={<LoginPage />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
+            <Route path="/menu/:eventId/" element={<MenuDisplay />} />
+            <Route path='/graph' element={<AcquisitionChart />} />
+            <Route path="*" element={<div>404 Not Found</div>} />
+          </Routes>
+        </Router>
+        <ToastContainer />
+      </div>
+        </SocketContext.Provider>
   );
 }
-
 export default App;

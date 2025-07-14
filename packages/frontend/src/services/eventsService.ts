@@ -1,8 +1,7 @@
 import { Event, AccessLevel } from '@eventix/shared';
 import { EventResponse, EventsResponse } from '@eventix/shared';
 import { EventDetailsView } from '@eventix/shared/src';
-import { deleteRequest, getRequest, putRequest, postRequest} from './apiServices';
-
+import { getRequest, postRequest, putRequest, deleteRequest } from './apiServices';
 
 export interface SharedEventResponse {
   success: boolean;
