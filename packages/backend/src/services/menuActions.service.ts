@@ -1,5 +1,6 @@
 import { MenuAction, MenuActionData } from "@eventix/shared";
-import { supabase } from './database.service'; 
+import { supabase } from './database.service';
+import { getEventById } from "./events.service";
 import { createSupabaseClientWithToken } from './database.service';
 import { columnMappings, mapKeys } from './column.mapper';
 import { broadcastMessage } from './socket.service';
@@ -170,6 +171,7 @@ export async function addDish(dish: MenuAction) {
 export async function updateDish(dish:MenuAction) {
   try {
       const eventId = dish.eventId;
+      console.log('itemmmmmmmmmmmmmmmmmmmm',dish.actionData.itemId);
         // שליפת האירוע מהטבלה
       const { data: events, error: eventError } = await supabase.from('events').select('*').eq('id', eventId);
       if (eventError) {
@@ -635,9 +637,11 @@ export async function createMenuAction(menuAction: Omit<MenuAction, 'id'>): Prom
     },
   };
 }
-
-
-
-
-
+  //בדיקת הרשאות
+export async function canEditOrRemoveDish(eventId: string, userId: string): Promise<boolean> {
+  const isCreatedBy = await getEventById(eventId);
+  if (!isCreatedBy)
+    return false;
+  return isCreatedBy.createdBy === userId;
+}
 

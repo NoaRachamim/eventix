@@ -4,7 +4,8 @@ import { getAllMenuActions, getMenuActionById } from '../services/menuActions.se
 import { AssignedMenuItem, MenuAction, MenuActionResponse, MenuActionsResponse, MenuItem, User } from '@eventix/shared';
 import { get } from 'http';
 import { getAllUsers } from '../services/users.service';
-import { getEventById } from '../services/events.service';
+import { getAllEvents,getEventById } from '../services/events.service';
+import { canEditOrRemoveDish } from '../services/menuActions.service';
 import {
   addCategory, removeCategory, updateCategory,
   addDish, updateDish, removeDish,
@@ -143,6 +144,7 @@ export const menuActionsController = {
     }
   },
   getMenuActionsByEventId: async (req: Request, res: Response) => {
+   
     const { eventId } = req.params;
     try {
       const menuActions = await getAllMenuActions();//fetch all menu actions
@@ -298,5 +300,21 @@ export const menuActionsController = {
     } catch (error: any) {
       res.status(500).json({ success: false, error: error.message });
     }
-  }
+  },
+  //בדיקת הרשאות
+  getAccessToEditOrRemove: async (req: Request, res: Response) => {
+    try {
+      console.log("in the server");
+      const { eventId ,userId} = req.params;
+      if ( !eventId || !userId) {
+        return res.status(400).json({ success: false, error: "Missing parameters" });
+      }  
+      const hasPermission = await canEditOrRemoveDish(eventId, userId);
+      res.status(200).json({ success: true, canEdit: hasPermission });
+    } catch (error) {
+      console.error("שגיאה בשרת:", error);
+      res.status(500).json({ success: false, error: "Internal Server Error" });
+    }  
+      
+    }
 };

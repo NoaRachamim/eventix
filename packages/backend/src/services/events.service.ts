@@ -46,6 +46,7 @@ export async function getAllEvents(page = 1, limit = 5): Promise<{
   };
 }
 
+
 export async  function getEventById(id: string): Promise<Event | null> {
   const { data, error } = await supabase
     .from(tableName)
