@@ -14,9 +14,9 @@ import eventsRoutes from './routes/events.router';
 import healthRoutes from './routes/health';
 import menuActionsRoutes from './routes/menuActions.router';
 import shareLinkRoutes from './routes/share-link.routes';
-import userActivityRoutes from './routes/user_activity.router';
 import user_eventsRoutes from './routes/user_event.router';
 import usersRoutes from './routes/users.router';
+import userActivityRoutes from './routes/user_activity.router';
 
 import notificationroutes from './routes/notification.routes';
 
@@ -43,6 +43,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
 app.use('/api/users', usersRoutes);
 app.use('/api/user-activity', userActivityRoutes);
+
 app.use('/api/notification', notificationroutes);
 
 

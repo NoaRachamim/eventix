@@ -285,6 +285,28 @@ export const usersController = {
     }
   },
 
+  // uploadImage: async (req: Request, res: Response) => {
+  //   try {
+  //     const file = req.file;
+  //     const userId = req.params.userId;
+
+  //     console.log('uploadImage called with userId:', userId);
+  //     console.log('File received:', file);
+
+  //     if (!file) {
+  //       console.log('No file uploaded');
+  //        res.status(400).json({ success: false, message: 'No file uploaded' });
+  //     }
+
+  //     const imageUrl = `/uploads/${file.filename}`;
+  //     console.log('Saving imageUrl:', imageUrl);
+
+  //           res.json({ success: true });
+  //       } catch (error) {
+  //           console.error('Error during password change:', error);
+  //         res.status(500).json({ success: false, error: 'Server error' });
+  //       }
+  //   },
   uploadImage: async (req: Request, res: Response) => {
     try {
       const file = req.file;
@@ -311,7 +333,7 @@ export const usersController = {
     }
   },
 
-  deleteAccount: async (req: Request, res: Response) => {
+   deleteAccount: async (req: Request, res: Response) => {
     const userId = req.params.id;
 
     try {
@@ -342,12 +364,7 @@ export const usersController = {
     }
   },
 
-  changePassword: async (req: Request & {
-    user?: {
-      userId: string; name?: string;
-      email?: string; role?: UserRole
-    }
-  }, res: Response) => {
+  changePassword: async (req: Request & { user?: { userId: string; name?: string; email?: string; role?: UserRole } }, res: Response) => {
     const { oldPassword, newPassword } = req.body;
     const userId = req.user?.userId;
     console.log('Change password request:', req.body);
@@ -395,6 +412,7 @@ export const usersController = {
       res.status(500).json({ success: false, error: 'Server error' });
     }
   },
+
 
   getUserDietaryRestrictions: async (req: Request, res: Response) => {
     console.log(req.params);
