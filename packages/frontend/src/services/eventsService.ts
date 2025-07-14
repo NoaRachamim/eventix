@@ -6,11 +6,10 @@
 // import { EventResponse } from '@eventix/shared';
 import { EventsResponse } from '@eventix/shared';
 import { Event } from '@eventix/shared/src/types';
-import { getRequest, postRequest } from './apiServices';
 // import { EventResponse } from '@eventix/shared';
 import { AccessLevel } from '@eventix/shared';
 import { EventDetailsView } from '@eventix/shared/src';
-import { deleteRequest, putRequest } from './apiServices';
+import { deleteRequest, putRequest ,getRequest, postRequest } from './apiServices';
 
 // interface EventsResponse {
 //   success: boolean;

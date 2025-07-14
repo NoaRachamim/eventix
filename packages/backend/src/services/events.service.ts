@@ -27,13 +27,17 @@ export async function getAllEvents(page = 1, limit = 5): Promise<{
 }> {
   const from = (page - 1) * limit;
   const to = from + limit - 1;
+
+  // שליפת האירועים של הדף הנוכחי
   const { data, error, count } = await supabase
     .from(tableName)
-    .select('*', { count: 'exact' })
+    .select('*', { count: 'exact' }) // נדרש לקבל גם את הספירה הכוללת
     .order('datetime', { ascending: true })
     .range(from, to);
 
-  if (error) throw new Error(error.message);
+  if (error) {
+    throw new Error(error.message);
+  }
 
   const mapped = (data || []).map(row => mapKeys<Event>(row, toCamel as unknown as Record<string, keyof Event>));
   const totalItems = count || 0;
@@ -44,6 +48,7 @@ export async function getAllEvents(page = 1, limit = 5): Promise<{
     totalPages,
   };
 }
+
 
 export async  function getEventById(id: string): Promise<Event | null> {
   const { data, error } = await supabase

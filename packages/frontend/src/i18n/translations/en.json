@@ -65,6 +65,7 @@
     "card display": "Card Display",
     "row display": "Row Display",
     "Rows per page": "Rows per page",
+    "Number of events per page": "number of events per page",
     "refresh": "refresh",
     "loading": "Loading",
     "backend status": "Backend Status",
@@ -196,52 +197,86 @@
     "participant_diet": "Dietary Restriction",
     "dietary_restrictions": "Dietary Restrictions",
     "none": "—",
-    "titleMealInvitation": "Go to the meal join screen",
-    "join_meal": "Join this meal",
-    "decline_meal": "No thanks",
-    "event_details": "Full Event Details",
-    "join_success_message": "You have successfully joined the event",
-    "joining_loading": "Joining...",
-    "error_prefix": "Error",
-    "Unknown error": "Unknown error",
-    "Participants and dietary restrictions": "Participants and dietary restrictions"
-  },
-  "imageUploader": {
-    "uploadTooltip": "Click to upload image",
-    "altText": "Profile image",
-    "deleteButton": "Delete image"
-  },
-  "errors": {
-    "usernameRequired": "Username is required",
-    "emailRequired": "Email is required",
-    "invalidEmail": "Invalid email address",
-    "passwordRequired": "Password is required",
-    "passwordMin": "Password must be at least 8 characters",
-    "passwordUppercase": "Password must include at least one uppercase letter",
-    "passwordSpecial": "Password must include at least one special character",
-    "confirmPasswordRequired": "Please confirm your password",
-    "passwordsMismatch": "Passwords do not match",
-    "languageRequired": "Please select a language"
-  },
-  "expected count": "Expected Count",
-  "is limited": "is count of guests limited",
-  "yes": "Yes",
-  "no": "No",
-  "duplicate event": "Duplicate Event",
-  "save": "Save Changes",
-  "cancel": "Cancel",
-  "image": "Image",
-  "Template": {
-    "create_event": "Create Event",
-    "choose_template": "Choose a Template",
-    "hide_a_peek": "Hide a Peek",
-    "template_choosen": "Template Chosen",
-    "peek": "Peek",
-    "to_create_event": "To Create Event",
-    "choose": "-- Choose --",
-    "party": "Party",
-    "army": "Army",
-    "birthday": "Birthday",
-    "cancel": "Cancel"
+    "MealEventView ": {
+      "titleMealInvitation": "Go to the meal join screen",
+      "join_meal": "Join this meal",
+      "decline_meal": "No thanks",
+      "meal_menu": "Meal Menu",
+      "participants_list": "Participants",
+      "dish_name": "Dish Name",
+      "dish_brought_by": "Brought By",
+      "participant_name": "Participant",
+      "participant_diet": "Dietary Restriction",
+      "none": "—",
+      "error_prefix": "error",
+      "Unknown error": "Unknown error"
+    },
+    "addCategory": {
+      "mainButtonName": "Add Category",
+      "insertNewCategory": "Insert New Category",
+      "newCategoryPlaceholder": "Category Name",
+      "addButton": "Add",
+      "cancelButton": "Cancel",
+      "inCorrectInput": {
+        "nothing": "You have not yet entered a category name",
+        "short": "Category name is too short",
+        "startDigit": "Category name can't start with char or digit"
+      },
+      "alert": {
+        "unknownEvent": "unknown event",
+        "unknownUser": "You are not yet identified",
+        "error": "Adding the category failed :",
+        "success": "new category added successfully"
+      },
+      "MealEventView ": {
+        "titleMealInvitation": "Go to the meal join screen",
+        "join_meal": "Join this meal",
+        "decline_meal": "No thanks",
+        "event_details": "Full Event Details",
+        "join_success_message": "You have successfully joined the event",
+        "joining_loading": "Joining...",
+        "error_prefix": "Error",
+        "Unknown error": "Unknown error",
+        "Participants and dietary restrictions": "Participants and dietary restrictions"
+      },
+      "imageUploader": {
+        "uploadTooltip": "Click to upload image",
+        "altText": "Profile image",
+        "deleteButton": "Delete image"
+      },
+      "errors": {
+        "usernameRequired": "Username is required",
+        "emailRequired": "Email is required",
+        "invalidEmail": "Invalid email address",
+        "passwordRequired": "Password is required",
+        "passwordMin": "Password must be at least 8 characters",
+        "passwordUppercase": "Password must include at least one uppercase letter",
+        "passwordSpecial": "Password must include at least one special character",
+        "confirmPasswordRequired": "Please confirm your password",
+        "passwordsMismatch": "Passwords do not match",
+        "languageRequired": "Please select a language"
+      },
+      "expected count": "Expected Count",
+      "is limited": "is count of guests limited",
+      "yes": "Yes",
+      "no": "No",
+      "duplicate event": "Duplicate Event",
+      "save": "Save Changes",
+      "cancel": "Cancel",
+      "image": "Image",
+      "Template": {
+        "create_event": "Create Event",
+        "choose_template": "Choose a Template",
+        "hide_a_peek": "Hide a Peek",
+        "template_choosen": "Template Chosen",
+        "peek": "Peek",
+        "to_create_event": "To Create Event",
+        "choose": "-- Choose --",
+        "party": "Party",
+        "army": "Army",
+        "birthday": "Birthday",
+        "cancel": "Cancel"
+      }
+    }
   }
 }
