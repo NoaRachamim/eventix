@@ -94,14 +94,7 @@
   "EventDetails": {
     "loading details": "טוען נתונים",
     "event details": "פרטי אירוע",
-    "back to events": "חזרה לאירועים",
-    "edit event": "ערוך אירוע",
-    "menu": "הצג תפריט",
-    "update success": "האירוע עודכן בהצלחה",
-    "update error": "שגיאה בעדכון האירוע",
-    "no changes made": "לא נעשו שינויים באירוע",
-    "duplicate success": "האירוע הועתק בהצלחה!",
-    "duplicate error": "שגיאה בהעתקת האירוע"
+    "back to events": "חזרה לאירועים"
   },
   "EventList": {
     "event details": "פרטי אירוע",
@@ -206,6 +199,23 @@
     "error_prefix": "שגיאה",
     "Unknown error": "נתקל בשגיאה"
   },
+  "addCategory": {
+    "mainButtonName": "הוסף קטוגריה",
+    "insertNewCategory": "הכנס קטגוריה חדשה",
+    "newCategoryPlaceholder": "שם קטגוריה",
+    "addButton": "הוסף",
+    "cancelButton": "ביטול",
+    "inCorrectInput": {
+      "nothing": "עדיין לא הכנסת שם קטגוריה",
+      "short": "שם הקטגוריה מדי קצר",
+      "startDigit": "שם הקטגוריה אינו יכול להתחיל עם תו או מספר"
+    },
+    "alert": {
+      "unknownEvent": "האירוע אינו מזוהה",
+      "unknownUser": "אינך מזוהה",
+      "error": "הוספת הקטגוריה נכשלה :",
+      "success": "הקטגוריה החדשה נוספה בהצלחה"
+    },
   "Template": {
     "create_event": "יצירת אירוע",
     "choose_template": "בחר טמפלט",
@@ -219,4 +229,5 @@
     "birthday": "יום הולדת",
     "cancel": "ביטול"
   }
+}
 }
