@@ -13,30 +13,9 @@ import i18n from './i18n/i18n';
 import { ToastContainer } from 'react-toastify';
 import SignupForm from './components/Signup/SignupForm';
 import EventShareRouter from './components/EventShare/EventShareRouter';
-// import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
 
-// const sampleData = [
-//   {
-//     dateEnglish: 'October 7, 2025',
-//     dateHebrew: 'י״ג תמוז',
-//     parsha: 'שבת בלק',
-//     locations: [
-//       { name: 'Tel Aviv', subtitle: 'Home', type: 'home', people: 7, status: 'confirmed', myStatus: 'Going' },
-//       { name: 'Parents', subtitle: 'Jerusalem', type: 'parents', people: 4 },
-//       { name: 'In-Laws', subtitle: 'Netanya', type: 'inlaws', people: 2 },
-//     ]
-//   },
-//   {
-//     dateEnglish: 'October 14, 2025',
-//     dateHebrew: 'כ׳ תמוז',
-//     parsha: 'שבת פינחס',
-//     locations: [
-//       { name: 'Tel Aviv', subtitle: 'Home', type: 'home', people: 3, status: 'tentative', myStatus: 'Maybe' },
-//       { name: 'Parents', subtitle: 'Jerusalem', type: 'parents', people: 5 },
-//       { name: 'Sarah & Mike', subtitle: 'Ramat Gan', type: 'friends', people: 6 }
-//     ]
-//   }
-// ];
+
+
 
 function App() {
   const { t }: { t: (key: string) => string } = useTranslation();
@@ -58,7 +37,6 @@ function App() {
         {/* הוספתי כפתור להרשמה דרך גוגל */}
         <Routes>
           <Route path="/" element={<Login />} />
-          {/* <Route path="/" element={<ShabbatMainScreen data={sampleData} />} /> */}
           <Route path="/events" element={<EventsList />} />
           <Route path="/share/:token" element={<EventShareRouter />} />
           <Route path="/event/:id" element={<EventDetails />} />
