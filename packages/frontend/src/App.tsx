@@ -8,6 +8,7 @@ import MenuDisplay from './components/MenuDisplay';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { enUS, heIL } from '@mui/material/locale';
 import './App.css';
+import UserEventsList from './components/EventUserList';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import i18n from './i18n/i18n';
@@ -75,16 +76,17 @@ function App() {
           } />
           <Route path="/share/:token" element={<EventShareRouter />} />
           <Route path="/event/:id" element={<EventDetails />} />
+          <Route path="/my-events" element={<UserEventsList />} />
           <Route path="/menu/:eventId" element={<MenuDisplay />} />
           <Route path="/register" element={<SignupForm />} />
           <Route path="/login_page" element={<LoginPage />} />
           <Route path="/login" element={<Login />} />
              <Route path="/login" element={<Login />} />
           {/* <Route path="/event/:id/menu" element={<div>Menu Display Component</div>} /> */}
-          <Route path="/menu/:eventId/" element={<MenuDisplay />} />
           {/* Add more routes as needed */}
           <Route path="*" element={<div>404 Not Found</div>} />
         </Routes>
+        <ToastContainer />
       </Router>
     </div>
   );

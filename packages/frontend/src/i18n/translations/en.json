@@ -13,6 +13,7 @@
     "id": "ID",
     "role": "Role",
     "expected guests": "Expected Guests",
+    "meal type": "Meal Type",
     "where": "Where",
     "when": "When",
     "delete": "Delete Event"
@@ -21,6 +22,7 @@
     "loading details": "Loading details",
     "event details": "Event Details",
     "back to events": "Back to Events",
+    "duplicate event": "Duplicate Event",
     "edit event": "Edit Event",
     "menu":"Show Menu",
     "update success": "Event updated successfully",
@@ -45,7 +47,7 @@
     "error": "Error",
     "card display": "Card Display",
     "row display": "Row Display",
-    "Rows per page": "Rows per page",
+    "Number of events per page": "number of events per page",
     "refresh": "refresh",
     "loading": "Loading",
     "backend status": "Backend Status",
@@ -134,21 +136,6 @@
   "error_prefix": "error",
   "Unknown error":"Unknown error"
 
-},
-"Template":{
-   "create_event": "Create Event",
-   "choose_template": "Choose a Template",
-   "hide_a_peek": "Hide a Peek",
-   "template_choosen": "Template Chosen",
-   "peek": "Peek",
-   "to_create_event":"To Create Event",
-   "choose": "-- Choose --", 
-   "party": "Party",
-   "army": "Army",
-    "birthday": "Birthday", 
-    "cancel": "Cancel"
-
 }
-
 
 }
