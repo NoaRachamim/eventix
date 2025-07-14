@@ -8,7 +8,8 @@ import dotenv from 'dotenv';
 dotenv.config();
 import { authMiddleware } from '../middlewares/authMiddleware';
 
-const router = Router();
+// const router = Router();
+const router: Router = Router();
 
 
 const supabase = createClient(

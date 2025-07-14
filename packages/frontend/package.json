@@ -15,7 +15,7 @@
     "@types/node": "^16.18.126",
     "@types/react": "^19.1.5",
     "@types/react-dom": "^19.1.5",
-    "axios": "^1.10.0",
+    "axios": "^1.4.0",
     "dotenv-expand": "^5.1.0",
     "framer-motion": "^12.19.1",
     "i18next": "^25.2.1",
@@ -23,17 +23,20 @@
     "i18next-http-backend": "^3.0.2",
     "i18next-xhr-backend": "^3.2.0",
     "js-cookie": "^3.0.5",
+    "jwt-decode": "^4.0.0",
+    "react-confirm-alert": "^3.0.6",
     "lucide-react": "^0.523.0",
     "react": "^19.1.0",
+    "react-i18next": "^15.5.3",
     "react-dom": "^19.1.0",
     "react-hook-form": "^7.57.0",
-    "react-i18next": "^13.5.0",
     "react-icons": "^5.5.0",
     "react-modal": "^3.16.3",
     "react-router-dom": "^7.6.2",
     "react-scripts": "^5.0.1",
     "react-toastify": "^11.0.5",
     "react-tooltip": "^5.29.1",
+    "sweetalert2": "^11.22.2",
     "typescript": "^4.9.5",
     "web-vitals": "^2.1.4",
     "webpack-dev-server": "^5.2.2",
@@ -63,15 +66,18 @@
       "last 1 safari version"
     ]
   },
-  "proxy": "http://localhost:3001",
   "devDependencies": {
     "@types/axios": "^0.9.36",
     "@types/js-cookie": "^3.0.6",
+    "@types/jwt-decode": "^2.2.1",
     "@types/react-i18next": "^7.8.3",
+    
     "@types/react-modal": "^3.16.3",
     "autoprefixer": "^10.4.21",
     "postcss": "^8.5.6",
     "react-dev-utils": "^12.0.1",
-    "tailwindcss": "^3.4.17"
-  }
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.3"
+  },
+  "proxy": "http://localhost:3001"
 }

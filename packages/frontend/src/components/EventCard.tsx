@@ -73,20 +73,17 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrgan
       <p style={{ margin: '4px 0', color: '#666' }}>
         <strong>{t('EventCard.role')}:</strong> participant
       </p>
-<p style={{ margin: '4px 0', color: '#666' }}
- className={`flex items-center gap-2 mt-2 text-sm ${event.isLimited ? 'text-red-600' : 'text-gray-600'}`}>
-  {event.isLimited ? (
-    <ExclamationTriangleIcon className="w-5 h-5 text-red-600 shrink-0" />
-  ) : (
-    <CheckCircleIcon className="w-5 h-5 text-green-500 shrink-0" />
-  )}
-  <span className="leading-tight">
-    <strong>האם האירוע מוגבל:</strong>{' '}
-    {event.isLimited ? 'האירוע מוגבל' : 'לא מוגבל'}
-  </span>
-</p>
-      <p style={{ margin: '4px 0', fontSize: '12px', color: '#999' }}>
-        {t('EventCard.id')}: {event.id}
+      <p style={{ margin: '4px 0', color: '#666' }}
+        className={`flex items-center gap-2 mt-2 text-sm ${event.isLimited ? 'text-red-600' : 'text-gray-600'}`}>
+        {event.isLimited ? (
+          <ExclamationTriangleIcon className="w-5 h-5 text-red-600 shrink-0" />
+        ) : (
+          <CheckCircleIcon className="w-5 h-5 text-green-500 shrink-0" />
+        )}
+        <span className="leading-tight">
+          <strong>האם האירוע מוגבל:</strong>{' '}
+          {event.isLimited ? 'האירוע מוגבל' : 'לא מוגבל'}
+        </span>
       </p>
       {isOrganizer && (
         <button

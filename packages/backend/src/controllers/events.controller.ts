@@ -4,6 +4,9 @@ import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createE
 import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 import { JwtPayload } from 'jsonwebtoken';
 import { UserEventService } from '../services/event_user.service';
+//import { getAllUsers } from '../services/users.service';
+
+
 const userEventService = new UserEventService();
 export const eventsController = {
   getAllEvents: async (req: Request, res: Response) => {
@@ -24,20 +27,41 @@ export const eventsController = {
       res.json({ success: false, error: error.message, data: [] } as EventsResponse);
     }
   },
+
+
+// getAllUser: async (req: Request, res: Response) => {
+//   try {
+//     console.log('Fetching all users');
+//     const users = await getAllUsers();
+//     res.status(200).json({ success: true, data: users });
+//   } catch (error: any) {
+//     res.status(500).json({ success: false, error: error.message, data: [] });
+//   }
+// },
+
+
+
   getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
+    
     try {
       //ברגד שיהיה middleWare מסודר
       // const userId = req.user?.userId;
       const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba'
       const eventId = req.params.id
+      // const userFlag=req.params?.flag? req.params.flag : false
+      const checkAuth = req.query.checkAuth !== 'false';
+
       //שולחים לפעולה של חיפש אירוע של משתמש
       const userEvent = await userEventService.getUserEventByUserId(userId);
       console.log(userEvent)
       //מוודא שלמשתמש יש גישה לראות את פרטי האירוע
+      if(checkAuth){
       if (userEvent.find(x => x.eventId == eventId && x.userId == userId) == null)
         return res.status(404).json({ success: false, error: 'you dont have access to see this event' });
+    }
       //שולחת לפעולה של הדתה לקבל את פרטי האירוע
       const event = await getEventById(req.params.id);
+      console.log(event)
       if (!event) {
         return res.status(404).json({ success: false, error: 'Event not found' });
       }

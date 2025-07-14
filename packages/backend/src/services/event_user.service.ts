@@ -7,10 +7,11 @@ const tableName = 'user_events';
 
 const { toCamel, toSnake } = columnMappings.user_events;
 export class UserEventService {
-  public async getAllUser_Events(): Promise<UserEvent[]> {
-    const { data, error } = await supabase
-      .from(tableName)
-      .select('*');
+static getUserEventByUserId: any;
+public async  getAllUser_Events(): Promise<UserEvent[]> {
+  const { data, error } = await supabase
+    .from(tableName)
+    .select('*');
 
     if (error) {
       throw new Error(error.message);
