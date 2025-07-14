@@ -27,10 +27,11 @@
   "error": {
     "all_fields_required": "כל השדות נדרשים.",
     "passwords_do_not_match": "הסיסמאות החדשות אינן תואמות.",
-    "password_too_short": "הסיסמה החדשה חייבת להיות באורך של לפחות 6 תווים.",
+    "password_too_short": "הסיסמה החדשה חייבת להיות באורך של לפחות 8 תווים.",
     "password_change_failed": "שינוי הסיסמה נכשל.",
     "something_went_wrong": "משהו השתבש",
-    "current_password_incorrect": "הסיסמה הנוכחית שגויה."
+    "current_password_incorrect": "הסיסמה הנוכחית שגויה.",
+    "password_strength_weak": "הסיסמה חלשה מדי."
   },
   "success": {
     "password_changed": "הסיסמה שונתה בהצלחה!"

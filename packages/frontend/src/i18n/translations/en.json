@@ -30,7 +30,8 @@
     "password_too_short": "New password must be at least 8 characters long.",
     "password_change_failed": "Password change failed.",
     "something_went_wrong": "Something went wrong",
-    "current_password_incorrect": "The current password is incorrect."
+    "current_password_incorrect": "The current password is incorrect.",
+    "password_strength_weak": "The password is too weak."
   },
   "success": {
     "password_changed": "Password changed successfully!"
