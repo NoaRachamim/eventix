@@ -264,9 +264,9 @@ export const eventsController = {
     }
   },
   //אפרת עזאני
-  joinEvent: async (req: Request, res: Response) => {
+  joinEvent: async (req: Request &{user?:JwtPayload}, res: Response) => {
     try {
-      const { token } = req.body;
+      const token  = req.body;
       const userId = req.user?.userId;
       console.log("userId",userId);
       

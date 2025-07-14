@@ -107,11 +107,12 @@ export interface JwtPayload {
     email?: string;
 }
 
-declare module 'express' {
-  interface Request {
-    user?: JwtPayload;
-  }
-}
+//JwtPayload הרחבה על ה
+// declare module 'express' {
+//   interface Request {
+//     user?: JwtPayload;
+//   }
+// }
 
 // Share Link Types
 export interface ShareLink {
