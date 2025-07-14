@@ -9,6 +9,7 @@ import {
   Button, Dialog, DialogTitle, DialogContent, DialogActions,
   MenuItem, Select, Checkbox, ListItemText, TextField, FormControl, InputLabel
 } from '@mui/material';
+import Swal from 'sweetalert2';
 
 const MEAL_TYPES: MealType[] = [
   'meat', 'dairy', 'vegetarian', 'vegan', 'kosher', 'bbq', 'other'
@@ -86,9 +87,18 @@ const UserEventsList: React.FC = () => {
 
   // מחיקת אירוע
   const handleDeleteEvent = async (eventId: string) => {
-    if (!window.confirm('האם את בטוחה שברצונך למחוק את האירוע? פעולה זו אינה ניתנת לביטול.')) {
-      return;
-    }
+    const result = await Swal.fire({
+      title: 'האם את בטוחה שברצונך למחוק את האירוע?',
+      text: 'פעולה זו אינה ניתנת לביטול',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'מחק אירוע',
+      cancelButtonText: 'ביטול',
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+    });
+    
+    if (!result.isConfirmed) return;
 
     try {
       await apiService.delete(`/events/${eventId}`);
