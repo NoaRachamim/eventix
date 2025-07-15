@@ -135,6 +135,8 @@
     "delete error": "שגיאה במחיקת האירוע"
   },
   "EditEvent": {
+    "create event": "יצירת אירוע",
+    "create new event": "יצירת אירוע חדש",
     "edit event": "ערוך אירוע",
     "title": "כותרת",
     "description": "תיאור",

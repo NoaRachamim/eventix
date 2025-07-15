@@ -14,6 +14,7 @@ import eventsRoutes from './routes/events.router';
 import menuActionRoutes from './routes/menuActions.router';
 import healthRoutes from './routes/health';
 import user_eventsRoutes from './routes/user_event.router';
+import meal_trainRoutes from './routes/meal_train.router';
 import menuActionsRoutes from './routes/menuActions.router';
 import notificationroutes from './routes/notification.routes';
 import shareLinkRoutes from './routes/share-link.routes';
@@ -41,6 +42,8 @@ app.use(cookieParser());
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
 app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
+
+app.use('api/meal-train', authMiddleware, meal_trainRoutes);
 
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);

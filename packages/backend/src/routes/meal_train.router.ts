@@ -1,8 +1,9 @@
 import express from 'express';
-import { getMealTrains } from '../controllers/meal_train.controller';
+import {  MealTrainController } from '../controllers/meal_train.controller';
+import { authMiddleware } from '../middlewares/authMiddleware';
 
 const router = express.Router();
 
-router.get('/:userId', getMealTrains);
+router.get('/:userId',authMiddleware, MealTrainController.getMealTrains);
 
 export default router;
