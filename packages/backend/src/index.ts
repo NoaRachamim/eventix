@@ -16,8 +16,9 @@ import menuActionsRoutes from './routes/menuActions.router';
 import shareLinkRoutes from './routes/share-link.routes';
 import user_eventsRoutes from './routes/user_event.router';
 import usersRoutes from './routes/users.router';
-
 import notificationroutes from './routes/notification.routes';
+import { setupReminderCronJob } from './cron-jobs/reminder.cron';
+setupReminderCronJob();
 
 const app = express();
 

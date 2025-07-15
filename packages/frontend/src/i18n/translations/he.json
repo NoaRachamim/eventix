@@ -14,7 +14,9 @@
     "create_account": "אין לך חשבון?",
     "email_error": "אנא הכנס כתובת מייל תקינה",
     "change_here": "שנה כאן",
-    "create": "הרשמה כאן"
+    "create": "הרשמה כאן",
+    "login_successful": "התחברות בוצעה בהצלחה!",
+    "login failed. Please try again.": "התחברות נכשלה. אנא נסה שוב."
   },
   "ChangePassword": {
     "title": "שינוי סיסמה",
@@ -54,7 +56,7 @@
       "strong": "חזקה"
     },
     "dietary": {
-      "label": "מגבלות תזונתיות:",
+      "label": "מגבלות תזונתיות",
       "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
     },
     "google": {
@@ -206,5 +208,56 @@
     "none": "—",
     "error_prefix": "שגיאה",
     "Unknown error": "נתקל בשגיאה"
-  }
+  },
+  "Profile": {
+  "Not entered yet": "לא הוזן עדיין",
+  "Error loading profile": "שגיאה בטעינת הפרופיל",
+  "User ID not found": "מזהה משתמש לא נמצא. נא לנסות להתחבר שוב.",
+  "title": "פרופיל אישי",
+  "full_name": "שם מלא",
+  "email": "אימייל",
+  "preferred_language": "שפה מועדפת",
+  "language_options": {
+    "he": "עברית",
+    "en": "אנגלית"
+  },
+  "not_provided": "לא הוזן עדיין",
+  "email_error": "אימייל לא תקין",
+  "name_error": "השם חייב להכיל רק אותיות בעברית או אנגלית",
+  "save_success": "כל השינויים נשמרו בהצלחה!",
+  "save_error": "אירעה שגיאה. נסה שנית.",
+  "image_uploaded": "✅ התמונה נשמרה בהצלחה!",
+  "image_uploaded_hint": "לצפייה בתמונה המעודכנת, לחץ על כפתור הרענון.",
+  "delete_image": "מחק תמונה",
+  "delete_image_confirm": {
+    "title": "האם אתה בטוח שברצונך להסיר את התמונה?",
+    "text": "התמונה תוסר מהחשבון שלך.",
+    "confirm": "כן, מחק",
+    "cancel": "ביטול"
+  },
+  "delete_image_success": "התמונה הוסרה בהצלחה",
+  "delete_image_error": "שגיאה בהסרת התמונה ❌",
+  "upload_error": "שגיאה בהעלאת תמונה ❌",
+  "upload_tooltip": "לחץ להעלאת תמונה",
+  "profile_image_alt": "תמונת פרופיל",
+  "change_password": "שינוי סיסמה",
+  "notification_preferences": "העדפות קבלת מיילים",
+  "unlink_google": "❌ נתק חשבון גוגל",
+  "logout": "התנתקות",
+  "logout_confirm": {
+    "title": "האם אתה בטוח שברצונך להתנתק?",
+    "text": "אתה תתנתק ותועבר לעמוד הבית.",
+    "confirm": "כן, התנתק",
+    "cancel": "ביטול"
+  },
+  "logout_success": "התנתקת בהצלחה",
+  "delete_account": "מחיקת חשבון",
+  "delete_account_success": "!החשבון נמחק בהצלחה",
+  "delete_account_error": "אירעה שגיאה. נסה שוב.",
+  "loading": "...טוען פרופיל"
+},
+"EditableField": {
+  "cancel_edit": "בטל עריכה"
+}
+
 }
