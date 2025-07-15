@@ -1,10 +1,10 @@
-//meal_train.service---
+// meal_train.service.ts
 import { supabase } from './database.service';
 import { MealTrain, MealTrainDate } from '@eventix/shared';
-import { sendMail } from './Email.service';
 
 const tableNameMealTrains = 'meal_trains';
 const tableNameMealTrainDates = 'meal_train_dates';
+const tableNameUsers = 'users'; // טבלת המשתמשים
 
 export class MealTrainService {
   public async getAllMealTrains(): Promise<MealTrain[]> {
@@ -39,6 +39,21 @@ export class MealTrainService {
     return data;
   }
 
+  // פונקציה לקבלת כמות המתנדבים לפי מזהה רכבת הארוחות
+  public async getVolunteerCountByMealTrainId(mealTrainId: string): Promise<{ total: number; count: number }> {
+    const { data, error } = await supabase
+      .from(tableNameMealTrainDates)
+      .select('volunteer_user_id')
+      .eq('meal_train_id', mealTrainId);
+
+    if (error) throw new Error(error.message);
+
+    const total = data.length; // מספר השורות בטבלה
+    const count = data.filter(row => row.volunteer_user_id).length; // מספר השורות המלאות ב-volunteer_user_id
+
+    return { total, count };
+  }
+
   // פונקציה לעדכון MealTrain
   public async updateMealTrain(id: string, updates: Partial<MealTrain>): Promise<MealTrain> {
     const { data, error } = await supabase
@@ -51,30 +66,33 @@ export class MealTrainService {
     return data;
   }
 
-  // פונקציה לשיתוף MealTrain
-  public async shareMealTrain(id: string, method: string): Promise<string> {
-    const shareLink = `http://yourapp.com/meal-train/${id}`; // קישור שיתוף
-    // כאן יש לוגיקה להחזיר קישור שיתוף לפי שיטת השיתוף שנבחרה
-    return shareLink; // החזר את הקישור
-  }
+  // פונקציה לקבלת מיילים של מתנדבים לפי מזהה רכבת הארוחות
+  public async getVolunteerEmails(mealTrainId: string): Promise<string[]> {
+    const { data: mealTrainDates, error: mealTrainError } = await supabase
+      .from(tableNameMealTrainDates)
+      .select('volunteer_user_id')
+      .eq('meal_train_id', mealTrainId);
 
-  // פונקציה לקבלת מיילים של מתנדבים
-  public async getVolunteersEmails(mealTrainId: string): Promise<string[]> {
-    // לוגיקה לקבלת המיילים מהדאטאבייס
-    return []; // החזר את המיילים
+    if (mealTrainError) throw new Error(mealTrainError.message);
+
+    const volunteerIds = mealTrainDates.map(row => row.volunteer_user_id).filter(Boolean); // מסנן את ה-undefined
+
+    const { data: users, error: userError } = await supabase
+      .from(tableNameUsers)
+      .select('email')
+      .in('id', volunteerIds);
+
+    if (userError) throw new Error(userError.message);
+
+    return users.map(user => user.email); // מחזיר את המיילים של המתנדבים
   }
 }
-// פונקציה לשליחת עדכון למתנדבים
-export async function sendUpdate(mealTrainId: string, message: string): Promise<void> {
-  const mealTrainService = new MealTrainService();
-  const emails = await mealTrainService.getVolunteersEmails(mealTrainId);       
-    if (emails.length === 0) {  
-        throw new Error('No volunteers found for this meal train');
-    }
 
-    // כאן יש לוגיקה לשליחת המיילים
-   for (const email of emails) {
-    await sendMail(email, `Update for Meal Train ${mealTrainId}`, message);
-}
 
-      }
+
+
+
+
+
+
+

@@ -1,3 +1,4 @@
+//user_events.controller
 import { Request, Response } from 'express';
 import { UserEventService } from '../services/event_user.service';
 import { UserEventResponse, UserEventsResponse } from '@eventix/shared';

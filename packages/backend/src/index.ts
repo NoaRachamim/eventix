@@ -19,7 +19,9 @@ import notificationroutes from './routes/notification.routes';
 import shareLinkRoutes from './routes/share-link.routes';
 import userActivityRoutes from './routes/user_activity.router';
 import usersRoutes from './routes/users.router';
-import  meal_trainRouter  from "./routes/meal_train.router";
+ import  meal_trainRouter  from "./routes/meal_train.router";
+ 
+
 import './services/socket.service'; 
 import { menuActionsController } from './controllers/menuActions.controller';
 
@@ -81,7 +83,8 @@ app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
-app.use('/api/meal_train', meal_trainRouter);
+ app.use('/api/meal_train', meal_trainRouter);
+  app.use('/api/meal_train_dates', meal_trainRouter);
 app.use('/api/auth', authRoutes);
 app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
 app.use('/api/users', usersRoutes);
@@ -95,7 +98,7 @@ app.use('/uploads',express.static(path.join(__dirname,'uploads')))
 
 // Start server
 app.listen(PORT, () => {
-    console.log("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1");
+    console.log("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
   console.log(`:rocket: Server running on port ${PORT}`);
   console.log(`:memo: Environment: ${process.env.NODE_ENV || 'development'}`);
   console.log(`:globe_with_meridians: CORS enabled for: ${CORS_ORIGIN}`);
