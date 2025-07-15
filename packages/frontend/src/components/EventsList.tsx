@@ -286,7 +286,7 @@ function EventsList() {
             ) : (
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
-                  ל‚’<tr style={{ backgroundColor: '#F2F2F2' }}>
+                  <tr style={{ backgroundColor: '#F2F2F2' }}>
                     <th></th> {/* עמודה למחיקה */}
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.title')}</th>
                     <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.date')}</th>
@@ -398,16 +398,6 @@ function EventsList() {
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{new Date(event.datetime).toLocaleString()}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.location}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>participant</td>
-                      <button
-                        style={{
-                          padding: '4px 8px',
-                          backgroundColor: loading ? '#ccc' : '#28A745',
-                          color: 'white',
-                          border: 'none',
-                          borderRadius: '4px',
-                          cursor: loading ? 'not-allowed' : 'pointer'
-                        }}
-                        onClick={() => handleEventClick(event)}>צפייה</button>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>
                         <button
                           style={{

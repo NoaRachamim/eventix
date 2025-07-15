@@ -6,10 +6,7 @@ import React, {  useMemo } from 'react';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { enUS, heIL } from '@mui/material/locale';
 import './App.css';
-import EventDetails from './components/EventDetails';
-import EventShareRouter from './components/EventShare/EventShareRouter';
-import EventsList from './components/EventsList';
-import LanguageSwitcher from './components/LanguageSwitcher';
+import UserEventsList from './components/EventUserList';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import { MealTrainForm } from './components/MealTrainForm';
@@ -20,6 +17,10 @@ import i18n from './i18n/i18n';
 import { ToastContainer } from 'react-toastify';
 import SignupForm from './components/Signup/SignupForm';
 import { CssBaseline } from '@mui/material';
+import LanguageSwitcher from './components/LanguageSwitcher';
+import EventsList from './components/EventsList';
+import EventShareRouter from './components/EventShare/EventShareRouter';
+import EventDetails from './components/EventDetails';
 import AppHome from './components/HomePage';
 import Navbar from './components/Navbar';
 
@@ -91,19 +92,19 @@ function App() {
                 <EventsList />
             </ThemeProvider>
           } />
-            <Route path="/share/:token" element={<EventShareRouter />} />
-            <Route path="/event/:id" element={<EventDetails />} />
-            <Route path="/register" element={<SignupForm />} />
-            <Route path="/login_page" element={<LoginPage />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
-            <Route path="/menu/:eventId/" element={<MenuDisplay />} />
-            <Route path="*" element={<div>404 Not Found</div>} />
-          </Routes>
-        </Router>
+          <Route path="/share/:token" element={<EventShareRouter />} />
+          <Route path="/event/:id" element={<EventDetails />} />
+          <Route path="/my-events" element={<UserEventsList />} />
+          <Route path="/menu/:eventId" element={<MenuDisplay />} />
+          <Route path="/register" element={<SignupForm />} />
+          <Route path="/login_page" element={<LoginPage />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="*" element={<div>404 Not Found</div>} />
+        </Routes>
         <ToastContainer />
-      </div>
-        </SocketContext.Provider>
+      </Router>
+        </div>
+      </SocketContext.Provider>
   );
 }
 export default App;

@@ -8,6 +8,12 @@ In the project directory, you can run:
 
 ### `npm start`
 
+- ודא שהתקנת את כל התלויות עם `npm install` לפני הרצת הפקודה.
+- אם אתה מקבל שגיאה, בדוק שהקובץ `package.json` מכיל סקריפט בשם `"start"`.
+- ודא שאתה נמצא בתיקיית הפרויקט הנכונה (`/packages/frontend`).
+- אם הבעיה נמשכת, נסה למחוק את תיקיית `node_modules` ולהריץ שוב `npm install`.
+
+
 Runs the app in the development mode.\
 Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 

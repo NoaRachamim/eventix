@@ -66,6 +66,9 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrgan
         <strong>{t('EventCard.expected guests')}:</strong> {event.expectedCount}
       </p>
       <p style={{ margin: '4px 0', color: '#666' }}>
+        <strong>{t('EventCard.meal type')}:</strong> {event.mealType}
+      </p>
+      <p style={{ margin: '4px 0', color: '#666' }}>
         <strong>{t('EventCard.role')}:</strong> participant
       </p>
       {/* <p style={{ margin: '4px 0', color: '#666' }}
@@ -107,7 +110,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrgan
         <strong>Is Limited:</strong> {event.isLimited}
       </p> */}
       <p style={{ margin: '4px 0', fontSize: '12px', color: '#999' }}>
-        {t('EventCard.when')}: {event.id}
+        {t('EventCard.id')}: {event.id}
       </p>
        
     </div>
