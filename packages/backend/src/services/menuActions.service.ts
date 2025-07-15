@@ -439,6 +439,44 @@ export function flattenMenuAction3ForCategory(action: MenuAction) {
     iscategory: data.isCategory
   };
 }
+export async function getMenuActionsById(id: string): Promise<MenuAction[] | null> {
+  const { data, error } = await supabase
+    .from('menuaction')
+    .select('*')
+    .eq('eventid', id);
+  if (error) {
+    if (error.code === 'PGRST116') return null;
+    throw new Error(error.message);
+  }
+  if (!data) return null;
+  return data.map(item => ({
+    ...mapKeys(
+      {
+        id: item.id,
+        eventid: item.eventid,
+        userid: item.userid,
+        actiontype: item.actiontype,
+        timestamp: item.timestamp,
+      },
+      toCamel
+    ),
+    actionData: mapKeys(
+      {
+        itemid: item.itemid,
+        name: item.name,
+        notes: item.notes,
+        tags: item.tags,
+        assignedto: item.assignedto,
+        categoryid: item.categoryid,
+        position: item.position,
+        newposition: item.newposition,
+        iscategory: item.iscategory,
+      },
+      toCamelData
+    ),
+  }));
+}
+
 
 // export async function createMenuAction(menuAction: Omit<MenuAction, 'id'>): Promise<MenuAction> {
 //   const flatMenuAction = {

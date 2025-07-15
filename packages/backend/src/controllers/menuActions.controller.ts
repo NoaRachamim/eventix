@@ -1,6 +1,6 @@
 // controllers/menuActions.controller.ts
 import { Request, Response } from 'express';
-import { getAllMenuActions, getMenuActionById} from '../services/menuActions.service';
+import { getAllMenuActions, getMenuActionById, getMenuActionsById} from '../services/menuActions.service';
 import { AssignedMenuItem, MenuAction, MenuActionResponse, MenuActionsResponse, MenuItem, User } from '@eventix/shared';
 import { get } from 'http';
 import { getAllUsers } from '../services/users.service';
@@ -143,6 +143,22 @@ export const menuActionsController = {
       res.status(500).json({ success: false, error: error.message });
     }
   },
+  getMenuActionsById: async (req: Request, res: Response) => {
+    try {
+      const menuActions = await getMenuActionsById(req.params.id);
+      if (!menuActions) {
+        throw new Error("menu action not found")
+        //return res.status(404).json({ success: false, error: 'menu action not found' });
+      }
+      const response = { success: true, data: menuActions };
+      res.json(response);
+    }
+    catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
+
+
   getMenuActionsByEventId: async (req: Request, res: Response) => {
    
     const { eventId } = req.params;

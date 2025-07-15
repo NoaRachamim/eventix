@@ -242,4 +242,12 @@
     "meal_train_description":"תמיכה במשפחות בזמנים מאתגרים עם תיאום הספקת ארוחות"
 
 }
+,
+  "undoAction":{
+    "undoMainButton":"ביטול פעולה אחרונה",
+    "alerts":{
+      "noAction":"אין פעולות אחרונות"
+    }
+  }
+
 }

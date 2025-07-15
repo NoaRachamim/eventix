@@ -254,14 +254,14 @@
       "passwordsMismatch": "Passwords do not match",
       "languageRequired": "Please select a language"
     },
-      "expected count": "Expected Count",
-      "is limited": "is count of guests limited",
-      "yes": "Yes",
-      "no": "No",
-      "duplicate event": "Duplicate Event",
-      "save": "Save Changes",
-      "cancel": "Cancel",
-      "image": "Image"
+    "expected count": "Expected Count",
+    "is limited": "is count of guests limited",
+    "yes": "Yes",
+    "no": "No",
+    "duplicate event": "Duplicate Event",
+    "save": "Save Changes",
+    "cancel": "Cancel",
+    "image": "Image"
   },
   "MenuDisplay": {
     "loading": "Loading menu...",
@@ -325,45 +325,49 @@
       "error": "Adding the category failed :",
       "success": "new category added successfully"
     },
-  "MealEventView ": {
-    "titleMealInvitation": "Go to the meal join screen",
-    "join_meal": "Join this meal",
-    "decline_meal": "No thanks",
-    "meal_menu": "Meal Menu",
-    "participants_list": "Participants",
-    "dish_name": "Dish Name",
-    "dish_brought_by": "Brought By",
-    "participant_name": "Participant",
-    "participant_diet": "Dietary Restriction",
-    "none": "—",
-    "error_prefix": "error",
-    "Unknown error": "Unknown error"
+    "MealEventView ": {
+      "titleMealInvitation": "Go to the meal join screen",
+      "join_meal": "Join this meal",
+      "decline_meal": "No thanks",
+      "meal_menu": "Meal Menu",
+      "participants_list": "Participants",
+      "dish_name": "Dish Name",
+      "dish_brought_by": "Brought By",
+      "participant_name": "Participant",
+      "participant_diet": "Dietary Restriction",
+      "none": "—",
+      "error_prefix": "error",
+      "Unknown error": "Unknown error"
+    },
+    "Template": {
+      "create_event": "Create Event",
+      "choose_template": "Choose a Template",
+      "hide_a_peek": "Hide a Peek",
+      "template_choosen": "Template Chosen",
+      "peek": "Peek",
+      "to_create_event": "To Create Event",
+      "choose": "-- Choose --",
+      "party": "Party",
+      "army": "Army",
+      "birthday": "Birthday",
+      "cancel": "Cancel"
+    }
   },
-  "Template": {
-    "create_event": "Create Event",
-    "choose_template": "Choose a Template",
-    "hide_a_peek": "Hide a Peek",
-    "template_choosen": "Template Chosen",
-    "peek": "Peek",
-    "to_create_event": "To Create Event",
-    "choose": "-- Choose --",
-    "party": "Party",
-    "army": "Army",
-    "birthday": "Birthday",
-    "cancel": "Cancel"
+  "AppHome": {
+    "shabat_title": "Shabbat Synchronization",
+    "shabat_second_title": "Weekly Coordination",
+    "shabat_description": "Coordinate with family and friends where to spend Shabbat and holidays",
+    "event_title": "Event Planning",
+    "event_second_title": "Potluck Coordination",
+    "event_description": "Organize potluck events with smart food coordination and avoid duplication",
+    "meal_train_title": "Meal Train",
+    "meal_train_second_title": "Care Coordination",
+    "meal_train_description": "Support families during challenging times with coordinated meal delivery"
+  },
+  "undoAction": {
+    "undoMainButton": "undo last action",
+    "alerts": {
+      "noAction": "No recent actions"
+    }
   }
-},
-"AppHome":{
-  "shabat_title": "Shabbat Synchronization",
-  "shabat_second_title": "Weekly Coordination",
-  "shabat_description": "Coordinate with family and friends where to spend Shabbat and holidays",
-
-  "event_title": "Event Planning",
-  "event_second_title": "Potluck Coordination",
-  "event_description": "Organize potluck events with smart food coordination and avoid duplication",
-
-  "meal_train_title": "Meal Train",
-  "meal_train_second_title": "Care Coordination",
-  "meal_train_description": "Support families during challenging times with coordinated meal delivery"
-}
 }
