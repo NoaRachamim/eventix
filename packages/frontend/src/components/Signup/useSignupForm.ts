@@ -76,14 +76,14 @@ export function useSignupForm(profileImageBase64: string) {
 
       await registerUser(payload);
 
-      toast.success(t("signupForm.google.success"));
+      // toast.success(t("signupForm.google.success"));
       setTimeout(() => {
         const s = localStorage.getItem('eventSharedUrl');
         if (s != null) {
           localStorage.removeItem('eventSharedUrl');
           navigate(s);
         } else {
-          navigate('/events');
+          navigate('/verify');
         }
       }, 2000);
 

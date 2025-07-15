@@ -5,10 +5,14 @@ import { authMiddleware } from '../middlewares/authMiddleware';
 import { upload } from '../middlewares/upload.middleware';
 import { clearAuthCookies } from '../services/users.service';
 
+// הוסיפי למעלה:
 
+
+// הוסיפי את הראוטים (למשל אחרי כל שאר הראוטים):
 
 const router: Router = Router();
 router.put('/update/:id', usersController.updateUser);
+
 router.get('/auth/user', authMiddleware, usersController.getAuthenticatedUser);
 router.get('/users/auth/user', authMiddleware, usersController.getAuthenticatedUser);
 router.post('/verifyGoogleToken', usersController.verifyGoogleToken);
@@ -16,7 +20,9 @@ router.post('/login', usersController.login);
 router.post('/changePassword', authMiddleware, usersController.changePassword);
 router.get('/:email', usersController.getUserByEmail);
 router.post('/:userId/uploadImage', upload.single('image'), usersController.uploadImage);
-
+router.post('/send-token', usersController.sendToken);
+router.post('/verify-token', usersController.verifyToken);
+router.post('/check-newUser', usersController.checkUser); 
 router.delete('/account/:id', usersController.deleteAccount); 
 router.get('/user', authMiddleware, usersController.getAuthenticatedUser);
 

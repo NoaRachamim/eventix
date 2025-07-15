@@ -1,10 +1,12 @@
 
 import { Box, Button, Dialog, DialogTitle, DialogContent, Typography } from '@mui/material';
-import axios from 'axios';
+import axios, { get } from 'axios';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { Attendee } from '@eventix/shared/src/types';
+import { Attendee,Event } from '@eventix/shared/src/types'
+import { getEventById } from '../services/eventsService';
+
 
 type Props = {
     eventId: string;

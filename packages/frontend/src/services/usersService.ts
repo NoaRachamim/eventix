@@ -136,7 +136,7 @@ export const deleteAccount = async (id: string): Promise<boolean> => {
   }
   
 };
-export const sendAccountDeletedEmail = async (
+export const sendEmail = async (
   to: string,
   subject: string,
   text: string
@@ -151,4 +151,38 @@ export const sendAccountDeletedEmail = async (
     console.error("Failed to send account deleted email:", error);
     return false;
   }
+
 };
+
+
+export async function sendVerificationCode(email: string): Promise<boolean> {
+  const data = await postRequest<{ success: boolean; message?: string; error?: string }>(
+    "users/send-token",
+    { email }
+  );
+  if (data.success) {
+    return true ;
+  } else {
+    throw new Error(data.error || data.message || "שליחת קוד נכשלה");
+  }
+};
+export async function verifyCode(email: string, code: string): Promise<boolean> {
+  const data = await postRequest<{ success: boolean; message?: string; error?: string }>(
+    "users/verify-token",
+    { email, token: code }
+  );
+  if (data.success) return true;
+  
+   throw new Error(data.error || data.message || "אימות נכשל");
+ 
+};
+export const existUserInEmailVerify = async (userId: string): Promise<boolean> => {
+  const response = await postRequest<{ success: boolean; exists: boolean }>('users/check-newUser', { userId });
+  
+  if (response.success) {
+    return response.exists;
+  } else {
+    throw new Error('Failed to check user existence');
+  }
+};
+

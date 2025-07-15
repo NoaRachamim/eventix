@@ -10,6 +10,7 @@ import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import MenuDisplay from './components/MenuDisplay';
 import SignupForm from './components/Signup/SignupForm';
+import AccountVerification from './components/Signup/emailVerification';
 import i18n from './i18n/i18n';
 
 
@@ -48,6 +49,7 @@ function App() {
           <Route path="/register" element={<SignupForm />} />
           <Route path="/login_page" element={<LoginPage />} />
           <Route path="/login" element={<Login />} />
+          <Route path='/verify' element={<AccountVerification />} />
           <Route path="/menu/:eventId/" element={<MenuDisplay />} />
           <Route path="*" element={<div>404 Not Found</div>} />
         </Routes>

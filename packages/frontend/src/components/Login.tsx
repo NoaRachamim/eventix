@@ -6,7 +6,7 @@ import { FaEnvelope, FaLock } from "react-icons/fa";
 import styles from "../css/Login.module.css";
 import LoginPage from "./LoginPage";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import { loginUser } from "../services/usersService";
+import { existUserInEmailVerify, loginUser, fetchAuthenticatedUser } from "../services/usersService";
 import { useTranslation } from "react-i18next";
 
 const UserIcon = FaEnvelope as React.FC;
@@ -17,41 +17,41 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [emailError, setEmailError] = useState("");
-//   const navigate = useNavigate();
-//  const handleSubmit = async (e: React.FormEvent) => {
-//   e.preventDefault();
-//   try {
-//     debugger;
-//     const response = await fetch("http://localhost:3000/api/users/login", {
-//       method: "POST",
-//       headers: {
-//         "Content-Type": "application/json"
-//       },
-//       credentials: "include",
-//       body: JSON.stringify({ email, password })
-//     });
-//     const data = await response.json();
-//     if (response.ok && data.success) {
-//       toast.success("Login successful!");
-//       setTimeout(() => {
-//     //     const s=localStorage.getItem('eventShsredUrl')
-//     // if(s!=null){
-//     //   localStorage.removeItem('eventShsredUrl')
-//     //  navigate(s)
-//     // }
-//     // else{
-//     //   navigate('/events')
-//     // }
-//         navigate("/ChangePassword");
-//       }, 1000);
-//     } else {
-//       toast.error(data.error || "Login failed");
-//     }
-//   } catch (error) {
-//     console.error("Login error:", error);
-//     toast.error("Something went wrong");
-//   }
-// };
+  //   const navigate = useNavigate();
+  //  const handleSubmit = async (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   try {
+  //     debugger;
+  //     const response = await fetch("http://localhost:3000/api/users/login", {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-Type": "application/json"
+  //       },
+  //       credentials: "include",
+  //       body: JSON.stringify({ email, password })
+  //     });
+  //     const data = await response.json();
+  //     if (response.ok && data.success) {
+  //       toast.success("Login successful!");
+  //       setTimeout(() => {
+  //     //     const s=localStorage.getItem('eventShsredUrl')
+  //     // if(s!=null){
+  //     //   localStorage.removeItem('eventShsredUrl')
+  //     //  navigate(s)
+  //     // }
+  //     // else{
+  //     //   navigate('/events')
+  //     // }
+  //         navigate("/ChangePassword");
+  //       }, 1000);
+  //     } else {
+  //       toast.error(data.error || "Login failed");
+  //     }
+  //   } catch (error) {
+  //     console.error("Login error:", error);
+  //     toast.error("Something went wrong");
+  //   }
+  // };
   const [showPassword, setShowPassword] = useState(false);
   const { t }: { t: (key: string) => string } = useTranslation();
 
@@ -62,22 +62,44 @@ function Login() {
     try {
       const loginSuccessful = await loginUser(email, password);
       if (loginSuccessful) {
-        toast.success("Login successful!");
-        setTimeout(() => {
-          const s = localStorage.getItem('eventSharedUrl');
-          if (s != null) {
-            localStorage.removeItem('eventSharedUrl');
-            navigate(s);
+        // הצגת ההודעה על הצלחה
+
+        try {
+          const user = await fetchAuthenticatedUser();
+          const userId = user.id;
+          console.log("User ID:", userId);
+          const response = await existUserInEmailVerify(userId);
+          console.log("Response from existUserInEmailVerify:", response);
+          console.log("Response from existUserInEmailVerify:", response);
+
+          if (response) {
+            navigate("/verify");
           } else {
-            navigate('/events');
-          }}, 1000);
+            // לאחר שההודעה הוצגה, נעבור לעמוד EVENTS
+            toast.success("Login successful!");
+
+            setTimeout(async () => {
+              const s = localStorage.getItem('eventSharedUrl');
+              if (s != null) {
+                localStorage.removeItem('eventSharedUrl');
+                navigate(s);
+              } else {
+                navigate('/events');
+              }
+            }, 3000);
+          }
+        } catch (error: any) {
+          toast.error("Error fetching user data. Please try again.");
+        }
       }
+      // המתנה של שנייה לפני המעבר לעמוד
+
     } catch (error: any) {
       console.log(error.message);
-      
       toast.error(error.message || "Something went wrong");
     }
   };
+
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setEmail(value);
@@ -85,7 +107,7 @@ function Login() {
   };
 
   return (
-  
+
     <div className={styles.container}>
       <div className={styles.card}>
         <h1 className={styles.title}>{t('title')}</h1>
@@ -146,7 +168,7 @@ function Login() {
             disabled={!email || !password || !!emailError}
             className={`${styles.submitButton} ${(!email || !password || !!emailError) ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
-          {t('Login.login')}
+            {t('Login.login')}
           </button>
           <LoginPage />
 
@@ -160,7 +182,7 @@ function Login() {
             className={styles.linkButton}
             onClick={() => navigate("/changePassword")}
           >
-           {t('Login.change_here')}
+            {t('Login.change_here')}
           </button>
         </p>
         <p className={styles.linkText}>

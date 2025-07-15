@@ -10,7 +10,7 @@ import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Swal from 'sweetalert2';
 import { useAuth } from '../context/AuothContext';
-import { deleteAccount, fetchAuthenticatedUser, sendAccountDeletedEmail, unlinkGoogleAccount, updateUser } from "../services/usersService"; // הוסיפי ייבוא
+import { deleteAccount, fetchAuthenticatedUser, sendEmail, unlinkGoogleAccount, updateUser } from "../services/usersService"; // הוסיפי ייבוא
 import DietaryRestrictionsList from "./DietaryRestrictionsList";
 import LinkGoogleAccount from "./LinkGoogleAccount";
 import ChangePassword from "./Password";
@@ -157,6 +157,8 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   const [dietaryRestrictions, setDietaryRestrictions] = useState<string[]>([]);
   // const [allDietaryOptions, setAllDietaryOptions] = useState<string[]>([]);
   const [password, setPassword] = useState<string | null>(null); // <-- רק זה!
+  const [isSaveDisabled, setIsSaveDisabled] = useState(false);
+  const [isDeleteDisabled, setIsDeleteDisabled] = useState(false);
 
   function hexToString(hex: string): string {
     if (hex.startsWith('\\x')) {
@@ -219,63 +221,77 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
       toast.error("שגיאה בהעלאת תמונה ❌");
     }
   };
-  const handleDeleteAccount = async () => {
+  
+const handleDeleteAccount = async () => {
+  if (isDeleteDisabled) return; // חסום לחיצות נוספות
+
+  setIsDeleteDisabled(true); // חסום את הכפתור
+  setTimeout(() => setIsDeleteDisabled(false), 10000); // שחרר אחרי 10 שניות
+
+  const confirmed = window.confirm("Deleting your account will remove all your data permanently. Are you sure you want to proceed?");
+  if (!confirmed) {
+    setIsDeleteDisabled(false); // שחרר את הכפתור אם המשתמש לחץ על לא
+    return; // צא מהפונקציה
+  }
+
+  try {
+    const user = await fetchAuthenticatedUser();
+    const id = user.id;
+    const email = user.email;
+    const result = await deleteAccount(id);
+    if (result) {
+      await sendEmail(
+        email,
+        "Delete Account",
+        "החשבון שלך נמחק בהצלחה"
+      );
+      toast.success("!Account deleted successfully");
+      setTimeout(() => {
+        navigate("/login");
+      }, 5000);
+    }
+  } catch (error: any) {
+    console.error('Error deleting account: ', error);
+    toast.error(error.message || "Something went wrong. Please try again.");
+  }
+};
+
+const handleSaveAll = async () => {
+  if (isSaveDisabled) return; // חסום לחיצות נוספות
+
+  setIsSaveDisabled(true); // חסום את הכפתור
+  setTimeout(() => setIsSaveDisabled(false), 10000); // שחרר אחרי 10 שניות
+
+  if (!validateName(name)) {
+    setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
+    return;
+  }
+  if (!validateEmail(email)) {
+    setEmailError("אימייל לא תקין");
+    return;
+  }
+  let temp = language;
+  if (language == "עברית") {
+    temp = "he";
+  }
+  if (language == "English") {
+    temp = "en";
+  }
+  if (validateName(name) && validateEmail(email)) {
     try {
+      const dietaryRestrictionsIds = dietaryRestrictions.map((restriction) => restriction.toString());
       const user = await fetchAuthenticatedUser();
       const id = user.id;
-      const email = user.email;
-      const result = await deleteAccount(id);
+      const result = await updateUser(id, name, email, language, dietaryRestrictionsIds);
       if (result) {
-        await sendAccountDeletedEmail(
-          email,
-          "Delete Account",
-          "החשבון שלך נמחק בהצלחה"
-        );
-        toast.success("!Account deleted successfully");
-        setTimeout(() => {
-          navigate("/login");
-        }, 5000);
-
+        toast.success("All changes saved successfully!");
       }
-    } catch (error: any) {
-      console.error('Error deleting account: ', error);
-      // אם יש error.message נציג אותו, אחרת הודעה כללית
-      toast.error(error.message || "Something went wrong. Please try again.");
+    } catch (error) {
+      console.error('Error updating user: ', error);
+      toast.error("Something went wrong. Please try again.");
     }
-
-  };
-  const handleSaveAll = async () => {
-    if (!validateName(name)) {
-      setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
-      return;
-    }
-    if (!validateEmail(email)) {
-      setEmailError("אימייל לא תקין");
-      return;
-    }
-    let temp = language;
-    if (language == "עברית") {
-      temp = "he"
-    }
-    if (language == "English") {
-      temp = "en"
-    }
-    if (validateName(name) && validateEmail(email)) {
-      try {
-        const dietaryRestrictionsIds = dietaryRestrictions.map((restriction) => restriction.toString());
-        const user = await fetchAuthenticatedUser();
-        const id = user.id;
-        const result = await updateUser(id, name, email, language, dietaryRestrictionsIds);
-        if (result) {
-          toast.success("All changes saved successfully!");
-        }
-      } catch (error) {
-        console.error('Error updating user: ', error);
-        toast.error("Something went wrong. Please try again.");
-      }
-    };
-  };
-  
+  }
+};
 const validateEmail = (email: string): boolean => {
   return /\S+@\S+\.\S+/.test(email);
 };

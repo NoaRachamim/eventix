@@ -7,18 +7,34 @@ import { Request, Response } from 'express';
 import { OAuth2Client } from 'google-auth-library';
 import { supabase } from '../services/database.service';
 import { UserEventService } from '../services/event_user.service';
-import { getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, isStrongPassword, linkGoogleAccount, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById } from '../services/users.service';
+import { getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, isStrongPassword, linkGoogleAccount, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById, verifyGoogleToken } from '../services/users.service';
+import crypto from "crypto";
+import{checkUserIdExists} from "../services/users.service";
+import { sendMail } from "../services/email.Service";
+import {
+  getUserIdByEmail,
+  deleteVerificationToken,
+  insertVerificationToken,
+  isValidVerificationToken,
+} from "../services/users.service";
+
+
+function generateToken() {
+  return crypto.randomBytes(4).toString("hex").toUpperCase();
+}
+
+
 const userEventService = new UserEventService();
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 if (!CLIENT_ID) {
-    console.error('❌ GOOGLE_CLIENT_ID is not defined in environment variables');
-    throw new Error('Missing Google Client ID');
+  console.error('❌ GOOGLE_CLIENT_ID is not defined in environment variables');
+  throw new Error('Missing Google Client ID');
 }
 const client = new OAuth2Client(CLIENT_ID);
 
 export const usersController = {
-// Authenticated user info (GET /auth/user)
-getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: string, email?: string, role?: UserRole } }, res: Response) => {
+  // Authenticated user info (GET /auth/user)
+  getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: string, email?: string, role?: UserRole } }, res: Response) => {
     if (!req.user?.userId) {
       return res.status(401).json({ success: false, message: 'Unauthorized' });
     }
@@ -39,32 +55,33 @@ getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: st
   // Output: Sets accessToken and refreshToken as cookies 
   verifyGoogleToken: async (req: Request, res: Response) => {
     const token = req.body.token;
-
     if (!token) {
-      console.warn('[POST/users/verifyGoogleToken] ⚠️ Backend received request without ID Token.');
+      console.warn('[POST/users/verifyGoogleToken] :warning: Backend received request without ID Token.');
       return res.status(400).json({ success: false, message: 'ID token missing in request body.' });
     }
     try {
-      console.log('[POST /users/verifyGoogleToken] 🔄 Verifying Google token...');
-
-      console.log('[POST /users/verifyGoogleToken] ✅ Google token verified, cookies set');
+      console.log('[POST /users/verifyGoogleToken] :arrows_counterclockwise: Verifying Google token...');
+      await verifyGoogleToken(token, res);
+      console.log('[POST /users/verifyGoogleToken] :white_check_mark: Google token verified, cookies set');
       return res.status(200).json({ success: true });
-
     }
     catch (error: any) {
-      console.error('[POST /users/verifyGoogleToken] ❌ Server error during verification:', error.message);
-
+      console.error('[POST /users/verifyGoogleToken] :x: Server error during verification:', error.message);
       if (error.status === 404) {
         return res.status(404).json({ success: false, error: 'User not found' });
       }
-
       if (error.status === 403) {
         return res.status(403).json({ success: false, error: 'Google account not linked' });
       }
-
       return res.status(500).json({ success: false, error: 'Failed to verify Google token' });
     }
   },
+
+
+
+
+
+
   // Retrieve user by email (GET /users/:email)
   getUserByEmail: async (req: Request, res: Response) => {
     const email = req.params.email;
@@ -187,203 +204,266 @@ getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: st
     console.log(`User with ID ${userId} updated successfully:`, updatedUser);
   },
 
-    // Link Google account to an existing authenticated user
-    linkGoogleAccount: async (req: Request & { user?: JwtPayload }, res: Response) => {
-        console.log('[POST /users/linkGoogle] 🔗 Incoming request to link Google account');
-        console.log('🔑 Request body:', req.body);
-        console.log('👤 Authenticated user:', req.user);
+  // Link Google account to an existing authenticated user
+  linkGoogleAccount: async (req: Request & { user?: JwtPayload }, res: Response) => {
+    console.log('[POST /users/linkGoogle] 🔗 Incoming request to link Google account');
+    console.log('🔑 Request body:', req.body);
+    console.log('👤 Authenticated user:', req.user);
 
-        const { idToken } = req.body;
-        if (!idToken) {
-            console.warn('[POST /users/linkGoogle] ⚠️ Missing idToken in request');
-            return res.status(400).json({ success: false, message: 'Missing idToken in request body' });
-        }
+    const { idToken } = req.body;
+    if (!idToken) {
+      console.warn('[POST /users/linkGoogle] ⚠️ Missing idToken in request');
+      return res.status(400).json({ success: false, message: 'Missing idToken in request body' });
+    }
 
-        try {
-            // Verify the ID token with Google
-            const ticket = await client.verifyIdToken({
-                idToken,
-                audience: CLIENT_ID,
-            });
+    try {
+      // Verify the ID token with Google
+      const ticket = await client.verifyIdToken({
+        idToken,
+        audience: CLIENT_ID,
+      });
 
-            const payload = ticket.getPayload();
-            if (!payload) {
-                console.warn('[POST /users/linkGoogle] ⚠️ Invalid ID token payload');
-                return res.status(400).json({ success: false, message: 'Invalid ID token' });
-            }
-
-            const googleId = payload.sub;
-            const email = payload.email;
-            const emailVerified = payload.email_verified;
-
-            if (!googleId || !email || !emailVerified) {
-                console.warn('[POST /users/linkGoogle] ⚠️ Missing or unverified email in payload');
-                return res.status(400).json({ success: false, message: 'Invalid or unverified email from Google' });
-            }
-
-            const userId = req.user?.userId;
-            if (!userId) {
-                console.warn('[POST /users/linkGoogle] ⚠️ User not authenticated');
-                return res.status(401).json({ success: false, message: 'User not authenticated' });
-            }
-
-            // Link the account in the DB
-            //  await linkGoogleAccount(userId, idToken);
-            await linkGoogleAccount(userId, idToken);
-            console.log('[POST /users/linkGoogle] ✅ Google account linked successfully');
-            //  return res.status(200).json({ success: true, message: 'Google account linked successfully' });
-            return res.status(200).json({
-                success: true,
-                message: 'Google account linked successfully',
-                googleId,
-                email,
-            });
-        } catch (error: any) {
-            console.error('[POST /users/linkGoogle] ❌ Error linking Google account:', error.message || error);
-            return res.status(500).json({ success: false, message: 'Failed to link Google account' });
-        }
-    },
-
-    unlinkGoogle: async (req: Request, res: Response) => {
-        const { user } = req as Request & { user: { userId: string } };
-        const userId = user.userId; // נניח ש־requireAuth שם את ה־user ב־req.user
-
-        try {
-            await unlinkGoogle(userId);
-            res.status(200).json({ message: 'Google account unlinked successfully' });
-        }
-        catch (error) {
-            console.error('Failed to unlink Google account:', error);
-            res.status(500).json({ error: 'Failed to unlink Google account' });
-        }
-    },
-
-    getAllUsers: async (req: Request, res: Response) => {
-        try {
-          const users = await getAllUsers();
-          const response: UsersResponse = { success: true, data: users };
-          res.json(response);
-        } catch (error: any) {
-          res.json({ success: false, error: error.message, data: [] } as UsersResponse);
-        }
-      },
-    
-      getUserById: async (req: Request, res: Response) => {
-        try {
-          const user = await getUserById(req.params.id);
-          if (!user) {
-            return res.status(404).json({ success: false, error: 'User not found' });
-          }
-          const response: UserResponse = { success: true, data: user };
-          res.json(response);
-        } catch (error: any) {
-          res.status(500).json({ success: false, error: error.message });
-        }
-      },
-
-      uploadImage: async (req: Request, res: Response) => {
-      try {
-        const file = req.file;
-        const userId = req.params.userId;
-    
-        console.log('uploadImage called with userId:', userId);
-        console.log('File received:', file);
-    
-        if (!file) {
-          console.log('No file uploaded');
-          return res.status(400).json({ success: false, message: 'No file uploaded' });
-        }
-    
-        const imageUrl = `/uploads/${file.filename}`;
-        console.log('Saving imageUrl:', imageUrl);
-    
-        await saveImageUrl(userId, imageUrl);
-        console.log('Image URL saved to DB');
-    
-        return res.status(200).json({ success: true, imageUrl });
-      } catch (err: any) {
-        console.error('uploadImage error:', err);
-        return res.status(500).json({ success: false, message: err.message });
+      const payload = ticket.getPayload();
+      if (!payload) {
+        console.warn('[POST /users/linkGoogle] ⚠️ Invalid ID token payload');
+        return res.status(400).json({ success: false, message: 'Invalid ID token' });
       }
-    },
- 
+
+      const googleId = payload.sub;
+      const email = payload.email;
+      const emailVerified = payload.email_verified;
+
+      if (!googleId || !email || !emailVerified) {
+        console.warn('[POST /users/linkGoogle] ⚠️ Missing or unverified email in payload');
+        return res.status(400).json({ success: false, message: 'Invalid or unverified email from Google' });
+      }
+
+      const userId = req.user?.userId;
+      if (!userId) {
+        console.warn('[POST /users/linkGoogle] ⚠️ User not authenticated');
+        return res.status(401).json({ success: false, message: 'User not authenticated' });
+      }
+
+      // Link the account in the DB
+      //  await linkGoogleAccount(userId, idToken);
+      await linkGoogleAccount(userId, idToken);
+      console.log('[POST /users/linkGoogle] ✅ Google account linked successfully');
+      //  return res.status(200).json({ success: true, message: 'Google account linked successfully' });
+      return res.status(200).json({
+        success: true,
+        message: 'Google account linked successfully',
+        googleId,
+        email,
+      });
+    } catch (error: any) {
+      console.error('[POST /users/linkGoogle] ❌ Error linking Google account:', error.message || error);
+      return res.status(500).json({ success: false, message: 'Failed to link Google account' });
+    }
+  },
+
+  unlinkGoogle: async (req: Request, res: Response) => {
+    const { user } = req as Request & { user: { userId: string } };
+    const userId = user.userId; // נניח ש־requireAuth שם את ה־user ב־req.user
+
+    try {
+      await unlinkGoogle(userId);
+      res.status(200).json({ message: 'Google account unlinked successfully' });
+    }
+    catch (error) {
+      console.error('Failed to unlink Google account:', error);
+      res.status(500).json({ error: 'Failed to unlink Google account' });
+    }
+  },
+
+  getAllUsers: async (req: Request, res: Response) => {
+    try {
+      const users = await getAllUsers();
+      const response: UsersResponse = { success: true, data: users };
+      res.json(response);
+    } catch (error: any) {
+      res.json({ success: false, error: error.message, data: [] } as UsersResponse);
+    }
+  },
+
+  getUserById: async (req: Request, res: Response) => {
+    try {
+      const user = await getUserById(req.params.id);
+      if (!user) {
+        return res.status(404).json({ success: false, error: 'User not found' });
+      }
+      const response: UserResponse = { success: true, data: user };
+      res.json(response);
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
+
+  uploadImage: async (req: Request, res: Response) => {
+    try {
+      const file = req.file;
+      const userId = req.params.userId;
+
+      console.log('uploadImage called with userId:', userId);
+      console.log('File received:', file);
+
+      if (!file) {
+        console.log('No file uploaded');
+        return res.status(400).json({ success: false, message: 'No file uploaded' });
+      }
+
+      const imageUrl = `/uploads/${file.filename}`;
+      console.log('Saving imageUrl:', imageUrl);
+
+      await saveImageUrl(userId, imageUrl);
+      console.log('Image URL saved to DB');
+
+      return res.status(200).json({ success: true, imageUrl });
+    } catch (err: any) {
+      console.error('uploadImage error:', err);
+      return res.status(500).json({ success: false, message: err.message });
+    }
+  },
+
   deleteAccount: async (req: Request, res: Response) => {
-  const userId = req.params.id;
+    const userId = req.params.id;
+
+    try {
+      // בדיקה אם למשתמש יש אירועים משויכים
+      const userEvents = await userEventService.getUserEventByUserId(userId);
+      if (userEvents && userEvents.length > 0) {
+        return res.status(400).json({
+          success: false,
+          message: 'A user associated with events cannot be deleted. Remove them from the events before deleting.'
+        });
+      }
+
+      // ...המשך הקוד הקיים שלך...
+      const { data, error } = await supabase
+        .from('users')
+        .delete()
+        .match({ id: userId });
+
+      if (error) {
+        console.log("Error deleting user:", error);
+        return res.status(500).json({ message: 'Error deleting user from database' });
+      }
+
+      res.status(200).json({ success: true, message: 'Account deleted successfully' });
+    } catch (error) {
+      console.error('Error occurred:', error);
+      res.status(500).json({ message: 'Something went wrong' });
+    }
+  },
+  changePassword: async (req: Request & {
+    user?: {
+      userId: string; name?: string;
+      email?: string; role?: UserRole
+    }
+  }, res: Response) => {
+    const { oldPassword, newPassword } = req.body;
+    const userId = req.user?.userId;
+    console.log('Change password request:', req.body);
+    try {
+      // בדוק אם userId קיים
+      if (!userId) {
+        console.warn('Change password request without userId', { userId });
+        return res.status(401).json({ success: false, error: 'User ID is required' });
+      }
+
+      // קבל את המשתמש על פי ה-userId
+      const user = await getUserById(userId);
+      if (!user || !user.passwordHash) {
+        return res.status(401).json({ success: false, error: 'User not found' });
+      }
+      console.log('Current password:', oldPassword);
+      console.log('Stored password hash:', user.passwordHash);
+
+      const isMatch = await bcrypt.compare(oldPassword, user.passwordHash);
+      if (!isMatch) {
+        return res.status(401).json({ success: false, error: 'Current password is incorrect' });
+      }
+
+      if (!isStrongPassword(newPassword)) {
+        return res.status(400).json({
+          success: false, error: 'Password too weak. Must be at least 8 chars\n' +
+            'include uppercase, lowercase, number and special char.'
+        });
+      }
+
+      const newHash = await bcrypt.hash(newPassword, 10);
+      console.log('New password hash:', newHash);
+      const updated = await updateUserPasswordHashById(userId, newHash);
+      console.log('Password update result:', { updated });
+      if (!updated) {
+        return res.status(500).json({ success: false, error: 'Failed to update password' });
+      }
+      //כאן צריך לשלוח מייל למשתמש שהסיסמא שלו שונתה - עדיין לא עובד
+      // שליחת מייל אישור
+      await sendPasswordChangeEmail(user.email);
+
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error during password change:', error);
+      res.status(500).json({ success: false, error: 'Server error' });
+    }
+  },
+  sendToken: async (req: Request, res: Response) => {
+    const { email } = req.body;
+    if (!email) return res.status(400).json({ error: "Email is required" });
+
+    const userId = await getUserIdByEmail(email);
+    if (!userId) return res.status(404).json({ error: "User not found" });
+
+    const token = generateToken();
+
+    await deleteVerificationToken(userId);
+    await insertVerificationToken(userId, token, 2 * 60 * 1000); // 2 דקות
+
+    const subject = "קוד אימות לאתר";
+    const text = `קוד האימות שלך:\n${token}`;
+    const result = await sendMail(email, subject, text);
+
+    if (result.success) {
+      res.json({ success: true, message: "Verification code sent to email" });
+    } else {
+      res.status(500).json({ error: "Failed to send email" });
+    }
+  },
+
+  verifyToken: async (req: Request, res: Response) => {
+    const { email, token } = req.body;
+    if (!email || !token) return res.status(400).json({ error: "Email and token are required" });
+
+    const userId = await getUserIdByEmail(email);
+    if (!userId) return res.status(404).json({ error: "User not found" });
+
+    const isValid = await isValidVerificationToken(userId, token);
+    if (!isValid) {
+      return res.status(400).json({ success: false, message: "Invalid or expired token" });
+    }
+
+    await deleteVerificationToken(userId);
+
+    return res.status(200).json({ success: true, message: "Email verified successfully" });
+  },
+
+  
+ checkUser : async (req: Request, res: Response) => {
+  const { userId } = req.body; // קבלת ה-ID מה-BODY
+
+  if (!userId) {
+    return res.status(400).json({ error: 'userId is required' });
+  }
 
   try {
-    // בדיקה אם למשתמש יש אירועים משויכים
-    const userEvents = await userEventService.getUserEventByUserId(userId);
-    if (userEvents && userEvents.length > 0) {
-      return res.status(400).json({
-        success: false,
-        message: 'A user associated with events cannot be deleted. Remove them from the events before deleting.'
-      });
-    }
-
-    // ...המשך הקוד הקיים שלך...
-    const { data, error } = await supabase
-      .from('users')
-      .delete()
-      .match({ id: userId });
-
-    if (error) {
-      console.log("Error deleting user:", error);
-      return res.status(500).json({ message: 'Error deleting user from database' });
-    }
-
-    res.status(200).json({success: true, message: 'Account deleted successfully' });
+    const exists = await checkUserIdExists(userId);
+    res.status(200).json({ success: true, exists });
   } catch (error) {
-    console.error('Error occurred:', error);
-    res.status(500).json({ message: 'Something went wrong' });
+    console.error(error);
+    res.status(500).json({ error: 'Database query failed' });
   }
-},
-changePassword: async (req: Request & { user?: { userId: string; name?: string;
-         email?: string; role?: UserRole } }, res: Response) => {
-        const { oldPassword, newPassword } = req.body;
-        const userId = req.user?.userId;
-        console.log('Change password request:', req.body);
-        try {
-            // בדוק אם userId קיים
-            if (!userId) {
-                console.warn('Change password request without userId', { userId });
-                return res.status(401).json({ success: false, error: 'User ID is required' });
-            }
+}
 
-            // קבל את המשתמש על פי ה-userId
-            const user = await getUserById(userId);
-            if (!user || !user.passwordHash) {
-                return res.status(401).json({ success: false, error: 'User not found' });
-            }
-            console.log('Current password:', oldPassword);
-            console.log('Stored password hash:', user.passwordHash);
-
-            const isMatch = await bcrypt.compare(oldPassword, user.passwordHash);
-            if (!isMatch) {
-                return res.status(401).json({ success: false, error: 'Current password is incorrect' });
-            }
-
-            if (!isStrongPassword(newPassword)) {
-                return res.status(400).json({ success: false, error: 'Password too weak. Must be at least 8 chars\n' +
-                    'include uppercase, lowercase, number and special char.' });
-            }
-
-            const newHash = await bcrypt.hash(newPassword, 10);
-            console.log('New password hash:', newHash);
-            const updated = await updateUserPasswordHashById(userId, newHash);
-            console.log('Password update result:', { updated });
-            if (!updated) {
-                return res.status(500).json({ success: false, error: 'Failed to update password' });
-            }
-            //כאן צריך לשלוח מייל למשתמש שהסיסמא שלו שונתה - עדיין לא עובד
-            // שליחת מייל אישור
-            await sendPasswordChangeEmail(user.email);
-
-            res.json({ success: true });
-        } catch (error) {
-            console.error('Error during password change:', error);
-            res.status(500).json({ success: false, error: 'Server error' });
-        }
-    },
 };
 
 
