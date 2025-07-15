@@ -1,4 +1,4 @@
-import { MenuAction, MenuActionData } from "@eventix/shared";
+import { MenuAction, MenuActionData, User } from "@eventix/shared";
 import { supabase } from './database.service';
 import { getEventById } from "./events.service";
 import { createSupabaseClientWithToken } from './database.service';
@@ -19,7 +19,7 @@ export const addMenuAction = async (menuAction: any, accessToken: string) => {
 
 //הוספת קטגוריה
 //רק מנהל
-export async function addCategory(cat: MenuAction) {
+export async function addCategory(cat: MenuAction, user:User) {
     try {
       const eventId = cat.eventId;
         // שליפת האירוע מהטבלה
@@ -31,8 +31,8 @@ export async function addCategory(cat: MenuAction) {
         return{status:404, body:{success:false,error:(`אירוע לא נמצא`)}};
       }
       const event = events[0];
-        // בדיקת הרשאה לפי מי שיצר את הארוע
-      if (cat.userId !== event.created_by) {
+        // בדיקת הרשאה לפי מי שיצר את הארוע או מנהל כללי
+      if (cat.userId !== event.created_by || user.role=='administrator') {
         return{status:404, body:{success:false,error:(`אינך רשאי לבצע פעולה זו`)}};
       }
         // הוספת קטגוריה לטבלה menuaction
@@ -61,7 +61,7 @@ export async function addCategory(cat: MenuAction) {
 
 //עדכון קטגוריה
 //רק מנהל
-export async function updateCategory(cat:MenuAction) {
+export async function updateCategory(cat:MenuAction, user:User) {
     try {
       const eventId = cat.eventId;
         // שליפת האירוע מהטבלה
@@ -73,8 +73,8 @@ export async function updateCategory(cat:MenuAction) {
         return{status:404, body:{success:false,error:(`אירוע לא נמצא`)}};
       }
       const event = events[0];
-        // בדיקת הרשאה לפי מי שיצר את הארוע
-      if (cat.userId !== event.created_by) {
+        //  בדיקת הרשאה לפי מי שיצר את הארוע או לפי מנהל כללי
+      if (cat.userId !== event.created_by|| user.role=='administrator') {
         return{status:404, body:{success:false,error:(`אינך רשאי לבצע פעולה זו`)}};
       }
         // הוספת שורה לעדכון קטגוריה בטבלת menuAction
@@ -103,7 +103,7 @@ export async function updateCategory(cat:MenuAction) {
 
 //מחיקת קטגוריה
 //רק מנהל
-export async function removeCategory(cat: MenuAction) {
+export async function removeCategory(cat: MenuAction, user:User) {
     try {
       const eventId = cat.eventId;
         // שליפת האירוע מהטבלה
@@ -115,8 +115,8 @@ export async function removeCategory(cat: MenuAction) {
         return{status:404, body:{success:false,error:(`אירוע לא נמצא`)}};
       }
       const event = events[0];
-        // בדיקת הרשאה לפי מי שיצר את הארוע
-      if (cat.userId !== event.created_by) {
+        // בדיקת הרשאה לפי מי שיצר את הארוע או לפי מנהל כללי
+      if (cat.userId !== event.created_by || user.role=='administrator') {
         return{status:404, body:{success:false,error:(`אינך רשאי לבצע פעולה זו`)}};
       }
         // הוספת שורה להסרת קטגוריה מטבלת menuAction
@@ -144,7 +144,7 @@ export async function removeCategory(cat: MenuAction) {
 
 //הוספת מנה
 //כל המשתמשים
-export async function addDish(dish: MenuAction) {
+export async function addDish(dish: MenuAction, user:User) {
   //אין צורך ביותר מדי בדיקה כי כולם יכולים להוסיף מנה
   console.log("מנסה להוסיף את הפעולה ל־Supabase:", dish);
   const toInsert = flattenMenuAction2ForDish(dish);
@@ -168,7 +168,7 @@ export async function addDish(dish: MenuAction) {
 
 //עדכון מנה
 //רק מנהל
-export async function updateDish(dish:MenuAction) {
+export async function updateDish(dish:MenuAction, user:User) {
   try {
       const eventId = dish.eventId;
       console.log('itemmmmmmmmmmmmmmmmmmmm',dish.actionData.itemId);
@@ -181,8 +181,8 @@ export async function updateDish(dish:MenuAction) {
         return{status:404, body:{success:false,error:(`אירוע לא נמצא`)}};
       }
       const event = events[0];
-        //בדיקת הרשאה לפי מי שיצר את הארוע
-      if (dish.userId !== event.created_by) {
+        //בדיקת הרשאה לפי מי שיצר את הארוע או לפי מנהל כללי
+      if (dish.userId !== event.created_by || user.role=='administrator') {
         return{status:404, body:{success:false,error:(`אינך רשאי לבצע פעולה זו`)}};
       }
         // הוספת שורה לעדכון מנה בטבלת menuAction
@@ -214,7 +214,7 @@ export async function updateDish(dish:MenuAction) {
 
 //הסרת מנה
 //רק מנהל
-export async function removeDish(dish: MenuAction) {
+export async function removeDish(dish: MenuAction, user:User) {
     try {
       const eventId = dish.eventId;
         // שליפת האירוע מהטבלה
@@ -226,8 +226,8 @@ export async function removeDish(dish: MenuAction) {
         return{status:404, body:{success:false,error:(`אירוע לא נמצא`)}};
       }
       const event = events[0];
-        // בדיקת הרשאה לפי מי שיצר את הארוע
-      if (dish.userId !== event.created_by) {
+        // בדיקת הרשאה לפי מי שיצר את הארוע או לפי מנהל כללי
+      if (dish.userId !== event.created_by || user.role=='administrator') {
         return{status:404, body:{success:false,error:(`איך רשאי לבצע פעולה זו`)}};
       }
         //הסרת מנה מטבלת menuAction
@@ -255,7 +255,7 @@ export async function removeDish(dish: MenuAction) {
 
 //בחירת מנה זמינה
 //כל המשתמשים בתנאי שהיא זמינה
-export async function assignDish(dish: MenuAction) {
+export async function assignDish(dish: MenuAction, user:User) {
     try {
       const dishId = dish.actionData.itemId;
       if (!dishId) {
@@ -306,7 +306,7 @@ export async function assignDish(dish: MenuAction) {
 
 //הסרת הבאת מנה
 //מי שלקח את המנה על עצמו
-export async function unassignDish(dish: MenuAction) {
+export async function unassignDish(dish: MenuAction, user:User) {
     try {
       const dishId = dish.actionData.itemId;
         // שליפת המנה מהטבלה
@@ -347,7 +347,7 @@ export async function unassignDish(dish: MenuAction) {
 
 //הזזת סדר כרונולוגי של מנה או קטגוריה
 //רק המנהל
-export async function moveItem(act:MenuAction) {
+export async function moveItem(act:MenuAction, user:User) {
     try {
       const eventId = act.eventId;
         // שליפת האירוע מהטבלה

@@ -8,4 +8,6 @@ router.post('/add', authMiddleware, userActinityController.addUserActivity);
 router.get('/monthly-active-users-by-app', userActinityController.getMonthlyActiveUsersByApp)
   
 
+router.get('/analytics/user-acquisition', userActinityController.getUserAcquisitionAnalytics);
+
 export default router;

@@ -195,6 +195,7 @@ const MenuDisplay: React.FC = () => {
     item: MenuItem,
     assignedUserId: string | null
   ): MenuAction => ({
+    id:"",
     eventId: eventId || '',
     userId: loggedInUserId,
     actionType,
@@ -223,6 +224,7 @@ const MenuDisplay: React.FC = () => {
     if (!meal || !user) return;
 
     const action: MenuAction = {
+      id:"",
       eventId: eventId!,
       userId: user.id,
       actionType: type,

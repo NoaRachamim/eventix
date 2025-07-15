@@ -6,51 +6,93 @@ const tableName = 'user_activity';
 const { toCamel, toSnake } = columnMappings.userActivity;
 
 export async function addUserActivity(appName: string, userId: UUID): Promise<any> {
-    const activityData = mapKeys(
-        { app_name: appName, user_id: userId },
-        toSnake
-    );
-    const { data, error } = await supabase
-        .from('user_activity')
-        .insert([activityData])
-        .select()
-        .single();
-    if (error) throw new Error(`Error inserting data: ${error.message}`);
-    if (!data) throw new Error('Failed to create user activity');
-    return data; // מחזירים את הנתונים שהוזנו
+  const activityData = mapKeys(
+    { app_name: appName, user_id: userId },
+    toSnake
+  );
+  const { data, error } = await supabase
+    .from(tableName)
+    .insert([activityData])
+    .select()
+    .single();
+  if (error) throw new Error(`Error inserting data: ${error.message}`);
+  if (!data) throw new Error('Failed to create user activity');
+  return data; // מחזירים את הנתונים שהוזנו
 };
 
 export async function getMonthlyActiveUsersByApp(): Promise<any> {
-    const currentDate = new Date();
-    // הגדרת תחום הזמן לחודש הנוכחי
-    const startOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).toISOString();
-    const endOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).toISOString();
-    // שליפה של כל הנתונים בטווח התאריכים
-    const { data, error } = await supabase
-      .from('user_activity')
-      .select('app_name, user_id, activity_date')
-      .gte('activity_date', startOfMonth)  // תאריך אחרי תחילת החודש
-      .lte('activity_date', endOfMonth);   // תאריך לפני סוף החודש
-    if (error){ 
-      console.error('Supabase error:', error);
-      throw new Error(error.message);  // הדפסת שגיאה ספציפית
+  const currentDate = new Date();
+  const startOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).toISOString();
+  const endOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).toISOString();
 
-    }
-    if (!data) throw new Error('No data found');
-    // יצירת אובייקט שמרכז את הנתונים לפי אפליקציה והשתמש ב-Set כדי לשמור על משתמשים ייחודיים לכל אפליקציה
-    const activeUsersByApp: { [key: string]: Set<string> } = {};
-    // עיבוד הנתונים והוספת המשתמשים לכל אפליקציה
-    data.forEach((row) => {
-      if (!activeUsersByApp[row.app_name]) {
-        activeUsersByApp[row.app_name] = new Set();
-      }
-      activeUsersByApp[row.app_name].add(row.user_id); // מוסיף את user_id לערך הייחודי עבור כל אפליקציה
-    });
-    // המרת ה-Set למספר המשתמשים לכל אפליקציה
-    const result = Object.keys(activeUsersByApp).reduce((acc: { [key: string]: number }, appName) => {
-      acc[appName] = activeUsersByApp[appName].size;
-      return acc;
-    }, {});  
-    return result; // מחזירים את מספר המשתמשים הפעילים לכל אפליקציה
+  const { data, error } = await supabase
+    .from(tableName)
+    .select('app_name, user_id, activity_date')
+    .gte('activity_date', startOfMonth)
+    .lte('activity_date', endOfMonth);
+
+  if (error) {
+    console.error('Supabase error:', error);
+    throw new Error(error.message);
   }
-  
+  if (!data) throw new Error('No data found');
+
+  const activeUsersByApp: { [key: string]: Set<string> } = {};
+
+  data.forEach((row) => {
+    if (!activeUsersByApp[row.app_name]) {
+      activeUsersByApp[row.app_name] = new Set();
+    }
+    activeUsersByApp[row.app_name].add(row.user_id);
+  });
+
+  const result = Object.keys(activeUsersByApp).reduce((acc: { [key: string]: number }, appName) => {
+    acc[appName] = activeUsersByApp[appName].size;
+    return acc;
+  }, {});
+
+  return result;
+}
+
+// ✅ פונקציה חדשה – שליפת משתמשים פעילים לפי חודש ואפליקציה בשנה האחרונה
+export async function getUserAcquisitionAnalytics(): Promise<any[]> {
+  const today = new Date();
+  const oneYearAgo = new Date(today);
+  oneYearAgo.setFullYear(today.getFullYear() - 1);
+
+  const { data, error } = await supabase
+    .from(tableName)
+    .select('user_id, app_name, activity_date')
+    .gte('activity_date', oneYearAgo.toISOString().split('T')[0])
+    .lte('activity_date', today.toISOString().split('T')[0]);
+
+  if (error) throw new Error(`Error fetching user activity: ${error.message}`);
+  if (!data) throw new Error('No data returned from Supabase');
+
+  const grouped: { [month: string]: { [appName: string]: Set<string> } } = {};
+
+  data.forEach((row) => {
+    const date = new Date(row.activity_date);
+    const month = `${date.getFullYear()}-${(date.getMonth() + 1).toString().padStart(2, '0')}`;
+    const app = row.app_name;
+
+    if (!grouped[month]) grouped[month] = {};
+    if (!grouped[month][app]) grouped[month][app] = new Set();
+
+    grouped[month][app].add(row.user_id);
+  });
+
+  const result: { month: string; app_name: string; active_users: number }[] = [];
+
+  for (const month in grouped) {
+    for (const app in grouped[month]) {
+      result.push({
+        month,
+        app_name: app,
+        active_users: grouped[month][app].size,
+      });
+    }
+  }
+
+  return result;
+}
