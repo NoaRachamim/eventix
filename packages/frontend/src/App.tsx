@@ -28,7 +28,7 @@ function App() {
   const socketRef = useRef<WebSocket | null>(null);
   const [isSocketConnected, setIsSocketConnected] = useState(false);
   // שינוי כיוון טקסט לפי שפה
-    const { i18n } = useTranslation();
+  const { i18n } = useTranslation();
   // יוצרים את ה-theme דינמית לפי השפה הנוכחית
   const theme = useMemo(() => {
     const direction = i18n.language === 'he' ? 'rtl' : 'ltr';
@@ -46,7 +46,7 @@ function App() {
   useEffect(() => {
     const dir = i18n.language === 'he' ? 'rtl' : 'ltr';
     document.documentElement.dir = dir;
-        document.documentElement.lang = i18n.language;
+    document.documentElement.lang = i18n.language;
   }, [i18n.language]);
   // יצירת חיבור ל־WebSocket
   useEffect(() => {
@@ -74,9 +74,9 @@ function App() {
   }, []);
   return (
     <SocketContext.Provider value={socketRef.current}>
-    <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
-      <Router>
-        {/* <header  className="App-header">
+      <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
+        <Router>
+          {/* <header  className="App-header">
           <h1 style={{ fontSize: '48px', margin: 0 }}>Eventix</h1>
           <div style={{ fontSize: '14px', opacity: 0.8 }}>
             סטטוס בריאות יועבר מהקומפוננטה הפנימית
@@ -86,17 +86,17 @@ function App() {
               <AddUserActivity></AddUserActivity>
               <MonthlyActiveUsersByApp></MonthlyActiveUsersByApp>
         </header> */}
-        <Navbar></Navbar>
+          <Navbar></Navbar>
 
-        <Routes>
-          <Route path="/AppHome" element={<AppHome/> }/>
-          <Route path="/" element={<Login/> }/>
-          <Route path="/events" element={
-            <ThemeProvider theme={theme}>
-               <CssBaseline />
+          <Routes>
+            <Route path="/AppHome" element={<AppHome />} />
+            <Route path="/" element={<Login />} />
+            <Route path="/events" element={
+              <ThemeProvider theme={theme}>
+                <CssBaseline />
                 <EventsList />
-            </ThemeProvider>
-          } />
+              </ThemeProvider>
+            } />
             <Route path="/share/:token" element={<EventShareRouter />} />
             <Route path="/event/:id" element={<EventDetails />} />
             <Route path="/register" element={<SignupForm />} />
@@ -107,14 +107,14 @@ function App() {
             <Route path='/graph' element={<AcquisitionChart />} />
             <Route path="*" element={<div>404 Not Found</div>} />
           </Routes>
-        
-      </Router>
-    
- 
-       
+
+        </Router>
+
+
+
         <ToastContainer />
       </div>
-        </SocketContext.Provider>
+    </SocketContext.Provider>
   );
 }
 export default App;
