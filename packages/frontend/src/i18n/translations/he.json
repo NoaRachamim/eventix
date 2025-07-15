@@ -6,6 +6,18 @@
   "Events": {
     "title": "כל האירועים"
   },
+  "NavBar": {
+    "Home_Button": "בית",
+    "Analytics_Button": "אנליטיקות ",
+    "User_Management_Button":"ניהול משתמשים",
+    "Events_Button": "אירועים",
+    "Shabbat_Button": "שבתות",
+    "Meals_Button": "ארוחות"
+  },
+  "Home": {
+    "Title": "ברוכה הבאה!",
+    "Description_Text": "זה עמוד הבית שלך. השתמשי בתפריט למעלה כדי לנווט בין הדפים."
+  },
   "Login": {
     "email": "מייל",
     "password": "סיסמה",

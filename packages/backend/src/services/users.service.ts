@@ -206,7 +206,7 @@ export function clearAuthCookies(res: Response) {
  */
 export async function verifyGoogleToken(idToken: string, res: Response): Promise<boolean> {
    try {
-      console.log('[verifyGoogleToken] :mag: Verifying Google ID token...');
+      console.log('[verifyGoogleToken]  Verifying Google ID token...');
       // Verifying the ID Token against Google servers.Including checking for
       // signature, validity,and that the token was indeed created for our application
       const ticket = await client.verifyIdToken({
@@ -216,12 +216,12 @@ export async function verifyGoogleToken(idToken: string, res: Response): Promise
       // The payload contains the user information
       const payload = ticket.getPayload();
       if (!payload || !payload.email) {
-         console.error('[verifyGoogleToken] :x: Failed to extract payload from token');
+         console.error('[verifyGoogleToken]  Failed to extract payload from token');
          return false;
       }
       const email = payload['email'];  // User's email
-      console.log('[verifyGoogleToken] :white_check_mark: Token verified successfully.');
-      console.log('[verifyGoogleToken] :bust_in_silhouette: Extracted user:', { email });
+      console.log('[verifyGoogleToken]  Token verified successfully.');
+      console.log('[verifyGoogleToken]  Extracted user:', { email });
       let user;
       try {
          user = await getUserByEmail(email);
@@ -240,12 +240,12 @@ export async function verifyGoogleToken(idToken: string, res: Response): Promise
          setAuthCookies(res, { id: user.id, email: user.email });
          return true;
       } catch (dbError) {
-         console.error('[verifyGoogleToken] :x: DB error during user lookup:', dbError);
+         console.error('[verifyGoogleToken]  DB error during user lookup:', dbError);
          throw dbError;
       }
    }
    catch (error: any) {
-      console.error('[verifyGoogleToken] :x: Unexpected error:', error.message || error);
+      console.error('[verifyGoogleToken]  Unexpected error:', error.message || error);
       throw error;
    }
 }

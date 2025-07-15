@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from "react-toastify";
-import { verifyGoogleToken } from '../services/usersService';
+import { fetchAuthenticatedUser, verifyGoogleToken } from '../services/usersService';
+import { useAuth } from '../context/AuthContext';
 //A TypeScript block that allows you to declare global variables or objects that are not automatically recognized by TypeScript.
 declare global {
     //Extending the global 'Window' interface in the browser.
@@ -12,6 +13,7 @@ declare global {
     }
 }
 const LoginPage: React.FC = () => {
+    const { setUser } = useAuth();
     const navigate = useNavigate();
     // This is the function that will be automatically called by the Google library
     // after the user successfully logs in with Google and authorizes access to the app.
@@ -19,16 +21,26 @@ const LoginPage: React.FC = () => {
         try {
             // Sending the ID Token to the Backend for verification.
             const data = await verifyGoogleToken(response.credential);
-            console.log(':white_check_mark: Login succeeded');
+            console.log('Login succeeded');
             toast.success('Registration successful! You are being redirected to your events page');
             setTimeout(() => {
                 const s = localStorage.getItem('eventSharedUrl');
                 if (s != null) {
-                  localStorage.removeItem('eventSharedUrl');
-                  navigate(s);
+                    localStorage.removeItem('eventSharedUrl');
+                    navigate(s);
                 } else {
-                    navigate('/events'); //navigate('/my-events');
-                }}, 4000);
+                    // הפעלת פונקציה אסינכרונית מתוך סט-טיימאאוט
+                    (async () => {
+                        try {
+                            const fetchedUser = await fetchAuthenticatedUser();
+                            setUser(fetchedUser);
+                            navigate('/home');
+                        } catch (err) {
+                            console.error('Failed to fetch user:', err);
+                        }
+                    })();
+                }
+            }, 4000);
             //Take the user to their event page
         } catch (error: any) {
             //Check if a user does not exist in the system
@@ -85,7 +97,6 @@ const LoginPage: React.FC = () => {
             justifyContent: 'center',   // Center vertically
             textAlign: 'center'         // Center text within the div
         }}>
-            <h2>Sign in to continue</h2>
             {/* This is the HTML placeholder where Google's JS will draw the button  */}
             <div id="google-signin-button"></div>
         </div >
