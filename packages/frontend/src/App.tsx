@@ -1,5 +1,5 @@
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { enUS, heIL } from '@mui/material/locale';
@@ -17,10 +17,15 @@ import SignupForm from './components/Signup/SignupForm';
 import { CssBaseline } from '@mui/material';
 import { MealTrainForm } from './components/MealTrainForm';
 import 'react-toastify/dist/ReactToastify.css';
-
-
+import { createContext } from 'react';
+// :jigsaw: Context לשיתוף WebSocket
+export const SocketContext = createContext<WebSocket | null>(null);
 function App() { const { i18n } = useTranslation();
   const { t }: { t: (key: string) => string } = useTranslation();
+
+    const socketRef = useRef<WebSocket | null>(null);
+  const [isSocketConnected, setIsSocketConnected] = useState(false);
+
   useEffect(() => {
   document.documentElement.dir = i18n.dir();
 }, [i18n.language]);
@@ -51,9 +56,34 @@ function App() { const { i18n } = useTranslation();
     document.documentElement.dir = dir;
         document.documentElement.lang = i18n.language;
   }, [i18n.language]);
-
+  // יצירת חיבור ל־WebSocket
+  useEffect(() => {
+    socketRef.current = new WebSocket('ws://localhost:8080');
+    socketRef.current.onopen = () => {
+      console.log('✅ התחברנו ל־WebSocket');
+      setIsSocketConnected(true);
+      socketRef.current?.send('שלום מהקליינט 🎉');
+    };
+    socketRef.current.onmessage = (event) => {
+      console.log(':incoming_envelope: הודעה מהשרת:', event.data);
+    };
+    socketRef.current.onclose = () => {
+      console.log('🔒 נותק מהשרת');
+      setIsSocketConnected(false);
+    };
+    socketRef.current.onerror = (error) => {
+      console.error('❗ שגיאת WebSocket:', error);
+      setIsSocketConnected(false);
+    };
+       return () => {
+      socketRef.current?.close();
+      setIsSocketConnected(false);
+    };
+  }, []);
   return (
+      <SocketContext.Provider value={socketRef.current}>
     <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
+      
       <ToastContainer/>
       <Router>
         <header  className="App-header">
@@ -68,7 +98,7 @@ function App() { const { i18n } = useTranslation();
         </header>
 
         <Routes>
-          <Route path="/" element={<MealTrainForm/>  }/>
+          <Route path="/" element={<Login/>  }/>
           <Route path="/events" element={
             <ThemeProvider theme={theme}>
                <CssBaseline />
@@ -87,6 +117,7 @@ function App() { const { i18n } = useTranslation();
         </Routes>
       </Router>
     </div>
+    </SocketContext.Provider>
   );
 }
 

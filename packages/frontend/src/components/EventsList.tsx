@@ -45,6 +45,7 @@ function EventsList() {
   const navigate = useNavigate();
   const loadEvents = async (page: number = currentPage, perPage: number = itemsPerPage) => {
     try {
+      console.log("!!!!!!!!!!!!!111111")
       setLoading(true);
       setError(null);
       const response = await eventService.getEvents(page, perPage);
