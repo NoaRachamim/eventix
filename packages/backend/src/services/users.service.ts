@@ -142,7 +142,7 @@ export async function getAuthenticatedUserInfo(id: string):
       language: language || 'he', // Default to 'en' if not set
       imageUrl: profile_image || '',
       dietaryRestrictions: dietaryRestrictions || [],
-       // אם רוצים אפשר להוסיף default
+      // אם רוצים אפשר להוסיף default
    };
 }
 /**
@@ -289,54 +289,55 @@ export async function updateUser(id: string,
    }
 }
 export function isStrongPassword(password: string): boolean {
-  return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/.test(password);
+   return /^(?=.*[A-Z])(?=.*[\W_]).{8,}$/.test(password);
 }
 export async function sendPasswordChangeEmail(email: string) {
-  const transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: {
-      user: process.env.EMAIL_USER,
-      pass: process.env.EMAIL_PASS,
-    },
-  });
-  const mailOptions = {
-    from: process.env.EMAIL_USER,
-    to: email,
-    subject: 'Password Changed',
-    text: 'Your password was successfully changed.' +
-    'If you did not perform this action, please contact support immediately.'
-  };
-  try {
-    const info = await transporter.sendMail(mailOptions);
-    console.log(`Password change confirmation sent to ${email}`);
-    console.log('Email sent:', info.response);
-  } catch (err) {
-    console.error('Failed to send email:', err);
-  }
+   const transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+         user: process.env.EMAIL_USER,
+         pass: process.env.EMAIL_PASS,
+      },
+   });
+   const mailOptions = {
+      from: process.env.EMAIL_USER,
+      to: email,
+      subject: 'Password Changed',
+      text: 'Your password was successfully changed.' +
+         'If you did not perform this action, please contact support immediately.'
+   };
+   try {
+      const info = await transporter.sendMail(mailOptions);
+      console.log(`Password change confirmation sent to ${email}`);
+      console.log('Email sent:', info.response);
+   } catch (err) {
+      console.error('Failed to send email:', err);
+   }
 }
 export async function updateUserPasswordHashById(userId: string
    , newHash: string) {
-  try {
-    const { data, error } = await supabase
-      .from('users')
-      .update({
-        password_hash: newHash,
-        updated_at: new Date().toISOString() // עדכון תאריך העדכון
-      })
-      .eq('id', userId)
-      .single();
-    if (error) {
-      console.log('Error updating password hash:', error);
-      console.error('Error code:', error.code);
-      return false; // החזר false במקרה של שגיאה
-    }
-    return true; // החזר true אם העדכון הצליח
-  } catch (err) {
-    console.log('Unexpected error during password update:', err);
-    console.error('Error updating password hash:', err);
-    return false; // החזר false במקרה של שגיאה בלתי צפויה
-  }
+   try {
+      const { data, error } = await supabase
+         .from('users')
+         .update({
+            password_hash: newHash,
+            updated_at: new Date().toISOString() // עדכון תאריך העדכון
+         })
+         .eq('id', userId)
+         .single();
+      if (error) {
+         console.log('Error updating password hash:', error);
+         console.error('Error code:', error.code);
+         return false; // החזר false במקרה של שגיאה
+      }
+      return true; // החזר true אם העדכון הצליח
+   } catch (err) {
+      console.log('Unexpected error during password update:', err);
+      console.error('Error updating password hash:', err);
+      return false; // החזר false במקרה של שגיאה בלתי צפויה
+   }
 }
+
 /**
  * Updates the user's profile image (stored as bytea) in the database
  * @param userId - ID of the user
@@ -458,3 +459,38 @@ export const saveImageUrl = async (userId: string, imageUrl: string) => {
    }
    return data;
 }
+export const getUserDietaryRestrictions = async (userId: string) => {
+   console.log("userId:", userId); // האם הוא undefined?
+
+   const { data, error } = await supabase
+      .from("user_dietary_restriction")
+      .select(`
+      dietary_restriction (
+        id,
+        name,
+        description
+      )
+    `)
+      .eq("user_id", userId);
+
+   if (error) {
+      throw new Error("Failed to fetch user's dietary restrictions: " + error.message);
+   }
+
+   // החזרת רק את המגבלות עצמן (מתוך אובייקט עטוף)
+   return data.map((item) => item.dietary_restriction);
+};
+export const removeProfileImage = async (userId: string): Promise<boolean> => {
+   const { error } = await supabase
+      .from("users")
+      .update({ profile_image: null }) // או '' אם את מעדיפה מחרוזת ריקה
+      .eq("id", userId);
+
+   if (error) {
+      console.error(`[removeProfileImage] ❌ Error:`, error.message);
+      throw new Error("Failed to remove profile image");
+   }
+
+   console.log(`[removeProfileImage] ✅ Image removed for user ${userId}`);
+   return true;
+};

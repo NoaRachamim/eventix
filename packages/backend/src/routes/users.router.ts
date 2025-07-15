@@ -5,7 +5,6 @@ import { upload } from '../middlewares/upload.middleware';
 import { clearAuthCookies } from '../services/users.service';
 
 
-
 const router: Router = Router();
 router.put('/update/:id', usersController.updateUser);
 router.get('/auth/user', authMiddleware, usersController.getAuthenticatedUser);
@@ -16,7 +15,7 @@ router.post('/changePassword', authMiddleware, usersController.changePassword);
 router.get('/:email', usersController.getUserByEmail);
 router.post('/:userId/uploadImage', upload.single('image'), usersController.uploadImage);
 
-router.delete('/account/:id', usersController.deleteAccount); 
+// router.delete('/account/:id', usersController.deleteAccount); 
 router.get('/user', authMiddleware, usersController.getAuthenticatedUser);
 
 router.post('/login', usersController.login); // Assuming you have a loginUser method in your controller
@@ -35,5 +34,7 @@ router.post('/unlink-google', authMiddleware, usersController.unlinkGoogle);
 
 router.get('/', usersController.getAllUsers);
 router.get('/:id', usersController.getUserById);
+router.get('/getUserDietaryRestrictions/:id', usersController.getUserDietaryRestrictions);
+router.delete('/:userId/removeImage', usersController.removeImage);
 
 export default router;
