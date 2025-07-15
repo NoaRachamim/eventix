@@ -6,16 +6,18 @@ const tableName = 'dietary_restriction';
  * Fetches all dietary restriction names from the database.
  * Used to provide options for user registration.
  */
-export async function getAllDietaryRestrictions(): Promise<string[]> {
+export async function getAllDietaryRestrictions(): Promise<{ id: string; name: string }[]> {
   const { data, error } = await supabase
     .from(tableName)
-    .select('name');
+    .select('id, name'); 
+
   if (error) {
     throw new Error(error.message);
   }
-  if (!data) return [];
-  return data.map((item: any) => item.name);
+
+  return data || [];
 }
+
 
 /**
  * Links a new user to each selected dietary restriction.
@@ -54,3 +56,4 @@ export async function saveUserDietaryRestrictions(
     }
   }
 }
+

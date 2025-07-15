@@ -5,7 +5,7 @@ import EventPreview from './EventPreview';
 import EventFullView from "./EventFullView";
 import EventExpired from "./EventExpired";
 import EventShareView from "./EventShareView";
-import {EventDetailsView} from '@eventix/shared/src'
+import {EventDetailsView} from '@eventix/shared'
 import MealEventView from './EventFullView'
 
 
@@ -31,7 +31,7 @@ const EventShareRouter: React.FC = () => {
         console.warn("error:", err.message);
         setIsExpired(true);
       });
-  }, [token]);
+  }, [token]) ;
 
   if (isExpired) return <EventExpired />;
   if (!event) return <div>טוען את פרטי האירוע...</div>;
