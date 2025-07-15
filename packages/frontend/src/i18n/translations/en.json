@@ -135,6 +135,8 @@
     "no_event_id": "No event ID provided."
   },
   "EditEvent": {
+    "create event": "Create Event",
+    "create new event": "Create New Event",
     "edit event": "Edit Event",
     "title": "Title",
     "description": "Description",
