@@ -2,7 +2,7 @@
 import { Request, Response } from 'express';
 import { MealTrainService } from '../services/meal_train.service';
 import { MealTrain, MealTrainDate } from '@eventix/shared';
-import { sendMail } from '../services/Email.service';
+import { sendMail } from '../services/email.Service';
 
 const mealTrainService = new MealTrainService();
 
@@ -83,6 +83,18 @@ export const MealTrainController = {
         await sendMail(email, 'עדכון רכבת הארוחות', message); // שימוש בתוכן המייל מהפרונט
       }
       res.json({ success: true, message: 'Updates sent to volunteers.' });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
+
+  // פונקציה להתנדבות לתאריך
+  volunteerForDate: async (req: Request, res: Response) => {
+    const { meal_train_date_id } = req.params; // קבלת מזהה תאריך רכבת הארוחות
+    const { userId, userName } = req.body; // קבלת מזהה המתנדב ושמו מהבקשה
+    try {
+      const updatedMealTrainDate = await mealTrainService.volunteerForDate(meal_train_date_id, userId, userName);
+      res.json({ success: true, data: updatedMealTrainDate });
     } catch (error: any) {
       res.status(500).json({ success: false, error: error.message });
     }

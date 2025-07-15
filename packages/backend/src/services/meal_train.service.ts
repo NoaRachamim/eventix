@@ -86,13 +86,21 @@ export class MealTrainService {
 
     return users.map(user => user.email); // מחזיר את המיילים של המתנדבים
   }
+
+  // פונקציה להתנדבות לתאריך
+  public async volunteerForDate(mealTrainDateId: string, userId: string, userName: string): Promise<MealTrainDate> {
+    const { data, error } = await supabase
+      .from(tableNameMealTrainDates)
+      .update({
+        volunteer_user_id: userId,
+        volunteered: true,
+        volunteer_name: userName
+      })
+      .match({ id: mealTrainDateId })
+      .select()
+      .single();
+
+    if (error) throw new Error(error.message);
+    return data;
+  }
 }
-
-
-
-
-
-
-
-
-

@@ -3,7 +3,7 @@ import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 import jwt from 'jsonwebtoken';
 import { send } from 'process';
-import { sendMail } from './Email.service';
+import { sendMail } from './email.Service';
 
 
 // טבלת האירועים
