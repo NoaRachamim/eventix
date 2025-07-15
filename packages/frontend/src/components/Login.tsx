@@ -51,7 +51,7 @@ function Login() {
   
     <div className={styles.container}>
       <div className={styles.card}>
-        <h1 className={styles.title}>Eventix</h1>
+        {/* <h1 className={styles.title}>Eventix</h1> */}
         <h2 className={styles.subtitle}>Login</h2>
 
         <form onSubmit={handleSubmit} className={styles.form}>

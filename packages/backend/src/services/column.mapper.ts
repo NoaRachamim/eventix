@@ -153,9 +153,25 @@ export const columnMappings = {
       iscategory: 'isCategory',
     } as const,
   },
+  location: {
+    toSnake: {
+      id: 'id',
+      name: 'name',
+      address: 'address',
+      locationType: 'location_type',
+    }as const,
+    toCamel: {
+      id: 'id',
+      name: 'name',
+      address: 'address',
+      location_type: 'locationType',
+    }as const,
+  },
+} 
+  
 
   // ... אפשר להוסיף טבלאות נוספות כאן
-};
+
 
 // פונקציה גנרית להמרת מפתחות
 export function mapKeys<T>(obj: any, map: Record<string, keyof T>): T {

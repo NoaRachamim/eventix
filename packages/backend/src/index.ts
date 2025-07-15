@@ -14,6 +14,7 @@ import menuActionsRoutes from './routes/menuActions.router';
 import user_eventsRoutes from './routes/user_event.router';
 import shareLinkRoutes from './routes/share-link.routes';
 import usersRoutes from './routes/users.router';
+import accountRouter from './routes/accounts.router'
 import { authMiddleware } from './middlewares/authMiddleware';
 
 
@@ -40,6 +41,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
 app.use(cookieParser());
 app.use(authRoutes);
+app.use('/api/accounts', accountRouter);
+
 
 
 app.use('/api/users', usersRoutes);
