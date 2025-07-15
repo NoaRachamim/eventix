@@ -192,7 +192,7 @@ const emails = participants
   .filter((p: any) => notifyUserIds.includes(p.user_id))
   .map((p: any) => p.users?.email)
   .filter((email: string | undefined) => !!email);
-
+ 
   // שלב 4: מחיקת user_events
   const { error: userEventsError } = await supabase
     .from('user_events')
