@@ -7,7 +7,7 @@ import { subDays, addDays } from 'date-fns';
 import { Request, Response, NextFunction } from "express";
 import jwt from 'jsonwebtoken';
 import { send } from 'process';
-import { sendMail } from './Email.service';
+import { sendMail } from './email.Service';
 // טבלת האירועים
 const tableName2='user_events'
 
