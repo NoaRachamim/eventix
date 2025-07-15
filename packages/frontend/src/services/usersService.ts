@@ -97,7 +97,8 @@ export const fetchAuthenticatedUser = async (): Promise<User> => {
   //console.log('Response from /users/auth/user:', response);
 
   if (response.success && response.user) {
-    return response.user;
+    console.log('userid=====',response.user);
+    return response.user;   
   } else {
     throw new Error(response.error || response.message || 'Failed to fetch authenticated user');
   }
@@ -169,4 +170,8 @@ export const sendAccountDeletedEmail = async (
     console.error("Failed to send account deleted email:", error);
     return false;
   }
+};
+
+export const userAccount = async (id: string): Promise<{ accountId: string }> => {
+  return await getRequest<{ accountId: string }>(`/users/accountNum/${id}`);
 };
