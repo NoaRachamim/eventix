@@ -4,7 +4,6 @@ import { UserEventResponse, UserEventsResponse } from '@eventix/shared';
 import { JwtPayload } from '@supabase/supabase-js';
 import { addUserToEvent } from '../services/waiting_list.services'; // הוסף ייבוא זה
 import { sendMail } from '../services/Email.service';
-import { log } from 'util';
 
 
 
