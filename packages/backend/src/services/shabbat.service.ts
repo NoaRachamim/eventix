@@ -129,10 +129,10 @@ export const shabbatService = {
                     for (const plan of plansForThisLocationAndShabbat) {
                         // משתמשים ב-plan.account_id כדי למצוא את השם ב-accountsMap
                         const accountName = accountsMap.get(plan.account_id) || `חשבון ${plan.account_id.substring(0, 4)}`;
-                        if (plan.status === 'confirmed') {
+                        if (plan.status === 'going') {
                             confirmedCount++;
                             confirmedNames.push(accountName);
-                        } else if (plan.status === 'pending') {
+                        } else if (plan.status === 'maybe') {
                             pendingCount++;
                             pendingNames.push(accountName);
                         }
