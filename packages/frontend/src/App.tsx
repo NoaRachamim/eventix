@@ -6,11 +6,9 @@ import { useTranslation } from 'react-i18next';
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import './App.css';
 import AcquisitionChart from './components/AcquisitionChart';
-import AddUserActivity from './components/addUserActivity';
 import EventDetails from './components/EventDetails';
 import EventShareRouter from './components/EventShare/EventShareRouter';
 import EventsList from './components/EventsList';
-import LanguageSwitcher from './components/LanguageSwitcher';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 
@@ -18,7 +16,6 @@ import LoginPage from './components/LoginPage';
 import { ToastContainer } from 'react-toastify';
 import AppHome from './components/HomePage';
 import MenuDisplay from './components/MenuDisplay';
-import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
 import Navbar from './components/Navbar';
 import SignupForm from './components/Signup/SignupForm';
 
@@ -110,7 +107,11 @@ function App() {
             <Route path='/graph' element={<AcquisitionChart />} />
             <Route path="*" element={<div>404 Not Found</div>} />
           </Routes>
-        </Router>
+        
+      </Router>
+    
+ 
+       
         <ToastContainer />
       </div>
         </SocketContext.Provider>

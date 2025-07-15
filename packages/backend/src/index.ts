@@ -5,6 +5,7 @@ import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
 import path from 'path';
+import { setupReminderCronJob } from './cron-jobs/reminder.cron';
 import { authMiddleware } from './middlewares/authMiddleware';
 import authRoutes from './routes/auth.router';
 import dietaryRestrictionRoutes from './routes/dietaryRestriction.routes';
@@ -18,6 +19,7 @@ import userActivityRoutes from './routes/user_activity.router';
 import user_eventsRoutes from './routes/user_event.router';
 import usersRoutes from './routes/users.router';
 import './services/socket.service';
+setupReminderCronJob();
 
 
 
