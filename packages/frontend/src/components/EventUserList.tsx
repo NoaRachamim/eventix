@@ -352,7 +352,7 @@ const UserEventsList: React.FC = () => {
                   key={event.id}
                   event={event}
                   onClick={() => navigate(`/event/${event.id}`)}
-                  isOrganizer={event.userRole === 'admin'}
+                  isOrganizer={event.userRole   === 'admin'}
                   onDelete={handleDeleteEvent}
                 />
               ))}

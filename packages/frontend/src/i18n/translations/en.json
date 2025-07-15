@@ -54,6 +54,7 @@
     "error": "Error",
     "card display": "Card Display",
     "row display": "Row Display",
+    "Rows per page": "Rows per page",
     "Number of events per page": "number of events per page",
     "refresh": "refresh",
     "loading": "Loading",
@@ -178,39 +179,7 @@
     "participants": "Number of participants",
     "copyLink": "Copy link",
     "linkCopied": "Link copied"
-},
- "MealEventView ":{
-  "titleMealInvitation": "Go to the meal join screen",
-  "join_meal": "Join this meal",
-  "decline_meal": "No thanks",
-  "meal_menu": "Meal Menu",
-  "participants_list": "Participants",
-  "dish_name": "Dish Name",
-  "dish_brought_by": "Brought By",
-  "participant_name": "Participant",
-  "participant_diet": "Dietary Restriction",
-  "none": "—",
-  "error_prefix": "error",
-  "Unknown error":"Unknown error"
-
-},
-"Template":{
-   "create_event": "Create Event",
-   "choose_template": "Choose a Template",
-   "hide_a_peek": "Hide a Peek",
-   "template_choosen": "Template Chosen",
-   "peek": "Peek",
-   "to_create_event":"To Create Event",
-   "choose": "-- Choose --", 
-   "party": "Party",
-   "army": "Army",
-    "birthday": "Birthday", 
-    "cancel": "Cancel"
-
-}
-
-
-  };
+  },
   "MealEventView ": {
     "titleMealInvitation": "Go to the meal join screen",
     "join_meal": "Join this meal",
@@ -258,20 +227,6 @@
       "unknownUser": "You are not yet identified",
       "error": "Adding the category failed :",
       "success": "new category added successfully"
-    },
-    "MealEventView ": {
-      "titleMealInvitation": "Go to the meal join screen",
-      "join_meal": "Join this meal",
-      "decline_meal": "No thanks",
-      "meal_menu": "Meal Menu",
-      "participants_list": "Participants",
-      "dish_name": "Dish Name",
-      "dish_brought_by": "Brought By",
-      "participant_name": "Participant",
-      "participant_diet": "Dietary Restriction",
-      "none": "—",
-      "error_prefix": "error",
-      "Unknown error": "Unknown error"
     }
   },
   "Template": {
@@ -297,5 +252,33 @@
     "meal_train_title": "Meal Train",
     "meal_train_second_title": "Care Coordination",
     "meal_train_description": "Support families during challenging times with coordinated meal delivery"
+  },
+  "MyMealTrain": {
+    "my_meal_trains": "My Meal Trains",
+    "create_meal_train": "Create Meal Train",
+    "all": "All",
+    "admin": "Admin",
+    "volunteer": "Volunteer",
+    "meal_trains": "Meal Trains",
+    "no_meal_trains": "No meal trains available",
+    "try_filtering": "Try filtering another way or create a new one"
+  },
+  "MealTrainCard": {
+    "status": {
+      "active": "Active",
+      "upcoming": "Upcoming",
+      "completed": "Completed"
+    },
+    "completed_successfully": "Completed successfully",
+    "registration_progress": "Registration Progress",
+    "meals": "Meals",
+    "you_provide_at": "You provide at",
+    "manage": "Manage",
+    "share": "Share",
+    "my_meal_train": "My Meal Train",
+    "view": "View",
+    "volunteer": "Volunteer",
+    "view_summary": "View Summary",
+    "thanks": "Thanks"
   }
 }

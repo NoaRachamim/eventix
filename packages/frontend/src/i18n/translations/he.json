@@ -52,17 +52,17 @@
         "weak": "חלשה",
         "medium": "בינונית",
         "strong": "חזקה"
-      },
-      "dietary": {
-        "label": "מגבלות תזונתיות:",
-        "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
-      },
-      "google": {
-        "success": "ההרשמה בוצעה בהצלחה!",
-        "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
-        "emailExists": "האימייל כבר רשום. נא להתחבר",
-        "error": "שגיאה בהתחברות עם גוגל"
       }
+    },
+    "dietary": {
+      "label": "מגבלות תזונתיות:",
+      "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
+    },
+    "google": {
+      "success": "ההרשמה בוצעה בהצלחה!",
+      "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
+      "emailExists": "האימייל כבר רשום. נא להתחבר",
+      "error": "שגיאה בהתחברות עם גוגל"
     },
     "imageUploader": {
       "uploadTooltip": "לחץ כדי להעלות תמונה",
@@ -163,7 +163,11 @@
     "duplicate event": "שיכפול אירוע",
     "save": "שמור שינויים",
     "cancel": "ביטול",
-    "image": "תמונה"
+    "image": "תמונה",
+    "thumbnail": "תמונה",
+    "select image": "בחר תמונה",
+    "remove image": "הסר תמונה",
+    "no image": "אין תמונה"
   },
   "MenuDisplay": {
     "loading": "טוען תפריט...",
@@ -251,18 +255,39 @@
     "meal_train_title": "רכבת ארוחות (meal train) ",
     "meal_train_second_title": "תיאום טיפול",
     "meal_train_description": "תמיכה במשפחות בזמנים מאתגרים עם תיאום הספקת ארוחות"
+  },
+  "MyMealTrain": {
+    "my_meal_trains": "רכבות הארוחות שלי",
+    "create_meal_train": "צור רכבת ארוחות",
+    "all": "הכל",
+    "admin": "מנהל",
+    "volunteer": "מתנדב",
+    "meal_trains": "רכבות ארוחות",
+    "no_meal_trains": "אין רכבות ארוחות זמינות",
+    "try_filtering": "נסה לסנן בדרך אחרת או צור אחת חדשה"
+  },
+  "MealTrainCard": {
+    "status": {
+      "active": "פעיל",
+      "upcoming": "עתיד",
+      "completed": "הושלם"
+    },
+    "completed_successfully": "הושלם בהצלחה",
+    "registration_progress": "התקדמות רישום",
+    "meals": "ארוחות",
+    "you_provide_at": "אתם מספקים ב",
+    "manage": "נהל",
+    "share": "שתף",
+    "my_meal_train": "הארוחה שלי",
+    "view": "צפה",
+    "volunteer": "התנדב",
+    "view_summary": "צפה בסיכום",
+    "thanks": "תודות"
   }
-},
-"AppHome":{
-    "shabat_title":"סינכרון שבתות",
-    "shabat_second_title":"תיאום שבועי",
-    "shabat_description":"תאמו עם המשפחה והחברים איפה לבלות בשבת ובחגים",
-    "event_title":"תכנון אירועים ",
-    "event_second_title":"תיאום פוטלק (Potluck)",
-    "event_description":"ארגון אירועי פוטלאק עם תיאום חכם של מזון ומניעת כפילויות",
-    "meal_train_title":"רכבת ארוחות (meal train) ",
-    "meal_train_second_title":"תיאום טיפול",
-    "meal_train_description":"תמיכה במשפחות בזמנים מאתגרים עם תיאום הספקת ארוחות"
-
 }
-    
+
+
+
+
+
+
