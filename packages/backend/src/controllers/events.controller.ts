@@ -1,4 +1,3 @@
-
 import { Request, Response } from 'express';
 import { getEventPreviewHtml } from '../services/events.service';
 import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
