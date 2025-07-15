@@ -8,6 +8,7 @@ import path from 'path'
 import fs from 'fs'
 import multer from 'multer';
 import { UserEventService } from '../services/event_user.service';
+//import { getAllUsers } from '../services/users.service';
 
 
 const userEventService = new UserEventService();
@@ -53,6 +54,21 @@ export const eventsController = {
       res.json({ success: false, error: error.message, data: [] } as EventsResponse);
     }
   },
+  //ברגד שיהיה middleWare מסודר
+  //  getEventById: async (req: Request& { user?: JwtPayload }, res: Response) => {
+
+
+// getAllUser: async (req: Request, res: Response) => {
+//   try {
+//     console.log('Fetching all users');
+//     const users = await getAllUsers();
+//     res.status(200).json({ success: true, data: users });
+//   } catch (error: any) {
+//     res.status(500).json({ success: false, error: error.message, data: [] });
+//   }
+// },
+
+
 
   getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
     
@@ -74,10 +90,10 @@ export const eventsController = {
     }
       //שולחת לפעולה של הדתה לקבל את פרטי האירוע
       const event = await getEventById(req.params.id);
+      console.log(event)
       if (!event) {
         return res.status(404).json({ success: false, error: 'Event not found' });
       }
-
       const response: EventResponse = { success: true, data: event };
       res.json(response);
     } catch (error: any) {
@@ -104,7 +120,15 @@ export const eventsController = {
     if (!title || !datetime) {
       return res.status(400).json({
         success: false,
-        error: 'Missing required fields: title, datetime',
+        error: 'Missing required fields: title, datetime, or createdBy'
+      });
+    }
+
+    // בדיקת ערך לערך מספרי
+    if (typeof expectedCount != 'number') {
+      return res.status(400).json({
+        success: false,
+        error: 'The type of expectedCount and actualCount must be a number'
       });
     }
 

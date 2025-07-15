@@ -7,6 +7,7 @@ const tableName = 'user_events';
 
 const { toCamel, toSnake } = columnMappings.user_events;
 export class UserEventService {
+static getUserEventByUserId: any;
 public async  getAllUser_Events(): Promise<UserEvent[]> {
   const { data, error } = await supabase
     .from(tableName)
