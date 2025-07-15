@@ -1,15 +1,19 @@
+// ייבוא שירותים ומודולים נדרשים
 import authService from '../services/auth.service';
 import { Request, Response } from 'express';
 import { getUserByEmail, getAuthenticatedUserInfo, getUserById } from '../services/users.service';
-import { sendMail } from '../services/email.Service';
+import { sendMail } from '../services/email.service';
+import { generatePasswordResetToken } from '../services/users.service';
 
+// פונקציה פנימית ליצירת עוגיית התחברות מאובטחת
 function setAuthCookies(res: Response, payload: { id: string, email: string }) {
- 
   res.cookie('auth', JSON.stringify(payload), { httpOnly: true });
 }
 
+// אובייקט הבקר הראשי של האותנטיקציה
 export const AuthController = {
-   login: async (req: Request, res: Response) => {
+  // התחברות רגילה
+  login: async (req: Request, res: Response) => {
     try {
       const { email, password } = req.body;
       if (!email || !password) {
@@ -19,11 +23,12 @@ export const AuthController = {
       if (!user || !user.passwordHash) {
         return res.status(401).json({ success: false, error: 'User not found' });
       }
+      // בדיקת סיסמה עם bcrypt
       const isMatch = await require('bcryptjs').compare(password, user.passwordHash);
       if (!isMatch) {
         return res.status(401).json({ success: false, error: 'Invalid password' });
       }
-      // יצירת עוגיות התחברות
+      // יצירת עוגיית התחברות
       setAuthCookies(res, { id: user.id, email: user.email });
       return res.json({ success: true });
     } catch (error: any) {
@@ -31,7 +36,7 @@ export const AuthController = {
     }
   },
 
-  /* ---------- Google OAuth ---------- */
+  // הרשמה/התחברות עם Google OAuth
   googleRegister: async (req: Request, res: Response) => {
     try {
       const { token } = req.body;
@@ -43,20 +48,23 @@ export const AuthController = {
     }
   },
 
-  /* ---------- Forgot Password ---------- */
+  // שליחת קישור לאיפוס סיסמה למייל
   forgotPassword: async (req: Request, res: Response) => {
-    console.log("Forgot password ");
     try {
       const { email } = req.body;
       if (!email) return res.status(400).json({ message: 'Email is required' });
 
       const user = await getUserByEmail(email);
+      // לא לחשוף אם המשתמש קיים או לא
       if (!user) return res.json({ success: true });
 
-      const token = Math.random().toString(36).substring(2, 15);
-      await savePasswordResetToken(user.id, token);
+      // יצירת טוקן JWT עם תוקף קצר
+      const token = generatePasswordResetToken(email);
 
+      // יצירת קישור אמיתי לאיפוס סיסמה (להחליף לכתובת שלך)
       const resetLink = `https://your-domain.com/reset-password?token=${token}`;
+
+      // שליחת המייל בפועל
       await sendMail(
         email,
         "איפוס סיסמה - Eventix",
@@ -69,7 +77,7 @@ export const AuthController = {
     }
   },
 
-  /* ---------- Classic register ---------- */
+  // הרשמה רגילה
   register: async (req: Request, res: Response) => {
     try {
       const { username, email, password, language, dietaryRestrictions } = req.body;
@@ -86,7 +94,7 @@ export const AuthController = {
     }
   },
 
-  /* ---------- Check if user exists by email ---------- */
+  // בדיקת קיום משתמש לפי אימייל
   checkIfUserExists: async (req: Request, res: Response) => {
     try {
       const { email } = req.body;
@@ -98,7 +106,7 @@ export const AuthController = {
     }
   },
 
-  /* ---------- GET /auth/user ---------- */
+  // שליפת משתמש מחובר לפי עוגיה
   getAuthenticatedUser: async (req: Request & { user?: { userId: string, email?: string } }, res: Response) => {
     if (!req.user?.userId) {
       return res.status(401).json({ success: false, message: 'Unauthorized' });
@@ -114,7 +122,3 @@ export const AuthController = {
     }
   }
 };
-
-function savePasswordResetToken(id: string, token: string) {
-  throw new Error('Function not implemented.');
-}

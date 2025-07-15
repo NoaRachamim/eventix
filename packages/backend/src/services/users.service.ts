@@ -3,6 +3,7 @@ import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 
 import { Response } from 'express';
+// import jwt from 'jsonwebtoken'; // Removed duplicate import
 
 
 // Import the Google authentication library
@@ -389,4 +390,10 @@ export const unlinkGoogle = async (userId: string) => {
       throw error;
     }
     return data;
- };
+   }
+ 
+export function generatePasswordResetToken(email: string): string {
+  const JWT_SECRET = process.env.JWT_SECRET!;
+  return jwt.sign({ email }, JWT_SECRET, { expiresIn: '30m' });
+};
+

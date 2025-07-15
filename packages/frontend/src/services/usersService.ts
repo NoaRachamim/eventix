@@ -1,6 +1,7 @@
 import { User } from '@eventix/shared';
 import { getRequest, postRequest,putRequest } from './apiServices';
 
+
 interface UserResponse {
   success: boolean;
   user: User;      

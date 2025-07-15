@@ -1,11 +1,15 @@
 import { Router } from 'express';
 import nodemailer from 'nodemailer';
 import dotenv from 'dotenv';
+import jwt from 'jsonwebtoken';
+import bcrypt from 'bcryptjs';
+import { getUserByEmail, updateUser } from '../services/users.service';
+
 dotenv.config();
 
 const router = Router();
 
-const codes: Record<string, string> = {}; // שמירת קודים זמניים בזיכרון
+ const codes: Record<string, string> = {}; // שמירת קודים זמניים בזיכרון
 
 const transporter = nodemailer.createTransport({
   service: 'gmail',
@@ -39,16 +43,23 @@ router.post('/forgot-password', async (req, res) => {
 
 // שלב 2: בדיקת קוד ואיפוס סיסמה
 router.post('/reset-password', async (req, res) => {
-  const { email, code, newPassword } = req.body;
-  if (!email || !code || !newPassword) return res.status(400).json({ success: false });
+  const { token, newPassword } = req.body;
+  if (!token || !newPassword) return res.status(400).json({ success: false });
 
-  if (codes[email] !== code) return res.status(400).json({ success: false, message: 'קוד שגוי' });
+  try {
+    const JWT_SECRET = process.env.JWT_SECRET!;
+    const payload = jwt.verify(token, JWT_SECRET) as { email: string };
 
-  // כאן תבצעי עדכון סיסמה ב-DB (לפי המערכת שלך)
-  // await updateUserPassword(email, newPassword);
+    const user = await getUserByEmail(payload.email);
+    if (!user) return res.status(404).json({ success: false, message: 'User not found' });
 
-  delete codes[email];
-  res.json({ success: true });
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+    await updateUser(user.id, { passwordHash: hashedPassword });
+
+    res.json({ success: true });
+  } catch (err: any) {
+    res.status(400).json({ success: false, message: 'Invalid or expired token' });
+  }
 });
 
 export default router;
