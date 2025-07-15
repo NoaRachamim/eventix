@@ -10,5 +10,9 @@ const router = Router();
 // router.get('/', shabbatController.getAllShabbat); 
 //עבור בדיקה בפוסטמן ללק קבלת טוקן- להחליף בשורת ההערה
 router.get('/', authMiddleware, shabbatController.getAllShabbat);
+// router.get('/decision', authMiddleware, shabbatController.getShabbatDecision);
+router.get('/decision', shabbatController.getShabbatDecision);
+
+
 export default router;
 

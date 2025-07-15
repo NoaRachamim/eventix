@@ -1,6 +1,6 @@
 import { getUpcomingShabbatsFromCalendar } from './calendar.service';
-import { supabase } from './database.service'; 
-import moment from 'moment-timezone'; 
+import { supabase } from './database.service';
+import moment from 'moment-timezone';
 
 // ממשקים עבור מבנה הנתונים הסופי לפרונטאנד
 interface ShabbatDataForFrontend {
@@ -42,7 +42,7 @@ export const shabbatService = {
 
             if (!userData || !userData.account_id) {
                 console.warn(`User ${userId} not found or has no account_id.`);
-                return []; 
+                return [];
             }
             const accountId = userData.account_id;
 
@@ -126,7 +126,7 @@ export const shabbatService = {
                     if (userPlanForThisShabbatAndLocation && userPlanForThisShabbatAndLocation.status) {
                         myStatusValue = userPlanForThisShabbatAndLocation.status;
                     }
-                    
+
                     // peopleCount: ספירת אנשים רשומים למיקום ולשבת זו
                     const peopleCount = plansForThisLocationAndShabbat.length;
 
@@ -135,7 +135,7 @@ export const shabbatService = {
                         type: userLocation.location_type || 'home',
                         name: userLocation.name,
                         subtitle: userLocation.address,
-                        people: `${peopleCount} people`, 
+                        people: `${peopleCount} people`,
                         myStatus: myStatusValue
                     });
                 }
@@ -156,4 +156,153 @@ export const shabbatService = {
             throw new Error('Failed to fetch upcoming shabbats due to a service error. Please try again later.');
         }
     },
+    //אפרת עזאני
+    /**
+   * מחזירה את המיקומים של המשתמש עבור שבת מסוימת,
+   * כולל סטטוס אישי ומידע על קשרים שהולכים או מתלבטים.
+   *
+   * @param accountId מזהה החשבון של המשתמש
+   * @param date תאריך השבת בפורמט YYYY-MM-DD
+   */
+    getShabbatDecisionData: async (accountId: string, date: string) => {
+        try {
+            //  שלב 1: שליפת כל המיקומים של המשתמש כולל כתובת
+            const { data: locationsData, error: locationsError } = await supabase
+                .from('locations')
+                .select('id, name, location_type, address')
+                .eq('account_id', accountId);
+
+            if (locationsError) {
+                console.error('Error fetching locations:', locationsError.message);
+                throw new Error('Failed to retrieve locations.');
+            }
+
+            const locations = locationsData || [];
+
+            //  שלב 2: שליפת הקשרים של המשתמש
+            const { data: connectionsData, error: connectionsError } = await supabase
+                .from('location_connections')
+                .select('account_b_id')
+                .eq('account_a_id', accountId);
+
+            if (connectionsError) {
+                console.error('Error fetching connections:', connectionsError.message);
+                throw new Error('Failed to retrieve connections.');
+            }
+
+            const connectionAccountIds = (connectionsData || []).map(
+                (conn: { account_b_id: string }) => conn.account_b_id
+            );
+
+            //  שלב 2.5: שליפת השמות של הקשרים
+            let accountNamesMap = new Map<string, string>();
+            if (connectionAccountIds.length > 0) {
+                const { data: accountsData, error: accountsError } = await supabase
+                    .from('accounts')
+                    .select('id, full_name')
+                    .in('id', connectionAccountIds);
+
+                if (accountsError) {
+                    console.error('Error fetching account names:', accountsError.message);
+                    throw new Error('Failed to retrieve account names.');
+                }
+
+                accountNamesMap = new Map<string, string>(
+                    (accountsData || []).map((a: { id: string; full_name: string }) => [
+                        a.id,
+                        a.full_name,
+                    ])
+                );
+            }
+
+            //  שלב 3: שליפת התכניות
+            const { data: plansData, error: plansError } = await supabase
+                .from('plans')
+                .select('account_id, location_id, status')
+                .eq('date', date)
+                .in('account_id', [accountId, ...connectionAccountIds]);
+
+            if (plansError) {
+                console.error('Error fetching plans:', plansError.message);
+                throw new Error('Failed to retrieve plans.');
+            }
+
+            const plans = plansData || [];
+
+            //  שלב 4: בניית התוצאה
+            const result = {
+                date,
+                locations: [] as {
+                    id: string;
+                    name: string;
+                    type: string;
+                    subtitle: string;
+                    status: string | null;
+                    confirmed: string[];
+                    tentative: string[];
+                }[],
+                away: false,
+            };
+
+            //  שלב 5: עבור כל מיקום – חיבור סטטוס אישי ורשימת קשרים
+            for (const location of locations) {
+                const locationId = location.id;
+
+                const myPlan = plans.find(
+                    (p) => p.account_id === accountId && p.location_id === locationId
+                );
+                const status = myPlan?.status || null;
+
+                const confirmed = plans
+                    .filter(
+                        (p) =>
+                            p.location_id === locationId &&
+                            p.account_id !== accountId &&
+                            p.status === 'going'
+                    )
+                    .map(
+                        (p) =>
+                            accountNamesMap.get(p.account_id) ||
+                            `Account ${p.account_id}`
+                    );
+
+                const tentative = plans
+                    .filter(
+                        (p) =>
+                            p.location_id === locationId &&
+                            p.account_id !== accountId &&
+                            p.status === 'tentative'
+                    )
+                    .map(
+                        (p) =>
+                            accountNamesMap.get(p.account_id) ||
+                            `Account ${p.account_id}`
+                    );
+
+                result.locations.push({
+                    id: locationId,
+                    name: location.name,
+                    type: location.location_type || 'home',
+                    subtitle: location.address || '',
+                    status,
+                    confirmed,
+                    tentative,
+                });
+            }
+
+            // "away" שלב 6: בדיקה אם המשתמש סימן שהוא 
+            const isAway = plans.some(
+                (p) => p.account_id === accountId && p.status === 'away'
+            );
+            result.away = isAway;
+
+            //  שלב 7: החזרת התוצאה
+            return result;
+        } catch (error) {
+            console.error('Error in shabbatService.getShabbatDecisionData:', error);
+            throw new Error('Failed to fetch Shabbat decision data.');
+        }
+    }
+
+
 };

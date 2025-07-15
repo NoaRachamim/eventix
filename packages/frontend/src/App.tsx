@@ -1,66 +1,70 @@
-import React, { useEffect, useRef, useState, useMemo, createContext } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useEffect, useRef, useState, createContext } from 'react';
+import './App.css';
+import React, {  useMemo } from 'react';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
-import { CssBaseline } from '@mui/material';
 import { enUS, heIL } from '@mui/material/locale';
 import './App.css';
-
-import EventsList from './components/EventsList';
 import EventDetails from './components/EventDetails';
 import EventShareRouter from './components/EventShare/EventShareRouter';
-import MenuDisplay from './components/MenuDisplay';
+import EventsList from './components/EventsList';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
-import SignupForm from './components/Signup/SignupForm';
+import { MealTrainForm } from './components/MealTrainForm';
+// :jigsaw: Context לשיתוף WebSocket
+import MenuDisplay from './components/MenuDisplay';
+import i18n from './i18n/i18n';
 import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-
-// 🧩 יצירת Context ל־WebSocket
-
+import SignupForm from './components/Signup/SignupForm';
+import { CssBaseline } from '@mui/material';
 import AppHome from './components/HomePage';
 import Navbar from './components/Navbar';
-
-
-
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
-
 function App() {
-  const { t, i18n } = useTranslation();
+  const { t }: { t: (key: string) => string } = useTranslation();
   const socketRef = useRef<WebSocket | null>(null);
   const [isSocketConnected, setIsSocketConnected] = useState(false);
-
-  // יצירת Theme דינמי לפי שפה
+  // שינוי כיוון טקסט לפי שפה
+    const { i18n } = useTranslation();
+  // יוצרים את ה-theme דינמית לפי השפה הנוכחית
   const theme = useMemo(() => {
     const direction = i18n.language === 'he' ? 'rtl' : 'ltr';
     const locale = i18n.language === 'he' ? heIL : enUS;
-    return createTheme({ direction }, locale);
+    return createTheme(
+      {
+        direction,
+        // typography: {
+        //   // אפשר לשים פה הגדרות גופן לפי שפה אם רוצים
+        // },
+      },
+      locale
+    );
   }, [i18n.language]);
-
-  // שינוי כיוון דף לפי שפה
   useEffect(() => {
-    document.documentElement.dir = i18n.language === 'he' ? 'rtl' : 'ltr';
+    const dir = i18n.language === 'he' ? 'rtl' : 'ltr';
+    document.documentElement.dir = dir;
+        document.documentElement.lang = i18n.language;
   }, [i18n.language]);
-
   // יצירת חיבור ל־WebSocket
   useEffect(() => {
     socketRef.current = new WebSocket('ws://localhost:8080');
     socketRef.current.onopen = () => {
-      console.log('✅ התחברנו ל־WebSocket');
+      console.log(':white_check_mark: התחברנו ל־WebSocket');
       setIsSocketConnected(true);
-      socketRef.current?.send('שלום מהקליינט 🎉');
+      socketRef.current?.send('שלום מהקליינט :tada:');
     };
     socketRef.current.onmessage = (event) => {
-      console.log('📩 הודעה מהשרת:', event.data);
+      console.log(':incoming_envelope: הודעה מהשרת:', event.data);
     };
     socketRef.current.onclose = () => {
-      console.log('🔒 נותק מהשרת');
+      console.log(':lock: נותק מהשרת');
       setIsSocketConnected(false);
     };
     socketRef.current.onerror = (error) => {
-      console.error('❗ שגיאת WebSocket:', error);
+      console.error(':exclamation: שגיאת WebSocket:', error);
       setIsSocketConnected(false);
     };
     return () => {
@@ -68,13 +72,11 @@ function App() {
       setIsSocketConnected(false);
     };
   }, []);
-
   return (
     <SocketContext.Provider value={socketRef.current}>
     <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
       <Router>
         <Navbar></Navbar>
-
         <Routes>
           <Route path="/AppHome" element={<AppHome/> }/>
           <Route path="/" element={<Login/> }/>
@@ -82,8 +84,8 @@ function App() {
             <ThemeProvider theme={theme}>
                <CssBaseline />
                 <EventsList />
-              </ThemeProvider>
-            } />
+            </ThemeProvider>
+          } />
             <Route path="/share/:token" element={<EventShareRouter />} />
             <Route path="/event/:id" element={<EventDetails />} />
             <Route path="/register" element={<SignupForm />} />
@@ -99,5 +101,4 @@ function App() {
         </SocketContext.Provider>
   );
 }
-
 export default App;
