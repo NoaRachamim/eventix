@@ -15,6 +15,7 @@ import { fetchAuthenticatedUser } from '../services/usersService';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Swal from 'sweetalert2';
+import FormTailwind from './Form'; // ייבוא הטופס
 
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
@@ -32,6 +33,7 @@ function EventsList() {
   const [totalPages, setTotalPages] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState<number>(5); // ברירת מחדל 5
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const [isFormOpen, setIsFormOpen] = useState(false); // מצב חדש לניהול פתיחת הטופס
 
   const { t }: { t: (key: string) => string } = useTranslation();
   const navigate = useNavigate();
@@ -73,27 +75,31 @@ function EventsList() {
       setLoading(false);
     }
   };
+  
   const checkHealth = async () => {
     try {
       const health = await CheckHealth();
-      setHealthStatus((health as { success: boolean }).success ? 'healthy' : 'unhealthy');
+      if (typeof health === 'object' && health !== null && 'success' in health) {
+        setHealthStatus((health as { success: boolean }).success ? 'healthy' : 'unhealthy');
+      } else {
+        setHealthStatus('unhealthy');
+      }
     } catch (err) {
       setHealthStatus('unhealthy');
     }
   };
+  
   // בטעינה ראשונית
   useEffect(() => {
     loadEvents();
     checkHealth();
   }, []);
+  
   // כל פעם שמשתנה itemsPerPage
   useEffect(() => {
     loadEvents(1); // חזרה לעמוד ראשון
   }, [itemsPerPage]);
-  // const loadEvents = async (page: number = currentPage) => {
-  // useEffect(() => {
-  //   loadEvents();
-  // }, []);
+  
   const handleEventClick = (event: Event) => {
     navigate(`/event/${event.id}`);
   };
@@ -118,6 +124,21 @@ function EventsList() {
     }
   };
 
+  // פתיחת הטופס
+  const openForm = () => {
+    setIsFormOpen(true);
+  };
+
+  // סגירת הטופס
+  const closeForm = () => {
+    setIsFormOpen(false);
+  };
+
+  // טיפול בהצלחת יצירת אירוע
+  const handleFormSuccess = () => {
+    loadEvents(); // טעינה מחדש של האירועים
+  };
+
   //כדי לדעת מי מחובר... דרך ה API
   useEffect(() => {
     const loadUser = async () => {
@@ -130,7 +151,7 @@ function EventsList() {
     };
     loadUser();
   }, []);
-
+  
   const clearSelection = () => {
     setSelectedEvent(null);
   };
@@ -234,6 +255,7 @@ function EventsList() {
             ))}
           </select>
         </div>
+        
         {/* כפתור הוספת אירוע */}
         <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
           <button
@@ -247,12 +269,26 @@ function EventsList() {
               border: 'none',
               borderRadius: '4px',
               cursor: 'pointer',
+              transition: 'background-color 0.3s, transform 0.2s',
             }}
-            onClick={() => alert("כאן תוסיפי לוגיקה לפתיחת טופס הוספת אירוע")}
+            onClick={openForm} // פתיחת הטופס במקום alert
+            onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#218838'}
+            onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#28a745'}
+            onMouseDown={(e) => e.currentTarget.style.transform = 'scale(0.98)'}
+            onMouseUp={(e) => e.currentTarget.style.transform = 'scale(1)'}
           >
             {t('EventList.add new event')}
           </button>
         </div>
+        
+        {/* טופס יצירת אירוע */}
+        {isFormOpen && (
+          <FormTailwind 
+            onClose={closeForm} 
+            onSuccess={handleFormSuccess} 
+          />
+        )}
+        
         {/*הצגת שורות וכרטיסים*/}
         <div style={{ marginBottom: '20px' }}>
           {/*הצגת  וכרטיסים*/}
@@ -299,7 +335,7 @@ function EventsList() {
                     onClick={handleEventClick}
                     onDelete={handleDelete}
                     isOrganizer={currentUserId === event.createdBy}
-                    // isOrganizer={true}
+                  // isOrganizer={true}
                   />
                 ))}
               </div>
@@ -382,7 +418,7 @@ function EventsList() {
                     onClick={handleEventClick}
                     onDelete={handleDelete}
                     isOrganizer={currentUserId === event.createdBy}
-                    // isOrganizer={true}
+                  // isOrganizer={true}
                   />
                 ))}
               </div>
@@ -512,6 +548,7 @@ function EventsList() {
             <Profile embedded={true} onImageChange={setProfileImage} />
           </div>
         )}
+        
         {/*כל מה שקשור לPaging*/}
         {totalPages > 1 && (
           <div style={{ textAlign: 'center', marginTop: '40px' }}>

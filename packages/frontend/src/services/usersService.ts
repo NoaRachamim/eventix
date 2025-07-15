@@ -1,7 +1,6 @@
 import { User } from '@eventix/shared';
 import { getRequest, postRequest,putRequest } from './apiServices';
 
-
 interface UserResponse {
   success: boolean;
   user: User;      
@@ -22,6 +21,28 @@ export interface UserProfile {
   dietaryRestrictions: string[];
   // שדות נוספים לפי השרת
 }
+interface DietaryRestriction {
+  id: string;
+  name: string;
+  // Add other fields as needed
+}
+
+interface DietaryRestrictionsResponse {
+  success: boolean;
+  data: DietaryRestriction[];
+  error?: string;
+  message?: string;
+}
+interface ChangePasswordResponse {
+    success: boolean;
+    error?: string;
+    message?: string;
+}
+
+export const changePassword = async (userId: string, oldPassword: string, newPassword: string): Promise<ChangePasswordResponse> => {
+    return await postRequest<ChangePasswordResponse>('users/changePassword', { userId, oldPassword, newPassword });
+};
+
 export const loginUser = async (email: string, password: string): Promise<boolean> => {
   try {
     const response = await postRequest<UserResponse>('users/login', { email, password });
@@ -40,11 +61,12 @@ export const loginUser = async (email: string, password: string): Promise<boolea
     throw new Error('Something went wrong');
   }
 };
-export const updateUser = async (id:string, name: string, email: string, language: string, dietary_restrictions_ids: string[]): Promise<boolean> => {
+export const updateUser = async (id:string, name: string, email: string, 
+  language: string, dietary_restrictions_ids: string[]): Promise<boolean> => {
 
   try {
      const response = await putRequest<UserResponse>(`/users/update/${id}`, { name, email, language, dietary_restrictions_ids });
-    console.log("Update response:", response);
+    
     if (response.success) {
       return true;
     } else {
@@ -77,7 +99,7 @@ export const updateUser = async (id:string, name: string, email: string, languag
 // };
 
 export const fetchAuthenticatedUser = async (): Promise<User> => {
-  debugger;
+  debugger
   const response = await getRequest<UserResponse>('users/auth/user');
   //console.log('Response from /users/auth/user:', response);
 

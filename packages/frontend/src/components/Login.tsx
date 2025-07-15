@@ -149,6 +149,8 @@ import LoginPage from "./LoginPage";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { loginUser } from "../services/usersService";
 import PasswordReset from "./PasswordReset";
+import { useTranslation } from "react-i18next";
+
 const UserIcon = FaEnvelope as React.FC;
 const UserIcon2 = FaLock as React.FC;
 const EyeIcon = FaEye as React.FC;
@@ -157,7 +159,44 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [emailError, setEmailError] = useState("");
+//   const navigate = useNavigate();
+//  const handleSubmit = async (e: React.FormEvent) => {
+//   e.preventDefault();
+//   try {
+//     debugger;
+//     const response = await fetch("http://localhost:3000/api/users/login", {
+//       method: "POST",
+//       headers: {
+//         "Content-Type": "application/json"
+//       },
+//       credentials: "include",
+//       body: JSON.stringify({ email, password })
+//     });
+//     const data = await response.json();
+//     if (response.ok && data.success) {
+//       toast.success("Login successful!");
+//       setTimeout(() => {
+//     //     const s=localStorage.getItem('eventShsredUrl')
+//     // if(s!=null){
+//     //   localStorage.removeItem('eventShsredUrl')
+//     //  navigate(s)
+//     // }
+//     // else{
+//     //   navigate('/events')
+//     // }
+//         navigate("/ChangePassword");
+//       }, 1000);
+//     } else {
+//       toast.error(data.error || "Login failed");
+//     }
+//   } catch (error) {
+//     console.error("Login error:", error);
+//     toast.error("Something went wrong");
+//   }
+// };
   const [showPassword, setShowPassword] = useState(false);
+  const { t }: { t: (key: string) => string } = useTranslation();
+
   const navigate = useNavigate();
   const [showReset, setShowReset] = useState(false);
    const resetFields = () => {
@@ -182,7 +221,8 @@ function Login() {
           }}, 1000);
       }
     } catch (error: any) {
-      console.log(error)
+      console.log(error.message);
+      
       toast.error(error.message || "Something went wrong");
     }
   };
@@ -193,13 +233,18 @@ function Login() {
   };
   return (
    
+    
+        // <h1 className={styles.title}>Eventix</h1>
+        // <h2 className={styles.subtitle}>Login</h2>
+  
     <div className={styles.container}>
       <div className={styles.card}>
-        <h1 className={styles.title}>Eventix</h1>
-        <h2 className={styles.subtitle}>Login</h2>
+        <h1 className={styles.title}>{t('title')}</h1>
+        <h2 className={styles.subtitle}>{t('Login.login')}</h2>
+
         <form onSubmit={handleSubmit} className={styles.form}>
           <div>
-            <label htmlFor="email" className={styles.label}>Email</label>
+            <label htmlFor="email" className={styles.label}>{t('Login.email')}</label>
             <div className={styles.inputWrapper}>
               <span className={styles.icon}>
                 <UserIcon />
@@ -213,10 +258,10 @@ function Login() {
                 className={styles.input}
               />
             </div>
-            {emailError && <p className={styles.errorText}>{emailError}</p>}
+            {emailError && <p className={styles.errorText}>{t('Login.email_error')}</p>}
           </div>
           <div>
-            <label htmlFor="password" className={styles.label}>Password</label>
+            <label htmlFor="password" className={styles.label}>{t('Login.password')}</label>
             <div className={styles.inputWrapper} style={{ position: "relative" }}>
               <span className={styles.icon}>
                 <UserIcon2 />
@@ -249,37 +294,36 @@ function Login() {
             disabled={!email || !password || !!emailError}
             className={`${styles.submitButton} ${(!email || !password || !!emailError) ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
-            Login
+            {t('Login.login')}
           </button>
-            <LoginPage />
+          <LoginPage />
         </form>
         <p className={styles.linkText}>
-          Forget the password?{" "}
+          {t('Login.forgot_password')}{" "}
           <button
             type="button"
-    className={styles.linkButton}
-    onClick={() => setShowReset(true)}
-  >
-    לחץ כאן
-  </button>
-</p>
-{showReset && (
-  <PasswordReset
-    onClose={() => {
-      setShowReset(false);
-      resetFields(); // איפוס השדות כאן!
-    }}
-  />
-)}
-        
+            className={styles.linkButton}
+            onClick={() => setShowReset(true)}
+          >
+            לחץ כאן
+          </button>
+        </p>
+        {showReset && (
+          <PasswordReset
+            onClose={() => {
+              setShowReset(false);
+              resetFields(); // איפוס השדות כאן!
+            }}
+          />
+        )}
         <p className={styles.linkText}>
-          Don't have an account?{" "}
+          {t('Login.create_account')}{" "}
           <button
             type="button"
             className={styles.linkButton}
             onClick={() => navigate("/register")}
           >
-            Register here
+            {t('Login.create')}
           </button>
         </p>
         <ToastContainer position="top-center" autoClose={3000} />
@@ -287,4 +331,5 @@ function Login() {
     </div>
   );
 }
+
 export default Login;

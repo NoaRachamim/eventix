@@ -2,7 +2,7 @@
 import authService from '../services/auth.service';
 import { Request, Response } from 'express';
 import { getUserByEmail, getAuthenticatedUserInfo, getUserById } from '../services/users.service';
-import { sendMail } from '../services/email.service';
+import { sendMail } from '../services/email.Service';
 import { generatePasswordResetToken } from '../services/users.service';
 
 // פונקציה פנימית ליצירת עוגיית התחברות מאובטחת
@@ -39,17 +39,54 @@ export const AuthController = {
   // הרשמה/התחברות עם Google OAuth
   googleRegister: async (req: Request, res: Response) => {
     try {
-      const { token } = req.body;
+      console.log('🔵 googleRegister called with body:', req.body);
+      const { token , profile_image} = req.body;
       if (!token) return res.status(400).json({ message: 'Missing Google token' });
-      const result = await authService.registerGoogleUser(token, res);
+
+      const result = await authService.registerGoogleUser(token, res, profile_image);
       return res.status(200).json(result);
     } catch (error: any) {
       res.status(500).json({ message: error.message || 'Something went wrong' });
     }
   },
 
-  // שליחת קישור לאיפוס סיסמה למייל
-  forgotPassword: async (req: Request, res: Response) => {
+  /* ---------- Classic register ---------- */
+  /**
+   * Handles user registration (classic signup)
+   * Receives username, email, password, language, and dietary restrictions from the request body.
+   * Validates required fields, calls the authService to register the user, and returns the result.
+   * On error, returns a 500 status with the error message.
+   */
+  register: async (req: Request, res: Response) => {
+    try {
+      const {
+        username,
+        email,
+        password,
+        language,
+        dietaryRestrictions, // ✅ NEW: Optional array of selected dietary restriction names
+        profileImage,        // ✅ NEW: תמונת פרופיל base64 מהטופס
+      } = req.body;
+
+      // Ensure required fields are present
+      if (!username || !email || !password) {
+        return res.status(400).json({ message: 'Missing required fields' });
+      }
+
+      const result = await authService.registerUser(
+        { username, email, password, language, dietaryRestrictions, profileImage }, // ✅ כולל תמונה
+        res
+      );
+
+      return res.status(201).json(result);
+    } catch (error: any) {
+      console.error('Registration error:', error);
+      res.status(500).json({ message: error.message || 'Something went wrong' });
+    }
+  },
+
+  /* ---------- Check if user exists by email ---------- */
+ forgotPassword: async (req: Request, res: Response) => {
     try {
       const { email } = req.body;
       if (!email) return res.status(400).json({ message: 'Email is required' });
@@ -78,21 +115,21 @@ export const AuthController = {
   },
 
   // הרשמה רגילה
-  register: async (req: Request, res: Response) => {
-    try {
-      const { username, email, password, language, dietaryRestrictions } = req.body;
-      if (!username || !email || !password) {
-        return res.status(400).json({ message: 'Missing required fields' });
-      }
-      const result = await authService.registerUser(
-        { username, email, password, language, dietaryRestrictions },
-        res
-      );
-      return res.status(201).json(result);
-    } catch (error: any) {
-      res.status(500).json({ message: error.message || 'Something went wrong' });
-    }
-  },
+  // register: async (req: Request, res: Response) => {
+  //   try {
+  //     const { username, email, password, language, dietaryRestrictions } = req.body;
+  //     if (!username || !email || !password) {
+  //       return res.status(400).json({ message: 'Missing required fields' });
+  //     }
+  //     const result = await authService.registerUser(
+  //       { username, email, password, language, dietaryRestrictions },
+  //       res
+  //     );
+  //     return res.status(201).json(result);
+  //   } catch (error: any) {
+  //     res.status(500).json({ message: error.message || 'Something went wrong' });
+  //   }
+  // },
 
   // בדיקת קיום משתמש לפי אימייל
   checkIfUserExists: async (req: Request, res: Response) => {
@@ -122,3 +159,4 @@ export const AuthController = {
     }
   }
 };
+

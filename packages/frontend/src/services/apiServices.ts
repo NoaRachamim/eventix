@@ -1,10 +1,9 @@
 import { EventsResponse } from '@eventix/shared';
 import axios from 'axios';
 import Cookies from 'js-cookie';
-
 const BASE_URL = 'http://localhost:3001/api/';
-
-export const apiService = axios.create({
+// Create a pre-configured Axios instance for API communication
+export const apiService  = axios.create({
   baseURL: BASE_URL,
   withCredentials: true,
   headers: {
@@ -39,10 +38,6 @@ apiService.interceptors.response.use(
     return Promise.reject(error);
   }
 );
-
-
-
-
 // Basic GET request wrapper
 export const getRequest = async <T>(endpoint: string): Promise<T> => {
   const response = await apiService.get<T>(endpoint);
@@ -50,6 +45,7 @@ export const getRequest = async <T>(endpoint: string): Promise<T> => {
 };
 // Basic POST request wrapper
 export const postRequest = async <T>(endpoint: string, data: any): Promise<T> => {
+  console.log("POST request to:", endpoint, "with data:", data);
   const response = await apiService.post<T>(endpoint, data);
   return response.data;
 };
@@ -65,14 +61,23 @@ export const deleteRequest = async <T>(endpoint: string): Promise<T> => {
   return response.data;
 };
 // API health check endpoint
-export  const CheckHealth = async () => {
+export const CheckHealth = async () => {
   const response = await apiService.get('/health');
   return response.data;
 };
 // :white_check_mark: NEW: Fetch all dietary restriction names from the server
-export const fetchDietaryRestrictions = async (): Promise<string[]> => {
+
+// ✅ NEW: Fetch all dietary restriction names from the server
+export type DietaryOption = {
+  id: string;
+  name: string;
+};
+
+export const fetchDietaryRestrictions = async (): Promise<DietaryOption[]> => {
+// :white_check_mark: NEW: Fetch all dietary restriction names from the server
+// export const fetchDietaryRestrictions = async (): Promise<string[]> => {
   try {
-    const response = await apiService.get<string[]>('/dietary-restrictions');
+    const response = await apiService.get<DietaryOption[]>('/dietary-restrictions');
     return response.data;
   } catch (error) {
     console.error('Failed to fetch dietary restrictions:', error);
@@ -80,3 +85,6 @@ export const fetchDietaryRestrictions = async (): Promise<string[]> => {
   }
 };
 // ===============================================
+
+
+
