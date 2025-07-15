@@ -169,7 +169,7 @@ const EventDetails = () => {
     <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
       <div>
         <button
-          onClick={() => navigate('/')}
+          onClick={() => navigate('/events')}
           style={{
             marginBottom: '20px',
             padding: '8px 16px',
