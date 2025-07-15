@@ -17,7 +17,7 @@ import {
   insertVerificationToken,
   isValidVerificationToken,
 } from "../services/users.service";
-
+import { getAccount,getUserDietaryRestrictions,  removeProfileImage } from '../services/users.service';
 
 function generateToken() {
   return crypto.randomBytes(4).toString("hex").toUpperCase();
@@ -50,6 +50,7 @@ export const usersController = {
       return res.status(500).json({ success: false, message: 'Internal server error' });
     }
   },
+
   // Verify Google ID token (POST /users/verifyGoogleToken)
   // Input: ID token sent from the Frontend
   // Output: Sets accessToken and refreshToken as cookies 
@@ -60,9 +61,9 @@ export const usersController = {
       return res.status(400).json({ success: false, message: 'ID token missing in request body.' });
     }
     try {
-      console.log('[POST /users/verifyGoogleToken] :arrows_counterclockwise: Verifying Google token...');
+      console.log('[POST /users/verifyGoogleToken] 🔄 Verifying Google token...');
       await verifyGoogleToken(token, res);
-      console.log('[POST /users/verifyGoogleToken] :white_check_mark: Google token verified, cookies set');
+      console.log('[POST /users/verifyGoogleToken] ✅ Google token verified, cookies set');
       return res.status(200).json({ success: true });
     }
     catch (error: any) {
@@ -76,11 +77,6 @@ export const usersController = {
       return res.status(500).json({ success: false, error: 'Failed to verify Google token' });
     }
   },
-
-
-
-
-
 
   // Retrieve user by email (GET /users/:email)
   getUserByEmail: async (req: Request, res: Response) => {
@@ -99,6 +95,7 @@ export const usersController = {
       res.status(500).json({ success: false, error: 'Internal server error' });
     }
   },
+
   login: async (req: Request, res: Response) => {
     console.log('Login request:', req.body);
     const { email, password } = req.body;
@@ -119,6 +116,7 @@ export const usersController = {
       res.status(500).json({ success: false, error: 'Server error' });
     }
   },
+
   updateUser: async (req: Request, res: Response) => {
     log("Updating user with ID:", req.params.id);
     console.log("Request body:", req.body);
@@ -284,19 +282,7 @@ export const usersController = {
       res.json({ success: false, error: error.message, data: [] } as UsersResponse);
     }
   },
-
-  getUserById: async (req: Request, res: Response) => {
-    try {
-      const user = await getUserById(req.params.id);
-      if (!user) {
-        return res.status(404).json({ success: false, error: 'User not found' });
-      }
-      const response: UserResponse = { success: true, data: user };
-      res.json(response);
-    } catch (error: any) {
-      res.status(500).json({ success: false, error: error.message });
-    }
-  },
+  
 
   uploadImage: async (req: Request, res: Response) => {
     try {
@@ -354,12 +340,9 @@ export const usersController = {
       res.status(500).json({ message: 'Something went wrong' });
     }
   },
-  changePassword: async (req: Request & {
-    user?: {
-      userId: string; name?: string;
-      email?: string; role?: UserRole
-    }
-  }, res: Response) => {
+  
+  
+  changePassword: async (req: Request & { user?: { userId: string; name?: string; email?: string; role?: UserRole } }, res: Response) => {
     const { oldPassword, newPassword } = req.body;
     const userId = req.user?.userId;
     console.log('Change password request:', req.body);
@@ -462,7 +445,88 @@ export const usersController = {
     console.error(error);
     res.status(500).json({ error: 'Database query failed' });
   }
-}
+},
+
+
+  getUserById: async (req: Request, res: Response) => {
+    try {
+      const user = await getUserById(req.params.id);
+      if (!user) {
+        return res.status(404).json({ success: false, error: 'User not found' });
+      }
+      const response: UserResponse = { success: true, data: user };
+      res.json(response);
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
+
+  // uploadImage: async (req: Request, res: Response) => {
+  //   try {
+  //     const file = req.file;
+  //     const userId = req.params.userId;
+
+  //     console.log('uploadImage called with userId:', userId);
+  //     console.log('File received:', file);
+
+  //     if (!file) {
+  //       console.log('No file uploaded');
+  //        res.status(400).json({ success: false, message: 'No file uploaded' });
+  //     }
+
+  //     const imageUrl = `/uploads/${file.filename}`;
+  //     console.log('Saving imageUrl:', imageUrl);
+
+  //           res.json({ success: true });
+  //       } catch (error) {
+  //           console.error('Error during password change:', error);
+  //         res.status(500).json({ success: false, error: 'Server error' });
+  //       }
+  //   },
+  
+
+
+  
+
+
+  getUserDietaryRestrictions: async (req: Request, res: Response) => {
+    console.log(req.params);
+    const userId = req.params.id;
+    console.log("userId:", userId); // האם הוא undefined?
+
+    const dietary_restriction = await getUserDietaryRestrictions(userId);
+    console.log("diatary_restriction:", dietary_restriction);
+
+    if (!dietary_restriction) {
+      return res.status(404).json({ success: false, error: 'User dietary restrictions not found' });
+    }
+    const response = { success: true, data: dietary_restriction };
+    res.json(response);
+
+  },
+
+  removeImage: async (req: Request, res: Response) => {
+    try {
+      const userId = req.params.userId;
+      console.log(`[removeImage] Removing image for user: ${userId}`);
+
+      await removeProfileImage(userId);
+      return res.status(200).json({ success: true, message: 'Image removed successfully' });
+    } catch (err: any) {
+      console.error('[removeImage] ❌ Error:', err.message || err);
+      return res.status(500).json({ success: false, message: 'Failed to remove image' });
+    }
+  },
+  getUserAccountNumber:async(req: Request, res: Response)=>{
+    try {
+      const userId = req.params.id;
+      const accountIds = await getAccount(userId);
+      res.status(200).json({ accountIds });
+    } 
+    catch (error) {
+      res.status(500).json({ error: (error as Error).message });
+    }
+  },
 
 };
 

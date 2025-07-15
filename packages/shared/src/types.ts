@@ -15,7 +15,29 @@ export interface User {
     imageUrl?: string;
     profile_image?: string;
 }
+
 export type UserRole = 'administrator' | 'user';
+export interface NotificationPreferences {
+  id: number;
+  created_at: Date;
+  updated_at: Date;
+  user_id: string; // UUID
+
+  notify_event_created: boolean;
+  notify_event_updated: boolean;
+  notify_reminder: boolean;
+  notify_menu_changed: boolean;
+}
+export interface NotificationPreferencesResponse extends BaseResponse {
+  data: NotificationPreferences;
+}
+
+export interface UpdateNotificationPreferencesDto {
+  notify_event_created?: boolean;
+  notify_event_updated?: boolean;
+  notify_reminder?: boolean;
+  notify_menu_changed?: boolean;
+}
 export interface DietaryRestriction {
   id: string;
   name: string;
@@ -45,7 +67,9 @@ export interface UserEvent {
     role: UserEventRole;
     joinedAt: Date;
 }
+
 export type UserEventRole = 'admin' | 'participant';
+
 // Menu and Dish Types
 export interface MenuAction {
     id?: string;
@@ -83,6 +107,7 @@ export interface JwtPayload {
     userId: string;
     email?: string;
 }
+
 // Share Link Types
 export interface ShareLink {
   id: string;
@@ -183,9 +208,12 @@ export interface AssignedMenuResponse {
     assignedMenuItems: AssignedMenuItem[];
     error?: string;
 }
+
 export interface MenuActionsResponse extends BaseResponse {
   data: MenuAction[];
 }
+
+
 export interface EventsResponse extends BaseResponse {
     success: boolean;
     data: Event[];
@@ -227,4 +255,18 @@ export interface AttendeesResponse {
     data: Attendee[];
     error?: string;
 }
+export interface MealTrains {
+  id:string,
+  name:string,
+  address:string
+  startDate:Date
+  endDate:Date
+  peopleCount:number,
+  dietaryInfo:string
+  deliveryTime:string
+  adminUserId:string
+  shareToken:string
+  createdAt:Date
+}
+
 //# sourceMappingURL=types.d.ts.map

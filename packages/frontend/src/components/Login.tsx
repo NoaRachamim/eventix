@@ -67,11 +67,7 @@ function Login() {
         try {
           const user = await fetchAuthenticatedUser();
           const userId = user.id;
-          console.log("User ID:", userId);
           const response = await existUserInEmailVerify(userId);
-          console.log("Response from existUserInEmailVerify:", response);
-          console.log("Response from existUserInEmailVerify:", response);
-
           if (response) {
             navigate("/verify");
           } else {

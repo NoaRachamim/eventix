@@ -1,8 +1,8 @@
 {
   "menu": "הצג תפריט",
   "participants": "משתתפים עם הגבלות תזונה",
-  "title": "איבנטיקס",
   "not_found": "404 - הדף לא נמצא",
+   "chart_title": "משתמשים פעילים לפי אפליקציה בחלוקה לחודשים",
   "Events": {
     "title": "כל האירועים"
   },
@@ -14,7 +14,9 @@
     "create_account": "אין לך חשבון?",
     "email_error": "אנא הכנס כתובת מייל תקינה",
     "change_here": "שנה כאן",
-    "create": "הרשמה כאן"
+    "create": "הרשמה כאן",
+    "login_successful": "התחברות בוצעה בהצלחה!",
+    "login failed. Please try again.": "התחברות נכשלה. אנא נסה שוב."
   },
   "ChangePassword": {
     "title": "שינוי סיסמה",
@@ -27,16 +29,16 @@
   "error": {
     "all_fields_required": "כל השדות נדרשים.",
     "passwords_do_not_match": "הסיסמאות החדשות אינן תואמות.",
-    "password_too_short": "הסיסמה החדשה חייבת להיות באורך של לפחות 6 תווים.",
+    "password_too_short": "הסיסמה החדשה חייבת להיות באורך של לפחות 8 תווים.",
     "password_change_failed": "שינוי הסיסמה נכשל.",
     "something_went_wrong": "משהו השתבש",
-    "current_password_incorrect": "הסיסמה הנוכחית שגויה."
+    "current_password_incorrect": "הסיסמה הנוכחית שגויה.",
+    "password_strength_weak": "הסיסמה חלשה מדי."
   },
   "success": {
     "password_changed": "הסיסמה שונתה בהצלחה!"
   },
   "signupForm": {
-    "title": "טופס הרשמה",
     "username": "שם",
     "email": "אימייל",
     "password": "סיסמה",
@@ -53,8 +55,13 @@
       "strong": "חזקה"
     },
     "dietary": {
+      "selectPlaceholder": "בחר מגבלות תזונתיות",
       "label": "מגבלות תזונתיות:",
-      "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
+      "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר.",
+      "vegetarian": "צמחוני",
+      "kosher": "כשר",
+      "allergy": "אלרגיה",
+      "supervision": "השגחה"
     },
     "google": {
       "success": "ההרשמה בוצעה בהצלחה!",
@@ -67,40 +74,33 @@
       "altText": "תמונת פרופיל",
       "deleteButton": "מחק תמונה"
     },
-    
-      "errors": {
-        "usernameRequired": "נא להזין שם",
-        "emailRequired": "נא להזין אימייל",
-        "invalidEmail": "אימייל לא תקין",
-        "passwordRequired": "נא להזין סיסמה",
-        "passwordMin": "הסיסמה צריכה לכלול לפחות 8 תווים",
-        "passwordUppercase": "הסיסמה חייבת לכלול לפחות אות גדולה אחת",
-        "passwordSpecial": "הסיסמה חייבת לכלול לפחות תו מיוחד אחד",
-        "confirmPasswordRequired": "נא לאשר את הסיסמה",
-        "passwordsMismatch": "הסיסמאות לא תואמות",
-        "languageRequired": "יש לבחור שפה"
-      }
-    
+    "errors": {
+      "usernameRequired": "נא להזין שם",
+      "emailRequired": "נא להזין אימייל",
+      "invalidEmail": "אימייל לא תקין",
+      "passwordRequired": "נא להזין סיסמה",
+      "passwordMin": "הסיסמה צריכה לכלול לפחות 8 תווים",
+      "passwordUppercase": "הסיסמה חייבת לכלול לפחות אות גדולה אחת",
+      "passwordSpecial": "הסיסמה חייבת לכלול לפחות תו מיוחד אחד",
+      "confirmPasswordRequired": "נא לאשר את הסיסמה",
+      "passwordsMismatch": "הסיסמאות לא תואמות",
+      "languageRequired": "יש לבחור שפה"
+    }
   },
+
   "EventCard": {
     "id": "מזהה",
     "role": "תפקיד",
     "expected guests": "אורחים צפויים",
     "where": "איפה",
     "when": "מתי",
-    "delete": "מחק אירוע"
+    "delete": "מחק אירוע",
+    "limited": "מוגבל"
   },
   "EventDetails": {
     "loading details": "טוען נתונים",
     "event details": "פרטי אירוע",
-    "back to events": "חזרה לאירועים",
-    "edit event": "ערוך אירוע",
-    "menu": "הצג תפריט",
-    "update success": "האירוע עודכן בהצלחה",
-    "update error": "שגיאה בעדכון האירוע",
-    "no changes made": "לא נעשו שינויים באירוע",
-    "duplicate success": "האירוע הועתק בהצלחה!",
-    "duplicate error": "שגיאה בהעתקת האירוע"
+    "back to events": "חזרה לאירועים"
   },
   "EventList": {
     "event details": "פרטי אירוע",
@@ -118,7 +118,7 @@
     "error": "שגיאה",
     "card display": "תצוגת כרטיסים",
     "row display": "תצוגת שורות",
-    "Number of events per page": "מספר אירועים לעמוד",
+    "Rows per page": "כמות אירועים לעמוד",
     "refresh": "רענן",
     "loading": "טוען",
     "backend status": "מצב אחורי",
@@ -204,5 +204,100 @@
     "none": "—",
     "error_prefix": "שגיאה",
     "Unknown error": "נתקל בשגיאה"
+  },
+  "Profile": {
+  "Not entered yet": "לא הוזן עדיין",
+  "Error loading profile": "שגיאה בטעינת הפרופיל",
+  "User ID not found": "מזהה משתמש לא נמצא. נא לנסות להתחבר שוב.",
+  "title": "פרופיל אישי",
+  "full_name": "שם מלא",
+  "email": "אימייל",
+  "preferred_language": "שפה מועדפת",
+  "language_options": {
+    "he": "עברית",
+    "en": "אנגלית"
+  },
+  "not_provided": "לא הוזן עדיין",
+  "email_error": "אימייל לא תקין",
+  "name_error": "השם חייב להכיל רק אותיות בעברית או אנגלית",
+  "save_success": "כל השינויים נשמרו בהצלחה!",
+  "save_error": "אירעה שגיאה. נסה שנית.",
+  "image_uploaded": "✅ התמונה נשמרה בהצלחה!",
+  "image_uploaded_hint": "לצפייה בתמונה המעודכנת, לחץ על כפתור הרענון.",
+  "delete_image": "מחק תמונה",
+  "delete_image_confirm": {
+    "title": "האם אתה בטוח שברצונך להסיר את התמונה?",
+    "text": "התמונה תוסר מהחשבון שלך.",
+    "confirm": "כן, מחק",
+    "cancel": "ביטול"
+  },
+  "delete_image_success": "התמונה הוסרה בהצלחה",
+  "delete_image_error": "שגיאה בהסרת התמונה ❌",
+  "upload_error": "שגיאה בהעלאת תמונה ❌",
+  "upload_tooltip": "לחץ להעלאת תמונה",
+  "profile_image_alt": "תמונת פרופיל",
+  "change_password": "שינוי סיסמה",
+  "notification_preferences": "העדפות קבלת מיילים",
+  "unlink_google": "❌ נתק חשבון גוגל",
+  "logout": "התנתקות",
+  "logout_confirm": {
+    "title": "האם אתה בטוח שברצונך להתנתק?",
+    "text": "אתה תתנתק ותועבר לעמוד הבית.",
+    "confirm": "כן, התנתק",
+    "cancel": "ביטול"
+  },
+  "logout_success": "התנתקת בהצלחה",
+  "delete_account": "מחיקת חשבון",
+  "delete_account_success": "!החשבון נמחק בהצלחה",
+  "delete_account_error": "אירעה שגיאה. נסה שוב.",
+  "loading": "...טוען פרופיל"
+},
+"EditableField": {
+  "cancel_edit": "בטל עריכה"
+},
+
+
+  "addCategory": {
+    "mainButtonName": "הוסף קטוגריה",
+    "insertNewCategory": "הכנס קטגוריה חדשה",
+    "newCategoryPlaceholder": "שם קטגוריה",
+    "addButton": "הוסף",
+    "cancelButton": "ביטול",
+    "inCorrectInput": {
+      "nothing": "עדיין לא הכנסת שם קטגוריה",
+      "short": "שם הקטגוריה מדי קצר",
+      "startDigit": "שם הקטגוריה אינו יכול להתחיל עם תו או מספר"
+    },
+    "alert": {
+      "unknownEvent": "האירוע אינו מזוהה",
+      "unknownUser": "אינך מזוהה",
+      "error": "הוספת הקטגוריה נכשלה :",
+      "success": "הקטגוריה החדשה נוספה בהצלחה"
+    },
+  "Template": {
+    "create_event": "יצירת אירוע",
+    "choose_template": "בחר טמפלט",
+    "hide_a_peek": "הסתר הצצה",
+    "template_choosen": "בחירת טמפלט זה",
+    "peek": "הצצה",
+    "to_create_event": "ליצירת אירוע",
+    "choose": "-- בחר --",
+    "party": "מסיבה",
+    "army": "צבא",
+    "birthday": "יום הולדת",
+    "cancel": "ביטול"
   }
+},
+"AppHome":{
+    "shabat_title":"סינכרון שבתות",
+    "shabat_second_title":"תיאום שבועי",
+    "shabat_description":"תאמו עם המשפחה והחברים איפה לבלות בשבת ובחגים",
+    "event_title":"תכנון אירועים ",
+    "event_second_title":"תיאום פוטלק (Potluck)",
+    "event_description":"ארגון אירועי פוטלאק עם תיאום חכם של מזון ומניעת כפילויות",
+    "meal_train_title":"רכבת ארוחות (meal train) ",
+    "meal_train_second_title":"תיאום טיפול",
+    "meal_train_description":"תמיכה במשפחות בזמנים מאתגרים עם תיאום הספקת ארוחות"
+
+}
 }
