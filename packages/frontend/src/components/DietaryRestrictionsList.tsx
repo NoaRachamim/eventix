@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { FaPen } from "react-icons/fa";
 import { fetchDietaryRestrictions, DietaryOption } from "../services/apiServices";
+import { useTranslation } from "react-i18next";
+
 const FaPenIcon = FaPen as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 interface Props {
   selected: string[]; // array of selected dietary restriction IDs
@@ -10,6 +12,7 @@ interface Props {
 const DietaryRestrictionsList: React.FC<Props> = ({ selected, onChange }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [dietaryOptions, setDietaryOptions] = useState<DietaryOption[]>([]);
+  const { t }: { t: (key: string) => string } = useTranslation();
 
   useEffect(() => {
     const loadOptions = async () => {
@@ -34,7 +37,7 @@ const DietaryRestrictionsList: React.FC<Props> = ({ selected, onChange }) => {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <label className="text-sm font-semibold">מגבלות תזונתיות:</label>
+        <label className="text-sm font-semibold">{t('signupForm.dietary.label')}</label>
         <FaPenIcon
           className="text-gray-500 hover:text-green-600 cursor-pointer"
           onClick={() => setIsEditing((prev) => !prev)}

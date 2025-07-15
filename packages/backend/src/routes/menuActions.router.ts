@@ -14,19 +14,19 @@ router.get('/event-menu/:eventId', menuActionsController.getMenuActionsByEventId
 router.get('/all/:id', menuActionsController.getMenuActionsById);
 router.get('/createEditAndRemoveDishRoute/:eventId/:userId',menuActionsController.getAccessToEditOrRemove)
 
-//router.post('/',authMiddleware ,postMenuAction);
+router.post('/',authMiddleware ,postMenuAction);
 
-router.post('/', (req: Request, res: Response) => {
-  const { menuAction } = req.body;
+// router.post('/', (req: Request, res: Response) => {
+//   const { menuAction } = req.body;
 
-  console.log('התקבלה פעולה:', menuAction);
+//   console.log('התקבלה פעולה:', menuAction);
 
-  if (!menuAction) {
-    return res.status(400).send("אירוע לא סופק.");
-  }
+//   if (!menuAction) {
+//     return res.status(400).send("אירוע לא סופק.");
+//   }
 
-  handleMenuAction(req,res)
-});
+//   handleMenuAction(req,res)
+// });
 
 export default router;
 

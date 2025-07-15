@@ -1,21 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { AssignedMenuItem, MenuItem, MenuAction, User, MenuActionType } from '../../../shared/src';
 import { useTranslation } from 'react-i18next';
-import { fetchAssignedMenuItems } from '../services/menuActionService';
+import { fetchAssignedMenuItems, sendMenuAction } from '../services/menuActionService';
 import FronRemovebutton from './FrontRemoveDish';
 import FrontEditDishForm from './FrontEditDish';
 import ModalWithButton from './ModalWithButton';
-import { sendMenuAction } from '../services/menuActionService';
 import { fetchAuthenticatedUser } from '../services/usersService';
 import { useParams } from 'react-router-dom';
 import AddCategoryButton from './AddCategoryButton';
 import eventService from '../services/eventsService';
 import { useSendSocketMessage } from '../components/hooks/useSendSocketMessage';
-
+import { useSocketListener } from '../components/hooks/useSocketListener';
 import { UseHandleMenuActionFunction } from '../services/apiServices';
 import { textAlign } from '@mui/system';
-const MenuDisplay: React.FC = () => {
 
+const MenuDisplay: React.FC = () => {
   const { t }: any = useTranslation();
   const { eventId } = useParams();
   const [createdBy, setCreatedBy] = useState<string | null>(null);
@@ -26,7 +25,14 @@ const MenuDisplay: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
   const type: MenuActionType = "add_dish";
   const [hoveredMeal, setHoveredMeal] = useState<null | { name: string, tags: string[], note: string }>(null);
-  //הצעות למנות
+  const sendSocketMessage = useSendSocketMessage();
+
+  // ✅ מאזין לעדכונים מהשרת
+  useSocketListener((items) => {
+    console.log("📡 WebSocket message received");
+    setAssignedMenuItems(items);
+  });
+
   const meals: MenuItem[] = [
     {
       id: '',
@@ -57,7 +63,8 @@ const MenuDisplay: React.FC = () => {
       isCategory: false,
       createdAt: new Date(),
       updatedAt: new Date()
-    }, {
+    },
+    {
       id: '',
       name: 'ban',
       notes: 'Steamed bread stuffed with meat',
@@ -66,7 +73,8 @@ const MenuDisplay: React.FC = () => {
       isCategory: false,
       createdAt: new Date(),
       updatedAt: new Date()
-    }, {
+    },
+    {
       id: '',
       name: 'pizza',
       notes: 'Crispy bread topped with tomato paste, yellow cheese and toppings of your choice.',
@@ -75,7 +83,8 @@ const MenuDisplay: React.FC = () => {
       isCategory: false,
       createdAt: new Date(),
       updatedAt: new Date()
-    }, {
+    },
+    {
       id: '',
       name: 'nudels',
       notes: 'Noodles mixed with vegetables and meat stir-fried in a sweet sauce',
@@ -84,7 +93,8 @@ const MenuDisplay: React.FC = () => {
       isCategory: false,
       createdAt: new Date(),
       updatedAt: new Date()
-    }, {
+    },
+    {
       id: '',
       name: 'fish and chips',
       notes: 'Fried fish pieces with chips',
@@ -93,7 +103,8 @@ const MenuDisplay: React.FC = () => {
       isCategory: false,
       createdAt: new Date(),
       updatedAt: new Date()
-    }, {
+    },
+    {
       id: '',
       name: 'pancake',
       notes: 'Soft fried pancakes with maple or chocolate sauce',
@@ -102,7 +113,8 @@ const MenuDisplay: React.FC = () => {
       isCategory: false,
       createdAt: new Date(),
       updatedAt: new Date()
-    }, {
+    },
+    {
       id: '',
       name: 'Couscous with vegetables',
       notes: 'A classic Moroccan dish that no one dislikes',
@@ -111,7 +123,8 @@ const MenuDisplay: React.FC = () => {
       isCategory: false,
       createdAt: new Date(),
       updatedAt: new Date()
-    }, {
+    },
+    {
       id: '',
       name: 'Meat borax',
       notes: 'Puff pastry stuffed with meat',
@@ -120,7 +133,8 @@ const MenuDisplay: React.FC = () => {
       isCategory: false,
       createdAt: new Date(),
       updatedAt: new Date()
-    }, {
+    },
+    {
       id: '',
       name: 'spring chicken',
       notes: 'Chicken in sweet and sour sauce',
@@ -130,14 +144,13 @@ const MenuDisplay: React.FC = () => {
       createdAt: new Date(),
       updatedAt: new Date()
     }
-  ]
-
+  ];
   const loggedInUserId = user ? user.id : '';
   const refreshItems = (assignedMenuItem: AssignedMenuItem) => {
     setAssignedMenuItems(prevItems =>
       prevItems ? [...prevItems, assignedMenuItem] : [assignedMenuItem]
     );
-  }
+  };
 
   useEffect(() => {
     const getUser = async () => {
@@ -182,6 +195,7 @@ const MenuDisplay: React.FC = () => {
     item: MenuItem,
     assignedUserId: string | null
   ): MenuAction => ({
+    id:"",
     eventId: eventId || '',
     userId: loggedInUserId,
     actionType,
@@ -191,17 +205,17 @@ const MenuDisplay: React.FC = () => {
       name: item.name,
       notes: item.notes,
       tags: item.tags,
-      assignedTo: actionType === 'assign_dish' ? loggedInUserId : undefined,
+      assignedTo: assignedUserId || undefined,
       categoryId: item.categoryId,
       position: item.position,
       newPosition: 0,
-      isCategory: item.isCategory,
-    },
+      isCategory: item.isCategory
+    }
   });
-  //טיפול בגרירה של המנות לבחירה לתוך הקטגוריה
+
   const handleDropOnCategory = async (
-    e: React.DragEvent<HTMLDivElement>,//מי נגרר אל הקטגוריה שאני נמצאת בה
-    categoryId: string//הקטגוריה שהגעתי אליה -היעד
+    e: React.DragEvent<HTMLDivElement>,
+    categoryId: string
   ) => {
     e.preventDefault();
     const mealName = e.dataTransfer.getData("text/plain");
@@ -209,8 +223,8 @@ const MenuDisplay: React.FC = () => {
     const meal = meals.find(m => m.name === mealName);
     if (!meal || !user) return;
 
-    // הפעולה החדשה שאני רוצה לשלוח לפונקציית ההוספה
     const action: MenuAction = {
+      id:"",
       eventId: eventId!,
       userId: user.id,
       actionType: type,
@@ -221,29 +235,32 @@ const MenuDisplay: React.FC = () => {
         notes: meal.notes,
         tags: meal.tags,
         assignedTo: user.id,
-        categoryId: categoryId,
+        categoryId,
         position: meal.position,
         newPosition: 0,
         isCategory: false
       }
     };
+
     try {
-      await sendMenuAction(action, user.id);//שליחה לפונקציית ההוספה
-      const newItem: AssignedMenuItem = {
-        item: {
-          ...meal,
-          id: action.actionData.itemId!,
-          categoryId
-        },
-        assignedUser: user
-      };
-      setAssignedMenuItems(prev => (prev ? [...prev, newItem] : [newItem]));
+      await sendMenuAction(action, user.id);
+      sendSocketMessage.send({
+        type: 'dish',
+        action: 'add',
+        payload: {
+          ...action.actionData,
+          itemId: action.actionData.itemId!,
+          assignedUser: {
+            id: user.id,
+            name: user.name
+          }
+        }
+      });
     } catch (err) {
       console.error("שגיאה בהוספת מנה בגרירה:", err);
     }
   };
 
-  // ✅ Spinner loading UI
   if (loading) {
     return (
       <div className="flex flex-col justify-center items-center h-40 gap-2">
@@ -252,43 +269,72 @@ const MenuDisplay: React.FC = () => {
       </div>
     );
   }
+
   const handleHover = (nameMeal: string) => {
     const meal = meals.find((item) => item.name === nameMeal);
     if (meal)
       setHoveredMeal({ name: meal.name, tags: meal.tags, note: meal.notes || '' });
   };
+
   const handleLeave = () => {
     setHoveredMeal(null);
   };
+
   if (error) return <div className="p-6 text-red-600">{error}</div>;
+
   const categories = assignedMenuItems?.filter(e => e.item.isCategory).map(e => e.item);
   const dishes = assignedMenuItems?.filter(e => !e.item.isCategory);
-  return (
-    <main className="max-w-6xl mx-auto px-4 py-10 text-gray-900">
-      <h1 className="text-4xl font-extrabold mb-10 text-center text-gray-800">
-        {t('MenuDisplay.title')}
-        {eventName && <span className="font-medium text-gray-500"> {eventName}</span>}
-      </h1>
-        <div className={`flex ${t('language') === 'he' ? 'justify-start' : 'justify-end'} mb-4`}>
-        {loggedInUserId === createdBy && (
-          <AddCategoryButton refresh={refreshItems} assignedMenuItemsProps={assignedMenuItems} />
-        )}
+ return (
+  <main className="max-w-6xl mx-auto px-4 py-10 text-gray-900">
+    <h1 className="text-4xl font-extrabold mb-10 text-center text-gray-800">
+      {t('MenuDisplay.title')}
+      {eventName && (
+        <span className="font-medium text-gray-500"> {eventName}</span>
+      )}
+    </h1>
+
+    {!assignedMenuItems || assignedMenuItems.length === 0 ? (
+      <div className="p-6 text-gray-600">
+        {t('MenuDisplay.no_items')}
       </div>
-      {!assignedMenuItems || assignedMenuItems.length === 0 ? <div className="p-6 text-gray-600">{t('MenuDisplay.no_items')}</div> :
+    ) : (
+      <>
+        {/* כפתור הוספת קטגוריה */}
+        <div
+          className={`flex ${
+            t('language') === 'he' ? 'justify-start' : 'justify-end'
+          } mb-4`}
+        >
+          {loggedInUserId === createdBy && (
+            <AddCategoryButton
+              refresh={refreshItems}
+              assignedMenuItemsProps={assignedMenuItems}
+            />
+          )}
+        </div>
+
+        {/* תצוגת הקטגוריות */}
         <div className="flex flex-wrap gap-6">
-          {categories?.map(category => {
+          {categories?.map((category) => {
             const categoryDishes = dishes
-              ?.filter(d => d.item.categoryId === category.id)
+              ?.filter((d) => d.item.categoryId === category.id)
               .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
+
             return (
-              <div key={category.id}
+              <div
+                key={category.id}
                 className="w-full lg:w-[calc(33%-1rem)] p-5 bg-white shadow-md rounded-2xl border border-gray-200"
-                onDragOver={(e) => e.preventDefault()} //ככה אני מאפשרת גרירה לקטגוריה
-                onDrop={(e) => handleDropOnCategory(e, category.id)}>
-                <h2 className="text-xl font-semibold text-gray-700 mb-5 border-b pb-2">{category.name}</h2>
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => handleDropOnCategory(e, category.id)}
+              >
+                <h2 className="text-xl font-semibold text-gray-700 mb-5 border-b pb-2">
+                  {category.name}
+                </h2>
 
                 {categoryDishes?.length === 0 ? (
-                  <p className="text-sm text-gray-400 italic">{t('MenuDisplay.no_dishes_in_category')}</p>
+                  <p className="text-sm text-gray-400 italic">
+                    {t('MenuDisplay.no_dishes_in_category')}
+                  </p>
                 ) : (
                   <div className="space-y-3">
                     {categoryDishes?.map(({ item, assignedUser }) => {
@@ -296,34 +342,63 @@ const MenuDisplay: React.FC = () => {
                       const isMine = assignedUser?.id === loggedInUserId;
 
                       return (
-                        <div key={item.id} className="flex justify-between items-center px-4 py-3 rounded-lg border bg-gray-50 hover:bg-gray-100 transition">
+                        <div
+                          key={item.id}
+                          className="flex justify-between items-center px-4 py-3 rounded-lg border bg-gray-50 hover:bg-gray-100 transition"
+                        >
                           <div className="flex flex-col sm:flex-row sm:items-center sm:gap-6 w-full">
                             <div className="flex-1">
-                              <span className="text-base font-medium text-gray-800">{item.name}</span>
-                              {item.notes && <p className="text-sm text-gray-500 mt-1">{item.notes}</p>}
+                              <span className="text-base font-medium text-gray-800">
+                                {item.name}
+                              </span>
+                              {item.notes && (
+                                <p className="text-sm text-gray-500 mt-1">
+                                  {item.notes}
+                                </p>
+                              )}
                               {item.tags.length > 0 && (
                                 <div className="mt-1 flex flex-wrap gap-1">
                                   {item.tags.map((tag, idx) => (
-                                    <span key={idx} className="text-xs bg-gray-200 text-gray-600 px-2 py-0.5 rounded-full">{tag}</span>
+                                    <span
+                                      key={idx}
+                                      className="text-xs bg-gray-200 text-gray-600 px-2 py-0.5 rounded-full"
+                                    >
+                                      {tag}
+                                    </span>
                                   ))}
                                 </div>
                               )}
+
+                              {/* הצגת שם משובץ — מתעדכן מיידית */}
                               <span className="text-sm text-gray-500 block mt-2">
-                                {assignedUser?.name || t('MenuDisplay.not_assigned')}
+                                {isMine && user?.name
+                                  ? user.name
+                                  : assignedUser?.name ||
+                                    t('MenuDisplay.not_assigned')}
                               </span>
-                              <div style={{ textAlign: 'center', marginRight: '20px' }}>
-                                <div style={{
-                                  padding: '10px 20px',
-                                  border: 'none',
-                                  borderRadius: '8px',
-                                  backgroundColor: '#eaf3ff',
-                                  color: '#0056b3',
-                                  fontWeight: 'bold',
-                                  fontSize: '16px',
-                                  cursor: 'pointer',
-                                  transition: 'background-color 0.2s',
-                                  boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)'
-                                }}>
+
+                              {/* כפתורים מעוצבים */}
+                              <div
+                                style={{
+                                  textAlign: 'center',
+                                  marginRight: '20px',
+                                }}
+                              >
+                                <div
+                                  style={{
+                                    padding: '10px 20px',
+                                    border: 'none',
+                                    borderRadius: '8px',
+                                    backgroundColor: '#eaf3ff',
+                                    color: '#0056b3',
+                                    fontWeight: 'bold',
+                                    fontSize: '16px',
+                                    cursor: 'pointer',
+                                    transition: 'background-color 0.2s',
+                                    boxShadow:
+                                      '0 2px 4px rgba(0, 0, 0, 0.1)',
+                                  }}
+                                >
                                   <ModalWithButton buttonLabel="עדכן מנה">
                                     <FrontEditDishForm
                                       dish={item}
@@ -331,18 +406,21 @@ const MenuDisplay: React.FC = () => {
                                     />
                                   </ModalWithButton>
                                 </div>
-                                <div style={{
-                                  padding: '10px 20px',
-                                  border: 'none',
-                                  borderRadius: '8px',
-                                  backgroundColor: '#fcebea',
-                                  color: '#a94442',
-                                  fontWeight: 'bold',
-                                  fontSize: '16px',
-                                  cursor: 'pointer',
-                                  transition: 'background-color 0.2s',
-                                  boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)'
-                                }}>
+                                <div
+                                  style={{
+                                    padding: '10px 20px',
+                                    border: 'none',
+                                    borderRadius: '8px',
+                                    backgroundColor: '#fcebea',
+                                    color: '#a94442',
+                                    fontWeight: 'bold',
+                                    fontSize: '16px',
+                                    cursor: 'pointer',
+                                    transition: 'background-color 0.2s',
+                                    boxShadow:
+                                      '0 2px 4px rgba(0, 0, 0, 0.1)',
+                                  }}
+                                >
                                   <ModalWithButton buttonLabel="מחק מנה">
                                     <FronRemovebutton
                                       dish={item}
@@ -353,21 +431,29 @@ const MenuDisplay: React.FC = () => {
                               </div>
                             </div>
 
+                            {/* כפתור שיבוץ / שחרור */}
                             <div className="flex gap-2">
                               {!isAssigned && user && (
                                 <button
                                   onClick={async () => {
-                                    const action = createMenuActionObject('assign_dish', item, user.id);
-                                    console.log("Sending menu action:", action);
+                                    const action = createMenuActionObject(
+                                      'assign_dish',
+                                      item,
+                                      user.id
+                                    );
                                     try {
                                       await sendMenuAction(action);
-                                      setAssignedMenuItems(prev =>
-                                        prev ? prev.map(i =>
-                                          i.item.id === item.id
-                                            ? { ...i, assignedUser: user }
-                                            : i
-                                        ) : prev
-                                      );
+                                      sendSocketMessage.send({
+                                        type: 'dish',
+                                        action: 'assign',
+                                        payload: {
+                                          itemId: item.id,
+                                          assignedUser: {
+                                            id: user.id,
+                                            name: user.name,
+                                          },
+                                        },
+                                      });
                                     } catch (err) {
                                       console.error('שגיאה בשיבוץ:', err);
                                     }
@@ -377,20 +463,23 @@ const MenuDisplay: React.FC = () => {
                                   {t('MenuDisplay.assign_to_user')}
                                 </button>
                               )}
-
                               {isAssigned && isMine && (
                                 <button
                                   onClick={async () => {
-                                    const action = createMenuActionObject('unassign_dish', item, null);
+                                    const action = createMenuActionObject(
+                                      'unassign_dish',
+                                      item,
+                                      null
+                                    );
                                     try {
                                       await sendMenuAction(action);
-                                      setAssignedMenuItems(prev =>
-                                        prev ? prev.map(i =>
-                                          i.item.id === item.id
-                                            ? { ...i, assignedUser: undefined }
-                                            : i
-                                        ) : prev
-                                      );
+                                      sendSocketMessage.send({
+                                        type: 'dish',
+                                        action: 'unassign',
+                                        payload: {
+                                          itemId: item.id,
+                                        },
+                                      });
                                     } catch (err) {
                                       console.error('שגיאה בשחרור:', err);
                                     }
@@ -408,94 +497,14 @@ const MenuDisplay: React.FC = () => {
                   </div>
                 )}
               </div>
-
             );
-            //הפרונט של כל המנות של החירה
           })}
-          <div style={{
-            display: "flex",
-            justifyContent: "center",
-            width: "100%"
-          }}>
-            <div style={{
-              backgroundColor: "#fff",
-              borderRadius: "12px",
-              padding: "20px",
-              boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
-              maxWidth: "100%",
-              marginTop: "20px"
-            }}>
-              <label style={{
-                display: "block",
-                fontWeight: "bold",
-                fontSize: "18px",
-                color: "green",
-                marginBottom: "12px"
-              }}>
-                🍽️ Menu suggestions:
-              </label>
-
-              <ul style={{
-                display: "flex",
-                flexDirection: "row",
-                flexWrap: "wrap",
-                gap: "12px",
-                listStyle: "none",
-                padding: "0",
-                margin: "0"
-              }}>
-                {meals.map((meal) => (
-                  <li
-                    key={meal.name}
-                    draggable
-                    onDragStart={(e) => {
-                      e.dataTransfer.setData("text/plain", meal.name);
-                    }}
-                    onMouseEnter={() => handleHover(meal.name)}
-                    onMouseLeave={handleLeave}
-                    style={{
-                      position: "relative",
-                      backgroundColor: "#f1f5f9",
-                      padding: "10px 16px",
-                      borderRadius: "16px",
-                      border: "1px solid #d1d5db",
-                      fontSize: "15px",
-                      color: "#007bff",
-                      fontWeight: "500",
-                      boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
-                      whiteSpace: "nowrap",
-                      cursor: "grab"
-                    }}
-                  >
-                    {meal.name}
-                    {hoveredMeal?.name === meal.name && (
-                      <div style={{
-                        position: "absolute",
-                        top: "110%",
-                        left: 0,
-                        backgroundColor: "#fff",
-                        border: "1px solid #ccc",
-                        padding: "8px",
-                        borderRadius: "6px",
-                        fontSize: "13px",
-                        color: "#333",
-                        zIndex: 100,
-                        boxShadow: "0 2px 6px rgba(0,0,0,0.1)",
-                        minWidth: "150px"
-                      }}>
-                        <strong>Tags:</strong> {hoveredMeal.tags.join(", ")}<br />
-                        <strong>Note:</strong> {hoveredMeal.note}
-                      </div>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
         </div>
-      }
-    </main>
-  );
+      </>
+    )}
+  </main>
+);
+
 };
 
 export default MenuDisplay;

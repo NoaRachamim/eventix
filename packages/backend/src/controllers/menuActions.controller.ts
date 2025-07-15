@@ -11,6 +11,7 @@ import {
   addDish, updateDish, removeDish,
   assignDish, unassignDish, moveItem
 } from "../services/menuActions.service";
+import { JwtPayload } from 'jsonwebtoken';
 
 
 interface AuthenticatedRequest extends Request {
@@ -19,7 +20,6 @@ interface AuthenticatedRequest extends Request {
     email?: string;
   };
 }
-
 
 export const postMenuAction = async (req: AuthenticatedRequest, res: Response) => {
   try {
@@ -54,9 +54,9 @@ export const postMenuAction = async (req: AuthenticatedRequest, res: Response) =
 
 
 
-export async function handleMenuAction(req: AuthenticatedRequest, res: Response) {
+export async function handleMenuAction(req: JwtPayload, res: Response) {
   const { menuAction } = req.body;
-
+  const user=req.user?.role;
   console.log('התקבלה פעולה:', menuAction);
 
   if (!menuAction) {
@@ -66,47 +66,47 @@ export async function handleMenuAction(req: AuthenticatedRequest, res: Response)
     let result;
     switch (menuAction.actionType) {
       case 'add_category':
-        result = await addCategory(menuAction);
+        result = await addCategory(menuAction,user );
         if (!result)
           return res.status(500).send("שגיאה פנימית בעת הוספת הקטגוריה");
         return res.status(result.status).send(result.body);
       case 'remove_category':
-        result = await removeCategory(menuAction);
+        result = await removeCategory(menuAction,user);
         if (!result)
           return res.status(500).send("שגיאה פנימית בעת הסרת הקטגוריה");
         return res.status(result.status).send(result.body);
       case 'update_category':
-        result = await updateCategory(menuAction);
+        result = await updateCategory(menuAction,user);
         if (!result)
           return res.status(500).send("שגיאה פנימית בעת עדכון הקטגוריה");
         return res.status(result.status).send(result.body);
       case 'add_dish':
-        result = await addDish(menuAction);
+        result = await addDish(menuAction,user);
         if (!result)
           return res.status(500).send("שגיאה פנימית בעת הוספת המנה");
         return res.status(result.status).send(result.body);
       case 'update_dish':
-        result = await updateDish(menuAction);
+        result = await updateDish(menuAction,user);
         if (!result)
           return res.status(500).send("שגיאה פנימית בעת עדכון המנה");
         return res.status(result.status).send(result.body);
       case 'remove_dish':
-        result = await removeDish(menuAction);
+        result = await removeDish(menuAction,user);
         if (!result)
           return res.status(500).send("שגיאה פנימית בעת הסרת המנה");
         return res.status(result.status).send(result.body);
       case 'assign_dish':
-        result = await assignDish(menuAction);
+        result = await assignDish(menuAction,user);
         if (!result)
           return res.status(500).send("שגיאה פנימית בעת שיוך ךמנה");
         return res.status(result.status).send(result.body);
       case 'unassign_dish':
-        result = await unassignDish(menuAction);
+        result = await unassignDish(menuAction,user);
         if (!result)
           return res.status(500).send("שגיאה פנימית בעת הסרת שיוך למנה");
         return res.status(result.status).send(result.body);
       case 'move_item':
-        result = await moveItem(menuAction);
+        result = await moveItem(menuAction,user);
         if (!result)
           return res.status(500).send("שגיאה פנימית בעת שינוי מיקום המנה/הקטגוריה");
         return res.status(result.status).send(result.body);
