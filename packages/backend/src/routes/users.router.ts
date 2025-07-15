@@ -6,6 +6,7 @@ import { clearAuthCookies } from '../services/users.service';
 
 
 const router: Router = Router();
+router.get('/accountNum/:id', usersController.getUserAccountNumber);
 router.put('/update/:id', usersController.updateUser);
 router.get('/auth/user', authMiddleware, usersController.getAuthenticatedUser);
 router.get('/users/auth/user', authMiddleware, usersController.getAuthenticatedUser);

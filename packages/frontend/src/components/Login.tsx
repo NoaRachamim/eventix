@@ -69,7 +69,7 @@ function Login() {
             localStorage.removeItem('eventSharedUrl');
             navigate(s);
           } else {
-            navigate('/events');
+            navigate('/AppHome');
           }}, 1000);
       }
     } catch (error: any) {

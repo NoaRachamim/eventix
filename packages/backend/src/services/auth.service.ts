@@ -1,4 +1,3 @@
-// <<<<<<< HEAD
 // //service
 
 // import { supabase } from './database.service';

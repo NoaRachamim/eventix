@@ -93,12 +93,12 @@ export const updateUser = async (id:string, name: string, email: string,
 // };
 
 export const fetchAuthenticatedUser = async (): Promise<User> => {
-  debugger
   const response = await getRequest<UserResponse>('users/auth/user');
   //console.log('Response from /users/auth/user:', response);
 
   if (response.success && response.user) {
-    return response.user;
+    console.log('userid=====',response.user);
+    return response.user;   
   } else {
     throw new Error(response.error || response.message || 'Failed to fetch authenticated user');
   }
@@ -172,25 +172,6 @@ export const sendAccountDeletedEmail = async (
   }
 };
 
-// export const fetchMonthlyActiveUsersByApp = async (startDate: string, endDate: string): Promise<{ [key: string]: number }> => {
-//   try {
-//     const response = await fetch(`/api/user-activity/monthly-active-users?startDate=${startDate}&endDate=${endDate}`);
-//     if (!response.ok) {
-//       throw new Error('Failed to fetch data');
-//     }
-//     return await response.json();
-//   } catch (error: any) {
-//     throw new Error(error.message || 'Unknown error');
-//   }
-// };
-// export const fetchMonthlyActiveUsersByApp = async (): Promise<any> => {
-//   try {
-//     const response = await fetch('/user_activity/monthly-active-users-by-app');
-//     if (!response.ok) {
-//       throw new Error('Failed to fetch data');
-//     }
-//     return await response.json();
-//   } catch (error: any) {
-//     throw new Error(error.message || 'An error occurred while fetching data');
-//   }
-// };
+export const userAccount = async (id: string): Promise<{ accountId: string }> => {
+  return await getRequest<{ accountId: string }>(`/users/accountNum/${id}`);
+};
