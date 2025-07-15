@@ -65,7 +65,7 @@ export const shabbatController = {
 
             // שלב 2: שליפת המשתמש מהטוקן
             // const userId = req.user?.userId;
-            const userId ='6c4e8ea1-8550-4c46-8dc0-d86173bc643a'
+            const userId = '6c4e8ea1-8550-4c46-8dc0-d86173bc643a'
             if (!userId) {
                 console.error("Unauthorized: Missing accountId in token.");
                 return res.status(401).json({ message: 'Unauthorized' });
@@ -93,6 +93,64 @@ export const shabbatController = {
                 error: (error as Error).message
             });
         }
-    }
+    },
+    //שינוי מקום נוכחי
+    savePlan: async (req: Request & { user?: JwtPayload }, res: Response) => {
+        try {
+            const user = req.user as JwtPayload;
+            const userId = user?.userId;
 
+            if (!userId) {
+                return res.status(401).json({ message: 'Unauthorized' });
+            }
+
+            const { date, locationId, status } = req.body;
+
+            if (!date || !status) {
+                return res.status(400).json({ message: 'Missing required fields: date or status' });
+            }
+
+            const { data: userRecord, error: userError } = await supabase
+                .from('users')
+                .select('account_id')
+                .eq('id', userId)
+                .single();
+
+            if (userError || !userRecord) {
+                return res.status(404).json({ message: 'Account ID not found for user' });
+            }
+
+            const accountId = userRecord.account_id;
+
+            await shabbatService.savePlan(accountId, date, locationId, status);
+
+            return res.status(200).json({ success: true });
+
+        } catch (error) {
+            const errMsg = (error as Error).message;
+
+            if (errMsg === 'Invalid status') {
+                return res.status(400).json({ message: 'סטטוס לא חוקי' });
+            }
+
+            if (errMsg === 'Invalid or past date') {
+                return res.status(400).json({ message: 'תאריך לא חוקי או עבר' });
+            }
+
+            if (errMsg === 'locationId is required for Going or Maybe') {
+                return res.status(400).json({ message: 'חסר locationId לסטטוס הנדרש' });
+            }
+
+            if (errMsg === 'Invalid locationId') {
+                return res.status(404).json({ message: 'המיקום לא נמצא או לא שייך למשתמש' });
+            }
+
+            if (errMsg === 'Error checking existing plans') {
+                return res.status(500).json({ message: 'שגיאה בבדיקת תכנונים קיימים' });
+            }
+
+            console.error('Unhandled error in savePlan:', errMsg);
+            return res.status(500).json({ message: 'שגיאה בלתי צפויה', error: errMsg });
+        }
+    }
 };

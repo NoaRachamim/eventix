@@ -156,6 +156,7 @@ export const shabbatService = {
             throw new Error('Failed to fetch upcoming shabbats due to a service error. Please try again later.');
         }
     },
+    
     //אפרת עזאני
     /**
    * מחזירה את המיקומים של המשתמש עבור שבת מסוימת,
@@ -291,10 +292,10 @@ export const shabbatService = {
             }
 
             // "away" שלב 6: בדיקה אם המשתמש סימן שהוא 
-            const isAway = plans.some(
+            const isaway = plans.some(
                 (p) => p.account_id === accountId && p.status === 'away'
             );
-            result.away = isAway;
+            result.away = isaway;
 
             //  שלב 7: החזרת התוצאה
             return result;
@@ -302,7 +303,84 @@ export const shabbatService = {
             console.error('Error in shabbatService.getShabbatDecisionData:', error);
             throw new Error('Failed to fetch Shabbat decision data.');
         }
-    }
+    },
 
+    savePlan: async (
+        accountId: string,
+        date: string,
+        locationId: string | null,
+        status: 'going' | 'maybe' | 'away'
+    ): Promise<{ success: boolean; message?: string }> => {
+
+        if (!['going', 'maybe', 'away'].includes(status)) {
+            return { success: false, message: 'Invalid status' };
+        }
+
+        const planDate = moment(date, 'YYYY-MM-DD');
+        if (!planDate.isValid() || planDate.isBefore(moment(), 'day')) {
+            return { success: false, message: 'Invalid or past date' };
+        }
+
+        if (status !== 'away') {
+            if (!locationId) {
+                return { success: false, message: 'locationId is required for going or maybe' };
+            }
+
+            const { data: locationData, error: locationError } = await supabase
+                .from('locations')
+                .select('id, account_id')
+                .eq('id', locationId)
+                .single();
+
+            if (locationError || !locationData || locationData.account_id !== accountId) {
+                return { success: false, message: 'Invalid locationId' };
+            }
+        }
+
+        if (status === 'going' || status === 'away') {
+            await supabase
+                .from('plans')
+                .delete()
+                .eq('account_id', accountId)
+                .eq('date', planDate.format('YYYY-MM-DD'));
+
+            await supabase
+                .from('plans')
+                .insert({
+                    account_id: accountId,
+                    location_id: status === 'away' ? null : locationId,
+                    date: planDate.format('YYYY-MM-DD'),
+                    status,
+                    created_at: new Date().toISOString()
+                });
+
+        } else if (status === 'maybe') {
+            const { data: existingPlans, error: existingError } = await supabase
+                .from('plans')
+                .select('id')
+                .eq('account_id', accountId)
+                .eq('location_id', locationId)
+                .eq('date', planDate.format('YYYY-MM-DD'))
+                .eq('status', 'maybe');
+
+            if (existingError) {
+                return { success: false, message: 'Error checking existing plans' };
+            }
+
+            if (!existingPlans || existingPlans.length === 0) {
+                await supabase
+                    .from('plans')
+                    .insert({
+                        account_id: accountId,
+                        location_id: locationId,
+                        date: planDate.format('YYYY-MM-DD'),
+                        status: 'maybe',
+                        created_at: new Date().toISOString()
+                    });
+            }
+        }
+
+        return { success: true };
+    }
 
 };
