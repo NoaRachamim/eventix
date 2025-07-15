@@ -3,6 +3,7 @@ import { Request, Response } from 'express';
 import { MealTrainService } from '../services/meal_train.service';
 import { MealTrain, MealTrainDate } from '@eventix/shared';
 import { sendMail } from '../services/email.Service';
+import { getMealTrainsForUser } from '../services/meal_trains.sevice';
 
 const mealTrainService = new MealTrainService();
 
@@ -99,4 +100,13 @@ export const MealTrainController = {
       res.status(500).json({ success: false, error: error.message });
     }
   },
+   getMealTrains:async(req: Request, res: Response)=> {
+  try {
+    const userId = (req as any).user.userId;
+    const mealTrains = await getMealTrainsForUser(userId);
+    res.json(mealTrains);
+  } catch (err) {
+    res.status(500).json({ error: (err as Error).message });
+  }
+}
 };

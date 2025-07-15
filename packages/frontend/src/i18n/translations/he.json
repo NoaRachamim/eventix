@@ -86,13 +86,12 @@
     "id": "מזהה",
     "role": "תפקיד",
     "expected guests": "אורחים צפויים",
+    "meal type": "סוג ארוחה",
     "where": "איפה",
     "when": "מתי",
     "delete": "מחק אירוע",
     "limited": "מוגבל"
   },
- 
-   
   "EventDetails": {
     "loading details": "טוען נתונים",
     "event details": "פרטי אירוע",
@@ -104,9 +103,8 @@
     "no changes made": "לא נעשו שינויים באירוע",
     "duplicate success": "האירוע הועתק בהצלחה!",
     "duplicate error": "שגיאה בהעתקת האירוע",
-     "duplicate event": "שכפל אירוע"
+    "duplicate event": "שכפל אירוע"
   },
-    "EventList": {
   "EventList": {
     "event details": "פרטי אירוע",
     "back to events": "חזרה לאירועים",
@@ -137,6 +135,8 @@
     "delete error": "שגיאה במחיקת האירוע"
   },
   "EditEvent": {
+    "create event": "יצירת אירוע",
+    "create new event": "יצירת אירוע חדש",
     "edit event": "ערוך אירוע",
     "title": "כותרת",
     "description": "תיאור",
@@ -226,7 +226,8 @@
       "unknownUser": "אינך מזוהה",
       "error": "הוספת הקטגוריה נכשלה :",
       "success": "הקטגוריה החדשה נוספה בהצלחה"
-    },
+    }
+  },
   "Template": {
     "create_event": "יצירת אירוע",
     "choose_template": "בחר טמפלט",
@@ -239,6 +240,17 @@
     "army": "צבא",
     "birthday": "יום הולדת",
     "cancel": "ביטול"
+  },
+  "AppHome": {
+    "shabat_title": "סינכרון שבתות",
+    "shabat_second_title": "תיאום שבועי",
+    "shabat_description": "תאמו עם המשפחה והחברים איפה לבלות בשבת ובחגים",
+    "event_title": "תכנון אירועים ",
+    "event_second_title": "תיאום פוטלק (Potluck)",
+    "event_description": "ארגון אירועי פוטלאק עם תיאום חכם של מזון ומניעת כפילויות",
+    "meal_train_title": "רכבת ארוחות (meal train) ",
+    "meal_train_second_title": "תיאום טיפול",
+    "meal_train_description": "תמיכה במשפחות בזמנים מאתגרים עם תיאום הספקת ארוחות"
   }
 },
 "AppHome":{
@@ -253,4 +265,4 @@
     "meal_train_description":"תמיכה במשפחות בזמנים מאתגרים עם תיאום הספקת ארוחות"
 
 }
-    }}
+    
