@@ -17,6 +17,7 @@ import { MealTrainForm } from './components/MealTrainForm';
 // 🧩 Context לשיתוף WebSocket
 import MenuDisplay from './components/MenuDisplay';
 import i18n from './i18n/i18n';
+import AcquisitionChart from './components/AcquisitionChart';
 import { ToastContainer } from 'react-toastify';
 import SignupForm from './components/Signup/SignupForm';
 import { CssBaseline } from '@mui/material';
@@ -83,7 +84,24 @@ function App() {
         <Navbar></Navbar>
 
         <Routes>
-          <Route path="/AppHome" element={<AppHome/> }/>
+          {/* // <Route path="/events" element={<EventsList />} />
+          // <Route path="/event/:id" element={<EventDetails />} />
+          // <Route path="/ChangePassword" element={<ChangePassword />} />
+          // <Route path="/" element={<Login />} />
+          // <Route path="/" element={<LoginPage />} /> */}
+
+          <Route path="/" element={<Login />} />
+          <Route path="/events" element={<EventsList />} />
+          <Route path="/share/:token" element={<EventShareRouter />} />
+          <Route path="/event/:id" element={<EventDetails />} />
+          <Route path="/menu/:eventId" element={<MenuDisplay />} />
+          <Route path="/register" element={<SignupForm />} />
+          <Route path="/login_page" element={<LoginPage />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/menu/:eventId/" element={<MenuDisplay />} />
+          <Route path='/graph' element={<AcquisitionChart />} />
+          <Route path="*" element={<div>404 Not Found</div>} />
+                   <Route path="/AppHome" element={<AppHome/> }/>
           <Route path="/" element={<Login/> }/>
           <Route path="/events" element={
             <ThemeProvider theme={theme}>
@@ -100,7 +118,11 @@ function App() {
             <Route path="/menu/:eventId/" element={<MenuDisplay />} />
             <Route path="*" element={<div>404 Not Found</div>} />
           </Routes>
-        </Router>
+        
+      </Router>
+    
+ 
+       
         <ToastContainer />
       </div>
         </SocketContext.Provider>
