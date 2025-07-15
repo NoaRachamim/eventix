@@ -72,7 +72,7 @@ export type UserEventRole = 'admin' | 'participant';
 
 // Menu and Dish Types
 export interface MenuAction {
-    id?: string;
+    id: string;
     eventId: string;
     userId: string;
     actionType: MenuActionType;
