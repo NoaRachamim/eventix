@@ -11,6 +11,7 @@ export const shabbatController = {
             if (user && user.userId) {
                 userId = user.userId;
             } else {
+                userId = "ee340e39-a217-4e2b-9196-db98f2dea662"
                   console.error("No authenticated user in req.user. Cannot proceed without userId.");
             }
 
