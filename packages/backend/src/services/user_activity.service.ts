@@ -16,7 +16,8 @@ export async function addUserActivity(appName: string, userId: string | undefine
     .single();
   if (error) throw new Error(`Error inserting data: ${error.message}`);
   if (!data) throw new Error('Failed to create user activity');
-  return data; // מחזירים את הנתונים שהוזנו
+  // return data; // מחזירים את הנתונים שהוזנו
+  return true;
 };
 
 export async function getMonthlyActiveUsersByApp(): Promise<any> {

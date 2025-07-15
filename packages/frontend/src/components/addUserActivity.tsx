@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
+import { fetchAddUserActivity } from '../services/userActivityService';
 
 const AddUserActivity = () => {
     const [appName, setAppName] = useState<string>('');
@@ -7,7 +8,7 @@ const AddUserActivity = () => {
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        setAppName("Shabbat")
+        setAppName("MealTrain")
     }, []); // יירץ פעם אחת כשנכנסים לקומפוננטה
 
 
@@ -15,16 +16,16 @@ const AddUserActivity = () => {
         setLoading(true);
         setError(null); // ננקה שגיאות קודם
         try {
-            const response = await fetch('http://localhost:3001/api/user-activity/add', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ app_name: appName }),
-                credentials: 'include',
-            });
-
-            const data = await response.json();
-            console.log('Activity added:', data);
-            toast.success('Activity added:', data)
+            // const response = await fetch('http://localhost:3001/api/user-activity/add', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify({ app_name: appName }),
+            //     credentials: 'include',
+            // });
+            const response = await fetchAddUserActivity(appName);            
+            // const data = await response.json();
+            console.log('Activity added:', response);
+            toast.success('Activity added')
         }
         catch (error: any) {
             console.error(error);
