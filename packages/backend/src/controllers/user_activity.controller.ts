@@ -1,8 +1,7 @@
+
 import { Request, Response } from 'express';
-import { addUserActivity, getMonthlyActiveUsersByApp } from "../services/user_activity.service";
-
+import { addUserActivity, getMonthlyActiveUsersByApp,getUserAcquisitionAnalytics } from "../services/user_activity.service";
 export const userActinityController = {
-
   addUserActivity: async (req: Request, res: Response) => {
     try {
       const { appName, userId } = req.body;
@@ -13,7 +12,6 @@ export const userActinityController = {
       res.status(500).json({ error: error.message });
     }
   },
-
   getMonthlyActiveUsersByApp: async (req: Request, res: Response) => {
     try {
       const data = await getMonthlyActiveUsersByApp();
@@ -23,5 +21,12 @@ export const userActinityController = {
       res.status(500).json({ error: error.message || 'An unknown error occurred' });
     }
   },
-
-};
+   getUserAcquisitionAnalytics: async (req: Request, res: Response) => {
+    try {
+      const data = await getUserAcquisitionAnalytics();
+      res.status(200).json(data);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  }
+}

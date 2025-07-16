@@ -221,7 +221,7 @@ const EventDetails = () => {
               title="העתק קישור"
               className="p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
             >
-              <Square2StackIcon className="h-6 w-6 text-gray-600 hover:text-gray-800 transition-colors" />
+              <Square2StackIcon  className="h-6 w-6 text-gray-600 hover:text-gray-800 transition-colors" />
             </button>
           </div>
         </div>
