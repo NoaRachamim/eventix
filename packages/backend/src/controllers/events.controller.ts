@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { getEventPreviewHtml } from '../services/events.service';
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent } from '../services/events.service';
-import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
+import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
+import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared';
 import { JwtPayload } from 'jsonwebtoken';
 import { UserEventService } from '../services/event_user.service';
 //import { getAllUsers } from '../services/users.service';
@@ -171,40 +171,14 @@ export const eventsController = {
     }
   },
   updateEvent: async (req: Request, res: Response) => {
+    const eventId = req.params.id;
+    const updates = req.body;
+    // const userId = (req as any).user.userId;
+    // const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba';
     try {
-      const eventId = req.params.id;
-      const {
-        title,
-        description,
-        location,
-        datetime,
-        language,
-        mealType,
-        expectedCount,
-        isLimited
-      } = req.body;
-      if (!title || !datetime) {
-        return res.status(400).json({
-          success: false,
-          error: 'Missing required fields: title or datetime',
-        });
-      }
-      const updatedData = {
-        title,
-        description,
-        location,
-        datetime,
-        language,
-        mealType,
-        expectedCount,
-        isLimited,
-        updatedAt: new Date(),
-      };
-      const updatedEvent = await updateEvent(eventId, updatedData);
-      if (!updatedEvent) {
-        return res.status(404).json({ success: false, error: 'Event not found or not updated' });
-      }
-      return res.status(200).json({ success: true, data: updatedEvent });
+      const updatedEvent = await updateEvent(eventId, updates);
+      const response: EventResponse = { success: true, data: updatedEvent };
+      res.json(response);
     } catch (error: any) {
       console.error('Update error:', error);
       return res.status(500).json({ success: false, error: 'Failed to update event' });

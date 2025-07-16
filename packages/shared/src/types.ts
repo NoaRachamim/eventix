@@ -72,7 +72,7 @@ export type UserEventRole = 'admin' | 'participant';
 
 // Menu and Dish Types
 export interface MenuAction {
-    id?: string;
+    id: string;
     eventId: string;
     userId: string;
     actionType: MenuActionType;
@@ -254,6 +254,24 @@ export interface AttendeesResponse {
     success: boolean;
     data: Attendee[];
     error?: string;
+}
+//# sourceMappingURL=types.d.ts.map
+export interface ShabbatDataForFrontend {
+    dateEnglish: string;
+    dateHebrew: string;
+    parasha: string;
+    locations: LocationDataForFrontend[];
+}
+
+export interface LocationDataForFrontend {
+    type: string;
+    name: string;
+    subtitle: string;
+    myStatus: string;
+    confirmedCount: number;
+    pendingCount: number;
+    confirmedNames: string[];
+    pendingNames: string[];
 }
 export interface MealTrains {
   id:string,

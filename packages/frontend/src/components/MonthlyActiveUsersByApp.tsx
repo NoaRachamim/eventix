@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import Modal from 'react-modal';
+
 import { toast } from 'react-toastify';
 import { Bar, BarChart, CartesianGrid, Cell, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
@@ -98,42 +98,7 @@ const MonthlyActiveUsersByApp = () => {
         {loading ? 'Loading...' : 'Fetch Data'}
       </button>
 
-      {/* חלונית מודאל */}
-      <Modal
-        isOpen={isModalOpen} // אם המודאל פתוח או לא
-        onRequestClose={() => setIsModalOpen(false)} // סגירת המודאל בלחיצה על ה-X
-        contentLabel="Monthly Active Users Chart"
-        ariaHideApp={false} // שים לב שבחלק מהמקרים יש צורך בזה (מודאלים של react-modal)
-        style={{
-          overlay: {
-            backgroundColor: 'rgba(0, 0, 0, 0.75)',
-          },
-          content: {
-            backgroundColor: 'white',
-            padding: '20px',
-            borderRadius: '10px',
-            width: '80%',
-            maxWidth: '600px',
-            margin: 'auto',
-            position: 'relative', // הגדרת מיקום כדי לאפשר כפתור סגירה
-          },
-        }}
-      >
-        {/* כפתור סגירה */}
-        <button
-          style={{
-            position: 'absolute',
-            top: '10px',
-            right: '10px',
-            border: 'none',
-            background: 'transparent',
-            fontSize: '20px',
-            cursor: 'pointer',
-          }}
-          onClick={() => setIsModalOpen(false)}
-        >
-          X
-        </button>
+      
 
         {/* הצגת הנתונים בגרף */}
         {dataForChart.length > 0 && (
@@ -152,7 +117,6 @@ const MonthlyActiveUsersByApp = () => {
             </BarChart>
           </ResponsiveContainer>
         )}
-      </Modal>
     </div>
   );
 };

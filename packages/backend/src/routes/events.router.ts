@@ -20,7 +20,9 @@ router.get('/', eventsController.getAllEvents);
 
 router.get('/preview/:id', eventsController.previewEventHtml);
 
-router.get('/:id', eventsController.getEventById);
+//מי שעשתה את הניתוב הזה- עשית נוסף בלי אימות משתמש בשביל בדיקה בפוסטמן?
+// router.get('/:id', eventsController.getEventById);
+router.get('/:id',authMiddleware, eventsController.getEventById);
 
 router.get('/:eventId/attendees', eventsController.getEventAttendees);
 
