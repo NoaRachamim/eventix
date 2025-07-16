@@ -14,7 +14,7 @@ export const shabbatController = {
                 userId = user.userId;
             } else {
                 // userId = "ee340e39-a217-4e2b-9196-db98f2dea662"
-                  console.error("No authenticated user in req.user. Cannot proceed without userId.");
+                console.error("No authenticated user in req.user. Cannot proceed without userId.");
             }
 
             if (!userId) {
@@ -22,7 +22,7 @@ export const shabbatController = {
             }
 
 
-           
+
             // הגדרת ברירות מחדל למקרה שהפרמטרים לא נשלחו או לא תקינים
             let limit = 4;
             let offset = 0;
@@ -66,8 +66,7 @@ export const shabbatController = {
             }
 
             // שלב 2: שליפת המשתמש מהטוקן
-            // const userId = req.user?.userId;
-            const userId = '6c4e8ea1-8550-4c46-8dc0-d86173bc643a'
+            const userId = req.user?.userId;
             if (!userId) {
                 console.error("Unauthorized: Missing accountId in token.");
                 return res.status(401).json({ message: 'Unauthorized' });
@@ -99,9 +98,7 @@ export const shabbatController = {
     //שינוי מקום נוכחי
     savePlan: async (req: Request & { user?: JwtPayload }, res: Response) => {
         try {
-            const user = req.user as JwtPayload;
-            const userId = user?.userId;
-
+            const userId = req.user?.userId;
             if (!userId) {
                 return res.status(401).json({ message: 'Unauthorized' });
             }

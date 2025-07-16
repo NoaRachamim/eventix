@@ -22,8 +22,8 @@ import { LocationDataForFrontend } from '../../../shared/src/types';
 
 export const shabbatService = {
     getAllUpcomingShabbats: async (
-        userId: string, 
-        limit: number = 4, 
+        userId: string,
+        limit: number = 4,
         offset: number = 0
     ): Promise<ShabbatDataForFrontend[]> => {
         try {
@@ -209,7 +209,7 @@ export const shabbatService = {
             throw new Error('Failed to fetch upcoming shabbats due to a service error. Please try again later.');
         }
     },
-    
+
     //אפרת עזאני
     /**
    * מחזירה את המיקומים של המשתמש עבור שבת מסוימת,
@@ -357,6 +357,13 @@ export const shabbatService = {
             throw new Error('Failed to fetch Shabbat decision data.');
         }
     },
+    /**
+     * שומר או מעדכן את החלטת המשתמש לשבת נתונה.
+     * אם קיימת כבר החלטה (plan) לשבת הזו – היא תעודכן.
+     * אם לא קיימת – תתווסף חדשה.
+     *
+     * ההחלטה כוללת את החשבון של המשתמש, התאריך, המיקום והסטטוס (going / maybe / away).
+     */
 
     savePlan: async (
         accountId: string,
