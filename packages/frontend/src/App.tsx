@@ -12,7 +12,7 @@ import EventsList from './components/EventsList';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
-
+import AnalyticsCards from './components/AnalyticsCards'
 
 // 🧩 Context לשיתוף WebSocket
 import MenuDisplay from './components/MenuDisplay';
@@ -89,7 +89,7 @@ function App() {
           // <Route path="/" element={<Login />} />
           // <Route path="/" element={<LoginPage />} /> */}
 
-          <Route path="/" element={<Login />} />
+          <Route path="/" element={<AnalyticsCards />} />
           <Route path="/events" element={<EventsList />} />
           <Route path="/share/:token" element={<EventShareRouter />} />
           <Route path="/event/:id" element={<EventDetails />} />
@@ -100,8 +100,6 @@ function App() {
           <Route path="/menu/:eventId/" element={<MenuDisplay />} />
           <Route path='/graph' element={<AcquisitionChart />} />
           <Route path="*" element={<div>404 Not Found</div>} />
-                  
-          <Route path="/" element={<Login/> }/>
           <Route path="/events" element={
             <ThemeProvider theme={theme}>
                <CssBaseline />
