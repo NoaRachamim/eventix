@@ -1,4 +1,5 @@
 
+//column.mapper.ts
 import { MenuAction, User } from "@eventix/shared";
 export const columnMappings = {
     user_events:{
