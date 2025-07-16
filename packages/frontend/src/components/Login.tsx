@@ -210,14 +210,14 @@ function Login() {
     try {
       const loginSuccessful = await loginUser(email, password);
       if (loginSuccessful) {
-        toast.success("Login successful!");
+        toast.success(t('Login.login_successful') );
         setTimeout(() => {
           const s = localStorage.getItem('eventSharedUrl');
           if (s != null) {
             localStorage.removeItem('eventSharedUrl');
             navigate(s);
           } else {
-            navigate('/events');
+            navigate('/AppHome');
           }}, 1000);
       }
     } catch (error: any) {

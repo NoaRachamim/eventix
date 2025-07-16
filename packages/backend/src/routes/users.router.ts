@@ -9,6 +9,7 @@ import { clearAuthCookies } from '../services/users.service';
 const router: Router = Router();
 
 // עדכון משתמש
+router.get('/accountNum/:id', usersController.getUserAccountNumber);
 router.put('/update/:id', usersController.updateUser);
 
 // שליפת משתמש מחובר (השארתי רק נתיב אחד)

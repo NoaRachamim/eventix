@@ -59,12 +59,20 @@ export async function getUserAcquisitionAnalytics(): Promise<any[]> {
   const today = new Date();
   const oneYearAgo = new Date(today);
   oneYearAgo.setFullYear(today.getFullYear() - 1);
+  const from = oneYearAgo.toISOString(); // ✅ הגדרה של from
+  const to = today.toISOString();        // ✅ הגדרה של to
 
+  // ✅ הדפסות למעקב
+  console.log('📆 From:', from);
+  console.log('📆 To:', to);
   const { data, error } = await supabase
     .from(tableName)
     .select('user_id, app_name, activity_date')
-    .gte('activity_date', oneYearAgo.toISOString().split('T')[0])
-    .lte('activity_date', today.toISOString().split('T')[0]);
+    .gte('activity_date', from) // כולל שעה
+    .lte('activity_date', to);
+
+
+  console.log('🔎 Fetched data from Supabase:', data);
 
   if (error) throw new Error(`Error fetching user activity: ${error.message}`);
   if (!data) throw new Error('No data returned from Supabase');
@@ -93,6 +101,6 @@ export async function getUserAcquisitionAnalytics(): Promise<any[]> {
       });
     }
   }
-
+  console.log('📊 Final result:', result);
   return result;
 }
