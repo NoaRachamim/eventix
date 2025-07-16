@@ -22,6 +22,8 @@ import usersRoutes from './routes/users.router';
 import shabbatRoutes from './routes/shabbat.router';
 import './services/socket.service'; 
 import { menuActionsController } from './controllers/menuActions.controller';
+import accountsRouter from './routes/accounts.router';
+import connecctionLocationsRouter from './routes/connectionLocations.router';
 
 
 
@@ -71,7 +73,8 @@ app.use(cookieParser());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-
+app.use('/api/locations',accountsRouter);
+app.use('/api/connectionLocations',connecctionLocationsRouter);
 
 
 // עבור כל בקשה שלא תואמת ל-API routes, החזר את קובץ index.html של ה-React
@@ -80,8 +83,6 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 //   res.sendFile(path.join(__dirname, '../../frontend/build', 'index.html'));
 // });
 // Routes
-
-
 
 
 // Start server
