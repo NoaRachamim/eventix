@@ -1,5 +1,4 @@
 import dotenv from 'dotenv';
-dotenv.config();
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
@@ -19,6 +18,7 @@ import userActivityRoutes from './routes/user_activity.router';
 import user_eventsRoutes from './routes/user_event.router';
 import usersRoutes from './routes/users.router';
 import './services/socket.service';
+dotenv.config();
 setupReminderCronJob();
 
 
