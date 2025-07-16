@@ -18,7 +18,6 @@ import AppHome from './components/HomePage';
 import MenuDisplay from './components/MenuDisplay';
 import Navbar from './components/Navbar';
 import SignupForm from './components/Signup/SignupForm';
-import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
 
 
 
@@ -84,10 +83,9 @@ function App() {
           </div>
           <h1>{t('title')}</h1>
               <LanguageSwitcher />
-              <AddUserActivity></AddUserActivity>
-              <MonthlyActiveUsersByApp></MonthlyActiveUsersByApp>
         </header> */}
-          <MonthlyActiveUsersByApp></MonthlyActiveUsersByApp>
+          {/* <MonthlyActiveUsersByApp></MonthlyActiveUsersByApp>
+          <AcquisitionChart></AcquisitionChart> */}
           <Navbar></Navbar>
 
           <Routes>
