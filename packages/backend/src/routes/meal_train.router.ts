@@ -20,7 +20,7 @@ router.post('/meal-train-dates/volunteer/:meal_train_date_id', MealTrainControll
 import express from 'express';
 
 
-router.get('/:userId',authMiddleware, MealTrainController.getMealTrains);
+router.get('/',authMiddleware, MealTrainController.getMealTrains);
 
 
 export default router;

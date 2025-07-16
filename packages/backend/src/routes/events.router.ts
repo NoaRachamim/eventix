@@ -4,6 +4,7 @@ import { authMiddleware } from '../middlewares/authMiddleware';
 
 const router: Router = Router();
 
+router.get('/user-events', authMiddleware, eventsController.getUserEventsWithFilter)
 router.get('/', eventsController.getAllEvents);
 router.get('/:id',authMiddleware, eventsController.getEventById);
 
