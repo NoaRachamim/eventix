@@ -77,7 +77,23 @@ export async function createEvent(event: Omit<Event, 'id'>): Promise<Event> {
     throw new Error(error.message);
   }
   if (!data) throw new Error('Failed to create event');
-  return mapKeys<Event>(data, toCamel as unknown as Record<string, keyof Event>);
+  const createdEvent = mapKeys<Event>(
+    data,
+    toCamel as unknown as Record<string, keyof Event>
+  );
+
+  try {
+    await createEventShareLink(
+      createdEvent.id,
+      createdEvent.createdBy,
+      'view_only'
+    );
+  } catch (err) {
+    console.error('שגיאה ביצירת קישור שיתוף:', err);
+  }
+
+  return createdEvent;
+
 }
 export async function getParticipantOfEvent(id: string): Promise<Object[] | undefined> {
   // שליפת כל רשומות user_event עם ה־eventId
@@ -345,7 +361,6 @@ export async function getEventPreviewHtml(id: string): Promise<string> {
     throw new Error('אירוע לא נמצא');
   }
 
-
   const templatePath = path.join(__dirname, '../../event-template.html');
 
   if (!fs.existsSync(templatePath)) {
@@ -419,3 +434,34 @@ export async function createEventShareLink(
   return whatsappUrl;
 }
 
+
+
+async function testCreateEvent() {
+  const eventData: Omit<Event, 'id' | 'actualCount'> = {
+    title: "אירוע בדיקה",
+    description: "תיאור לבדיקה",
+    location: "גבעתיים",
+    datetime: new Date('2025-09-01T18:30:00Z'),
+    language: "he",
+    mealType: "meat",
+    expectedCount: 50,
+    createdBy: "04fc1787-e65f-43fc-bed9-4c6902d760ba",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    isLimited: false,      
+    thumbnail: ' '
+  };
+
+  try {
+    const newEvent = await createEvent(eventData);
+    console.log('אירוע נוצר בהצלחה:', newEvent);
+  } catch (error) {
+    if (error instanceof Error) {
+      console.error('שגיאה ביצירת האירוע:', error.message);
+    } else {
+      console.error('שגיאה לא ידועה');
+    }
+  }
+
+}
+testCreateEvent();
