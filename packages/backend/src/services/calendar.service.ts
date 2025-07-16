@@ -1,6 +1,6 @@
-import {HebrewCalendar, HDate, Event } from '@hebcal/core';
+import { HebrewCalendar, HDate, Event } from '@hebcal/core';
 import moment from 'moment-timezone';
-import gematriya from 'gematriya'; 
+import gematriya from 'gematriya';
 
 export interface ShabbatCalendarEntry {
     date: Date;
@@ -18,8 +18,8 @@ export interface ShabbatCalendarEntry {
  * @returns מערך של אובייקטים מסוג ShabbatCalendarEntry.
  */
 // export const getUpcomingShabbatsFromCalendar = (startDate: Date, numShabbats: number = 8): ShabbatCalendarEntry[] => {
-export const getUpcomingShabbatsFromCalendar = (startDate: Date, numShabbats: number = 8, offset: number = 0): ShabbatCalendarEntry[] => {    
-const shabbats: ShabbatCalendarEntry[] = [];
+export const getUpcomingShabbatsFromCalendar = (startDate: Date, numShabbats: number = 8, offset: number = 0): ShabbatCalendarEntry[] => {
+    const shabbats: ShabbatCalendarEntry[] = [];
     let currentDate = moment(startDate).tz('Asia/Jerusalem');
 
     if (currentDate.day() !== 6) {
@@ -29,7 +29,7 @@ const shabbats: ShabbatCalendarEntry[] = [];
     if (currentDate.isBefore(moment(startDate).tz('Asia/Jerusalem').startOf('day'))) {
         currentDate = currentDate.add(7, 'days');
     }
-for (let j = 0; j < offset; j++) {
+    for (let j = 0; j < offset; j++) {
         currentDate = currentDate.add(7, 'days'); // קדם את התאריך בשבוע לכל דילוג
     }
     //מיפוי לפרשות מחוברות
@@ -50,7 +50,7 @@ for (let j = 0; j < offset; j++) {
 
         const hdate = new HDate(currentDate.toDate());
 
-       
+
         // קבלת פרשה בעברית
         const events = HebrewCalendar.calendar({
             start: currentDate.toDate(),
@@ -59,10 +59,10 @@ for (let j = 0; j < offset; j++) {
         });
 
         let parashaName = 'אין פרשה';
-        const parashaEvent = events.find((evItem: any) => { 
+        const parashaEvent = events.find((evItem: any) => {
             const desc = typeof evItem.getDesc === 'function' ? evItem.getDesc() : evItem.desc;
-            
-            
+
+
             const isParashatCategory = evItem.getCategory && evItem.getCategory() === 'parashat';
             const isParashatDesc = desc && desc.includes('Parashat');
 
@@ -90,7 +90,7 @@ for (let j = 0; j < offset; j++) {
                 console.error("Failed to render parasha in Hebrew using locale, falling back to description. Error:", e ? e.message || e : 'Unknown error');
                 tempParashaName = typeof parashaEvent.getDesc === 'function' ? parashaEvent.getDesc() : parashaEvent.desc;
                 const cleanedEnglishParasha = tempParashaName.replace(/פרשת\s*/g, '').replace(/Parashat\s*/i, '').trim();
-                
+
                 parashaName = combinedParashaMap[cleanedEnglishParasha] || cleanedEnglishParasha;
             }
         }
@@ -99,8 +99,7 @@ for (let j = 0; j < offset; j++) {
         let hebDateString: string;
         try {
             const dayNum = hdate.getDate();
-            const dayPart = gematriya(dayNum); 
-
+            const dayPart = gematriya(dayNum);
             const englishMonthName = hdate.getMonthName();
             const hebrewMonthsMap: { [key: string]: string } = {
                 "Nisan": "ניסן", "Iyyar": "אייר", "Sivan": "סיון", "Tamuz": "תמוז",
@@ -109,15 +108,12 @@ for (let j = 0; j < offset; j++) {
                 "Adar I": "אדר א", "Adar II": "אדר ב"
             };
             const monthPart = hebrewMonthsMap[englishMonthName] || englishMonthName;
-
             const yearNum = hdate.getFullYear();
-            
-            let hebrewYearLetters = gematriya(yearNum % 1000, { limit: 3 }); 
+            let hebrewYearLetters = gematriya(yearNum % 1000, { limit: 3 });
             if (yearNum >= 5000 && !hebrewYearLetters.startsWith('ה')) {
-                 hebrewYearLetters = "ה'" + hebrewYearLetters;
+                hebrewYearLetters = "ה'" + hebrewYearLetters;
             }
             hebrewYearLetters = hebrewYearLetters.replace(/""/g, '"');
-
             hebDateString = `${dayPart} ${monthPart} ${hebrewYearLetters}`;
 
         } catch (e: any) {
@@ -131,9 +127,7 @@ for (let j = 0; j < offset; j++) {
             dateHebrew: hebDateString,
             parasha: parashaName
         });
-
         currentDate.add(7, 'days');
     }
-
     return shabbats;
 };

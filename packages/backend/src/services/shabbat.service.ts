@@ -2,51 +2,49 @@ import { getUpcomingShabbatsFromCalendar } from './calendar.service';
 import { supabase } from './database.service';
 import moment from 'moment-timezone';
 
-// ממשקים עבור מבנה הנתונים הסופי לפרונטאנד
-interface ShabbatDataForFrontend {
-    dateEnglish: string;
-    dateHebrew: string;
-    parasha: string;
-    locations: LocationDataForFrontend[];
-}
+// // ממשקים עבור מבנה הנתונים הסופי לפרונטאנד
+// interface ShabbatDataForFrontend {
+//     dateEnglish: string;
+//     dateHebrew: string;
+//     parasha: string;
+//     locations: LocationDataForFrontend[];
+// }
 
-interface LocationDataForFrontend {
-    type: string;
-    name: string;
-    subtitle: string;
-    people: string;
-    myStatus: string;
-}
+// interface LocationDataForFrontend {
+//     type: string;
+//     name: string;
+//     subtitle: string;
+//     people: string;
+//     myStatus: string;
+// }
+import { ShabbatDataForFrontend } from '../../../shared/src/types';
+import { LocationDataForFrontend } from '../../../shared/src/types';
 
 export const shabbatService = {
-    /**
-     * מחזירה רשימה של שבתות קרובות, כולל מיקומים ותכניות עבור המשתמש המחובר.
-     *
-     * @param userId ה-ID של המשתמש המחובר (כפי שמגיע מ-req.user.userId).
-     * @param limit מספר השבתות המקסימלי להחזרה (ברירת מחדל: 4).
-     * @param offset מספר השבתות לדלג עליהן (עבור "טען עוד").
-     * @returns מערך של אובייקטי ShabbatDataForFrontend.
-     */
-    getAllUpcomingShabbats: async (userId: string, limit: number = 4, offset: number = 0): Promise<ShabbatDataForFrontend[]> => {
+    getAllUpcomingShabbats: async (
+        userId: string, 
+        limit: number = 4, 
+        offset: number = 0
+    ): Promise<ShabbatDataForFrontend[]> => {
         try {
+            // שליפת account_id של המשתמש
             const { data: userData, error: userError } = await supabase
                 .from('users')
                 .select('account_id')
                 .eq('id', userId)
-                .single(); //  מצפים לרשומה אחת
+                .single();
 
             if (userError) {
                 console.error('Error fetching user account_id:', userError.message);
                 throw new Error('Failed to retrieve user account information.');
             }
-
             if (!userData || !userData.account_id) {
                 console.warn(`User ${userId} not found or has no account_id.`);
                 return [];
             }
             const accountId = userData.account_id;
 
-
+            // קבלת שבתות מהלוח
             const allCalendarShabbats = getUpcomingShabbatsFromCalendar(new Date(), offset + limit + 2);
             const selectedShabbats = allCalendarShabbats.slice(offset, offset + limit);
 
@@ -54,17 +52,17 @@ export const shabbatService = {
                 return [];
             }
 
+            // שליפת מיקומי המשתמש
             const { data: locationsData, error: locationsError } = await supabase
                 .from('locations')
                 .select('id, name, address, location_type')
-                .eq('account_id', accountId); // שימוש ב-accountId שזה עתה שלפנו
+                .eq('account_id', accountId);
 
             if (locationsError) {
                 console.error('Error fetching locations:', locationsError.message);
                 throw new Error('Failed to retrieve location data.');
             }
             const allUserLocations = locationsData || [];
-
 
             if (allUserLocations.length === 0) {
                 return selectedShabbats.map(shabbat => ({
@@ -75,7 +73,7 @@ export const shabbatService = {
                 }));
             }
 
-            const userLocationIds = allUserLocations.map((loc: { id: string; }) => loc.id);
+            const userLocationIds = allUserLocations.map(loc => loc.id);
             const shabbatDatesStrings = selectedShabbats.map(s => moment(s.date).format('YYYY-MM-DD'));
 
             if (userLocationIds.length === 0 || shabbatDatesStrings.length === 0) {
@@ -87,18 +85,47 @@ export const shabbatService = {
                 }));
             }
 
-            // שאילתה אחת לטבלת 'plans' שתכיל את כל הנתונים שאנחנו צריכים
+            // שליפת תוכניות (plans) לכל התאריכים הנבחרים, בלי לסנן לפי location_id
             const { data: plansData, error: plansError } = await supabase
                 .from('plans')
-                .select('id, location_id, date, status, account_id') // הוספנו account_id כדי לסנן לפי המשתמש המחובר
-                .in('location_id', userLocationIds) // סינון לפי מיקומי המשתמש
-                .in('date', shabbatDatesStrings); // סינון לפי תאריכי השבת
+                .select('id, location_id, date, status, account_id')
+                .in('date', shabbatDatesStrings);
 
             if (plansError) {
                 console.error('Error fetching plans:', plansError.message);
                 throw new Error('Failed to retrieve plans data.');
             }
             const allRelevantPlans = plansData || [];
+
+            // ➕ הוספת שליפת location_connections
+            const { data: locationConnectionsData, error: locationConnectionsError } = await supabase
+                .from('location_connections')
+                .select('*');
+
+            if (locationConnectionsError) {
+                console.error('Error fetching location connections:', locationConnectionsError.message);
+                throw new Error('Failed to retrieve location connection data.');
+            }
+            const locationConnections = locationConnectionsData || [];
+
+            // שליפת שמות חשבונות למיפוי account_id => name
+            const allAccountIdsInPlans = Array.from(new Set(allRelevantPlans.map(p => p.account_id)));
+            let accountsMap: Map<string, string> = new Map();
+
+            if (allAccountIdsInPlans.length > 0) {
+                const { data: accountsNamesData, error: accountsNamesError } = await supabase
+                    .from('accounts')
+                    .select('id, name')
+                    .in('id', allAccountIdsInPlans);
+
+                if (accountsNamesError) {
+                    console.error('Error fetching account names for plans:', accountsNamesError.message);
+                } else {
+                    accountsNamesData?.forEach(account => {
+                        accountsMap.set(account.id, account.name);
+                    });
+                }
+            }
 
             const finalShabbats: ShabbatDataForFrontend[] = [];
 
@@ -111,32 +138,59 @@ export const shabbatService = {
                 for (const userLocation of allUserLocations) {
                     const locationId = userLocation.id;
 
-                    // מציאת כל התכניות  עבור המיקום והתאריך הספציפיים של השבת
-                    const plansForThisLocationAndShabbat = allRelevantPlans.filter(
-                        (p: { location_id: any; date: string | Date; }) =>
-                            p.location_id === locationId && moment(p.date).format('YYYY-MM-DD') === currentShabbatDateString
-                    );
+                    // סינון תוכניות לפי קשרים ב-location_connections
+                    const plansForThisLocationAndShabbat = allRelevantPlans.filter(plan => {
+                        const planDateStr = moment(plan.date).format('YYYY-MM-DD');
+                        if (planDateStr !== currentShabbatDateString) return false;
 
-                    // myStatus: מציאת הסטטוס האישי של המשתמש למיקום ולשבת זו מתוך טבלת PLANS
+                        // בדיקה בטבלת location_connections האם יש קשר בין המשתמש + מיקום לבין המשתמש + מיקום של התוכנית
+                        return locationConnections.some(conn =>
+                            conn.account_a_id === accountId &&
+                            conn.location_a_id === locationId &&
+                            conn.account_b_id === plan.account_id &&
+                            conn.location_b_id === plan.location_id
+                        );
+                    });
+
+                    // מציאת הסטטוס שלי (של המשתמש המחובר) באותו מיקום ושבת
                     let myStatusValue = '?';
                     const userPlanForThisShabbatAndLocation = plansForThisLocationAndShabbat.find(
-                        (p: { account_id: string; }) => p.account_id === accountId
+                        p => p.account_id === accountId
                     );
-
-                    if (userPlanForThisShabbatAndLocation && userPlanForThisShabbatAndLocation.status) {
+                    if (userPlanForThisShabbatAndLocation?.status) {
                         myStatusValue = userPlanForThisShabbatAndLocation.status;
                     }
 
                     // peopleCount: ספירת אנשים רשומים למיקום ולשבת זו
                     const peopleCount = plansForThisLocationAndShabbat.length;
 
+                    let confirmedCount = 0;
+                    let pendingCount = 0;
+                    const confirmedNames: string[] = [];
+                    const pendingNames: string[] = [];
+
+                    for (const plan of plansForThisLocationAndShabbat) {
+                        const accountName = accountsMap.get(plan.account_id) || `חשבון ${plan.account_id.substring(0, 4)}`;
+                        if (plan.status === 'going') {
+                            confirmedCount++;
+                            confirmedNames.push(accountName);
+                        } else if (plan.status === 'maybe') {
+                            pendingCount++;
+                            pendingNames.push(accountName);
+                        }
+                    }
 
                     locationsForThisShabbat.push({
                         type: userLocation.location_type || 'home',
                         name: userLocation.name,
                         subtitle: userLocation.address,
-                        people: `${peopleCount} people`,
-                        myStatus: myStatusValue
+                        // people: `${peopleCount} people`,
+                        // myStatus: myStatusValue
+                        myStatus: myStatusValue,
+                        confirmedCount,
+                        pendingCount,
+                        confirmedNames,
+                        pendingNames,
                     });
                 }
 
@@ -144,7 +198,7 @@ export const shabbatService = {
                     dateEnglish: shabbat.dateEnglish,
                     dateHebrew: shabbat.dateHebrew,
                     parasha: shabbat.parasha,
-                    locations: locationsForThisShabbat
+                    locations: locationsForThisShabbat,
                 });
             }
 
@@ -152,7 +206,6 @@ export const shabbatService = {
 
         } catch (error) {
             console.error('Error in shabbatService.getAllUpcomingShabbats:', error);
-            // חשוב לזרוק שגיאה עם הודעה כללית למשתמש
             throw new Error('Failed to fetch upcoming shabbats due to a service error. Please try again later.');
         }
     },
@@ -384,3 +437,4 @@ export const shabbatService = {
     }
 
 };
+

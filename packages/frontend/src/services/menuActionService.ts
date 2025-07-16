@@ -1,4 +1,4 @@
-import { AssignedMenuItem,MenuAction,MenuActionData} from '@eventix/shared/src'; 
+import { AssignedMenuItem,MenuAction,MenuActionData} from '@eventix/shared'; 
 import { getRequest ,postRequest} from './apiServices';
 interface MenuActionResponse {
   success: boolean;

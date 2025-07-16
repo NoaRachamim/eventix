@@ -13,7 +13,8 @@ export const shabbatController = {
             if (user && user.userId) {
                 userId = user.userId;
             } else {
-                console.error("No authenticated user in req.user. Cannot proceed without userId.");
+                // userId = "ee340e39-a217-4e2b-9196-db98f2dea662"
+                  console.error("No authenticated user in req.user. Cannot proceed without userId.");
             }
 
             if (!userId) {
@@ -21,6 +22,7 @@ export const shabbatController = {
             }
 
 
+           
             // הגדרת ברירות מחדל למקרה שהפרמטרים לא נשלחו או לא תקינים
             let limit = 4;
             let offset = 0;

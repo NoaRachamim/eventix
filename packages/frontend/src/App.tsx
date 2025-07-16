@@ -78,6 +78,7 @@ function App() {
     <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
       <Router>
         <Navbar></Navbar>
+
         <Routes>
           {/* // <Route path="/events" element={<EventsList />} />
           // <Route path="/event/:id" element={<EventDetails />} />
