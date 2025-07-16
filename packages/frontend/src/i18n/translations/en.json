@@ -204,5 +204,10 @@
     "army": "Army",
     "birthday": "Birthday",
     "cancel": "Cancel"
+  },
+  "NewUsersCard": {
+    "title": "New Users This Month",
+    "description": "New users that signed up this month",
+    "no_users": "No new users in the last 30 days"
   }
 }

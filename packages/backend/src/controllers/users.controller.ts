@@ -450,7 +450,7 @@ export const usersController = {
       return res.status(200).json({ success: true, count });
     } catch (error) {
       console.error('Error retrieving user count:', error);
-      return res.status(500).json({ success: false, error: 'Error retrieving user count' });
+        return res.status(500).json({ success: false, error: 'Error retrieving user count' });
     }
   },
 };

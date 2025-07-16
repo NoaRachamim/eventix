@@ -13,6 +13,7 @@ import i18n from './i18n/i18n';
 import AcquisitionChart from './components/AcquisitionChart';
 import { ToastContainer } from 'react-toastify';
 import SignupForm from './components/Signup/SignupForm';
+import  Card  from './components/AnalyticsCards';
 
 
 function App() {
@@ -42,7 +43,7 @@ function App() {
           // <Route path="/" element={<Login />} />
           // <Route path="/" element={<LoginPage />} /> */}
 
-          <Route path="/" element={<Login />} />
+          <Route path="/" element={<Card />} />
           <Route path="/events" element={<EventsList />} />
           <Route path="/share/:token" element={<EventShareRouter />} />
           <Route path="/event/:id" element={<EventDetails />} />
