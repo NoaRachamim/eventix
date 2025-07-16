@@ -13,7 +13,7 @@ declare global {
     }
 }
 const LoginPage: React.FC = () => {
-    const { setUser } = useAuth();
+    const { login } = useAuth();
     const navigate = useNavigate();
     // This is the function that will be automatically called by the Google library
     // after the user successfully logs in with Google and authorizes access to the app.
@@ -29,12 +29,11 @@ const LoginPage: React.FC = () => {
                     localStorage.removeItem('eventSharedUrl');
                     navigate(s);
                 } else {
-                    // הפעלת פונקציה אסינכרונית מתוך סט-טיימאאוט
                     (async () => {
                         try {
                             const fetchedUser = await fetchAuthenticatedUser();
-                            setUser(fetchedUser);
-                            navigate('/home');
+                            login(fetchedUser);
+                            navigate('/AppHome');
                         } catch (err) {
                             console.error('Failed to fetch user:', err);
                         }
@@ -61,8 +60,10 @@ const LoginPage: React.FC = () => {
     // useEffect to initialize the Google library and display the button when the component loads.
     useEffect(() => {
         const interval = setInterval(() => {
+            const buttonDiv = document.getElementById("google-signin-button");
             // The Google object will only be available after the GSI library has been successfully loaded from index.html
-            if (window.google && window.google.accounts && document.getElementById("google-signin-button")) {
+            if (window.google && window.google.accounts && buttonDiv&&buttonDiv.childNodes.length === 0 ) {
+                buttonDiv.innerHTML = ""; // 🧼 נקה לפני render כדי לא למנוע רנדר כפול
                 clearInterval(interval);
                 // Initialize the Google Identity Services library
                 window.google.accounts.id.initialize({
@@ -74,7 +75,7 @@ const LoginPage: React.FC = () => {
                 // Display the Google login button
                 window.google.accounts.id.renderButton(
                     // The element where the button will be displayed
-                    document.getElementById("google-signin-button")!,
+                    buttonDiv,
                     {
                         theme: "outline",      // Button style
                         size: "large",         // Button size

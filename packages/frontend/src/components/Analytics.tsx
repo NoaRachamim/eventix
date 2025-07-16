@@ -9,34 +9,35 @@ import { IconType } from 'react-icons';
 function Analytics() {
   const { t }: { t: (key: string) => string } = useTranslation();
   const UserIcon = FaUserCircle as React.FC;
+
   const statisticsCards = [
     {
-      title: "סטטיסטיקות כלליות",
+      title: t('Analytics.title_general'),
       icon: FaChartBar,
       link: "/general-statistics",
       gradient: "linear-gradient(135deg, #2b6a2c 0%, #4ca64a 50%, #78c27b 100%)",
-      description: "צפה בנתונים ובסטטיסטיקות של הפעילות במערכת" 
+      description: t('Analytics.description_general')
     },
     {
-      title: "סטטיסטיקות אירועים",
+      title: t('Analytics.title_events') ,
       icon: FaCalendarAlt,
       link: "/events-statistics",
       gradient: "linear-gradient(135deg, #2b6a2c 0%, #4ca64a 50%, #78c27b 100%)",
-      description: "צפה בנתונים ובסטטיסטיקות של האירועים"
+      description: t('Analytics.description_events')
     },
     {
-      title: "סטטיסטיקות שבתות",
+      title: t('Analytics.title_shabbat') ,
       icon: FaHome,
       link: "/shabat-statistics",
       gradient: "linear-gradient(135deg, #2b6a2c 0%, #4ca64a 50%, #78c27b 100%)",
-      description:  "צפה בנתונים ובסטטיסטיקות של השבתות" 
+      description: t('Analytics.description_shabbat') 
     },
     {
-      title: "סטטיסטיקות ארוחות",
+      title: t('Analytics.title_meals'),
       icon: FaUtensils,
       link: "/meals-statistics",
       gradient: "linear-gradient(135deg, #2b6a2c 0%, #4ca64a 50%, #78c27b 100%)",
-      description: "צפה בנתונים ובסטטיסטיקות של הארוחות" 
+      description: t('Analytics.description_meals') 
     }
   ];
 
