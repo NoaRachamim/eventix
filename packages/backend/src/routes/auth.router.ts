@@ -7,6 +7,8 @@ import { authMiddleware } from '../middlewares/authMiddleware';
 
 
 const router: Router = Router();
+router.post('/forgot-password', AuthController.forgotPassword);
+
 router.get('/user', authMiddleware, AuthController.getAuthenticatedUser);
 
 router.post('/google/register', AuthController.googleRegister);

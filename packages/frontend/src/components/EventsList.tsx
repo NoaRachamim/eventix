@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import eventService from '../services/eventsService';
 import { Event } from '@eventix/shared';
@@ -151,6 +152,12 @@ function EventsList() {
   const clearSelection = () => {
     setSelectedEvent(null);
   };
+
+  useEffect(() => {
+    loadEvents();
+    checkHealth();
+  }, []);
+
   return (
     <div>
       <header style={{
@@ -160,9 +167,9 @@ function EventsList() {
         padding: '8px 10px',
         backgroundColor: '#282C34',
         color: 'white'
-      }}>
-        <h2>{t('EventList.events')} ({totalItem})</h2>
-      </header>
+}}>
+  <h2>{t('EventList.events')} ({totalItem})</h2>
+</header>
       <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
 
         {/* כפתור הוספת אירוע */}

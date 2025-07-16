@@ -1,5 +1,5 @@
-import { DietaryRestriction, User } from '@eventix/shared';
-import { deleteRequest, getRequest, postRequest, putRequest } from './apiServices';
+import { User } from '@eventix/shared';
+import { getRequest, postRequest, putRequest, deleteRequest } from './apiServices';
 
 interface UserResponse {
   success: boolean;
@@ -21,6 +21,12 @@ export interface UserProfile {
   dietaryRestrictions: string[];
   // שדות נוספים לפי השרת
 }
+interface DietaryRestriction {
+  id: string;
+  name: string;
+  // Add other fields as needed
+}
+
 interface DietaryRestrictionsResponse {
   success: boolean;
   data: DietaryRestriction[];

@@ -1,6 +1,6 @@
-import dotenv from 'dotenv';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
+import dotenv from 'dotenv';
 import express from 'express';
 import path from 'path';
 import { setupReminderCronJob } from './cron-jobs/reminder.cron';
@@ -12,6 +12,7 @@ import eventsRoutes from './routes/events.router';
 import healthRoutes from './routes/health';
 import menuActionRoutes from './routes/menuActions.router';
 import notificationroutes from './routes/notification.routes';
+import passwordRouter from './routes/password.router';
 import shabbatRoutes from './routes/shabbat.router';
 import shareLinkRoutes from './routes/share-link.routes';
 import userActivityRoutes from './routes/user_activity.router';
@@ -38,6 +39,8 @@ app.use(cookieParser());
 
 
 // Routes
+app.use('/api/password', passwordRouter);
+
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
 app.use('/api/auth', authRoutes); 
