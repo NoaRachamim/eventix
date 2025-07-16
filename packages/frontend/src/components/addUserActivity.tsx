@@ -25,7 +25,7 @@ const AddUserActivity = () => {
             const response = await fetchAddUserActivity(appName);            
             // const data = await response.json();
             console.log('Activity added:', response);
-            toast.success('Activity added')
+            // toast.success('Activity added')
         }
         catch (error: any) {
             console.error(error);
