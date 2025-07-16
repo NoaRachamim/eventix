@@ -18,6 +18,7 @@ import AppHome from './components/HomePage';
 import MenuDisplay from './components/MenuDisplay';
 import Navbar from './components/Navbar';
 import SignupForm from './components/Signup/SignupForm';
+import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
 
 
 
@@ -86,6 +87,7 @@ function App() {
               <AddUserActivity></AddUserActivity>
               <MonthlyActiveUsersByApp></MonthlyActiveUsersByApp>
         </header> */}
+          <MonthlyActiveUsersByApp></MonthlyActiveUsersByApp>
           <Navbar></Navbar>
 
           <Routes>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-
 import { toast } from 'react-toastify';
+import { Bar, BarChart, CartesianGrid, Cell, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { fetchMonthlyActiveUsersByApp } from '../services/userActivityService';
 
 type ActiveUsers = {
@@ -134,7 +134,7 @@ const MonthlyActiveUsersByApp = () => {
             מספר המשתמשים הפעילים החודש לכל אפליקציה
           </h2>
 
-          {/* {dataForChart.length > 0 && (
+          {dataForChart.length > 0 && (
             <ResponsiveContainer width="100%" height={400}>
               <BarChart data={dataForChart} margin={{ top: 50, right: 30, left: 20, bottom: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" />
@@ -165,7 +165,7 @@ const MonthlyActiveUsersByApp = () => {
                   {dataForChart.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={getColor(index)} />
                   ))}
-                </Bar> */}
+                </Bar>
                 {/* {dataForChart.map((entry, index) => (
                   <Bar
                     key={`bar-${index}`}
@@ -213,9 +213,9 @@ const MonthlyActiveUsersByApp = () => {
                   })}
                 </Bar> */}
 
-              {/* </BarChart>
+              </BarChart>
             </ResponsiveContainer>
-          )} */}
+          )}
         </div>
     </div>
   );
