@@ -292,16 +292,6 @@ export interface ShabbatDataForFrontend {
     parasha: string;
     locations: LocationDataForFrontend[];
 }
-export interface LocationDataForFrontend {
-    type: string;
-    name: string;
-    subtitle: string;
-    myStatus: string;
-    confirmedCount: number;
-    pendingCount: number;
-    confirmedNames: string[];
-    pendingNames: string[];
-}
 export interface connectionLocations{
   createdAt?:Date,
   accountIdA:string,

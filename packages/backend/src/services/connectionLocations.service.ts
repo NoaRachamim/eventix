@@ -1,4 +1,4 @@
-import {connectionLocations} from '@eventix/shared';
+import {connectionLocations} from '@eventix/shared/src';
 import { supabase } from './database.service';
 import { columnMappings, mapKeys } from './column.mapper';
 

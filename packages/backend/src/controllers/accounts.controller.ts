@@ -3,12 +3,12 @@ import { accountsService } from "../services/accounts.service";
 
 export const accountController={
 
-    getLocationsByAccountId:async (req:Request,res:Response)=>{
+    getLocationsByUserId:async (req:Request,res:Response)=>{
         try{
-            const account_id=req.params.account_id;
-            if(!account_id)
-                return res.status(404).json({ message: 'Missing account_id' });
-            const locations=await accountsService.getLocationsByAccountId(account_id);
+            const user_id=req.params.user_id;
+            if(!user_id)
+                return res.status(404).json({ message: 'Missing user_id' });
+            const locations=await accountsService.getLocationsByUserId(user_id);
             return res.status(200).json(locations);
         }catch(error){
             console.error('error in controller',error);
