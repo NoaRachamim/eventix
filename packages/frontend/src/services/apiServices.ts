@@ -1,4 +1,68 @@
 import { EventsResponse } from '@eventix/shared';
+// import axios, { AxiosInstance } from 'axios';
+// import Cookies from 'js-cookie';
+
+
+
+
+// apiService.interceptors.request.use(
+//   (config) => {
+//     const token = Cookies.get('token'); // לקרוא מה-cookie
+//     if (token) {
+//       config.headers['Authorization'] = `Bearer ${token}`;
+//     }
+//     return config;
+//   },
+//   (error) => Promise.reject(error)
+// );
+
+
+// apiService.interceptors.response.use(
+//   (response) => response,
+//   (error) => {
+//     if (error.response) {
+//       console.error('Server Error:', error.response.data.message || error.response.statusText);
+//     } else if (error.request) {
+//       console.error('No response received:', error.request);
+//     } else {
+//       console.error('Error setting up request:', error.message);
+//     }
+//     return Promise.reject(error);
+//   }
+// );
+
+
+
+
+// export const getRequest = async <T>(endpoint: string): Promise<T> => {
+//   const response = await apiService.get<T>(endpoint);
+//   return response.data;
+// };
+
+
+// export const postRequest = async <T>(endpoint: string, data: any): Promise<T> => {
+//   const response = await apiService.post<T>(endpoint, data);
+//   return response.data;
+// };
+
+
+
+// export const putRequest = async <T>(endpoint: string, data: any): Promise<T> => {
+//   const response = await apiService.put<T>(endpoint, data);
+//   return response.data;
+// };
+
+
+// export const deleteRequest = async <T>(endpoint: string): Promise<T> => {
+//   const response = await apiService.delete<T>(endpoint);
+//   return response.data;
+// };
+
+
+// export const checkHealth = async () => {
+//   const response = await apiService.get('/health');
+//   return response.data;
+// };
 import axios from 'axios';
 // import AxiosInstance } from 'axios';
 
@@ -29,17 +93,6 @@ export const apiService  = axios.create({
   },
 });
 
-apiService.interceptors.request.use(
-  (config) => {
-    const token = Cookies.get('token');
-    if (token && config.headers) {
-      config.headers['Authorization'] = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error: any) => Promise.reject(error)
-);
-
 // בקשת טוקן מה־cookie והוספה לכותרת
 // apiService.interceptors.request.use(
 //   (config:any) => {
@@ -53,10 +106,9 @@ apiService.interceptors.request.use(
 // );
 // טיפול בתשובות שגיאה
 // Handle global response errors
-// ==========================================================
 apiService.interceptors.response.use(
-  (response: any) => response,
-  (error: any) => {
+  (response:any) => response,
+  (error:any) => {
     if (error.response) {
       console.error('Server Error:', error.response.data.message || error.response.statusText);
     } else if (error.request) {
@@ -98,7 +150,6 @@ export const CheckHealth = async () => {
   const response = await apiService.get('/health');
   return response.data;
 };
-// :white_check_mark: NEW: Fetch all dietary restriction names from the server
 
 // ✅ NEW: Fetch all dietary restriction names from the server
 export type DietaryOption = {
@@ -118,10 +169,6 @@ export const fetchDietaryRestrictions = async (): Promise<DietaryOption[]> => {
     throw new Error('Could not fetch dietary restrictions');
   }
 };
-
-
-
-
 export const checkPermission = async (eventId: string, userId: string): Promise<boolean | null> => {
   try {
     const result = await getRequest<CheckPermissionResponse>(`/menu-actions/createEditAndRemoveDishRoute/${eventId}/${userId}`);

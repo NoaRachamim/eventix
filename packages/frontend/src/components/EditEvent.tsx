@@ -1,8 +1,5 @@
-import { Event as SharedEvent, MealType } from '@eventix/shared';
+import { Event, MealType } from '@eventix/shared';
 import { useTranslation } from 'react-i18next';
-
-// Extend Event type to include isLimited if missing
-type Event = SharedEvent & { isLimited?: boolean };
 
 const mealTypes: MealType[] = ['meat', 'dairy', 'vegetarian', 'vegan', 'kosher', 'bbq', 'other'];
 

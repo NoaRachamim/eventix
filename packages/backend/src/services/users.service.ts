@@ -2,11 +2,6 @@ import { User } from '@eventix/shared';
 import { Response } from 'express';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
-
-
-// import jwt from 'jsonwebtoken'; // Removed duplicate import
-
-
 // Import the Google authentication library
 import { OAuth2Client } from 'google-auth-library';
 //A library that enables the creation and validation of JSON Web Tokens in JavaScript.
@@ -136,10 +131,10 @@ export function setAuthCookies(res: Response, user: { id: string, email: string 
  * @returns Basic user info object or null if not found
  */
 export async function getAuthenticatedUserInfo(id: string):
-   Promise<Pick<User, 'id' | 'name' | 'email' | 'passwordHash' | 'googleId' | 'role' | 'language' | 'dietaryRestrictions'> | null> {
+   Promise<Pick<User, 'id' | 'name' | 'email' | 'passwordHash' | 'googleId' | 'role' | 'imageUrl' | 'language' | 'dietaryRestrictions'> | null> {
    const user = await getUserById(id);
    if (!user) return null;
-   const { id: userId, name, email, passwordHash, googleId, role, language, dietaryRestrictions } = user;
+   const { id: userId, name, email, passwordHash, googleId, role, profile_image, language, dietaryRestrictions } = user;
    return {
       id: userId,
       name,
@@ -147,7 +142,8 @@ export async function getAuthenticatedUserInfo(id: string):
       passwordHash,
       googleId,
       role,
-      language: language || 'he', // Default to 'he' if not set
+      language: language || 'he', // Default to 'en' if not set
+      imageUrl: profile_image || '',
       dietaryRestrictions: dietaryRestrictions || [],
       // אם רוצים אפשר להוסיף default
    };
@@ -466,17 +462,9 @@ export const unlinkGoogle = async (userId: string) => {
    if (error) {
       console.error('Error unlinking Google ID:', error);
       throw error;
-    }
-    return data;
    }
- 
-export function generatePasswordResetToken(email: string): string {
-  const JWT_SECRET = process.env.JWT_SECRET!;
-  return jwt.sign({ email }, JWT_SECRET, { expiresIn: '30m' });
-};
-
- 
-
+   return data;
+}
 
 export const saveImageUrl = async (userId: string, imageUrl: string) => {
    const { data, error } = await supabase

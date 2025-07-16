@@ -13,7 +13,6 @@
     "@eventix/shared": "^1.0.0",
     "@hebcal/core": "^5.10.0",
     "@supabase/supabase-js": "^2.49.8",
-    
     "axios": "^1.10.0",
     "bcryptjs": "^3.0.2",
     "cookie-parser": "^1.4.7",
@@ -49,5 +48,3 @@
     "typescript": "5.3.3"
   }
 }
-
-
