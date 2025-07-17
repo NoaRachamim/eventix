@@ -19,9 +19,6 @@
     "login_successful": "Login successful!",
     "login_failed": "Login failed. Please try again."
   },
-  
-  
- 
   "ChangePassword": {
     "title": "Change Password",
     "currentPassword": "Current Password",
@@ -62,7 +59,6 @@
       "allergy": "Allergy",
       "supervision": "Supervision"
     },
-   
     "passwordStrengthLabel": {
       "label": "Password Strength",
       "weak": "Weak",
@@ -75,7 +71,6 @@
       "emailExists": "Email already registered. Please login",
       "error": "Google login error"
     },
-    
     "imageUploader": {
       "uploadTooltip": "Click to upload image",
       "altText": "Profile image",
@@ -247,7 +242,6 @@
     "error_prefix": "error",
     "Unknown error": "Unknown error"
   }
-
   },
   "Profile": {
     "Not entered yet": "Not entered yet",
@@ -267,7 +261,7 @@
     "name_error": "Name must contain only Hebrew or English letters",
     "save_success": "All changes saved successfully!",
     "save_error": "Something went wrong. Please try again.",
-    "image_uploaded": "✅ Image saved successfully!",
+    "image_uploaded": ":white_check_mark: Image saved successfully!",
     "image_uploaded_hint": "To view the updated image, click the refresh button.",
     "delete_image": "Delete Image",
     "delete_image_confirm": {
@@ -277,13 +271,13 @@
       "cancel": "Cancel"
     },
     "delete_image_success": "Image removed successfully",
-    "delete_image_error": "Error removing image ❌",
-    "upload_error": "Error uploading image ❌",
+    "delete_image_error": "Error removing image :x:",
+    "upload_error": "Error uploading image :x:",
     "upload_tooltip": "Click to upload image",
     "profile_image_alt": "Profile Image",
     "change_password": "Change Password",
     "notification_preferences": "Notification Preferences",
-    "unlink_google": "❌ Unlink Google Account",
+    "unlink_google": ":x: Unlink Google Account",
     "logout": "Logout",
     "logout_confirm": {
       "title": "Are you sure you want to log out?",
@@ -315,17 +309,13 @@
     "cancel": "Cancel"
   }
 ,
-  
-
 "AppHome":{
   "shabat_title": "Shabbat Synchronization",
   "shabat_second_title": "Weekly Coordination",
   "shabat_description": "Coordinate with family and friends where to spend Shabbat and holidays",
-
   "event_title": "Event Planning",
   "event_second_title": "Potluck Coordination",
   "event_description": "Organize potluck events with smart food coordination and avoid duplication",
-
   "meal_train_title": "Meal Train",
   "meal_train_second_title": "Care Coordination",
   "meal_train_description": "Support families during challenging times with coordinated meal delivery"

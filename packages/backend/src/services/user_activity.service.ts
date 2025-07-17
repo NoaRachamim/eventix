@@ -1,11 +1,10 @@
-import { UUID } from "crypto";
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 
 const tableName = 'user_activity';
 const { toCamel, toSnake } = columnMappings.userActivity;
 
-export async function addUserActivity(appName: string, userId: UUID): Promise<any> {
+export async function addUserActivity(appName: string, userId: string | undefined): Promise<any> {
   const activityData = mapKeys(
     { app_name: appName, user_id: userId },
     toSnake
@@ -17,7 +16,8 @@ export async function addUserActivity(appName: string, userId: UUID): Promise<an
     .single();
   if (error) throw new Error(`Error inserting data: ${error.message}`);
   if (!data) throw new Error('Failed to create user activity');
-  return data; // מחזירים את הנתונים שהוזנו
+  // return data; // מחזירים את הנתונים שהוזנו
+  return true;
 };
 
 export async function getMonthlyActiveUsersByApp(): Promise<any> {
@@ -37,7 +37,7 @@ export async function getMonthlyActiveUsersByApp(): Promise<any> {
   }
   if (!data) throw new Error('No data found');
 
-  const activeUsersByApp: { [key: string]: Set<string> } = {};
+  const activeUsersByApp: { [appName: string]: Set<string> } = {};
 
   data.forEach((row) => {
     if (!activeUsersByApp[row.app_name]) {

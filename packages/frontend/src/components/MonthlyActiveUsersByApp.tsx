@@ -1,33 +1,30 @@
+import { ApexOptions } from 'apexcharts';
 import { useEffect, useState } from 'react';
-import Modal from 'react-modal';
+import ReactApexChart from 'react-apexcharts';
+import { useMediaQuery } from 'react-responsive';
 import { toast } from 'react-toastify';
-import { Bar, BarChart, CartesianGrid, Cell, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { fetchMonthlyActiveUsersByApp } from '../services/userActivityService';
 
-interface ActiveUsers {
-  [key: string]: number; // מייצג אפליקציה עם מספר המשתמשים הפעילים בה
-}
+type ActiveUsers = {
+  [appName: string]: number;
+};
 
 const MonthlyActiveUsersByApp = () => {
   const [activeUsers, setActiveUsers] = useState<ActiveUsers>({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false); // מצב לפתיחת המודאל
+  const isMobile = useMediaQuery({ maxWidth: 767 });
 
-  // פונקציה לשליפת נתוני המשתמשים הפעילים
   const fetchMonthlyActiveUsers = async () => {
     setLoading(true);
-    setError(null); // ננקה שגיאות קודם
+    setError(null);
 
     try {
-      const response = await fetch('http://localhost:3001/api/user-activity/monthly-active-users-by-app');
-      // const response = await fetchMonthlyActiveUsersByApp();
-      if (!response.ok) {
-        throw new Error('Failed to fetch data');
+      const response = await fetchMonthlyActiveUsersByApp();
+      if (!response) {
+        throw new Error('No response from API');
       }
-      const data = await response.json();
-      setActiveUsers(data);
-      // toast.success('Data fetched successfully!');
-      setIsModalOpen(true); // פותחים את המודאל אחרי שליפה מוצלחת
+      setActiveUsers(response);
     } catch (error: any) {
       setError(error.message);
       toast.error('Failed to fetch data: ' + error.message);
@@ -36,123 +33,104 @@ const MonthlyActiveUsersByApp = () => {
     }
   };
 
-  // קריאה ל-API בזמן טעינת הקומפוננטה
   useEffect(() => {
-    // לא מבצעים שום פעולה עם טעינה של הקומפוננטה
+    fetchMonthlyActiveUsers();
   }, []);
 
-  // אם יש טעינה
   if (loading) return <div>Loading...</div>;
 
-  // אם יש שגיאה
   if (error) return <div>Error: {error}</div>;
 
-  // אם יש נתונים, הצג את הגרף
   const dataForChart = Object.keys(activeUsers).map((app) => ({
     app_name: app,
     active_users: activeUsers[app],
   }));
 
-  // פונקציה ליצירת צבעים דינמיים לכל עמודה
-  const getColor = (index: number) => {
-    const colors = [
-      '#8884d8', '#82ca9d', '#ffc658', '#ff7300', '#d0ed57', '#ff00ff', '#00bcd4', '#ff5722', '#4caf50', '#9c27b0'
-    ];
-    return colors[index % colors.length]; // אם יש יותר עמודות מאשר צבעים, היא תחזור על הצבעים
+  // צבעים שונים לכל עמודה
+  const colors = [
+    '#008FFB', '#00E396', '#FEB019', '#FF4560', '#775DD0', 
+    '#FF6347', '#3CB371', '#8A2BE2', '#7FFF00', '#D2691E'
+  ];
+
+  const options: ApexOptions = {
+    chart: {
+      type: 'bar',
+      height: 400,
+      zoom: { enabled: true },
+      toolbar: { show: true },
+    },
+    plotOptions: {
+      bar: {
+        borderRadius: 6,
+        horizontal: false,
+        columnWidth: '50%',
+      },
+    },
+    xaxis: {
+      categories: dataForChart.map((item) => item.app_name),
+      labels: {
+        rotate: isMobile ? -45 : 0,
+        style: {
+          fontSize: isMobile ? '10px' : '12px',
+        },
+      },
+      tickAmount: isMobile ? 5 : undefined,
+    },
+    yaxis: {
+      title: {
+        text: 'Active Users',
+      },
+      labels: {
+        style: {
+          fontSize: isMobile ? '10px' : '12px',
+        },
+      },
+    },
+    colors: colors.slice(0, dataForChart.length), // מבטח שהצבעים יותאמו למספר העמודות
+    grid: {
+      padding: {
+        left: isMobile ? 0 : 20,
+        right: isMobile ? 0 : 20,
+      },
+    },
+    tooltip: {
+      shared: true,
+      intersect: false,
+    },
+    legend: {
+      position: 'bottom',
+      fontSize: isMobile ? '12px' : '14px',
+      itemMargin: {
+        horizontal: isMobile ? 5 : 10,
+      },
+    },
+    // title: {
+    //   text: 'מספר המשתמשים הפעילים החודש לכל אפליקציה', // כותרת בעברית
+    //   align: 'center',
+    //   style: {
+    //     fontSize: '18px',
+    //     fontWeight: 'bold',
+    //     color: '#333',
+    //   },
+    // },
   };
 
+  const series = [
+    {
+      name: 'Active Users',
+      data: dataForChart.map((item) => item.active_users),
+    },
+  ];
+
   return (
-    <div>
-      <h2>Monthly Active Users by App</h2>
+    <div className="bg-white rounded-2xl shadow-md p-6 max-w-5xl mx-auto">
+      <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
+        מספר המשתמשים הפעילים החודש לכל אפליקציה
+      </h2>
 
-      {/* כפתור לרענן את הנתונים */}
-      {/* <button onClick={fetchMonthlyActiveUsers} disabled={loading}>
-        {loading ? 'Loading...' : 'Fetch Data'}
-      </button> */}
-      <button
-        onClick={fetchMonthlyActiveUsers}
-        disabled={loading}
-        style={{
-          padding: '15px 30px',
-          fontSize: '16px',
-          background: 'linear-gradient(45deg, #ff6b6b, #f7caa8)', // גרדיאנט צבעים מגניב
-          border: 'none',
-          borderRadius: '50px', // עיגול פינות
-          color: 'white',
-          cursor: 'pointer',
-          fontWeight: 'bold',
-          transition: 'all 0.3s ease', // אנימציה נעימה
-          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)', // הצללה רכה
-        }}
-        onMouseEnter={(e) => {
-          const target = e.target as HTMLButtonElement; // הגדרת טיפוס הכפתור
-          target.style.transform = 'scale(1.05)';
-          target.style.boxShadow = '0 6px 18px rgba(0, 0, 0, 0.2)';
-        }}
-        onMouseLeave={(e) => {
-          const target = e.target as HTMLButtonElement; // הגדרת טיפוס הכפתור
-          target.style.transform = 'scale(1)';
-          target.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
-        }}
-      >
-        {loading ? 'Loading...' : 'Fetch Data'}
-      </button>
-
-      {/* חלונית מודאל */}
-      <Modal
-        isOpen={isModalOpen} // אם המודאל פתוח או לא
-        onRequestClose={() => setIsModalOpen(false)} // סגירת המודאל בלחיצה על ה-X
-        contentLabel="Monthly Active Users Chart"
-        ariaHideApp={false} // שים לב שבחלק מהמקרים יש צורך בזה (מודאלים של react-modal)
-        style={{
-          overlay: {
-            backgroundColor: 'rgba(0, 0, 0, 0.75)',
-          },
-          content: {
-            backgroundColor: 'white',
-            padding: '20px',
-            borderRadius: '10px',
-            width: '80%',
-            maxWidth: '600px',
-            margin: 'auto',
-            position: 'relative', // הגדרת מיקום כדי לאפשר כפתור סגירה
-          },
-        }}
-      >
-        {/* כפתור סגירה */}
-        <button
-          style={{
-            position: 'absolute',
-            top: '10px',
-            right: '10px',
-            border: 'none',
-            background: 'transparent',
-            fontSize: '20px',
-            cursor: 'pointer',
-          }}
-          onClick={() => setIsModalOpen(false)}
-        >
-          X
-        </button>
-
-        {/* הצגת הנתונים בגרף */}
-        {dataForChart.length > 0 && (
-          <ResponsiveContainer width="100%" height={400}>
-            <BarChart data={dataForChart}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="app_name" />
-              <YAxis />
-              <Tooltip />
-              <Legend />
-              <Bar dataKey="active_users">
-                {dataForChart.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={getColor(index)} />
-                ))}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
-        )}
-      </Modal>
+      <div style={{ minWidth: '600px', maxWidth: '100%' }}>
+        <ReactApexChart options={options} series={series} type="bar" height={400} width="100%" />
+      </div>
     </div>
   );
 };

@@ -67,9 +67,10 @@ export async function sendReminderEmails() {
 
 
         if (existingReminder) {
-          console.log(`:fast_forward: תזכורת ${reminder} כבר נשלחה למשתמש ${userId} על אירוע ${event.id}`);
+          console.log(`⏩ תזכורת ${reminder} כבר נשלחה למשתמש ${userId} על אירוע ${event.id}`);
           break;
         }
+
 
         // 📧 שליפת אימייל
         const { data: userData, error: userError } = await supabase
