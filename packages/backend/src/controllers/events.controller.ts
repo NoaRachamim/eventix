@@ -241,10 +241,10 @@ export const eventsController = {
   updateEvent: async (req: Request, res: Response) => {
     const eventId = req.params.id;
     const updates = req.body;
-    // const userId = (req as any).user.userId;
+   const userId = (req as any).user.userId;
     // const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba';
     try {
-      const updatedEvent = await updateEvent(eventId, updates);
+      const updatedEvent = await updateEvent(eventId, updates,userId);
       const response: EventResponse = { success: true, data: updatedEvent };
       res.json(response);
     } catch (error: any) {
