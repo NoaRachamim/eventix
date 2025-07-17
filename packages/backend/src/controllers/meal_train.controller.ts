@@ -3,7 +3,7 @@ import { Request, Response } from 'express';
 import { MealTrainService } from '../services/meal_train.service';
 import { MealTrain, MealTrainDate } from '@eventix/shared';
 import { sendMail } from '../services/email.Service';
-import { getMealTrainsForUser } from '../services/meal_train.service'; // פונקציה לקבלת רכבות הארוחות למשתמש
+import { getMealTrainsForUser } from '../services/meal_trains.sevice'; // פונקציה לקבלת רכבות הארוחות למשתמש
 const mealTrainService = new MealTrainService();
 
 export const MealTrainController = {

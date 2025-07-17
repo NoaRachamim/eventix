@@ -78,7 +78,7 @@ public async checkIfUserIsAdmin(userId: string): Promise<boolean> {
   }
 
   
-  return data ? data.role === 'admin' : false; // או כל ערך אחר שמייצג מנהל
+  return data ? data.role === 'administrator' : false; // או כל ערך אחר שמייצג מנהל
   }
 
 

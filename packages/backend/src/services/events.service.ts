@@ -1,4 +1,4 @@
-import { Attendee, Event, UserEventRole } from '@eventix/shared/src/types';
+import { Attendee, Event, UserEventRole } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 import {  MealType } from '@eventix/shared';

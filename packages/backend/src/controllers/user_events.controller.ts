@@ -64,6 +64,14 @@ export const UserEventsController = {
     // בדיקה אם המשתמש הנוכחי מנסה למחוק את עצמו
     if (UserId === userIdToDelete) {
       const event = await userEventService.getEventById(eventId); // הנחה שיש פונקציה כזו
+     
+    // בדיקה אם המשתמש הוא מנהל מערכת
+    const isAdmin = await userEventService.checkIfUserIsAdmin(UserId); // הנחה שיש פונקציה כזו
+    if (isAdmin) {
+      // מנהל מערכת יכול למחוק כל משתמש כולל את עצמו
+      await userEventService.removeUserFromEvents(userIdToDelete, eventId);
+      return res.json({ success: true });
+    }
       if (event && event.role === 'admin') {
         // אם הוא מנהל האירוע, שולחים לו מייל
         if (currentUserEmail) {
@@ -83,13 +91,6 @@ export const UserEventsController = {
       return res.status(200).json({ success: true, message: 'User deleted successfully.' });
     }
 
-    // בדיקה אם המשתמש הוא מנהל מערכת
-    const isAdmin = await userEventService.checkIfUserIsAdmin(UserId); // הנחה שיש פונקציה כזו
-    if (isAdmin) {
-      // מנהל מערכת יכול למחוק כל משתמש כולל את עצמו
-      await userEventService.removeUserFromEvents(userIdToDelete, eventId);
-      return res.json({ success: true });
-    }
 
     // בדיקה אם המשתמש הוא מנהל האירוע
     const event = await userEventService.getEventById(eventId); // הנחה שיש פונקציה כזו

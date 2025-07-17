@@ -78,11 +78,7 @@ function App() {
         <Router>
           <Navbar></Navbar>
           <Routes>
-            {/* // <Route path="/events" element={<EventsList />} />
-          // <Route path="/event/:id" element={<EventDetails />} />
-          // <Route path="/ChangePassword" element={<ChangePassword />} />
-          // <Route path="/" element={<Login />} />
-          // <Route path="/" element={<LoginPage />} /> */}
+         
             <Route path="/" element={<Login />} />
             <Route path="/events" element={<EventsList />} />
             <Route path="/share/:token" element={<EventShareRouter />} />
@@ -96,7 +92,6 @@ function App() {
             <Route path='/graph' element={<AcquisitionChart />} />
             <Route path="*" element={<div>404 Not Found</div>} />
             <Route path="/AppHome" element={<AppHome />} />
-            <Route path="/" element={<Login />} />
             <Route path="/events" element={
               <ThemeProvider theme={theme}>
                 <CssBaseline />

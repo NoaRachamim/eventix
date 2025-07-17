@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent } from '../services/events.service';
-import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
+import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared';
 import { JwtPayload } from 'jsonwebtoken';
 import { Event, MealType } from '@eventix/shared';
 import path from 'path'
