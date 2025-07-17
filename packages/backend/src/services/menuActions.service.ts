@@ -171,7 +171,7 @@ export async function addDish(dish: MenuAction, user:User) {
 export async function updateDish(dish:MenuAction, user:User) {
   try {
       const eventId = dish.eventId;
-      console.log('itemmmmmmmmmmmmmmmmmmmm',dish.actionData.itemId);
+      console.log('item',dish.actionData.itemId);
         // שליפת האירוע מהטבלה
       const { data: events, error: eventError } = await supabase.from('events').select('*').eq('id', eventId);
       if (eventError) {
