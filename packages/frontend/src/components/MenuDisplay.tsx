@@ -207,7 +207,7 @@ const MenuDisplay: React.FC = () => {
       try {
         const currentUser = await fetchAuthenticatedUser();
         setUser(currentUser);
-        const data = await eventService.getEventById(eventId ? eventId : "",false);
+        const data = await eventService.getEventById(eventId ? eventId : "", false);
         console.log(data);
         setCreatedBy(data.createdBy);
       } catch (error) {
@@ -315,11 +315,13 @@ const MenuDisplay: React.FC = () => {
       </div>
     );
   }
+  //פונקציה שמטפלת בזה שכאשר אני עוברת מעל המנה אני אראה את ההערות ואת הtags שלה
   const handleHover = (nameMeal: string) => {
     const meal = meals.find((item) => item.name === nameMeal);
     if (meal)
       setHoveredMeal({ name: meal.name, tags: meal.tags, note: meal.notes || '' });
   };
+  //אם אני לא על המנה הפרטים לא יופיעו
   const handleLeave = () => {
     setHoveredMeal(null);
   };
@@ -332,7 +334,7 @@ const MenuDisplay: React.FC = () => {
         {t('MenuDisplay.title')}
         {eventName && <span className="font-medium text-gray-500"> {eventName}</span>}
       </h1>
-        <div className={`flex ${t('language') === 'he' ? 'justify-start' : 'justify-end'} mb-4`}>
+      <div className={`flex ${t('language') === 'he' ? 'justify-start' : 'justify-end'} mb-4`}>
         {loggedInUserId === createdBy && (
           <AddCategory refresh={refreshItems} assignedMenuItemsProps={assignedMenuItems} />
         )}
@@ -341,13 +343,13 @@ const MenuDisplay: React.FC = () => {
         <div className="flex flex-wrap gap-6">
           <div className="w-full lg:w-[20%] p-5 bg-white shadow-md rounded-2xl border border-gray-200 max-h-100 overflow-y-auto"
             style={{ height: '100vh', position: 'sticky', top: 0 }}>
-            <label className="block font-bold text-lg text-green-600 mb-4 bg-white z-10 "            //הפרונט של כל המנות של החירה
+            <label className="block font-bold text-lg text-green-600 mb-4 bg-white z-10 "//הפרונט של כל המנות של הבחירה
               style={{
                 position: 'sticky',
                 top: 0,
                 zIndex: 10,
                 padding: '8px 16px',
-                border: '2px solid #4ade80', 
+                border: '2px solid #4ade80',
                 borderRadius: '6px',
                 boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
                 backgroundColor: 'white',
@@ -413,7 +415,7 @@ const MenuDisplay: React.FC = () => {
                                       <span key={idx} className="text-xs bg-gray-200 text-gray-600 px-2 py-0.5 rounded-full">{tag}</span>
                                     ))}
                                   </div>
-                                )}
+                                )}                             
                                 <span className="text-sm text-gray-500 block mt-2">
                                   {assignedUser?.name || t('MenuDisplay.not_assigned')}
                                 </span>
