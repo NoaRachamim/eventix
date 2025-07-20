@@ -14,7 +14,7 @@ function AppHome() {
 
     const goToPage= async(appName:string)=>{
         
-        if(appName=="shabat"){
+        if(appName=="shabbat"){
            const result = await userAccount(userId);
            const r=JSON.stringify(result.accountId)
            if(r=="" || r==undefined)
