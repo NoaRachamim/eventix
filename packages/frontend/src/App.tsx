@@ -18,7 +18,6 @@ import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import MenuDisplay from './components/MenuDisplay';
 import SignupForm from './components/Signup/SignupForm';
-import NavBar from './components/NavBar';
 
 // Context
 import { AuthProvider } from './context/AuthContext';
@@ -84,7 +83,6 @@ function App() {
       <AuthProvider>
         <Router>
           <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
-            <NavBar></NavBar>
             <Routes>
               <Route path="/" element={<Login />} />
               <Route path="/Analytics" element={<Analytics />} />
