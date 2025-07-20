@@ -343,7 +343,7 @@ const MenuDisplay: React.FC = () => {
         <div className="flex flex-wrap gap-6">
           <div className="w-full lg:w-[20%] p-5 bg-white shadow-md rounded-2xl border border-gray-200 max-h-100 overflow-y-auto"
             style={{ height: '100vh', position: 'sticky', top: 0 }}>
-            <label className="block font-bold text-lg text-green-600 mb-4 bg-white z-10 "//הפרונט של כל המנות של הבחירה
+            {/* <label className="block font-bold text-lg text-green-600 mb-4 bg-white z-10 "//הפרונט של כל המנות של הבחירה
               style={{
                 position: 'sticky',
                 top: 0,
@@ -353,7 +353,10 @@ const MenuDisplay: React.FC = () => {
                 borderRadius: '6px',
                 boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
                 backgroundColor: 'white',
-              }}>
+              }}> */}
+            <label
+              className="block font-bold text-lg text-green-600 mb-4 bg-white sticky top-0 z-10 px-4 py-2 border-2 border-green-400 rounded-md shadow-sm"
+            >
               🍽️ Menu suggestions:
             </label>
 
@@ -415,7 +418,7 @@ const MenuDisplay: React.FC = () => {
                                       <span key={idx} className="text-xs bg-gray-200 text-gray-600 px-2 py-0.5 rounded-full">{tag}</span>
                                     ))}
                                   </div>
-                                )}                             
+                                )}
                                 <span className="text-sm text-gray-500 block mt-2">
                                   {assignedUser?.name || t('MenuDisplay.not_assigned')}
                                 </span>
