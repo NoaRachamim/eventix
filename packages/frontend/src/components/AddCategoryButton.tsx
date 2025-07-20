@@ -9,9 +9,8 @@ import { ToastContainer, toast } from 'react-toastify';
 
 interface AddCategoryButtonProps {
     assignedMenuItemsProps: AssignedMenuItem[] | null;
-    refresh: (assignedMenuItem: AssignedMenuItem) => void;
 }
-const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItemsProps, refresh }) => {
+const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItemsProps }) => {
     const [isClicked, setIsClicked] = useState(false);
     const [inputValue, setInputValue] = useState<string | null>(null);
     const [incorrectInput, setIncorrectInput] = useState<string | null>(null);
@@ -95,7 +94,6 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
                     updatedAt: menuAction.timestamp
                 }
             };
-            refresh(menuItem);
         }
         catch (err) {
             toast.error(`${t('addCategory.alert.error')} ${err instanceof Error && err.message}`);

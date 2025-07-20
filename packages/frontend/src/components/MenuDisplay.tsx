@@ -13,6 +13,7 @@ import { useSendSocketMessage } from '../components/hooks/useSendSocketMessage';
 import { useSocketListener } from '../components/hooks/useSocketListener';
 import { UseHandleMenuActionFunction } from '../services/apiServices';
 import { textAlign } from '@mui/system';
+import UndoButton from './UndoButton';
 
 const MenuDisplay: React.FC = () => {
   const { t }: any = useTranslation();
@@ -299,15 +300,15 @@ const MenuDisplay: React.FC = () => {
       </div>
     ) : (
       <>
+      <UndoButton></UndoButton>
         {/* כפתור הוספת קטגוריה */}
         <div
           className={`flex ${
             t('language') === 'he' ? 'justify-start' : 'justify-end'
           } mb-4`}
         >
-          {loggedInUserId === createdBy && (
+          {(loggedInUserId === createdBy|| user?.role=='administrator') && (
             <AddCategoryButton
-              refresh={refreshItems}
               assignedMenuItemsProps={assignedMenuItems}
             />
           )}
