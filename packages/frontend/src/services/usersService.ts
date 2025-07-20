@@ -1,11 +1,11 @@
 import { DietaryRestriction, User } from '@eventix/shared';
-import { getRequest, postRequest,putRequest,deleteRequest } from './apiServices';
+import { getRequest, postRequest, putRequest, deleteRequest } from './apiServices';
 
 interface UserResponse {
   success: boolean;
-  user: User;      
+  user: User;
   error?: string;
-  message?: string; 
+  message?: string;
 }
 
 interface VerifyGoogleTokenResponse {
@@ -28,13 +28,13 @@ interface DietaryRestrictionsResponse {
   message?: string;
 }
 interface ChangePasswordResponse {
-    success: boolean;
-    error?: string;
-    message?: string;
+  success: boolean;
+  error?: string;
+  message?: string;
 }
 
 export const changePassword = async (userId: string, oldPassword: string, newPassword: string): Promise<ChangePasswordResponse> => {
-    return await postRequest<ChangePasswordResponse>('users/changePassword', { userId, oldPassword, newPassword });
+  return await postRequest<ChangePasswordResponse>('users/changePassword', { userId, oldPassword, newPassword });
 };
 
 export const loginUser = async (email: string, password: string): Promise<boolean> => {
@@ -55,16 +55,16 @@ export const loginUser = async (email: string, password: string): Promise<boolea
     throw new Error('Something went wrong');
   }
 };
-export const updateUser = async (id:string, name: string, email: string, 
+export const updateUser = async (id: string, name: string, email: string,
   language: string, dietary_restrictions_ids: string[]): Promise<boolean> => {
 
   try {
-     const response = await putRequest<UserResponse>(`/users/update/${id}`, { name, email, language, dietary_restrictions_ids });
-    
+    const response = await putRequest<UserResponse>(`/users/update/${id}`, { name, email, language, dietary_restrictions_ids });
+
     if (response.success) {
       return true;
     } else {
-     
+
       throw new Error(response.error || 'Update failed');
     }
   } catch (error: any) {
@@ -94,11 +94,12 @@ export const updateUser = async (id:string, name: string, email: string,
 
 export const fetchAuthenticatedUser = async (): Promise<User> => {
   const response = await getRequest<UserResponse>('users/auth/user');
+  console.log('Response from /users/auth/user:', response);
   //console.log('Response from /users/auth/user:', response);
 
   if (response.success && response.user) {
-    console.log('userid=====',response.user);
-    return response.user;   
+    console.log('userid=====', response.user);
+    return response.user;
   } else {
     throw new Error(response.error || response.message || 'Failed to fetch authenticated user');
   }
@@ -153,7 +154,7 @@ export const deleteAccount = async (id: string): Promise<boolean> => {
     // אחרת, נציג את הודעת השגיאה הכללית
     throw new Error(error.message || 'Something went wrong');
   }
-  
+
 };
 export const sendAccountDeletedEmail = async (
   to: string,

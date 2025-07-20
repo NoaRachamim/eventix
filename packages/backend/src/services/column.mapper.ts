@@ -18,6 +18,22 @@ export const columnMappings = {
         joined_at: 'joinedAt',
       } as const,
     },
+ connectionLocationsMapper:{
+   toSnake: {
+       createdAt:'created_at',
+       accountIdA:'account_a_id',
+       locationIdA:'location_a_id',
+       accountIdB:'account_b_id',
+       locationIdB:'location_b_id',
+      } as const,
+      toCamel: {
+        created_at: 'createdAt',
+        account_a_id: 'accountIdA',
+        location_a_id: 'locationIdA',
+        account_b_id: 'accountIdB',
+        location_b_id: 'locationIdB',
+      } as const,
+    },
     // ... אפשר להוסיף טבלאות נוספות כאן
   events: {
     toSnake: {

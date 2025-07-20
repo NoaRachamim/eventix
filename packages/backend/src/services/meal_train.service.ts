@@ -1,7 +1,6 @@
 // meal_train.service.ts
 import { supabase } from './database.service';
-import { MealTrain, MealTrainDate } from '@eventix/shared';
-
+import { MealTrain, MealTrainDate } from '@eventix/shared'
 const tableNameMealTrains = 'meal_trains';
 const tableNameMealTrainDates = 'meal_train_dates';
 const tableNameUsers = 'users'; // טבלת המשתמשים

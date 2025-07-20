@@ -458,3 +458,4 @@ export function sortByMealType(events: Event[]) {
   console.log("sortByMealTypeDescending called" );
   return [...events].sort((a, b) => b.mealType.localeCompare(a.mealType));
 }
+

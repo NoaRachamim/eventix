@@ -38,6 +38,8 @@
     "@types/jwt-decode": "^2.2.1",
     "@types/multer": "^2.0.0",
     "@types/gematriya": "^2.0.5",
+    "@types/jwt-decode": "^2.2.1",
+    "@types/multer": "^2.0.0",
     "@types/node": "^20.4.5",
     "@types/nodemailer": "^6.4.17",
     "google-auth-library": "^10.1.0",
