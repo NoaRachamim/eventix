@@ -5,25 +5,29 @@ import { useNavigate } from "react-router-dom";
 import * as yup from "yup";
 import { registerUser } from "../../services/authService";
 import { toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { useTranslation } from "react-i18next";
 
-const schema = yup.object().shape({
-  username: yup.string().required("נא להזין שם"),
-  email: yup.string().email("אימייל לא תקין").required("נא להזין אימייל"),
-  password: yup
-    .string()
-    .required("נא להזין סיסמה")
-    .min(8, "הסיסמה צריכה לכלול לפחות 8 תווים")
-    .matches(/[A-Z]/, "הסיסמה חייבת לכלול לפחות אות גדולה אחת")
-    .matches(/[^a-zA-Z0-9]/, "הסיסמה חייבת לכלול לפחות תו מיוחד אחד"),
-  confirmPassword: yup
-    .string()
-    .oneOf([yup.ref("password")], "הסיסמאות לא תואמות")
-    .required("נא לאשר את הסיסמה"),
-  language: yup.mixed<'he' | 'en'>().oneOf(['he', 'en']).required("יש לבחור שפה"),
-});
-
-export function useSignupForm() {
+export function useSignupForm(profileImageBase64: string) {
   const navigate = useNavigate();
+  const { t }: { t: (key: string) => string } = useTranslation();
+
+  const schema = yup.object().shape({
+    username: yup.string().required(t("signupForm.errors.usernameRequired")),
+    email: yup.string().email(t("signupForm.errors.invalidEmail")).required(t("signupForm.errors.emailRequired")),
+    password: yup
+      .string()
+      .required(t("signupForm.errors.passwordRequired"))
+      .min(8, t("signupForm.errors.passwordMin"))
+      .matches(/[A-Z]/, t("signupForm.errors.passwordUppercase"))
+      .matches(/[^a-zA-Z0-9]/, t("signupForm.errors.passwordSpecial")),
+    confirmPassword: yup
+      .string()
+      .oneOf([yup.ref("password")], t("signupForm.errors.passwordsMismatch"))
+      .required(t("signupForm.errors.confirmPasswordRequired")),
+    language: yup.mixed<'he' | 'en'>().oneOf(['he', 'en']).required(t("signupForm.errors.languageRequired")),
+  });
+
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState("");
@@ -67,11 +71,12 @@ export function useSignupForm() {
         password: data.password,
         language: data.language,
         dietaryRestrictions: selectedDietaryRestrictions,
+        profileImage: profileImageBase64 || null,
       };
 
       await registerUser(payload);
 
-      toast.success("ההרשמה בוצעה בהצלחה!");
+      toast.success(t("signupForm.google.success"));
       setTimeout(() => {
         const s = localStorage.getItem('eventSharedUrl');
         if (s != null) {
@@ -82,43 +87,33 @@ export function useSignupForm() {
         }
       }, 2000);
 
-    }  catch (error: any) {
-  console.log("🔥 שגיאה מהשרת:", error);
+    } catch (error: any) {
+      console.log("🔥 שגיאה מהשרת:", error);
 
-  // Axios?
-  if (error.response) {
-    const status = error.response.status;
-    const serverMessage = error.response.data?.message || "";
+      if (error.response) {
+        const status = error.response.status;
+        const serverMessage = error.response.data?.message || "";
 
+        if (status === 409 || serverMessage.toLowerCase().includes("already")) {
+          toast.error(t("signupForm.google.emailExists"));
+        } else if (status === 400 && serverMessage.toLowerCase().includes("password")) {
+          toast.error(t("signupForm.google.passwordInvalid"));
+        } else {
+          toast.error(t("signupForm.google.generalError"));
+        }
 
+      } else {
+        const message = error instanceof Error ? error.message : String(error);
 
-    if (status === 409 || serverMessage.toLowerCase().includes("already")) {
-      toast.error("האימייל כבר רשום במערכת.");
-    } else if (status === 400 && serverMessage.toLowerCase().includes("password")) {
-      toast.error("הסיסמה לא עומדת בדרישות האבטחה.");
-    } else {
-      toast.error("אירעה שגיאה. נסו שוב מאוחר יותר.");
-    }
+        if (message.toLowerCase().includes("user already exists")) {
+          toast.error(t("signupForm.google.emailExists"));
+        } else {
+          toast.error(t("signupForm.google.generalError"));
+        }
 
-    
-
-  
-  } else {
-    const message = error instanceof Error ? error.message : String(error);
-
-    
-
-    if (message.toLowerCase().includes("user already exists")) {
-      toast.error("האימייל כבר רשום במערכת.");
-    } else {
-      toast.error("אירעה שגיאה. נסו שוב.");
-    }
-
-    setServerError(message);
-  }
-}
-
-    finally {
+        setServerError(message);
+      }
+    } finally {
       setLoading(false);
     }
   };

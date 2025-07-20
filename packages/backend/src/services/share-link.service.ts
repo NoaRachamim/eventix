@@ -6,6 +6,18 @@ import { Attendee, Event, EventDetailsView, ShareLinkFullEvent,ShareLinkErrorRes
 // טבלת קישורים
 const tableName = 'share_link';
 
+type PublicEvent = Pick<Event, 'id' | 'title' | 'datetime' | 'location' | 'mealType'>;
+
+type ShareLinkSuccessResult = {
+  event: PublicEvent;
+  accessLevel: string;
+};
+
+// type ShareLinkErrorResult = {
+//   error: string;
+//   status: number;
+// };
+
 // הפונקציה הראשית
 export async function getEventByShareToken(
   token: string,
@@ -54,7 +66,7 @@ export async function getEventByShareToken(
       isAuthenticated: true,
     };
   } else {
-    const fullMappedEvent = mapKeys<Event>(event, columnMappings.events.toCamel);
+    const fullMappedEvent = mapKeys<Event>(event, columnMappings.events.toCamel as unknown as Record<string, keyof Event>);
     const attendees = await getEventAttendees(link.event_id);
 
     const joinedCount = attendees.length;

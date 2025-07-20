@@ -1,4 +1,4 @@
-import { Attendee, Event } from '@eventix/shared/src/types';
+import { Attendee, Event } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 import fs from 'fs';
@@ -434,34 +434,3 @@ export async function createEventShareLink(
   return whatsappUrl;
 }
 
-
-
-async function testCreateEvent() {
-  const eventData: Omit<Event, 'id' | 'actualCount'> = {
-    title: "אירוע בדיקה",
-    description: "תיאור לבדיקה",
-    location: "גבעתיים",
-    datetime: new Date('2025-09-01T18:30:00Z'),
-    language: "he",
-    mealType: "meat",
-    expectedCount: 50,
-    createdBy: "04fc1787-e65f-43fc-bed9-4c6902d760ba",
-    createdAt: new Date(),
-    updatedAt: new Date(),
-    isLimited: false,      
-    thumbnail: ' '
-  };
-
-  try {
-    const newEvent = await createEvent(eventData);
-    console.log('אירוע נוצר בהצלחה:', newEvent);
-  } catch (error) {
-    if (error instanceof Error) {
-      console.error('שגיאה ביצירת האירוע:', error.message);
-    } else {
-      console.error('שגיאה לא ידועה');
-    }
-  }
-
-}
-testCreateEvent();
