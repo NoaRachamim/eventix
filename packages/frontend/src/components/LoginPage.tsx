@@ -62,8 +62,9 @@ const LoginPage: React.FC = () => {
         const interval = setInterval(() => {
             const buttonDiv = document.getElementById("google-signin-button");
             // The Google object will only be available after the GSI library has been successfully loaded from index.html
-            if (window.google && window.google.accounts && buttonDiv&&buttonDiv.childNodes.length === 0 ) {
-                buttonDiv.innerHTML = ""; // 🧼 נקה לפני render כדי לא למנוע רנדר כפול
+            if (window.google && window.google.accounts && buttonDiv && buttonDiv.childNodes.length === 0 ) {
+                // Clean before rendering to avoid double rendering
+                buttonDiv.innerHTML = ""; 
                 clearInterval(interval);
                 // Initialize the Google Identity Services library
                 window.google.accounts.id.initialize({

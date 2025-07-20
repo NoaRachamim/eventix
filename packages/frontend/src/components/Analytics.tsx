@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { FaUserCircle, FaCalendarAlt, FaUsers, FaUtensils, FaHome, FaChartBar } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
-import { Tooltip } from 'react-tooltip';
-import Profile from './Proffile';
 import { useTranslation } from 'react-i18next';
 import { IconType } from 'react-icons';
 

@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { FaUserCircle } from 'react-icons/fa';
 import { Link, useLocation } from 'react-router-dom';
 import { Tooltip } from 'react-tooltip';
@@ -14,17 +14,16 @@ function NavBar() {
     const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [profileImage, setProfileImage] = useState<string | null>(null);
     const { user } = useAuth();
-
     const location = useLocation();
     const seeProfile = !["/", "/register"].includes(location.pathname);
-
     return (
         <>
-            <header className="fixed top-0 left-0 w-full z-50 bg-gradient-to-r from-black via-gray-900 to-black shadow-2xl border-b border-gray-800 py-4">
+            <header className="fixed top-0 left-0 w-full z-50 bg-gradient-to-r
+             from-black via-gray-900 to-black shadow-2xl border-b border-gray-800 py-4">
                 <div className="text-center mb-4">
                     <h1 className="text-3xl font-bold text-white pb-4">{t('title')}</h1>
                 </div>
-                {/* תמונת פרופיל — בצד שמאל עליון */}
+                {/* Profile picture */}
                 {seeProfile && (
                     <div className="absolute top-4 start-6 z-20">
                         <button
@@ -55,48 +54,11 @@ function NavBar() {
                         </button>
                     </div>
                 )}
-
-                {/* בורר שפה — בצד ימין עליון */}
+                {/* Language selector */}
                 <div className="absolute top-4 right-6 z-20">
                     <LanguageSwitcher />
                 </div>
-
-                {/* <div className="flex items-center gap-4">
-                    {seeProfile && (
-                        <button
-                            data-tooltip-id="profile-tooltip"
-                            data-tooltip-content="Go to Profile"
-                            onClick={() => setIsProfileOpen(true)}
-                            className="group relative focus:outline-none transform transition-all duration-300 hover:scale-110"
-                        >
-                            {profileImage ? (
-                                <img
-                                    src={profileImage}
-                                    alt="Profile"
-                                    className="w-12 h-12 rounded-full object-cover border-2 border-green-400 shadow-lg shadow-green-400/50 group-hover:shadow-green-400/80 transition-all duration-300"
-                                />
-                            ) : (
-                                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-green-400 to-green-500 flex items-center justify-center shadow-lg shadow-green-400/50 group-hover:shadow-green-400/80 transition-all duration-300">
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        fill="currentColor"
-                                        viewBox="0 0 24 24"
-                                        className="w-7 h-7 text-white"
-                                    >
-                                        <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5Zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5Z" />
-                                    </svg>
-                                </div>
-                            )}
-                            <div className="absolute inset-0 rounded-full bg-green-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
-                        </button>
-                    )}
-                </div>
-
-                <div className="absolute top-4 left-6 z-20">
-                    <LanguageSwitcher />
-                </div> */}
-
-                {/* סרגל הניווט המרכזי */}
+                {/* Central navigation bar */}
                 <div className="flex justify-center w-full px-6">
                     {seeProfile && (
                         <nav className="flex gap-2 md:gap-3">
@@ -113,11 +75,10 @@ function NavBar() {
                         </nav>
                     )}
                 </div>
-
                 <Tooltip id="profile-tooltip" place="bottom" />
             </header>
             <main>
-                {/* פרופיל צידי */}
+                {/* Side profile */}
                 {isProfileOpen && (
                     <div style={{
                         position: 'fixed',
@@ -179,7 +140,8 @@ const StyledLink = ({ to, children }: { to: string; children: React.ReactNode })
         }}
     >
         <span className="relative z-10">{children}</span>
-        <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 transform -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0
+         transform -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
     </Link>
 );
 
