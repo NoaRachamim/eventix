@@ -286,5 +286,17 @@ export interface MealTrains {
   shareToken:string
   createdAt:Date
 }
-
+export interface ShabbatDataForFrontend {
+    dateEnglish: string;
+    dateHebrew: string;
+    parasha: string;
+    locations: LocationDataForFrontend[];
+}
+export interface connectionLocations{
+  createdAt?:Date,
+  accountIdA:string,
+  locationIdA:string,
+  accountIdB:string,
+  locationIdB:string,
+}
 //# sourceMappingURL=types.d.ts.map
