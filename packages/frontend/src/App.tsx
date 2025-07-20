@@ -11,16 +11,13 @@ import EventShareRouter from './components/EventShare/EventShareRouter';
 import EventsList from './components/EventsList';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
-
-// 🧩 Context לשיתוף WebSocket
+// :jigsaw: Context לשיתוף WebSocket
 import { ToastContainer } from 'react-toastify';
 import AppHome from './components/HomePage';
 import MenuDisplay from './components/MenuDisplay';
 import Navbar from './components/Navbar';
 import SignupForm from './components/Signup/SignupForm';
-
-
-
+import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
 function App() {
@@ -52,19 +49,19 @@ function App() {
   useEffect(() => {
     socketRef.current = new WebSocket('ws://localhost:8080');
     socketRef.current.onopen = () => {
-      console.log('✅ התחברנו ל־WebSocket');
+      console.log(':white_check_mark: התחברנו ל־WebSocket');
       setIsSocketConnected(true);
-      socketRef.current?.send('שלום מהקליינט 🎉');
+      socketRef.current?.send('שלום מהקליינט :tada:');
     };
     socketRef.current.onmessage = (event) => {
       console.log(':incoming_envelope: הודעה מהשרת:', event.data);
     };
     socketRef.current.onclose = () => {
-      console.log('🔒 נותק מהשרת');
+      console.log(':lock: נותק מהשרת');
       setIsSocketConnected(false);
     };
     socketRef.current.onerror = (error) => {
-      console.error('❗ שגיאת WebSocket:', error);
+      console.error(':exclamation: שגיאת WebSocket:', error);
       setIsSocketConnected(false);
     };
     return () => {
@@ -87,7 +84,6 @@ function App() {
           {/* <MonthlyActiveUsersByApp></MonthlyActiveUsersByApp>
           <AcquisitionChart></AcquisitionChart> */}
           <Navbar></Navbar>
-
           <Routes>
             <Route path="/AppHome" element={<AppHome />} />
             <Route path="/" element={<Login />} />
@@ -105,13 +101,10 @@ function App() {
             <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
             <Route path="/menu/:eventId/" element={<MenuDisplay />} />
             <Route path='/graph' element={<AcquisitionChart />} />
+            <Route path='/bar' element={<MonthlyActiveUsersByApp />}/>
             <Route path="*" element={<div>404 Not Found</div>} />
           </Routes>
-
         </Router>
-
-
-
         <ToastContainer />
       </div>
     </SocketContext.Provider>
