@@ -11,12 +11,16 @@ import EventShareRouter from './components/EventShare/EventShareRouter';
 import EventsList from './components/EventsList';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
+import { MealTrainForm } from './components/MealTrainForm';
+// :jigsaw: Context לשיתוף WebSocket
+import i18n from './i18n/i18n';
 
 // 🧩 Context לשיתוף WebSocket
 import { ToastContainer } from 'react-toastify';
 import AppHome from './components/HomePage';
 import MenuDisplay from './components/MenuDisplay';
 import Navbar from './components/Navbar';
+import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
 import SignupForm from './components/Signup/SignupForm';
 
 
@@ -52,19 +56,19 @@ function App() {
   useEffect(() => {
     socketRef.current = new WebSocket('ws://localhost:8080');
     socketRef.current.onopen = () => {
-      console.log('✅ התחברנו ל־WebSocket');
+      console.log(':white_check_mark: התחברנו ל־WebSocket');
       setIsSocketConnected(true);
-      socketRef.current?.send('שלום מהקליינט 🎉');
+      socketRef.current?.send('שלום מהקליינט :tada:');
     };
     socketRef.current.onmessage = (event) => {
       console.log(':incoming_envelope: הודעה מהשרת:', event.data);
     };
     socketRef.current.onclose = () => {
-      console.log('🔒 נותק מהשרת');
+      console.log(':lock: נותק מהשרת');
       setIsSocketConnected(false);
     };
     socketRef.current.onerror = (error) => {
-      console.error('❗ שגיאת WebSocket:', error);
+      console.error(':exclamation: שגיאת WebSocket:', error);
       setIsSocketConnected(false);
     };
     return () => {
