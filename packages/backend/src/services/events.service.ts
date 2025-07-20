@@ -2,7 +2,7 @@ import { Attendee, Event, UserEventRole } from '@eventix/shared/src/types';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 import {  MealType } from '@eventix/shared';
-import { log } from 'console';
+// import { log } from 'console';
 import { subDays, addDays } from 'date-fns';
 import { Request, Response, NextFunction } from "express";
 import jwt from 'jsonwebtoken';
