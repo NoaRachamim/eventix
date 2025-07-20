@@ -17,7 +17,6 @@ function ChangePasswordPrompt({ onClose }: { onClose: () => void }) {
     const [confirmPassword, setConfirmPassword] = useState('');
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
-
     // RTL/LTR
     const isRTL = i18n.language === 'he';
     const dir = isRTL ? "rtl" : "ltr";
@@ -39,22 +38,33 @@ function ChangePasswordPrompt({ onClose }: { onClose: () => void }) {
             setError(t('error.password_too_short'));
             return;
         }
-
+        const passwordPattern = /^(?=.*[A-Z])(?=.*[!@#$%^&*])/;
+        if (!passwordPattern.test(newPassword)) {
+            setError(t('error.password_strength_weak'));
+            return;
+        }
         try {
             const user = await fetchAuthenticatedUser();
             const response = await changePassword(user.id, currentPassword, newPassword);
-            if (response) {
+            if (response.success) {
                 setSuccess(t('success.password_changed'));
                 toast.success(t('success.password_changed'));
                 setTimeout(() => {
                     setSuccess('');
                     onClose();
                 }, 1800);
+            } else {
+                // בדוק את סוג השגיאה
+                if (response.error === 'PASSWORD_TOO_WEAK') {
+                    setError(t('error.password_too_weak'));
+                    toast.error(t('error.password_too_weak'));
+                }
             }
         } catch (error) {
             setError(t('error.current_password_incorrect'));
             toast.error(t('error.current_password_incorrect'));
         }
+
 
         setCurrentPassword('');
         setNewPassword('');
@@ -80,7 +90,8 @@ function ChangePasswordPrompt({ onClose }: { onClose: () => void }) {
                 {success && <p className={styles.successText} style={{ textAlign: "center" }}>{success}</p>}
                 <form onSubmit={handleSubmit} className={styles.form}>
                     <div>
-                        <label htmlFor="currentPassword" className={styles.label} style={{ display: "block", textAlign: "center" }}>
+                        <label htmlFor="currentPassword" className={styles.label}
+                            style={{ display: "block", textAlign: "center" }}>
                             {t('ChangePassword.currentPassword')}
                         </label>
                         <div className={styles.inputWrapper} style={{ position: "relative" }}>

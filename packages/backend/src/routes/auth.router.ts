@@ -14,5 +14,5 @@ router.post('/google/register', AuthController.googleRegister);
 router.post('/google/check', AuthController.checkIfUserExists);
 // הוספת הרישום הרגילה
 router.post('/register', AuthController.register);
-
+router.get('/auth/user', authMiddleware, AuthController.getAuthenticatedUser);
 export default router;
