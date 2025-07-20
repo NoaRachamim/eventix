@@ -381,13 +381,13 @@ export async function moveItem(act:MenuAction, user:User) {
 
 //ביטול הפעולה האחרונה
 //כל המשתמשים
-export async function undoAction(act: MenuAction, user:User) {
+export async function undoAction(act: MenuAction, user: User) {
   //אין צורך ביותר מדי בדיקה כי כולם יכולים להוסיף מנה
-  if(act.actionData.isCategory){
-      console.log("מנסה להוסיף את הפעולה ל־Supabase:", act);
-  const toInsert = flattenMenuAction(act);
-  const { data, error } = await supabase.from("menuaction").insert([toInsert]);
-  if (error) {
+  if (act.actionData.isCategory) {
+    console.log("מנסה להוסיף את הפעולה ל־Supabase:", act);
+    const toInsert = flattenMenuAction3ForCategory(act);
+    const { data, error } = await supabase.from("menuaction").insert([toInsert]);
+    if (error) {
       console.error(" שגיאה בביטול הפעולה:", error);
       broadcastMessage({
         type: 'category',
@@ -397,17 +397,18 @@ export async function undoAction(act: MenuAction, user:User) {
           name: act.actionData.name
         }
       });
-      return{status:404, body:{success:false,error:(`שגיאה בביטול הפעולה ${error.message}`)}};
-  } else {
+      return { status: 404, body: { success: false, error: (`שגיאה בביטול הפעולה ${error.message}`) } };
+    } else {
       console.log(" הפעולה בוטלה בהצלחה:", data);
-      return{status:200, body:{success:true,data:data}};
+      return { status: 200, body: { success: true, data: data } };
+    }
   }
-  }
-  else{
-      console.log("מנסה להוסיף את הפעולה ל־Supabase:", act);
-  const toInsert = flattenMenuAction(act);
-  const { data, error } = await supabase.from("menuaction").insert([toInsert]);
-  if (error) {
+  else {
+    console.log("מנסה להוסיף את הפעולה ל־Supabase:", act);
+    const toInsert = flattenMenuAction2ForDish(act);
+    console.log(toInsert);
+    const { data, error } = await supabase.from("menuaction").insert([toInsert]);
+    if (error) {
       console.error(" שגיאה בביטול הפעולה:", error);
       broadcastMessage({
         type: 'dish',
@@ -417,11 +418,11 @@ export async function undoAction(act: MenuAction, user:User) {
           name: act.actionData.name
         }
       });
-      return{status:404, body:{success:false,error:(`שגיאה בביטול הפעולה ${error.message}`)}};
-  } else {
-      console.log(" הפעולה בוטלה בהצלחה:", data);
-      return{status:200, body:{success:true,data:data}};
-  }
+      return { status: 404, body: { success: false, error: (`שגיאה בביטול הפעולה ${error.message}`) } };
+    } else {
+      console.log(" המנה נוספה בהצלחה:", data);
+      return { status: 200, body: { success: true, data: data } };
+    }
   }
 }
 
