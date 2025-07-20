@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { AssignedMenuItem, MenuAction, MenuActionData, MenuActionType, User } from "@eventix/shared";
+import { AssignedMenuItem, MenuActionData, MenuActionType, User } from "@eventix/shared";
+import { MenuAction } from "@eventix/shared/src";
 import { useParams } from "react-router-dom";
 import { addMenuAction } from "../services/menuActionService";
 import { useTranslation } from "react-i18next";
