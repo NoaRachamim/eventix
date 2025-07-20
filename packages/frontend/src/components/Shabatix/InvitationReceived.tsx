@@ -1,6 +1,6 @@
 const InvitationReceived = () => {
-    return<>
+    return(
     
-    </>
+  )
 }
 export default InvitationReceived;
