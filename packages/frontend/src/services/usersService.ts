@@ -1,5 +1,5 @@
 import { DietaryRestriction, User } from '@eventix/shared';
-import { getRequest, postRequest,putRequest,deleteRequest } from './apiServices';
+import { deleteRequest, getRequest, postRequest, putRequest } from './apiServices';
 
 interface UserResponse {
   success: boolean;
@@ -94,6 +94,7 @@ export const updateUser = async (id:string, name: string, email: string,
 
 export const fetchAuthenticatedUser = async (): Promise<User> => {
   const response = await getRequest<UserResponse>('users/auth/user');
+  console.log('Response from /users/auth/user:', response);
   //console.log('Response from /users/auth/user:', response);
 
   if (response.success && response.user) {

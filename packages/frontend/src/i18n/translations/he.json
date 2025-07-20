@@ -1,8 +1,8 @@
 {
   "menu": "הצג תפריט",
   "participants": "משתתפים עם הגבלות תזונה",
-  "title": "איבנטיקס",
   "not_found": "404 - הדף לא נמצא",
+  "chart_title": "משתמשים פעילים לפי אפליקציה בחלוקה לחודשים",
   "Events": {
     "title": "כל האירועים"
   },
@@ -14,7 +14,9 @@
     "create_account": "אין לך חשבון?",
     "email_error": "אנא הכנס כתובת מייל תקינה",
     "change_here": "שנה כאן",
-    "create": "הרשמה כאן"
+    "create": "הרשמה כאן",
+    "login_successful": "התחברות בוצעה בהצלחה!",
+    "login failed. Please try again.": "התחברות נכשלה. אנא נסה שוב."
   },
   "ChangePassword": {
     "title": "שינוי סיסמה",
@@ -27,16 +29,16 @@
   "error": {
     "all_fields_required": "כל השדות נדרשים.",
     "passwords_do_not_match": "הסיסמאות החדשות אינן תואמות.",
-    "password_too_short": "הסיסמה החדשה חייבת להיות באורך של לפחות 6 תווים.",
+    "password_too_short": "הסיסמה החדשה חייבת להיות באורך של לפחות 8 תווים.",
     "password_change_failed": "שינוי הסיסמה נכשל.",
     "something_went_wrong": "משהו השתבש",
-    "current_password_incorrect": "הסיסמה הנוכחית שגויה."
+    "current_password_incorrect": "הסיסמה הנוכחית שגויה.",
+    "password_strength_weak": "הסיסמה חלשה מדי."
   },
   "success": {
     "password_changed": "הסיסמה שונתה בהצלחה!"
   },
   "signupForm": {
-    "title": "טופס הרשמה",
     "username": "שם",
     "email": "אימייל",
     "password": "סיסמה",
@@ -46,23 +48,26 @@
     "submit": "הרשמה",
     "sending": "שולח...",
     "profileImage": "תמונת פרופיל",
-    "strength": {
-      "passwordStrengthLabel": {
-        "label": "חוזק סיסמה",
-        "weak": "חלשה",
-        "medium": "בינונית",
-        "strong": "חזקה"
-      },
-      "dietary": {
-        "label": "מגבלות תזונתיות:",
-        "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
-      },
-      "google": {
-        "success": "ההרשמה בוצעה בהצלחה!",
-        "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
-        "emailExists": "האימייל כבר רשום. נא להתחבר",
-        "error": "שגיאה בהתחברות עם גוגל"
-      }
+    "passwordStrengthLabel": {
+      "label": "חוזק סיסמה",
+      "weak": "חלשה",
+      "medium": "בינונית",
+      "strong": "חזקה"
+    },
+    "dietary": {
+      "selectPlaceholder": "בחר מגבלות תזונתיות",
+      "label": "מגבלות תזונתיות:",
+      "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר.",
+      "vegetarian": "צמחוני",
+      "kosher": "כשר",
+      "allergy": "אלרגיה",
+      "supervision": "השגחה"
+    },
+    "google": {
+      "success": "ההרשמה בוצעה בהצלחה!",
+      "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
+      "emailExists": "האימייל כבר רשום. נא להתחבר",
+      "error": "שגיאה בהתחברות עם גוגל"
     },
     "imageUploader": {
       "uploadTooltip": "לחץ כדי להעלות תמונה",
@@ -210,6 +215,56 @@
     "error_prefix": "שגיאה",
     "Unknown error": "נתקל בשגיאה"
   },
+  "Profile": {
+    "Not entered yet": "לא הוזן עדיין",
+    "Error loading profile": "שגיאה בטעינת הפרופיל",
+    "User ID not found": "מזהה משתמש לא נמצא. נא לנסות להתחבר שוב.",
+    "title": "פרופיל אישי",
+    "full_name": "שם מלא",
+    "email": "אימייל",
+    "preferred_language": "שפה מועדפת",
+    "language_options": {
+      "he": "עברית",
+      "en": "אנגלית"
+    },
+    "not_provided": "לא הוזן עדיין",
+    "email_error": "אימייל לא תקין",
+    "name_error": "השם חייב להכיל רק אותיות בעברית או אנגלית",
+    "save_success": "כל השינויים נשמרו בהצלחה!",
+    "save_error": "אירעה שגיאה. נסה שנית.",
+    "image_uploaded": ":white_check_mark: התמונה נשמרה בהצלחה!",
+    "image_uploaded_hint": "לצפייה בתמונה המעודכנת, לחץ על כפתור הרענון.",
+    "delete_image": "מחק תמונה",
+    "delete_image_confirm": {
+      "title": "האם אתה בטוח שברצונך להסיר את התמונה?",
+      "text": "התמונה תוסר מהחשבון שלך.",
+      "confirm": "כן, מחק",
+      "cancel": "ביטול"
+    },
+    "delete_image_success": "התמונה הוסרה בהצלחה",
+    "delete_image_error": "שגיאה בהסרת התמונה :x:",
+    "upload_error": "שגיאה בהעלאת תמונה :x:",
+    "upload_tooltip": "לחץ להעלאת תמונה",
+    "profile_image_alt": "תמונת פרופיל",
+    "change_password": "שינוי סיסמה",
+    "notification_preferences": "העדפות קבלת מיילים",
+    "unlink_google": ":x: נתק חשבון גוגל",
+    "logout": "התנתקות",
+    "logout_confirm": {
+      "title": "האם אתה בטוח שברצונך להתנתק?",
+      "text": "אתה תתנתק ותועבר לעמוד הבית.",
+      "confirm": "כן, התנתק",
+      "cancel": "ביטול"
+    },
+    "logout_success": "התנתקת בהצלחה",
+    "delete_account": "מחיקת חשבון",
+    "delete_account_success": "!החשבון נמחק בהצלחה",
+    "delete_account_error": "אירעה שגיאה. נסה שוב.",
+    "loading": "...טוען פרופיל"
+  },
+  "EditableField": {
+    "cancel_edit": "בטל עריכה"
+  },
   "addCategory": {
     "mainButtonName": "הוסף קטוגריה",
     "insertNewCategory": "הכנס קטגוריה חדשה",
@@ -226,20 +281,20 @@
       "unknownUser": "אינך מזוהה",
       "error": "הוספת הקטגוריה נכשלה :",
       "success": "הקטגוריה החדשה נוספה בהצלחה"
+    },
+    "Template": {
+      "create_event": "יצירת אירוע",
+      "choose_template": "בחר טמפלט",
+      "hide_a_peek": "הסתר הצצה",
+      "template_choosen": "בחירת טמפלט זה",
+      "peek": "הצצה",
+      "to_create_event": "ליצירת אירוע",
+      "choose": "-- בחר --",
+      "party": "מסיבה",
+      "army": "צבא",
+      "birthday": "יום הולדת",
+      "cancel": "ביטול"
     }
-  },
-  "Template": {
-    "create_event": "יצירת אירוע",
-    "choose_template": "בחר טמפלט",
-    "hide_a_peek": "הסתר הצצה",
-    "template_choosen": "בחירת טמפלט זה",
-    "peek": "הצצה",
-    "to_create_event": "ליצירת אירוע",
-    "choose": "-- בחר --",
-    "party": "מסיבה",
-    "army": "צבא",
-    "birthday": "יום הולדת",
-    "cancel": "ביטול"
   },
   "AppHome": {
     "shabat_title": "סינכרון שבתות",

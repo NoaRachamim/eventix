@@ -16,17 +16,17 @@ router.get('/createEditAndRemoveDishRoute/:eventId/:userId',menuActionsControlle
 
 router.post('/',authMiddleware ,postMenuAction);
 
-router.post('/', (req: Request, res: Response) => {
-  const { menuAction } = req.body;
+// router.post('/', (req: Request, res: Response) => {
+//   const { menuAction } = req.body;
 
-  console.log('התקבלה פעולה:', menuAction);
+//   console.log('התקבלה פעולה:', menuAction);
 
-  if (!menuAction) {
-    return res.status(400).send("אירוע לא סופק.");
-  }
+//   if (!menuAction) {
+//     return res.status(400).send("אירוע לא סופק.");
+//   }
 
-  handleMenuAction(req,res)
-});
+//   handleMenuAction(req,res)
+// });
 
 export default router;
 

@@ -62,7 +62,7 @@ function Login() {
     try {
       const loginSuccessful = await loginUser(email, password);
       if (loginSuccessful) {
-        toast.success("Login successful!");
+        toast.success(t('Login.login_successful') );
         setTimeout(() => {
           const s = localStorage.getItem('eventSharedUrl');
           if (s != null) {
