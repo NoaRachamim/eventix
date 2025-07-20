@@ -1,5 +1,15 @@
 import { supabase } from './database.service';
 
+export async function getUserById(userId: string) {
+  const { data, error } = await supabase
+    .from('users')
+    .select('email,name')
+    .eq('id', userId)
+    .single();
+
+  if (error) throw new Error(error.message);
+  return data;
+}
 // שליפת הראשון ברשימת המתנה לאירוע מסוים
 export async function getFirstFromWaitingList(eventId: string) {
   const { data, error } = await supabase

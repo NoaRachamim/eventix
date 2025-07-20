@@ -2,9 +2,13 @@ import { Request, Response } from 'express';
 import { UserEventService } from '../services/event_user.service';
 import { UserEventResponse, UserEventsResponse } from '@eventix/shared';
 import { JwtPayload } from '@supabase/supabase-js';
-import { addUserToEvent } from '../services/waiting_list.services'; // הוסף ייבוא זה
 import { sendMail } from '../services/email.Service';
-
+import {
+  getFirstFromWaitingList,
+  removeFromWaitingList,
+  addUserToEvent,
+  getUserById
+} from '../services/waiting_list.services';
 
 const userEventService = new UserEventService();
 
@@ -49,41 +53,50 @@ export const UserEventsController = {
   },
 
   removeUserFromEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
-  // if (!req.user) {
-  //   return res.status(401).json({ success: false, error: 'Unauthorized' });
-  // }
-
   try {
     const userIdToDelete = req.body.userIdToDelete as string;
     const eventId = req.body.eventId as string;
-     const UserId = req.user?.id;
-    
-     const currentUserRole = req.user?.role;
-    
-    // const currentUserEmail = req.user?.email;
-    const role=await userEventService.checkIfUserIsAdmin(UserId,eventId);
+    const UserId = req.user?.id;
+    const currentUserRole = req.user?.role;
 
-if(currentUserRole==='administrator'&&!role){
-  // אם המשתמש הוא מנהל מערכת, מתיר לו למחוק כל משתמש
+    const role = await userEventService.checkIfUserIsAdmin(UserId, eventId);
+
+    let isAllowedToDelete = false;
+
+    if (currentUserRole === 'administrator' && !role) {
+      isAllowedToDelete = true;
+    } else if (UserId === userIdToDelete && !role) {
+      isAllowedToDelete = true;
+    } else if (role && UserId !== userIdToDelete) {
+      isAllowedToDelete = true;
+    }
+
+    if (!isAllowedToDelete) {
+      return res.json({ success: false });
+    }
+
+    // מחיקת המשתמש
     await userEventService.removeUserFromEvents(userIdToDelete, eventId);
-    return res.json({ success: true });
-    }
-    // בדיקה אם המשתמש הנוכחי מנסה למחוק את עצמו
-    if (UserId === userIdToDelete&&!role) {
-       await userEventService.removeUserFromEvents(userIdToDelete, eventId);
-      return res.json({ success: true });
-    }
-    //  בדיקה אם המשתמש הוא מנהל אירוע
-    
-    if (role&&UserId !== userIdToDelete) {
-      // מנהל  יכול למחוק כל משתמש לא את עצמו
-      await userEventService.removeUserFromEvents(userIdToDelete, eventId);
-      return res.json({ success: true });
-    }
-     return res.json({ success: false });
-  } catch (error: any) {
-    console.log(error);
-    
-    res.status(500).json({ success: false, error: error.message });
+
+    // טיפול ברשימת ההמתנה
+    try {
+  const waitingUser = await getFirstFromWaitingList(eventId);
+  if (waitingUser) {
+    await removeFromWaitingList(waitingUser.id);
+    await addUserToEvent(eventId, waitingUser.user_id);
+
+    const user = await getUserById(waitingUser.user_id);
+    await sendMail(
+      user.email,
+      'נוספת לאירוע',
+      `שלום ${user. name}, נוספת כעת לאירוע מרשימת ההמתנה.`
+    );
   }
+} catch (err) {
+  console.error('שגיאה בטיפול ברשימת המתנה או שליחת מייל:', err);
+}}
+catch (error: any) {
+    console.log(error);
+    res.status(500).json({ success: false, error: error.message });}
+
 }}
