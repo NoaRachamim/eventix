@@ -13,7 +13,7 @@ export const addMenuAction = async (menuAction: MenuAction): Promise<boolean> =>
   }
   catch (err: any) {
     console.log(err);
-    throw new Error(err.response.data.error || 'Failed to add category');
+    throw new Error(err.response.data.error || 'Failed to add menu action');
   }
 }
 interface AssignedMenuResponse {
