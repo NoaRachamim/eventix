@@ -2,7 +2,7 @@ import { Event, AccessLevel } from '@eventix/shared';
 import { EventResponse, EventsResponse } from '@eventix/shared';
 import { EventDetailsView } from '@eventix/shared/src';
 import { getRequest, postRequest, putRequest, deleteRequest } from './apiServices';
-
+1
 export interface SharedEventResponse {
   success: boolean;
   error?: string;
@@ -18,6 +18,12 @@ interface JoinEventResponse {
   data: Event;
   error?: string;
 }
+interface UserEventsResponse {
+  success: boolean;
+  data: (Event & { role: string })[];
+  total: number; // סך כל הפריטים לאחר סינון
+}
+const PAGE_SIZE_DEFAULT = 150;
 
 const eventService = {
   getEvents: async (page: number = 1, limit: number = 5): Promise<{
@@ -146,7 +152,52 @@ const eventService = {
       throw new Error(errorMessage);
     }
   },
+
+  getUserEventsWithFilter: async (
+    page: number = 1,
+    limit: number = PAGE_SIZE_DEFAULT,
+    filters: Record<string, any> = {}
+  ): Promise<{
+    success: boolean;
+    data: (Event & { role: string })[];
+    totalPages: number;
+    currentPage: number;
+    totalItems: number;
+  }> => {
+    // בניית query string עם page, limit ושאר המסננים
+    const params = new URLSearchParams({
+      page: page.toString(),
+      pageSize: limit.toString(),
+      ...filters,
+    });
+
+    const response = await fetch(`/api/user/events?${params.toString()}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error('Failed to fetch user events');
+    }
+
+    const json: UserEventsResponse = await response.json();
+
+    const totalItems = json.total ?? 0;
+    const totalPages = Math.max(1, Math.ceil(totalItems / limit));
+
+    return {
+      success: json.success,
+      data: json.data,
+      totalPages,
+      currentPage: page,
+      totalItems,
+    };
+  },
 };
+
 
 // כאן מייצאים גם את הפונקציות עצמן
 export const {
@@ -155,6 +206,7 @@ export const {
   fetchEventDetails,
   fetchEventByToken,
   handleJoinEvent,
+  getUserEventsWithFilter
 } = eventService;
 
 export default eventService;

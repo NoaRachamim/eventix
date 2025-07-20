@@ -1,5 +1,5 @@
 import { Request,Response } from "express";
-import { sendMail } from "../services/Email.service";
+import { sendMail } from "../services/email.Service"
 
 export const EmailController={
 

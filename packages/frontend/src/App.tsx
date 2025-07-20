@@ -13,6 +13,8 @@ import LanguageSwitcher from './components/LanguageSwitcher';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import { MealTrainForm } from './components/MealTrainForm';
+import { WebSocketServer } from 'ws';
+
 
 // 🧩 Context לשיתוף WebSocket
 import MenuDisplay from './components/MenuDisplay';
@@ -84,14 +86,10 @@ function App() {
         <Navbar></Navbar>
 
         <Routes>
-          {/* // <Route path="/events" element={<EventsList />} />
-          // <Route path="/event/:id" element={<EventDetails />} />
-          // <Route path="/ChangePassword" element={<ChangePassword />} />
-          // <Route path="/" element={<Login />} />
-          // <Route path="/" element={<LoginPage />} /> */}
+       \
 
           <Route path="/" element={<Login />} />
-          <Route path="/events" element={<EventsList />} />
+          {/* <Route path="/events" element={<EventsList />} /> */}
           <Route path="/share/:token" element={<EventShareRouter />} />
           <Route path="/event/:id" element={<EventDetails />} />
           <Route path="/menu/:eventId" element={<MenuDisplay />} />
@@ -101,8 +99,6 @@ function App() {
           <Route path="/menu/:eventId/" element={<MenuDisplay />} />
           <Route path='/graph' element={<AcquisitionChart />} />
           <Route path="*" element={<div>404 Not Found</div>} />
-                   <Route path="/AppHome" element={<AppHome/> }/>
-          <Route path="/" element={<Login/> }/>
           <Route path="/events" element={
             <ThemeProvider theme={theme}>
                <CssBaseline />
@@ -117,6 +113,7 @@ function App() {
             <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
             <Route path="/menu/:eventId/" element={<MenuDisplay />} />
             <Route path="*" element={<div>404 Not Found</div>} />
+                     <Route path="/AppHome" element={<AppHome/> }/>
           </Routes>
         
       </Router>

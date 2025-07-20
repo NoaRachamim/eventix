@@ -3,7 +3,7 @@ import { UserEventService } from '../services/event_user.service';
 import { UserEventResponse, UserEventsResponse } from '@eventix/shared';
 import { JwtPayload } from '@supabase/supabase-js';
 import { addUserToEvent } from '../services/waiting_list.services'; // הוסף ייבוא זה
-import { sendMail } from '../services/Email.service';
+import { sendMail } from '../services/email.Service';
 
 
 

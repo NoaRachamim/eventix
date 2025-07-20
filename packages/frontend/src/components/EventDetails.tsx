@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Event} from '@eventix/shared';
+import { Event } from '@eventix/shared';
 import EventCard from './EventCard';
 import EditEvent from './EditEvent';
 import eventsService from '../services/eventsService';
@@ -43,7 +43,7 @@ const EventDetails = () => {
       try {
         setLoading(true);
         setError(null);
-        const data = await eventsService.getEventById(id,false);
+        const data = await eventsService.getEventById(id, false);
         setSelectedEvent(data);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Error loading event data');
@@ -51,9 +51,15 @@ const EventDetails = () => {
         setLoading(false);
       }
     };
-    loadEventDetails(); 
+    loadEventDetails();
   }, [id]);
-// שכפול אירוע
+  const SUPABASE_URL = 'https://tvqfvpqfdjqreivzhmcm.supabase.co';
+  const BUCKET_NAME = 'event-thumbnails';
+
+  const getImageUrl = (path: string) => {
+    return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET_NAME}/${path}`;
+  };
+  // שכפול אירוע
   const handleDuplicateEvent = () => {
     if (selectedEvent) {
       const duplicateEvent = {
@@ -65,9 +71,9 @@ const EventDetails = () => {
       setEditedEvent(duplicateEvent);
       setIsDuplicateMode(true); // מצב שכפול
       setEditDialogOpen(true);
-   } else {
-    toast.error(t('EventDetails.duplicate error'), { position: 'top-center', autoClose: 2500 });
-  }
+    } else {
+      toast.error(t('EventDetails.duplicate error'), { position: 'top-center', autoClose: 2500 });
+    }
   };
 
   // עריכה רגילה
@@ -80,7 +86,7 @@ const EventDetails = () => {
   };
 
   const isOrganizer = selectedEvent?.createdBy === currentUserId;
-    ;const canDuplicateEvent = true; // אפשר לכולם לשכפל
+  ; const canDuplicateEvent = true; // אפשר לכולם לשכפל
 
   console.log('createdBy:', selectedEvent?.createdBy, 'currentUserId:', currentUserId);
 
@@ -149,8 +155,8 @@ const EventDetails = () => {
       toast.error(t('EventDetails.duplicate error'), { position: 'top-center', autoClose: 2500 });
     }
   };
- 
-   const location = useLocation();
+
+  const location = useLocation();
   const fullUrl = window.location.origin + location.pathname + location.search;
   const [copied, setCopied] = useState(false);
   const handleShare = async () => {
@@ -190,7 +196,7 @@ const EventDetails = () => {
             padding: '8px 16px',
             backgroundColor: '#28A745',
             color: 'white',
-             border: 'none',
+            border: 'none',
             borderRadius: '4px',
             cursor: 'pointer'
           }}
@@ -201,16 +207,23 @@ const EventDetails = () => {
         {loading && <p>{t('EventDetails.loading details')}...</p>}
         {error && <p style={{ color: 'red' }}>{error}</p>}
         {selectedEvent && <EventCard event={selectedEvent} />}
+        {selectedEvent?.thumbnail && (
+          <img
+            src={getImageUrl(selectedEvent.thumbnail)}
+            alt={selectedEvent.title}
+            style={{ maxWidth: '100%', borderRadius: '8px', marginTop: '10px' }}
+          />
+        )}
         <ShowMenu eventId={id != undefined ? id : "123"} />
 
-<div className="max-w-md mx-auto bg-white shadow-lg rounded-2xl p-6 border border-gray-200">
-        <div className="bg-gray-100 px-3 py-2 rounded-lg flex items-center justify-between">
-          <span className="text-sm text-gray-700 break-all">{fullUrl}</span>
-          <button onClick={handleShare} title="העתק קישור">
-            <Square2StackIcon className="h-5 w-5 text-gray-600 hover:text-gray-800 transition" />
-          </button>
+        <div className="max-w-md mx-auto bg-white shadow-lg rounded-2xl p-6 border border-gray-200">
+          <div className="bg-gray-100 px-3 py-2 rounded-lg flex items-center justify-between">
+            <span className="text-sm text-gray-700 break-all">{fullUrl}</span>
+            <button onClick={handleShare} title="העתק קישור">
+              <Square2StackIcon className="h-5 w-5 text-gray-600 hover:text-gray-800 transition" />
+            </button>
+          </div>
         </div>
-</div>
         {copied && (
           <div className="fixed bottom-4 right-4 bg-white text-600 text-sm px-4 py-2 rounded shadow-lg z-50">
             הקישור הועתק
@@ -234,14 +247,16 @@ const EventDetails = () => {
           onSave={handleSaveChanges}
           onCreateNewEvent={handleCreateNewEvent}
           editedEvent={editedEvent}
-           originalEvent={selectedEvent}
+          originalEvent={selectedEvent}
           onChange={handleInputChange}
           isDuplicate={isDuplicateMode} // ← זה מה שמסתיר את כפתור השמירה במצב שכפול
         />
       )}
+
       <ToastContainer />
     </main>
   );
 };
 
 export default EventDetails;
+

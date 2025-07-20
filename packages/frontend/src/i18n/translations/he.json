@@ -112,7 +112,9 @@
     "where": "איפה",
     "when": "מתי",
     "delete": "מחק אירוע",
-    "limited": "מוגבל"
+    "limited": "מוגבל",
+     "organizer":"organizer" ,
+   "participant":"participant"
   },
   "EventDetails": {
     "loading details": "טוען נתונים",

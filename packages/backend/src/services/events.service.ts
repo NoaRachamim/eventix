@@ -7,7 +7,7 @@ import { subDays, addDays } from 'date-fns';
 import { Request, Response, NextFunction } from "express";
 import jwt from 'jsonwebtoken';
 import { send } from 'process';
-import { sendMail } from './Email.service';
+import { sendMail } from '../services/email.Service';
 // טבלת האירועים
 const tableName2='user_events'
 
@@ -15,7 +15,7 @@ const tableName2='user_events'
 const tableName = 'events';
 //טבלת הקישורים
 const shareLinksTableName = 'share_link';
-
+const JWT_SECRET = process.env.JWT_SECRET!;
 const { toCamel, toSnake } = columnMappings.events;
 const { toCamel: shareLinkToCamel, toSnake: shareLinkToSnake } = columnMappings.shareLinks;
 
@@ -403,7 +403,7 @@ export async function getUserEventsWithFilter(
   page: number = 1, 
   pageSize: number = 15, 
   eventFilters?: Record<string, any> 
-): Promise<Event[]> { 
+): Promise<(Event & { role: string })[]> { 
   const user_id = req.user?.userId; // שליפת userId מה-Middleware
   if (!user_id) throw new Error('Unauthorized');
 
@@ -419,7 +419,7 @@ export async function getUserEventsWithFilter(
   const eventIds = userEvents.map(ue => ue.event_id);
   if (!eventIds || eventIds.length === 0) return [];
 
-  // יצירת מפה של event_id לrole
+  // יצירת מפה של event_id ל-role
   const eventRoleMap = userEvents.reduce((map, ue) => {
     map[ue.event_id] = ue.role;
     return map;
@@ -435,132 +435,126 @@ export async function getUserEventsWithFilter(
   if (eventsError) throw new Error(eventsError.message);
   if (!events) return [];
 
-  // שלב 3: סינון ומיון (ב-controller) והוספת userRole
+  // שלב 3: הוספת שדה role לכל אירוע
   return events.map(row => {
     const event = mapKeys<Event>(row, columnMappings.events.toCamel);
     return {
       ...event,
-      userRole: eventRoleMap[row.id] as UserEventRole
+      role: eventRoleMap[row.id] // מוסיפים את השדה role
     };
   });
 }
-
-// export async function getUserEventsWithFilter(
-//   req: any, 
-//   res: Response, 
-//   page: number = 1, 
-//   pageSize: number = 15, 
-//   eventFilters?: Record<string, any> 
-// ): Promise<Event[]> { 
-//   //  const user_id = req.user?.userId; // שליפת userId מה-Middleware
-//   const user_id ="04fc1787-e65f-43fc-bed9-4c6902d760ba"
-//   if (!user_id) {
-//   throw new Error('Unauthorized');
-// }
-//   // שלב 1: שליפת כל userEvents של המשתמש
-//   const from = (page - 1) * pageSize; // חישוב האינדקס הראשון של הרשומות
-//   const to = from + pageSize - 1; // חישוב האינדקס האחרון של הרשומות
-
-// console.log('Connecting to Supabase...');
-//   const { data: userEvents, error } = await supabase
-//     .from('user_events') // שם הטבלה
-//     .select('event_id') // שליפת eventId
-//     .eq('user_id', user_id) // סינון לפי userId
-    
-//     .range(from, to); // קביעת טווח התוצאות
-
-//   if (error) throw new Error(error.message); // זריקת שגיאה אם יש בעיה בשאילתא
-//   if (!userEvents || userEvents.length === 0) return []; // החזרת מערך ריק אם אין אירועים
-
-//   const eventIds = userEvents.map(ue => ue.event_id); // הפקת eventIds מתוך התוצאות
-
-//   if (!eventIds || eventIds.length === 0) {
-//   return [];
-// }
-//   // שלב 2: שליפת האירועים עצמם עם סינון נוסף
-//   let query = supabase.from('events').select('*').in('id', eventIds) .order('created_at', { ascending: true }); // שליפת האירועים על סמך eventIds
-
-//   const { data: events, error: eventsError } = await query; // ביצוע השאילתא
-//   if (eventsError) throw new Error(eventsError.message); // זריקת שגיאה אם יש בעיה בשאילתא
- 
-// //  myevent.length = 0; // לרוקן את המערך לפני שמכניסים נתונים חדשים
-// //   if (events) {
-// //     myevent.push(...events);
-// //   } 
-
-//   return events || []; // החזרת האירועים או מערך ריק אם אין אירועים
-// }
-
 // אפשר למקם בקובץ utils או services
+export type EventWithRole = Event & { role: string };
 
-// אפשר להוסיף בקובץ events.service.ts או utils
-export function filterTitle(events: Event[], title?: string): Event[] {
+
+export function filterTitle(events: EventWithRole[], title?: string): EventWithRole[] {
   console.log("filterTitle called with title:", title);
-  
   if (!title) return events;
   return events.filter(event =>
     event.title.toLowerCase().includes(title.toLowerCase())
   );
 }
 
-export function filterByFromDate(events: Event[], fromDate?: Date): Event[] {
+export function filterByFromDate(events: EventWithRole[], fromDate?: Date): EventWithRole[] {
   console.log("filterByFromDate called with fromDate:", fromDate);
-  
   if (!fromDate) return events;
   return events.filter(event => new Date(event.datetime) > fromDate);
 }
 
-export function filterByToDate(events: Event[], toDate?: Date): Event[] {
+export function filterByToDate(events: EventWithRole[], toDate?: Date): EventWithRole[] {
   console.log("filterByToDate called with toDate:", toDate);
-  
   if (!toDate) return events;
   return events.filter(event => new Date(event.datetime) < toDate);
 }
 
-export function filterByMealTypes(events: Event[], mealTypes?: MealType[]): Event[] {
+export function filterByMealTypes(events: EventWithRole[], mealTypes?: MealType[]): EventWithRole[] {
   console.log("filterByMealTypes called with mealTypes:", mealTypes);
-  console.log('filterByMealTypes', mealTypes, events.map(e => e.mealType));
-  console.log('mealTypes:', mealTypes, typeof mealTypes);
-  console.log(events.map(e => e.mealType));
   if (!mealTypes || mealTypes.length === 0) return events;
   return events.filter(event => mealTypes.includes(event.mealType as MealType));
 }
 
+
 // פונקציות מיון
-export function sortByname(events: Event[]) {
-  console.log("sortByname called");
-  
+export function sortByName(events: EventWithRole[]): EventWithRole[] {
+  console.log("sortByName called");
   return [...events].sort((a, b) => a.title.localeCompare(b.title));
 }
 
-export function sortBynameDescending(events: Event[]) {
-  console.log("sortBynameDescending called");
-  
-  
+export function sortByNameDescending(events: EventWithRole[]): EventWithRole[] {
+  console.log("sortByNameDescending called");
   return [...events].sort((a, b) => b.title.localeCompare(a.title));
 }
 
-export function sortByDate(events: Event[]) {
-  console.log("sortByDate called"); 
-  return [...events].sort((a, b) => new Date(a.datetime).getTime() - new Date(b.datetime).getTime());
+export function sortByDate(events: EventWithRole[]): EventWithRole[] {
+  console.log("sortByDate called");
+  return [...events].sort((a, b) =>
+    new Date(a.datetime).getTime() - new Date(b.datetime).getTime()
+  );
 }
 
-export function sortByDateDescending(events: Event[]) {
+export function sortByDateDescending(events: EventWithRole[]): EventWithRole[] {
   console.log("sortByDateDescending called");
-  
-  return [...events].sort((a, b) => new Date(b.datetime).getTime() - new Date(a.datetime).getTime());
+  return [...events].sort((a, b) =>
+    new Date(b.datetime).getTime() - new Date(a.datetime).getTime()
+  );
 }
 
-export function sortByMealType(events: Event[]) {
+export function sortByMealType(events: EventWithRole[]): EventWithRole[] {
   console.log("sortByMealType called");
-  
   return [...events].sort((a, b) => a.mealType.localeCompare(b.mealType));
 }
 
- export function sortByMealTypeDescending(events: Event[]) {
-  console.log("sortByMealTypeDescending called" );
-  
+export function sortByMealTypeDescending(events: EventWithRole[]): EventWithRole[] {
+  console.log("sortByMealTypeDescending called");
   return [...events].sort((a, b) => b.mealType.localeCompare(a.mealType));
 }
+export async function createEventShareLink(
+  eventId: string,
+  createdBy: string,
+  accessLevel: string
+): Promise<string> {
+  // שלב 1: שולף את תאריך האירוע ממסד הנתונים
+  const { data: event, error: eventError } = await supabase
+    .from('events')
+    .select('datetime')
+    .eq('id', eventId)
+    .single();
+  if (eventError || !event) {
+    throw new Error('Failed to fetch event datetime');
+  }
+  const expiresAt = new Date(event.datetime);
+  // ש  מייצר טוקן JWT עם פקיעת תוקף
+  const token = jwt.sign(
+    {
+      eventId,
+      createdBy,
+      accessLevel,
+    },
+    JWT_SECRET,
+    { expiresIn: Math.floor((expiresAt.getTime() - Date.now()) / 1000) } // שניות
+  );
+  //  שומר במסד הנתונים
+  const { error: insertError } = await supabase
+    .from('share_link')
+    .insert([
+      {
+        event_id: eventId,
+        token: token,
+        expiration_date: expiresAt.toISOString(),
+        access_level: accessLevel,
+        usage_count: 0,
+        created_by: createdBy,
+      },
+    ]);
+  if (insertError) {
+    console.error('Insert error full details:', insertError);
+    throw new Error(`Failed to save share link: ${insertError.message || JSON.stringify(insertError)}`);
+  }
+  const link = `https://eventix.app/join?token=${token}`;
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(link)}`;
+  return whatsappUrl;
+}
+
 
 
