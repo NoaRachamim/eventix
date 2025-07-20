@@ -15,7 +15,6 @@
   "none": "—",
   "error_prefix": "error",
   "Unknown error": "Unknown error",
-
   "Login": {
     "email": "Email",
     "password": "Password",
@@ -26,7 +25,6 @@
     "change_here": "Change here",
     "create": "Register here"
   },
-
   "EventCard": {
     "id": "ID",
     "role": "Role",
@@ -36,7 +34,6 @@
     "delete": "Delete Event",
     "limited": "Is Limited"
   },
-
   "EventDetails": {
     "loading details": "Loading details",
     "event details": "Event Details",
@@ -49,7 +46,6 @@
     "duplicate success": "New event duplicated successfully!",
     "duplicate error": "Error duplicating new event"
   },
-
   "EventList": {
     "event details": "Event Details",
     "back to events": "Back to Events",
@@ -83,7 +79,6 @@
     "login_successful": "Login successful!",
     "login_failed": "Login failed. Please try again."
   },
-
   "ChangePassword": {
     "title": "Change Password",
     "currentPassword": "Current Password",
@@ -92,7 +87,6 @@
     "changeButton": "Change Password",
     "closeButton": "Close"
   },
-
   "error": {
     "all_fields_required": "All fields are required.",
     "passwords_do_not_match": "New passwords do not match.",
@@ -102,11 +96,9 @@
     "current_password_incorrect": "The current password is incorrect.",
     "password_strength_weak": "The password is too weak."
   },
-
   "success": {
     "password_changed": "Password changed successfully!"
   },
-
   "signupForm": {
     "title": "Signup Form",
     "username": "Name",
@@ -134,14 +126,12 @@
       "strong": "Strong"
     }
   },
-
   "google": {
     "success": "Registration successful!",
     "alreadyExists": "User already exists, redirecting to login",
     "emailExists": "Email already registered. Please login",
     "error": "Google login error"
   },
-
   "MenuDisplay": {
     "loading": "Loading menu...",
     "title": "Menu for",
@@ -156,7 +146,6 @@
     "no_dishes_in_category": "No dishes in this category.",
     "no_event_id": "No event ID provided."
   },
-
   "EditEvent": {
     "edit event": "Edit Event",
     "title": "Title",
@@ -183,39 +172,42 @@
     "save": "Save Changes",
     "cancel": "Cancel"
   },
-
   "EventExpired": {
     "error_title": "Error",
     "expired_message": "This event has been cancelled or has already passed.",
     "apology_message": "We apologize for the inconvenience."
   },
-
   "EventPreview": {
     "menu": "menu",
     "signin": "sign in",
     "signup": "sign up",
     "seaMenu": "Please log in to access the menu"
   },
-
   "EventSharedView": {
     "dietary": "Dietary restrictions",
     "participants": "Number of participants",
     "copyLink": "Copy link",
     "linkCopied": "Link copied"
   },
-
   "MealEventView": {
-    "titleMealInvitation": "Go to the meal join screen",
-    "join_meal": "Join this meal",
-    "decline_meal": "No thanks",
+    "meal_menu": "Meal Menu",
+    "dish_name": "Dish Name",
+    "dish_brought_by": "Brought By",
+    "participants_list": "Participants List",
+    "participant_name": "Participant Name",
+    "participant_diet": "Participants and Dietary Restrictions",
+    "dietary_restrictions": "Participants and Dietary Restrictions",
+    "none": "—",
+    "titleMealInvitation": "Go to the Meal Invitation Page",
+    "join_meal": "Join this Meal",
+    "decline_meal": "No, Thanks",
     "event_details": "Full Event Details",
-    "join_success_message": "You have successfully joined the event",
+    "join_success_message": "Successfully Joined the Event",
     "joining_loading": "Joining...",
     "error_prefix": "Error",
-    "Unknown error": "Unknown error",
-    "Participants and dietary restrictions": "Participants and dietary restrictions"
+    "Unknown error": "An Error Occurred",
+    "Participants and dietary restrictions": "Participants and Dietary Restrictions"
   },
-
   "addCategory": {
     "mainButtonName": "Add Category",
     "insertNewCategory": "Insert New Category",
@@ -234,13 +226,11 @@
       "success": "new category added successfully"
     }
   },
-
   "imageUploader": {
     "uploadTooltip": "Click to upload image",
     "altText": "Profile image",
     "deleteButton": "Delete image"
   },
-
   "errors": {
     "usernameRequired": "Username is required",
     "emailRequired": "Email is required",
@@ -253,7 +243,6 @@
     "passwordsMismatch": "Passwords do not match",
     "languageRequired": "Please select a language"
   },
-
   "Template": {
     "create_event": "Create Event",
     "choose_template": "Choose a Template",
@@ -267,7 +256,6 @@
     "birthday": "Birthday",
     "cancel": "Cancel"
   },
-
   "AppHome": {
     "shabat_title": "Shabbat Synchronization",
     "shabat_second_title": "Weekly Coordination",
@@ -279,7 +267,6 @@
     "meal_train_second_title": "Care Coordination",
     "meal_train_description": "Support families during challenging times with coordinated meal delivery"
   },
-
   "Profile": {
     "Not entered yet": "Not entered yet",
     "Error loading profile": "Error loading profile",
@@ -328,7 +315,6 @@
     "delete_account_error": "Something went wrong. Please try again.",
     "loading": "Loading profile..."
   },
-
   "EditableField": {
     "cancel_edit": "Cancel edit"
   }

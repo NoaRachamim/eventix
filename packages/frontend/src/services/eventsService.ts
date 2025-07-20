@@ -9,7 +9,7 @@ import { Event } from '@eventix/shared/src/types';
 // import { EventResponse } from '@eventix/shared';
 import { AccessLevel } from '@eventix/shared';
 import { EventDetailsView } from '@eventix/shared/src';
-import { deleteRequest, putRequest ,getRequest, postRequest } from './apiServices';
+import { deleteRequest, putRequest, getRequest, postRequest } from './apiServices';
 
 // interface EventsResponse {
 //   success: boolean;
@@ -77,14 +77,14 @@ const eventService = {
   },
 
   getEventById: async (eventId: string, checkAuth: boolean = true): Promise<Event> => {
-  const url = `/events/${eventId}?checkAuth=${checkAuth}`;
-  const response = await getRequest<EventResponse>(url);
+    const url = `/events/${eventId}?checkAuth=${checkAuth}`;
+    const response = await getRequest<EventResponse>(url);
 
-  if (response.success && response.data) {
-    return response.data;
-  }
-  throw new Error(response.error || 'Failed to fetch event');
-},
+    if (response.success && response.data) {
+      return response.data;
+    }
+    throw new Error(response.error || 'Failed to fetch event');
+  },
 
   // Update event function
   updateEvent: async (id: string, updatedData: Partial<Event>): Promise<Event> => {
@@ -141,12 +141,22 @@ const eventService = {
     token: string
   ): Promise<{ status: number; message: string }> => {
     try {
-      const response = await postRequest<{ success: boolean; data?: EventWithUserInfo; error?: string }>(
+      const response = await postRequest<{ success: boolean; data?: EventWithUserInfo; error?: string, status?: number; }>(
         '/events/JoiningTheEvent',
         { token }
       );
+
       if (response.success) {
         const role = response.data?.role;
+
+
+        if (response.status === 201) {
+          return { status: 201, message: 'הצטרפת בהצלחה לאירוע' };
+        } 
+        else if (response.status === 202) {
+          return { status: 202, message: 'הצטרפת לרשימת ההמתנה לאירוע' };
+        }
+
         const msg =
           role === 'participant'
             ? 'הצטרפת בהצלחה'
@@ -190,6 +200,7 @@ const eventService = {
       throw new Error(errorMessage);
     }
   }
+
   ,
   getParticipantsWithDiets: async (eventId: string): Promise<EventParticipant[]> => {
     const response = await getRequest<{ success: boolean; data: EventParticipant[]; error?: string }>(
