@@ -6,7 +6,6 @@ import { addUserToEvent } from '../services/waiting_list.services'; // הוסף 
 import { sendMail } from '../services/email.Service';
 
 
-
 const userEventService = new UserEventService();
 
 export const UserEventsController = {
@@ -50,59 +49,41 @@ export const UserEventsController = {
   },
 
   removeUserFromEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
-  if (!req.user) {
-    return res.status(401).json({ success: false, error: 'Unauthorized' });
-  }
+  // if (!req.user) {
+  //   return res.status(401).json({ success: false, error: 'Unauthorized' });
+  // }
 
   try {
-    const userIdToDelete = req.query.userIdToDelete as string;
-    const eventId = req.query.eventId as string;
-    const UserId = req.user?.id;
-    const currentUserRole = req.user?.role;
-    const currentUserEmail = req.user?.email;
+    const userIdToDelete = req.body.userIdToDelete as string;
+    const eventId = req.body.eventId as string;
+     const UserId = req.user?.id;
+    
+     const currentUserRole = req.user?.role;
+    
+    // const currentUserEmail = req.user?.email;
+    const role=await userEventService.checkIfUserIsAdmin(UserId,eventId);
 
+if(currentUserRole==='administrator'&&!role){
+  // אם המשתמש הוא מנהל מערכת, מתיר לו למחוק כל משתמש
+    await userEventService.removeUserFromEvents(userIdToDelete, eventId);
+    return res.json({ success: true });
+    }
     // בדיקה אם המשתמש הנוכחי מנסה למחוק את עצמו
-    if (UserId === userIdToDelete) {
-      const event = await userEventService.getEventById(eventId); // הנחה שיש פונקציה כזו
-     
-    // בדיקה אם המשתמש הוא מנהל מערכת
-    const isAdmin = await userEventService.checkIfUserIsAdmin(UserId); // הנחה שיש פונקציה כזו
-    if (isAdmin) {
-      // מנהל מערכת יכול למחוק כל משתמש כולל את עצמו
+    if (UserId === userIdToDelete&&!role) {
+       await userEventService.removeUserFromEvents(userIdToDelete, eventId);
+      return res.json({ success: true });
+    }
+    //  בדיקה אם המשתמש הוא מנהל אירוע
+    
+    if (role&&UserId !== userIdToDelete) {
+      // מנהל  יכול למחוק כל משתמש לא את עצמו
       await userEventService.removeUserFromEvents(userIdToDelete, eventId);
       return res.json({ success: true });
     }
-      if (event && event.role === 'admin') {
-        // אם הוא מנהל האירוע, שולחים לו מייל
-        if (currentUserEmail) {
-          await sendMail(
-            currentUserEmail,
-            'ניסיון למחוק את עצמך כמנהל אירוע',
-            'מנהל יקר, לא ניתן למחוק את עצמך מהאירוע.'
-          );
-        }
-        return res.status(403).json({
-          success: false,
-          error: 'Cannot delete yourself as event manager.',
-        });
-      }
-
-      // אם הוא לא מנהל אירוע, מתיר לו למחוק את עצמו
-      return res.status(200).json({ success: true, message: 'User deleted successfully.' });
-    }
-
-
-    // בדיקה אם המשתמש הוא מנהל האירוע
-    const event = await userEventService.getEventById(eventId); // הנחה שיש פונקציה כזו
-    if (event && event.role === 'admin') {
-      // מנהל האירוע יכול למחוק כל משתתף אחר
-      await userEventService.removeUserFromEvents(userIdToDelete, eventId);
-      return res.json({ success: true });
-    }
-
-    // אם המשתמש לא מנהל ולא יצר את האירוע, אין לו הרשאה
-    return res.status(403).json({ success: false, error: 'Unauthorized action' });
+     return res.json({ success: false });
   } catch (error: any) {
+    console.log(error);
+    
     res.status(500).json({ success: false, error: error.message });
   }
 }}
