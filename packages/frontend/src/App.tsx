@@ -18,6 +18,7 @@ import AppHome from './components/HomePage';
 import MenuDisplay from './components/MenuDisplay';
 import Navbar from './components/Navbar';
 import SignupForm from './components/Signup/SignupForm';
+import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
 
 
 
@@ -87,7 +88,7 @@ function App() {
           {/* <MonthlyActiveUsersByApp></MonthlyActiveUsersByApp>
           <AcquisitionChart></AcquisitionChart> */}
           <Navbar></Navbar>
-
+<MonthlyActiveUsersByApp></MonthlyActiveUsersByApp>
           <Routes>
             <Route path="/AppHome" element={<AppHome />} />
             <Route path="/" element={<Login />} />
