@@ -385,7 +385,7 @@ export async function undoAction(act: MenuAction, user:User) {
   //אין צורך ביותר מדי בדיקה כי כולם יכולים להוסיף מנה
   if(act.actionData.isCategory){
       console.log("מנסה להוסיף את הפעולה ל־Supabase:", act);
-  const toInsert = flattenMenuAction3ForCategory(act);
+  const toInsert = flattenMenuAction(act);
   const { data, error } = await supabase.from("menuaction").insert([toInsert]);
   if (error) {
       console.error(" שגיאה בביטול הפעולה:", error);
@@ -405,7 +405,7 @@ export async function undoAction(act: MenuAction, user:User) {
   }
   else{
       console.log("מנסה להוסיף את הפעולה ל־Supabase:", act);
-  const toInsert = flattenMenuAction2ForDish(act);
+  const toInsert = flattenMenuAction(act);
   const { data, error } = await supabase.from("menuaction").insert([toInsert]);
   if (error) {
       console.error(" שגיאה בביטול הפעולה:", error);
