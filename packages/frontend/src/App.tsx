@@ -22,6 +22,7 @@ import SignupForm from './components/Signup/SignupForm';
 
 // Context
 import { AuthProvider } from './context/AuthContext';
+import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
 
 // i18n Configuration
 
@@ -85,6 +86,7 @@ function App() {
         <Router>
           <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
             <NavBar></NavBar>
+            <MonthlyActiveUsersByApp></MonthlyActiveUsersByApp>
             <Routes>
               <Route path="/" element={<Login />} />
               <Route path="/Analytics" element={<Analytics />} />

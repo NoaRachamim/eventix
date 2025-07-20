@@ -29,7 +29,7 @@ function NavBar() {
 
     useEffect(() => {
         const appName = getAppNameFromPath(location.pathname); // פונקציה שתמצא את השם המתאים
-        if(appName != 'AppHome'){
+        if(appName == 'Events' || appName == 'Shabbat' || appName == 'MealTrain' ){
             handleAddActivity(appName);  // כאן תוכל לשים את שם האפליקציה או הערך המתאים
         }
     }, [location.pathname]);
