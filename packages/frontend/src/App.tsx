@@ -17,8 +17,8 @@ import AppHome from './components/HomePage';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import MenuDisplay from './components/MenuDisplay';
-import NavBar from './components/NavBar';
 import SignupForm from './components/Signup/SignupForm';
+import NavBar from './components/NavBar';
 
 // Context
 import { AuthProvider } from './context/AuthContext';
