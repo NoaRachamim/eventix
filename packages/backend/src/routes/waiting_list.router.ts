@@ -1,3 +1,4 @@
+//waiting_list.router
 import { Router } from 'express';
 import { waitingListController } from '../controllers/waiting_list.controllers';
 

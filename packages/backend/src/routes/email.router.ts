@@ -1,3 +1,4 @@
+//email.router
 import {Router} from 'express'
 import { EmailController } from '../controllers/EmailController'
 

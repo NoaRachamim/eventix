@@ -1,3 +1,4 @@
+//waiting_list.services
 import { supabase } from './database.service';
 
 export async function getUserById(userId: string) {
