@@ -54,4 +54,17 @@ public async  createUserEvent(user_event: Omit<UserEvent, 'id'>): Promise<UserEv
 
   return mapKeys<UserEvent>(data, toCamel);
 }
+async removeUserFromEvents(userId: string, eventId: string): Promise<void> {
+  console.log(`Removing user ${userId} from event ${eventId}` );
+  
+    const { error } = await supabase
+      .from('user_events')
+      .delete()
+      .eq('user_id', userId)
+      .eq('event_id', eventId);
+
+    if (error) {
+      throw new Error(error.message);
+    }
+  }
 }

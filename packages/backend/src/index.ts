@@ -88,4 +88,3 @@ app.listen(PORT, () => {
   console.log(`:memo: Environment: ${process.env.NODE_ENV || 'development'}`);
   console.log(`:globe_with_meridians: CORS enabled for: ${CORS_ORIGIN}`);
 });
-

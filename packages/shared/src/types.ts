@@ -58,6 +58,7 @@ export interface Event {
     updatedAt: Date;
     isLimited: boolean;
     thumbnail:string;
+    userRole?: UserEventRole; // Role של המשתמש הנוכחי באירוע הזה
 }
 export type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 export interface UserEvent {

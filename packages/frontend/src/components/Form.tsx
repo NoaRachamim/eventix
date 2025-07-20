@@ -185,7 +185,7 @@ useEffect(() => {
 
       console.log('Sending event data:', eventData);
       await eventsService.createEvent(eventData);
-      toast.success(t('EditEvent.save'), {
+      toast.success(t('EditEvent.create event'), {
         position: 'top-center',
         autoClose: 2500,
       });
@@ -220,7 +220,7 @@ useEffect(() => {
       <div className="bg-white text-black rounded-xl shadow-2xl w-full max-w-3xl overflow-hidden transform transition-all border border-green-500">
         {/* Header */}
         <div className="bg-gradient-to-r from-green-700 to-green-900 text-white py-3 px-6 flex justify-between items-center sticky top-0 z-10">
-          <h2 className="text-xl font-bold">{t('EditEvent.edit event')}</h2>
+          <h2 className="text-xl font-bold">{t('EditEvent.create event')}</h2>
           <button
             onClick={onClose}
             className="text-white hover:text-gray-200 focus:outline-none transition-transform transform hover:scale-110"
@@ -479,7 +479,7 @@ useEffect(() => {
                       {t('EditEvent.saving')}
                     </div>
                   ) : (
-                    t('EditEvent.save')
+                    t('EditEvent.create event')
                   )}
                 </button>
               </div>

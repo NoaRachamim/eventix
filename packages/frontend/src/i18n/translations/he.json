@@ -91,6 +91,7 @@
     "id": "מזהה",
     "role": "תפקיד",
     "expected guests": "אורחים צפויים",
+    "meal type": "סוג ארוחה",
     "where": "איפה",
     "when": "מתי",
     "delete": "מחק אירוע",
@@ -99,7 +100,15 @@
   "EventDetails": {
     "loading details": "טוען נתונים",
     "event details": "פרטי אירוע",
-    "back to events": "חזרה לאירועים"
+    "back to events": "חזרה לאירועים",
+    "edit event": "ערוך אירוע",
+    "menu": "הצג תפריט",
+    "update success": "האירוע עודכן בהצלחה",
+    "update error": "שגיאה בעדכון האירוע",
+    "no changes made": "לא נעשו שינויים באירוע",
+    "duplicate success": "האירוע הועתק בהצלחה!",
+    "duplicate error": "שגיאה בהעתקת האירוע",
+    "duplicate event": "שכפל אירוע"
   },
   "EventList": {
     "event details": "פרטי אירוע",
@@ -117,7 +126,7 @@
     "error": "שגיאה",
     "card display": "תצוגת כרטיסים",
     "row display": "תצוגת שורות",
-    "Rows per page": "כמות אירועים לעמוד",
+    "Number of events per page": "מספר אירועים לעמוד",
     "refresh": "רענן",
     "loading": "טוען",
     "backend status": "מצב אחורי",
@@ -131,6 +140,8 @@
     "delete error": "שגיאה במחיקת האירוע"
   },
   "EditEvent": {
+    "create event": "יצירת אירוע",
+    "create new event": "יצירת אירוע חדש",
     "edit event": "ערוך אירוע",
     "title": "כותרת",
     "description": "תיאור",

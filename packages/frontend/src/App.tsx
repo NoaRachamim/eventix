@@ -20,7 +20,6 @@ import { ToastContainer } from 'react-toastify';
 import AppHome from './components/HomePage';
 import MenuDisplay from './components/MenuDisplay';
 import Navbar from './components/Navbar';
-import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
 import SignupForm from './components/Signup/SignupForm';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
 
