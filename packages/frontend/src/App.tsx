@@ -11,11 +11,16 @@ import EventShareRouter from './components/EventShare/EventShareRouter';
 import EventsList from './components/EventsList';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
+import { MealTrainForm } from './components/MealTrainForm';
 // :jigsaw: Context לשיתוף WebSocket
+import i18n from './i18n/i18n';
+
+// 🧩 Context לשיתוף WebSocket
 import { ToastContainer } from 'react-toastify';
 import AppHome from './components/HomePage';
 import MenuDisplay from './components/MenuDisplay';
 import Navbar from './components/Navbar';
+import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
 import SignupForm from './components/Signup/SignupForm';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
 // :jigsaw: Context לשיתוף WebSocket
