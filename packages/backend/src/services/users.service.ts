@@ -527,3 +527,34 @@ export const getAccount=async (userId:string | null)=>{
   return data.map((row) => row.account_id);
 
  };
+ //פונקציה להחזרת מזהה חשבון לפי מזהה משתמש
+export async function getAccountIdByUserId(userId: string): Promise<string | null> {
+    try {
+        const { data, error } = await supabase
+            .from('users')
+            .select('account_id')
+            .eq('id', userId)
+            .single(); // שימוש ב-single() כי אנו מצפים לתוצאה אחת בלבד
+
+        if (error) {
+            // אם השגיאה היא "לא נמצא", נחזיר null במקום לזרוק שגיאה
+            if (error.code === 'PGRST116') { // PGRST116 הוא קוד שגיאה של Supabase ל"לא נמצא"
+                console.warn(`[getAccountIdByUserId] No user found with ID: ${userId}`);
+                return null;
+            }
+            console.error(`[getAccountIdByUserId] Error fetching account_id for user ${userId}:`, error.message);
+            throw new Error(`Failed to retrieve account ID for user ${userId}: ${error.message}`);
+        }
+
+        // וודא ש-data קיים וש-account_id אינו null או undefined
+        if (data && data.account_id) {
+            return data.account_id;
+        } else {
+            console.warn(`[getAccountIdByUserId] User ${userId} found but has no account_id.`);
+            return null; // או לזרוק שגיאה אם account_id הוא חובה
+        }
+    } catch (error: any) {
+        console.error('[getAccountIdByUserId] Unexpected error:', error.message || error);
+        throw error;
+    }
+}

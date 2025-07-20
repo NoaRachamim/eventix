@@ -255,6 +255,24 @@ export interface AttendeesResponse {
     data: Attendee[];
     error?: string;
 }
+//# sourceMappingURL=types.d.ts.map
+export interface ShabbatDataForFrontend {
+    dateEnglish: string;
+    dateHebrew: string;
+    parasha: string;
+    locations: LocationDataForFrontend[];
+}
+
+export interface LocationDataForFrontend {
+    type: string;
+    name: string;
+    subtitle: string;
+    myStatus: string;
+    confirmedCount: number;
+    pendingCount: number;
+    confirmedNames: string[];
+    pendingNames: string[];
+}
 export interface MealTrains {
   id:string,
   name:string,
@@ -268,5 +286,17 @@ export interface MealTrains {
   shareToken:string
   createdAt:Date
 }
-
+export interface ShabbatDataForFrontend {
+    dateEnglish: string;
+    dateHebrew: string;
+    parasha: string;
+    locations: LocationDataForFrontend[];
+}
+export interface connectionLocations{
+  createdAt?:Date,
+  accountIdA:string,
+  locationIdA:string,
+  accountIdB:string,
+  locationIdB:string,
+}
 //# sourceMappingURL=types.d.ts.map

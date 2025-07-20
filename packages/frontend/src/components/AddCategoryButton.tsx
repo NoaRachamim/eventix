@@ -1,11 +1,11 @@
+import { AssignedMenuItem, MenuAction, MenuActionData, User } from "@eventix/shared";
 import { useEffect, useState } from "react";
-import { AssignedMenuItem, MenuAction, MenuActionData, MenuActionType, User } from "@eventix/shared";
-import { useParams } from "react-router-dom";
-import { addMenuAction } from "../services/menuActionService";
 import { useTranslation } from "react-i18next";
-import i18n from "../i18n/i18n";
-import { fetchAuthenticatedUser } from "../services/usersService";
+import { useParams } from "react-router-dom";
 import { ToastContainer, toast } from 'react-toastify';
+import i18n from "../i18n/i18n";
+import { addMenuAction } from "../services/menuActionService";
+import { fetchAuthenticatedUser } from "../services/usersService";
 
 interface AddCategoryButtonProps {
     assignedMenuItemsProps: AssignedMenuItem[] | null;

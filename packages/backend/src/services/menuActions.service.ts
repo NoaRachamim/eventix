@@ -1,13 +1,11 @@
 import { MenuAction, MenuActionData, User } from "@eventix/shared";
-import { supabase } from './database.service';
-import { getEventById } from "./events.service";
-import { createSupabaseClientWithToken } from './database.service';
 import { columnMappings, mapKeys } from './column.mapper';
+import { createSupabaseClientWithToken, supabase } from './database.service';
+import { getEventById } from "./events.service";
 import { broadcastMessage } from './socket.service';
 
 export const addMenuAction = async (menuAction: any, accessToken: string) => {
   const supabase = createSupabaseClientWithToken(accessToken);
-
   const { data, error } = await supabase
     .from('menuaction')
     .insert(menuAction)

@@ -2,6 +2,7 @@
   "menu": "הצג תפריט",
   "participants": "משתתפים עם הגבלות תזונה",
   "not_found": "404 - הדף לא נמצא",
+  "chart_title": "משתמשים פעילים לפי אפליקציה בחלוקה לחודשים",
   "Events": {
     "title": "כל האירועים"
   },
@@ -54,8 +55,8 @@
       "strong": "חזקה"
     },
     "dietary": {
-      "label": "מגבלות תזונתיות",
       "selectPlaceholder": "בחר מגבלות תזונתיות",
+      "label": "מגבלות תזונתיות:",
       "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר.",
       "vegetarian": "צמחוני",
       "kosher": "כשר",
@@ -66,25 +67,7 @@
       "success": "ההרשמה בוצעה בהצלחה!",
       "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
       "emailExists": "האימייל כבר רשום. נא להתחבר",
-      "error": "שגיאה בהתחברות עם גוגל",
-
-    "strength": {
-      "passwordStrengthLabel": {
-        "label": "חוזק סיסמה",
-        "weak": "חלשה",
-        "medium": "בינונית",
-        "strong": "חזקה"
-      },
-      "dietary": {
-        "label": "מגבלות תזונתיות:",
-        "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
-      },
-      "google": {
-        "success": "ההרשמה בוצעה בהצלחה!",
-        "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
-        "emailExists": "האימייל כבר רשום. נא להתחבר",
-        "error": "שגיאה בהתחברות עם גוגל"
-      }
+      "error": "שגיאה בהתחברות עם גוגל"
     },
     "imageUploader": {
       "uploadTooltip": "לחץ כדי להעלות תמונה",
@@ -103,8 +86,7 @@
       "passwordsMismatch": "הסיסמאות לא תואמות",
       "languageRequired": "יש לבחור שפה"
     }
-  }
-},
+  },
   "EventCard": {
     "id": "מזהה",
     "role": "תפקיד",
@@ -223,57 +205,55 @@
     "Unknown error": "נתקל בשגיאה"
   },
   "Profile": {
-  "Not entered yet": "לא הוזן עדיין",
-  "Error loading profile": "שגיאה בטעינת הפרופיל",
-  "User ID not found": "מזהה משתמש לא נמצא. נא לנסות להתחבר שוב.",
-  "title": "פרופיל אישי",
-  "full_name": "שם מלא",
-  "email": "אימייל",
-  "preferred_language": "שפה מועדפת",
-  "language_options": {
-    "he": "עברית",
-    "en": "אנגלית"
+    "Not entered yet": "לא הוזן עדיין",
+    "Error loading profile": "שגיאה בטעינת הפרופיל",
+    "User ID not found": "מזהה משתמש לא נמצא. נא לנסות להתחבר שוב.",
+    "title": "פרופיל אישי",
+    "full_name": "שם מלא",
+    "email": "אימייל",
+    "preferred_language": "שפה מועדפת",
+    "language_options": {
+      "he": "עברית",
+      "en": "אנגלית"
+    },
+    "not_provided": "לא הוזן עדיין",
+    "email_error": "אימייל לא תקין",
+    "name_error": "השם חייב להכיל רק אותיות בעברית או אנגלית",
+    "save_success": "כל השינויים נשמרו בהצלחה!",
+    "save_error": "אירעה שגיאה. נסה שנית.",
+    "image_uploaded": ":white_check_mark: התמונה נשמרה בהצלחה!",
+    "image_uploaded_hint": "לצפייה בתמונה המעודכנת, לחץ על כפתור הרענון.",
+    "delete_image": "מחק תמונה",
+    "delete_image_confirm": {
+      "title": "האם אתה בטוח שברצונך להסיר את התמונה?",
+      "text": "התמונה תוסר מהחשבון שלך.",
+      "confirm": "כן, מחק",
+      "cancel": "ביטול"
+    },
+    "delete_image_success": "התמונה הוסרה בהצלחה",
+    "delete_image_error": "שגיאה בהסרת התמונה :x:",
+    "upload_error": "שגיאה בהעלאת תמונה :x:",
+    "upload_tooltip": "לחץ להעלאת תמונה",
+    "profile_image_alt": "תמונת פרופיל",
+    "change_password": "שינוי סיסמה",
+    "notification_preferences": "העדפות קבלת מיילים",
+    "unlink_google": ":x: נתק חשבון גוגל",
+    "logout": "התנתקות",
+    "logout_confirm": {
+      "title": "האם אתה בטוח שברצונך להתנתק?",
+      "text": "אתה תתנתק ותועבר לעמוד הבית.",
+      "confirm": "כן, התנתק",
+      "cancel": "ביטול"
+    },
+    "logout_success": "התנתקת בהצלחה",
+    "delete_account": "מחיקת חשבון",
+    "delete_account_success": "!החשבון נמחק בהצלחה",
+    "delete_account_error": "אירעה שגיאה. נסה שוב.",
+    "loading": "...טוען פרופיל"
   },
-  "not_provided": "לא הוזן עדיין",
-  "email_error": "אימייל לא תקין",
-  "name_error": "השם חייב להכיל רק אותיות בעברית או אנגלית",
-  "save_success": "כל השינויים נשמרו בהצלחה!",
-  "save_error": "אירעה שגיאה. נסה שנית.",
-  "image_uploaded": "✅ התמונה נשמרה בהצלחה!",
-  "image_uploaded_hint": "לצפייה בתמונה המעודכנת, לחץ על כפתור הרענון.",
-  "delete_image": "מחק תמונה",
-  "delete_image_confirm": {
-    "title": "האם אתה בטוח שברצונך להסיר את התמונה?",
-    "text": "התמונה תוסר מהחשבון שלך.",
-    "confirm": "כן, מחק",
-    "cancel": "ביטול"
+  "EditableField": {
+    "cancel_edit": "בטל עריכה"
   },
-  "delete_image_success": "התמונה הוסרה בהצלחה",
-  "delete_image_error": "שגיאה בהסרת התמונה ❌",
-  "upload_error": "שגיאה בהעלאת תמונה ❌",
-  "upload_tooltip": "לחץ להעלאת תמונה",
-  "profile_image_alt": "תמונת פרופיל",
-  "change_password": "שינוי סיסמה",
-  "notification_preferences": "העדפות קבלת מיילים",
-  "unlink_google": "❌ נתק חשבון גוגל",
-  "logout": "התנתקות",
-  "logout_confirm": {
-    "title": "האם אתה בטוח שברצונך להתנתק?",
-    "text": "אתה תתנתק ותועבר לעמוד הבית.",
-    "confirm": "כן, התנתק",
-    "cancel": "ביטול"
-  },
-  "logout_success": "התנתקת בהצלחה",
-  "delete_account": "מחיקת חשבון",
-  "delete_account_success": "!החשבון נמחק בהצלחה",
-  "delete_account_error": "אירעה שגיאה. נסה שוב.",
-  "loading": "...טוען פרופיל"
-},
-"EditableField": {
-  "cancel_edit": "בטל עריכה"
-},
-
-
   "addCategory": {
     "mainButtonName": "הוסף קטוגריה",
     "insertNewCategory": "הכנס קטגוריה חדשה",
