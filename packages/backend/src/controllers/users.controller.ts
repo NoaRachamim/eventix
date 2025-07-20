@@ -15,7 +15,6 @@ if (!CLIENT_ID) {
   throw new Error('Missing Google Client ID');
 }
 const client = new OAuth2Client(CLIENT_ID);
-
 export const usersController = {
   // Authenticated user info (GET /auth/user)
   getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: string, email?: string, role?: UserRole } }, res: Response) => {

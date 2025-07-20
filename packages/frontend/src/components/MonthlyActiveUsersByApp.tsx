@@ -4,6 +4,7 @@ import ReactApexChart from 'react-apexcharts';
 import { useMediaQuery } from 'react-responsive';
 import { toast } from 'react-toastify';
 import { fetchMonthlyActiveUsersByApp } from '../services/userActivityService';
+import { supabase } from '../services/supabaseClient';
 
 type ActiveUsers = {
   [appName: string]: number;
@@ -33,8 +34,27 @@ const MonthlyActiveUsersByApp = () => {
     }
   };
 
+  // useEffect(() => {
+  //   fetchMonthlyActiveUsers();
+
+  // }, []);
   useEffect(() => {
-    fetchMonthlyActiveUsers();
+    fetchMonthlyActiveUsers(); // טען פעם ראשונה
+    // התחברות לערוץ בזמן אמת על טבלת user_event
+    const channel = supabase
+      .channel('realtime-user_activity')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'user_activity' },
+        (payload) => {
+          console.log(':arrows_counterclockwise: שינוי ב-user_activity:', payload);
+          fetchMonthlyActiveUsers(); // טען מחדש כל פעם שיש שינוי
+        }
+      )
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel); // ניקוי בעת השמדה
+    };
   }, []);
 
   if (loading) return <div>Loading...</div>;

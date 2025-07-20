@@ -33,8 +33,6 @@
 
 // components/Shabatix/ShareLocationPlans.tsx
 
-import { useEffect, useState } from 'react';
-import { useAuth } from '../../context/AuothContext'
 
 const ShareLocationPlans = () => {
    

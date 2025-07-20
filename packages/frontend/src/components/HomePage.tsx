@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { fetchAddUserActivity } from "../services/userActivityService";
+
 import { fetchAuthenticatedUser, userAccount } from "../services/usersService";
 
 function AppHome() {
@@ -52,7 +53,6 @@ function AppHome() {
   };
 
     return<>
- {/* <Navbar></Navbar> */}
  <div className="flex flex-col items-center space-y-6 p-4">
 
   <div className="bg-white rounded-xl shadow-md p-5 max-w-md w-full text-center transition transform hover:-translate-y-1 hover:shadow-lg"
