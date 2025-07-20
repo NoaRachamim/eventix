@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Event } from '@eventix/shared';
+import { Event} from '@eventix/shared';
 import EventCard from './EventCard';
 import EditEvent from './EditEvent';
 import eventsService from '../services/eventsService';
