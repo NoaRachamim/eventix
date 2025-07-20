@@ -2,6 +2,7 @@
   "menu": "הצג תפריט",
   "participants": "משתתפים עם הגבלות תזונה",
   "not_found": "404 - הדף לא נמצא",
+  "chart_title": "משתמשים פעילים לפי אפליקציה בחלוקה לחודשים",
   "Events": {
     "title": "כל האירועים"
   },
@@ -54,8 +55,8 @@
       "strong": "חזקה"
     },
     "dietary": {
-      "label": "מגבלות תזונתיות",
       "selectPlaceholder": "בחר מגבלות תזונתיות",
+      "label": "מגבלות תזונתיות:",
       "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר.",
       "vegetarian": "צמחוני",
       "kosher": "כשר",
@@ -85,11 +86,6 @@
           "error": "שגיאה בהתחברות עם גוגל"
         }
       },
-      "imageUploader": {
-        "uploadTooltip": "לחץ כדי להעלות תמונה",
-        "altText": "תמונת פרופיל",
-        "deleteButton": "מחק תמונה"
-      },
       "errors": {
         "usernameRequired": "נא להזין שם",
         "emailRequired": "נא להזין אימייל",
@@ -102,6 +98,11 @@
         "passwordsMismatch": "הסיסמאות לא תואמות",
         "languageRequired": "יש לבחור שפה"
       }
+    },
+    "imageUploader": {
+      "uploadTooltip": "לחץ כדי להעלות תמונה",
+      "altText": "תמונת פרופיל",
+      "deleteButton": "מחק תמונה"
     }
   },
   "EventCard": {
@@ -337,13 +338,13 @@
       "cancel": "ביטול"
     },
     "delete_image_success": "התמונה הוסרה בהצלחה",
-    "delete_image_error": "שגיאה בהסרת התמונה ❌",
-    "upload_error": "שגיאה בהעלאת תמונה ❌",
+    "delete_image_error": "שגיאה בהסרת התמונה :x:",
+    "upload_error": "שגיאה בהעלאת תמונה :x:",
     "upload_tooltip": "לחץ להעלאת תמונה",
     "profile_image_alt": "תמונת פרופיל",
     "change_password": "שינוי סיסמה",
     "notification_preferences": "העדפות קבלת מיילים",
-    "unlink_google": "❌ נתק חשבון גוגל",
+    "unlink_google": ":x: נתק חשבון גוגל",
     "logout": "התנתקות",
     "logout_confirm": {
       "title": "האם אתה בטוח שברצונך להתנתק?",

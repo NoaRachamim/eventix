@@ -1,7 +1,8 @@
-
 import { Request, Response } from 'express';
 import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent, getUserEventsWithFilter, filterTitle, filterByFromDate, filterByToDate, filterByMealTypes, sortByDate, sortByDateDescending, sortByMealType, sortByMealTypeDescending, sortByName, sortByNameDescending, createEventShareLink } from '../services/events.service';
 import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
+import { getEventPreviewHtml } from '../services/events.service';
+
 import { JwtPayload } from 'jsonwebtoken';
 import { Event, MealType } from '@eventix/shared';
 import path from 'path'
@@ -84,6 +85,15 @@ export const eventsController = {
       res.json(response);
     } catch (error: any) {
       res.status(500).json({ success: false, error: error.message });
+    }
+  },
+  previewEventHtml: async (req: Request, res: Response) => {
+    try {
+      const html = await getEventPreviewHtml(req.params.id);
+      res.setHeader('Content-Type', 'text/html');
+      res.send(html);
+    } catch (error: any) {
+      res.status(404).send(error.message || 'שגיאה בטעינת האירוע');
     }
   },
 
@@ -198,9 +208,9 @@ console.log(newShareLink)
     const eventId = req.params.id;
     const updates = req.body;
     // const userId = (req as any).user.userId;
-    const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba';
+    // const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba';
     try {
-      const updatedEvent = await updateEvent(eventId, updates, userId);
+      const updatedEvent = await updateEvent(eventId, updates);
       const response: EventResponse = { success: true, data: updatedEvent };
       res.json(response);
     } catch (error: any) {
