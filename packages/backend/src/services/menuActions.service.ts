@@ -32,7 +32,7 @@ export async function addCategory(cat: MenuAction, user:User) {
       }
       const event = events[0];
         // בדיקת הרשאה לפי מי שיצר את הארוע או מנהל כללי
-      if (cat.userId !== event.created_by || user.role=='administrator') {
+      if (cat.userId !== event.created_by || user?.role=='administrator') {
         return{status:404, body:{success:false,error:(`אינך רשאי לבצע פעולה זו`)}};
       }
         // הוספת קטגוריה לטבלה menuaction
@@ -74,7 +74,7 @@ export async function updateCategory(cat:MenuAction, user:User) {
       }
       const event = events[0];
         //  בדיקת הרשאה לפי מי שיצר את הארוע או לפי מנהל כללי
-      if (cat.userId !== event.created_by|| user.role=='administrator') {
+      if (cat.userId !== event.created_by|| user?.role=='administrator') {
         return{status:404, body:{success:false,error:(`אינך רשאי לבצע פעולה זו`)}};
       }
         // הוספת שורה לעדכון קטגוריה בטבלת menuAction
@@ -116,7 +116,7 @@ export async function removeCategory(cat: MenuAction, user:User) {
       }
       const event = events[0];
         // בדיקת הרשאה לפי מי שיצר את הארוע או לפי מנהל כללי
-      if (cat.userId !== event.created_by || user.role=='administrator') {
+      if (cat.userId !== event.created_by || user?.role=='administrator') {
         return{status:404, body:{success:false,error:(`אינך רשאי לבצע פעולה זו`)}};
       }
         // הוספת שורה להסרת קטגוריה מטבלת menuAction
@@ -182,7 +182,7 @@ export async function updateDish(dish:MenuAction, user:User) {
       }
       const event = events[0];
         //בדיקת הרשאה לפי מי שיצר את הארוע או לפי מנהל כללי
-      if (dish.userId !== event.created_by || user.role=='administrator') {
+      if (dish.userId !== event.created_by || user?.role=='administrator') {
         return{status:404, body:{success:false,error:(`אינך רשאי לבצע פעולה זו`)}};
       }
         // הוספת שורה לעדכון מנה בטבלת menuAction
@@ -227,7 +227,7 @@ export async function removeDish(dish: MenuAction, user:User) {
       }
       const event = events[0];
         // בדיקת הרשאה לפי מי שיצר את הארוע או לפי מנהל כללי
-      if (dish.userId !== event.created_by || user.role=='administrator') {
+      if (dish.userId !== event.created_by || user?.role=='administrator') {
         return{status:404, body:{success:false,error:(`איך רשאי לבצע פעולה זו`)}};
       }
         //הסרת מנה מטבלת menuAction
@@ -359,8 +359,8 @@ export async function moveItem(act:MenuAction, user:User) {
         return{status:404, body:{success:false,error:(`אירוע לא נמצא`)}};
       }
       const event = events[0];
-        // בדיקת הרשאה לפי מי שיצר את הארוע
-      if (act.userId !== event.created_by) {
+        // בדיקת הרשאה לפי מי שיצר את הארוע או לפי מנהל כללי
+      if (act.userId !== event.created_by|| user?.role=='administrator') {
         return{status:404, body:{success:false,error:(`אינך רשאי לבצע פעולה זו`)}};
       }
       // הוספת שורה לשינוי הפוזישן בטבלת MenuAction
@@ -419,7 +419,7 @@ export async function undoAction(act: MenuAction, user:User) {
       });
       return{status:404, body:{success:false,error:(`שגיאה בביטול הפעולה ${error.message}`)}};
   } else {
-      console.log(" המנה נוספה בהצלחה:", data);
+      console.log(" הפעולה בוטלה בהצלחה:", data);
       return{status:200, body:{success:true,data:data}};
   }
   }
