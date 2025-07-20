@@ -1,154 +1,124 @@
-import React, { useState, useEffect } from 'react';
-import { Event } from '@eventix/shared';
-import { apiService } from './services/api';
-import EventCard from './components/EventCard';
+import { CssBaseline } from '@mui/material';
+import { enUS, heIL } from '@mui/material/locale';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
+import { createContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import './App.css';
+import AcquisitionChart from './components/AcquisitionChart';
+import EventDetails from './components/EventDetails';
+import EventShareRouter from './components/EventShare/EventShareRouter';
+import EventsList from './components/EventsList';
+import Login from './components/Login';
+import LoginPage from './components/LoginPage';
+import { MealTrainForm } from './components/MealTrainForm';
+// :jigsaw: Context לשיתוף WebSocket
+import i18n from './i18n/i18n';
 
+// 🧩 Context לשיתוף WebSocket
+import { ToastContainer } from 'react-toastify';
+import AppHome from './components/HomePage';
+import MenuDisplay from './components/MenuDisplay';
+import Navbar from './components/Navbar';
+import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
+import SignupForm from './components/Signup/SignupForm';
+
+
+
+// :jigsaw: Context לשיתוף WebSocket
+export const SocketContext = createContext<WebSocket | null>(null);
 function App() {
-  const [events, setEvents] = useState<Event[]>([]);
-  const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [healthStatus, setHealthStatus] = useState<string>('checking...');
-
+  const { t }: { t: (key: string) => string } = useTranslation();
+  const socketRef = useRef<WebSocket | null>(null);
+  const [isSocketConnected, setIsSocketConnected] = useState(false);
+  // שינוי כיוון טקסט לפי שפה
+  const { i18n } = useTranslation();
+  // יוצרים את ה-theme דינמית לפי השפה הנוכחית
+  const theme = useMemo(() => {
+    const direction = i18n.language === 'he' ? 'rtl' : 'ltr';
+    const locale = i18n.language === 'he' ? heIL : enUS;
+    return createTheme(
+      {
+        direction,
+        // typography: {
+        //   // אפשר לשים פה הגדרות גופן לפי שפה אם רוצים
+        // },
+      },
+      locale
+    );
+  }, [i18n.language]);
   useEffect(() => {
-    loadEvents();
-    checkHealth();
+    const dir = i18n.language === 'he' ? 'rtl' : 'ltr';
+    document.documentElement.dir = dir;
+    document.documentElement.lang = i18n.language;
+  }, [i18n.language]);
+  // יצירת חיבור ל־WebSocket
+  useEffect(() => {
+    socketRef.current = new WebSocket('ws://localhost:8080');
+    socketRef.current.onopen = () => {
+      console.log(':white_check_mark: התחברנו ל־WebSocket');
+      setIsSocketConnected(true);
+      socketRef.current?.send('שלום מהקליינט :tada:');
+    };
+    socketRef.current.onmessage = (event) => {
+      console.log(':incoming_envelope: הודעה מהשרת:', event.data);
+    };
+    socketRef.current.onclose = () => {
+      console.log(':lock: נותק מהשרת');
+      setIsSocketConnected(false);
+    };
+    socketRef.current.onerror = (error) => {
+      console.error(':exclamation: שגיאת WebSocket:', error);
+      setIsSocketConnected(false);
+    };
+    return () => {
+      socketRef.current?.close();
+      setIsSocketConnected(false);
+    };
   }, []);
-
-  const loadEvents = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const fetchedEvents = await apiService.getEvents();
-      setEvents(fetchedEvents);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load events');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const checkHealth = async () => {
-    try {
-      const health = await apiService.checkHealth();
-      setHealthStatus(health.success ? 'healthy' : 'unhealthy');
-    } catch (err) {
-      setHealthStatus('unhealthy');
-    }
-  };
-
-  const handleEventClick = async (event: Event) => {
-    try {
-      const fullEvent = await apiService.getEvent(event.id);
-      setSelectedEvent(fullEvent);
-    } catch (err) {
-      console.error('Failed to fetch event details:', err);
-    }
-  };
-
-  const clearSelection = () => {
-    setSelectedEvent(null);
-  };
-
   return (
-    <div className="App">
-      <header className="App-header">
-        <h1>Eventix</h1>
-        <div style={{ fontSize: '14px', opacity: 0.8 }}>
-          Backend Status: <span style={{ 
-            color: healthStatus === 'healthy' ? 'lightgreen' : 'salmon',
-            fontWeight: 'bold'
-          }}>{healthStatus}</span>
-        </div>
-      </header>
-
-      <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
-        {selectedEvent ? (
-          <div>
-            <button 
-              onClick={clearSelection}
-              style={{
-                marginBottom: '20px',
-                padding: '8px 16px',
-                backgroundColor: '#007bff',
-                color: 'white',
-                border: 'none',
-                borderRadius: '4px',
-                cursor: 'pointer'
-              }}
-            >
-              ← Back to Events
-            </button>
-            <h2>Event Details</h2>
-            <EventCard event={selectedEvent} />
+    <SocketContext.Provider value={socketRef.current}>
+      <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
+        <Router>
+          {/* <header  className="App-header">
+          <h1 style={{ fontSize: '48px', margin: 0 }}>Eventix</h1>
+          <div style={{ fontSize: '14px', opacity: 0.8 }}>
+            סטטוס בריאות יועבר מהקומפוננטה הפנימית
           </div>
-        ) : (
-          <div>
-            <div style={{ 
-              display: 'flex', 
-              justifyContent: 'space-between', 
-              alignItems: 'center',
-              marginBottom: '20px'
-            }}>
-              <h2>Events ({events.length})</h2>
-              <button 
-                onClick={loadEvents}
-                disabled={loading}
-                style={{
-                  padding: '8px 16px',
-                  backgroundColor: loading ? '#ccc' : '#28a745',
-                  color: 'white',
-                  border: 'none',
-                  borderRadius: '4px',
-                  cursor: loading ? 'not-allowed' : 'pointer'
-                }}
-              >
-                {loading ? 'Loading...' : 'Refresh'}
-              </button>
-            </div>
+          <h1>{t('title')}</h1>
+              <LanguageSwitcher />
+        </header> */}
+          {/* <MonthlyActiveUsersByApp></MonthlyActiveUsersByApp>
+          <AcquisitionChart></AcquisitionChart> */}
+          <Navbar></Navbar>
 
-            {error && (
-              <div style={{
-                padding: '12px',
-                backgroundColor: '#f8d7da',
-                color: '#721c24',
-                border: '1px solid #f5c6cb',
-                borderRadius: '4px',
-                marginBottom: '20px'
-              }}>
-                Error: {error}
-              </div>
-            )}
+          <Routes>
+            <Route path="/AppHome" element={<AppHome />} />
+            <Route path="/" element={<Login />} />
+            <Route path="/events" element={
+              <ThemeProvider theme={theme}>
+                <CssBaseline />
+                <EventsList />
+              </ThemeProvider>
+            } />
+            <Route path="/share/:token" element={<EventShareRouter />} />
+            <Route path="/event/:id" element={<EventDetails />} />
+            <Route path="/register" element={<SignupForm />} />
+            <Route path="/login_page" element={<LoginPage />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
+            <Route path="/menu/:eventId/" element={<MenuDisplay />} />
+            <Route path='/graph' element={<AcquisitionChart />} />
+            <Route path="*" element={<div>404 Not Found</div>} />
+          </Routes>
 
-            {loading ? (
-              <div style={{ textAlign: 'center', padding: '40px' }}>
-                Loading events...
-              </div>
-            ) : events.length > 0 ? (
-              <div style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-                gap: '16px'
-              }}>
-                {events.map((event) => (
-                  <EventCard 
-                    key={event.id} 
-                    event={event} 
-                    onClick={handleEventClick}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div style={{ textAlign: 'center', padding: '40px', color: '#666' }}>
-                No events found
-              </div>
-            )}
-          </div>
-        )}
-      </main>
-    </div>
+        </Router>
+
+
+
+        <ToastContainer />
+      </div>
+    </SocketContext.Provider>
   );
 }
-
 export default App;
