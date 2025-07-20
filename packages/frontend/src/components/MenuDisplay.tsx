@@ -376,6 +376,40 @@ const MenuDisplay: React.FC = () => {
 
         {/* תצוגת הקטגוריות */}
         <div className="flex flex-wrap gap-6">
+        <div className="w-full lg:w-[20%] p-5 bg-white shadow-md rounded-2xl border border-gray-200 max-h-100 overflow-y-auto"
+            style={{ height: '100vh', position: 'sticky', top: 0 }}>
+            <label
+              className="block font-bold text-lg text-green-600 mb-4 bg-white sticky top-0 z-10 px-4 py-2 border-2 border-green-400 rounded-md shadow-sm"
+            >
+              🍽️ Menu suggestions:
+            </label>
+
+            <ul
+              className="flex flex-col gap-3"
+              style={{ maxHeight: 'calc(100vh - 60px)' }}
+            >
+              {meals.map((meal) => (
+                <li
+                  key={meal.name}
+                  draggable
+                  onDragStart={(e) => {
+                    e.dataTransfer.setData("text/plain", meal.name);
+                  }}
+                  onMouseEnter={() => handleHover(meal.name)}
+                  onMouseLeave={handleLeave}
+                  className="relative bg-slate-100 px-4 py-2 rounded-lg border text-blue-600 font-medium text-sm shadow-sm cursor-grab"
+                >
+                  {meal.name}
+                  {hoveredMeal?.name === meal.name && (
+                    <div className="absolute top-full left-0 mt-2 bg-white border p-2 rounded-md text-xs text-gray-800 shadow-lg min-w-[150px] z-50">
+                      <strong>Tags:</strong> {hoveredMeal.tags.join(", ")}<br />
+                      <strong>Note:</strong> {hoveredMeal.note}
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
           {categories?.map((category) => {
             const categoryDishes = dishes
               ?.filter((d) => d.item.categoryId === category.id)
