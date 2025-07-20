@@ -8,6 +8,7 @@ import fs from 'fs'
 import multer from 'multer';
 import { UserEventService } from '../services/event_user.service';
 //import { getAllUsers } from '../services/users.service';
+import  {getEventPreviewHtml}  from '../services/events.service';
 
 const userEventService = new UserEventService();
 export const eventsController = {

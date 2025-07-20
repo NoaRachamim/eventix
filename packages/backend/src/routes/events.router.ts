@@ -1,8 +1,8 @@
 import { Router } from 'express';
 import { eventsController } from '../controllers/events.controller';
 import { authMiddleware } from '../middlewares/authMiddleware';
+import { createClient } from '@supabase/supabase-js';
 
-// const router = Router();
 const router: Router = Router();
 
 const supabase = createClient(
@@ -25,7 +25,7 @@ router.get('/:eventId/attendees', eventsController.getEventAttendees);
 router.post(
   '/',
   authMiddleware, // אם נדרש שהמשתמש יהיה מחובר
-  eventsController.uploadImage, // כדי להעלות את התמונה
+  // eventsController.uploadImage, // כדי להעלות את התמונה
   eventsController.createEvent // כדי לשמור את האירוע במסד
 );
 // עדכון אירוע (רק למשתמש מחובר)

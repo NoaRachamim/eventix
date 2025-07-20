@@ -4,6 +4,7 @@ import { ExclamationTriangleIcon } from '@heroicons/react/24/outline';
 import { CheckCircleIcon } from 'lucide-react';
 import { Event } from '@eventix/shared';
 
+
 interface EventCardProps {
   event: Event;
   onClick?: (event: Event) => void;

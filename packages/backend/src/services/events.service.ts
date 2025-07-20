@@ -10,6 +10,18 @@ import { send } from 'process';
 import { sendMail } from './email.Service';
 // טבלת האירועים
 const tableName2='user_events'
+
+import fs from 'fs';
+import path from 'path';
+
+
+import dotenv from 'dotenv';
+dotenv.config();
+console.log('JWT_SECRET =', process.env.JWT_SECRET);
+
+
+
+
 // טבלת האירועים
 const tableName = 'events';
 //טבלת הקישורים
@@ -456,6 +468,31 @@ export function sortByMealType(events: Event[]) {
 }
  export function sortByMealTypeDescending(events: Event[]) {
   console.log("sortByMealTypeDescending called" );
-  return [...events].sort((a, b) => b.mealType.localeCompare(a.mealType));
-}
+  return [...events].sort((a, b) => b.mealType.localeCompare(a.mealType));}
+export async function getEventPreviewHtml(id: string): Promise<string> {
+  const { data: event, error } = await supabase
+    .from('events')
+    .select('id, title, description, thumbnail,linkevent')
+    .eq('id', id)
+    .single();
 
+  if (error || !event) {
+    throw new Error('אירוע לא נמצא');
+  }
+
+  const templatePath = path.join(__dirname, '../../event-template.html');
+
+  if (!fs.existsSync(templatePath)) {
+    throw new Error('קובץ התבנית לא נמצא: ' + templatePath);
+  }
+
+  const htmlTemplate = fs.readFileSync(templatePath, 'utf-8');
+
+  return htmlTemplate
+    .replace(/{{TITLE}}/g, event.title)
+    .replace(/{{DESCRIPTION}}/g, event.description)
+    .replace(/{{IMAGE}}/g, event.thumbnail)
+    .replace(/{{URL}}/g, event.linkevent)
+    .replace(/{{ID}}/g, event.id);
+}
+ 
