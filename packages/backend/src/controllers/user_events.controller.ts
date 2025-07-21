@@ -54,8 +54,8 @@ export const UserEventsController = {
 
   removeUserFromEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
   try {
-    const userIdToDelete = req.body.userIdToDelete as string;
-    const eventId = req.body.eventId as string;
+    const userIdToDelete = req.query.userIdToDelete as string;
+    const eventId = req.query.eventId as string;
     const UserId = req.user?.id;
     const currentUserRole = req.user?.role;
 
@@ -80,23 +80,27 @@ export const UserEventsController = {
 
     // טיפול ברשימת ההמתנה
     try {
-  const waitingUser = await getFirstFromWaitingList(eventId);
-  if (waitingUser) {
-    await removeFromWaitingList(waitingUser.id);
-    await addUserToEvent(eventId, waitingUser.user_id);
+      const waitingUser = await getFirstFromWaitingList(eventId);
+      if (waitingUser) {
+        await removeFromWaitingList(waitingUser.id);
+        await addUserToEvent(eventId, waitingUser.user_id);
 
-    const user = await getUserById(waitingUser.user_id);
-    await sendMail(
-      user.email,
-      'נוספת לאירוע',
-      `שלום ${user. name}, נוספת כעת לאירוע מרשימת ההמתנה.`
-    );
-  }
-} catch (err) {
-  console.error('שגיאה בטיפול ברשימת המתנה או שליחת מייל:', err);
-}}
-catch (error: any) {
+        const user = await getUserById(waitingUser.user_id);
+        await sendMail(
+          user.email,
+          'נוספת לאירוע',
+          `שלום ${user.name}, נוספת כעת לאירוע מרשימת ההמתנה.`
+        );
+      }
+    } catch (err) {
+      console.error('שגיאה בטיפול ברשימת המתנה או שליחת מייל:', err);
+    }
+
+    // ✔️ הצלחה
+    return res.json({ success: true });
+
+  } catch (error: any) {
     console.log(error);
-    res.status(500).json({ success: false, error: error.message });}
-
+    return res.status(500).json({ success: false, error: error.message });
+  }
 }}
