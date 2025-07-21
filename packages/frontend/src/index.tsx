@@ -5,7 +5,7 @@ import App from './App';
 import './i18n/i18n';
 import reportWebVitals from './reportWebVitals';
 import { GoogleOAuthProvider } from '@react-oauth/google';
-import { AuthProvider } from '../src/context/AuothContext'; // ודאי שזה הנתיב הנכון
+import { AuthProvider } from './context/AuothContext'; 
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement

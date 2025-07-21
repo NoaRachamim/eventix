@@ -1,12 +1,22 @@
+// useSocketListener.ts
 import { useEffect, useContext } from 'react';
 import { SocketContext } from '../../App';
-import { AssignedMenuItem, User } from '@eventix/shared/src';
+import { AssignedMenuItem } from '@eventix/shared/src';
 
-export type WebSocketAction = 'assign' | 'unassign' | 'add' | 'update' | 'delete';
+export type WebSocketAction =
+  | 'assign'
+  | 'unassign'
+  | 'add'
+  | 'update'
+  | 'delete'
+  | 'undo'
+  | 'moveItem'
+  | 'move'; 
+
 export type WebSocketType = 'dish' | 'category';
 
 export type WebSocketPayload = {
-  itemId: string;
+  itemId?: string;
   assignedUser?: {
     id: string;
     name?: string;
@@ -16,6 +26,7 @@ export type WebSocketPayload = {
   tags?: string[];
   categoryId?: string;
   position?: number;
+  previousState?: any;
 };
 
 export type WebSocketMessage = {
@@ -39,84 +50,128 @@ export function useSocketListener(
         const message: WebSocketMessage = JSON.parse(event.data);
         const { type, action, payload } = message;
 
-        if (!payload?.itemId) return;
+        //  תנאי מורחב: לא יוצאים אם itemId חסר אבל יש name/category
+        // if (!payload?.itemId && !payload?.name) return;
 
-        if (type === 'dish') {
-          switch (action) {
-            case 'assign':
-              setAssignedMenuItems(prev =>
-                prev?.map(i =>
-                  i.item.id === payload.itemId
-                    ? {
-                        ...i,
-                        assignedUser: {
-                          ...(i.assignedUser ?? {
-                            id: payload.assignedUser?.id ?? '',
-                            email: '',
-                            role: 'user',
-                            language: 'he',
-                            createdAt: new Date(),
-                            updatedAt: new Date(),
-                            imageUrl: '',
-                            profile_image: '',
-                            passwordHash: '',
-                            googleId: '',
-                            dietaryRestrictions: []
-                          }),
-                          name: payload.assignedUser?.name ?? ''
-                        }
-                      }
-                    : i
-                ) ?? []
-              );
-              break;
+        const updateItem = (updater: (item: AssignedMenuItem) => AssignedMenuItem) => {
+          setAssignedMenuItems(prev =>
+            prev?.map(i =>
+              i.item.id === payload.itemId ? updater(i) : i
+            ) ?? []
+          );
+        };
 
-            case 'unassign':
-              setAssignedMenuItems(prev =>
-                prev?.map(i =>
-                  i.item.id === payload.itemId
-                    ? { ...i, assignedUser: undefined }
-                    : i
-                ) ?? []
-              );
-              break;
+        const removeItem = () => {
+          setAssignedMenuItems(prev =>
+            prev?.filter(i => i.item.id !== payload.itemId) ?? []
+          );
+        };
 
-            case 'update':
-              setAssignedMenuItems(prev =>
-                prev?.map(i =>
-                  i.item.id === payload.itemId
-                    ? { ...i, item: { ...i.item, ...payload } }
-                    : i
-                ) ?? []
-              );
-              break;
+        const addItem = () => {
+          setAssignedMenuItems(prev => [
+            ...(prev ?? []),
+            {
+              item: {
+                id: payload.itemId ?? '',
+                name: payload.name || '',
+                notes: payload.notes || '',
+                tags: payload.tags || [],
+                categoryId: payload.categoryId,
+                position: payload.position ?? 0,
+                isCategory: type === 'category',
+                createdAt: new Date(),
+                updatedAt: new Date()
+              },
+              assignedUser: undefined
+            }
+          ]);
+        };
 
-            case 'delete':
-              setAssignedMenuItems(prev =>
-                prev?.filter(i => i.item.id !== payload.itemId) ?? []
-              );
-              break;
+        const restorePrevious = () => {
+          updateItem(i => ({
+            ...i,
+            item: {
+              ...(i.item),
+              ...(payload.previousState ?? {})
+            }
+          }));
+        };
 
-            default:
-              break;
-          }
-        }
+        const moveItem = () => {
+          updateItem(i => ({
+            ...i,
+            item: {
+              ...i.item,
+              categoryId: payload.categoryId,
+              position: payload.position ?? i.item.position
+            }
+          }));
+        };
 
-        if (type === 'category') {
-          switch (action) {
-            case 'delete':
-              setAssignedMenuItems(prev =>
-                prev?.filter(i => i.item.id !== payload.itemId) ?? []
-              );
-              break;
+        switch (type) {
+          case 'dish':
+          case 'category':
+            switch (action) {
+              case 'add':
+                addItem();
+                break;
 
-            case 'add':
-              // לעתיד
-              break;
+              case 'update':
+                updateItem(i => ({
+                  ...i,
+                  item: { ...i.item, ...payload }
+                }));
+                break;
 
-            default:
-              break;
-          }
+              case 'delete':
+                removeItem();
+                break;
+
+              case 'undo':
+                restorePrevious();
+                break;
+
+              case 'moveItem':
+              case 'move': 
+                moveItem();
+                break;
+
+              case 'assign':
+                updateItem(i => ({
+                  ...i,
+                  assignedUser: {
+                    ...(i.assignedUser ?? {
+                      id: payload.assignedUser?.id ?? '',
+                      email: '',
+                      role: 'user',
+                      language: 'he',
+                      createdAt: new Date(),
+                      updatedAt: new Date(),
+                      imageUrl: '',
+                      profile_image: '',
+                      passwordHash: '',
+                      googleId: '',
+                      dietaryRestrictions: []
+                    }),
+                    name: payload.assignedUser?.name ?? ''
+                  }
+                }));
+                break;
+
+              case 'unassign':
+                updateItem(i => ({
+                  ...i,
+                  assignedUser: undefined
+                }));
+                break;
+
+              default:
+                break;
+            }
+            break;
+
+          default:
+            break;
         }
       } catch (err) {
         console.error('❗ שגיאה בפענוח הודעת WebSocket:', err);

@@ -55,7 +55,6 @@ app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
 
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
-app.use('/api/auth', authRoutes);
 app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
 app.use(authRoutes);
 
@@ -66,7 +65,6 @@ app.use('/api/notification', notificationroutes);
 app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // הצגת קבצים סטטיים
 
 
-app.use('/api/users', usersRoutes);
 console.log(":jigsaw: Users route loaded"); 
 
 // Routes

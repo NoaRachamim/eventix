@@ -191,6 +191,24 @@
     "no_dishes_in_category": "אין מנות לקטגוריה זו.",
     "no_event_id": "לא סופק מזהה אירוע."
   },
+  "messages": {
+    "categoryUpdated": ":white_check_mark: הקטגוריה עודכנה בהצלחה",
+    "categoryDeleted": ":wastebasket: הקטגוריה נמחקה בהצלחה",
+    "updateFailed": ":x: העדכון נכשל",
+    "deleteFailed": ":x: המחיקה נכשלה"
+  },
+  "confirm": {
+    "deleteCategory": "האם אתה בטוח שברצונך למחוק את הקטגוריה וכל המנות שבה?",
+    "deleteWarning": "פעולה זו אינה ניתנת לביטול.",
+    "deleteEvent": "האם אתה בטוח שברצונך למחוק את האירוע?"
+  },
+  "swal": {
+    "edit_title": "ערוך שם קטגוריה",
+    "edit_input": "הכנס שם חדש לקטגוריה",
+    "edit_confirm": "עדכן",
+    "edit_cancel": "בטל",
+    "edit_empty": ":x: שם קטגוריה לא יכול להיות ריק"
+  },
   "EventPreview": {
     "menu": "תפריט",
     "singin": "התחבר",

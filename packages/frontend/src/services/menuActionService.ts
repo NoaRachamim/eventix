@@ -29,6 +29,13 @@ interface AssignedMenuActionResponse {
   error?: string;
 }
 
+export const menuActionService = {
+  sendAction: async (action: MenuAction) => {
+    const resp = await postRequest<MenuActionResponse>('/menu-actions', { menuAction: action });
+    return resp;  // מחזיר את כל התגובה, ניתן להתאים לפי הצורך
+  }
+}
+
 export const fetchAssignedMenuItems = async (eventId?: string): Promise<AssignedMenuResponse> => {
   const response = await getRequest<AssignedMenuResponse>(`/menu-actions/event-menu/${eventId}`);
 
@@ -41,4 +48,5 @@ export const fetchAssignedMenuItems = async (eventId?: string): Promise<Assigned
 export const sendMenuAction = async (menuAction: MenuAction, userId?: string) => {
   return await postRequest('/menu-actions', { menuAction, userId });
 };
+
 

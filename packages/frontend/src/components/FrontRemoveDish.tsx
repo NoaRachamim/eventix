@@ -3,6 +3,7 @@ import { checkPermission, UseHandleMenuActionFunction } from "../services/apiSer
 import { MenuActionType } from "@eventix/shared";
 import { User } from "@eventix/shared/src";
 import { fetchAuthenticatedUser } from "../services/usersService";
+import { useSendSocketMessage } from "../components/hooks/useSendSocketMessage"; 
 
 const FronRemovebutton = ({
     dish,
@@ -14,44 +15,42 @@ const FronRemovebutton = ({
     onClose?: () => void;
 }) => {
     const [canEditOrRemove, setCanEditOrRemove] = useState<boolean | null>(null);
+    const [userId, setUser] = useState<User | null>(null);
+    const [showNoPermission, setShowNoPermission] = useState(false);
     const myAction: MenuActionType = 'remove_dish';
     const today: Date = new Date();
-    const [userId,setUser]=useState <User|null>(null);
-    const [showNoPermission, setShowNoPermission] = useState(false);
+    const { send: sendSocketMessage } = useSendSocketMessage(); // הפעלת שידור
+
     useEffect(() => {
         const init = async () => {
-          try {
-            const u = await fetchAuthenticatedUser();
-            setUser(u);
-            console.log('my userid===========', u);
-      
-            const hasPermission = await checkPermission(eventId, u?.id ?? '');
-            setCanEditOrRemove(hasPermission);
-      
-            if (!hasPermission) {
-              setShowNoPermission(true);
-      
-              const timer = setTimeout(() => {
-                onClose?.();
-              }, 1000);
-      
-              return () => clearTimeout(timer); // יפנה את הטיימר אם הקומפוננטה תוסר
+            try {
+                const u = await fetchAuthenticatedUser();
+                setUser(u);
+                const hasPermission = await checkPermission(eventId, u?.id ?? '');
+                setCanEditOrRemove(hasPermission);
+
+                if (!hasPermission) {
+                    setShowNoPermission(true);
+                    const timer = setTimeout(() => {
+                        onClose?.();
+                    }, 1000);
+                    return () => clearTimeout(timer);
+                }
+            } catch (err) {
+                console.error('Failed to fetch user or permission:', err);
+                setUser(null);
             }
-          } catch (err) {
-            console.error('Failed to fetch user or permission:', err);
-            setUser(null);
-          }
         };
-      
         init();
-      }, [eventId]);
+    }, [eventId]);
+
     const RemoveDish = async () => {
         try {
             const userIdStr = userId?.id ?? '';
             const Removedish = {
                 id: dish.id,
-                eventId: eventId,
-                userId:userIdStr,
+                eventId,
+                userId: userIdStr,
                 actionType: myAction,
                 actionData: {
                     itemId: dish.id,
@@ -66,9 +65,17 @@ const FronRemovebutton = ({
                 },
                 timestamp: today
             };
-            const result = await UseHandleMenuActionFunction(Removedish, userId?.id ?? '');
-            if (result)
-            onClose?.();
+            const result = await UseHandleMenuActionFunction(Removedish, userIdStr);
+            if (result) {
+                //  שידור WebSocket למחיקה
+                sendSocketMessage({
+                    type: dish.isCategory ? 'category' : 'dish',
+                    action: 'delete',
+                    payload: { itemId: dish.id }
+                });
+
+                onClose?.();
+            }
         } catch (error) {
             console.error("שגיאה במחיקה:", error);
         }

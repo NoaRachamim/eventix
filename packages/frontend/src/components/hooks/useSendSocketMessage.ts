@@ -1,19 +1,33 @@
 import { useContext } from 'react';
 import { SocketContext } from '../../App';
 
-// טיפוס פעולה אפשרי לשידור
 export type WebSocketAction =
   | 'add'
   | 'update'
   | 'delete'
   | 'assign'
-  | 'unassign';
+  | 'unassign'
+  | 'move' 
+  | 'undo'; 
 
-// טיפוס המבנה הכללי של הודעה
 export interface SocketMessage {
   type: string;
   action: WebSocketAction;
-  payload: any;
+  payload: {
+    itemId?: string;
+    name?: string;
+    notes?: string;
+    tags?: string[];
+    assignedTo?: string;
+    categoryId?: string;
+    position?: number;
+    newPosition?: number;
+    previousState?: any;
+    assignedUser?: {
+      id: string;
+      name?: string;
+    };
+  };
 }
 
 export function useSendSocketMessage() {
