@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+
 type Location = {
   id: string;
   type: 'home' | 'parents' | 'inlaws' | 'other';
@@ -9,13 +10,14 @@ type Location = {
   iconBg: string;
   iconColor: string;
 };
+
 const locationsStep4: Location[] = [
   {
     id: 'myhome',
     type: 'home',
     name: 'My Home (Tel Aviv)',
     address: 'רוטשילד 45, תל אביב',
-    icon: ':house:',
+    icon: '🏠',
     iconBg: 'bg-blue-100',
     iconColor: 'text-blue-700',
   },
@@ -24,7 +26,7 @@ const locationsStep4: Location[] = [
     type: 'parents',
     name: 'Parents (Tel Aviv)',
     address: 'דיזנגוף 123, תל אביב',
-    icon: ':man-woman-girl-boy:',
+    icon: '👨‍👩‍👧‍👦',
     iconBg: 'bg-orange-100',
     iconColor: 'text-orange-700',
   },
@@ -33,11 +35,12 @@ const locationsStep4: Location[] = [
     type: 'other',
     name: 'Create New Location',
     address: 'Add "Tel Aviv" as a new place',
-    icon: ':heavy_plus_sign:',
+    icon: '➕',
     iconBg: 'bg-gray-200',
     iconColor: 'text-gray-600',
   },
 ];
+
 const LocationItem = ({
   location,
   selected,
@@ -73,18 +76,22 @@ const LocationItem = ({
     </div>
   </div>
 );
-const ShareLocationPlans: React.FC = () => {
+
+const ShareLocationSecond: React.FC = () => {
   const [step, setStep] = useState(2);
   const [linkedLocation, setLinkedLocation] = useState<string>('myhome');
   const [shareBack, setShareBack] = useState<boolean>(true);
   const navigate = useNavigate();
+
   const next = () => setStep(s => Math.min(4, s + 1));
   const back = () => setStep(s => Math.max(2, s - 1));
+
   const headerTitle = [
     'Invitation Received',
     'Connect Locations',
     'Connection Complete!',
   ][step - 2];
+
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col w-full">
       {/* Header */}
@@ -96,17 +103,19 @@ const ShareLocationPlans: React.FC = () => {
           <h1 className="text-lg font-semibold text-gray-800 flex-1">{headerTitle}</h1>
         </div>
       </header>
+
       {/* Step Indicator */}
       <div className="text-xs text-gray-500 text-center mt-2 mb-4 w-full">
         Step {step - 1}/3 – Friend’s View
       </div>
+
       {/* Main Content */}
       <main className="flex-grow px-5 w-full overflow-auto space-y-6">
         {/* Step 2 - Invitation received */}
         {step === 2 && (
           <div className="bg-white rounded-xl shadow-md overflow-hidden">
             <div className="text-center p-8 space-y-4">
-              <div className="text-6xl">:handshake:</div>
+              <div className="text-6xl">🤝</div>
               <div className="text-xl font-semibold">The Cohens want to share with you!</div>
               <div className="text-gray-600">Location: בנימיני 2, תל אביב</div>
             </div>
@@ -118,6 +127,7 @@ const ShareLocationPlans: React.FC = () => {
             </button>
           </div>
         )}
+
         {/* Step 3 - Match with your location */}
         {step === 3 && (
           <div className="bg-white rounded-xl shadow-md overflow-hidden space-y-4">
@@ -130,13 +140,14 @@ const ShareLocationPlans: React.FC = () => {
                   <div className="text-xs text-gray-600">The Cohens</div>
                   <div className="text-sm font-medium">בנימיני 2, תל אביב</div>
                 </div>
-                <div className="text-blue-600 text-2xl">:link:</div>
+                <div className="text-blue-600 text-2xl">🔗</div>
                 <div className="flex-1 bg-blue-50 border-blue-600 border p-3 text-center">
                   <div className="text-xs text-gray-600">Your Location</div>
                   <div className="text-sm font-medium">Choose below ↓</div>
                 </div>
               </div>
             </div>
+
             {locationsStep4.map(loc => (
               <LocationItem
                 key={loc.id}
@@ -145,6 +156,7 @@ const ShareLocationPlans: React.FC = () => {
                 onClick={() => setLinkedLocation(loc.id)}
               />
             ))}
+
             <button
               onClick={next}
               className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold"
@@ -153,14 +165,16 @@ const ShareLocationPlans: React.FC = () => {
             </button>
           </div>
         )}
+
         {/* Step 4 - Share back */}
         {step === 4 && (
           <div className="bg-white rounded-xl shadow-md overflow-hidden space-y-6">
             <div className="text-center p-8 space-y-4">
-              <div className="text-6xl">:white_check_mark:</div>
+              <div className="text-6xl">✅</div>
               <div className="text-xl font-semibold">Connected!</div>
               <div className="text-gray-600">You'll see when The Cohens are in Tel Aviv</div>
             </div>
+
             <div className="bg-green-50 border border-green-300 rounded-lg p-5">
               <div className="text-green-700 font-semibold mb-2">Share your plans back?</div>
               <LocationItem
@@ -169,7 +183,7 @@ const ShareLocationPlans: React.FC = () => {
                   type: 'home',
                   name: 'Yes, share my Tel Aviv plans',
                   address: "They'll see when I'm home too",
-                  icon: ':handshake:',
+                  icon: '🤝',
                   iconBg: 'bg-blue-100',
                   iconColor: 'text-blue-700',
                 }}
@@ -182,7 +196,7 @@ const ShareLocationPlans: React.FC = () => {
                   type: 'other',
                   name: 'No, keep my plans private',
                   address: "They won't see my plans",
-                  icon: ':lock:',
+                  icon: '🔒',
                   iconBg: 'bg-gray-100',
                   iconColor: 'text-gray-600',
                 }}
@@ -190,11 +204,12 @@ const ShareLocationPlans: React.FC = () => {
                 onClick={() => setShareBack(false)}
               />
             </div>
+
             <button
               onClick={() => {
                 const confirmed = window.confirm(
                   shareBack
-                    ? 'You are now sharing plans with The Cohens! :handshake:'
+                    ? 'You are now sharing plans with The Cohens! 🤝'
                     : "You're connected, but not sharing your plans back."
                 );
                 if (confirmed) {
@@ -211,4 +226,5 @@ const ShareLocationPlans: React.FC = () => {
     </div>
   );
 };
-export default ShareLocationPlans;
+
+export default ShareLocationSecond;

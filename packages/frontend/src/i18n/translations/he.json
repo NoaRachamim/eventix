@@ -342,5 +342,21 @@
     "meal_train_title": "רכבת ארוחות (meal train) ",
     "meal_train_second_title": "תיאום טיפול",
     "meal_train_description": "תמיכה במשפחות בזמנים מאתגרים עם תיאום הספקת ארוחות"
+  },
+  "ShareLocationFirst": {
+    "step_1_title": "שיתוף מיקום",
+    "step_2_title": "שיתוף התכניות שלך",
+    "step_indicator": "שלב {{step}} מתוך 2",
+    "choose_location_title": "איזה מיקום ברצונך לשתף?",
+    "choose_location_subtitle": "תן לאחרים לדעת מתי אתה במקום הזה",
+    "continue_button": "המשך",
+    "share_created_title": "קישור לשיתוף נוצר! 🎉",
+    "share_created_subtitle": "שלח את זה למשפחה וחברים",
+    "sharing_label": "משתף: {{locationName}}",
+    "whatsapp_button": "📱 וואטסאפ",
+    "copy_button": "📋 העתק קישור",
+    "back_home_button": "חזרה לדף הבית",
+    "copy_success": "הקישור הועתק!",
+    "no_location_alert": "אנא בחר מיקום"
   }
 }
