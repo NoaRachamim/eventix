@@ -7,7 +7,7 @@ import eventsService from '../services/eventsService';
 import { useTranslation } from 'react-i18next';
 import { fetchAuthenticatedUser } from '../services/usersService';
 import ShowMenu from './ShowMenu';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { Square2StackIcon } from '@heroicons/react/24/outline';
 
@@ -188,7 +188,6 @@ const EventDetails = () => {
           onChange={handleInputChange}
         />
       )}
-      <ToastContainer />
     </main>
 
   );

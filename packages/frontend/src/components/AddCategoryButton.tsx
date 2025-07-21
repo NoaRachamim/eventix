@@ -2,10 +2,12 @@ import { AssignedMenuItem, MenuAction, MenuActionData, User } from "@eventix/sha
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import i18n from "../i18n/i18n";
 import { addMenuAction } from "../services/menuActionService";
 import { fetchAuthenticatedUser } from "../services/usersService";
+import { useSendSocketMessage } from "./hooks/useSendSocketMessage";
+import styles from "../css/AddCategoryButton.module.css";
 
 interface AddCategoryButtonProps {
     assignedMenuItemsProps: AssignedMenuItem[] | null;
@@ -18,6 +20,7 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
     const [userId, setUserId] = useState<string | null>(null);
     const [send, setSending] = useState<boolean>(false);
     const { eventId } = useParams<{ eventId: string }>();
+    const { send: sendSocket } = useSendSocketMessage();
     useEffect(() => {
         if (incorrectInput) {
             checkAndSendInputValue();
@@ -79,21 +82,16 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
             }
             const menuActionResponse: boolean = await addMenuAction(menuAction);
             toast.success(t('addCategory.alert.success'));
-            const menuItem: AssignedMenuItem = {
-                assignedUser: undefined,
-                item: {
-                    id: "",
+            // שידור WebSocket לצד ה־Client!
+            sendSocket({
+                type: 'category',
+                action: 'add',
+                payload: {
+                    itemId: "",
                     name: nameCategory,
-                    notes: undefined,
-                    tags: [],
-                    assignedTo: undefined,
-                    categoryId: undefined,
-                    position: menuActionData.position ? menuActionData.position : 1,
-                    isCategory: true,
-                    createdAt: menuAction.timestamp,
-                    updatedAt: menuAction.timestamp
+                    position: menuActionData.position
                 }
-            };
+            });
         }
         catch (err) {
             toast.error(`${t('addCategory.alert.error')} ${err instanceof Error && err.message}`);
@@ -108,28 +106,28 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
     return (
         <>
             {isClicked ? (send ? (<div className="fixed inset-0 flex items-center justify-center">
-                <svg className="animate-spin h-8 w-8 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                <svg className={styles.spinner} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-100" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
                 </svg>
             </div>
             ) :
-                <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
-                    <div className="bg-gray-100 border border-green-400 text-green-700 rounded shadow-lg p-6 m-4 w-full max-w-md">
+                <div className={styles.modalOverlay}>
+                    <div className={styles.modalContent}>
                         <div className="mb-4">
-                            <label className="block text-green-700 text-sm font-bold mb-2">
+                            <label className={styles.label}>
                                 {t('addCategory.insertNewCategory')}
                             </label>
                             <input type="text" placeholder={t('addCategory.newCategoryPlaceholder')}
                                 onKeyDown={(event) => { if (event.key === 'Enter') checkAndSendInputValue() }}
-                                className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                                className={styles.input}
                                 onChange={
                                     (event) => setInputValue(event.currentTarget.value)
                                 } />
-                            <p className="text-red-500 text-sm font-bold italic">{incorrectInput}</p>
+                            <p className={styles.errorText}>{incorrectInput}</p>
                         </div>
                         <div className="inline-flex">
-                            <button onClick={checkAndSendInputValue} className="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-l">
+                            <button onClick={checkAndSendInputValue} className={styles.addButton}>
                                 {t('addCategory.addButton')}
                             </button>
                             <button onClick={() => { setIncorrectInput(null); setInputValue(null); setIsClicked(false); }} className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-r">
@@ -141,7 +139,6 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
                 (<button onClick={() => { setIsClicked(true); }} className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded m-4">
                     {t('addCategory.mainButtonName')}
                 </button>)}
-            <ToastContainer position="top-center" autoClose={3000} />
 
         </>
     );

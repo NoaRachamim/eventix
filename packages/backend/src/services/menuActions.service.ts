@@ -484,6 +484,33 @@ export function flattenMenuAction3ForCategory(action: MenuAction) {
     iscategory: data.isCategory
   };
 }
+// --- פונקציה שמסננת פעולות שבוטלו ע"י undo_action ---
+export function filterUndoneActions(actions: MenuAction[]): MenuAction[] {
+  const filtered = [...actions];
+  let i = 0;
+  while (i < filtered.length) {
+    const action = filtered[i];
+    if (action.actionType === 'undo_action') {
+      // נמצא את הפעולה האחרונה של אותו משתמש לפני ה־undo_action
+      let j = i - 1;
+      while (j >= 0) {
+        if (
+          filtered[j].userId === action.userId &&
+          filtered[j].actionType !== 'undo_action'
+        ) {
+          filtered.splice(j, 1);
+          i--;
+          break;
+        }
+        j--;
+      }
+      filtered.splice(i, 1);
+      continue;
+    }
+    i++;
+  }
+  return filtered;
+}
 export async function getMenuActionsById(id: string): Promise<MenuAction[] | null> {
   const { data, error } = await supabase
     .from('menuaction')
@@ -494,7 +521,7 @@ export async function getMenuActionsById(id: string): Promise<MenuAction[] | nul
     throw new Error(error.message);
   }
   if (!data) return null;
-  return data.map(item => ({
+  const dataCamel= data.map(item => ({
     ...mapKeys(
       {
         id: item.id,
@@ -520,14 +547,9 @@ export async function getMenuActionsById(id: string): Promise<MenuAction[] | nul
       toCamelData
     ),
   }));
+  return filterUndoneActions(dataCamel);
+
 }
-
-
-
-
-
-
-
 
 const tableName = 'menuaction';
 const { toCamel, toSnake } = columnMappings.menuActions;

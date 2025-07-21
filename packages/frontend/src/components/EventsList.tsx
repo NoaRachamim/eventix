@@ -11,7 +11,7 @@ import Profile from '../components/Proffile';
 import { Tooltip } from 'react-tooltip';
 import eventsService from '../services/eventsService';
 import { fetchAuthenticatedUser } from '../services/usersService';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Swal from 'sweetalert2';
 // import FormTailwind from './Form'; // ייבוא הטופס
@@ -510,7 +510,6 @@ function EventsList() {
           </div>
         )}
       </main>
-      <ToastContainer />
     </div>
   );
 }

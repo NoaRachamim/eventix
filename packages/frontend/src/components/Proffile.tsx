@@ -7,7 +7,7 @@ import { FaCamera, FaLock, FaTrash } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc"
 import { FiLogOut } from 'react-icons/fi';
 import { useNavigate } from "react-router-dom";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Swal from 'sweetalert2';
 import { fetchDietaryRestrictions } from "../services/apiServices";
@@ -558,7 +558,6 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
           </button>
         </div>
       </div>
-      <ToastContainer />
       {showImageSavedModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-xl shadow-xl p-8 max-w-sm text-center">

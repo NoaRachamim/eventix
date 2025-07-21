@@ -270,7 +270,8 @@
       "unknownUser": "אינך מזוהה",
       "error": "הוספת הקטגוריה נכשלה :",
       "success": "הקטגוריה החדשה נוספה בהצלחה"
-    },
+    }
+  },
   "Template": {
     "create_event": "יצירת אירוע",
     "choose_template": "בחר טמפלט",
@@ -283,26 +284,24 @@
     "army": "צבא",
     "birthday": "יום הולדת",
     "cancel": "ביטול"
-  }
-},
-"AppHome":{
-    "shabat_title":"סינכרון שבתות",
-    "shabat_second_title":"תיאום שבועי",
-    "shabat_description":"תאמו עם המשפחה והחברים איפה לבלות בשבת ובחגים",
-    "event_title":"תכנון אירועים ",
-    "event_second_title":"תיאום פוטלק (Potluck)",
-    "event_description":"ארגון אירועי פוטלאק עם תיאום חכם של מזון ומניעת כפילויות",
-    "meal_train_title":"רכבת ארוחות (meal train) ",
-    "meal_train_second_title":"תיאום טיפול",
-    "meal_train_description":"תמיכה במשפחות בזמנים מאתגרים עם תיאום הספקת ארוחות"
-
-}
-,
-  "undoAction":{
-    "undoMainButton":"ביטול פעולה אחרונה",
-    "alerts":{
-      "noAction":"אין פעולות אחרונות"
+  },
+  "AppHome": {
+    "shabat_title": "סינכרון שבתות",
+    "shabat_second_title": "תיאום שבועי",
+    "shabat_description": "תאמו עם המשפחה והחברים איפה לבלות בשבת ובחגים",
+    "event_title": "תכנון אירועים ",
+    "event_second_title": "תיאום פוטלק (Potluck)",
+    "event_description": "ארגון אירועי פוטלאק עם תיאום חכם של מזון ומניעת כפילויות",
+    "meal_train_title": "רכבת ארוחות (meal train) ",
+    "meal_train_second_title": "תיאום טיפול",
+    "meal_train_description": "תמיכה במשפחות בזמנים מאתגרים עם תיאום הספקת ארוחות"
+  },
+  "undoAction": {
+    "undoMainButton": "ביטול פעולה אחרונה",
+    "alerts": {
+      "noAction": "אין פעולות אחרונות",
+      "error": "אירעה שגיאה בעת ביטול הפעולה",
+      "success": "הפעולה בוטלה בהצלחה"
     }
   }
-
 }

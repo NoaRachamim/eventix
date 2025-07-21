@@ -4,12 +4,14 @@ import { addMenuAction, fetchMenuActions } from "../services/menuActionService";
 import { useEffect, useState } from "react";
 import { fetchAuthenticatedUser } from "../services/usersService";
 import { useParams } from "react-router-dom";
+import { toast } from 'react-toastify';
+import { useSendSocketMessage } from "./hooks/useSendSocketMessage";
 
 const UndoButton: React.FC = () => {
     const { t }: { t: (key: string) => string } = useTranslation();
     const [userId, setUserId] = useState<string | null>(null);
     const { eventId } = useParams<{ eventId: string }>();
-    const [message, setMessage] = useState<string | null>(null);
+    const { send: sendSocket } = useSendSocketMessage();
 
     useEffect(() => {
         const getUser = async () => {
@@ -38,22 +40,28 @@ const UndoButton: React.FC = () => {
     const undoAction = async () => {
         const menuActions: MenuAction[] = await fetchMenuActions(eventId || "");
         if (!menuActions || menuActions.length === 0) {
-            setMessage(t("undoAction.alerts.noAction"));
+            toast.error(t("undoAction.alerts.noAction"));
             return;
         }
 
         const menuActionsForThisUser = menuActions.filter(item => item.userId === userId);
         if (menuActionsForThisUser.length === 0) {
-            setMessage(t("undoAction.alerts.noAction"));
+            toast.error(t("undoAction.alerts.noAction"));
             return;
         }
 
         try {
             await addMenuAction(menuAction);
-            setMessage("Canceled successfully");
+            toast.success(t("undoAction.alerts.success"));
+            sendSocket({
+                type: 'dish',
+                action: 'undo',
+                payload: {
+                }
+            });
         } catch (err) {
             console.error("Error:", err);
-            setMessage("Error: " + err);
+            toast.error(`${err instanceof Error ? err.message : t("undoAction.alerts.error")}`);
         }
     }
 
@@ -64,7 +72,6 @@ const UndoButton: React.FC = () => {
             >
                 {t("undoAction.undoMainButton")}
             </button>
-            {message && <div className="message">{message}</div>}
         </div>
     );
 }

@@ -14,17 +14,14 @@ import LoginPage from './components/LoginPage';
 import { MealTrainForm } from './components/MealTrainForm';
 // :jigsaw: Context לשיתוף WebSocket
 import i18n from './i18n/i18n';
-
-// 🧩 Context לשיתוף WebSocket
+// :jigsaw: Context לשיתוף WebSocket
 import { ToastContainer } from 'react-toastify';
 import AppHome from './components/HomePage';
 import MenuDisplay from './components/MenuDisplay';
 import Navbar from './components/Navbar';
 import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
 import SignupForm from './components/Signup/SignupForm';
-
-
-
+import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
 function App() {
@@ -91,7 +88,6 @@ function App() {
           {/* <MonthlyActiveUsersByApp></MonthlyActiveUsersByApp>
           <AcquisitionChart></AcquisitionChart> */}
           <Navbar></Navbar>
-
           <Routes>
             <Route path="/AppHome" element={<AppHome />} />
             <Route path="/" element={<Login />} />
@@ -109,14 +105,11 @@ function App() {
             <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
             <Route path="/menu/:eventId/" element={<MenuDisplay />} />
             <Route path='/graph' element={<AcquisitionChart />} />
+            <Route path='/bar' element={<MonthlyActiveUsersByApp />}/>
             <Route path="*" element={<div>404 Not Found</div>} />
           </Routes>
-
         </Router>
-
-
-
-        <ToastContainer />
+            <ToastContainer position="top-center" autoClose={3000} />
       </div>
     </SocketContext.Provider>
   );
