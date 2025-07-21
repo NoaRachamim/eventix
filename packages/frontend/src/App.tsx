@@ -19,7 +19,8 @@ import LoginPage from './components/LoginPage';
 import MenuDisplay from './components/MenuDisplay';
 import NavBar from './components/NavBar';
 import SignupForm from './components/Signup/SignupForm';
-
+import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
+import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
 // Context
 import { AuthProvider } from './context/AuthContext';
 
@@ -99,6 +100,11 @@ function App() {
               <Route path="/login" element={<Login />} />
               <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
               <Route path="/menu/:eventId/" element={<MenuDisplay />} />
+              <Route path="/ShareLocationFriends" element={<ShareLocationSecond />} />
+              <Route path="/shareLocation" element={<ShareLocationFirst />} />
+              
+
+
               <Route path="*" element={<div>404 Not Found</div>} />
               <Route path="/events" element={
                 <ThemeProvider theme={theme}>

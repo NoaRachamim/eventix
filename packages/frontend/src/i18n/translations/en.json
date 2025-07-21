@@ -301,5 +301,21 @@
     "meal_train_title": "Meal Train",
     "meal_train_second_title": "Care Coordination",
     "meal_train_description": "Support families during challenging times with coordinated meal delivery"
+  },
+  "ShareLocationFirst": {
+    "step_1_title": "Share Location Plans",
+    "step_2_title": "Share Your Plans",
+    "step_indicator": "Step {{step}}/2",
+    "choose_location_title": "Which location do you want to share?",
+    "choose_location_subtitle": "Let others know when you'll be at this place",
+    "continue_button": "Continue",
+    "share_created_title": "Share link created! 🎉",
+    "share_created_subtitle": "Send this to family and friends",
+    "sharing_label": "Sharing: {{locationName}}",
+    "whatsapp_button": "📱 WhatsApp",
+    "copy_button": "📋 Copy Link",
+    "back_home_button": "Back to Home",
+    "copy_success": "Link copied!",
+    "no_location_alert": "Please select a location"
   }
 }
