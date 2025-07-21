@@ -5,10 +5,7 @@ import { useMediaQuery } from 'react-responsive';
 import { toast } from 'react-toastify';
 import { fetchMonthlyActiveUsersByApp } from '../services/userActivityService';
 import ReactApexChart from 'react-apexcharts';
-
-
 import { supabase } from '../services/supabaseClient';
-
 type ActiveUsers = {
   [appName: string]: number;
 };
