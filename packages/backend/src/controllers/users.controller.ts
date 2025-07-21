@@ -7,7 +7,7 @@ import { Request, Response } from 'express';
 import { OAuth2Client } from 'google-auth-library';
 import { supabase } from '../services/database.service';
 import { UserEventService } from '../services/event_user.service';
-import { getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, getUserDietaryRestrictions, isStrongPassword, linkGoogleAccount, removeProfileImage, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById, verifyGoogleToken,getNewUsersCount } from '../services/users.service';
+import { getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, getUserDietaryRestrictions, isStrongPassword, linkGoogleAccount, removeProfileImage, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById, verifyGoogleToken,getNewUsersCount ,calculateEventDistribution} from '../services/users.service';
 const userEventService = new UserEventService();
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 if (!CLIENT_ID) {
@@ -453,6 +453,21 @@ export const usersController = {
         return res.status(500).json({ success: false, error: 'Error retrieving user count' });
     }
   },
+getEventDistribution: async (req: Request, res: Response): Promise<void> => {
+  console.log("Fetching event distribution data...");
+    try {
+        const distribution = await calculateEventDistribution();
+        res.json(distribution);
+    } catch (error) {
+        // נניח שהשגיאה היא מסוג Error
+        if (error instanceof Error) {
+            res.status(500).json({ error: error.message });
+        } else {
+            res.status(500).json({ error: 'An unknown error occurred' });
+        }
+    }
+}
+
 };
 
 

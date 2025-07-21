@@ -3,14 +3,15 @@ import { FaUserPlus } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import { NumCard } from "../services/usersService";
 
-const UserPlusIcon = FaUserPlus as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+const UserPlusIcon = 
+FaUserPlus as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 
 const AnalyticsCards = () => {
   const [newUsers, setNewUsers] = useState(0);
   const [loading, setLoading] = useState(true); // מצב טעינה
   const { t } = useTranslation();
 
-  useEffect(() => {
+useEffect(() => {
     const fetchNewUsers = async () => {
       try {
         const response = await NumCard();
@@ -58,7 +59,8 @@ const AnalyticsCards = () => {
           <div style={{ display: 'flex', alignItems: 'center' }}>
             <UserPlusIcon style={{ fontSize: '2.5rem', color: '#06653fff', marginRight: '0.75rem' }} />
             {loading ? (
-              <div className="spinner" style={{ border: '2px solid #045937ff', borderRadius: '50%', width: '1rem', height: '1rem', borderTop: '2px solid transparent', animation: 'spin 1s linear infinite', marginRight: '0.75rem' }} />
+              <div className="spinner" style={{ border: '2px solid #045937ff', borderRadius: '50%', width: '1rem',
+              height: '1rem', borderTop: '2px solid transparent', animation: 'spin 1s linear infinite', marginRight: '0.75rem' }} />
             ) : (
               <h4 style={{ margin: 0, fontSize: '2rem', fontWeight: 600, color: '#343a40' }}>
                 {newUsers}
@@ -83,3 +85,15 @@ const AnalyticsCards = () => {
 };
 
 export default AnalyticsCards;
+
+
+
+
+
+
+
+
+
+
+
+

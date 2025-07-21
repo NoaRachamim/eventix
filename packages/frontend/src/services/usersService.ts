@@ -39,13 +39,23 @@ interface CardResponse {
   count?: number;
 }
 
-
+interface EventDistributionResponse {
+  '1-10': number;
+  '11-20': number;
+  '21-50': number;
+  '50+': number;
+}
 export const changePassword = async (userId: string, oldPassword: string, newPassword: string): Promise<ChangePasswordResponse> => {
   return await postRequest<ChangePasswordResponse>('users/changePassword', { userId, oldPassword, newPassword });
 };
 export const NumCard = async (): Promise<CardResponse> => {
   const response = await getRequest<CardResponse>('users/bla/bla/getNewUsersCount');
-  return response; // החזר את התגובה
+  return response;
+};
+
+export const userevent = async (): Promise<EventDistributionResponse> => {
+  const response = await getRequest<EventDistributionResponse>('users/bla/bla/getUserDietaryRestrictions');
+  return response; 
 };
 
 export const loginUser = async (email: string, password: string): Promise<boolean> => {

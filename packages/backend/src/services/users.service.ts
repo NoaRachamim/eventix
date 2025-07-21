@@ -528,3 +528,51 @@ export async function getNewUsersCount() {
    return data.length;
 };
 
+export async function calculateEventDistribution() {
+    // קבלת כל הנתונים מהטבלה user_events
+    const { data: userEvents, error: userEventsError } = await supabase
+        .from('user_events')
+        .select('event_id');
+
+    if (userEventsError) {
+        throw new Error(userEventsError.message);
+    }
+
+    // חישוב מספר המשתתפים לכל אירוע
+    const eventCountMap = new Map<string, number>();
+    userEvents.forEach(({ event_id }) => {
+        eventCountMap.set(event_id, (eventCountMap.get(event_id) || 0) + 1);
+    });
+
+    // קבלת האירועים
+    const { data: events, error: eventsError } = await supabase
+        .from('events')
+        .select('*');
+
+    if (eventsError) {
+        throw new Error(eventsError.message);
+    }
+
+    const distribution = {
+        '1-10': 0,
+        '11-20': 0,
+        '21-50': 0,
+        '50+': 0
+    };
+
+    // עדכון התפלגות האירועים
+    events.forEach(event => {
+        const count = eventCountMap.get(event.id) || 0;
+        if (count >= 1 && count <= 10) {
+            distribution['1-10']++;
+        } else if (count >= 11 && count <= 20) {
+            distribution['11-20']++;
+        } else if (count >= 21 && count <= 50) {
+            distribution['21-50']++;
+        } else if (count > 50) {
+            distribution['50+']++;
+        }
+    });
+
+    return distribution;
+}
