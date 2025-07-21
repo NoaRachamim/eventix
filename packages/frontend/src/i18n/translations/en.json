@@ -440,5 +440,18 @@
   "meal_train_title": "Meal Train",
   "meal_train_second_title": "Care Coordination",
   "meal_train_description": "Support families during challenging times with coordinated meal delivery"
+},
+"ShabbatSyncAnalytics": {
+  "title": "Plans This Week",
+  "description": "Number of synced plans for this week"
+},
+"MonthlyActiveUsersCard": {
+  "title": "Monthly Active Users",
+  "description": "Number of users active during the current month"
+},
+"common": {
+  "loading": "Loading",
+  "error": "Error",
+  "noData": "No data"
 }
 }

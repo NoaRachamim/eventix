@@ -31,7 +31,7 @@ import GeneralStatisticsCard from './components/GeneralStatistics';
 import EventStatisticsCard from './components/EventsStatistics';
 import ShabbatStatisticsCard from './components/ShabbatStatistics';
 import MealsStatisticsCard from './components/MealsStatistics';
-
+import ShabbatSyncAnalytics from './components/ShabbatSyncAnalytics';
 // i18n Configuration
 
 
@@ -88,37 +88,38 @@ function App() {
       setIsSocketConnected(false);
     };
   }, []);
-return (
-  <SocketContext.Provider value={socketRef.current}>
-    <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
-      <ThemeProvider theme={theme}>
-        <CssBaseline />
-        <Router>
-          <NavBar />
-          <Routes>
-            <Route path="/" element={<Login />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/login_page" element={<LoginPage />} />
-            <Route path="/register" element={<SignupForm />} />
-            <Route path="/AppHome" element={<AppHome />} />
-            <Route path="/share/:token" element={<EventShareRouter />} />
-            <Route path="/event/:id" element={<EventDetails />} />
-            <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
-            <Route path="/menu/:eventId" element={<MenuDisplay />} />
-            <Route path="/graph" element={<AcquisitionChart />} />
-            <Route path="/events" element={<EventsList />} />
-            <Route path="*" element={<div>404 Not Found</div>} />
-            <Route path="/general-statistics" element={<GeneralStatisticsCard />} />
-               <Route path="/events-statistics" element={<EventStatisticsCard />} />
-               <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />
-               <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
-          </Routes>
-        </Router>
-        <ToastContainer aria-label="Toast notifications container"/>
-      </ThemeProvider>
-    </div>
-  </SocketContext.Provider>
-);
+  return (
+    <SocketContext.Provider value={socketRef.current}>
+      <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
+        <ThemeProvider theme={theme}>
+          <CssBaseline />
+          <Router>
+            <NavBar />
+            <Routes>
+              <Route path="/" element={<Login />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/login_page" element={<LoginPage />} />
+              <Route path="/register" element={<SignupForm />} />
+              <Route path="/AppHome" element={<AppHome />} />
+              <Route path="/share/:token" element={<EventShareRouter />} />
+              <Route path="/event/:id" element={<EventDetails />} />
+              <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
+              <Route path="/menu/:eventId" element={<MenuDisplay />} />
+              <Route path="/graph" element={<AcquisitionChart />} />
+              <Route path="/events" element={<EventsList />} />
+              <Route path="*" element={<div>404 Not Found</div>} />
+              <Route path="/Analytics" element={<Analytics />} />
+              <Route path="/general-statistics" element={<GeneralStatisticsCard />} />
+              <Route path="/events-statistics" element={<EventStatisticsCard />} />
+              <Route path="/shabbat-statistics" element={<ShabbatSyncAnalytics />} />
+              <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
+            </Routes>
+          </Router>
+          <ToastContainer aria-label="Toast notifications container" />
+        </ThemeProvider>
+      </div>
+    </SocketContext.Provider>
+  );
   // return (
   //   <SocketContext.Provider value={socketRef.current}>
   //     <AuthProvider>
