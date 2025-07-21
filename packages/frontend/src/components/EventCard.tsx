@@ -66,20 +66,26 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrgan
         <strong>{t('EventCard.expected guests')}:</strong> {event.expectedCount}
       </p>
       <p style={{ margin: '4px 0', color: '#666' }}>
+        <strong>{t('EventCard.meal type')}:</strong> {event.mealType}
+      </p>
+      <p style={{ margin: '4px 0', color: '#666' }}>
         <strong>{t('EventCard.role')}:</strong> participant
       </p>
-      <p style={{ margin: '4px 0', color: '#666' }}
-        className={`flex items-center gap-2 mt-2 text-sm ${event.isLimited ? 'text-red-600' : 'text-gray-600'}`}>
-        {event.isLimited ? (
-          <ExclamationTriangleIcon className="w-5 h-5 text-red-600 shrink-0" />
-        ) : (
-          <CheckCircleIcon className="w-5 h-5 text-green-500 shrink-0" />
-        )}
-        <span className="leading-tight">
-          <strong>האם האירוע מוגבל:</strong>{' '}
-          {event.isLimited ? 'האירוע מוגבל' : 'לא מוגבל'}
-        </span>
-      </p>
+      <p
+  className={`flex justify-center items-center gap-2 mt-2 text-sm ${
+    event.isLimited ? 'text-red-600' : 'text-gray-600'
+  }`}
+>
+  {event.isLimited ? (
+    <ExclamationTriangleIcon className="w-5 h-5 text-red-600 shrink-0" />
+  ) : (
+    <CheckCircleIcon className="w-5 h-5 text-green-500 shrink-0" />
+  )}
+  <span className="leading-tight text-center">
+    <strong>האם האירוע מוגבל:</strong>{' '}
+    {event.isLimited ? 'האירוע מוגבל' : 'לא מוגבל'}
+  </span>
+</p>
       {isOrganizer && (
         <button
           onClick={handleDelete}
@@ -88,13 +94,6 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrgan
           {t('EventCard.delete')}
         </button>
       )}
-      {/* <p style={{ margin: '4px 0', color: '#666' }}>
-        <strong>Is Limited:</strong> {event.isLimited}
-      </p> */}
-      <p style={{ margin: '4px 0', fontSize: '12px', color: '#999' }}>
-        {t('EventCard.when')}: {event.id}
-      </p>
-       
     </div>
   );
 };

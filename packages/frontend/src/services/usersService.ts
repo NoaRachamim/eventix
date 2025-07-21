@@ -7,13 +7,11 @@ interface UserResponse {
   error?: string;
   message?: string;
 }
-
 interface VerifyGoogleTokenResponse {
   success: boolean;
   error?: string;
   message?: string;
 }
-
 export interface UserProfile {
   fullName: string;
   email: string;
@@ -47,11 +45,9 @@ export const loginUser = async (email: string, password: string): Promise<boolea
     }
   } catch (error: any) {
     console.error("Login error:", error);
-
     if (error.response && error.response.data && error.response.data.error) {
       throw new Error(error.response.data.error);
     }
-
     throw new Error('Something went wrong');
   }
 };
@@ -64,34 +60,25 @@ export const updateUser = async (id: string, name: string, email: string,
     if (response.success) {
       return true;
     } else {
-
       throw new Error(response.error || 'Update failed');
     }
   } catch (error: any) {
     console.error("Update error:", error);
-
     if (error.response && error.response.data && error.response.data.error) {
       throw new Error(error.response.data.error);
     }
-
     throw new Error('Something went wrong');
   }
-
 };
-
-
-
 // export const getMyProfile = async (): Promise<UserProfile> => {
 //   const response = await getRequest<UserResponse>('users/me');
 //   console.log('Response from /users/me:', response);
-
 //   if (response.success && response.user) {
 //     // return response.user;
 //   } else {
 //     throw new Error(response.error || response.message || 'Failed to fetch user profile');
 //   }
 // };
-
 export const fetchAuthenticatedUser = async (): Promise<User> => {
   const response = await getRequest<UserResponse>('users/auth/user');
   console.log('Response from /users/auth/user:', response);
@@ -104,17 +91,13 @@ export const fetchAuthenticatedUser = async (): Promise<User> => {
     throw new Error(response.error || response.message || 'Failed to fetch authenticated user');
   }
 };
-
 export const verifyGoogleToken = async (token: string): Promise<VerifyGoogleTokenResponse> => {
   return await postRequest<VerifyGoogleTokenResponse>('users/verifyGoogleToken', { token });
 };
 // פונקציה לשחזור סיסמה
-
-
 export const linkGoogleAccount = async (token: string): Promise<{ googleId: string; email: string }> => {
   return await postRequest<{ googleId: string; email: string }>('users/link-google', { idToken: token });
 };
-
 export const unlinkGoogleAccount = async (): Promise<{ success: boolean; message: string }> => {
   return await postRequest<{ success: boolean; message: string }>('users/unlink-google', {});
 };

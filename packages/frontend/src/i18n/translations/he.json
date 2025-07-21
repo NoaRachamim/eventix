@@ -6,6 +6,24 @@
   "Events": {
     "title": "כל האירועים"
   },
+  "NavBar": {
+    "Home_Button": "דף הבית",
+    "Analytics_Button": "אנליטיקות ",
+    "User_Management_Button": "ניהול משתמשים",
+    "Events_Button": "אירועים",
+    "Shabbat_Button": "שבתות",
+    "Meals_Button": "ארוחות"
+  },
+  "Analytics": {
+    "title_general": "סטטיסטיקות כלליות",
+    "description_general": "צפה בנתונים ובסטטיסטיקות של הפעילות במערכת",
+    "title_events": "סטטיסטיקות אירועים",
+    "description_events": "צפה בנתונים ובסטטיסטיקות של האירועים",
+    "title_shabbat": "סטטיסטיקות שבתות",
+    "description_shabbat": "צפה בנתונים ובסטטיסטיקות של השבתות",
+    "title_meals": "סטטיסטיקות ארוחות",
+    "description_meals": "צפה בנתונים ובסטטיסטיקות של הארוחות"
+  },
   "Login": {
     "email": "מייל",
     "password": "סיסמה",
@@ -67,30 +85,49 @@
       "success": "ההרשמה בוצעה בהצלחה!",
       "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
       "emailExists": "האימייל כבר רשום. נא להתחבר",
-      "error": "שגיאה בהתחברות עם גוגל"
-    },
-    "imageUploader": {
-      "uploadTooltip": "לחץ כדי להעלות תמונה",
-      "altText": "תמונת פרופיל",
-      "deleteButton": "מחק תמונה"
-    },
-    "errors": {
-      "usernameRequired": "נא להזין שם",
-      "emailRequired": "נא להזין אימייל",
-      "invalidEmail": "אימייל לא תקין",
-      "passwordRequired": "נא להזין סיסמה",
-      "passwordMin": "הסיסמה צריכה לכלול לפחות 8 תווים",
-      "passwordUppercase": "הסיסמה חייבת לכלול לפחות אות גדולה אחת",
-      "passwordSpecial": "הסיסמה חייבת לכלול לפחות תו מיוחד אחד",
-      "confirmPasswordRequired": "נא לאשר את הסיסמה",
-      "passwordsMismatch": "הסיסמאות לא תואמות",
-      "languageRequired": "יש לבחור שפה"
+      "error": "שגיאה בהתחברות עם גוגל",
+      "strength": {
+        "passwordStrengthLabel": {
+          "label": "חוזק סיסמה",
+          "weak": "חלשה",
+          "medium": "בינונית",
+          "strong": "חזקה"
+        },
+        "dietary": {
+          "label": "מגבלות תזונתיות:",
+          "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
+        },
+        "google": {
+          "success": "ההרשמה בוצעה בהצלחה!",
+          "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
+          "emailExists": "האימייל כבר רשום. נא להתחבר",
+          "error": "שגיאה בהתחברות עם גוגל"
+        }
+      },
+      "imageUploader": {
+        "uploadTooltip": "לחץ כדי להעלות תמונה",
+        "altText": "תמונת פרופיל",
+        "deleteButton": "מחק תמונה"
+      },
+      "errors": {
+        "usernameRequired": "נא להזין שם",
+        "emailRequired": "נא להזין אימייל",
+        "invalidEmail": "אימייל לא תקין",
+        "passwordRequired": "נא להזין סיסמה",
+        "passwordMin": "הסיסמה צריכה לכלול לפחות 8 תווים",
+        "passwordUppercase": "הסיסמה חייבת לכלול לפחות אות גדולה אחת",
+        "passwordSpecial": "הסיסמה חייבת לכלול לפחות תו מיוחד אחד",
+        "confirmPasswordRequired": "נא לאשר את הסיסמה",
+        "passwordsMismatch": "הסיסמאות לא תואמות",
+        "languageRequired": "יש לבחור שפה"
+      }
     }
   },
   "EventCard": {
     "id": "מזהה",
     "role": "תפקיד",
     "expected guests": "אורחים צפויים",
+    "meal type": "סוג ארוחה",
     "where": "איפה",
     "when": "מתי",
     "delete": "מחק אירוע",
@@ -99,7 +136,15 @@
   "EventDetails": {
     "loading details": "טוען נתונים",
     "event details": "פרטי אירוע",
-    "back to events": "חזרה לאירועים"
+    "back to events": "חזרה לאירועים",
+    "edit event": "ערוך אירוע",
+    "menu": "הצג תפריט",
+    "update success": "האירוע עודכן בהצלחה",
+    "update error": "שגיאה בעדכון האירוע",
+    "no changes made": "לא נעשו שינויים באירוע",
+    "duplicate success": "האירוע הועתק בהצלחה!",
+    "duplicate error": "שגיאה בהעתקת האירוע",
+    "duplicate event": "שכפל אירוע"
   },
   "EventList": {
     "event details": "פרטי אירוע",
@@ -117,7 +162,7 @@
     "error": "שגיאה",
     "card display": "תצוגת כרטיסים",
     "row display": "תצוגת שורות",
-    "Rows per page": "כמות אירועים לעמוד",
+    "Number of events per page": "מספר אירועים לעמוד",
     "refresh": "רענן",
     "loading": "טוען",
     "backend status": "מצב אחורי",
@@ -131,6 +176,8 @@
     "delete error": "שגיאה במחיקת האירוע"
   },
   "EditEvent": {
+    "create event": "יצירת אירוע",
+    "create new event": "יצירת אירוע חדש",
     "edit event": "ערוך אירוע",
     "title": "כותרת",
     "description": "תיאור",
@@ -221,7 +268,7 @@
     "name_error": "השם חייב להכיל רק אותיות בעברית או אנגלית",
     "save_success": "כל השינויים נשמרו בהצלחה!",
     "save_error": "אירעה שגיאה. נסה שנית.",
-    "image_uploaded": ":white_check_mark: התמונה נשמרה בהצלחה!",
+    "image_uploaded": "✅ התמונה נשמרה בהצלחה!",
     "image_uploaded_hint": "לצפייה בתמונה המעודכנת, לחץ על כפתור הרענון.",
     "delete_image": "מחק תמונה",
     "delete_image_confirm": {
@@ -231,13 +278,13 @@
       "cancel": "ביטול"
     },
     "delete_image_success": "התמונה הוסרה בהצלחה",
-    "delete_image_error": "שגיאה בהסרת התמונה :x:",
-    "upload_error": "שגיאה בהעלאת תמונה :x:",
+    "delete_image_error": "שגיאה בהסרת התמונה ❌",
+    "upload_error": "שגיאה בהעלאת תמונה ❌",
     "upload_tooltip": "לחץ להעלאת תמונה",
     "profile_image_alt": "תמונת פרופיל",
     "change_password": "שינוי סיסמה",
     "notification_preferences": "העדפות קבלת מיילים",
-    "unlink_google": ":x: נתק חשבון גוגל",
+    "unlink_google": "❌ נתק חשבון גוגל",
     "logout": "התנתקות",
     "logout_confirm": {
       "title": "האם אתה בטוח שברצונך להתנתק?",

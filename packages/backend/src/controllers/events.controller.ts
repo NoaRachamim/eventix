@@ -263,5 +263,3 @@ export const eventsController = {
     }
   }
 };
-
-

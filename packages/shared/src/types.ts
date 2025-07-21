@@ -57,6 +57,7 @@ export interface Event {
     updatedAt: Date;
     isLimited: boolean;
     thumbnail:string;
+    userRole?: UserEventRole; // Role של המשתמש הנוכחי באירוע הזה
 }
 export type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 export interface UserEvent {
@@ -212,6 +213,10 @@ export interface MenuActionsResponse extends BaseResponse {
   data: MenuAction[];
 }
 
+
+export interface EventResponse extends BaseResponse {
+  data: Event;
+}
 
 export interface EventsResponse extends BaseResponse {
     success: boolean;
