@@ -5,6 +5,7 @@
     "lib": ["ES2020"],
     "outDir": "./dist",
     "rootDir": "./src",
+
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
@@ -15,7 +16,7 @@
     "sourceMap": true,
     "baseUrl": ".",
     "paths": {
-      "@eventix/shared/*": ["../shared/dist/*"]
+      "@eventix/shared/*": ["../shared/src/*"]
     }
   },
   "include": ["src/**/*", "src/index.ts"],
