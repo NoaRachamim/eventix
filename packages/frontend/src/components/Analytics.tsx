@@ -26,7 +26,7 @@ function Analytics() {
     {
       title: t('Analytics.title_shabbat') ,
       icon: FaHome,
-      link: "/shabat-statistics",
+      link: "/shabbat-statistics",
       gradient: "linear-gradient(135deg, #2b6a2c 0%, #4ca64a 50%, #78c27b 100%)",
       description: t('Analytics.description_shabbat') 
     },

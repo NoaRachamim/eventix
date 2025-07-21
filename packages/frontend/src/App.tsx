@@ -23,6 +23,10 @@ import SignupForm from './components/Signup/SignupForm';
 // Context
 import { AuthProvider } from './context/AuthContext';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
+import GeneralStatisticsCard from './components/GeneralStatistics';
+import EventStatisticsCard from './components/EventsStatistics';
+import ShabbatStatisticsCard from './components/ShabbatStatistics';
+import MealsStatisticsCard from './components/MealsStatistics';
 
 // i18n Configuration
 
@@ -86,7 +90,6 @@ function App() {
         <Router>
           <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
             <NavBar></NavBar>
-            <MonthlyActiveUsersByApp></MonthlyActiveUsersByApp>
             <Routes>
               <Route path="/" element={<Login />} />
               <Route path="/Analytics" element={<Analytics />} />
@@ -101,6 +104,10 @@ function App() {
               <Route path="/login" element={<Login />} />
               <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
               <Route path="/menu/:eventId/" element={<MenuDisplay />} />
+              <Route path="/general-statistics" element={<GeneralStatisticsCard />} />
+              <Route path="/events-statistics" element={<EventStatisticsCard />} />
+              <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />
+              <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
               <Route path="*" element={<div>404 Not Found</div>} />
               <Route path="/events" element={
                 <ThemeProvider theme={theme}>
