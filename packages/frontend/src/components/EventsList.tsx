@@ -94,6 +94,13 @@ function EventsList() {
       setHealthStatus('unhealthy');
     }
   };
+  // בתוך הקומפוננטה שלך
+const getPaginationBtnClass = () => {
+  if (itemsPerPage <= 5) return 'px-2 py-0.5 text-xs';       // קטן מאוד
+  if (itemsPerPage <= 10) return 'px-3 py-1 text-sm';       // קטן-בינוני
+  if (itemsPerPage <= 20) return 'px-4 py-1.5 text-base';   // בינוני-גדול
+  return 'px-5 py-2 text-lg';                               // גדול מאוד
+};
   // בטעינה ראשונית
   useEffect(() => {
     loadEvents();
@@ -106,6 +113,7 @@ function EventsList() {
   const handleEventClick = (event: Event) => {
     navigate(`/event/${event.id}`);
   };
+  
   const handleDelete = async (id: string) => {
     const result = await Swal.fire({
       title: t('EventList.confirm delete'),
@@ -427,11 +435,9 @@ function EventsList() {
         {/*כל מה שקשור לPaging*/}
 
     {/* רווח מתחתית הדף כדי למנוע חפיפה עם הפאג'ינציה */}
-    <div className="pb-40" />
-
-{/* אזור הפאג'ינציה הקבוע במסך */}
 <div className="fixed bottom-0 left-0 w-full bg-white shadow-md z-50 px-4 py-4 border-t border-gray-200 rtl:text-right">
-  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div className="flex flex-col md:flex-row md:items-center md:justify-between gap-0">
+
 
     {/* TablePagination */}
     <div className="overflow-x-auto">
@@ -444,7 +450,7 @@ function EventsList() {
           loadEvents(newPage + 1, itemsPerPage);
         }}
         rowsPerPage={itemsPerPage}
-        onRowsPerPageChange={(event) => {
+        onRowsPerPageChange={(event: any) => {
           const newSize = parseInt(event.target.value, 10);
           setItemsPerPage(newSize);
           setCurrentPage(1);
@@ -476,7 +482,7 @@ function EventsList() {
             <button
               key={pageNum}
               onClick={() => loadEvents(pageNum)}
-              className={`px-3 py-1 rounded ${
+              className={`${getPaginationBtnClass()} rounded ${
                 currentPage === pageNum
                   ? 'font-bold underline text-blue-600'
                   : 'text-gray-700 hover:bg-gray-100'
@@ -500,8 +506,10 @@ function EventsList() {
         </button>
       </div>
     )}
+
   </div>
 </div>
+
 
 
 
@@ -530,7 +538,7 @@ function EventsList() {
           </div>
         )}
       </main>
-      <ToastContainer />
+      <ToastContainer  aria-label="Toast notifications container"/>
     </div>
   );
 }

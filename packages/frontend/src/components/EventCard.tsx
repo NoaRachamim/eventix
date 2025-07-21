@@ -11,7 +11,7 @@ interface EventCardProps {
 }
 
 const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrganizer }) => {
-  const { t } = useTranslation();
+    const { t }: { t: (key: string) => string } = useTranslation();
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -62,9 +62,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrgan
       <p className="my-1 text-sm text-gray-600">
         <strong>{t('EventCard.expected guests')}:</strong> {event.expectedCount}
       </p>
-      <p className="my-1 text-sm text-gray-600">
-        <strong>{t('EventCard.meal type')}:</strong> {event.mealType}
-      </p>
+    
       <p className="my-1 text-sm text-gray-600 text-center">
         <strong>{t('EventCard.role')}:</strong>{' '}
         {event.createdBy === currentUserId

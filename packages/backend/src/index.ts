@@ -10,20 +10,16 @@ import dietaryRestrictionRoutes from './routes/dietaryRestriction.routes';
 import emailRoutes from './routes/email.router';
 import eventsRoutes from './routes/events.router';
 import healthRoutes from './routes/health';
-<<<<<<< HEAD
 import user_eventsRoutes from './routes/user_event.router';
 import mealTrainRouter from './routes/meal_train.router';
 import menuActionsRoutes from './routes/menuActions.router';
 import shareLinkRoutes from './routes/share-link.routes';
 
-=======
 import menuActionRoutes from './routes/menuActions.router';
->>>>>>> ed8ee389bf63ba7a4a21ed942d30a24b4c276fb7
 import notificationroutes from './routes/notification.routes';
 import shabbatRoutes from './routes/shabbat.router';
-import shareLinkRoutes from './routes/share-link.routes';
 import userActivityRoutes from './routes/user_activity.router';
-import user_eventsRoutes from './routes/user_event.router';
+
 import usersRoutes from './routes/users.router';
 import './services/socket.service';
 dotenv.config();
@@ -54,15 +50,12 @@ app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
 app.use('/api/users', usersRoutes);
 app.use('/api/user-activity', userActivityRoutes);
 app.use('/api/notification', notificationroutes);
-<<<<<<< HEAD
 
 
-app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
+app.use('/api/menu-actions',authMiddleware, menuActionsRoutes);
 
 app.use('/api/meal_train', mealTrainRouter);
 
-=======
->>>>>>> ed8ee389bf63ba7a4a21ed942d30a24b4c276fb7
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
 app.use(authRoutes);

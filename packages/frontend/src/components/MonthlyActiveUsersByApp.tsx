@@ -1,9 +1,12 @@
 import { ApexOptions } from 'apexcharts';
 import { useEffect, useState } from 'react';
-import ReactApexChart from 'react-apexcharts';
+
 import { useMediaQuery } from 'react-responsive';
 import { toast } from 'react-toastify';
 import { fetchMonthlyActiveUsersByApp } from '../services/userActivityService';
+import ReactApexChart from 'react-apexcharts';
+const ApexChart = ReactApexChart as any;
+
 
 type ActiveUsers = {
   [appName: string]: number;
@@ -122,6 +125,7 @@ const MonthlyActiveUsersByApp = () => {
     },
   ];
 
+
   return (
     <div className="bg-white rounded-2xl shadow-md p-6 max-w-5xl mx-auto">
       <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
@@ -129,7 +133,7 @@ const MonthlyActiveUsersByApp = () => {
       </h2>
 
       <div style={{ minWidth: '600px', maxWidth: '100%' }}>
-        <ReactApexChart options={options} series={series} type="bar" height={400} width="100%" />
+        <ApexChart options={options} series={series} type="bar" height={400} width="100%" />
       </div>
     </div>
   );

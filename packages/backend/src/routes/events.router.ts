@@ -52,5 +52,5 @@ router.get("/dashboard", authMiddleware, (req, res) => {
   res.json({ message: `Hello ${req.params?.email}` });
 });
 router.post('/JoiningTheEvent', eventsController.joinEvent);
-router.get('/user-events', authMiddleware, eventsController.getUserEventsWithFilter)
+// router.get('/user-events', authMiddleware, eventsController.getUserEventsWithFilter)
 export default router;

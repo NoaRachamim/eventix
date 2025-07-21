@@ -10,6 +10,7 @@ import ShowMenu from './ShowMenu';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { Square2StackIcon } from '@heroicons/react/24/outline';
+
 import { getTokenForEvent } from '../services/shareLinkService';
 const EventDetails = () => {
   const { id } = useParams();
@@ -266,7 +267,7 @@ const EventDetails = () => {
         />
       )}
 
-      <ToastContainer />
+      <ToastContainer aria-label="Toast notifications container" />
     </main>
   );
 };

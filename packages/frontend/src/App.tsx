@@ -14,9 +14,10 @@ import LoginPage from './components/LoginPage';
 import { MealTrainForm } from './components/MealTrainForm';
 import { WebSocketServer } from 'ws';
 
-
-// 🧩 Context לשיתוף WebSocket
 import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+// 🧩 Context לשיתוף WebSocket
+
 import AppHome from './components/HomePage';
 import MenuDisplay from './components/MenuDisplay';
 import Navbar from './components/Navbar';
@@ -97,7 +98,7 @@ return (
             <Route path="*" element={<div>404 Not Found</div>} />
           </Routes>
         </Router>
-        <ToastContainer />
+        <ToastContainer aria-label="Toast notifications container"/>
       </ThemeProvider>
     </div>
   </SocketContext.Provider>
