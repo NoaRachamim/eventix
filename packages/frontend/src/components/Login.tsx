@@ -6,9 +6,11 @@ import { FaEnvelope, FaLock } from "react-icons/fa";
 import styles from "../css/Login.module.css";
 import LoginPage from "./LoginPage";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import { loginUser } from "../services/usersService";
+import { fetchAuthenticatedUser, loginUser } from "../services/usersService";
 import { useTranslation } from "react-i18next";
 import AverageAttendeesCard from '../components/AverageAttendees';
+import { useAuth } from '../context/AuthContext';
+import { GoogleOAuthProvider } from "@react-oauth/google";
 
 const UserIcon = FaEnvelope as React.FC;
 const UserIcon2 = FaLock as React.FC;
@@ -20,27 +22,36 @@ function Login() {
   const [emailError, setEmailError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const { t }: { t: (key: string) => string } = useTranslation();
-
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
       const loginSuccessful = await loginUser(email, password);
       if (loginSuccessful) {
-        toast.success(t('Login.login_successful') );
+        toast.success(t('Login.login_successful'));
         setTimeout(() => {
           const s = localStorage.getItem('eventSharedUrl');
           if (s != null) {
             localStorage.removeItem('eventSharedUrl');
             navigate(s);
           } else {
-            navigate('/AppHome');
-          }}, 1000);
+            (async () => {
+              try {
+                const fetchedUser = await fetchAuthenticatedUser();
+                login(fetchedUser);
+                navigate('/AppHome');
+              } catch (err) {
+                console.error('Failed to fetch user:', err);
+              }
+            })();
+          }
+        }, 1000);
       }
     } catch (error: any) {
       console.log(error.message);
-      
+
       toast.error(error.message || "Something went wrong");
     }
   };
@@ -51,7 +62,7 @@ function Login() {
   };
 
   return (
-  
+
     <div className={styles.container}>
       <div className={styles.card}>
         <h1 className={styles.title}>{t('title')}</h1>
@@ -112,10 +123,11 @@ function Login() {
             disabled={!email || !password || !!emailError}
             className={`${styles.submitButton} ${(!email || !password || !!emailError) ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
-          {t('Login.login')}
+            {t('Login.login')}
           </button>
-          <LoginPage />
-
+          {/* <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID!}> */}
+            <LoginPage />
+          {/* </GoogleOAuthProvider> */}
 
         </form>
 
@@ -126,7 +138,7 @@ function Login() {
             className={styles.linkButton}
             onClick={() => navigate("/changePassword")}
           >
-           {t('Login.change_here')}
+            {t('Login.change_here')}
           </button>
         </p>
         <p className={styles.linkText}>

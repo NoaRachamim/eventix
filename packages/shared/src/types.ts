@@ -58,6 +58,7 @@ export interface Event {
     updatedAt: Date;
     isLimited: boolean;
     thumbnail:string;
+    userRole?: UserEventRole; // Role של המשתמש הנוכחי באירוע הזה
 }
 export type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 export interface UserEvent {
@@ -72,7 +73,7 @@ export type UserEventRole = 'admin' | 'participant';
 
 // Menu and Dish Types
 export interface MenuAction {
-    id?: string;
+    id: string;
     eventId: string;
     userId: string;
     actionType: MenuActionType;
@@ -214,6 +215,10 @@ export interface MenuActionsResponse extends BaseResponse {
 }
 
 
+export interface EventResponse extends BaseResponse {
+  data: Event;
+}
+
 export interface EventsResponse extends BaseResponse {
     success: boolean;
     data: Event[];
@@ -255,6 +260,24 @@ export interface AttendeesResponse {
     data: Attendee[];
     error?: string;
 }
+//# sourceMappingURL=types.d.ts.map
+export interface ShabbatDataForFrontend {
+    dateEnglish: string;
+    dateHebrew: string;
+    parasha: string;
+    locations: LocationDataForFrontend[];
+}
+
+export interface LocationDataForFrontend {
+    type: string;
+    name: string;
+    subtitle: string;
+    myStatus: string;
+    confirmedCount: number;
+    pendingCount: number;
+    confirmedNames: string[];
+    pendingNames: string[];
+}
 export interface MealTrains {
   id:string,
   name:string,
@@ -268,5 +291,17 @@ export interface MealTrains {
   shareToken:string
   createdAt:Date
 }
-
+export interface ShabbatDataForFrontend {
+    dateEnglish: string;
+    dateHebrew: string;
+    parasha: string;
+    locations: LocationDataForFrontend[];
+}
+export interface connectionLocations{
+  createdAt?:Date,
+  accountIdA:string,
+  locationIdA:string,
+  accountIdB:string,
+  locationIdB:string,
+}
 //# sourceMappingURL=types.d.ts.map

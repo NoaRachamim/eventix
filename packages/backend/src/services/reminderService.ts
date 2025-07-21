@@ -70,6 +70,7 @@ export async function sendReminderEmails() {
           break;
         }
 
+
         // 📧 שליפת אימייל
         const { data: userData, error: userError } = await supabase
           .from('users')

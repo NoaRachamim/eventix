@@ -1,8 +1,10 @@
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import Navbar from "./Navbar";
+import { toast } from "react-toastify";
+import { fetchAddUserActivity } from "../services/userActivityService";
+
 import { fetchAuthenticatedUser, userAccount } from "../services/usersService";
-import { useEffect, useState } from "react";
 
 function AppHome() {
 
@@ -13,7 +15,7 @@ function AppHome() {
 
     const goToPage= async(appName:string)=>{
         
-        if(appName=="shabat"){
+        if(appName=="shabbat"){
            const result = await userAccount(userId);
            const r=JSON.stringify(result.accountId)
            if(r=="" || r==undefined)
@@ -27,7 +29,8 @@ function AppHome() {
         }
         if(appName=="mealTrain"){
             alert("לנתב לרכבת אירועים")
-        } 
+        }
+        await handleAddActivity(appName);
     }
 
     useEffect(()=>{
@@ -38,8 +41,18 @@ function AppHome() {
       loadUser();
     })
 
+    const handleAddActivity = async (appName: string) => {
+      try {
+          const response = await fetchAddUserActivity(appName);            
+          console.log('Activity added:', response);
+      }
+      catch (error: any) {
+          console.error(error);
+          toast.error('Activity added failed: ' + (error.message || 'Unknown error'));
+      }
+  };
+
     return<>
- {/* <Navbar></Navbar> */}
  <div className="flex flex-col items-center space-y-6 p-4">
 
   <div className="bg-white rounded-xl shadow-md p-5 max-w-md w-full text-center transition transform hover:-translate-y-1 hover:shadow-lg"
