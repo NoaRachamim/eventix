@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import eventService from '../services/eventsService';
 import { Event } from '@eventix/shared';
 import EventCard from './EventCard';
@@ -43,6 +43,9 @@ function EventsList() {
   const [templateToUse, setTemplateToUse] = useState<Partial<EventTemplate> | null>(null);
   const { t }: { t: (key: string) => string } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  const pageFromUrl = parseInt(queryParams.get('page') || '1', 10);
   const loadEvents = async (page: number = currentPage, perPage: number = itemsPerPage) => {
     try {
       setLoading(true);
@@ -103,15 +106,15 @@ const getPaginationBtnClass = () => {
 };
   // בטעינה ראשונית
   useEffect(() => {
-    loadEvents();
-    checkHealth();
+    loadEvents(pageFromUrl, itemsPerPage); // טעינה לפי הפרמטר מה-URL
+    checkHealth();  
   }, []);
   // כל פעם שמשתנה itemsPerPage
   useEffect(() => {
     loadEvents(1, itemsPerPage); // חזרה לעמוד ראשון
   }, [itemsPerPage]);
   const handleEventClick = (event: Event) => {
-    navigate(`/event/${event.id}`);
+    navigate(`/event/${event.id}?page=${currentPage}`);
   };
   
   const handleDelete = async (id: string) => {

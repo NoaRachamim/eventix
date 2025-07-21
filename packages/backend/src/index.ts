@@ -13,14 +13,14 @@ import healthRoutes from './routes/health';
 import user_eventsRoutes from './routes/user_event.router';
 import mealTrainRouter from './routes/meal_train.router';
 import menuActionsRoutes from './routes/menuActions.router';
+import { menuActionsController } from './controllers/menuActions.controller';
+import accountsRouter from './routes/accounts.router';
+import connecctionLocationsRouter from './routes/connectionLocations.router';
 import shareLinkRoutes from './routes/share-link.routes';
-
-import menuActionRoutes from './routes/menuActions.router';
-import notificationroutes from './routes/notification.routes';
-import shabbatRoutes from './routes/shabbat.router';
 import userActivityRoutes from './routes/user_activity.router';
-
+import  notificationroutes from './routes/notification.routes'
 import usersRoutes from './routes/users.router';
+import shabbatRoutes from './routes/shabbat.router'
 import './services/socket.service';
 dotenv.config();
 setupReminderCronJob();
@@ -75,7 +75,8 @@ app.use(cookieParser());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-
+app.use('/api/locations',accountsRouter);
+app.use('/api/connectionLocations',connecctionLocationsRouter);
 
 
 // עבור כל בקשה שלא תואמת ל-API routes, החזר את קובץ index.html של ה-React

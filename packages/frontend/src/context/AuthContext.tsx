@@ -1,13 +1,14 @@
 
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
-// הגדרת ממשק לאובייקט המשתמש שיישמר בקונטקסט
+// Define an interface for the user object that will be saved in the context
 export interface CurrentUser {
   id: string;
   name: string;
   email: string;
+  role?: string;
   language?: 'he' | 'en';
 }
-// הגדרת ממשק למצב הקונטקסט
+// Define an interface for the context state
 interface AuthContextType {
   user: CurrentUser | null;
   isAuthenticated: boolean;
@@ -26,8 +27,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const logout = async () => {
     try {
       const apiUrl = process.env.REACT_APP_API_URL || "http://localhost:3001/api";
-      const logoutEndpoint = `${apiUrl}/users/logout`; // נקודת הקצה החדשה ל-logout
-      // שליחת בקשה ל-Backend כדי למחוק את קוקי ה-HttpOnly
+      const logoutEndpoint = `${apiUrl}/users/logout`; 
+      // Send a request to the backend to delete the HttpOnly cookies
       const response = await fetch(logoutEndpoint, {
         method: 'POST',
         credentials: 'include',
@@ -39,10 +40,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       console.log('Logged out successfully from backend.');
     } catch (error) {
       console.error('Error during logout:', error);
-      // נמשיך לנקות את המצב בצד הלקוח גם אם היתה שגיאה בשרת
+    // We will continue to clear the state on the client side even if there was an error on the server
     } finally {
-      setUser(null); // נקה את מצב המשתמש בקונטקסט
-      localStorage.removeItem('currentUserData'); // נקה את localStorage
+      setUser(null); // Clear the user state in the context
+      localStorage.removeItem('currentUserData');// Clear localStorage
     }
   };
   useEffect(() => {

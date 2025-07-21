@@ -10,7 +10,7 @@ import { changePassword } from "../services/usersService";
 
 
 function ChangePasswordPrompt({ onClose }: { onClose: () => void }) {
-    const {  i18n } = useTranslation();
+    const { i18n } = useTranslation();
     const [showCurrentPassword, setShowCurrentPassword] = useState(false);
     const [showNewPassword, setShowNewPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);

@@ -7,6 +7,24 @@
   "Events": {
     "title": "All Events"
   },
+  "NavBar": {
+    "Home_Button": "Home page",
+    "Analytics_Button": "Analytics",
+    "User_Management_Button": "User management",
+    "Events_Button": "Events",
+    "Shabbat_Button": "Shabbat",
+    "Meals_Button": "Meals"
+  },
+  "Analytics": {
+    "title_general": "General Statistics",
+    "description_general": "View data and statistics of activity in the system",
+    "title_events": "Event Statistics",
+    "description_events": "View data and statistics of events",
+    "title_shabbat": "Shabbat Statistics",
+    "description_shabbat": "View data and statistics of Shabbat",
+    "title_meals": "Meal Statistics",
+    "description_meals": "View data and statistics of meals"
+  },
   "Login": {
     "email": "Email",
     "password": "Password",
@@ -14,7 +32,10 @@
     "forgot_password": "Forgot the Password?",
     "create_account": "Don't have an account?",
     "email_error": "Please enter a valid email address",
+<<<<<<< HEAD
     "change_here": "Change here",
+=======
+>>>>>>> 144de8eb1734916ea1709c891b66e45177e26053
     "create": "Register here",
     "login_successful": "Login successful!",
     "login_failed": "Login failed. Please try again."
@@ -198,6 +219,29 @@
       "error_prefix": "error",
       "Unknown error": "Unknown error"
     },
+    "expected_count": "Expected Count",
+    "is_limited": "Is Limited",
+    "duplicate_event": "Duplicate Event",
+    "save": "Save Changes",
+    "cancel": "Cancel"
+  },
+  "EventExpired": {
+    "error_title": "Error",
+    "expired_message": "This event has been cancelled or has already passed.",
+    "apology_message": "We apologize for the inconvenience."
+  },
+  "EventPreview": {
+    "menu": "Menu",
+    "signin": "Sign in",
+    "signup": "Sign up",
+    "seaMenu": "Please log in to access the menu"
+  },
+  "EventSharedView": {
+    "dietary": "Dietary restrictions",
+    "participants": "Number of participants",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied"
+  },
   "MealEventView": {
   "addCategory": {
     "mainButtonName": "Add Category",
@@ -381,9 +425,9 @@
     }
   },
   "Profile": {
-    "Not entered yet": "Not entered yet",
-    "Error loading profile": "Error loading profile",
-    "User ID not found": "User ID not found. Please try logging in again.",
+    "Not_entered_yet": "Not entered yet",
+    "Error_loading_profile": "Error loading profile",
+    "User_ID_not_found": "User ID not found. Please try logging in again.",
     "title": "Personal Profile",
     "full_name": "Full Name",
     "email": "Gmail",
@@ -458,4 +502,3 @@
   "meal_train_description": "Support families during challenging times with coordinated meal delivery"
 }
   }
-}

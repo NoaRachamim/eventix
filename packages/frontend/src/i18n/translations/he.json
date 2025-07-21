@@ -6,6 +6,24 @@
   "Events": {
     "title": "כל האירועים"
   },
+  "NavBar": {
+    "Home_Button": "דף הבית",
+    "Analytics_Button": "אנליטיקות ",
+    "User_Management_Button": "ניהול משתמשים",
+    "Events_Button": "אירועים",
+    "Shabbat_Button": "שבתות",
+    "Meals_Button": "ארוחות"
+  },
+  "Analytics": {
+    "title_general": "סטטיסטיקות כלליות",
+    "description_general": "צפה בנתונים ובסטטיסטיקות של הפעילות במערכת",
+    "title_events": "סטטיסטיקות אירועים",
+    "description_events": "צפה בנתונים ובסטטיסטיקות של האירועים",
+    "title_shabbat": "סטטיסטיקות שבתות",
+    "description_shabbat": "צפה בנתונים ובסטטיסטיקות של השבתות",
+    "title_meals": "סטטיסטיקות ארוחות",
+    "description_meals": "צפה בנתונים ובסטטיסטיקות של הארוחות"
+  },
   "Login": {
     "email": "מייל",
     "password": "סיסמה",
@@ -338,13 +356,13 @@
       "cancel": "ביטול"
     },
     "delete_image_success": "התמונה הוסרה בהצלחה",
-    "delete_image_error": "שגיאה בהסרת התמונה :x:",
-    "upload_error": "שגיאה בהעלאת תמונה :x:",
+    "delete_image_error": "שגיאה בהסרת התמונה ❌",
+    "upload_error": "שגיאה בהעלאת תמונה ❌",
     "upload_tooltip": "לחץ להעלאת תמונה",
     "profile_image_alt": "תמונת פרופיל",
     "change_password": "שינוי סיסמה",
     "notification_preferences": "העדפות קבלת מיילים",
-    "unlink_google": ":x: נתק חשבון גוגל",
+    "unlink_google": "❌ נתק חשבון גוגל",
     "logout": "התנתקות",
     "logout_confirm": {
       "title": "האם אתה בטוח שברצונך להתנתק?",

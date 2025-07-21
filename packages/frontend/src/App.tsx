@@ -4,11 +4,19 @@ import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { createContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
 import './App.css';
+<<<<<<< HEAD
+=======
+
+// Components
+>>>>>>> 144de8eb1734916ea1709c891b66e45177e26053
 import AcquisitionChart from './components/AcquisitionChart';
+import Analytics from './components/Analytics';
 import EventDetails from './components/EventDetails';
 import EventShareRouter from './components/EventShare/EventShareRouter';
 import EventsList from './components/EventsList';
+<<<<<<< HEAD
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import { MealTrainForm } from './components/MealTrainForm';
@@ -19,11 +27,27 @@ import 'react-toastify/dist/ReactToastify.css';
 // 🧩 Context לשיתוף WebSocket
 
 import AppHome from './components/HomePage';
+=======
+import AppHome from './components/HomePage';
+import Login from './components/Login';
+import LoginPage from './components/LoginPage';
+>>>>>>> 144de8eb1734916ea1709c891b66e45177e26053
 import MenuDisplay from './components/MenuDisplay';
-import Navbar from './components/Navbar';
+import NavBar from './components/NavBar';
 import SignupForm from './components/Signup/SignupForm';
 
+// Context
+import { AuthProvider } from './context/AuthContext';
+import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
+import GeneralStatisticsCard from './components/GeneralStatistics';
+import EventStatisticsCard from './components/EventsStatistics';
+import ShabbatStatisticsCard from './components/ShabbatStatistics';
+import MealsStatisticsCard from './components/MealsStatistics';
 
+// i18n Configuration
+
+
+// import Navbar from './components/Navbar';
 
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
@@ -56,19 +80,19 @@ function App() {
   useEffect(() => {
     socketRef.current = new WebSocket('ws://localhost:8080');
     socketRef.current.onopen = () => {
-      console.log('✅ התחברנו ל־WebSocket');
+      console.log(':white_check_mark: התחברנו ל־WebSocket');
       setIsSocketConnected(true);
-      socketRef.current?.send('שלום מהקליינט 🎉');
+      socketRef.current?.send('שלום מהקליינט :tada:');
     };
     socketRef.current.onmessage = (event) => {
       console.log(':incoming_envelope: הודעה מהשרת:', event.data);
     };
     socketRef.current.onclose = () => {
-      console.log('🔒 נותק מהשרת');
+      console.log(':lock: נותק מהשרת');
       setIsSocketConnected(false);
     };
     socketRef.current.onerror = (error) => {
-      console.error('❗ שגיאת WebSocket:', error);
+      console.error(':exclamation: שגיאת WebSocket:', error);
       setIsSocketConnected(false);
     };
     return () => {
@@ -96,6 +120,10 @@ return (
             <Route path="/graph" element={<AcquisitionChart />} />
             <Route path="/events" element={<EventsList />} />
             <Route path="*" element={<div>404 Not Found</div>} />
+            <Route path="/general-statistics" element={<GeneralStatisticsCard />} />
+               <Route path="/events-statistics" element={<EventStatisticsCard />} />
+               <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />
+               <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
           </Routes>
         </Router>
         <ToastContainer aria-label="Toast notifications container"/>
@@ -103,5 +131,43 @@ return (
     </div>
   </SocketContext.Provider>
 );
+  // return (
+  //   <SocketContext.Provider value={socketRef.current}>
+  //     <AuthProvider>
+  //       <Router>
+  //         <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
+  //           <NavBar></NavBar>
+  //           <Routes>
+  //             <Route path="/" element={<Login />} />
+  //             <Route path="/Analytics" element={<Analytics />} />
+  //             <Route path="/login_page" element={<LoginPage />} />
+  //             <Route path="/events" element={<EventsList />} />
+  //             <Route path="/share/:token" element={<EventShareRouter />} />
+  //             <Route path="/event/:id" element={<EventDetails />} />
+  //             <Route path="/menu/:eventId" element={<MenuDisplay />} />
+  //             <Route path="/register" element={<SignupForm />} />
+  //             <Route path='/graph' element={<AcquisitionChart />} />
+  //             <Route path="/AppHome" element={<AppHome />} />
+  //             <Route path="/login" element={<Login />} />
+  //             <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
+  //             <Route path="/menu/:eventId/" element={<MenuDisplay />} />
+  //             <Route path="/general-statistics" element={<GeneralStatisticsCard />} />
+  //             <Route path="/events-statistics" element={<EventStatisticsCard />} />
+  //             <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />
+  //             <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
+  //             <Route path="*" element={<div>404 Not Found</div>} />
+  //             <Route path="/events" element={
+  //               <ThemeProvider theme={theme}>
+  //                 <CssBaseline />
+  //                 <EventsList />
+  //               </ThemeProvider>
+  //             } />
+  //           </Routes>
+  //         </div>
+  //       </Router>
+  //     </AuthProvider >
+  //     <ToastContainer />
+  //   </SocketContext.Provider>
+  // );
 }
 export default App;

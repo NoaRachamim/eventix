@@ -1,4 +1,3 @@
-
 import { OAuth2Client } from 'google-auth-library';
 import { createUser, findUserByGoogleId, getUserByEmail, setAuthCookies } from '../services/users.service';
 import { saveUserDietaryRestrictions } from './dietaryRestriction.service';

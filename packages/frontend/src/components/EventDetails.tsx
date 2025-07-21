@@ -27,8 +27,9 @@ const EventDetails = () => {
 
 
   const [token, setToken] = useState<string | null>(null);
-
-
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  const page = queryParams.get('page') || '1';
 
   // Fetch the current user ID to check if the user is the organizer of the event
   useEffect(() => {
@@ -175,7 +176,7 @@ const EventDetails = () => {
       setTimeout(() => setCopied(false), 2000); // מחזיר את המצב לאחר 2 שניות
     } catch (err) {
       console.error("שגיאה בהעתקה", err);
-    }
+    } 
   };
 
 
@@ -183,7 +184,7 @@ const EventDetails = () => {
     <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
       <div>
         <button
-          onClick={() => navigate('/events')}
+          onClick={() => navigate(`/events?page=${page}`)}
           style={{
             marginBottom: '20px',
             padding: '8px 16px',
