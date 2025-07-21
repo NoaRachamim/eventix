@@ -1,3 +1,4 @@
+/// <reference types="node" />
 export interface User {
     id: string;
     name: string;
@@ -249,30 +250,30 @@ export interface LocationDataForFrontend {
     confirmedNames: string[];
     pendingNames: string[];
 }
-export interface MealTrain {
+export interface MealTrains {
     id: string;
     name: string;
     address: string;
     startDate: Date;
     endDate: Date;
-    peopleCountAdults: number;
-    peopleCountKids: number;
+    peopleCount: number;
     dietaryInfo: string;
     deliveryTime: string;
     adminUserId: string;
     shareToken: string;
     createdAt: Date;
+    photo: File;
 }
-export interface MealTrainDate {
+export interface MealTrainDates {
     id: string;
-    meal_train_id: string;
-    date: string;
-    volunteer_user_id?: string | null;
-    volunteer_name?: string | null;
-    meal_description?: string | null;
-    notes?: string | null;
-    reminder_days?: number | null;
-    created_at: string;
+    mealTrainId: string;
+    date: Date;
+    volunteerUserId: string;
+    volunteerName: string;
+    mealDescription: string;
+    notes: string;
+    reminderDays: 1 | 2 | 3;
+    createdAt: Date;
 }
 export interface ShabbatDataForFrontend {
     dateEnglish: string;

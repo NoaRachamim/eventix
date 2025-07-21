@@ -56,7 +56,7 @@ export interface Event {
     createdBy: string;
     createdAt: Date;
     updatedAt: Date;
-    isLimited: boolean;
+    isLimited: boolean
     thumbnail:string;
      userRole: string; 
 }
@@ -278,43 +278,30 @@ export interface LocationDataForFrontend {
     confirmedNames: string[];
     pendingNames: string[];
 }
-// export interface MealTrains {
-//   id:string,
-//   name:string,
-//   address:string
-//   startDate:Date
-//   endDate:Date
-//   peopleCount:number,
-//   dietaryInfo:string
-//   deliveryTime:string
-//   adminUserId:string
-//   shareToken:string
-//   createdAt:Date
-// }
-export interface MealTrain {
-  id: string;
-  name: string;
-  address: string;
-  startDate: Date;
-  endDate: Date;
-  peopleCountAdults: number;
-  peopleCountKids: number;
-  dietaryInfo: string;
-  deliveryTime: string;
-  adminUserId: string;
-  shareToken: string;
-  createdAt: Date;
+export interface MealTrains {
+  id:string,
+  name:string,
+  address:string
+  startDate:Date
+  endDate:Date
+  peopleCount:number,
+  dietaryInfo:string
+  deliveryTime:string
+  adminUserId:string
+  shareToken:string
+  createdAt:Date,
+  photo:File
 }
-export interface MealTrainDate {
-  id: string; // uuid
-  meal_train_id: string; // uuid
-  date: string; // או Date אם אתה מעדיף
-  volunteer_user_id?: string | null; // uuid
-  volunteer_name?: string | null; // varchar
-  meal_description?: string | null; // text
-  notes?: string | null; // text
-  reminder_days?: number | null; // int2
-  created_at: string; // או Date אם אתה עובד עם Date ישירות
+export interface MealTrainDates {
+  id:string
+  mealTrainId:string,
+  date:Date,
+  volunteerUserId:string,
+  volunteerName:string,
+  mealDescription:string,
+  notes:string,
+  reminderDays:1|2|3,
+  createdAt:Date
 }
 export interface ShabbatDataForFrontend {
     dateEnglish: string;

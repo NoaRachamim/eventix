@@ -150,7 +150,7 @@ function Login() {
             {t('Login.create')}
           </button>
         </p>
-        <ToastContainer position="top-center" autoClose={3000} />
+        <ToastContainer aria-label="Toast notifications container" position="top-center" autoClose={3000} />
       </div>
     </div>
   );

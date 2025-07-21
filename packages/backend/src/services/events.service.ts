@@ -1,13 +1,18 @@
-import { Attendee, Event, UserEventRole } from '@eventix/shared';
+
+import { log } from 'console';
+
+import jwt from 'jsonwebtoken';
+import {UserEventRole } from '@eventix/shared';
+import { Event } from '@eventix/shared';
+import { Attendee } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 import {  MealType } from '@eventix/shared';
-import { log } from 'console';
+// import { log } from 'console';
 import { subDays, addDays } from 'date-fns';
 import { Request, Response, NextFunction } from "express";
-import jwt from 'jsonwebtoken';
 import { send } from 'process';
-import { sendMail } from './email.Service';
+import { sendMail } from '../services/email.Service';
 // טבלת האירועים
 const tableName2='user_events'
 
@@ -26,6 +31,7 @@ console.log('JWT_SECRET =', process.env.JWT_SECRET);
 const tableName = 'events';
 //טבלת הקישורים
 const shareLinksTableName = 'share_link';
+const JWT_SECRET = process.env.JWT_SECRET!;
 const { toCamel, toSnake } = columnMappings.events;
 const { toCamel: shareLinkToCamel, toSnake: shareLinkToSnake } = columnMappings.shareLinks;
 //גיטי צריכה לעשות את זה
@@ -495,4 +501,58 @@ export async function getEventPreviewHtml(id: string): Promise<string> {
     .replace(/{{URL}}/g, event.linkevent)
     .replace(/{{ID}}/g, event.id);
 }
- 
+
+
+
+export async function createEventShareLink(
+  eventId: string,
+  createdBy: string,
+  accessLevel: string
+): Promise<string> {
+  // שלב 1: שולף את תאריך האירוע ממסד הנתונים
+  const { data: event, error: eventError } = await supabase
+    .from('events')
+    .select('datetime')
+    .eq('id', eventId)
+    .single();
+
+  if (eventError || !event) {
+    throw new Error('Failed to fetch event datetime');
+  }
+
+  const expiresAt = new Date(event.datetime);
+
+  // ש  מייצר טוקן JWT עם פקיעת תוקף
+  const token = jwt.sign(
+    {
+      eventId,
+      createdBy,
+      accessLevel,
+    },
+    JWT_SECRET,
+    { expiresIn: Math.floor((expiresAt.getTime() - Date.now()) / 1000) } // שניות
+  );
+  //  שומר במסד הנתונים
+  const { error: insertError } = await supabase
+    .from('share_link')
+    .insert([
+      {
+        event_id: eventId,
+        token: token,
+        expiration_date: expiresAt.toISOString(),
+        access_level: accessLevel,
+        usage_count: 0,
+        created_by: createdBy,
+      },
+    ]);
+  if (insertError) {
+    console.error('Insert error full details:', insertError);
+    throw new Error(`Failed to save share link: ${insertError.message || JSON.stringify(insertError)}`);
+  }
+  const link = `https://eventix.app/join?token=${token}`;
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(link)}`;
+  return whatsappUrl;
+}
+
+
+

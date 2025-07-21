@@ -246,7 +246,7 @@ const UserEventsList: React.FC = () => {
                   type="date"
                   InputLabelProps={{ shrink: true }}
                   value={filterValue}
-                  onChange={e => setFilterValue(e.target.value)}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFilterValue(e.target.value)}
                 />
               ) : (
                 <TextField
@@ -254,7 +254,7 @@ const UserEventsList: React.FC = () => {
                   margin="normal"
                   label="כותרת"
                   value={filterValue}
-                  onChange={e => setFilterValue(e.target.value)}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFilterValue(e.target.value)}
                 />
               )}
             </DialogContent>
@@ -352,7 +352,7 @@ const UserEventsList: React.FC = () => {
                   key={event.id}
                   event={event}
                   onClick={() => navigate(`/event/${event.id}`)}
-                  isOrganizer={event.userRole   === 'admin'}
+                  // isOrganizer={event === 'admin'}
                   onDelete={handleDeleteEvent}
                 />
               ))}
