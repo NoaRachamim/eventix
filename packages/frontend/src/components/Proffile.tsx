@@ -9,6 +9,7 @@ import { FiLogOut } from 'react-icons/fi';
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+
 import Swal from 'sweetalert2';
 import { fetchDietaryRestrictions } from "../services/apiServices";
 import { set } from "react-hook-form";
@@ -16,7 +17,7 @@ import { getUserDietaryRestrictions } from "../services/usersService";
 import { removeProfileImage } from "../services/usersService";
 import { FaUserCircle } from 'react-icons/fa';
 import NotificationPreferencesModal from "../components/NotificationPreferences";
-import { useAuth } from '../context/AuothContext';
+import { useAuth } from '../context/AuthContext';
 import { deleteAccount, fetchAuthenticatedUser, sendAccountDeletedEmail, unlinkGoogleAccount, updateUser } from "../services/usersService"; // הוסיפי ייבוא
 import DietaryRestrictionsList from "./DietaryRestrictionsList";
 import LinkGoogleAccount from "./LinkGoogleAccount";
@@ -68,7 +69,7 @@ function EditableField({
     <div className="bg-gray-100 rounded-xl p-4 mb-4 shadow-sm w-full">
       <label className="block font-semibold mb-2 text-gray-800">{label}</label>
 
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence  mode="wait" initial={false}>
         {!isEditing ? (
           <motion.div
             key="view"

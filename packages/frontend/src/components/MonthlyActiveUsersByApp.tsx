@@ -1,15 +1,17 @@
 import { ApexOptions } from 'apexcharts';
 import { useEffect, useState } from 'react';
-import ReactApexChart from 'react-apexcharts';
+
 import { useMediaQuery } from 'react-responsive';
 import { toast } from 'react-toastify';
 import { fetchMonthlyActiveUsersByApp } from '../services/userActivityService';
-
+import ReactApexChart from 'react-apexcharts';
+import { supabase } from '../services/supabaseClient';
 type ActiveUsers = {
   [appName: string]: number;
 };
 
 const MonthlyActiveUsersByApp = () => {
+  const ApexChart = ReactApexChart as any;
   const [activeUsers, setActiveUsers] = useState<ActiveUsers>({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -33,8 +35,27 @@ const MonthlyActiveUsersByApp = () => {
     }
   };
 
+  // useEffect(() => {
+  //   fetchMonthlyActiveUsers();
+
+  // }, []);
   useEffect(() => {
-    fetchMonthlyActiveUsers();
+    fetchMonthlyActiveUsers(); // טען פעם ראשונה
+    // התחברות לערוץ בזמן אמת על טבלת user_event
+    const channel = supabase
+      .channel('realtime-user_activity')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'user_activity' },
+        (payload) => {
+          console.log(':arrows_counterclockwise: שינוי ב-user_activity:', payload);
+          fetchMonthlyActiveUsers(); // טען מחדש כל פעם שיש שינוי
+        }
+      )
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel); // ניקוי בעת השמדה
+    };
   }, []);
 
   if (loading) return <div>Loading...</div>;
@@ -122,6 +143,7 @@ const MonthlyActiveUsersByApp = () => {
     },
   ];
 
+
   return (
     <div className="bg-white rounded-2xl shadow-md p-6 max-w-5xl mx-auto">
       <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
@@ -129,7 +151,7 @@ const MonthlyActiveUsersByApp = () => {
       </h2>
 
       <div style={{ minWidth: '600px', maxWidth: '100%' }}>
-        <ReactApexChart options={options} series={series} type="bar" height={400} width="100%" />
+        <ApexChart options={options} series={series} type="bar" height={400} width="100%" />
       </div>
     </div>
   );
