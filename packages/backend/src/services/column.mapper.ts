@@ -1,7 +1,6 @@
 
 import { MenuAction, User } from "@eventix/shared";
 export const columnMappings = {
-
     user_events:{
  toSnake: {
         id: 'id',
@@ -18,8 +17,23 @@ export const columnMappings = {
         joined_at: 'joinedAt',
       } as const,
     },
+ connectionLocationsMapper:{
+   toSnake: {
+       createdAt:'created_at',
+       accountIdA:'account_a_id',
+       locationIdA:'location_a_id',
+       accountIdB:'account_b_id',
+       locationIdB:'location_b_id',
+      } as const,
+      toCamel: {
+        created_at: 'createdAt',
+        account_a_id: 'accountIdA',
+        location_a_id: 'locationIdA',
+        account_b_id: 'accountIdB',
+        location_b_id: 'locationIdB',
+      } as const,
+    },
     // ... אפשר להוסיף טבלאות נוספות כאן
-
   events: {
     toSnake: {
       mealType: 'meal_type',
@@ -28,7 +42,9 @@ export const columnMappings = {
       createdBy: 'created_by',
       createdAt: 'created_at',
       updatedAt: 'updated_at',
-      isLimited: 'is_limited',
+      isLimited:'is_limited'
+
+
     } as const,
     toCamel: {
       meal_type: 'mealType',
@@ -37,7 +53,9 @@ export const columnMappings = {
       created_by: 'createdBy',
       created_at: 'createdAt',
       updated_at: 'updatedAt',
-      is_limited: 'isLimited',
+      is_limited:'isLimited'
+
+
     } as const,
   },
   
@@ -140,3 +158,4 @@ export function mapKeys<T>(obj: any, map: Record<string, keyof T>): T {
     Object.entries(obj).map(([k, v]) => [map[k] || k, v])
   ) as T;
 }
+

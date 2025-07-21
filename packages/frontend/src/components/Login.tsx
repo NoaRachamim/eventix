@@ -6,8 +6,10 @@ import { FaEnvelope, FaLock } from "react-icons/fa";
 import styles from "../css/Login.module.css";
 import LoginPage from "./LoginPage";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import { loginUser } from "../services/usersService";
+import { fetchAuthenticatedUser, loginUser } from "../services/usersService";
 import { useTranslation } from "react-i18next";
+import { useAuth } from '../context/AuthContext';
+import { GoogleOAuthProvider } from "@react-oauth/google";
 
 const UserIcon = FaEnvelope as React.FC;
 const UserIcon2 = FaLock as React.FC;
@@ -17,64 +19,38 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [emailError, setEmailError] = useState("");
-//   const navigate = useNavigate();
-//  const handleSubmit = async (e: React.FormEvent) => {
-//   e.preventDefault();
-//   try {
-//     debugger;
-//     const response = await fetch("http://localhost:3000/api/users/login", {
-//       method: "POST",
-//       headers: {
-//         "Content-Type": "application/json"
-//       },
-//       credentials: "include",
-//       body: JSON.stringify({ email, password })
-//     });
-//     const data = await response.json();
-//     if (response.ok && data.success) {
-//       toast.success("Login successful!");
-//       setTimeout(() => {
-//     //     const s=localStorage.getItem('eventShsredUrl')
-//     // if(s!=null){
-//     //   localStorage.removeItem('eventShsredUrl')
-//     //  navigate(s)
-//     // }
-//     // else{
-//     //   navigate('/events')
-//     // }
-//         navigate("/ChangePassword");
-//       }, 1000);
-//     } else {
-//       toast.error(data.error || "Login failed");
-//     }
-//   } catch (error) {
-//     console.error("Login error:", error);
-//     toast.error("Something went wrong");
-//   }
-// };
   const [showPassword, setShowPassword] = useState(false);
   const { t }: { t: (key: string) => string } = useTranslation();
-
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
       const loginSuccessful = await loginUser(email, password);
       if (loginSuccessful) {
-        toast.success("Login successful!");
+        toast.success(t('Login.login_successful'));
         setTimeout(() => {
           const s = localStorage.getItem('eventSharedUrl');
           if (s != null) {
             localStorage.removeItem('eventSharedUrl');
             navigate(s);
           } else {
-            navigate('/events');
-          }}, 1000);
+            (async () => {
+              try {
+                const fetchedUser = await fetchAuthenticatedUser();
+                login(fetchedUser);
+                navigate('/AppHome');
+              } catch (err) {
+                console.error('Failed to fetch user:', err);
+              }
+            })();
+          }
+        }, 1000);
       }
     } catch (error: any) {
       console.log(error.message);
-      
+
       toast.error(error.message || "Something went wrong");
     }
   };
@@ -85,7 +61,7 @@ function Login() {
   };
 
   return (
-  
+
     <div className={styles.container}>
       <div className={styles.card}>
         <h1 className={styles.title}>{t('title')}</h1>
@@ -146,10 +122,11 @@ function Login() {
             disabled={!email || !password || !!emailError}
             className={`${styles.submitButton} ${(!email || !password || !!emailError) ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
-          {t('Login.login')}
+            {t('Login.login')}
           </button>
-          <LoginPage />
-
+          {/* <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID!}> */}
+            <LoginPage />
+          {/* </GoogleOAuthProvider> */}
 
         </form>
 
@@ -160,7 +137,7 @@ function Login() {
             className={styles.linkButton}
             onClick={() => navigate("/changePassword")}
           >
-           {t('Login.change_here')}
+            {t('Login.change_here')}
           </button>
         </p>
         <p className={styles.linkText}>

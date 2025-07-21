@@ -15,6 +15,7 @@ export interface User {
     imageUrl?: string;
     profile_image?: string;
 }
+
 export type UserRole = 'administrator' | 'user';
 export interface NotificationPreferences {
   id: number;
@@ -57,6 +58,7 @@ export interface Event {
     updatedAt: Date;
     isLimited: boolean;
     thumbnail:string;
+    userRole?: UserEventRole; // Role של המשתמש הנוכחי באירוע הזה
 }
 export type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 export interface UserEvent {
@@ -66,10 +68,12 @@ export interface UserEvent {
     role: UserEventRole;
     joinedAt: Date;
 }
+
 export type UserEventRole = 'admin' | 'participant';
+
 // Menu and Dish Types
 export interface MenuAction {
-    id?: string;
+    id: string;
     eventId: string;
     userId: string;
     actionType: MenuActionType;
@@ -104,6 +108,7 @@ export interface JwtPayload {
     userId: string;
     email?: string;
 }
+
 // Share Link Types
 export interface ShareLink {
   id: string;
@@ -204,9 +209,16 @@ export interface AssignedMenuResponse {
     assignedMenuItems: AssignedMenuItem[];
     error?: string;
 }
+
 export interface MenuActionsResponse extends BaseResponse {
   data: MenuAction[];
 }
+
+
+export interface EventResponse extends BaseResponse {
+  data: Event;
+}
+
 export interface EventsResponse extends BaseResponse {
     success: boolean;
     data: Event[];
@@ -247,5 +259,49 @@ export interface AttendeesResponse {
     success: boolean;
     data: Attendee[];
     error?: string;
+}
+//# sourceMappingURL=types.d.ts.map
+export interface ShabbatDataForFrontend {
+    dateEnglish: string;
+    dateHebrew: string;
+    parasha: string;
+    locations: LocationDataForFrontend[];
+}
+
+export interface LocationDataForFrontend {
+    type: string;
+    name: string;
+    subtitle: string;
+    myStatus: string;
+    confirmedCount: number;
+    pendingCount: number;
+    confirmedNames: string[];
+    pendingNames: string[];
+}
+export interface MealTrains {
+  id:string,
+  name:string,
+  address:string
+  startDate:Date
+  endDate:Date
+  peopleCount:number,
+  dietaryInfo:string
+  deliveryTime:string
+  adminUserId:string
+  shareToken:string
+  createdAt:Date
+}
+export interface ShabbatDataForFrontend {
+    dateEnglish: string;
+    dateHebrew: string;
+    parasha: string;
+    locations: LocationDataForFrontend[];
+}
+export interface connectionLocations{
+  createdAt?:Date,
+  accountIdA:string,
+  locationIdA:string,
+  accountIdB:string,
+  locationIdB:string,
 }
 //# sourceMappingURL=types.d.ts.map

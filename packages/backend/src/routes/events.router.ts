@@ -1,12 +1,28 @@
 import { Router } from 'express';
 import { eventsController } from '../controllers/events.controller';
+import fs from 'fs';
+import path from 'path';
+import { createClient } from '@supabase/supabase-js';
+import dotenv from 'dotenv';
+
+dotenv.config();
 import { authMiddleware } from '../middlewares/authMiddleware';
 
+// const router = Router();
 const router: Router = Router();
 
+const supabase = createClient(
+  process.env.SUPABASE_URL!,
+  process.env.SUPABASE_ANON_KEY!
+);
+
 router.get('/', eventsController.getAllEvents);
-// router.get('/user', eventsController.getAllUser); 
-router.get('/:id', eventsController.getEventById);
+
+router.get('/preview/:id', eventsController.previewEventHtml);
+
+//מי שעשתה את הניתוב הזה- עשית נוסף בלי אימות משתמש בשביל בדיקה בפוסטמן?
+// router.get('/:id', eventsController.getEventById);
+router.get('/:id',authMiddleware, eventsController.getEventById);
 
 router.get('/:eventId/attendees', eventsController.getEventAttendees);
 
@@ -23,5 +39,5 @@ router.put('/:id', eventsController.updateEvent);
 router.get("/dashboard", authMiddleware, (req, res) => {
   res.json({ message: `Hello ${req.params?.email}` });
 });
-router.post('/JoiningTheEvent', eventsController.joinEvent);
+router.post('/JoiningTheEvent', authMiddleware , eventsController.joinEvent);
 export default router;

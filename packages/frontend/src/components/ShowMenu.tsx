@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Attendee } from '@eventix/shared/src/types';
+import 'tailwindcss/tailwind.css';
 
 type Props = {
     eventId: string;
@@ -51,7 +52,7 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
 
 
 
-    const fetchEventAttendees = async (eventId: string): Promise<Attendee[]> => {
+    const fetchEventAttendees = async (eventId: string): Promise<Attendee []> => {
         const response = await axios.get(`${API_URL}/api/events/${eventId}/attendees`);
         return (response.data as { data: Attendee[] }).data;
     };
@@ -61,12 +62,12 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
             <Button
                 onClick={() => navigate(`/menu/${eventId}`)}
                 variant="contained"
-                className="m-2"
+                className="m-2 normal-case"
             >
                 {t('menu')}
             </Button>
 
-            <Button onClick={handleOpen} variant="contained" className="m-2">
+            <Button onClick={handleOpen} variant="contained" className="m-2 normal-case">
                 {t('participants')}
             </Button>
 

@@ -11,6 +11,8 @@ interface EditEventProps {
   editedEvent: Partial<Event>;
   originalEvent: Event;
   onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
+          isDuplicate?: boolean; // Optional prop to indicate if this is a duplicate event 
+
 }
 
 const EditEvent = ({
@@ -21,6 +23,7 @@ const EditEvent = ({
   editedEvent,
   originalEvent,
   onChange,
+  isDuplicate = false, // Default to false if not provided
 }: EditEventProps) => {
   const { t }: { t: (key: string) => string } = useTranslation();
   if (!open) return null;
@@ -144,7 +147,7 @@ const EditEvent = ({
               <input
                 name="isLimited"
                 type="checkbox"
-                checked={editedEvent.isLimited ?? originalEvent.isLimited ?? false}
+                // checked={editedEvent.isLimited ?? originalEvent.isLimited ?? false}
                 onChange={(e) =>
                   onChange({
                     ...e,
@@ -162,19 +165,23 @@ const EditEvent = ({
         </div>
 
         <div className="flex justify-end gap-3 flex-wrap mt-auto">
-          <button
-            onClick={handleCreateClick}
-            className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
-          >
-            {t("EditEvent.duplicate event")}
-          </button>
+        {isDuplicate && (
+  <button
+    onClick={handleCreateClick}
+    className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
+  >
+    {t("EditEvent.duplicate event")}
+  </button>
+)}
 
-          <button
-            onClick={onSave}
-            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
-          >
-            {t("EditEvent.save")}
-          </button>
+           {!isDuplicate && (
+    <button
+      onClick={onSave}
+      className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+    >
+      {t("EditEvent.save")}
+    </button>
+  )}
 
           <button
             onClick={onClose}
