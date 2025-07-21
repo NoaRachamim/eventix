@@ -8,7 +8,7 @@ import LoginPage from "./LoginPage";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { fetchAuthenticatedUser, loginUser } from "../services/usersService";
 import { useTranslation } from "react-i18next";
-import AverageAttendeesCard from '../components/AverageAttendees';
+// import AverageAttendeesCard from '../components/AverageAttendees';
 import { useAuth } from '../context/AuthContext';
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
