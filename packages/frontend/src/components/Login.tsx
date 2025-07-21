@@ -86,7 +86,7 @@ function Login() {
             </div>
             {emailError && <p className={styles.errorText}>{t('Login.email_error')}</p>}
           </div>
-          <AverageAttendeesCard />
+          {/* <AverageAttendeesCard /> */}
           <div>
             <label htmlFor="password" className={styles.label}>{t('Login.password')}</label>
             <div className={styles.inputWrapper} style={{ position: "relative" }}>

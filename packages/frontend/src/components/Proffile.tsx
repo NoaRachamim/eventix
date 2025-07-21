@@ -21,16 +21,19 @@ import { deleteAccount, fetchAuthenticatedUser, sendAccountDeletedEmail, unlinkG
 import DietaryRestrictionsList from "./DietaryRestrictionsList";
 import LinkGoogleAccount from "./LinkGoogleAccount";
 import ChangePassword from "./Password";
-import { Loader2, X as XIcon } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-
+import { P } from "framer-motion/dist/types.d-BSoEx4Ea";
 const GoogleIcon = FcGoogle as unknown as React.FC;
 const LockIcon = FaLock as unknown as React.FC;
 const TrashIcon = FaTrash as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const LogoutIcon = FiLogOut as unknown as React.FC;
 const RefreshCwIcon = RefreshCw as unknown as React.FC;
 const UserIcon = FaUserCircle as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
-
+const PencilIcon = Pencil as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+const XIcon = X as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+const SaveIcon = Save as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+const LoaderIcon = Loader2 as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 function EditableField({
 
   label,
@@ -82,10 +85,11 @@ function EditableField({
               {isSelect
                 ? options.find((opt) => opt.value === value)?.label || value
                 : value || t('profile.Not entered yet')}          </span>
-            <Pencil
+            <PencilIcon
               className="text-green-700 hover:text-green-800 cursor-pointer"
               onClick={() => setIsEditing(true)}
-              size={18}
+              width={18}
+              height={18}
             />
           </motion.div>
         ) : (
@@ -127,7 +131,7 @@ function EditableField({
             {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
 
             <div className="flex justify-end">
-              <X
+              <XIcon
                 onClick={() => {
                   setTempValue(value); // מחזיר לערך המקורי
                   setIsEditing(false); // סוגר עריכה
@@ -466,17 +470,18 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         />
         <div className="bg-gray-100 rounded-xl p-4 mb-4 shadow-sm w-full flex justify-between items-center">
           <span className="text-gray-800 font-semibold">{t('Profile.notification_preferences')}</span>
-          <Pencil
-            onClick={() => setShowNotificationModal(true)} 
+          <PencilIcon
+            onClick={() => setShowNotificationModal(true)}
             className="text-green-700 hover:text-green-800 cursor-pointer"
-            size={18}
+            width={18}
+            height={18}
           />
         </div>
 
         {showNotificationModal && (
           <NotificationPreferencesModal
             userId={userId!}
-            onClose={() => setShowNotificationModal(false)} 
+            onClose={() => setShowNotificationModal(false)}
           />
         )}
 
@@ -488,7 +493,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
             onClick={() => setShowChangePassword(true)}
           >
             <LockIcon />
-             {t('Profile.change_password')}
+            {t('Profile.change_password')}
           </button>
         ) : (
 
@@ -554,7 +559,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
             onClick={handleSaveAll}
             className="w-full sm:w-auto flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto"
           >
-            {isSaving ? <Loader2 className="animate-spin" /> : <Save size={20} />}
+            {isSaving ? <LoaderIcon className="animate-spin" /> : <SaveIcon width={20} height={20} />}
           </button>
         </div>
       </div>

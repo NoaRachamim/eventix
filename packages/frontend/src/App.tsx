@@ -20,6 +20,7 @@ import MenuDisplay from './components/MenuDisplay';
 import NavBar from './components/NavBar';
 import SignupForm from './components/Signup/SignupForm';
 import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
+import ShareLocationPlans from './components/Shabatix/ShareLocationPlans';
 // Context
 import { AuthProvider } from './context/AuthContext';
 
@@ -101,6 +102,7 @@ function App() {
               <Route path="/menu/:eventId/" element={<MenuDisplay />} />
               <Route path="*" element={<div>404 Not Found</div>} />
               <Route path='/shabbat' element={<ShabbatMainScreen />} />
+              <Route path='/shabbat/share' element={<ShareLocationPlans />} />
               <Route path="/events" element={
                 <ThemeProvider theme={theme}>
                   <CssBaseline />
