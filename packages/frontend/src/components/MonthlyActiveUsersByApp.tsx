@@ -5,7 +5,7 @@ import { useMediaQuery } from 'react-responsive';
 import { toast } from 'react-toastify';
 import { fetchMonthlyActiveUsersByApp } from '../services/userActivityService';
 import ReactApexChart from 'react-apexcharts';
-const ApexChart = ReactApexChart as any;
+
 
 import { supabase } from '../services/supabaseClient';
 
@@ -14,6 +14,7 @@ type ActiveUsers = {
 };
 
 const MonthlyActiveUsersByApp = () => {
+  const ApexChart = ReactApexChart as any;
   const [activeUsers, setActiveUsers] = useState<ActiveUsers>({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

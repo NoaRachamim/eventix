@@ -5,7 +5,7 @@ import { getEventPreviewHtml } from '../services/events.service';
 import fs from 'fs';
 import { JwtPayload } from 'jsonwebtoken';
 import { UserEventService } from '../services/event_user.service';
-import supabase from '../supabaseClient';
+import {supabase} from '../services/database.service';
 
 const userEventService = new UserEventService();
 export const eventsController = {
@@ -80,16 +80,10 @@ export const eventsController = {
       mealType,
       expectedCount,
     } = req.body;
-    if (!title || !datetime) {
-      return res.status(400).json({ success: false, error: 'Missing required fields' });
-    }
-    // בדיקת ערך לערך מספרי
-    if (typeof expectedCount != 'number') {
-      return res.status(400).json({
-        success: false,
-        error: 'Expected count must be a number',
-      });
-    }
+    // if (!title || !datetime) {
+    //   return res.status(400).json({ success: false, error: 'Missing required fields' });
+    // }
+
     try {
       let imagePath = null;
 

@@ -171,6 +171,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess, templateData }) => {
       if (formData.thumbnail instanceof File) {
         formDataToSend.append('thumbnail', formData.thumbnail); // ← חובה שהשם יתאים ל־upload.single('thumbnail')
       }
+   
 
       const response = await axios.post('/api/events', formDataToSend, {
         headers: {
