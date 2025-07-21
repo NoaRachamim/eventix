@@ -23,6 +23,7 @@ import SignupForm from './components/Signup/SignupForm';
 import { CssBaseline } from '@mui/material';
 import AppHome from './components/HomePage';
 import Navbar from './components/Navbar';
+import Aaa from './components/Aaa';
 
 
 
@@ -94,11 +95,11 @@ function App() {
           <Route path="/events" element={<EventsList />} />
           <Route path="/share/:token" element={<EventShareRouter />} />
           <Route path="/event/:id" element={<EventDetails />} />
-          <Route path="/menu/:eventId" element={<MenuDisplay />} />
+          <Route path="/menu/:eventId" element={<Aaa />} />
           <Route path="/register" element={<SignupForm />} />
           <Route path="/login_page" element={<LoginPage />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/menu/:eventId/" element={<MenuDisplay />} />
+          <Route path="/menu/:eventId/" element={<Aaa />} />
           <Route path='/graph' element={<AcquisitionChart />} />
           <Route path="*" element={<div>404 Not Found</div>} />
                    <Route path="/AppHome" element={<AppHome/> }/>
