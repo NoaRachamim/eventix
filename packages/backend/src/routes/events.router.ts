@@ -7,28 +7,15 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 import { authMiddleware } from '../middlewares/authMiddleware';
-<<<<<<< HEAD
 import multer from 'multer'
-=======
-
-// const router = Router();
->>>>>>> 144de8eb1734916ea1709c891b66e45177e26053
 const router: Router = Router();
 const upload=multer({dest:'uploads/'})
 
-<<<<<<< HEAD
-
-=======
->>>>>>> 144de8eb1734916ea1709c891b66e45177e26053
 const supabase = createClient(
   process.env.SUPABASE_URL!,
   process.env.SUPABASE_ANON_KEY!
 );
 
-<<<<<<< HEAD
-
-=======
->>>>>>> 144de8eb1734916ea1709c891b66e45177e26053
 router.get('/', eventsController.getAllEvents);
 
 router.get('/preview/:id', eventsController.previewEventHtml);

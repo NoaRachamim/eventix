@@ -6,32 +6,20 @@ import { useTranslation } from 'react-i18next';
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import './App.css';
-<<<<<<< HEAD
-=======
-
-// Components
->>>>>>> 144de8eb1734916ea1709c891b66e45177e26053
 import AcquisitionChart from './components/AcquisitionChart';
 import Analytics from './components/Analytics';
 import EventDetails from './components/EventDetails';
 import EventShareRouter from './components/EventShare/EventShareRouter';
 import EventsList from './components/EventsList';
-<<<<<<< HEAD
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import { MealTrainForm } from './components/MealTrainForm';
 import { WebSocketServer } from 'ws';
 
-import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 // 🧩 Context לשיתוף WebSocket
 
 import AppHome from './components/HomePage';
-=======
-import AppHome from './components/HomePage';
-import Login from './components/Login';
-import LoginPage from './components/LoginPage';
->>>>>>> 144de8eb1734916ea1709c891b66e45177e26053
 import MenuDisplay from './components/MenuDisplay';
 import NavBar from './components/NavBar';
 import SignupForm from './components/Signup/SignupForm';
@@ -106,7 +94,7 @@ return (
       <ThemeProvider theme={theme}>
         <CssBaseline />
         <Router>
-          <Navbar />
+          <NavBar />
           <Routes>
             <Route path="/" element={<Login />} />
             <Route path="/login" element={<Login />} />

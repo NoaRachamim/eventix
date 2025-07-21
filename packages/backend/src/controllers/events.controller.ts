@@ -1,14 +1,8 @@
 import { Request, Response } from 'express';
-<<<<<<< HEAD
 import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent, createEventShareLink } from '../services/events.service';
 import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared';
 import { getEventPreviewHtml } from '../services/events.service';
-
-=======
-import { getEventPreviewHtml } from '../services/events.service';
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
-import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared';
->>>>>>> 144de8eb1734916ea1709c891b66e45177e26053
+import fs from 'fs';
 import { JwtPayload } from 'jsonwebtoken';
 import { UserEventService } from '../services/event_user.service';
 import supabase from '../supabaseClient';
@@ -33,22 +27,6 @@ export const eventsController = {
       res.json({ success: false, error: error.message, data: [] } as EventsResponse);
     }
   },
-<<<<<<< HEAD
-=======
-  //ברגד שיהיה middleWare מסודר
-  //  getEventById: async (req: Request& { user?: JwtPayload }, res: Response) => {
-
-// getAllUser: async (req: Request, res: Response) => {
-//   try {
-//     console.log('Fetching all users');
-//     const users = await getAllUsers();
-//     res.status(200).json({ success: true, data: users });
-//   } catch (error: any) {
-//     res.status(500).json({ success: false, error: error.message, data: [] });
-//   }
-// },
-
->>>>>>> 144de8eb1734916ea1709c891b66e45177e26053
 
   getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
 
@@ -89,16 +67,10 @@ export const eventsController = {
       res.status(404).send(error.message || 'שגיאה בטעינת האירוע');
     }
   },
-<<<<<<< HEAD
 
   //פעולה להוספת אירוע
   createEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
     console.log("📸 File received:", req.file);
-=======
-  //  createEvent: async (req: Request& { user?: JwtPayload }, res: Response) => {
-  // פעולה להוספת אירוע
-  createEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
->>>>>>> 144de8eb1734916ea1709c891b66e45177e26053
     const {
       title,
       description,
@@ -108,11 +80,6 @@ export const eventsController = {
       mealType,
       expectedCount,
     } = req.body;
-<<<<<<< HEAD
-
-=======
-    // ולידציה דינמית לשדות חובה
->>>>>>> 144de8eb1734916ea1709c891b66e45177e26053
     if (!title || !datetime) {
       return res.status(400).json({ success: false, error: 'Missing required fields' });
     }
@@ -124,7 +91,6 @@ export const eventsController = {
       });
     }
     try {
-<<<<<<< HEAD
       let imagePath = null;
 
       if (req.file) {
@@ -155,11 +121,6 @@ export const eventsController = {
         createdBy: req.user?.userId,
         thumbnail: imagePath, // שים את הנתיב של Supabase
       };
-=======
-      //שולפת את האירוע מהבודי
-      // createdBy req.user?.userId,
-      const event = { ...req.body, createdBy: '04fc1787-e65f-43fc-bed9-4c6902d760ba' }
->>>>>>> 144de8eb1734916ea1709c891b66e45177e26053
       //שןלחת לפעולה שכתובה בדתה
       const newEvent = await createEvent(event)
       console.log(newEvent)

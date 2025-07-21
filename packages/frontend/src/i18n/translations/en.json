@@ -32,10 +32,7 @@
     "forgot_password": "Forgot the Password?",
     "create_account": "Don't have an account?",
     "email_error": "Please enter a valid email address",
-<<<<<<< HEAD
     "change_here": "Change here",
-=======
->>>>>>> 144de8eb1734916ea1709c891b66e45177e26053
     "create": "Register here",
     "login_successful": "Login successful!",
     "login_failed": "Login failed. Please try again."
@@ -188,61 +185,9 @@
       "save": "Save Changes",
       "cancel": "Cancel"
     },
-    "EventExpired": {
-      "error_title": "Error",
-      "expired_message": "This event has been cancelled or has already passed.",
-      "apology_message": "We apologize for the inconvenience."
-    },
-    "EventPreview": {
-      "menu": "menu",
-      "signin": "sign in",
-      "signup": "sign up",
-      "seaMenu": "Please log in to access the menu"
-    },
-    "EventSharedView": {
-      "dietary": "Dietary restrictions",
-      "participants": "Number of participants",
-      "copyLink": "Copy link",
-      "linkCopied": "Link copied"
-    },
-    "MealEventView ": {
-      "titleMealInvitation": "Go to the meal join screen",
-      "join_meal": "Join this meal",
-      "decline_meal": "No thanks",
-      "meal_menu": "Meal Menu",
-      "participants_list": "Participants",
-      "dish_name": "Dish Name",
-      "dish_brought_by": "Brought By",
-      "participant_name": "Participant",
-      "participant_diet": "Dietary Restriction",
-      "none": "—",
-      "error_prefix": "error",
-      "Unknown error": "Unknown error"
-    },
-    "expected_count": "Expected Count",
-    "is_limited": "Is Limited",
-    "duplicate_event": "Duplicate Event",
-    "save": "Save Changes",
-    "cancel": "Cancel"
-  },
-  "EventExpired": {
-    "error_title": "Error",
-    "expired_message": "This event has been cancelled or has already passed.",
-    "apology_message": "We apologize for the inconvenience."
-  },
-  "EventPreview": {
-    "menu": "Menu",
-    "signin": "Sign in",
-    "signup": "Sign up",
-    "seaMenu": "Please log in to access the menu"
-  },
-  "EventSharedView": {
-    "dietary": "Dietary restrictions",
-    "participants": "Number of participants",
-    "copyLink": "Copy link",
-    "linkCopied": "Link copied"
-  },
-  "MealEventView": {
+
+
+
   "addCategory": {
     "mainButtonName": "Add Category",
     "insertNewCategory": "Insert New Category",
@@ -253,19 +198,14 @@
       "nothing": "You have not yet entered a category name",
       "short": "Category name is too short",
       "startDigit": "Category name can't start with char or digit"
-    },
+    }
+  },
     "alert": {
       "unknownEvent": "unknown event",
       "unknownUser": "You are not yet identified",
       "error": "Adding the category failed :",
       "success": "new category added successfully"
     },
-    "expected count": "Expected Count",
-    "is limited": "Is Limited",
-    "duplicate event": "Duplicate Event",
-    "save": "Save Changes",
-    "cancel": "Cancel"
-  },
   "EventExpired": {
     "error_title": "Error",
     "expired_message": "This event has been cancelled or has already passed.",
@@ -501,4 +441,4 @@
   "meal_train_second_title": "Care Coordination",
   "meal_train_description": "Support families during challenging times with coordinated meal delivery"
 }
-  }
+}
