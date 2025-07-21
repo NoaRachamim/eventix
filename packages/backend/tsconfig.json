@@ -21,14 +21,13 @@
 //     }
 //   }
 
-
 {
   "compilerOptions": {
     "target": "ES2020",
     "module": "commonjs",
     "lib": ["ES2020"],
-    "outDir": "./dist",
-    "rootDir": "../",  // <<< שינוי כאן
+    "outDir": "./dist",                // הפלט יישאר בתיקייה תקינה
+    "rootDir": "./src",                // שורש הקוד שלך
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
@@ -39,8 +38,8 @@
     "sourceMap": true
   },
   "include": [
-    "../shared/src/**/*",  // <<< כלול את כל הקוד המשותף
-    "./src/**/*"
+    "src/**/*",                        // קוד צד שרת
+    "../shared/**/*"                  // כולל את הקוד המשותף
   ],
   "exclude": ["node_modules", "dist"],
   "ts-node": {
