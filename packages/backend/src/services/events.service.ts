@@ -296,7 +296,6 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
     }
     return { status: 401, body: { success: false, error: 'Invalid or malformed token' } };
   }
-
   const { eventId, accessLevel } = decodedToken;
 
   if (accessLevel === 'view_only') {

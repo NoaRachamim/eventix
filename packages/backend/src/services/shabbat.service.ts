@@ -210,14 +210,11 @@ export const shabbatService = {
         }
     },
 
-    //אפרת עזאני
-    /**
-   * מחזירה את המיקומים של המשתמש עבור שבת מסוימת,
-   * כולל סטטוס אישי ומידע על קשרים שהולכים או מתלבטים.
-   *
-   * @param accountId מזהה החשבון של המשתמש
-   * @param date תאריך השבת בפורמט YYYY-MM-DD
-   */
+
+    //מחזירה למשתמש את כל המיקומים האישיים שלו לשבת מסוימת
+    //   כולל הסטטוס האישי שלו בכל מיקום
+    //   ואת רשימת החברים שהולכים או מתלבטים (maybe) לגבי כל מיקום
+    // לשבת הזו Away מחזירה גם האם המשתמש סימן שהוא  
     getShabbatDecisionData: async (accountId: string, date: string) => {
         try {
             //  שלב 1: שליפת כל המיקומים של המשתמש כולל כתובת
@@ -243,12 +240,14 @@ export const shabbatService = {
                 console.error('Error fetching connections:', connectionsError.message);
                 throw new Error('Failed to retrieve connections.');
             }
-
+            // יוצר מערך של כל מזהי החברים מהתוצאות
             const connectionAccountIds = (connectionsData || []).map(
                 (conn: { account_b_id: string }) => conn.account_b_id
             );
 
             //  שלב 2.5: שליפת השמות של הקשרים
+
+            // יוצר מפה ריקה לאחסון מזהה => שם
             let accountNamesMap = new Map<string, string>();
             if (connectionAccountIds.length > 0) {
                 const { data: accountsData, error: accountsError } = await supabase
@@ -293,7 +292,7 @@ export const shabbatService = {
                     subtitle: string;
                     status: string | null;
                     confirmed: string[];
-                    tentative: string[];
+                    maybe: string[];
                 }[],
                 away: false,
             };
@@ -320,12 +319,12 @@ export const shabbatService = {
                             `Account ${p.account_id}`
                     );
 
-                const tentative = plans
+                const maybe = plans
                     .filter(
                         (p) =>
                             p.location_id === locationId &&
                             p.account_id !== accountId &&
-                            p.status === 'tentative'
+                            p.status === 'maybe'
                     )
                     .map(
                         (p) =>
@@ -340,7 +339,7 @@ export const shabbatService = {
                     subtitle: location.address || '',
                     status,
                     confirmed,
-                    tentative,
+                    maybe,
                 });
             }
 
@@ -358,34 +357,43 @@ export const shabbatService = {
         }
     },
     /**
-     * שומר או מעדכן את החלטת המשתמש לשבת נתונה.
-     * אם קיימת כבר החלטה (plan) לשבת הזו – היא תעודכן.
-     * אם לא קיימת – תתווסף חדשה.
-     *
-     * ההחלטה כוללת את החשבון של המשתמש, התאריך, המיקום והסטטוס (going / maybe / away).
+     * שומר את החלטת השבת של המשתמש עבור תאריך מסוים.
+     * 
+     * אם הסטטוס 'going' או 'away' — מוחק תכנונים קודמים של 'going' או 'away' בלבד לאותו יום
+     * ואז מוסיף תכנון חדש.
+     * 
+     * אם הסטטוס 'maybe' — מוסיף תכנון חדש בלי למחוק אחרים.
+     * 
+     * @param accountId מזהה המשתמש
+     * @param date תאריך השבת
+     * @param locationId מזהה המיקום (אם נדרש)
+     * @param status סטטוס ההחלטה
      */
-
     savePlan: async (
         accountId: string,
         date: string,
         locationId: string | null,
         status: 'going' | 'maybe' | 'away'
-    ): Promise<{ success: boolean; message?: string }> => {
+    ): Promise<{ success: boolean; status: number; data?: any; message?: string }> => {
 
+        // 1️⃣ בדיקת תקינות סטטוס
         if (!['going', 'maybe', 'away'].includes(status)) {
-            return { success: false, message: 'Invalid status' };
+            return { success: false, status: 400, data: null, message: 'Invalid status' };
         }
 
+        // 2️⃣ בדיקת תקינות תאריך והאם הוא עתידי
         const planDate = moment(date, 'YYYY-MM-DD');
         if (!planDate.isValid() || planDate.isBefore(moment(), 'day')) {
-            return { success: false, message: 'Invalid or past date' };
+            return { success: false, status: 400, data: null, message: 'Invalid or past date' };
         }
 
+        // 3️⃣ בדיקת תקינות מיקום — נדרש ל־'going' ול־'maybe'
         if (status !== 'away') {
             if (!locationId) {
-                return { success: false, message: 'locationId is required for going or maybe' };
+                return { success: false, status: 400, data: null, message: 'locationId is required for going or maybe' };
             }
 
+            // 3.1 שליפת המיקום מהמסד ואימות שייך למשתמש
             const { data: locationData, error: locationError } = await supabase
                 .from('locations')
                 .select('id, account_id')
@@ -393,18 +401,27 @@ export const shabbatService = {
                 .single();
 
             if (locationError || !locationData || locationData.account_id !== accountId) {
-                return { success: false, message: 'Invalid locationId' };
+                return { success: false, status: 403, data: null, message: 'Invalid locationId' };
             }
         }
 
+        // 4️⃣ טיפול ב־'going' או 'away' — מחיקה ואז הוספה
         if (status === 'going' || status === 'away') {
-            await supabase
+
+            // 4.1 מחיקת כל תכנונים קיימים מסוג 'going' או 'away' לאותו תאריך
+            const { error: deleteError } = await supabase
                 .from('plans')
                 .delete()
                 .eq('account_id', accountId)
-                .eq('date', planDate.format('YYYY-MM-DD'));
+                .eq('date', planDate.format('YYYY-MM-DD'))
+                .in('status', ['going', 'away']);
 
-            await supabase
+            if (deleteError) {
+                return { success: false, status: 500, data: null, message: 'Failed to remove existing plan' };
+            }
+
+            // 4.2 הוספת תכנון חדש ל־'going' או 'away'
+            const { data: insertedData, error: insertError } = await supabase
                 .from('plans')
                 .insert({
                     account_id: accountId,
@@ -412,36 +429,38 @@ export const shabbatService = {
                     date: planDate.format('YYYY-MM-DD'),
                     status,
                     created_at: new Date().toISOString()
-                });
+                })
+                .select();
 
-        } else if (status === 'maybe') {
-            const { data: existingPlans, error: existingError } = await supabase
-                .from('plans')
-                .select('id')
-                .eq('account_id', accountId)
-                .eq('location_id', locationId)
-                .eq('date', planDate.format('YYYY-MM-DD'))
-                .eq('status', 'maybe');
-
-            if (existingError) {
-                return { success: false, message: 'Error checking existing plans' };
+            if (insertError) {
+                return { success: false, status: 500, data: null, message: 'Failed to save plan' };
             }
 
-            if (!existingPlans || existingPlans.length === 0) {
-                await supabase
-                    .from('plans')
-                    .insert({
-                        account_id: accountId,
-                        location_id: locationId,
-                        date: planDate.format('YYYY-MM-DD'),
-                        status: 'maybe',
-                        created_at: new Date().toISOString()
-                    });
-            }
+            return { success: true, status: 201, data: insertedData };
         }
 
-        return { success: true };
-    }
+        // 5️⃣ טיפול ב־'maybe' — הוספת תכנון חדש בלי למחוק אחרים
+        if (status === 'maybe') {
+            const { data: maybeInsertedData, error: insertMaybeError } = await supabase
+                .from('plans')
+                .insert({
+                    account_id: accountId,
+                    location_id: locationId,
+                    date: planDate.format('YYYY-MM-DD'),
+                    status: 'maybe',
+                    created_at: new Date().toISOString()
+                })
+                .select();
 
+            if (insertMaybeError) {
+                return { success: false, status: 500, data: null, message: 'Failed to save maybe plan' };
+            }
+
+            return { success: true, status: 201, data: maybeInsertedData };
+        }
+
+        // 6️⃣ ברירת מחדל — לא אמור להגיע לפה
+        return { success: true, status: 200, data: null };
+    }
 };
 
