@@ -4,25 +4,30 @@ import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { createContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
 import './App.css';
+
+// Components
 import AcquisitionChart from './components/AcquisitionChart';
+import Analytics from './components/Analytics';
 import EventDetails from './components/EventDetails';
 import EventShareRouter from './components/EventShare/EventShareRouter';
 import EventsList from './components/EventsList';
+import AppHome from './components/HomePage';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
-import { MealTrainForm } from './components/MealTrainForm';
-// :jigsaw: Context לשיתוף WebSocket
-import i18n from './i18n/i18n';
-
-// 🧩 Context לשיתוף WebSocket
-import { ToastContainer } from 'react-toastify';
-import AppHome from './components/HomePage';
 import MenuDisplay from './components/MenuDisplay';
-import Navbar from './components/Navbar';
+import NavBar from './components/NavBar';
 import SignupForm from './components/Signup/SignupForm';
 
+// Context
+import { AuthProvider } from './context/AuthContext';
+import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
 
+// i18n Configuration
+
+
+// import Navbar from './components/Navbar';
 
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
@@ -77,46 +82,36 @@ function App() {
   }, []);
   return (
     <SocketContext.Provider value={socketRef.current}>
-      <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
+      <AuthProvider>
         <Router>
-          {/* <header  className="App-header">
-          <h1 style={{ fontSize: '48px', margin: 0 }}>Eventix</h1>
-          <div style={{ fontSize: '14px', opacity: 0.8 }}>
-            סטטוס בריאות יועבר מהקומפוננטה הפנימית
+          <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
+            <NavBar></NavBar>
+            <Routes>
+              <Route path="/" element={<Login />} />
+              <Route path="/Analytics" element={<Analytics />} />
+              <Route path="/login_page" element={<LoginPage />} />
+              <Route path="/events" element={<EventsList />} />
+              <Route path="/share/:token" element={<EventShareRouter />} />
+              <Route path="/event/:id" element={<EventDetails />} />
+              <Route path="/menu/:eventId" element={<MenuDisplay />} />
+              <Route path="/register" element={<SignupForm />} />
+              <Route path='/graph' element={<AcquisitionChart />} />
+              <Route path="/AppHome" element={<AppHome />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
+              <Route path="/menu/:eventId/" element={<MenuDisplay />} />
+              <Route path="*" element={<div>404 Not Found</div>} />
+              <Route path="/events" element={
+                <ThemeProvider theme={theme}>
+                  <CssBaseline />
+                  <EventsList />
+                </ThemeProvider>
+              } />
+            </Routes>
           </div>
-          <h1>{t('title')}</h1>
-              <LanguageSwitcher />
-        </header> */}
-          {/* <MonthlyActiveUsersByApp></MonthlyActiveUsersByApp>
-          <AcquisitionChart></AcquisitionChart> */}
-          <Navbar></Navbar>
-
-          <Routes>
-            <Route path="/AppHome" element={<AppHome />} />
-            <Route path="/" element={<Login />} />
-            <Route path="/events" element={
-              <ThemeProvider theme={theme}>
-                <CssBaseline />
-                <EventsList />
-              </ThemeProvider>
-            } />
-            <Route path="/share/:token" element={<EventShareRouter />} />
-            <Route path="/event/:id" element={<EventDetails />} />
-            <Route path="/register" element={<SignupForm />} />
-            <Route path="/login_page" element={<LoginPage />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
-            <Route path="/menu/:eventId/" element={<MenuDisplay />} />
-            <Route path='/graph' element={<AcquisitionChart />} />
-            <Route path="*" element={<div>404 Not Found</div>} />
-          </Routes>
-
         </Router>
-
-
-
-        <ToastContainer />
-      </div>
+      </AuthProvider >
+      <ToastContainer />
     </SocketContext.Provider>
   );
 }

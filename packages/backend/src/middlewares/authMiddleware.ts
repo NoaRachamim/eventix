@@ -94,9 +94,9 @@ export const authMiddleware = async (
             console.log(`🔁 Access token refreshed - userId: ${decodedRefresh.userId}`);
             return next();
         }
-
         console.log("❌ No valid tokens provided - access denied");
         return res.status(401).json({ message: "Missing token" });
+
     } catch (err) {
         console.log("🚫 Token verification failed:", err);
         return res.status(403).json({ message: "Invalid or expired token" });

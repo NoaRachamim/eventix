@@ -8,7 +8,8 @@ import { useTranslation } from 'react-i18next';
 import { changePassword } from "../services/usersService";
 
 function ChangePasswordPrompt({ onClose }: { onClose: () => void }) {
-    const { t, i18n } = useTranslation();
+    const { i18n } = useTranslation();
+    const { t }: { t: (key: string) => string } = useTranslation();
     const [showCurrentPassword, setShowCurrentPassword] = useState(false);
     const [showNewPassword, setShowNewPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);

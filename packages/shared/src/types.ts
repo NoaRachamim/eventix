@@ -215,6 +215,10 @@ export interface MenuActionsResponse extends BaseResponse {
 }
 
 
+export interface EventResponse extends BaseResponse {
+  data: Event;
+}
+
 export interface EventsResponse extends BaseResponse {
     success: boolean;
     data: Event[];

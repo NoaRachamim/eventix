@@ -16,7 +16,7 @@ import { getUserDietaryRestrictions } from "../services/usersService";
 import { removeProfileImage } from "../services/usersService";
 import { FaUserCircle } from 'react-icons/fa';
 import NotificationPreferencesModal from "../components/NotificationPreferences";
-import { useAuth } from '../context/AuothContext';
+import { useAuth } from '../context/AuthContext';
 import { deleteAccount, fetchAuthenticatedUser, sendAccountDeletedEmail, unlinkGoogleAccount, updateUser } from "../services/usersService"; // הוסיפי ייבוא
 import DietaryRestrictionsList from "./DietaryRestrictionsList";
 import LinkGoogleAccount from "./LinkGoogleAccount";

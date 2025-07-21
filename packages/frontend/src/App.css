@@ -1,6 +1,7 @@
 /* Removed Tailwind directives because Tailwind CSS is not configured */
 
 .App {
+
   text-align: center;
   min-height: 24vh;
   background-color: #f5f5f5;
@@ -15,6 +16,10 @@
 .App-header h1 {
   margin: 0 0 10px 0;
   font-size: 2rem;
+}
+
+main {
+  padding-top: 140px; /* תתאימי לגובה האמיתי של ה־NavBar */
 }
 
 body {
