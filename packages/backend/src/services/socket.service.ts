@@ -26,3 +26,6 @@ export const broadcastMessage = (message: any) => {
     }
   });
 };
+if (require.main === module) {
+  console.log('WebSocket server running on port 8080');
+}
