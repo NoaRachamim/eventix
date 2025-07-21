@@ -391,5 +391,33 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
     return { status: 202, body: { success: true, message: 'Added to waiting list', data: waitRow } };
   }
 }
+export const getAverageActualAttendees = async (): Promise<number | null> => {
+  // 1. שליפת כל האירועים שהיו בפועל
+  const { data, error } = await supabase
+    .from("user_events")
+    .select("event_id");
+
+  if (error) {
+    console.error("Error fetching user_event:", error);
+    return null;
+  }
+  if (!data || data.length === 0) {
+    return 0;
+  }
+
+  // 2. ספירת משתתפים לכל event_id
+  const countsByEvent: Record<string, number> = {};
+  data.forEach((row) => {
+    const id = row.event_id;
+    countsByEvent[id] = (countsByEvent[id] || 0) + 1;
+  });
+
+  // 3. חישוב הממוצע
+  const totalEvents = Object.keys(countsByEvent).length;
+  const totalAttendees = Object.values(countsByEvent).reduce((a, b) => a + b, 0);
+  const average = totalAttendees / totalEvents;
+
+  return Math.round(average * 100) / 100; // לדוגמא, עם שתי ספרות אחרי הנקודה
+};
 
 

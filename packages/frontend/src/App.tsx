@@ -25,7 +25,6 @@ import AppHome from './components/HomePage';
 import Navbar from './components/Navbar';
 
 
-
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
 function App() {

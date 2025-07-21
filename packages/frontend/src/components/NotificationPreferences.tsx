@@ -4,7 +4,7 @@ import { toast } from "react-toastify";
 
 // טיפוסים
 interface BooleanNotificationPreferences {
-  notify_event_created: boolean;
+  notify_joined_event: boolean;
   notify_event_updated: boolean;
   notify_menu_changed: boolean;
   notify_delete_event: boolean;
@@ -24,7 +24,7 @@ export default function NotificationPreferencesModal({
   onClose: () => void;
 }) {
   const [preferences, setPreferences] = useState<NotificationPreferences>({
-    notify_event_created: false,
+    notify_joined_event: false,
     notify_event_updated: false,
     notify_menu_changed: false,
     notify_delete_event: false,
@@ -42,7 +42,7 @@ export default function NotificationPreferencesModal({
           : data.notify_reminder || [];
 
         setPreferences({
-          notify_event_created: data.notify_event_created,
+          notify_joined_event: data.notify_joined_event,
           notify_event_updated: data.notify_event_updated,
           notify_menu_changed: data.notify_menu_changed,
           notify_delete_event: data.notify_delete_event,
@@ -71,7 +71,7 @@ export default function NotificationPreferencesModal({
   };
 
   const booleanFields: { key: keyof BooleanNotificationPreferences; label: string }[] = [
-    { key: "notify_event_created", label: "קבלת מייל על יצירת אירוע חדש" },
+    { key: "notify_joined_event", label: "קבלת מייל על הצטרפות לארוע" },
     { key: "notify_event_updated", label: "קבלת מייל על שינוי פרטי אירוע" },
     { key: "notify_menu_changed", label: "עדכון על שינוי בתפריט" },
     { key: "notify_delete_event", label: "קבלת מייל על מחיקת אירוע" },

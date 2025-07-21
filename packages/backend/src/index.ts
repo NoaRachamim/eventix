@@ -16,7 +16,7 @@ import healthRoutes from './routes/health';
 import user_eventsRoutes from './routes/user_event.router';
 import menuActionsRoutes from './routes/menuActions.router';
 import shareLinkRoutes from './routes/share-link.routes';
-
+import analystRoter from './routes/analyst.router';
 import notificationroutes from './routes/notification.routes';
 import { setupReminderCronJob } from './cron-jobs/reminder.cron';
 setupReminderCronJob();
@@ -49,7 +49,7 @@ app.use('/api/users', usersRoutes);
 app.use('/api/user-activity', userActivityRoutes);
 
 app.use('/api/notification', notificationroutes);
-
+app.use('/api', analystRoter);
 
 app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
 

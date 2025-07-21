@@ -316,5 +316,10 @@
     "meal_train_second_title":"תיאום טיפול",
     "meal_train_description":"תמיכה במשפחות בזמנים מאתגרים עם תיאום הספקת ארוחות"
 
-}
+},
+  "AverageAttendeesCard": {
+    "title": "משתתפים ממוצעים",
+    "description": "מספר המשתתפים הממוצע לכל אירוע",
+    "no_data": "אין נתונים זמינים לאירוע זה"
   }
+}

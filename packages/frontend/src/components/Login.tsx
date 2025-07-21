@@ -8,6 +8,7 @@ import LoginPage from "./LoginPage";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { loginUser } from "../services/usersService";
 import { useTranslation } from "react-i18next";
+import AverageAttendeesCard from '../components/AverageAttendees';
 
 const UserIcon = FaEnvelope as React.FC;
 const UserIcon2 = FaLock as React.FC;
@@ -17,41 +18,6 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [emailError, setEmailError] = useState("");
-//   const navigate = useNavigate();
-//  const handleSubmit = async (e: React.FormEvent) => {
-//   e.preventDefault();
-//   try {
-//     debugger;
-//     const response = await fetch("http://localhost:3000/api/users/login", {
-//       method: "POST",
-//       headers: {
-//         "Content-Type": "application/json"
-//       },
-//       credentials: "include",
-//       body: JSON.stringify({ email, password })
-//     });
-//     const data = await response.json();
-//     if (response.ok && data.success) {
-//       toast.success("Login successful!");
-//       setTimeout(() => {
-//     //     const s=localStorage.getItem('eventShsredUrl')
-//     // if(s!=null){
-//     //   localStorage.removeItem('eventShsredUrl')
-//     //  navigate(s)
-//     // }
-//     // else{
-//     //   navigate('/events')
-//     // }
-//         navigate("/ChangePassword");
-//       }, 1000);
-//     } else {
-//       toast.error(data.error || "Login failed");
-//     }
-//   } catch (error) {
-//     console.error("Login error:", error);
-//     toast.error("Something went wrong");
-//   }
-// };
   const [showPassword, setShowPassword] = useState(false);
   const { t }: { t: (key: string) => string } = useTranslation();
 
@@ -109,7 +75,7 @@ function Login() {
             </div>
             {emailError && <p className={styles.errorText}>{t('Login.email_error')}</p>}
           </div>
-
+          <AverageAttendeesCard />
           <div>
             <label htmlFor="password" className={styles.label}>{t('Login.password')}</label>
             <div className={styles.inputWrapper} style={{ position: "relative" }}>

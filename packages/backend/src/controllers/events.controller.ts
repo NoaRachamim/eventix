@@ -9,6 +9,7 @@ import fs from 'fs'
 import multer from 'multer';
 import { UserEventService } from '../services/event_user.service';
 //import { getAllUsers } from '../services/users.service';
+import { getAverageActualAttendees } from "../services/events.service";
 
 
 const userEventService = new UserEventService();
@@ -319,4 +320,18 @@ export const eventsController = {
     }
   }
 };
+
+export const averageActualAttendeesController = async (req: Request, res: Response) => {
+  try {
+    const avg = await getAverageActualAttendees();
+    if (avg === null) {
+      return res.status(500).json({ error: "Failed to fetch actual attendees" });
+    }
+    res.json({ average_actual_attendees_per_event: avg });
+  } catch (err) {
+    console.error("Controller error:", err);
+    res.status(500).json({ error: "Internal server error" });
+  }
+};
+
 
