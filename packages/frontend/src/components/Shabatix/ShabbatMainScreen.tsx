@@ -7,25 +7,25 @@ import { useNavigate } from 'react-router-dom';
 const ShabbatMainScreen = () => {
   const [shabbatList, setShabbatList] = useState<ShabbatDataForFrontend[]>([]);
   const [loading, setLoading] = useState(true);
-  const navigate=useNavigate();
+  const navigate = useNavigate();
 
- useEffect(() => {
-  const fetchData = async () => {
-    try {
-      const data = await getShabbatList();
-      console.log(data);
-      // הגנה: אם לא מערך - נכניס מערך ריק
-      setShabbatList(Array.isArray(data) ? data : []);
-    } catch (error) {
-      console.error('שגיאת בקרת נתונים', error);
-      setShabbatList([]); // גם במקרה של שגיאה - לשים מערך ריק
-    } finally {
-      setLoading(false);
-    }
-  };
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const data = await getShabbatList();
+        console.log(data);
+        // הגנה: אם לא מערך - נכניס מערך ריק
+        setShabbatList(Array.isArray(data) ? data : []);
+      } catch (error) {
+        console.error('שגיאת בקרת נתונים', error);
+        setShabbatList([]); // גם במקרה של שגיאה - לשים מערך ריק
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  fetchData();
-}, []);
+    fetchData();
+  }, []);
 
   if (loading) return <p>טוען נתונים....</p>;
 
@@ -48,7 +48,7 @@ const ShabbatMainScreen = () => {
               {shabbat.locations.map((loc, idx) => (
                 <div
                   key={idx}
-                  onClick={() => navigate('/desicion',{ state: shabbat })} // כאן מבצעים ניווט
+                  onClick={() => navigate('/desicion', { state: shabbat })} // כאן מבצעים ניווט
                   className="flex items-center justify-between border-b last:border-b-0 py-2"
                 >
                   <div className="flex items-center gap-3 flex-1">
@@ -66,25 +66,25 @@ const ShabbatMainScreen = () => {
                   </div>
 
                   <div className="flex items-center gap-2">
-                     {/* ✅ מספר מגיעים בטוח */}
-  {loc.confirmedCount > 0 && (
-    <div
-      className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-800 font-semibold cursor-default"
-      title={loc.confirmedNames.join(', ')}
-    >
-      {loc.confirmedCount}
-    </div>
-  )}
+                    {/* ✅ מספר מגיעים בטוח */}
+                    {loc.confirmedCount > 0 && (
+                      <div
+                        className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-800 font-semibold cursor-default"
+                        title={loc.confirmedNames.join(', ')}
+                      >
+                        {loc.confirmedCount}
+                      </div>
+                    )}
 
-  {/* ❓ מספר אולי מגיעים */}
-  {loc.pendingCount > 0 && (
-    <div
-      className="text-xs px-2 py-1 rounded-full bg-yellow-100 text-yellow-800 font-semibold cursor-default"
-      title={loc.pendingNames.join(', ')}
-    >
-      {loc.pendingCount}
-    </div>
-  )}
+                    {/* ❓ מספר אולי מגיעים */}
+                    {loc.pendingCount > 0 && (
+                      <div
+                        className="text-xs px-2 py-1 rounded-full bg-yellow-100 text-yellow-800 font-semibold cursor-default"
+                        title={loc.pendingNames.join(', ')}
+                      >
+                        {loc.pendingCount}
+                      </div>
+                    )}
                     <div
                       className={`text-xs px-3 py-1 rounded-full font-semibold ${getPeopleCountStyle(
                         loc.myStatus
@@ -117,7 +117,7 @@ const ShabbatMainScreen = () => {
 };
 
 // פונקציות עזר
-const getIcon = (type : string) => {
+const getIcon = (type: string) => {
   switch (type) {
     case 'home':
       return '🏠';
@@ -132,7 +132,7 @@ const getIcon = (type : string) => {
   }
 };
 
-const getIconBg = (type :string) => {
+const getIconBg = (type: string) => {
   switch (type) {
     case 'home':
       return 'bg-blue-100';

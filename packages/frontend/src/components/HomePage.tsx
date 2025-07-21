@@ -15,14 +15,17 @@ function AppHome() {
 
     const goToPage= async(appName:string)=>{
         
-        if(appName=="shabbat"){
+        if(appName=="shabat"){
            const result = await userAccount(userId);
            const r=JSON.stringify(result.accountId)
-           if(r=="" || r==undefined)
+          //  if(r=="" || r==undefined)
+          //  {
              alert("כאן צריך לנתב לרישום")
-            else{
-              alert("כאן צריך לנתב לשבתות")
-            }
+            navigate("/shabbat");
+          
+            // else{
+            //   alert("כאן צריך לנתב לשבתות")
+            // }
         }
         if(appName=="events"){
             navigate("/events")
