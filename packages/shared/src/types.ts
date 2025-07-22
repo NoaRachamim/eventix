@@ -58,7 +58,7 @@ export interface Event {
     createdBy: string;
     createdAt: Date;
     updatedAt: Date;
-    isLimited: boolean;
+    isLimited: boolean
     thumbnail:string;
 }
 export type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
@@ -216,6 +216,10 @@ export interface MenuActionsResponse extends BaseResponse {
 }
 
 
+export interface EventResponse extends BaseResponse {
+  data: Event;
+}
+
 export interface EventsResponse extends BaseResponse {
     success: boolean;
     data: Event[];
@@ -286,11 +290,31 @@ export interface MealTrains {
   deliveryTime:string
   adminUserId:string
   shareToken:string
+  createdAt:Date,
+  photo:File
+}
+export interface MealTrainDates {
+  id:string
+  mealTrainId:string,
+  date:Date,
+  volunteerUserId:string,
+  volunteerName:string,
+  mealDescription:string,
+  notes:string,
+  reminderDays:1|2|3,
   createdAt:Date
 }
-
-
-
-
-
+export interface ShabbatDataForFrontend {
+    dateEnglish: string;
+    dateHebrew: string;
+    parasha: string;
+    locations: LocationDataForFrontend[];
+}
+export interface connectionLocations{
+  createdAt?:Date,
+  accountIdA:string,
+  locationIdA:string,
+  accountIdB:string,
+  locationIdB:string,
+}
 //# sourceMappingURL=types.d.ts.map

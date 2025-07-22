@@ -19,6 +19,7 @@ import moment from 'moment-timezone';
 // }
 import { ShabbatDataForFrontend } from '../../../shared/src/types';
 import { LocationDataForFrontend } from '../../../shared/src/types';
+import { getAccountIdByUserId } from '../services/users.service';
 
 export const shabbatService = {
     getAllUpcomingShabbats: async (
@@ -27,23 +28,13 @@ export const shabbatService = {
         offset: number = 0
     ): Promise<ShabbatDataForFrontend[]> => {
         try {
-            // שליפת account_id של המשתמש
-            const { data: userData, error: userError } = await supabase
-                .from('users')
-                .select('account_id')
-                .eq('id', userId)
-                .single();
+            //שליפת מזהה החשבון מהפונקציה בuser.service
+            const accountId = await getAccountIdByUserId(userId);
 
-            if (userError) {
-                console.error('Error fetching user account_id:', userError.message);
-                throw new Error('Failed to retrieve user account information.');
-            }
-            if (!userData || !userData.account_id) {
+            if (!accountId) {
                 console.warn(`User ${userId} not found or has no account_id.`);
-                return [];
+                return []; // אם אין accountId, אין טעם להמשיך
             }
-            const accountId = userData.account_id;
-
             // קבלת שבתות מהלוח
             const allCalendarShabbats = getUpcomingShabbatsFromCalendar(new Date(), offset + limit + 2);
             const selectedShabbats = allCalendarShabbats.slice(offset, offset + limit);

@@ -7,11 +7,11 @@ const tableName = 'user_events';
 
 const { toCamel, toSnake } = columnMappings.user_events;
 export class UserEventService {
-static getUserEventByUserId: any;
-public async  getAllUser_Events(): Promise<UserEvent[]> {
-  const { data, error } = await supabase
-    .from(tableName)
-    .select('*');
+  static getUserEventByUserId: any;
+  public async getAllUser_Events(): Promise<UserEvent[]> {
+    const { data, error } = await supabase
+      .from(tableName)
+      .select('*');
 
     if (error) {
       throw new Error(error.message);
@@ -53,5 +53,22 @@ public async  getAllUser_Events(): Promise<UserEvent[]> {
     if (!data) throw new Error('Failed to create event');
 
     return mapKeys<UserEvent>(data, toCamel);
+
+    if (!data) throw new Error('Failed to create event');
+
+    return mapKeys<UserEvent>(data, toCamel);
+  }
+  async removeUserFromEvents(userId: string, eventId: string): Promise<void> {
+    console.log(`Removing user ${userId} from event ${eventId}`);
+
+    const { error } = await supabase
+      .from('user_events')
+      .delete()
+      .eq('user_id', userId)
+      .eq('event_id', eventId);
+
+    if (error) {
+      throw new Error(error.message);
+    }
   }
 }

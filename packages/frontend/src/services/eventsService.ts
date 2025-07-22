@@ -39,6 +39,12 @@ interface JoinEventResponse {
   data: Event;
   error?: string;
 }
+interface UserEventsResponse {
+  success: boolean;
+  data: (Event & { role: string })[];
+  total: number; // סך כל הפריטים לאחר סינון
+}
+const PAGE_SIZE_DEFAULT = 150;
 
 export interface EventParticipant {
   userId: string;
@@ -212,8 +218,53 @@ const eventService = {
       return response.data;
     }
     throw new Error(response.error || 'Failed to fetch participants');
-  }
+  },
+
+  getUserEventsWithFilter: async (
+    page: number = 1,
+    limit: number = PAGE_SIZE_DEFAULT,
+    filters: Record<string, any> = {}
+  ): Promise<{
+    success: boolean;
+    data: (Event & { role: string })[];
+    totalPages: number;
+    currentPage: number;
+    totalItems: number;
+  }> => {
+    // בניית query string עם page, limit ושאר המסננים
+    const params = new URLSearchParams({
+      page: page.toString(),
+      pageSize: limit.toString(),
+      ...filters,
+    });
+
+    const response = await fetch(`/api/user/events?${params.toString()}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error('Failed to fetch user events');
+    }
+
+    const json: UserEventsResponse = await response.json();
+
+    const totalItems = json.total ?? 0;
+    const totalPages = Math.max(1, Math.ceil(totalItems / limit));
+
+    return {
+      success: json.success,
+      data: json.data,
+      totalPages,
+      currentPage: page,
+      totalItems,
+    };
+  },
 };
+
 
 // כאן מייצאים גם את הפונקציות עצמן
 export const {
@@ -222,7 +273,8 @@ export const {
   fetchEventDetails,
   fetchEventByToken,
   handleJoinEvent,
-  getParticipantsWithDiets
+  getParticipantsWithDiets,
+  getUserEventsWithFilter
 } = eventService;
 
 export default eventService;
