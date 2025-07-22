@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -25,6 +26,22 @@ import {
   Draggable,
   DropResult,
 } from '@hello-pangea/dnd';
+=======
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
+import { AssignedMenuItem, MenuAction, MenuActionType, MenuItem, User } from '../../../shared/src';
+import { useSendSocketMessage } from '../components/hooks/useSendSocketMessage';
+import { useSocketListener } from '../components/hooks/useSocketListener';
+import eventService from '../services/eventsService';
+import { fetchAssignedMenuItems, sendMenuAction } from '../services/menuActionService';
+import { fetchAuthenticatedUser } from '../services/usersService';
+import AddCategoryButton from './AddCategoryButton';
+import ExportMenuButton from './ExportMenuButton';
+import FrontEditDishForm from './FrontEditDish';
+import FronRemovebutton from './FrontRemoveDish';
+import ModalWithButton from './ModalWithButton';
+>>>>>>> main
 
 const MenuDisplay: React.FC = () => {
   const { t, i18n }: any = useTranslation();
@@ -37,9 +54,13 @@ const MenuDisplay: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [user, setUser] = useState<User | null>(null);
+<<<<<<< HEAD
   const isCreator = createdBy === user?.id;
   const isAdmin = user?.role === 'administrator';
 
+=======
+  const type: MenuActionType = "add_dish";
+>>>>>>> main
   const sendSocketMessage = useSendSocketMessage();
 
   // מאזין לעדכונים ב-WebSocket
@@ -86,7 +107,7 @@ const MenuDisplay: React.FC = () => {
 
   useEffect(() => {
     loadMenu();
-  }, [eventId]);
+  }, [eventId, t]);
 
   const loggedInUserId = user?.id || '';
 
