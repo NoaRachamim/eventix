@@ -1,12 +1,18 @@
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import Navbar from "./NavBar";
+import { toast } from "react-toastify";
+import { fetchAddUserActivity } from "../services/userActivityService";
+
 import { fetchAuthenticatedUser, userAccount } from "../services/usersService";
-import { useEffect, useState } from "react";
+
 function AppHome() {
+
       const { t }: { t: (key: string) => string } = useTranslation();
       const [userId,setUserId]=useState<string>("");
+
     const navigate=useNavigate();
+
     const goToPage= async(appName:string)=>{
         
         if(appName==="Shabbat"){
@@ -24,7 +30,9 @@ function AppHome() {
         if(appName==="MealTrain"){
             alert("לנתב לרכבת אירועים")
         }
+        await handleAddActivity(appName);
     }
+
     useEffect(()=>{
       async function loadUser() {
          const userData = await fetchAuthenticatedUser();
@@ -32,31 +40,47 @@ function AppHome() {
       }
       loadUser();
     })
+
+    const handleAddActivity = async (appName: string) => {
+      try {
+          const response = await fetchAddUserActivity(appName);            
+          console.log('Activity added:', response);
+      }
+      catch (error: any) {
+          console.error(error);
+          toast.error('Activity added failed: ' + (error.message || 'Unknown error'));
+      }
+  };
+
     return<>
- {/* <Navbar></Navbar> */}
  <div className="flex flex-col items-center space-y-6 p-4">
+
   <div className="bg-white rounded-xl shadow-md p-5 max-w-md w-full text-center transition transform hover:-translate-y-1 hover:shadow-lg"
-  onClick={()=>goToPage('shabat')}>
-    <div className="text-3xl mb-2">:candle:</div>
+  onClick={()=>goToPage('Shabbat')}>
+    <div className="text-3xl mb-2">🕯️</div>
     <div className="text-lg font-semibold">{t('AppHome.shabat_title')}</div>
     <div className="text-sm text-gray-500 mb-3">{t('AppHome.shabat_second_title')}</div>
     <p className="text-gray-600 text-sm">{t("AppHome.shabat_description")}</p>
   </div>
+
   <div className="bg-white rounded-xl shadow-md p-5 max-w-md w-full text-center transition transform hover:-translate-y-1 hover:shadow-lg "
-  onClick={()=>goToPage("events")}>
-    <div className="text-3xl mb-2">:green_salad:</div>
+  onClick={()=>goToPage("Events")}>
+    <div className="text-3xl mb-2">🥗</div>
     <div className="text-lg font-semibold" onClick={()=>navigate("ניתוב לקומפוננטה שלך")}>{t('AppHome.event_title')}</div>
     <div className="text-sm text-gray-500 mb-3">{t('AppHome.event_second_title')}</div>
     <p className="text-gray-600 text-sm">{t("AppHome.event_description")}</p>
   </div>
+
   <div className="bg-white rounded-xl shadow-md p-5 max-w-md w-full text-center transition transform hover:-translate-y-1 hover:shadow-lg "
-  onClick={()=>goToPage("mealTrain")}>
-    <div className="text-3xl mb-2">:stew:</div>
+  onClick={()=>goToPage("MealTrain")}>
+    <div className="text-3xl mb-2">🍲</div>
     <div className="text-lg font-semibold">{t('AppHome.meal_train_title')} </div>
     <div className="text-sm text-gray-500 mb-3">{t('AppHome.meal_train_second_title')} </div>
     <p className="text-gray-600 text-sm">{t('AppHome.meal_train_description')}</p>
   </div>
+
 </div>
+
     </>
 }
 export default AppHome
