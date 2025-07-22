@@ -1,6 +1,6 @@
 import React from 'react';
 import { NewAccountData } from './OnboadingFlow';
-import axios, {AxiosResponse} from 'axios';
+// import axios, {AxiosResponse} from 'axios';
 import { useEffect } from 'react';
 
 interface OnboardingCompleteProps {
@@ -13,14 +13,14 @@ interface ChecklistItem {
   text: string;
 }
 
-const handleFinish = async (data: NewAccountData): Promise<void> => {
-  try{
-    const response: AxiosResponse = await axios.post('', data);
-    console.log('success', response.data);
-  }catch(error:any){
-    console.error('Error finishing onboarding:', error.message);
-  }
-};
+// const handleFinish = async (data: NewAccountData): Promise<void> => {
+//   try{
+//     const response: AxiosResponse = await axios.post('', data);
+//     console.log('success', response.data);
+//   }catch(error:any){
+//     console.error('Error finishing onboarding:', error.message);
+//   }
+// };
 
 const OnboardingComplete: React.FC<OnboardingCompleteProps> = ({ onStartPlanning, data }) => {
   const handleStartPlanning = (): void => {

@@ -24,6 +24,7 @@ import EventStatisticsCard from './components/EventsStatistics';
 import GeneralStatisticsCard from './components/GeneralStatistics';
 import MealsStatisticsCard from './components/MealsStatistics';
 import ShabbatSyncAnalytics from './components/ShabbatSyncAnalytics';
+import OnboardingFlow from './components/CreateAccount/OnboadingFlow';
 // i18n Configuration
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
