@@ -132,8 +132,8 @@
     "when": "מתי",
     "delete": "מחק אירוע",
     "limited": "מוגבל",
-     "organizer":"organizer" ,
-   "participant":"participant"
+    "organizer": "organizer",
+    "participant": "participant"
   },
   "EventDetails": {
     "loading details": "טוען נתונים",
@@ -437,17 +437,18 @@
   "ShareLocationFirst": {
     "step_1_title": "שיתוף מיקום",
     "step_2_title": "שיתוף התכניות שלך",
-    "step_indicator": "שלב {{step}} מתוך 2",
+    "step_indicator": "שלב",
     "choose_location_title": "איזה מיקום ברצונך לשתף?",
     "choose_location_subtitle": "תן לאחרים לדעת מתי אתה במקום הזה",
     "continue_button": "המשך",
     "share_created_title": "קישור לשיתוף נוצר! 🎉",
     "share_created_subtitle": "שלח את זה למשפחה וחברים",
-    "sharing_label": "משתף: {{locationName}}",
+    "sharing_label": "משתף:",
     "whatsapp_button": "📱 וואטסאפ",
     "copy_button": "📋 העתק קישור",
     "back_home_button": "חזרה לדף הבית",
     "copy_success": "הקישור הועתק!",
-    "no_location_alert": "אנא בחר מיקום"
+    "no_location_alert": "אנא בחר מיקום",
+    "load_error": "טעינת המיקומים נכשלה. נסה שוב מאוחר יותר."
   }
 }
