@@ -1,7 +1,7 @@
 // meal_train.controller.ts
 import { Request, Response } from 'express';
 import { MealTrainService } from '../services/meal_train.service';
-import { MealTrain, MealTrainDate } from '@eventix/shared';
+import { MealTrains, MealTrainDates } from '@eventix/shared';
 import { sendMail } from '../services/email.Service';
 ; // פונקציה לבדוק אם המשתמש הוא מנהל
 
@@ -21,7 +21,7 @@ export const MealTrainController = {
   // יצירת רכבת ארוחות חדשה
   createMealTrain: async (req: Request, res: Response) => {
     try {
-      const mealTrain: MealTrain = req.body;
+      const mealTrain: MealTrains = req.body;
       const createdMealTrain = await mealTrainService.createMealTrain(mealTrain);
       res.status(201).json({ success: true, data: createdMealTrain });
     } catch (error: any) {
@@ -42,7 +42,7 @@ export const MealTrainController = {
   // יצירת תאריך רכבת ארוחות חדשה
   createMealTrainDate: async (req: Request, res: Response) => {
     try {
-      const mealTrainDate: MealTrainDate = req.body;
+      const mealTrainDate: MealTrainDates = req.body;
       const createdMealTrainDate = await mealTrainService.createMealTrainDate(mealTrainDate);
       res.status(201).json({ success: true, data: createdMealTrainDate });
     } catch (error: any) {

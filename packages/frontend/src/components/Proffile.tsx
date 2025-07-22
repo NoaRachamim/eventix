@@ -1,6 +1,7 @@
+//Proffile
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import axios from "axios";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Pencil, RefreshCw, Save, X } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { FaCamera, FaLock, FaTrash } from "react-icons/fa";

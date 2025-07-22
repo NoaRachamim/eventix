@@ -2,8 +2,10 @@
 import { Router } from 'express';
 import { MealTrainController } from '../controllers/meal_train.controller';
 import { authMiddleware } from '../middlewares/authMiddleware';
+import express from 'express';
 
 const router = Router();
+router.get('/',authMiddleware, MealTrainController.getMealTrains);
 
 // עבור טבלת meal_trains
 router.get('/meal-trains', MealTrainController.getAllMealTrains);
@@ -17,11 +19,5 @@ router.post('/meal-train-dates', MealTrainController.createMealTrainDate);
 router.get('/meal-train-dates/volunteers/:meal_train_id', MealTrainController.getVolunteerCountByMealTrainId); // קבלת כמות מתנדבים
 router.post('/meal-train-dates/send-update/:meal_train_id', MealTrainController.sendUpdateToVolunteers); // שליחת עדכון למתנדבים
 router.post('/meal-train-dates/volunteer/:meal_train_date_id', MealTrainController.volunteerForDate); // נתיב להתנדבות לתאריך
-
-import express from 'express';
-
-
-router.get('/',authMiddleware, MealTrainController.getMealTrains);
-
 
 export default router;

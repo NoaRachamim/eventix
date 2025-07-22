@@ -1,18 +1,18 @@
 // meal_train.service.ts
 import { supabase } from './database.service';
-import { MealTrain, MealTrainDate } from '@eventix/shared'
+import { MealTrains, MealTrainDates} from '@eventix/shared'
 const tableNameMealTrains = 'meal_trains';
 const tableNameMealTrainDates = 'meal_train_dates';
 const tableNameUsers = 'users'; // טבלת המשתמשים
 
 export class MealTrainService {
-  public async getAllMealTrains(): Promise<MealTrain[]> {
+  public async getAllMealTrains(): Promise<MealTrains[]> {
     const { data, error } = await supabase.from(tableNameMealTrains).select('*');
     if (error) throw new Error(error.message);
     return data;
   }
 
-  public async createMealTrain(mealTrain: Omit<MealTrain, 'id'>): Promise<MealTrain> {
+  public async createMealTrain(mealTrain: Omit<MealTrains, 'id'>): Promise<MealTrains> {
     const { data, error } = await supabase
       .from(tableNameMealTrains)
       .insert([mealTrain])
@@ -22,13 +22,13 @@ export class MealTrainService {
     return data;
   }
 
-  public async getAllMealTrainDates(): Promise<MealTrainDate[]> {
+  public async getAllMealTrainDates(): Promise<MealTrainDates[]> {
     const { data, error } = await supabase.from(tableNameMealTrainDates).select('*');
     if (error) throw new Error(error.message);
     return data;
   }
 
-  public async createMealTrainDate(mealTrainDate: Omit<MealTrainDate, 'id'>): Promise<MealTrainDate> {
+  public async createMealTrainDate(mealTrainDate: Omit<MealTrainDates, 'id'>): Promise<MealTrainDates> {
     const { data, error } = await supabase
       .from(tableNameMealTrainDates)
       .insert([mealTrainDate])
@@ -54,7 +54,7 @@ export class MealTrainService {
   }
 
   // פונקציה לעדכון MealTrain
-  public async updateMealTrain(id: string, updates: Partial<MealTrain>): Promise<MealTrain> {
+  public async updateMealTrain(id: string, updates: Partial<MealTrains>): Promise<MealTrains> {
     const { data, error } = await supabase
       .from(tableNameMealTrains)
       .update(updates)
@@ -87,7 +87,7 @@ export class MealTrainService {
   }
 
   // פונקציה להתנדבות לתאריך
-  public async volunteerForDate(mealTrainDateId: string, userId: string, userName: string): Promise<MealTrainDate> {
+  public async volunteerForDate(mealTrainDateId: string, userId: string, userName: string): Promise<MealTrainDates> {
     const { data, error } = await supabase
       .from(tableNameMealTrainDates)
       .update({
@@ -102,6 +102,7 @@ export class MealTrainService {
     if (error) throw new Error(error.message);
     return data;
   }
+  //פונקציה לבדיקה האם המשתמש הנוכחי הוא מנהל רכבת הארוחות
   public async isAdmin(mealTrainId: string, userId: string): Promise<boolean> {
     const { data, error } = await supabase
         .from(tableNameMealTrains)
@@ -113,5 +114,6 @@ export class MealTrainService {
     
     return data.admin_user_id === userId;
 }
+
 
 }

@@ -1,3 +1,4 @@
+//types.d.ts
 /// <reference types="node" />
 export interface User {
     id: string;
