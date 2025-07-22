@@ -98,11 +98,11 @@
     "when": "When",
     "delete": "Delete Event",
     "limited": "Is Limited",
-    "organizer":"organizer" ,
-   "participant":"participant"
+    "organizer": "organizer",
+    "participant": "participant"
   },
   "EventDetails": {
-  "loading details": "Loading details",
+    "loading details": "Loading details",
     "event details": "Event Details",
     "back to events": "Back to Events",
     "edit event": "Edit Event",
@@ -440,5 +440,18 @@
       "error": "Error occurred while undoing the action",
       "success": "Action undone successfully"
     }
+  },
+  "ShabbatSyncAnalytics": {
+    "title": "Plans This Week",
+    "description": "Number of synced plans for this week"
+  },
+  "MonthlyActiveUsersCard": {
+    "title": "Monthly Active Users",
+    "description": "Number of users active during the current month"
+  },
+  "common": {
+    "loading": "Loading",
+    "error": "Error",
+    "noData": "No data"
   }
 }

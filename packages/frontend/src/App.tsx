@@ -31,7 +31,7 @@ import GeneralStatisticsCard from './components/GeneralStatistics';
 import EventStatisticsCard from './components/EventsStatistics';
 import ShabbatStatisticsCard from './components/ShabbatStatistics';
 import MealsStatisticsCard from './components/MealsStatistics';
-
+import ShabbatSyncAnalytics from './components/ShabbatSyncAnalytics';
 // i18n Configuration
 
 
@@ -107,6 +107,7 @@ function App() {
               <Route path="/menu/:eventId" element={<MenuDisplay />} />
               <Route path="/graph" element={<AcquisitionChart />} />
               <Route path="/events" element={<EventsList />} />
+              <Route path="/Analytics" element={<Analytics />} />
               <Route path='/bar' element={<MonthlyActiveUsersByApp />} />
               <Route path="*" element={<div>404 Not Found</div>} />
               <Route path="/general-statistics" element={<GeneralStatisticsCard />} />
@@ -115,11 +116,11 @@ function App() {
               <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
             </Routes>
           </Router>
-        <ToastContainer position="top-center" autoClose={3000} aria-label="Toast notifications container"/>
-      </ThemeProvider>
-    </div>
-  </SocketContext.Provider>
-);
+          <ToastContainer position="top-center" autoClose={3000} aria-label="Toast notifications container" />
+        </ThemeProvider>
+      </div>
+    </SocketContext.Provider>
+  );
   // return (
   //   <SocketContext.Provider value={socketRef.current}>
   //     <AuthProvider>
