@@ -14,6 +14,7 @@ import menuActionsRoutes from './routes/menuActions.router';
 import user_eventsRoutes from './routes/user_event.router';
 import shareLinkRoutes from './routes/share-link.routes';
 import usersRoutes from './routes/users.router';
+import onboardingRoutes from './routes/onboarding.routes';
 
 
 const app = express();
@@ -31,6 +32,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 // Routes
+app.use('/api/onboarding', onboardingRoutes);
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
 app.use('/api/user_events', user_eventsRoutes);

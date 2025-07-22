@@ -218,4 +218,37 @@ export interface MenuActionsResponse extends BaseResponse {
 export interface MenuActionResponse extends BaseResponse {
   data: MenuAction;
 }
+export type LocationType = 'home' | 'parents' | 'inlaws' | 'friends' | 'other';
+export interface Location {
+  id: string;
+  accountId: string;
+  name: string;
+  address: string;
+  location_type: LocationType;
+}
+export interface OnboardingInput {
+  name: string;
+  email: string;
+  accountName: string;
+  accountType: 'family' | 'individual';
+  mainLocation: {
+    name: string;
+    address: string;
+  };
+  additionalLocations?: {
+    name: string;
+    address: string;
+    location_type?: LocationType; // :white_check_mark: הוספת location_type
+  }[];
+}
+
+
+
+
+
+
+
+
+
+
 //# sourceMappingURL=types.d.ts.map

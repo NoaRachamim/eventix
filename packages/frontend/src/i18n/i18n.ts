@@ -24,7 +24,5 @@ i18n
                 translation: heTranslation,
             },
         },
-
     });
-
 export default i18n;    

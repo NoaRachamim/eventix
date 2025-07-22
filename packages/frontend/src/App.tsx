@@ -11,6 +11,7 @@ import MenuDisplay from './components/MenuDisplay';
 import i18n from './i18n/i18n';
 import SignupForm from './components/Signup/SignupForm';
 import EventShareRouter from './components/EventShare/EventShareRouter';
+import OnboardingFlow from './components/CreateAccount/OnboadingFlow';
 
 
 function App() {
@@ -29,10 +30,11 @@ function App() {
           </div>
           <h1>{t('title')}</h1>
           <LanguageSwitcher />
+         
         </header>
-        {/* להעביר לטופס הרשמה או התחברות של אביטל */}
-        {/* הוספתי כפתור להרשמה דרך גוגל */}
+
         <Routes>
+          <Route path="/aaa" element={<OnboardingFlow />} />
           <Route path="/" element={<Login />} />
           <Route path="/events" element={<EventsList />} />
           <Route path="/share/:token" element={<EventShareRouter />} />
