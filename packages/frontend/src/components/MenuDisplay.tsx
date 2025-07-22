@@ -13,9 +13,10 @@ import { useSendSocketMessage } from '../components/hooks/useSendSocketMessage';
 import { useSocketListener } from '../components/hooks/useSocketListener';
 import { UseHandleMenuActionFunction } from '../services/apiServices';
 import { textAlign } from '@mui/system';
+import ExportMenuButton from './ExportMenuButton';
 
 const MenuDisplay: React.FC = () => {
-  const { t }: any = useTranslation();
+  const { t, i18n }: any = useTranslation();
   const { eventId } = useParams();
   const [createdBy, setCreatedBy] = useState<string | null>(null);
   const [assignedMenuItems, setAssignedMenuItems] = useState<AssignedMenuItem[] | null>(null);
@@ -286,6 +287,9 @@ const MenuDisplay: React.FC = () => {
   const dishes = assignedMenuItems?.filter(e => !e.item.isCategory);
  return (
   <main className="max-w-6xl mx-auto px-4 py-10 text-gray-900">
+    <div className={`absolute ${i18n.language === 'he' ? 'right-0 mr-6' : 'left-0 ml-6'}`}>
+      <ExportMenuButton eventId={eventId ?? ''} eventName={eventName ?? ''} />
+    </div>
     <h1 className="text-4xl font-extrabold mb-10 text-center text-gray-800">
       {t('MenuDisplay.title')}
       {eventName && (

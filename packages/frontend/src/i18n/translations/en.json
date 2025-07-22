@@ -453,5 +453,15 @@
   "loading": "Loading",
   "error": "Error",
   "noData": "No data"
+},
+"ExportMenuButton": {
+  "export_options": "Export Options",
+  "choose_how": "Choose how to export your menu",
+  "copy_json": "📋 Copy as JSON",
+  "copy_json_desc": "Structured data to clipboard",
+  "download_json": "📄 Download as JSON",
+  "download_json_desc": "Full data for developers",
+  "export_sheets": "📊 Export to Google Sheets",
+  "export_sheets_desc": "Create spreadsheet in Drive"
 }
 }
