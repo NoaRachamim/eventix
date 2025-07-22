@@ -4,11 +4,8 @@
     "module": "commonjs",
     "lib": ["ES2020"],
     "outDir": "./dist",
-    "rootDir": "../../",                            // נותר כללי
-    "baseUrl": "../../",                            // לצורך alias
-    "paths": {
-      "@eventix/shared/*": ["packages/shared/src/*"]
-    },
+    "rootDir": "./src",
+
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
@@ -16,12 +13,13 @@
     "resolveJsonModule": true,
     "declaration": true,
     "declarationMap": true,
-    "sourceMap": true
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@eventix/shared/*": ["../shared/src/*"]
+    }
   },
-  "include": [
-    "../../packages/backend/src/**/*",             // ✅ מסלול מלא יחסית למיקום tsconfig
-    "../../packages/shared/src/**/*"
-  ],
+  "include": ["src/**/*", "src/index.ts"],
   "exclude": ["node_modules", "dist"],
   "ts-node": {
     "esm": false

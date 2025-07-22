@@ -497,10 +497,32 @@
     "view": "צפה",
     "volunteer": "התנדב",
     "view_summary": "צפה בסיכום",
-    "thanks": "תודות"
+    "thanks": "תודות",
+  "ShabbatSyncAnalytics": {
+    "title": "תכנונים לשבוע זה",
+    "description": "מספר התכנונים שסונכרנו לשבוע הנוכחי"
+  },
+  "MonthlyActiveUsersCard": {
+    "title": "משתמשים פעילים החודש",
+    "description": "מספר המשתמשים שהיו פעילים במהלך החודש הנוכחי"
+  },
+  "common": {
+    "loading": "טוען",
+    "error": "שגיאה",
+    "noData": "אין נתונים"
+  },
+  "ExportMenuButton": {
+    "export_options": "אפשרויות ייצוא",
+    "choose_how": "בחר כיצד לייצא את התפריט",
+    "copy_json": "📋 העתק כ-JSON",
+    "copy_json_desc": "העתקת נתונים למחשב",
+    "download_json": "📄 הורד כ-JSON",
+    "download_json_desc": "קובץ מלא למפתחים",
+    "export_sheets": "📊 ייצוא ל-Google Sheets",
+    "export_sheets_desc": "צור גיליון בדרייב"
   }
 }}
-
+}
 
 
 

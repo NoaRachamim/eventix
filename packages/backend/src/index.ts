@@ -26,6 +26,8 @@ import shareLinkRoutes from './routes/share-link.routes';
 import './services/socket.service';
 
 // הגדרת משתנים
+import statisticsRoutes from './routes/plans.routes';
+
 dotenv.config();
 setupReminderCronJob();
 
@@ -50,7 +52,10 @@ app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
 app.use('/api/users', usersRoutes);
 app.use('/api/user-activity', userActivityRoutes);
 app.use('/api/notification', notificationRoutes);
-app.use('/api/menu-actions', authMiddleware, menuActionsRoutes);
+
+
+app.use('/api/menu-actions',authMiddleware, menuActionsRoutes);
+app.use('/api/statistics',authMiddleware, statisticsRoutes);
 app.use('/api/meal_train', mealTrainRouter);
 app.use('/api/user_events', userEventsRoutes);
 app.use('/api/email', emailRoutes);
