@@ -28,6 +28,8 @@ import EventStatisticsCard from './components/EventsStatistics';
 import GeneralStatisticsCard from './components/GeneralStatistics';
 import MealsStatisticsCard from './components/MealsStatistics';
 import ShabbatSyncAnalytics from './components/ShabbatSyncAnalytics';
+import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
+import ShabbatStatisticsCard from './components/ShabbatStatistics';
 // i18n Configuration
 
 
@@ -101,13 +103,15 @@ function App() {
 
               <Route path="*" element={<div>404 Not Found</div>} />
               <Route path="/Analytics" element={<Analytics />} />
+              <Route path='/bar' element={<MonthlyActiveUsersByApp />} />
+              <Route path="*" element={<div>404 Not Found</div>} />
               <Route path="/general-statistics" element={<GeneralStatisticsCard />} />
               <Route path="/events-statistics" element={<EventStatisticsCard />} />
-              <Route path="/shabbat-statistics" element={<ShabbatSyncAnalytics />} />
+              <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />
               <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
             </Routes>
           </Router>
-          <ToastContainer aria-label="Toast notifications container" />
+          <ToastContainer position="top-center" autoClose={3000} aria-label="Toast notifications container" />
         </ThemeProvider>
       </div>
     </SocketContext.Provider>

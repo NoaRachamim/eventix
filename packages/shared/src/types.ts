@@ -1,6 +1,8 @@
 
 // Core TypeScript Types for Meals Together
 // User and Authentication Types
+
+
 export interface User {
     id: string;
     name: string;
