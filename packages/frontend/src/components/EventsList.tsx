@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import 'react-tooltip/dist/react-tooltip.css';
 import eventsService from '../services/eventsService';
 import { fetchAuthenticatedUser } from '../services/usersService';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Swal from 'sweetalert2';
 import EventCreateModeDialog from './templatesDialog'; // ton dialog de choix
@@ -518,7 +518,6 @@ const getPaginationBtnClass = () => {
           </div>
         )}
       </main>
-      <ToastContainer  aria-label="Toast notifications container"/>
     </div>
   );
 }
