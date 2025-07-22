@@ -159,3 +159,8 @@ export const sendAccountDeletedEmail = async (
 export const userAccount = async (id: string): Promise<{ accountId: string }> => {
   return await getRequest<{ accountId: string }>(`/users/accountNum/${id}`);
 };
+export const getCurrentUserAccountId = async (): Promise<{ data: { accountId: string } }> => {
+  const accountId = await getRequest<{ accountId: string }>('users/account-id');
+  return { data: accountId };
+};
+  
