@@ -3,6 +3,8 @@ import { eventsController } from '../controllers/events.controller';
 import { authMiddleware } from '../middlewares/authMiddleware';
 import { createClient } from '@supabase/supabase-js';
 
+
+// const router = Router();
 import multer from 'multer'
 const router: Router = Router();
 const upload=multer({dest:'uploads/'})
@@ -16,6 +18,7 @@ router.get('/', eventsController.getAllEvents);
 
 router.get('/preview/:id', eventsController.previewEventHtml);
 
+// router.get('/:id', eventsController.getEventById);
 //מי שעשתה את הניתוב הזה- עשית נוסף בלי אימות משתמש בשביל בדיקה בפוסטמן?
 // router.get('/:id', eventsController.getEventById);
 router.get('/:id',authMiddleware, eventsController.getEventById);
@@ -35,6 +38,7 @@ router.post(
 router.put('/:id', authMiddleware, eventsController.updateEvent);
 // מחיקת אירוע (רק למשתמש מחובר)
 router.delete('/:id', authMiddleware, eventsController.deleteEvent);
+router.post('/', eventsController.createEvent);
 // router.get('/user-events', authMiddleware, eventsController.getUserEventsWithFilter)
 
 //מקבל את כמות המשתתפים לאירוע והדרישות שלהם

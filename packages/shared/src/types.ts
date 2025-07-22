@@ -1,6 +1,8 @@
 //types.ts
 // Core TypeScript Types for Meals Together
 // User and Authentication Types
+
+
 export interface User {
     id: string;
     name: string;
@@ -321,4 +323,12 @@ export interface connectionLocations{
   accountIdB:string,
   locationIdB:string,
 }
+export interface Location {
+  id: string;
+  name: string;
+  address: string;
+  location_type: 'home' | 'parents' | 'inlaws' | 'other';  // שים לב: location_type
+}
+
+
 //# sourceMappingURL=types.d.ts.map
