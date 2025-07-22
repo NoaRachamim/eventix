@@ -31,7 +31,7 @@ setupReminderCronJob();
 
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
 
 // ✅ Middleware (הגדרות לפי סדר חשוב!)
