@@ -1,24 +1,8 @@
 import { getUpcomingShabbatsFromCalendar } from './calendar.service';
 import { supabase } from './database.service';
 import moment from 'moment-timezone';
-
-// // ממשקים עבור מבנה הנתונים הסופי לפרונטאנד
-// interface ShabbatDataForFrontend {
-//     dateEnglish: string;
-//     dateHebrew: string;
-//     parasha: string;
-//     locations: LocationDataForFrontend[];
-// }
-
-// interface LocationDataForFrontend {
-//     type: string;
-//     name: string;
-//     subtitle: string;
-//     people: string;
-//     myStatus: string;
-// }
-import { ShabbatDataForFrontend } from '../../../shared/src/types';
-import { LocationDataForFrontend } from '../../../shared/src/types';
+import { ShabbatDataForFrontend } from '@eventix/shared';
+import { LocationDataForFrontend } from '@eventix/shared';
 import { getAccountIdByUserId } from '../services/users.service';
 
 export const shabbatService = {
@@ -145,7 +129,7 @@ export const shabbatService = {
 
                     // מציאת הסטטוס שלי (של המשתמש המחובר) באותו מיקום ושבת
                     let myStatusValue = '?';
-                    const userPlanForThisShabbatAndLocation = plansForThisLocationAndShabbat.find(
+                    const userPlanForThisShabbatAndLocation = allRelevantPlans.find(
                         p => p.account_id === accountId
                     );
                     if (userPlanForThisShabbatAndLocation?.status) {
