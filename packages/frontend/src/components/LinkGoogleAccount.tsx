@@ -48,7 +48,7 @@ const LinkGoogleAccount = ({ onLinked }: LinkGoogleAccountProps) => {
       }
     }, 100);
     return () => clearInterval(interval);
-  }, []);
+  }, [handleCredentialResponse]);
 
   return (
     <div>

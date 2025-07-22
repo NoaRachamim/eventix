@@ -10,7 +10,7 @@
     "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
     "dev:backend": "npm run dev --workspace=packages/backend",
     "dev:frontend": "npm run start --workspace=packages/frontend",
-    "build": "npm run build --workspace=packages/backend && npm run build --workspace=packages/frontend",
+    "build": "npm run build --workspace=packages/shared && npm run build --workspace=packages/backend && npm run build --workspace=packages/frontend",
     "install:all": "npm install && npm install --workspace=packages/backend && npm install --workspace=packages/frontend && npm install --workspace=packages/shared"
   },
   "devDependencies": {
@@ -34,6 +34,7 @@
     "body-parser": "^2.2.0",
     "concurrently": "^8.2.2",
     "google-auth-library": "^10.1.0",
+    "http-errors": "^2.0.0",
     "js-cookie": "^3.0.5",
     "postcss": "^8.5.6"
   }

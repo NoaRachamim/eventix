@@ -374,6 +374,23 @@
     "birthday": "Birthday",
     "cancel": "Cancel"
   },
+  "ShareLocationFirst": {
+    "step_1_title": "Share Location Plans",
+    "step_2_title": "Share Your Plans",
+    "step_indicator": "Step",
+    "choose_location_title": "Which location do you want to share?",
+    "choose_location_subtitle": "Let others know when you'll be at this place",
+    "continue_button": "Continue",
+    "share_created_title": "Share link created! 🎉",
+    "share_created_subtitle": "Send this to family and friends",
+    "sharing_label": "Sharing:",
+    "whatsapp_button": "📱 WhatsApp",
+    "copy_button": "📋 Copy Link",
+    "back_home_button": "Back to Home",
+    "copy_success": "Link copied!",
+    "no_location_alert": "Please select a location",
+    "load_error": "Failed to load locations. Please try again later."
+  },
   "AppHome": {
     "shabat_title": "Shabbat Synchronization",
     "shabat_second_title": "Weekly Coordination",
@@ -406,6 +423,16 @@
     "error": "Error",
     "noData": "No data"
   },
+  "ExportMenuButton": {
+    "export_options": "Export Options",
+    "choose_how": "Choose how to export your menu",
+    "copy_json": "📋 Copy as JSON",
+    "copy_json_desc": "Structured data to clipboard",
+    "download_json": "📄 Download as JSON",
+    "download_json_desc": "Full data for developers",
+    "export_sheets": "📊 Export to Google Sheets",
+    "export_sheets_desc": "Create spreadsheet in Drive"
+  },
   "MealEventView": {
     "titleMealInvitation": "Go to the meal invitation screen",
     "join_meal": "Join this meal",
@@ -426,22 +453,5 @@
     "dietary_restrictions": "Dietary Restrictions",
     "starters": "Starters",
     "main_course": "Main Course"
-  },
-  "ShareLocationFirst": {
-    "step_1_title": "Share Location Plans",
-    "step_2_title": "Share Your Plans",
-    "step_indicator": "Step",
-    "choose_location_title": "Which location do you want to share?",
-    "choose_location_subtitle": "Let others know when you'll be at this place",
-    "continue_button": "Continue",
-    "share_created_title": "Share link created! 🎉",
-    "share_created_subtitle": "Send this to family and friends",
-    "sharing_label": "Sharing:",
-    "whatsapp_button": "📱 WhatsApp",
-    "copy_button": "📋 Copy Link",
-    "back_home_button": "Back to Home",
-    "copy_success": "Link copied!",
-    "no_location_alert": "Please select a location",
-    "load_error": "Failed to load locations. Please try again later."
   }
 }
