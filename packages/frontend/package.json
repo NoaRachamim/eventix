@@ -6,6 +6,7 @@
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@floating-ui/dom": "^1.7.2",
+    "@heroicons/react": "^2.0.18",
     "@hookform/resolvers": "^5.1.1",
     "@mui/base": "^5.0.0-beta.70",
     "@mui/icons-material": "^7.2.0",
@@ -82,7 +83,6 @@
     ]
   },
   "devDependencies": {
-    "@heroicons/react": "^2.2.0",
     "@types/axios": "^0.9.36",
     "@types/js-cookie": "^3.0.6",
     "@types/jwt-decode": "^2.2.1",
