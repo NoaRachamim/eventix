@@ -5,6 +5,11 @@ import { authMiddleware } from '../middlewares/authMiddleware';
 const router = Router();
 
 router.get('/', authMiddleware, shabbatController.getAllShabbat);
+
+router.get('/location-shares',authMiddleware,shabbatController.getMyLocationShares);
+
+router.delete('/location-shares/:accountBId', shabbatController.deleteMyLocationShare);
+
 //לצורך בדיקות- להחליף בין השורות
 // router.get('/', shabbatController.getAllShabbat);
 

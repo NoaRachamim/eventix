@@ -8,6 +8,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 import { authMiddleware } from '../middlewares/authMiddleware';
 
+
 const router: Router = Router();
 
 
@@ -17,6 +18,7 @@ const supabase = createClient(
 );
 
 
+
 router.get('/', eventsController.getAllEvents);
 
 router.get('/preview/:id', eventsController.previewEventHtml);
@@ -24,7 +26,12 @@ router.get('/preview/:id', eventsController.previewEventHtml);
 // router.get('/:id', eventsController.getEventById);
 router.get('/:id',authMiddleware, eventsController.getEventById);
 
+router.get('/stats/monthly-event-creation', eventsController.getMonthlyEventStats);
+
+
 router.get('/:eventId/attendees', eventsController.getEventAttendees);
+
+
 
 // router.get("/dashboard", authMiddleware, (req, res) => {
 //   res.json({ message: `Hello ${req.params?.email}` });

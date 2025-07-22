@@ -188,4 +188,39 @@ export const shabbatService = {
             throw new Error('Failed to fetch upcoming shabbats due to a service error. Please try again later.');
         }
     },
+    
+
 };
+
+export const getSharedLocationsByUser = async (userId: string) => {
+  const { data, error } = await supabase
+    .from('location_connections')
+    .select(`
+      id,
+      created_at,
+      location_b:location_b_id (
+        id,
+        name,
+        address
+      ),
+      account_b:account_b_id (
+        id,
+        full_name,
+        email
+      )
+    `)
+    .eq('account_a_id', userId);
+
+  if (error) throw new Error(error.message);
+  return data;
+}
+
+export const deleteLocationShare = async (accountAId: string, accountBId: string) => {
+  const { error } = await supabase
+    .from('location_connections')
+    .delete()
+    .eq('account_a_id', accountAId)
+    .eq('account_b_id', accountBId);
+
+  if (error) throw new Error(error.message);
+}

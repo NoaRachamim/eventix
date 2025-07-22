@@ -8,7 +8,9 @@ import path from 'path'
 import fs from 'fs'
 import multer from 'multer';
 import { UserEventService } from '../services/event_user.service';
+import { getMonthlyEventCreationStats } from '../services/events.service';
 //import { getAllUsers } from '../services/users.service';
+
 
 
 const userEventService = new UserEventService();
@@ -326,6 +328,18 @@ export const eventsController = {
       console.error('Join error:', err);
       return res.status(500).json({ success: false, error: 'Internal server error' });
     }
-  }
+  },
+  getMonthlyEventStats: async (req: Request, res: Response) => {
+    try {
+      // אפשר לקבל פרמטר שנה מה-query, ברירת מחדל לשנה הנוכחית
+      const year = parseInt(req.query.year as string) || new Date().getFullYear();
+      const stats = await getMonthlyEventCreationStats(year);
+      res.json({ success: true, year, data: stats });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
+ 
+  
 };
 
