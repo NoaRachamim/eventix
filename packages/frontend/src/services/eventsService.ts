@@ -34,11 +34,11 @@ export interface SharedEventResponse {
   };
 }
 
-interface JoinEventResponse {
-  success: boolean;
-  data: Event;
-  error?: string;
-}
+// interface JoinEventResponse {
+//   success: boolean;
+//   data: Event;
+//   error?: string;
+// }
 interface UserEventsResponse {
   success: boolean;
   data: (Event & { role: string })[];

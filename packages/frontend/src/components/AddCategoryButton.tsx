@@ -40,10 +40,10 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
         return maxPosition;
     }
     const checkAndSendInputValue = () => {
-        if (inputValue == null || inputValue == "")
+        if (inputValue === null || inputValue === "")
             setIncorrectInput(t('addCategory.inCorrectInput.nothing'));
         else {
-            if (inputValue.length == 1)
+            if (inputValue.length === 1)
                 setIncorrectInput(t('addCategory.inCorrectInput.short'));
             else {
                 if (!/^[\u0590-\u05FFa-zA-Z]/.test(inputValue))
@@ -78,7 +78,7 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
                 actionData: menuActionData,
                 timestamp: new Date()
             }
-            const menuActionResponse: boolean = await addMenuAction(menuAction);
+            await addMenuAction(menuAction);
             toast.success(t('addCategory.alert.success'));
             const menuItem: AssignedMenuItem = {
                 assignedUser: undefined,

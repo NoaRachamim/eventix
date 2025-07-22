@@ -186,7 +186,7 @@ const MenuDisplay: React.FC = () => {
       return;
     }
     loadMenu();
-  }, [eventId, t]);
+  }, [eventId, t, loadMenu]);
 
   const createMenuActionObject = (
     actionType: 'assign_dish' | 'unassign_dish',

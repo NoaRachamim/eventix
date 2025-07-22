@@ -90,7 +90,7 @@ const LoginPage: React.FC = () => {
             }
         }, 100);
         return () => clearInterval(interval);
-    }, []);
+    }, [handleCredentialResponse]);
     return (
         <div style={{
             display: 'flex',            // Use flexbox to center content

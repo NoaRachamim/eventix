@@ -22,12 +22,12 @@ interface AssignedMenuResponse {
   assignedMenuItems: AssignedMenuItem[];
   error?: string;
 }
-interface AssignedMenuActionResponse {
-  success: boolean;
-  eventName?: string;
-  assignedMenuItems: MenuActionData[];
-  error?: string;
-}
+// interface AssignedMenuActionResponse {
+//   success: boolean;
+//   eventName?: string;
+//   assignedMenuItems: MenuActionData[];
+//   error?: string;
+// }
 
 export const fetchAssignedMenuItems = async (eventId?: string): Promise<AssignedMenuResponse> => {
   const response = await getRequest<AssignedMenuResponse>(`/menu-actions/event-menu/${eventId}`);

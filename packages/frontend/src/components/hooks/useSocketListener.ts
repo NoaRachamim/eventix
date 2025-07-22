@@ -1,6 +1,6 @@
 import { useEffect, useContext } from 'react';
 import { SocketContext } from '../../App';
-import { AssignedMenuItem, User } from '@eventix/shared/src';
+import { AssignedMenuItem } from '@eventix/shared/src';
 
 export type WebSocketAction = 'assign' | 'unassign' | 'add' | 'update' | 'delete';
 export type WebSocketType = 'dish' | 'category';

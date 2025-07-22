@@ -37,7 +37,7 @@ export default function AcquisitionChart() {
       }
     }
     fetchData();
-  }, []);
+  }, [formatChartData]);
   function formatChartData(raw: RawEntry[]): { categories: string[]; series: SeriesEntry[] } {
     const dataMap: { [appName: string]: { [month: string]: number } } = {};
     const monthSet = new Set<string>();

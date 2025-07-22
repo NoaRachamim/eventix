@@ -27,7 +27,6 @@ import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
 import EventStatisticsCard from './components/EventsStatistics';
 import GeneralStatisticsCard from './components/GeneralStatistics';
 import MealsStatisticsCard from './components/MealsStatistics';
-import ShabbatSyncAnalytics from './components/ShabbatSyncAnalytics';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
 import ShabbatStatisticsCard from './components/ShabbatStatistics';
 // i18n Configuration
