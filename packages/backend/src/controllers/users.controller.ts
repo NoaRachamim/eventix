@@ -1,5 +1,5 @@
 const { validationResult } = require('express-validator');
-import { UserResponse, UserRole, UsersResponse } from '@eventix/shared/src/types';
+import { UserResponse, UserRole, UsersResponse } from '@eventix/shared';
 import { JwtPayload } from '@supabase/supabase-js';
 import bcrypt from 'bcryptjs';
 import { log } from 'console';

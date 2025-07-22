@@ -20,6 +20,8 @@ import AppHome from './components/HomePage';
 import MenuDisplay from './components/MenuDisplay';
 import NavBar from './components/NavBar';
 import SignupForm from './components/Signup/SignupForm';
+import ShareRemindersScreen from './components/ShareRemindersScreen';
+
 import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
 import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
 import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
@@ -97,8 +99,8 @@ function App() {
               <Route path="/ShareLocationFriends" element={<ShareLocationSecond />} />
               <Route path="/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
+              <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
 
-              
 
 
               <Route path="*" element={<div>404 Not Found</div>} />
