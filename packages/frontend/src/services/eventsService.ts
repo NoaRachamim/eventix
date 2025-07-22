@@ -53,6 +53,13 @@ const eventService = {
   }
   throw new Error(response.error || 'Failed to fetch event');
 },
+getCompletedEvents: async (): Promise<Event[]> => {
+  const response = await getRequest<EventsResponse>(`/events/completed`);
+  if (response.success && response.data) {
+    return response.data;
+  }
+  throw new Error(response.error || 'Failed to fetch completed events');
+},
 
   // Update event function
   updateEvent: async (id: string, updatedData: Partial<Event>): Promise<Event> => {

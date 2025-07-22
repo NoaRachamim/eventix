@@ -1,16 +1,16 @@
-import {UserEventRole } from '@eventix/shared';
+import { UserEventRole } from '@eventix/shared';
 import { Event } from '@eventix/shared';
 import { Attendee } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
-import {  MealType } from '@eventix/shared';
+import { MealType } from '@eventix/shared';
 // import { log } from 'console';
 import { subDays, addDays } from 'date-fns';
 import { Request, Response, NextFunction } from "express";
 import { send } from 'process';
 import { sendMail } from '../services/email.Service';
 // טבלת האירועים
-const tableName2='user_events'
+const tableName2 = 'user_events'
 
 import fs from 'fs';
 import path from 'path';
@@ -107,6 +107,23 @@ export async function createEvent(event: Omit<Event, 'id'>): Promise<Event> {
   return createdEvent;
 
 }
+// מחזירה את כל האירועים שהסתיימו (תאריך קטן מהיום הנוכחי)
+export async function getCompletedEvents(): Promise<Event[]> {
+  const now = new Date().toISOString();
+  console.log('NOW:', now);
+  console.log('Querying events with datetime < now…');
+
+  const { data, error } = await supabase
+    .from('events')
+    .select('*')
+    .lt('datetime', now)
+    .order('datetime', { ascending: false });
+  console.log('Error:', error);
+  console.log('Data returned:', data);
+  if (error) throw new Error(error.message);
+  return (data || []).map(row => mapKeys<Event>(row, toCamel));
+}
+
 export async function getParticipantOfEvent(id: string): Promise<Object[] | undefined> {
   // שליפת כל רשומות user_event עם ה־eventId
   const { data: userEvents, error: error } = await supabase

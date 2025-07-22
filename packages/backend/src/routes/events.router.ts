@@ -17,7 +17,8 @@ const supabase = createClient(
 );
 
 router.get('/', eventsController.getAllEvents);
-
+//  מחזיר את רשימת האירועים שהסתיימו
+router.get('/completed', eventsController.getCompletedEvents);
 router.get('/preview/:id', eventsController.previewEventHtml);
 
 //מי שעשתה את הניתוב הזה- עשית נוסף בלי אימות משתמש בשביל בדיקה בפוסטמן?
@@ -45,6 +46,8 @@ router.delete('/:id', authMiddleware, eventsController.deleteEvent);
 
 //מקבל את כמות המשתתפים לאירוע והדרישות שלהם
 router.get('/getParticipantOfEvent/:id', eventsController.getParticipantOfEvent);
+
+
 router.put('/:id', eventsController.updateEvent);
 router.get("/dashboard", authMiddleware, (req, res) => {
   res.json({ message: `Hello ${req.params?.email}` });

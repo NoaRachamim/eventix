@@ -25,6 +25,12 @@
     "title_meals": "Meal Statistics",
     "description_meals": "View data and statistics of meals"
   },
+   "AnalyticsCard": {
+  "CompletedEventsCard": {
+    "title": "Completed Events",
+    "description": "Number of events completed successfully"
+  }
+ }, 
   "Login": {
     "email": "Email",
     "password": "Password",
