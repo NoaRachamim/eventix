@@ -210,6 +210,7 @@ export interface AssignedMenuItem{
 export interface AssignedMenuResponse {
     success: boolean;
     eventName?: string;
+    eventCreatorID?: string;
     assignedMenuItems: AssignedMenuItem[];
     error?: string;
 }

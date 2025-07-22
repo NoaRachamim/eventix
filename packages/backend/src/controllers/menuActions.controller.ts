@@ -146,10 +146,11 @@ export const menuActionsController = {
   getMenuByEventId: async (req: Request, res: Response) => {
     const { eventId } = req.params;
     try {
-      const { eventName, assignedMenuItems } = await getProcessedMenuByEventId(eventId);
+      const { eventName,eventCreatorID, assignedMenuItems } = await getProcessedMenuByEventId(eventId);
       return res.status(200).json({
         success: true,
         eventName,
+        eventCreatorID,
         assignedMenuItems,
       });
     } catch (error: any) {
@@ -191,6 +192,7 @@ export const menuActionsController = {
       // שולחים רק את שם האירוע והתפריט המסודר
       res.status(200).json({
         eventName: menuData.eventName,
+        eventCreatorID: menuData.eventCreatorID,
         menu: cleanMenu,
       });
 

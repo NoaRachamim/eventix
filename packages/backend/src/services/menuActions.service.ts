@@ -936,6 +936,7 @@ export async function getProcessedMenuByEventId(eventId: string): Promise<{
         item,
       };
     });
+    console.log('eventCreatorID:', eventCreatorID);
 
     return { eventName, eventCreatorID, assignedMenuItems };
   } catch (error: any) {
