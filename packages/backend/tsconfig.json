@@ -5,10 +5,6 @@
     "lib": ["ES2020"],
     "outDir": "./dist",
     "rootDir": "./src",
-<<<<<<< HEAD
-
-=======
->>>>>>> team1
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
@@ -16,7 +12,6 @@
     "resolveJsonModule": true,
     "declaration": true,
     "declarationMap": true,
-<<<<<<< HEAD
     "sourceMap": true,
     "baseUrl": ".",
     "paths": {
@@ -29,19 +24,3 @@
     "esm": false
   }
 }
-=======
-    "sourceMap": true
-  },
-  "include": [
-    "src/**/*",
-    "../../shared/src/types"
-  ],
-  "exclude": [
-    "node_modules",
-    "dist"
-  ],
-  "ts-node": {
-    "esm": false
-  }
-}
->>>>>>> team1

@@ -11,6 +11,7 @@ import styles from "../css/AddCategoryButton.module.css";
 
 interface AddCategoryButtonProps {
     assignedMenuItemsProps: AssignedMenuItem[] | null;
+    refresh: (assignedMenuItem: AssignedMenuItem) => void;
 }
 const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItemsProps }) => {
     const [isClicked, setIsClicked] = useState(false);
