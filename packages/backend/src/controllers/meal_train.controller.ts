@@ -5,7 +5,7 @@ import { MealTrains, MealTrainDates } from '@eventix/shared';
 import { sendMail } from '../services/email.Service';
 ; // פונקציה לבדוק אם המשתמש הוא מנהל
 
-import { getMealTrainsForUser } from '../services/meal_trains.sevice'; // פונקציה לקבלת רכבות הארוחות למשתמש
+import { getMealTrainsForUser } from '../services/'; // פונקציה לקבלת רכבות הארוחות למשתמש
 const mealTrainService = new MealTrainService();
 export const MealTrainController = {
   // קבלת כל רכבות הארוחות
@@ -123,3 +123,5 @@ checkIfAdmin: async (req: Request, res: Response) => {
 },
 
 };
+
+

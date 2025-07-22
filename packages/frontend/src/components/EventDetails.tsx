@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Event } from '@eventix/shared';
 import EventCard from './EventCard';
@@ -8,9 +8,9 @@ import { useTranslation } from 'react-i18next';
 import { fetchAuthenticatedUser } from '../services/usersService';
 import ShowMenu from './ShowMenu';
 import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+// import 'react-toastify/dist/ReactToastify.css';
 import { Square2StackIcon } from '@heroicons/react/24/outline';
-
+import { FaWhatsapp } from "react-icons/fa";
 import { getTokenForEvent } from '../services/shareLinkService';
 const EventDetails = () => {
   const { id } = useParams();
@@ -30,6 +30,7 @@ const EventDetails = () => {
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   const page = queryParams.get('page') || '1';
+  const FaWhatsappIcon = FaWhatsapp as unknown as FC<{ className?: string }>;
 
   // Fetch the current user ID to check if the user is the organizer of the event
   useEffect(() => {
@@ -177,8 +178,8 @@ const EventDetails = () => {
       console.error("שגיאה בהעתקה", err);
     } 
   };
-
-
+const message = `היי! ראיתי אירוע שיכול לעניין אותך 🎉\n\n${fullUrl}`;
+const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
   return (
     <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
       <div>
@@ -236,6 +237,14 @@ const EventDetails = () => {
             >
               <Square2StackIcon  className="h-6 w-6 text-gray-600 hover:text-gray-800 transition-colors" />
             </button>
+            <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="שתף בוואטסאפ"
+          >
+            <FaWhatsappIcon className="h-5 w-5 text-green-500 hover:text-green-700 transition" />
+          </a>
           </div>
         </div>
         {copied && (
@@ -251,7 +260,7 @@ const EventDetails = () => {
           >
             {t('EventDetails.edit event')}
           </button>
-        )}
+        )}  
       </div>
 
       {selectedEvent && (
