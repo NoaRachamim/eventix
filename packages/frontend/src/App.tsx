@@ -23,7 +23,9 @@ import AppHome from './components/HomePage';
 import MenuDisplay from './components/MenuDisplay';
 import NavBar from './components/NavBar';
 import SignupForm from './components/Signup/SignupForm';
-
+import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
+import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
+import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
 // Context
 import { AuthProvider } from './context/AuthContext';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
@@ -107,6 +109,14 @@ function App() {
               <Route path="/menu/:eventId" element={<MenuDisplay />} />
               <Route path="/graph" element={<AcquisitionChart />} />
               <Route path="/events" element={<EventsList />} />
+              <Route path="/menu/:eventId/" element={<MenuDisplay />} />
+              <Route path="/ShareLocationFriends" element={<ShareLocationSecond />} />
+              <Route path="/shareLocation" element={<ShareLocationFirst />} />
+              <Route path="/shabbat" element={<ShabbatMainScreen />} />
+
+              
+
+
               <Route path="*" element={<div>404 Not Found</div>} />
               <Route path="/Analytics" element={<Analytics />} />
               <Route path="/general-statistics" element={<GeneralStatisticsCard />} />

@@ -104,7 +104,7 @@ function NavBar() {
                                 </>)
                             }
                             <StyledLink to="/events">{t("NavBar.Events_Button")}</StyledLink>
-                            <StyledLink to="/Shabbat">{t("NavBar.Shabbat_Button")}</StyledLink>
+                            <StyledLink to="/shabbat">{t("NavBar.Shabbat_Button")}</StyledLink>
                             <StyledLink to="/meals">{t("NavBar.Meals_Button")}</StyledLink>
                         </nav>
                     )}

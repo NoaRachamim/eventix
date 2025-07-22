@@ -1,14 +1,6 @@
-// import { deleteRequest, getRequest, putRequest, postRequest } from './apiServices';
+import { getRequest } from './apiServices';
+import { Location } from '@eventix/shared/src'; // או הנתיב המתאים אצלך
 
-// export const accountService  = axios.create({
-//   baseURL: BASE_URL,
-//   withCredentials: true,
-//   headers: {
-//     'Content-Type': 'application/json',
-//   },
-// });
-
-
-export const accountService = async (): Promise<void> => {
-  
-}
+export const getLocationsByUserId = async (): Promise<Location[]> => {
+  return await getRequest<Location[]>(`/locations`);
+};
