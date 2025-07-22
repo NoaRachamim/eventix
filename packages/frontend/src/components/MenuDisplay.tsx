@@ -1,19 +1,20 @@
-import React, { useState, useEffect } from 'react';
-import { AssignedMenuItem, MenuItem, MenuAction, User, MenuActionType } from '../../../shared/src';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { fetchAssignedMenuItems, sendMenuAction } from '../services/menuActionService';
-import FronRemovebutton from './FrontRemoveDish';
-import FrontEditDishForm from './FrontEditDish';
-import ModalWithButton from './ModalWithButton';
-import { fetchAuthenticatedUser } from '../services/usersService';
 import { useParams } from 'react-router-dom';
-import AddCategoryButton from './AddCategoryButton';
-import eventService from '../services/eventsService';
+import { AssignedMenuItem, MenuAction, MenuActionType, MenuItem, User } from '../../../shared/src';
 import { useSendSocketMessage } from '../components/hooks/useSendSocketMessage';
 import { useSocketListener } from '../components/hooks/useSocketListener';
+import eventService from '../services/eventsService';
+import { fetchAssignedMenuItems, sendMenuAction } from '../services/menuActionService';
+import { fetchAuthenticatedUser } from '../services/usersService';
+import AddCategoryButton from './AddCategoryButton';
+import ExportMenuButton from './ExportMenuButton';
+import FrontEditDishForm from './FrontEditDish';
+import FronRemovebutton from './FrontRemoveDish';
+import ModalWithButton from './ModalWithButton';
 
 const MenuDisplay: React.FC = () => {
-  const { t }: any = useTranslation();
+  const { t, i18n }: any = useTranslation();
   const { eventId } = useParams();
   const [createdBy, setCreatedBy] = useState<string | null>(null);
   const [assignedMenuItems, setAssignedMenuItems] = useState<AssignedMenuItem[] | null>(null);
@@ -273,6 +274,9 @@ const MenuDisplay: React.FC = () => {
   const dishes = assignedMenuItems?.filter(e => !e.item.isCategory);
  return (
   <main className="max-w-6xl mx-auto px-4 py-10 text-gray-900">
+    <div className={`absolute ${i18n.language === 'he' ? 'right-0 mr-6' : 'left-0 ml-6'}`}>
+      <ExportMenuButton eventId={eventId ?? ''} eventName={eventName ?? ''} />
+    </div>
     <h1 className="text-4xl font-extrabold mb-10 text-center text-gray-800">
       {t('MenuDisplay.title')}
       {eventName && (
