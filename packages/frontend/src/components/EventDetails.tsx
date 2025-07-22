@@ -10,9 +10,8 @@ import ShowMenu from './ShowMenu';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { Square2StackIcon } from '@heroicons/react/24/outline';
-import { getTokenForEvent } from '../services/shareLinkService';
 import { FaWhatsapp } from "react-icons/fa";
-
+import { getTokenForEvent } from '../services/shareLinkService';
 const EventDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -65,6 +64,12 @@ const EventDetails = () => {
     };
     loadEventDetails();
   }, [id]);
+  const SUPABASE_URL = 'https://tvqfvpqfdjqreivzhmcm.supabase.co';
+  const BUCKET_NAME = 'event-thumbnails';
+
+  const getImageUrl = (path: string) => {
+    return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET_NAME}/${path}`;
+  };
   // שכפול אירוע
   const handleDuplicateEvent = () => {
     if (selectedEvent) {
@@ -212,6 +217,13 @@ const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
         {loading && <p>{t('EventDetails.loading details')}...</p>}
         {error && <p style={{ color: 'red' }}>{error}</p>}
         {selectedEvent && <EventCard event={selectedEvent} />}
+        {selectedEvent?.thumbnail && (
+          <img
+            src={getImageUrl(selectedEvent.thumbnail)}
+            alt={selectedEvent.title}
+            style={{ maxWidth: '100%', borderRadius: '8px', marginTop: '10px' }}
+          />
+        )}
         <ShowMenu eventId={id != undefined ? id : "123"} />
 
         <div className="max-w-md mx-auto bg-gray-50 p-4 rounded-xl shadow-lg border border-gray-200">
@@ -264,9 +276,11 @@ const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
           isDuplicate={isDuplicateMode} // ← זה מה שמסתיר את כפתור השמירה במצב שכפול
         />
       )}
-      <ToastContainer />
+
+      <ToastContainer aria-label="Toast notifications container" />
     </main>
   );
 };
 
 export default EventDetails;
+

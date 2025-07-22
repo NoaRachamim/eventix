@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { fetchAddUserActivity } from "../services/userActivityService";
+
 import { fetchAuthenticatedUser, userAccount } from "../services/usersService";
 
 function AppHome() {
@@ -14,7 +15,7 @@ function AppHome() {
 
     const goToPage= async(appName:string)=>{
         
-        if(appName=="shabat"){
+        if(appName=="Shabbat"){
            const result = await userAccount(userId);
            const r=JSON.stringify(result.accountId)
            if(r=="" || r==undefined)
@@ -23,10 +24,10 @@ function AppHome() {
               alert("כאן צריך לנתב לשבתות")
             }
         }
-        if(appName=="events"){
+        if(appName=="Events"){
             navigate("/events")
         }
-        if(appName=="mealTrain"){
+        if(appName=="MealTrain"){
             alert("לנתב לרכבת אירועים")
         }
         await handleAddActivity(appName);
@@ -44,7 +45,6 @@ function AppHome() {
       try {
           const response = await fetchAddUserActivity(appName);            
           console.log('Activity added:', response);
-          toast.success('Activity added')
       }
       catch (error: any) {
           console.error(error);
@@ -53,11 +53,10 @@ function AppHome() {
   };
 
     return<>
- {/* <Navbar></Navbar> */}
  <div className="flex flex-col items-center space-y-6 p-4">
 
   <div className="bg-white rounded-xl shadow-md p-5 max-w-md w-full text-center transition transform hover:-translate-y-1 hover:shadow-lg"
-  onClick={()=>goToPage('shabat')}>
+  onClick={()=>goToPage('Shabbat')}>
     <div className="text-3xl mb-2">🕯️</div>
     <div className="text-lg font-semibold">{t('AppHome.shabat_title')}</div>
     <div className="text-sm text-gray-500 mb-3">{t('AppHome.shabat_second_title')}</div>
@@ -65,7 +64,7 @@ function AppHome() {
   </div>
 
   <div className="bg-white rounded-xl shadow-md p-5 max-w-md w-full text-center transition transform hover:-translate-y-1 hover:shadow-lg "
-  onClick={()=>goToPage("events")}>
+  onClick={()=>goToPage("Events")}>
     <div className="text-3xl mb-2">🥗</div>
     <div className="text-lg font-semibold" onClick={()=>navigate("ניתוב לקומפוננטה שלך")}>{t('AppHome.event_title')}</div>
     <div className="text-sm text-gray-500 mb-3">{t('AppHome.event_second_title')}</div>
@@ -73,7 +72,7 @@ function AppHome() {
   </div>
 
   <div className="bg-white rounded-xl shadow-md p-5 max-w-md w-full text-center transition transform hover:-translate-y-1 hover:shadow-lg "
-  onClick={()=>goToPage("mealTrain")}>
+  onClick={()=>goToPage("MealTrain")}>
     <div className="text-3xl mb-2">🍲</div>
     <div className="text-lg font-semibold">{t('AppHome.meal_train_title')} </div>
     <div className="text-sm text-gray-500 mb-3">{t('AppHome.meal_train_second_title')} </div>
