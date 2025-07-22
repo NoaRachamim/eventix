@@ -97,7 +97,6 @@ const EventDetails = () => {
   };
 
   const isOrganizer = selectedEvent?.createdBy === currentUserId;
-  ; const canDuplicateEvent = true; // אפשר לכולם לשכפל
 
   console.log('createdBy:', selectedEvent?.createdBy, 'currentUserId:', currentUserId);
 

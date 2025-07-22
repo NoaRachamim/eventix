@@ -9,7 +9,6 @@ import { fetchAddUserActivity } from '../services/userActivityService';
 import LanguageSwitcher from './LanguageSwitcher';
 function NavBar() {
     const { t }: { t: (key: string) => string } = useTranslation();
-    const UserIcon = FaUserCircle as React.FC;
     const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [profileImage, setProfileImage] = useState<string | null>(null);
     const { user } = useAuth();
@@ -29,7 +28,7 @@ function NavBar() {
 
     useEffect(() => {
         const appName = getAppNameFromPath(location.pathname); // פונקציה שתמצא את השם המתאים
-        if(appName == 'Events' || appName == 'Shabbat' || appName == 'MealTrain' ){
+        if(appName === 'Events' || appName === 'Shabbat' || appName === 'MealTrain' ){
             handleAddActivity(appName);  // כאן תוכל לשים את שם האפליקציה או הערך המתאים
         }
     }, [location.pathname]);
@@ -104,7 +103,7 @@ function NavBar() {
                                 </>)
                             }
                             <StyledLink to="/events">{t("NavBar.Events_Button")}</StyledLink>
-                            <StyledLink to="/Shabbat">{t("NavBar.Shabbat_Button")}</StyledLink>
+                            <StyledLink to="/shabbat">{t("NavBar.Shabbat_Button")}</StyledLink>
                             <StyledLink to="/meals">{t("NavBar.Meals_Button")}</StyledLink>
                         </nav>
                     )}
