@@ -80,10 +80,6 @@ export default function AcquisitionChart() {
       zoom: { enabled: !isSinglePoint },
       toolbar: { show: !isSinglePoint },
     },
-    // title: {
-    //   text: t('chart_title') || 'Acquisition Chart',
-    //   align: 'center',
-    // },
     stroke: {
       width: isSinglePoint ? 0 : 3,
       curve: 'smooth',

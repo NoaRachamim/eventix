@@ -374,17 +374,6 @@
     "birthday": "Birthday",
     "cancel": "Cancel"
   },
-  "AppHome": {
-    "shabat_title": "Shabbat Synchronization",
-    "shabat_second_title": "Weekly Coordination",
-    "shabat_description": "Coordinate with family and friends where to spend Shabbat and holidays",
-    "event_title": "Event Planning",
-    "event_second_title": "Potluck Coordination",
-    "event_description": "Organize potluck events with smart food coordination and avoid duplication",
-    "meal_train_title": "Meal Train",
-    "meal_train_second_title": "Care Coordination",
-    "meal_train_description": "Support families during challenging times with coordinated meal delivery"
-  },
   "undoAction": {
     "undoMainButton": "undo last action",
     "alerts": {
@@ -392,19 +381,6 @@
       "error": "Error occurred while undoing the action",
       "success": "Action undone successfully"
     }
-  },
-  "ShabbatSyncAnalytics": {
-    "title": "Plans This Week",
-    "description": "Number of synced plans for this week"
-  },
-  "MonthlyActiveUsersCard": {
-    "title": "Monthly Active Users",
-    "description": "Number of users active during the current month"
-  },
-  "common": {
-    "loading": "Loading",
-    "error": "Error",
-    "noData": "No data"
   },
   "MealEventView": {
     "titleMealInvitation": "Go to the meal invitation screen",
@@ -443,5 +419,39 @@
     "copy_success": "Link copied!",
     "no_location_alert": "Please select a location",
     "load_error": "Failed to load locations. Please try again later."
+  },
+  "AppHome": {
+    "shabat_title": "Shabbat Synchronization",
+    "shabat_second_title": "Weekly Coordination",
+    "shabat_description": "Coordinate with family and friends where to spend Shabbat and holidays",
+    "event_title": "Event Planning",
+    "event_second_title": "Potluck Coordination",
+    "event_description": "Organize potluck events with smart food coordination and avoid duplication",
+    "meal_train_title": "Meal Train",
+    "meal_train_second_title": "Care Coordination",
+    "meal_train_description": "Support families during challenging times with coordinated meal delivery"
+  },
+  "ShabbatSyncAnalytics": {
+    "title": "Plans This Week",
+    "description": "Number of synced plans for this week"
+  },
+  "MonthlyActiveUsersCard": {
+    "title": "Monthly Active Users",
+    "description": "Number of users active during the current month"
+  },
+  "common": {
+    "loading": "Loading",
+    "error": "Error",
+    "noData": "No data"
+  },
+  "ExportMenuButton": {
+    "export_options": "Export Options",
+    "choose_how": "Choose how to export your menu",
+    "copy_json": "📋 Copy as JSON",
+    "copy_json_desc": "Structured data to clipboard",
+    "download_json": "📄 Download as JSON",
+    "download_json_desc": "Full data for developers",
+    "export_sheets": "📊 Export to Google Sheets",
+    "export_sheets_desc": "Create spreadsheet in Drive"
   }
 }
