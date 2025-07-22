@@ -131,23 +131,33 @@ export async function addDish(dish: MenuAction, user: User) {
   } else {
     console.log(" המנה נוספה בהצלחה:", data);
     //שליחת הודעה ל webSocket
+    // broadcastMessage({
+    //   type: 'dish',
+    //   action: 'add',
+    //   payload: {
+    //     itemId: data[0]?.itemid ?? '', // ← אם מתקבל מזהה אמיתי
+    //     name: dish.actionData.name,
+    //     notes: dish.actionData.notes ?? '',
+    //     tags: dish.actionData.tags ?? [],
+    //     assignedUser: {
+    //       id: user.id,
+    //       name: user.name
+    //     },
+    //     categoryId: dish.actionData.categoryId,
+    //     position: dish.actionData.position,
+    //     isCategory: dish.actionData.isCategory ?? false,
+    //     createdAt: dish.timestamp,
+    //     updatedAt: dish.timestamp
+    //   }
+    // });
     broadcastMessage({
       type: 'dish',
       action: 'add',
       payload: {
-        itemId: data[0]?.itemid ?? '', // ← אם מתקבל מזהה אמיתי
+        itemId: dish.actionData.itemId,
         name: dish.actionData.name,
-        notes: dish.actionData.notes ?? '',
-        tags: dish.actionData.tags ?? [],
-        assignedUser: {
-          id: user.id,
-          name: user.name
-        },
-        categoryId: dish.actionData.categoryId,
-        position: dish.actionData.position,
-        isCategory: dish.actionData.isCategory ?? false,
-        createdAt: dish.timestamp,
-        updatedAt: dish.timestamp
+        categoryId:dish.actionData.categoryId
+
       }
     });
 

@@ -1239,6 +1239,7 @@ const MenuDisplay: React.FC = () => {
                     <>
                       <AddDishButton
                         assignedMenuItemsProps={assignedMenuItems}
+                        categoryId={category.id}
                       />
                     </>
                   )}

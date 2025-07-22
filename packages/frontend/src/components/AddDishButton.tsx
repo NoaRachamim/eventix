@@ -382,9 +382,10 @@ import { ToastContainer, toast } from "react-toastify";
 
 interface AddDishButtonProps {
   assignedMenuItemsProps: AssignedMenuItem[] | null;
+  categoryId:string;
 }
 
-const AddDishButton: React.FC<AddDishButtonProps> = ({ assignedMenuItemsProps }) => {
+const AddDishButton: React.FC<AddDishButtonProps> = ({ assignedMenuItemsProps,categoryId }) => {
   const [isClicked, setIsClicked] = useState(false);
   const [inputValue, setInputValue] = useState<string | null>(null);
   const [incorrectInput, setIncorrectInput] = useState<string | null>(null);
@@ -442,6 +443,7 @@ const AddDishButton: React.FC<AddDishButtonProps> = ({ assignedMenuItemsProps })
         name,
         position: getLastPosition() + 1,
         isCategory: false,
+        categoryId:categoryId,
         assignedTo: userId,
         notes: "",
         tags: []
@@ -469,6 +471,15 @@ const AddDishButton: React.FC<AddDishButtonProps> = ({ assignedMenuItemsProps })
             id: userId,
             name: userId // אפשר לעדכן לשם אמיתי אם יש
           }
+        }
+      });
+            // 🟢 שידור WebSocket לצד ה־Client!
+      sendSocket({
+        type: 'dish',
+        action: 'add',
+        payload: {
+          name,
+          position: menuActionData.position
         }
       });
 

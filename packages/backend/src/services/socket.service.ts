@@ -24,6 +24,7 @@ export const broadcastMessage = (message: {
   action: string;
   payload: any;
 }) => {
+  console.log("------------------------webSocket-----------------------------");
   const msg = JSON.stringify(message);
   console.log(`📡 משדר הודעה ל־${wss.clients.size} לקוחות:`, message);
 
