@@ -374,35 +374,8 @@
     "birthday": "Birthday",
     "cancel": "Cancel"
   },
-  "undoAction": {
-    "undoMainButton": "undo last action",
-    "alerts": {
-      "noAction": "No recent actions",
-      "error": "Error occurred while undoing the action",
-      "success": "Action undone successfully"
-    }
-  },
-  "MealEventView": {
-    "titleMealInvitation": "Go to the meal invitation screen",
-    "join_meal": "Join this meal",
-    "decline_meal": "No thanks",
-    "meal_menu": "Meal Menu",
-    "participants_list": "Participants List",
-    "dish_name": "Dish Name",
-    "dish_brought_by": "Brought By",
-    "participant_name": "Participant Name",
-    "participant_diet": "Dietary Restriction",
-    "none": "—",
-    "error_prefix": "Error",
-    "Unknown error": "An error occurred",
-    "join_success_message": "🎉 You've joined successfully! A confirmation email has been sent...",
-    "joining_loading": "Joining...",
-    "waitlist_message": "⏳ This event is currently full. You've been added to the waitlist, and we'll email you when there's room. Redirecting to the event page in 10 seconds...",
-    "event_details": "Event Details",
-    "dietary_restrictions": "Dietary Restrictions",
-    "starters": "Starters",
-    "main_course": "Main Course"
-  },
+
+
   "ShareLocationFirst": {
     "step_1_title": "Share Location Plans",
     "step_2_title": "Share Your Plans",
@@ -431,6 +404,14 @@
     "meal_train_second_title": "Care Coordination",
     "meal_train_description": "Support families during challenging times with coordinated meal delivery"
   },
+  "undoAction": {
+    "undoMainButton": "undo last action",
+    "alerts": {
+      "noAction": "No recent actions",
+      "error": "Error occurred while undoing the action",
+      "success": "Action undone successfully"
+    }
+  },
   "ShabbatSyncAnalytics": {
     "title": "Plans This Week",
     "description": "Number of synced plans for this week"
@@ -452,6 +433,28 @@
     "download_json": "📄 Download as JSON",
     "download_json_desc": "Full data for developers",
     "export_sheets": "📊 Export to Google Sheets",
-    "export_sheets_desc": "Create spreadsheet in Drive"
+    "export_sheets_desc": "Create spreadsheet in Drive"},
+    
+  "MealEventView": {
+    "titleMealInvitation": "Go to the meal invitation screen",
+    "join_meal": "Join this meal",
+    "decline_meal": "No thanks",
+    "meal_menu": "Meal Menu",
+    "participants_list": "Participants List",
+    "dish_name": "Dish Name",
+    "dish_brought_by": "Brought By",
+    "participant_name": "Participant Name",
+    "participant_diet": "Dietary Restriction",
+    "none": "—",
+    "error_prefix": "Error",
+    "Unknown error": "An error occurred",
+    "join_success_message": "🎉 You've joined successfully! A confirmation email has been sent...",
+    "joining_loading": "Joining...",
+    "waitlist_message": "⏳ This event is currently full. You've been added to the waitlist, and we'll email you when there's room. Redirecting to the event page in 10 seconds...",
+    "event_details": "Event Details",
+    "dietary_restrictions": "Dietary Restrictions",
+    "starters": "Starters",
+    "main_course": "Main Course"
   }
+
 }
