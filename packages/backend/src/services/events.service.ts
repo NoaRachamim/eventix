@@ -1,6 +1,17 @@
-import { Attendee, Event } from '@eventix/shared';
+import {UserEventRole } from '@eventix/shared';
+import { Event } from '@eventix/shared';
+import { Attendee } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
+import {  MealType } from '@eventix/shared';
+// import { log } from 'console';
+import { subDays, addDays } from 'date-fns';
+import { Request, Response, NextFunction } from "express";
+import { send } from 'process';
+import { sendMail } from '../services/email.Service';
+// טבלת האירועים
+const tableName2='user_events'
+
 import fs from 'fs';
 import path from 'path';
 import jwt from 'jsonwebtoken';
@@ -17,6 +28,7 @@ console.log('JWT_SECRET =', process.env.JWT_SECRET);
 const tableName = 'events';
 //טבלת הקישורים
 const shareLinksTableName = 'share_link';
+const JWT_SECRET = process.env.JWT_SECRET!;
 const { toCamel, toSnake } = columnMappings.events;
 const { toCamel: shareLinkToCamel, toSnake: shareLinkToSnake } = columnMappings.shareLinks;
 //גיטי צריכה לעשותא ת זה
@@ -379,8 +391,6 @@ export async function getEventPreviewHtml(id: string): Promise<string> {
 
 
 
-const JWT_SECRET = process.env.JWT_SECRET!;
-
 export async function createEventShareLink(
   eventId: string,
   createdBy: string,
@@ -409,7 +419,6 @@ export async function createEventShareLink(
     JWT_SECRET,
     { expiresIn: Math.floor((expiresAt.getTime() - Date.now()) / 1000) } // שניות
   );
-
   //  שומר במסד הנתונים
   const { error: insertError } = await supabase
     .from('share_link')
@@ -423,12 +432,10 @@ export async function createEventShareLink(
         created_by: createdBy,
       },
     ]);
-
   if (insertError) {
     console.error('Insert error full details:', insertError);
     throw new Error(`Failed to save share link: ${insertError.message || JSON.stringify(insertError)}`);
   }
-
   const link = `https://eventix.app/join?token=${token}`;
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(link)}`;
   return whatsappUrl;
