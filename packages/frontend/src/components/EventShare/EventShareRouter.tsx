@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { fetchEventByToken } from "../../services/eventsService";
 import EventPreview from './EventPreview';
-import EventFullView from "./EventFullView";
 import EventExpired from "./EventExpired";
 import EventShareView from "./EventShareView";
 import {EventDetailsView} from '@eventix/shared'

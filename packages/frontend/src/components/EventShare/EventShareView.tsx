@@ -14,7 +14,7 @@ type EventSharedViewProps = {
 
 function EventSharedView({ event, token }: EventSharedViewProps) {
   const [copied, setCopied] = useState(false);
-  const { title, datetime, location, description, DietaryRestriction, joinedCount } = event;
+  const { title, datetime, location, DietaryRestriction, joinedCount } = event;
   const { t }: { t: (key: string) => string } = useTranslation();
   const BASE_URL = 'http://localhost:3001/api/event/share';
   const fullUrl = `${BASE_URL}?token=${token}`;

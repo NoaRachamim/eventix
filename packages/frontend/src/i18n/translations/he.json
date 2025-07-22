@@ -239,20 +239,6 @@
     "copyLink": "העתק קישור",
     "linkCopied": "הקישור הועתק"
   },
-  "MealEventView": {
-    "titleMealInvitation": "עבור למסך ההצטרפות לארוחה",
-    "join_meal": "הצטרף לארוחה זו",
-    "decline_meal": "לא תודה",
-    "meal_menu": "תפריט הארוחה",
-    "participants_list": "רשימת משתתפים",
-    "dish_name": "שם המנה",
-    "dish_brought_by": "מי מביא",
-    "participant_name": "שם משתתף",
-    "participant_diet": "מגבלת תזונה",
-    "none": "—",
-    "error_prefix": "שגיאה",
-    "Unknown error": "נתקל בשגיאה"
-  },
   "CreateMealTrain": {
     "next": "המשך",
     "address example": "רחוב בן יהודה 15, תל אביב",
@@ -395,30 +381,38 @@
       "unknownUser": "אינך מזוהה",
       "error": "הוספת הקטגוריה נכשלה :",
       "success": "הקטגוריה החדשה נוספה בהצלחה"
-    },
-    "Template": {
-      "create_event": "יצירת אירוע",
-      "choose_template": "בחר טמפלט",
-      "hide_a_peek": "הסתר הצצה",
-      "template_choosen": "בחירת טמפלט זה",
-      "peek": "הצצה",
-      "to_create_event": "ליצירת אירוע",
-      "choose": "-- בחר --",
-      "party": "מסיבה",
-      "army": "צבא",
-      "birthday": "יום הולדת",
-      "cancel": "ביטול"
-    },
-    "AppHome": {
-      "shabat_title": "סינכרון שבתות",
-      "shabat_second_title": "תיאום שבועי",
-      "shabat_description": "תאמו עם המשפחה והחברים איפה לבלות בשבת ובחגים",
-      "event_title": "תכנון אירועים ",
-      "event_second_title": "תיאום פוטלק (Potluck)",
-      "event_description": "ארגון אירועי פוטלאק עם תיאום חכם של מזון ומניעת כפילויות",
-      "meal_train_title": "רכבת ארוחות (meal train) ",
-      "meal_train_second_title": "תיאום טיפול",
-      "meal_train_description": "תמיכה במשפחות בזמנים מאתגרים עם תיאום הספקת ארוחות"
+    }
+  },
+  "Template": {
+    "create_event": "יצירת אירוע",
+    "choose_template": "בחר טמפלט",
+    "hide_a_peek": "הסתר הצצה",
+    "template_choosen": "בחירת טמפלט זה",
+    "peek": "הצצה",
+    "to_create_event": "ליצירת אירוע",
+    "choose": "-- בחר --",
+    "party": "מסיבה",
+    "army": "צבא",
+    "birthday": "יום הולדת",
+    "cancel": "ביטול"
+  },
+  "AppHome": {
+    "shabat_title": "סינכרון שבתות",
+    "shabat_second_title": "תיאום שבועי",
+    "shabat_description": "תאמו עם המשפחה והחברים איפה לבלות בשבת ובחגים",
+    "event_title": "תכנון אירועים ",
+    "event_second_title": "תיאום פוטלק (Potluck)",
+    "event_description": "ארגון אירועי פוטלאק עם תיאום חכם של מזון ומניעת כפילויות",
+    "meal_train_title": "רכבת ארוחות (meal train) ",
+    "meal_train_second_title": "תיאום טיפול",
+    "meal_train_description": "תמיכה במשפחות בזמנים מאתגרים עם תיאום הספקת ארוחות"
+  },
+  "undoAction": {
+    "undoMainButton": "ביטול פעולה אחרונה",
+    "alerts": {
+      "noAction": "אין פעולות אחרונות",
+      "error": "אירעה שגיאה בעת ביטול הפעולה",
+      "success": "הפעולה בוטלה בהצלחה"
     }
   },
   "ShabbatSyncAnalytics": {
@@ -434,20 +428,57 @@
     "error": "שגיאה",
     "noData": "אין נתונים"
   },
+  "MealEventView": {
+    "titleMealInvitation": "עבור למסך ההצטרפות לארוחה",
+    "join_meal": "הצטרף לארוחה זו",
+    "decline_meal": "לא תודה",
+    "meal_menu": "תפריט הארוחה",
+    "participants_list": "רשימת משתתפים",
+    "dish_name": "שם המנה",
+    "dish_brought_by": "מי מביא",
+    "participant_name": "שם משתתף",
+    "participant_diet": "מגבלת תזונה",
+    "none": "—",
+    "error_prefix": "שגיאה",
+    "Unknown error": "נתקל בשגיאה",
+    "join_success_message": "🎉 הצטרפת בהצלחה! נשלח אליך מייל אישור...",
+    "joining_loading": "מצטרף...",
+    "waitlist_message": "⏳ האירוע מלא כרגע. נרשמת לרשימת ההמתנה, ונשלח אליך מייל. נחזיר אותך לדף האירוע בעוד 10 שניות...",
+    "dietary_restrictions": "מגבלות תזונתיות",
+    "event_details": "פרטי האירוע",
+    "ShareLocationFirst": {
+      "step_1_title": "שיתוף מיקום",
+      "step_2_title": "שיתוף התכניות שלך",
+      "step_indicator": "שלב",
+      "choose_location_title": "איזה מיקום ברצונך לשתף?",
+      "choose_location_subtitle": "תן לאחרים לדעת מתי אתה במקום הזה",
+      "continue_button": "המשך",
+      "share_created_title": "קישור לשיתוף נוצר! 🎉",
+      "share_created_subtitle": "שלח את זה למשפחה וחברים",
+      "sharing_label": "משתף:",
+      "whatsapp_button": "📱 וואטסאפ",
+      "copy_button": "📋 העתק קישור",
+      "back_home_button": "חזרה לדף הבית",
+      "copy_success": "הקישור הועתק!",
+      "no_location_alert": "אנא בחר מיקום",
+      "load_error": "טעינת המיקומים נכשלה. נסה שוב מאוחר יותר."
+    }
+  },
   "ShareLocationFirst": {
     "step_1_title": "שיתוף מיקום",
     "step_2_title": "שיתוף התכניות שלך",
-    "step_indicator": "שלב {{step}} מתוך 2",
+    "step_indicator": "שלב",
     "choose_location_title": "איזה מיקום ברצונך לשתף?",
     "choose_location_subtitle": "תן לאחרים לדעת מתי אתה במקום הזה",
     "continue_button": "המשך",
     "share_created_title": "קישור לשיתוף נוצר! 🎉",
     "share_created_subtitle": "שלח את זה למשפחה וחברים",
-    "sharing_label": "משתף: {{locationName}}",
+    "sharing_label": "משתף:",
     "whatsapp_button": "📱 וואטסאפ",
     "copy_button": "📋 העתק קישור",
     "back_home_button": "חזרה לדף הבית",
     "copy_success": "הקישור הועתק!",
-    "no_location_alert": "אנא בחר מיקום"
+    "no_location_alert": "אנא בחר מיקום",
+    "load_error": "טעינת המיקומים נכשלה. נסה שוב מאוחר יותר."
   }
 }
