@@ -22,7 +22,6 @@ import SignupForm from './components/Signup/SignupForm';
 
 // Context
 import { AuthProvider } from './context/AuthContext';
-import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
 import GeneralStatisticsCard from './components/GeneralStatistics';
 import EventStatisticsCard from './components/EventsStatistics';
 import ShabbatStatisticsCard from './components/ShabbatStatistics';

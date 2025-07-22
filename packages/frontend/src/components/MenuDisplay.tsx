@@ -11,8 +11,6 @@ import AddCategoryButton from './AddCategoryButton';
 import eventService from '../services/eventsService';
 import { useSendSocketMessage } from '../components/hooks/useSendSocketMessage';
 import { useSocketListener } from '../components/hooks/useSocketListener';
-import { UseHandleMenuActionFunction } from '../services/apiServices';
-import { textAlign } from '@mui/system';
 
 const MenuDisplay: React.FC = () => {
   const { t }: any = useTranslation();
@@ -24,7 +22,6 @@ const MenuDisplay: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const type: MenuActionType = "add_dish";
-  const [hoveredMeal, setHoveredMeal] = useState<null | { name: string, tags: string[], note: string }>(null);
   const sendSocketMessage = useSendSocketMessage();
 
   // ✅ מאזין לעדכונים מהשרת
@@ -165,7 +162,7 @@ const MenuDisplay: React.FC = () => {
       }
     };
     getUser();
-  }, []);
+  }, [eventId]);
 
   const loadMenu = async () => {
     setLoading(true);
@@ -188,7 +185,7 @@ const MenuDisplay: React.FC = () => {
       return;
     }
     loadMenu();
-  }, [eventId]);
+  }, [eventId, t]);
 
   const createMenuActionObject = (
     actionType: 'assign_dish' | 'unassign_dish',
@@ -269,16 +266,6 @@ const MenuDisplay: React.FC = () => {
       </div>
     );
   }
-
-  const handleHover = (nameMeal: string) => {
-    const meal = meals.find((item) => item.name === nameMeal);
-    if (meal)
-      setHoveredMeal({ name: meal.name, tags: meal.tags, note: meal.notes || '' });
-  };
-
-  const handleLeave = () => {
-    setHoveredMeal(null);
-  };
 
   if (error) return <div className="p-6 text-red-600">{error}</div>;
 
@@ -399,7 +386,7 @@ const MenuDisplay: React.FC = () => {
                                       '0 2px 4px rgba(0, 0, 0, 0.1)',
                                   }}
                                 >
-                                  <ModalWithButton buttonLabel="עדכן מנה">
+                                  {/* <ModalWithButton buttonLabel="עדכן מנה">
                                     <FrontEditDishForm
                                       dish={item}
                                       eventId={eventId!}
@@ -427,7 +414,38 @@ const MenuDisplay: React.FC = () => {
                                       eventId={eventId!}
                                     />
                                   </ModalWithButton>
-                                </div>
+                                </div> */}
+                                <ModalWithButton buttonLabel="עדכן מנה">
+                                      <FrontEditDishForm
+                                        dish={item}
+                                        eventId={eventId!}
+                                        userId={loggedInUserId}
+                                      />
+                                    </ModalWithButton>
+                                  </div>
+                                  <div
+                                    style={{
+                                      padding: '10px 20px',
+                                      border: 'none',
+                                      borderRadius: '8px',
+                                      backgroundColor: '#FCEBEA',
+                                      color: '#A94442',
+                                      fontWeight: 'bold',
+                                      fontSize: '16px',
+                                      cursor: 'pointer',
+                                      transition: 'background-color 0.2s',
+                                      boxShadow:
+                                        '0 2px 4px rgba(0, 0, 0, 0.1)',
+                                    }}
+                                  >
+                                    <ModalWithButton buttonLabel="מחק מנה">
+                                      <FronRemovebutton
+                                        dish={item}
+                                        eventId={eventId!}
+                                        userId={loggedInUserId}
+                                      />
+                                    </ModalWithButton>
+                                  </div>
                               </div>
                             </div>
 
