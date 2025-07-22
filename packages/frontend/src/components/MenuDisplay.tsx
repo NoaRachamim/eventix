@@ -911,7 +911,7 @@ const MenuDisplay: React.FC = () => {
     try {
       // שינוי: קבלת המנה שנוצרה מהשרת (כולל ID)
       const newItemData = await sendMenuAction(action, user.id);
-      
+
 
       const newItem: AssignedMenuItem = {
         assignedUser: user,
@@ -931,7 +931,7 @@ const MenuDisplay: React.FC = () => {
         action: 'add',
         payload: {
           ...action.actionData,
-          itemId: newItem.item.id, 
+          itemId: newItem.item.id,
           assignedUser: {
             id: user.id,
             name: user.name,
@@ -1218,8 +1218,8 @@ const MenuDisplay: React.FC = () => {
                   className="lg:w-[calc(50%-1rem)] p-5 bg-white shadow-md rounded-2xl border border-gray-200"
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={(e) => handleDropOnCategory(e, category.id)}>
-                  <h2 className="text-xl font-semibold text-gray-700 mb-5 border-b pb-2">{category.name}</h2>
-                  {loggedInUserId === createdBy && (
+                  {/* <h2 className="text-xl font-semibold text-gray-700 mb-5 border-b pb-2">{category.name}</h2> */}
+                  {/* {loggedInUserId === createdBy && (
                     <div className="flex gap-2 mt-2">
                       <button
                         onClick={() => handleEdit(category.id, category.name)}
@@ -1234,7 +1234,26 @@ const MenuDisplay: React.FC = () => {
                         {t('button.delete')}
                       </button>
                     </div>
-                  )}
+                  )} */}
+                  <div className="flex flex-col items-center mb-5 border-b pb-4 space-y-3">
+                    <h2 className="text-2xl font-bold text-gray-700">{category.name}</h2>
+                    {loggedInUserId === createdBy && (
+                      <div className="flex gap-4">
+                        <button
+                          onClick={() => handleEdit(category.id, category.name)}
+                          className="px-5 py-2 rounded-lg bg-blue-100 text-blue-700 font-semibold text-base hover:bg-blue-200 transition shadow"
+                        >
+                          {t('category.edit')}
+                        </button>
+                        <button
+                          onClick={() => handleDelete(category.id, category.name)}
+                          className="px-5 py-2 rounded-lg bg-red-100 text-red-700 font-semibold text-base hover:bg-red-200 transition shadow"
+                        >
+                          {t('category.delete')}
+                        </button>
+                      </div>
+                    )}
+                  </div>
                   {loggedInUserId === createdBy && (
                     <>
                       <AddDishButton

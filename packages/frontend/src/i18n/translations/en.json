@@ -154,10 +154,10 @@
     "cancelButton": "Cancel"
   },
   "messages": {
-    "categoryUpdated": ":white_check_mark: Category updated successfully",
-    "categoryDeleted": ":wastebasket: Category deleted successfully",
-    "updateFailed": ":x: Failed to update category",
-    "deleteFailed": ":x: Failed to delete category"
+    "categoryUpdated": " Category updated successfully",
+    "categoryDeleted": " Category deleted successfully",
+    "updateFailed": " Failed to update category",
+    "deleteFailed": " Failed to delete category"
   },
   "confirm": {
     "deleteCategory": "Are you sure you want to delete this category and all its dishes?",
@@ -169,7 +169,15 @@
     "edit_input": "Enter the new name for the category",
     "edit_confirm": "Update",
     "edit_cancel": "Cancel",
-    "edit_empty": ":x: Category name cannot be empty"
+    "edit_empty": " Category name cannot be empty"
+  },
+"button": {
+    "cancel": "Cancel",
+    "delete": "Delete"
+  },
+  "category": {
+    "edit": "Edit Category",
+    "delete": "Delete Category"
   },
   "EditEvent": {
     "edit event": "Edit Event",

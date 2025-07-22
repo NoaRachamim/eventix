@@ -209,10 +209,10 @@
     "cancelButton": "ביטול"
   },
   "messages": {
-    "categoryUpdated": ":white_check_mark: הקטגוריה עודכנה בהצלחה",
-    "categoryDeleted": ":wastebasket: הקטגוריה נמחקה בהצלחה",
-    "updateFailed": ":x: העדכון נכשל",
-    "deleteFailed": ":x: המחיקה נכשלה"
+    "categoryUpdated": " הקטגוריה עודכנה בהצלחה",
+    "categoryDeleted": " הקטגוריה נמחקה בהצלחה",
+    "updateFailed": " העדכון נכשל",
+    "deleteFailed": " המחיקה נכשלה"
   },
   "confirm": {
     "deleteCategory": "האם אתה בטוח שברצונך למחוק את הקטגוריה וכל המנות שבה?",
@@ -224,7 +224,15 @@
     "edit_input": "הכנס שם חדש לקטגוריה",
     "edit_confirm": "עדכן",
     "edit_cancel": "בטל",
-    "edit_empty": ":x: שם קטגוריה לא יכול להיות ריק"
+    "edit_empty": " שם קטגוריה לא יכול להיות ריק"
+  },
+  "button": {
+    "cancel": "בטל",
+    "delete": "מחק"
+  },
+  "category": {
+    "edit": "ערוך קטגוריה",
+    "delete": "מחק קטגוריה"
   },
   "EventPreview": {
     "menu": "תפריט",
