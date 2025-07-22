@@ -24,6 +24,7 @@ const EventDetails = () => {
   const [editedEvent, setEditedEvent] = useState<Partial<Event>>({});
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
   const [isDuplicateMode, setIsDuplicateMode] = useState(false); // מצב שכפו
+  const [userRole, setUserRole] = useState<string | null>(null);
 
 
   const [token, setToken] = useState<string | null>(null);
@@ -37,6 +38,7 @@ const EventDetails = () => {
       try {
         const user = await fetchAuthenticatedUser();
         setCurrentUserId(user?.id);
+        setUserRole(user?.role);
       } catch (err) {
         console.error('Failed to fetch current user', err);
       }
@@ -95,8 +97,8 @@ const EventDetails = () => {
     }
   };
 
-  const isOrganizer = selectedEvent?.createdBy === currentUserId;
-  ; const canDuplicateEvent = true; // אפשר לכולם לשכפל
+  const isOrganizer = selectedEvent?.createdBy === currentUserId || userRole === 'administrator';
+  const canDuplicateEvent = true; // אפשר לכולם לשכפל
 
   console.log('createdBy:', selectedEvent?.createdBy, 'currentUserId:', currentUserId);
 
