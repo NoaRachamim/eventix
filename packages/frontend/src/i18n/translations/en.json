@@ -199,20 +199,6 @@
     "copyLink": "Copy link",
     "linkCopied": "Link copied"
   },
-  "MealEventView ": {
-    "titleMealInvitation": "Go to the meal join screen",
-    "join_meal": "Join this meal",
-    "decline_meal": "No thanks",
-    "meal_menu": "Meal Menu",
-    "participants_list": "Participants",
-    "dish_name": "Dish Name",
-    "dish_brought_by": "Brought By",
-    "participant_name": "Participant",
-    "participant_diet": "Dietary Restriction",
-    "none": "—",
-    "error_prefix": "error",
-    "Unknown error": "Unknown error"
-  },
   "CreateMealTrain": {
     "next": "Next",
     "address example": "Street Ben Yeuda 15 Tel Aviv",
@@ -323,20 +309,6 @@
         "unknownUser": "You are not yet identified",
         "error": "Adding the category failed :",
         "success": "new category added successfully"
-      },
-      "MealEventView ": {
-        "titleMealInvitation": "Go to the meal join screen",
-        "join_meal": "Join this meal",
-        "decline_meal": "No thanks",
-        "meal_menu": "Meal Menu",
-        "participants_list": "Participants",
-        "dish_name": "Dish Name",
-        "dish_brought_by": "Brought By",
-        "participant_name": "Participant",
-        "participant_diet": "Dietary Restriction",
-        "none": "—",
-        "error_prefix": "error",
-        "Unknown error": "Unknown error"
       }
     }
   },
@@ -453,5 +425,26 @@
     "loading": "Loading",
     "error": "Error",
     "noData": "No data"
+  },
+  "MealEventView": {
+    "titleMealInvitation": "Go to the meal invitation screen",
+    "join_meal": "Join this meal",
+    "decline_meal": "No thanks",
+    "meal_menu": "Meal Menu",
+    "participants_list": "Participants List",
+    "dish_name": "Dish Name",
+    "dish_brought_by": "Brought By",
+    "participant_name": "Participant Name",
+    "participant_diet": "Dietary Restriction",
+    "none": "—",
+    "error_prefix": "Error",
+    "Unknown error": "An error occurred",
+    "join_success_message": "🎉 You've joined successfully! A confirmation email has been sent...",
+    "joining_loading": "Joining...",
+    "waitlist_message": "⏳ This event is currently full. You've been added to the waitlist, and we'll email you when there's room. Redirecting to the event page in 10 seconds...",
+    "event_details": "Event Details",
+    "dietary_restrictions": "Dietary Restrictions",
+    "starters": "Starters",
+    "main_course": "Main Course"
   }
 }
