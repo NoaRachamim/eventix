@@ -182,24 +182,6 @@
     "save": "Save Changes",
     "cancel": "Cancel"
   },
-  "addCategory": {
-    "mainButtonName": "Add Category",
-    "insertNewCategory": "Insert New Category",
-    "newCategoryPlaceholder": "Category Name",
-    "addButton": "Add",
-    "cancelButton": "Cancel",
-    "inCorrectInput": {
-      "nothing": "You have not yet entered a category name",
-      "short": "Category name is too short",
-      "startDigit": "Category name can't start with char or digit"
-    }
-  },
-  "alert": {
-    "unknownEvent": "unknown event",
-    "unknownUser": "You are not yet identified",
-    "error": "Adding the category failed :",
-    "success": "new category added successfully"
-  },
   "EventExpired": {
     "error_title": "Error",
     "expired_message": "This event has been cancelled or has already passed.",
@@ -216,20 +198,6 @@
     "participants": "Number of participants",
     "copyLink": "Copy link",
     "linkCopied": "Link copied"
-  },
-  "MealEventView ": {
-    "titleMealInvitation": "Go to the meal join screen",
-    "join_meal": "Join this meal",
-    "decline_meal": "No thanks",
-    "meal_menu": "Meal Menu",
-    "participants_list": "Participants",
-    "dish_name": "Dish Name",
-    "dish_brought_by": "Brought By",
-    "participant_name": "Participant",
-    "participant_diet": "Dietary Restriction",
-    "none": "—",
-    "error_prefix": "error",
-    "Unknown error": "Unknown error"
   },
   "CreateMealTrain": {
     "next": "Next",
@@ -324,40 +292,6 @@
     "passwordsMismatch": "Passwords do not match",
     "languageRequired": "Please select a language"
   },
-  "MealEventView": {
-    "addCategory": {
-      "mainButtonName": "Add Category",
-      "insertNewCategory": "Insert New Category",
-      "newCategoryPlaceholder": "Category Name",
-      "addButton": "Add",
-      "cancelButton": "Cancel",
-      "inCorrectInput": {
-        "nothing": "You have not yet entered a category name",
-        "short": "Category name is too short",
-        "startDigit": "Category name can't start with char or digit"
-      },
-      "alert": {
-        "unknownEvent": "unknown event",
-        "unknownUser": "You are not yet identified",
-        "error": "Adding the category failed :",
-        "success": "new category added successfully"
-      },
-      "MealEventView ": {
-        "titleMealInvitation": "Go to the meal join screen",
-        "join_meal": "Join this meal",
-        "decline_meal": "No thanks",
-        "meal_menu": "Meal Menu",
-        "participants_list": "Participants",
-        "dish_name": "Dish Name",
-        "dish_brought_by": "Brought By",
-        "participant_name": "Participant",
-        "participant_diet": "Dietary Restriction",
-        "none": "—",
-        "error_prefix": "error",
-        "Unknown error": "Unknown error"
-      }
-    }
-  },
   "Profile": {
     "Not_entered_yet": "Not entered yet",
     "Error_loading_profile": "Error loading profile",
@@ -409,6 +343,24 @@
   "EditableField": {
     "cancel_edit": "Cancel edit"
   },
+  "addCategory": {
+    "mainButtonName": "Add Category",
+    "insertNewCategory": "Insert New Category",
+    "newCategoryPlaceholder": "Category Name",
+    "addButton": "Add",
+    "cancelButton": "Cancel",
+    "inCorrectInput": {
+      "nothing": "You have not yet entered a category name",
+      "short": "Category name is too short",
+      "startDigit": "Category name can't start with char or digit"
+    },
+    "alert": {
+      "unknownEvent": "unknown event",
+      "unknownUser": "You are not yet identified",
+      "error": "Adding the category failed :",
+      "success": "new category added successfully"
+    }
+  },
   "Template": {
     "create_event": "Create Event",
     "choose_template": "Choose a Template",
@@ -433,6 +385,14 @@
     "meal_train_second_title": "Care Coordination",
     "meal_train_description": "Support families during challenging times with coordinated meal delivery"
   },
+  "undoAction": {
+    "undoMainButton": "undo last action",
+    "alerts": {
+      "noAction": "No recent actions",
+      "error": "Error occurred while undoing the action",
+      "success": "Action undone successfully"
+    }
+  },
   "ShabbatSyncAnalytics": {
     "title": "Plans This Week",
     "description": "Number of synced plans for this week"
@@ -445,6 +405,27 @@
     "loading": "Loading",
     "error": "Error",
     "noData": "No data"
+  },
+  "MealEventView": {
+    "titleMealInvitation": "Go to the meal invitation screen",
+    "join_meal": "Join this meal",
+    "decline_meal": "No thanks",
+    "meal_menu": "Meal Menu",
+    "participants_list": "Participants List",
+    "dish_name": "Dish Name",
+    "dish_brought_by": "Brought By",
+    "participant_name": "Participant Name",
+    "participant_diet": "Dietary Restriction",
+    "none": "—",
+    "error_prefix": "Error",
+    "Unknown error": "An error occurred",
+    "join_success_message": "🎉 You've joined successfully! A confirmation email has been sent...",
+    "joining_loading": "Joining...",
+    "waitlist_message": "⏳ This event is currently full. You've been added to the waitlist, and we'll email you when there's room. Redirecting to the event page in 10 seconds...",
+    "event_details": "Event Details",
+    "dietary_restrictions": "Dietary Restrictions",
+    "starters": "Starters",
+    "main_course": "Main Course"
   },
   "ShareLocationFirst": {
     "step_1_title": "Share Location Plans",
