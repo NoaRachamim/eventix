@@ -532,6 +532,9 @@ import eventService from '../services/eventsService';
 import { useSendSocketMessage } from '../components/hooks/useSendSocketMessage';
 import { useSocketListener } from '../components/hooks/useSocketListener';
 import { useCategoryActions } from "./CategoryAction";
+import AddDishButton from './AddDishButton';
+
+
 
 
 const MenuDisplay: React.FC = () => {
@@ -570,6 +573,42 @@ const MenuDisplay: React.FC = () => {
     };
     getUser();
   }, []);
+
+  //   const [triggerUpdate, setTriggerUpdate] = useState<number>(0);
+
+
+  // useEffect(() => {
+  //   const fetchData = async () => {
+  //     const response = await fetchAssignedMenuItems();
+  //     if (response.success) {
+  //       setAssignedMenuItems(response.assignedMenuItems); // ← ✅ מתוקן
+  //     } else {
+  //       console.error("שגיאה בשליפת מנות: ", response);
+  //     }
+  //   };
+
+  //   fetchData();
+  // }, [triggerUpdate]);
+  const [triggerUpdate, setTriggerUpdate] = useState<number>(0);
+  useEffect(() => {
+    const fetchData = async () => {
+      if (!eventId) return;
+
+      try {
+        const response = await fetchAssignedMenuItems(eventId);
+        if (response.success) {
+          setAssignedMenuItems(response.assignedMenuItems); // ← ודאי שזה השם הנכון!
+        } else {
+          console.error("ריענון נכשל:", response);
+        }
+      } catch (err) {
+        console.error("שגיאת רשת בריענון:", err);
+      }
+    };
+
+    fetchData();
+  }, [triggerUpdate]);
+
 
   const loadMenu = async () => {
     setLoading(true);
@@ -787,15 +826,69 @@ const MenuDisplay: React.FC = () => {
   //   }
   // };
 
+  // const handleDropOnCategory = async (
+  //   e: React.DragEvent<HTMLDivElement>,//מי נגרר אל הקטגוריה שאני נמצאת בה
+  //   categoryId: string//הקטגוריה שהגעתי אליה -היעד
+  // ) => {
+  //   e.preventDefault();
+  //   const mealName = e.dataTransfer.getData("text/plain");
+  //   const meal = meals.find(m => m.name === mealName);
+  //   if (!meal || !user) return;
+  //   // הפעולה החדשה שאני רוצה לשלוח לפונקציית ההוספה
+  //   const action: MenuAction = {
+  //     id: "",
+  //     eventId: eventId!,
+  //     userId: user.id,
+  //     actionType: type,
+  //     timestamp: meal.createdAt,
+  //     actionData: {
+  //       itemId: '',
+  //       name: meal.name,
+  //       notes: meal.notes,
+  //       tags: meal.tags,
+  //       assignedTo: user.id,
+  //       categoryId: categoryId,
+  //       position: meal.position,
+  //       newPosition: 0,
+  //       isCategory: false
+  //     }
+  //   };
+  //   try {
+  //     await sendMenuAction(action, user.id);//שליחה לפונקציית ההוספה
+  //     const newItem: AssignedMenuItem = {
+  //       item: {
+  //         ...meal,
+  //         id: action.actionData.itemId!,
+  //         categoryId
+  //       },
+  //       assignedUser: user
+  //     };
+  //     setAssignedMenuItems(prev => (prev ? [...prev, newItem] : [newItem]));
+  //   } catch (err) {
+  //     console.error("שגיאה בהוספת מנה בגרירה:", err);
+  //   }
+  //   sendSocketMessage.send({
+  //     type: 'dish',
+  //     action: 'add',
+  //     payload: {
+  //       ...action.actionData,
+  //       itemId: action.actionData.itemId ?? '',
+  //       assignedUser: {
+  //         id: user.id,
+  //         name: user.name,
+  //       },
+  //     },
+  //   });
+  // };
   const handleDropOnCategory = async (
-    e: React.DragEvent<HTMLDivElement>,//מי נגרר אל הקטגוריה שאני נמצאת בה
-    categoryId: string//הקטגוריה שהגעתי אליה -היעד
+    e: React.DragEvent<HTMLDivElement>,
+    categoryId: string
   ) => {
     e.preventDefault();
     const mealName = e.dataTransfer.getData("text/plain");
     const meal = meals.find(m => m.name === mealName);
     if (!meal || !user) return;
-    // הפעולה החדשה שאני רוצה לשלוח לפונקציית ההוספה
+
     const action: MenuAction = {
       id: "",
       eventId: eventId!,
@@ -803,43 +896,54 @@ const MenuDisplay: React.FC = () => {
       actionType: type,
       timestamp: meal.createdAt,
       actionData: {
-        itemId: '',
+        itemId: '', // יהיה מעודכן לפי מה שהשרת מחזיר
         name: meal.name,
         notes: meal.notes,
         tags: meal.tags,
         assignedTo: user.id,
-        categoryId: categoryId,
+        categoryId,
         position: meal.position,
         newPosition: 0,
         isCategory: false
       }
     };
+
     try {
-      await sendMenuAction(action, user.id);//שליחה לפונקציית ההוספה
+      // שינוי: קבלת המנה שנוצרה מהשרת (כולל ID)
+      const newItemData = await sendMenuAction(action, user.id);
+      
+
       const newItem: AssignedMenuItem = {
+        assignedUser: user,
         item: {
           ...meal,
-          id: action.actionData.itemId!,
-          categoryId
+          id: newItemData?.itemId || newItemData?.id || '',
+          categoryId,
         },
-        assignedUser: user
       };
-      setAssignedMenuItems(prev => (prev ? [...prev, newItem] : [newItem]));
+
+      // עדכון הרשימה עם המנה החדשה
+      setAssignedMenuItems(prev => [...(prev ?? []), newItem]);
+
+      // שליחת הודעה ל־socket
+      sendSocketMessage.send({
+        type: 'dish',
+        action: 'add',
+        payload: {
+          ...action.actionData,
+          itemId: newItem.item.id, 
+          assignedUser: {
+            id: user.id,
+            name: user.name,
+          },
+        },
+      });
+
     } catch (err) {
       console.error("שגיאה בהוספת מנה בגרירה:", err);
     }
-    sendSocketMessage.send({
-      type: 'dish',
-      action: 'add',
-      payload: {
-        ...action.actionData,
-        itemId: action.actionData.itemId ?? '',
-        assignedUser: {
-          id: user.id,
-          name: user.name,
-        },
-      },
-    });
+    await loadMenu();
+    setTriggerUpdate(prev => prev + 1);
   };
 
   if (loading) {
@@ -1131,6 +1235,14 @@ const MenuDisplay: React.FC = () => {
                       </button>
                     </div>
                   )}
+                  {loggedInUserId === createdBy && (
+                    <>
+                      <AddDishButton
+                        assignedMenuItemsProps={assignedMenuItems}
+                      />
+                    </>
+                  )}
+
                   {categoryDishes?.length === 0 ? (
                     <p className="text-sm text-gray-400 italic">{t('MenuDisplay.no_dishes_in_category')}</p>
                   ) : (
@@ -1138,8 +1250,18 @@ const MenuDisplay: React.FC = () => {
                       {categoryDishes?.map(({ item, assignedUser }) => {
                         const isAssigned = !!assignedUser;
                         const isMine = assignedUser?.id === loggedInUserId;
+
                         return (
-                          <div key={item.id} className="flex justify-between items-center px-4 py-3 rounded-lg border bg-gray-50 hover:bg-gray-100 transition">
+                          <div
+                            key={item.id} // 🔧 ודא שימוש במזהה אמיתי
+                            className="flex justify-between items-center px-4 py-3 rounded-lg border bg-gray-50 hover:bg-gray-100 transition"
+                          >
+
+                            {/* {categoryDishes?.map(({ item, assignedUser }) => {
+                        const isAssigned = !!assignedUser;
+                        const isMine = assignedUser?.id === loggedInUserId;
+                        return (
+                          <div key={item.id} className="flex justify-between items-center px-4 py-3 rounded-lg border bg-gray-50 hover:bg-gray-100 transition"> */}
                             <div className="flex flex-col sm:flex-row sm:items-center sm:gap-6 w-full">
                               <div className="flex-1">
                                 <span className="text-base font-medium text-gray-800">{item.name}</span>

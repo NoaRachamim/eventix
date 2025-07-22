@@ -135,6 +135,24 @@
     "no_dishes_in_category": "No dishes in this category.",
     "no_event_id": "No event ID provided."
   },
+  "addDish": {
+  "alert": {
+    "error": "Failed to add dish:",
+    "success": "Dish added successfully!",
+    "unknownEvent": "Unknown event",
+    "unknownUser": "Unknown user"
+  },
+    "inCorrectInput": {
+      "nothing": "Please enter a name for the dish",
+      "short": "Dish name is too short",
+      "startDigit": "Dish name cannot start with a digit"
+    },
+    "insertNewDish": "Enter a new dish",
+    "newDishPlaceholder": "e.g., Vegan stir-fry",
+    "mainButtonName": "Add Dish",
+    "addButton": "Add",
+    "cancelButton": "Cancel"
+  },
   "messages": {
     "categoryUpdated": ":white_check_mark: Category updated successfully",
     "categoryDeleted": ":wastebasket: Category deleted successfully",

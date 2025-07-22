@@ -49,7 +49,7 @@ export async function addCategory(cat: MenuAction, user: User) {
   }
 }
 
-//עדכון מנה
+//עדכון קטגוריה
 //רק למנהל
 export async function updateCategory(cat: MenuAction, user: User) {
   try {
@@ -131,15 +131,35 @@ export async function addDish(dish: MenuAction, user: User) {
   } else {
     console.log(" המנה נוספה בהצלחה:", data);
     //שליחת הודעה ל webSocket
-    broadcastMessage({ 
+    broadcastMessage({
       type: 'dish',
       action: 'add',
       payload: {
-        itemId: dish.actionData.itemId,
-        name: dish.actionData.name
+        itemId: data[0]?.itemid ?? '', // ← אם מתקבל מזהה אמיתי
+        name: dish.actionData.name,
+        notes: dish.actionData.notes ?? '',
+        tags: dish.actionData.tags ?? [],
+        assignedUser: {
+          id: user.id,
+          name: user.name
+        },
+        categoryId: dish.actionData.categoryId,
+        position: dish.actionData.position,
+        isCategory: dish.actionData.isCategory ?? false,
+        createdAt: dish.timestamp,
+        updatedAt: dish.timestamp
       }
     });
-    return { status: 200, body: { success: true, data: data }, newItem: data[0]};
+
+    // return { status: 200, body: { success: true, data: data }, newItem: data[0]};
+    return {
+      status: 200,
+      body: {
+        success: true,
+        newItem: data[0], // זה כולל את ה־itemId שנוצר
+      }
+    };
+
   }
 }
 
@@ -349,7 +369,7 @@ export async function undoAction(act: MenuAction, user: User) {
   } else {
     console.log(" הפעולה בוטלה בהצלחה:", data);
     //שליחת הודעה ל webSocket
-    broadcastMessage({ 
+    broadcastMessage({
       type: act.actionData.isCategory ? "category" : "dish",
       action: "undo",
       payload: {

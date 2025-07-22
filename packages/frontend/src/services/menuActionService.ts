@@ -16,6 +16,7 @@ export const addMenuAction = async (menuAction: MenuAction): Promise<boolean> =>
     throw new Error(err.response.data.error || 'Failed to add category');
   }
 }
+
 interface AssignedMenuResponse {
   success: boolean;
   eventName?: string;
@@ -45,8 +46,20 @@ export const fetchAssignedMenuItems = async (eventId?: string): Promise<Assigned
     throw new Error(response.error || 'Failed to fetch assigned menu items');
   }
 };
+// export const sendMenuAction = async (menuAction: MenuAction, userId?: string) => {
+//   return await postRequest('/menu-actions', { menuAction, userId });
+// };
 export const sendMenuAction = async (menuAction: MenuAction, userId?: string) => {
-  return await postRequest('/menu-actions', { menuAction, userId });
+  const response = await postRequest('/menu-actions', { menuAction, userId });
+
+  if (response && (response as any).success && (response as any).newItem) {
+    
+    return (response as any).newItem; // גישה דינאמית בלי צורך ב־interface
+  } else {
+    throw new Error((response as any)?.error || 'שגיאה בשליחת הפעולה');
+  }
 };
+
+
 
 
