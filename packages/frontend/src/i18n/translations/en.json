@@ -621,20 +621,10 @@
     "view_summary": "View Summary",
     "thanks": "Thanks"
   }
-,
 
 
-"AppHome":{
-  "shabat_title": "Shabbat Synchronization",
-  "shabat_second_title": "Weekly Coordination",
-  "shabat_description": "Coordinate with family and friends where to spend Shabbat and holidays",
-  "event_title": "Event Planning",
-  "event_second_title": "Potluck Coordination",
-  "event_description": "Organize potluck events with smart food coordination and avoid duplication",
-  "meal_train_title": "Meal Train",
-  "meal_train_second_title": "Care Coordination",
-  "meal_train_description": "Support families during challenging times with coordinated meal delivery"
-}}
+
+}
   
 
 }

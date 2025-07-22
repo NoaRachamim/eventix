@@ -9,6 +9,7 @@ const router = Router();
 router.get('/meal-trains', MealTrainController.getAllMealTrains);
 router.post('/meal-trains', MealTrainController.createMealTrain);
 router.put('/meal-trains/:id', MealTrainController.updateMealTrain); // עדכון רכבת הארוחות
+router.get('/meal-trains/check-admin/:meal_train_id', MealTrainController.checkIfAdmin);
 
 // עבור טבלת meal_train_dates
 router.get('/meal-train-dates', MealTrainController.getAllMealTrainDates);

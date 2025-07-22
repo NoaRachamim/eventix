@@ -102,4 +102,16 @@ export class MealTrainService {
     if (error) throw new Error(error.message);
     return data;
   }
+  public async isAdmin(mealTrainId: string, userId: string): Promise<boolean> {
+    const { data, error } = await supabase
+        .from(tableNameMealTrains)
+        .select('admin_user_id')
+        .eq('id', mealTrainId)
+        .single();
+
+    if (error) throw new Error(error.message);
+    
+    return data.admin_user_id === userId;
+}
+
 }

@@ -3,9 +3,10 @@ import { Request, Response } from 'express';
 import { MealTrainService } from '../services/meal_train.service';
 import { MealTrain, MealTrainDate } from '@eventix/shared';
 import { sendMail } from '../services/email.Service';
+; // פונקציה לבדוק אם המשתמש הוא מנהל
+
 import { getMealTrainsForUser } from '../services/meal_trains.sevice'; // פונקציה לקבלת רכבות הארוחות למשתמש
 const mealTrainService = new MealTrainService();
-
 export const MealTrainController = {
   // קבלת כל רכבות הארוחות
   getAllMealTrains: async (req: Request, res: Response) => {
@@ -107,5 +108,18 @@ export const MealTrainController = {
   } catch (err) {
     res.status(500).json({ error: (err as Error).message });
   }
-}
+},
+// פונקציה לבדוק אם המשתמש הוא מנהל
+checkIfAdmin: async (req: Request, res: Response) => {
+    const { meal_train_id } = req.params; // קבלת מזהה רכבת הארוחות
+    const userId = (req as any).user.userId; // קבלת מזהה המשתמש הנוכחי
+
+    try {
+        const isAdmin = await mealTrainService.isAdmin(meal_train_id, userId);
+        res.json({ success: true, isAdmin });
+    } catch (error: any) {
+        res.status(500).json({ success: false, error: error.message });
+    }
+},
+
 };
