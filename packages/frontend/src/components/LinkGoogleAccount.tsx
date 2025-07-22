@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { toast } from 'react-toastify';
 import { linkGoogleAccount } from '../services/usersService';
 
@@ -13,11 +13,10 @@ interface LinkGoogleAccountProps {
 }
 
 const LinkGoogleAccount = ({ onLinked }: LinkGoogleAccountProps) => {
-  const [linkStatus, setLinkStatus] = useState<'linked' | 'not-linked' | 'loading'>('loading');
   const handleCredentialResponse = async (response: any) => {
     const token = response.credential;
     try {
-      const { googleId, email } = await linkGoogleAccount(token);
+      const { googleId } = await linkGoogleAccount(token);
       onLinked(googleId)
       toast.success('The account is linked successfully!');
     } catch (error: any) {
@@ -49,7 +48,7 @@ const LinkGoogleAccount = ({ onLinked }: LinkGoogleAccountProps) => {
       }
     }, 100);
     return () => clearInterval(interval);
-  }, []);
+  }, [handleCredentialResponse]);
 
   return (
     <div>

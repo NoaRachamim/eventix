@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 //Defines what the information contained within the token looks like
-interface JwtPayload {
+export interface JwtPayload {
     userId: string;
     email?: string;
     role?: string; // Optional, can be used for role-based access control
@@ -13,11 +13,26 @@ export const authMiddleware = async (
     res: Response,
     next: NextFunction
 ) => {
+  // try {
+  //   const token = req.cookies?.token; 
+  // console.log('Cookies:', req.cookies);
+
+  //   // if (!token) {
+  //   //   return res.status(401).json({ message: "Missing token" });
+  //   // }
+
+  //   // const decoded = jwt.verify(token, process.env.JWT_SECRET!) as JwtPayload;
+  //   // req.user = decoded;
+  //   // console.log(`User authenticated: ${decoded.email}`);
+  //   next();
+  // } catch (error) {
+  //   return res.status(403).json({ message: "Invalid or expired token" });
+  // }
     const accessToken = req.cookies?.accessToken;
     const refreshToken = req.cookies?.refreshToken;
     const lastActivity = req.cookies?.lastActivity;
     const now = Date.now();
-   
+
 
     console.log("🔐 Auth Middleware triggered");
     console.log("📦 Cookies received:", {
@@ -32,7 +47,7 @@ export const authMiddleware = async (
             const decoded = jwt.verify(accessToken, process.env.JWT_SECRET!) as JwtPayload;
             //Put the information that came from the JWT on the req object.
             req.user = decoded;
-            
+
             res.cookie('lastActivity', now.toString(), {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',
@@ -79,9 +94,9 @@ export const authMiddleware = async (
             console.log(`🔁 Access token refreshed - userId: ${decodedRefresh.userId}`);
             return next();
         }
-
         console.log("❌ No valid tokens provided - access denied");
         return res.status(401).json({ message: "Missing token" });
+
     } catch (err) {
         console.log("🚫 Token verification failed:", err);
         return res.status(403).json({ message: "Invalid or expired token" });

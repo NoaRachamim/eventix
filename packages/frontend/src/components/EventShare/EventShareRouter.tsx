@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { fetchEventByToken } from "../../services/eventsService";
 import EventPreview from './EventPreview';
-import EventFullView from "./EventFullView";
 import EventExpired from "./EventExpired";
 import EventShareView from "./EventShareView";
 import {EventDetailsView} from '@eventix/shared'
@@ -31,7 +30,7 @@ const EventShareRouter: React.FC = () => {
         console.warn("error:", err.message);
         setIsExpired(true);
       });
-  }, [token]);
+  }, [token]) ;
 
   if (isExpired) return <EventExpired />;
   if (!event) return <div>טוען את פרטי האירוע...</div>;

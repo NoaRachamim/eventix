@@ -1,5 +1,5 @@
-import { MenuAction, MenuActionData, User } from "@eventix/shared";
-import { time } from "console";
+
+import { MenuAction, User } from "@eventix/shared";
 export const columnMappings = {
     user_events:{
  toSnake: {
@@ -15,27 +15,50 @@ export const columnMappings = {
         event_id: 'eventId',
         role: 'role',
         joined_at: 'joinedAt',
-       
       } as const,
-    }
+    },
+ connectionLocationsMapper:{
+   toSnake: {
+       createdAt:'created_at',
+       accountIdA:'account_a_id',
+       locationIdA:'location_a_id',
+       accountIdB:'account_b_id',
+       locationIdB:'location_b_id',
+      } as const,
+      toCamel: {
+        created_at: 'createdAt',
+        account_a_id: 'accountIdA',
+        location_a_id: 'locationIdA',
+        account_b_id: 'accountIdB',
+        location_b_id: 'locationIdB',
+      } as const,
+    },
     // ... אפשר להוסיף טבלאות נוספות כאן
-,
   events: {
     toSnake: {
       mealType: 'meal_type',
       expectedCount: 'expected_count',
+      actualCount: 'actual_count',
       createdBy: 'created_by',
       createdAt: 'created_at',
       updatedAt: 'updated_at',
+      isLimited:'is_limited'
+
+
     } as const,
     toCamel: {
       meal_type: 'mealType',
       expected_count: 'expectedCount',
+      actual_count: 'actualCount',
       created_by: 'createdBy',
       created_at: 'createdAt',
       updated_at: 'updatedAt',
+      is_limited:'isLimited'
+
+
     } as const,
   },
+  
   userDietaryRestriction: {
     toSnake: {
       userId: 'user_id',
@@ -43,7 +66,7 @@ export const columnMappings = {
     } as const,
     toCamel: {
       user_id: 'userId',
-      dietary_restrictionId: 'dietaryRestrictionId',  
+      dietary_restrictionId: 'dietaryRestrictionId',
     } as const,
   },
   users: {
@@ -62,6 +85,7 @@ export const columnMappings = {
       updated_at: 'updatedAt'
     } as unknown as Record<string, keyof User>,
   }, // סגירת האובייקט users
+
   shareLinks: {
     toCamel: {
       event_id: 'eventId',
@@ -80,6 +104,7 @@ export const columnMappings = {
       createdAt: 'created_at',
     },
   },
+
   menuActions: {
     toSnake: {
       eventId: 'eventid',
@@ -96,6 +121,7 @@ export const columnMappings = {
       updated_at: 'updatedAt',
     } as unknown as Record<string, keyof MenuAction>,
   },
+
   menuActionsData: {
     toSnake: {
       itemId: 'itemid',
@@ -113,8 +139,18 @@ export const columnMappings = {
     } as const,
   },
 
-  // ... אפשר להוסיף טבלאות נוספות כאן
+  userActivity: {
+    toSnake: {
+      userId: 'user_id',
+      appName: 'app_name',
+    } as const,
+    toCamel: {
+      user_id: 'userId',
+      app_name: 'appName',
+    } as const,
+  },
 };
+
 
 // פונקציה גנרית להמרת מפתחות
 export function mapKeys<T>(obj: any, map: Record<string, keyof T>): T {
@@ -122,3 +158,4 @@ export function mapKeys<T>(obj: any, map: Record<string, keyof T>): T {
     Object.entries(obj).map(([k, v]) => [map[k] || k, v])
   ) as T;
 }
+

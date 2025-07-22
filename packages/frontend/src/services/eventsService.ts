@@ -1,8 +1,7 @@
 import { Event, AccessLevel } from '@eventix/shared';
 import { EventResponse, EventsResponse } from '@eventix/shared';
 import { EventDetailsView } from '@eventix/shared/src';
-import { getRequest, postRequest } from './apiServices';
-
+import { getRequest, postRequest, putRequest, deleteRequest } from './apiServices';
 export interface SharedEventResponse {
   success: boolean;
   error?: string;
@@ -18,6 +17,12 @@ interface JoinEventResponse {
   data: Event;
   error?: string;
 }
+interface UserEventsResponse {
+  success: boolean;
+  data: (Event & { role: string })[];
+  total: number; // סך כל הפריטים לאחר סינון
+}
+const PAGE_SIZE_DEFAULT = 150;
 
 const eventService = {
   getEvents: async (page: number = 1, limit: number = 5): Promise<{
@@ -25,24 +30,55 @@ const eventService = {
     data: Event[];
     totalPages: number;
     currentPage: number;
+    totalItems:number
   }> => {
-    const response = await getRequest<EventsResponse>(`/events/`);
-    return {
+
+     const response = await getRequest<EventsResponse>(`/events?page=${page}&limit=${limit}`);
+   console.log("aaa",response.data)
+     return {
       success: response.success,
       data: response.data,
-      totalPages: response.totalPages || 1,
-      currentPage: response.currentPage || 1,
+      totalPages: response.totalPages ?? 1,
+      currentPage: response.currentPage ?? 1,
+      totalItems:response.totalItems??0
     };
   },
 
-  getEventById: async (eventId: string): Promise<Event> => {
-    const response = await getRequest<EventResponse>(`/events/${eventId}`);
+  getEventById: async (eventId: string, checkAuth: boolean = true): Promise<Event> => {
+  const url = `/events/${eventId}?checkAuth=${checkAuth}`;
+  const response = await getRequest<EventResponse>(url);
+
+  if (response.success && response.data) {
+    return response.data;
+  }
+  throw new Error(response.error || 'Failed to fetch event');
+},
+
+  // Update event function
+  updateEvent: async (id: string, updatedData: Partial<Event>): Promise<Event> => {
+    const response = await putRequest<EventResponse>(`/events/${id}`, updatedData);
     if (response.success && response.data) {
       return response.data;
     }
-    throw new Error(response.error || 'Failed to fetch event');
+    throw new Error(response.error || 'Failed to update event');
   },
 
+  // Delete event function
+  delete: async (id: string): Promise<void> => {
+    const response = await deleteRequest<EventResponse>(`/events/${id}`);
+    if (!response.success) {
+      throw new Error(response.error || 'Failed to delete event');
+    }
+  },
+  // Create event function
+  createEvent: async (eventData: any): Promise<Event> => {
+    const response = await postRequest<EventResponse>(`/events`, eventData);
+    if (response.success && response.data) {
+      return response.data;
+    }
+    throw new Error(response.error || 'Failed to create event');
+  },
+  
   fetchEventDetails: async (eventId: string): Promise<Event> => {
     const response = await getRequest<EventResponse>(`/events/${eventId}`);
     if (response.success && response.data) {
@@ -115,7 +151,52 @@ const eventService = {
       throw new Error(errorMessage);
     }
   },
+
+  getUserEventsWithFilter: async (
+    page: number = 1,
+    limit: number = PAGE_SIZE_DEFAULT,
+    filters: Record<string, any> = {}
+  ): Promise<{
+    success: boolean;
+    data: (Event & { role: string })[];
+    totalPages: number;
+    currentPage: number;
+    totalItems: number;
+  }> => {
+    // בניית query string עם page, limit ושאר המסננים
+    const params = new URLSearchParams({
+      page: page.toString(),
+      pageSize: limit.toString(),
+      ...filters,
+    });
+
+    const response = await fetch(`/api/user/events?${params.toString()}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error('Failed to fetch user events');
+    }
+
+    const json: UserEventsResponse = await response.json();
+
+    const totalItems = json.total ?? 0;
+    const totalPages = Math.max(1, Math.ceil(totalItems / limit));
+
+    return {
+      success: json.success,
+      data: json.data,
+      totalPages,
+      currentPage: page,
+      totalItems,
+    };
+  },
 };
+
 
 // כאן מייצאים גם את הפונקציות עצמן
 export const {
@@ -123,7 +204,8 @@ export const {
   getEventById,
   fetchEventDetails,
   fetchEventByToken,
-  handleJoinEvent
+  handleJoinEvent,
+  getUserEventsWithFilter
 } = eventService;
 
 export default eventService;

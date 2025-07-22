@@ -1,13 +1,8 @@
 // ייבוא של nodemailer – ספרייה לשליחת מיילים
 import nodemailer from 'nodemailer';
-
 // ייבוא dotenv – כדי לטעון משתני סביבה מקובץ .env
 import dotenv from 'dotenv';
-
-
-
 dotenv.config(); // טוען את משתני הסביבה (EMAIL_USER, EMAIL_PASS) לקובץ process.env
-
 // הגדרה של transporter – אובייקט דרכו שולחים מייל
 const transporter = nodemailer.createTransport({
   service: 'gmail', // מציין שנשתמש בשירות Gmail
@@ -19,13 +14,11 @@ const transporter = nodemailer.createTransport({
     rejectUnauthorized: false // מונע שגיאות של תעודות SSL. מתאים לפיתוח בלבד!
   }
 });
-
 // ממשק שמגדיר את מבנה התוצאה שהפונקציה תחזיר
 interface SendMailResult {
   success: boolean;     // האם השליחה הצליחה
   error?: Error;        // אם נכשל – תכיל את השגיאה
 }
-
 // פונקציה אסינכרונית ששולחת מייל
 export async function sendMail(
   to: string,            // כתובת הנמען
@@ -40,7 +33,6 @@ export async function sendMail(
       subject, // נושא
       text     // גוף ההודעה
     });
-
     // אם הצליח – הודעה ללוג
     console.log(`${to} המייל נשלח אל`);
     return { success: true }; // מחזיר הצלחה
@@ -53,3 +45,9 @@ export async function sendMail(
     };
   }
 }
+
+
+
+
+
+

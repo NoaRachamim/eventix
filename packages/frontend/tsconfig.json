@@ -1,6 +1,6 @@
-
 {
   "compilerOptions": {
+    "strictNullChecks": true,
     "target": "es5",
     "lib": [
       "dom",
@@ -19,7 +19,9 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    // "typeRoots": ["./node_modules/@types", "./src/i18n"]
+
   },
   "include": [
     "src"

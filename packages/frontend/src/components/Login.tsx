@@ -6,41 +6,54 @@ import { FaEnvelope, FaLock } from "react-icons/fa";
 import styles from "../css/Login.module.css";
 import LoginPage from "./LoginPage";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import { loginUser } from "../services/usersService";
+import { fetchAuthenticatedUser, loginUser } from "../services/usersService";
+import { useTranslation } from "react-i18next";
+import { useAuth } from '../context/AuthContext';
+import { GoogleOAuthProvider } from "@react-oauth/google";
 
 const UserIcon = FaEnvelope as React.FC;
 const UserIcon2 = FaLock as React.FC;
 const EyeIcon = FaEye as React.FC;
 const EyeSlashIcon = FaEyeSlash as React.FC;
-
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [emailError, setEmailError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-
+  const { t }: { t: (key: string) => string } = useTranslation();
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
       const loginSuccessful = await loginUser(email, password);
       if (loginSuccessful) {
-        toast.success("Login successful!");
+        toast.success(t('Login.login_successful'));
         setTimeout(() => {
           const s = localStorage.getItem('eventSharedUrl');
           if (s != null) {
             localStorage.removeItem('eventSharedUrl');
             navigate(s);
           } else {
-            navigate('/events');
-          }}, 1000);
+            (async () => {
+              try {
+                const fetchedUser = await fetchAuthenticatedUser();
+                login(fetchedUser);
+                navigate('/AppHome');
+              } catch (err) {
+                console.error('Failed to fetch user:', err);
+              }
+            })();
+          }
+        }, 1000);
       }
     } catch (error: any) {
+      console.log(error.message);
+
       toast.error(error.message || "Something went wrong");
     }
   };
-
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setEmail(value);
@@ -48,14 +61,15 @@ function Login() {
   };
 
   return (
+
     <div className={styles.container}>
       <div className={styles.card}>
-        <h1 className={styles.title}>Eventix</h1>
-        <h2 className={styles.subtitle}>Login</h2>
+        <h1 className={styles.title}>{t('title')}</h1>
+        <h2 className={styles.subtitle}>{t('Login.login')}</h2>
 
         <form onSubmit={handleSubmit} className={styles.form}>
           <div>
-            <label htmlFor="email" className={styles.label}>Email</label>
+            <label htmlFor="email" className={styles.label}>{t('Login.email')}</label>
             <div className={styles.inputWrapper}>
               <span className={styles.icon}>
                 <UserIcon />
@@ -69,11 +83,11 @@ function Login() {
                 className={styles.input}
               />
             </div>
-            {emailError && <p className={styles.errorText}>{emailError}</p>}
+            {emailError && <p className={styles.errorText}>{t('Login.email_error')}</p>}
           </div>
 
           <div>
-            <label htmlFor="password" className={styles.label}>Password</label>
+            <label htmlFor="password" className={styles.label}>{t('Login.password')}</label>
             <div className={styles.inputWrapper} style={{ position: "relative" }}>
               <span className={styles.icon}>
                 <UserIcon2 />
@@ -108,38 +122,37 @@ function Login() {
             disabled={!email || !password || !!emailError}
             className={`${styles.submitButton} ${(!email || !password || !!emailError) ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
-            Login
+            {t('Login.login')}
           </button>
+          {/* <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID!}> */}
             <LoginPage />
+          {/* </GoogleOAuthProvider> */}
 
-         
         </form>
 
         <p className={styles.linkText}>
-          Forget the password?{" "}
+          {t('Login.forgot_password')}{" "}
           <button
             type="button"
             className={styles.linkButton}
             onClick={() => navigate("/changePassword")}
           >
-            Change here
+            {t('Login.change_here')}
           </button>
         </p>
         <p className={styles.linkText}>
-          Don't have an account?{" "}
+          {t('Login.create_account')}{" "}
           <button
             type="button"
             className={styles.linkButton}
             onClick={() => navigate("/register")}
           >
-            Register here
+            {t('Login.create')}
           </button>
         </p>
-
-        <ToastContainer position="top-center" autoClose={3000} />
+        <ToastContainer aria-label="Toast notifications container" position="top-center" autoClose={3000} />
       </div>
     </div>
   );
 }
-
 export default Login;

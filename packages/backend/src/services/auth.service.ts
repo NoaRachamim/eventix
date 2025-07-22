@@ -3,18 +3,13 @@ import { createUser, findUserByGoogleId, getUserByEmail, setAuthCookies } from '
 import { saveUserDietaryRestrictions } from './dietaryRestriction.service';
 import { UserRole } from '@eventix/shared';
 import bcrypt from 'bcryptjs';
-// import jwt from 'jsonwebtoken';
 import { Response } from 'express';
-// import { User, UserRole } from '@eventix/shared'; // Importing User type from shared package
 
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
-// const ACCESS_TOKEN_EXPIRES_IN = '15m';
-// const REFRESH_TOKEN_EXPIRES_IN = '7d';
-
 
 class AuthService {
 
-  async registerGoogleUser(token: string, res: Response) {
+  async registerGoogleUser(token: string, res: Response, profile_image?: string) {
     const ticket = await client.verifyIdToken({
       idToken: token,
       audience: process.env.GOOGLE_CLIENT_ID,
@@ -31,6 +26,7 @@ class AuthService {
     if (existingUser) {
       const jwtPayload = { id: existingUser.id, email: existingUser.email };
       setAuthCookies(res, jwtPayload);
+      console.log("userData from API:", payload);
       return { isNewUser: false, user: existingUser };
     }
 
@@ -46,14 +42,16 @@ class AuthService {
       language: 'he',
       createdAt: new Date(),
       updatedAt: new Date(),
-      role:  'user' as const, // Default role, can be changed later
+      role: 'user' as const, // Default role, can be changed later
+      //אני פתחתי את הסילוש של השדה הזה
       // dietaryRestrictions: [],
-
+      profile_image: payload.picture ?? undefined, // ✅ הוספת שמירת תמונת פרופיל מגוגל אם קיימת
     });
 
     const jwtPayload = { id: newUser.id, email: newUser.email };
     setAuthCookies(res, jwtPayload);
-    
+
+    console.log("userData from API:", payload);
     return { isNewUser: true, user: newUser };
   }
 
@@ -69,6 +67,7 @@ class AuthService {
       password: string;
       language?: 'he' | 'en';
       dietaryRestrictions?: string[];
+      profileImage?: string; // ✅ תמונה (Base64)
     },
     res: Response
   ) {
@@ -91,9 +90,12 @@ class AuthService {
       createdAt: new Date(),
       updatedAt: new Date(),
       role: 'user' as const,
+
+      //אני פתחתי את הסילוש של השדה הזה
       // dietaryRestrictions: [], // ✅ הוספת שדה חובה
 
       // Default role, can be changed later // Initialize empty array for dietary restrictions
+      profile_image: payload.profileImage ?? undefined, // ✅ שמירת תמונת פרופיל
     };
 
     // Save the user to the database
@@ -112,7 +114,7 @@ class AuthService {
     return { success: true };
   }
 
-
 }
 
 export default new AuthService();
+
