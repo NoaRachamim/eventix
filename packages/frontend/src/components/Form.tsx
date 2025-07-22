@@ -5,7 +5,7 @@ import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { EventTemplate } from './eventTemplates';
 import { useEffect } from 'react';
-
+import axios  from 'axios';
 
 // אפשרות חלופית - שימוש בטקסט במקום אייקונים אם יש בעיה עם החבילה
 const CalendarIcon = () => <span className="inline-block mr-1 text-green-600">📅</span>;
@@ -33,7 +33,7 @@ interface FormData {
   mealType: MealType;
   expectedCount: number;
   isLimited: boolean; // Note: different case than in Event interface
-  thumbnail?: string;
+  thumbnail?: string | File | null;
 }
 
 // Interface for the Event type that matches the expected structure
@@ -46,7 +46,7 @@ interface EventData {
   mealType: MealType;
   expectedCount: number;
   isLimited: boolean;
-  thumbnail?: string;
+  thumbnail?: string | File | null;
   // createdBy?: string;
   updatedAt?: Date;
 }
@@ -89,33 +89,45 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess, templateData }) => {
 
 
 
-const isValidLanguage = (lang: any): lang is 'en' | 'he' => ['en', 'he'].includes(lang);
-const mealTypes: MealType[] = ['meat', 'dairy', 'vegetarian', 'vegan', 'kosher', 'bbq', 'other'];
+  const isValidLanguage = (lang: any): lang is 'en' | 'he' => ['en', 'he'].includes(lang);
+  const mealTypes: MealType[] = ['meat', 'dairy', 'vegetarian', 'vegan', 'kosher', 'bbq', 'other'];
 
-const isMealType = (value: any): value is MealType => mealTypes.includes(value);
+  const isMealType = (value: any): value is MealType => mealTypes.includes(value);
 
+  const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
 
+    setFormData({
+      ...formData,
+      thumbnail: file  // ← שומר את הקובץ עצמו
+    });
+  };
+  const toggleLanguage = () => {
+    setFormData({
+      ...formData,
+      language: formData.language === 'he' ? 'en' : 'he'
+    });
+  };
+  useEffect(() => {
+    if (templateData) {
+      const rawDatetime = templateData.datetime;
+      const formattedDatetime =
+        rawDatetime && !isNaN(Date.parse(rawDatetime))
+          ? new Date(rawDatetime).toISOString().slice(0, 16)
+          : getNowForInput();
 
-useEffect(() => {
-  if (templateData) {
-    const rawDatetime = templateData.datetime;
-    const formattedDatetime =
-      rawDatetime && !isNaN(Date.parse(rawDatetime))
-        ? new Date(rawDatetime).toISOString().slice(0, 16)
-        : getNowForInput();
-
-    setFormData(prevData => ({
-      ...prevData,
-      ...templateData,
-      language: isValidLanguage(templateData.language) ? templateData.language : 'he',
-      mealType: isMealType(templateData.mealType) ? templateData.mealType : 'meat',
-      datetime: formattedDatetime,
-    }));
-  } else {
-    setFormData(initFormData());
-  }
-}, [templateData]);
-
+      setFormData(prevData => ({
+        ...prevData,
+        ...templateData,
+        language: isValidLanguage(templateData.language) ? templateData.language : 'he',
+        mealType: isMealType(templateData.mealType) ? templateData.mealType : 'meat',
+        datetime: formattedDatetime,
+      }));
+    } else {
+      setFormData(initFormData());
+    }
+  }, [templateData]);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
@@ -133,51 +145,34 @@ useEffect(() => {
       });
     }
   };
-
-  const toggleLanguage = () => {
-    setFormData({
-      ...formData,
-      language: formData.language === 'he' ? 'en' : 'he'
-    });
-  };
-
-  const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      setFormData({
-        ...formData,
-        thumbnail: event.target?.result as string
-      });
-    };
-    reader.readAsDataURL(file);
-  };
-
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
 
     try {
-      const datetimeObj = new Date(formData.datetime);
+      const formDataToSend = new FormData();
 
-      // התאמת הנתונים לממשק של Event
-      const eventData: EventData = {
-        title: formData.title,
-        description: formData.description || '',
-        location: formData.location,
-        datetime: datetimeObj,
-        language: formData.language,
-        mealType: formData.mealType,
-        expectedCount: formData.expectedCount,
-        isLimited: formData.isLimited,
-        thumbnail: formData.thumbnail,
-        updatedAt: new Date()
-      };
+      formDataToSend.append('title', formData.title);
+      formDataToSend.append('description', formData.description || '');
+      formDataToSend.append('location', formData.location);
+      formDataToSend.append('datetime', new Date(formData.datetime).toISOString());
+      formDataToSend.append('language', formData.language);
+      formDataToSend.append('mealType', formData.mealType);
+      formDataToSend.append('expectedCount', String(formData.expectedCount));
+      formDataToSend.append('isLimited', String(formData.isLimited));
 
-      console.log('Sending event data:', eventData);
-      await eventsService.createEvent(eventData);
+      if (formData.thumbnail instanceof File) {
+        formDataToSend.append('thumbnail', formData.thumbnail); // ← חובה שהשם יתאים ל־upload.single('thumbnail')
+      }
+   
+
+      const response = await axios.post('/api/events', formDataToSend, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+        withCredentials: true
+      });
+
       toast.success(t('EditEvent.create event'), {
         position: 'top-center',
         autoClose: 2500,
@@ -187,14 +182,11 @@ useEffect(() => {
       onClose();
     } catch (error: any) {
       console.error('Error submitting form:', error);
-
       let errorMessage = t('EditEvent.error') || 'Error creating event';
       if (error.response) {
         errorMessage += ` (${error.response.status}): ${error.response.data?.message || 'Server error'}`;
-        console.log('Server response:', error.response);
       } else if (error.request) {
         errorMessage += ': No response from server';
-        console.log('Request was sent but no response:', error.request);
       } else {
         errorMessage += `: ${error.message}`;
       }
@@ -207,6 +199,7 @@ useEffect(() => {
       setIsLoading(false);
     }
   };
+
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-80 backdrop-blur-sm z-50 flex justify-center items-center p-4">
@@ -426,11 +419,17 @@ useEffect(() => {
                     htmlFor="thumbnail"
                     className="cursor-pointer flex items-center"
                   >
+
                     {formData.thumbnail ? (
                       <div className="flex items-center">
                         <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-green-500 shadow-lg">
+
                           <img
-                            src={formData.thumbnail}
+                            src={
+                              formData.thumbnail instanceof File
+                                ? URL.createObjectURL(formData.thumbnail)
+                                : formData.thumbnail || ''
+                            }
                             alt="תצוגה מקדימה"
                             className="w-full h-full object-cover"
                           />
@@ -478,11 +477,11 @@ useEffect(() => {
               </div>
             </div>
           </form>
-        </div>
-      </div>
+        </div >
+      </div >
 
       {/* CSS for toggle switches */}
-      <style>{`
+      <style > {`
         .toggle-checkbox:checked {
           right: 0;
           border-color: #16a34a;
@@ -491,7 +490,7 @@ useEffect(() => {
           transition: background-color 0.2s;
         }
       `}</style>
-    </div>
+    </div >
   );
 };
 

@@ -1,9 +1,12 @@
 import { ApexOptions } from 'apexcharts';
 import { useEffect, useState } from 'react';
 import ReactApexChart from 'react-apexcharts';
+
+
 import { useTranslation } from 'react-i18next';
 import { useMediaQuery } from 'react-responsive';
 import { apiService } from '../services/apiServices';
+const ApexChart = ReactApexChart as any;
 type RawEntry = {
   month: string;
   app_name: string;
@@ -139,7 +142,7 @@ export default function AcquisitionChart() {
       ) : hasData ? (
         <div style={{ overflowX: isMobile ? 'auto' : 'visible' }}>
           <div style={{ minWidth: isMobile ? '600px' : '100%' }}>
-            <ReactApexChart
+            <ApexChart
               options={options}
               series={series}
               type="line"

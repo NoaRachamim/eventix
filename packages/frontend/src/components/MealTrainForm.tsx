@@ -1,243 +1,702 @@
-import { useState } from "react";
-import axios from "axios";
-import styles from "../css/MealTrainFlow.module.css"
-export const MealTrainForm = () => {
+import React, { useEffect, useState } from 'react';
+import styles from '../css/MealTrainFlow.module.css';
+import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
+import i18n from '../i18n/i18n';
 
-    const [formData, setFormData] = useState({
-        name: '',
-        address: '',
-        deliveryTime: '',
-        selectedDates: [] as string[],
-        adults: '',
-        childrens: '',
-        dietaryInfo: '',
-        favoriteFoods: '',
-        extraDetails: '',
-        photo:null as File| null,
+
+
+const StepIndicator = ({ current }: { current: number }) => {
+  const steps = Array.from({ length: 6 }, (_, i) => i);
+  return (
+    <div className={styles.step_indicator}>
+      {steps.map((i) => (
+        <div
+          key={i}
+          className={`${styles.step_dot} ${i < current ? `${styles.step_dot_completed}` : i === current ? `${styles.step_dot_active}` : ''}`}
+        ></div>
+      ))}
+    </div>
+  );
+};
+
+const BasicInfoScreen = ({
+  onNext,
+  mealTrainName,
+  setMealTrainName,
+  address,
+  setAddress,
+}: {
+  onNext: () => void;
+  mealTrainName: string;
+  setMealTrainName: (name: string) => void;
+  address: string;
+  setAddress: (address: string) => void;
+}) => {
+  
+  const { t }: { t: (key: string) => string } = useTranslation();
+  return(
+  <div className={styles.container}>
+    <StepIndicator current={0} />
+    <div className={styles.screen_title}> {t('CreateMealTrain.Basic details')}</div>
+    <div className={styles.screen_subtitle}>{t('CreateMealTrain.We will create a meal train to support the family')}</div>
+    <div className={styles.form_group}>
+      <label  className={styles.form_label}>{t('CreateMealTrain.Name of the meal train')}</label>
+      <input
+        type="text"
+        className={styles.form_input}
+        placeholder= {t('CreateMealTrain.Cohen family')}
+        value={mealTrainName}
+        onChange={(e) => setMealTrainName(e.target.value)}
+      />
+    </div>
+    <div className={styles.form_group}>
+      <label className={styles.form_label}>{t('CreateMealTrain.family address')} </label>
+      <input
+        type="text"
+        className={styles.form_input}
+        placeholder={t('CreateMealTrain.address example')}
+        value={address}
+        onChange={(e) => setAddress(e.target.value)}
+      />
+    </div>
+    <button className={styles.primary_btn} onClick={onNext}>
+      {t('CreateMealTrain.next')}
+    </button>
+  </div>)
+};
+
+type LogisticsScreenProps = {
+  onNext: () => void;
+  onBack: () => void;
+  selectedTime: string;
+  setSelectedTime: (time: string) => void;
+  adultCount: number;
+  setAdultCount: (count: number) => void;
+  kidCount: number;
+  setKidCount: (count: number) => void;
+};
+
+const LogisticsScreen = ({ onNext, onBack, selectedTime, setSelectedTime, adultCount, setAdultCount, kidCount, setKidCount }: LogisticsScreenProps) => {
+
+       const { t }: { t: (key: string) => string } = useTranslation();
+//          "back":"back",
+
+       return(
+  <div className={styles.container}>
+    <StepIndicator current={1} />
+    <div className={styles.screen_title}>{t('CreateMealTrain.logistique')}</div>
+    <div className={styles.screen_subtitle} >{t('CreateMealTrain.When and for how many people to cook')}</div>
+    <div className={styles.form_group}>
+      <label className={styles.form_label}>{t('CreateMealTrain.Preffered time delvery')}</label>
+      <div className={styles.time_selector}>
+        {['morning', 'afternoon', 'evening'].map((time) => (
+          <div
+            key={time}
+            className={`${styles.time_option}  ${selectedTime === time ? `${styles.time_option_selected}` : ''}`}
+            onClick={() => setSelectedTime(time)}
+          >
+            <div>{time === 'morning' ? `${t('CreateMealTrain.morning')}` : time === 'afternoon' ? `${t('CreateMealTrain.afternoon')}` : `${t('CreateMealTrain.evening')}`}</div>
+            <div className="text-xs text-gray-500">
+              {time === 'morning' ? '09:00-12:00' : time === 'afternoon' ? '12:00-17:00' : '17:00-20:00'}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div className={styles.form_group}>
+      <label className={styles.form_label}>{t('CreateMealTrain.How many people to cook for?')}</label>
+      <div className={styles.counter_group}>
+        <div className={styles.counter}>
+          <span style={{ marginLeft: 8 }}>{t('CreateMealTrain.adults')}:</span>
+          <button className={styles.counter_btn} onClick={() => setAdultCount(Math.max(1, adultCount - 1))}>−</button>
+          <span className={styles.counter_value}>{adultCount}</span>
+          <button className={styles.counter_btn} onClick={() => setAdultCount(adultCount + 1)}>+</button>
+        </div>
+        <div className={styles.counter}>
+          <span style={{ marginLeft: 8 }}>{t('CreateMealTrain.childrens')}:</span>
+          <button className={styles.counter_btn} onClick={() => setKidCount(Math.max(0, kidCount - 1))}>−</button>
+          <span className={styles.counter_value}>{kidCount}</span>
+          <button className={styles.counter_btn} onClick={() => setKidCount(kidCount + 1)}>+</button>
+        </div>
+      </div>
+    </div>
+    <button className={styles.primary_btn} onClick={onNext}>{t('CreateMealTrain.next')}</button>
+    <button className={styles.back_btn} onClick={onBack}>← {t('CreateMealTrain.back')}</button>
+  </div>
+)};
+
+const CalendarScreen = ({
+  onBack,
+  onNext,
+  selectedDates,
+  setSelectedDates,
+}: {
+  onBack: () => void;
+  onNext: () => void;
+  selectedDates: string[];
+  setSelectedDates: (dates: string[]) => void;
+}) => {
+        const { t }: { t: (key: string) => string } = useTranslation();
+   const { i18n } = useTranslation();
+
+  const [months, setMonths] = useState<string[]>([]);
+  const [days, setDays] = useState<string[]>([]);
+    useEffect(() => {
+    if (i18n.language === "he") {
+      setMonths([
+        "ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני",
+        "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"
+      ]);
+
+      setDays(["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"]);
+    } else {
+      setMonths([
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ]);
+
+      setDays(["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
+    }
+  }, [i18n.language]); // מופעל כל פעם שהשפה משתנה
+  const [currentMonth, setCurrentMonth] = React.useState<number>(0); // 0 = ינואר
+
+
+  const toggleDate = (dateString: string) => {
+    if (selectedDates.includes(dateString)) {
+      setSelectedDates(selectedDates.filter(d => d !== dateString));
+    } else {
+      setSelectedDates([...selectedDates, dateString]);
+    }
+  };
+
+  const getDaysInMonth = (month: number, year: number) =>
+    new Date(year, month + 1, 0).getDate();
+
+  const getFirstDayOfWeek = (month: number, year: number) =>
+    new Date(year, month, 1).getDay(); // 0 = Sunday
+
+  const year = 2025;
+  const daysInMonth = getDaysInMonth(currentMonth, year);
+  const firstDay = getFirstDayOfWeek(currentMonth, year);
+  const leadingEmptyDays = (firstDay + 6) % 7; // התאמה לשבוע המתחיל ב-א'
+
+  const dates: (number | null)[] = [
+    ...Array(leadingEmptyDays).fill(null),
+    ...Array.from({ length: daysInMonth }, (_, i) => i + 1)
+  ];
+
+  return (
+    <div className={styles.container}>
+      <StepIndicator current={2} />
+      <div className={styles.screen_title}> {t('CreateMealTrain.Dates')}</div>
+      <div className={styles.screen_subtitle}>{t('CreateMealTrain.On what dates does the family need meals?')}</div>
+
+      <div style={{ textAlign: 'center', margin: '12px 0' }}>
+        <button onClick={() => setCurrentMonth((prev) => Math.max(0, prev - 1))}>←</button>
+        <strong style={{ margin: '0 12px' }}>
+          {months[currentMonth]} {year}
+        </strong>
+        <button onClick={() => setCurrentMonth((prev) => Math.min(11, prev + 1))}>→</button>
+      </div>
+
+      <div className={styles.calendar_grid}>
+        {days.map(day => (
+          <div key={day} className={styles.calendar_header}>{day}</div>
+        ))}
+        {dates.map((day, idx) => {
+          if (day === null) {
+            return <div key={`empty-${idx}`} className={styles.calendar_day}></div>;
+          }
+          const dateString = `${year}-${currentMonth + 1}-${day}`;
+          const isSelected = selectedDates.includes(dateString);
+          return (
+            <div
+              key={dateString}
+              className={`${styles.calendar_day} ${isSelected ? styles.calendar_day_selected : ''}`}
+              onClick={() => toggleDate(dateString)}
+            >
+              {day}
+            </div>
+          );
+        })}
+      </div>
+
+      {selectedDates.length > 0 && (
+        <div className={styles.selected_dates}>
+          <div className={styles.selected_dates_title}> {t('CreateMealTrain.Selected dates')}:</div>
+          {selectedDates.map(date => {
+            const [y, m, d] = date.split('-');
+            return (
+              <span className={styles.date_tag} key={date}>
+               {`${+d} ב${months[+m - 1]} ${y}`}
+              </span>
+            );
+          })}
+        </div>
+      )}
+
+      <button className={styles.primary_btn} onClick={onNext}>{t('CreateMealTrain.next')}</button>
+      <button className={styles.back_btn} onClick={onBack}>← {t('CreateMealTrain.next')}</button>
+    </div>
+  );
+};
+
+
+const DietaryPreferencesScreen = ({
+  onBack,
+  onNext,
+  allergies,
+  setAllergies,
+  preferredFoods,
+  setPreferredFoods,
+}: {
+  onBack: () => void;
+  onNext: () => void;
+  allergies: string;
+  setAllergies: (val: string) => void;
+  preferredFoods: string;
+  setPreferredFoods: (val: string) => void;
+}) => {
+         const { t }: { t: (key: string) => string } = useTranslation();
+  return (
+
+    <div className={styles.container}>
+      <StepIndicator current={3} />
+      <div className={styles.screen_title}> {t('CreateMealTrain.Dietary preferences')}</div>
+      <div className={styles.screen_subtitle}>{t('CreateMealTrain.Help volunteers know what to cook')}</div>
+
+      <div className={styles.form_group}>
+        <label className={styles.form_label}> {t('CreateMealTrain.Allergies and dietary restrictions')} </label>
+        <textarea
+          className={styles.form_textarea}
+          placeholder={t('CreateMealTrain.For example nut allergy kosher vegetarian')}
+          value={allergies}
+          onChange={(e) => setAllergies(e.target.value)}
+        />
+      </div>
+
+      <div className={styles.form_group}>
+        <label className={styles.form_label}>{t('CreateMealTrain.Favorite foods')}  <span className={styles.optional}>(רשות)</span></label>
+        <textarea
+          className={styles.form_textarea}
+          placeholder={t('CreateMealTrain.for example...')}
+          value={preferredFoods}
+          onChange={(e) => setPreferredFoods(e.target.value)}
+        />
+      </div>
+
+      <button className={styles.primary_btn} onClick={onNext}>{t('CreateMealTrain.next')}</button>
+      <button className={styles.back_btn} onClick={onBack}>← {t('CreateMealTrain.back')}</button>
+    </div>
+  );
+};
+
+
+
+const ExtraDetailsScreen = ({
+  onNext,
+  onBack,
+  extraDetails,
+  setExtraDetails,
+  photo,
+  setPhoto,
+}: {
+  onNext: () => void;
+  onBack: () => void;
+  extraDetails: string;
+  setExtraDetails: (details: string) => void;
+  photo: File | null;
+  setPhoto: (file: File | null) => void;
+}) => {
+  const handlePhotoUpload = () => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = (e: any) => {
+      if (e.target.files && e.target.files[0]) {
+        setPhoto(e.target.files[0]);
+      }
+    };
+    input.click();
+  };
+         const { t }: { t: (key: string) => string } = useTranslation();
+  return (
+
+    <div className={styles.container}>
+      <StepIndicator current={4} />
+      <div className={styles.screen_title}> {t('CreateMealTrain.more details')}</div>
+      <div className={styles.screen_subtitle}>{t('CreateMealTrain.Additional information to help volunteers')}</div>
+
+      <div className={styles.form_group}>
+        <label className={styles.form_label_optional}>{t('CreateMealTrain.more details')} </label>
+        <textarea
+          className={styles.form_textarea}
+          placeholder={t('CreateMealTrain.For example There are dogs in the yard we need to coordinate with the neighbor')}
+          value={extraDetails}
+          onChange={(e) => setExtraDetails(e.target.value)}
+        />
+      </div>
+
+      <div className={styles.form_group}>
+        <label className={styles.form_label_optional}> {t('CreateMealTrain.Photo of the family')} </label>
+        <div
+          className={styles.photo_upload}
+          onClick={handlePhotoUpload}
+          style={{ cursor: 'pointer' }}
+          title={t('CreateMealTrain.Click to add a picture')}
+        >
+          <div className={styles.photo_upload_icon}>📷</div>
+          <div className={styles.photo_upload_text}>
+            {photo ? photo.name : `${t('CreateMealTrain.Add image (optionnaly)')}`}
+          </div>
+        </div>
+      </div>
+
+      <button className={styles.primary_btn} onClick={onNext}>{t('CreateMealTrain.next')}</button>
+      <button className={styles.back_btn} onClick={onBack}>← {t('CreateMealTrain.back')}</button>
+    </div>
+  );
+};
+const ReviewScreen = ({
+  onBack,
+  onNext,
+  basicInfo,
+  logistics,
+  selectedDates,
+  dietaryPreferences,
+  extraDetails,
+  photo,
+}: {
+  onBack: () => void;
+  onNext: () => void;
+  basicInfo: {
+    mealTrainName: string;
+    address: string;
+  };
+  logistics: {
+    selectedTime: string;
+    adultCount: number;
+    kidCount: number;
+  };
+  selectedDates: string[];
+  dietaryPreferences: {
+    allergies: string;
+    preferredFoods: string;
+  };
+  extraDetails: string;
+  photo: File | null;
+}) => {
+  const hebrewMonths = [
+    'ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני',
+    'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'
+  ];
+
+  // פורמט להצגת תאריכים - לדוגמה: "18-20, 22 בדצמבר"
+  // כאן נעשה פשוט איחוד של התאריכים לפי חודש, אפשר להרחיב לפי צורך
+  const groupDatesByMonth = () => {
+    const grouped: Record<string, number[]> = {};
+    selectedDates.forEach(dateStr => {
+      const [, m, d] = dateStr.split('-');
+      if (!grouped[m]) grouped[m] = [];
+      grouped[m].push(Number(d));
     });
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        const { name, value } = e.target;
-        setFormData({ ...formData, [name]: value });
-    };
-    
-const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-  const newDate = e.target.value;
-  if (newDate && !formData.selectedDates.includes(newDate)) {
-    setFormData((prev) => ({
-      ...prev,
-      selectedDates: [...prev.selectedDates, newDate],
-    }));
-  }
-};
-
-    const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file=e.target.files?.[0]
-        if(file){
-            setFormData({ ...formData, photo:file });
-        }
-        
-    };
-const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-  e.preventDefault();
-
-  const data = new FormData();
-
-  data.append("name", formData.name);
-  data.append("address", formData.address);
-  data.append("deliveryTime", formData.deliveryTime);
-  data.append("adults", formData.adults);
-  data.append("childrens", formData.childrens);
-  data.append("dietaryInfo", formData.dietaryInfo);
-  data.append("favoriteFoods", formData.favoriteFoods);
-  data.append("extraDetails", formData.extraDetails);
-
-  // מערך תאריכים - נשלח כל תאריך בנפרד עם אותו שם
-  formData.selectedDates.forEach(date => {
-    data.append("selectedDates[]", date);
-  });
-
-  if (formData.photo) {
-    data.append("photo", formData.photo);
-  }
-
-  try {
-    // const response = await axios.post("http://localhost:3001/api/meal-trains", data, {
-    //   headers: { "Content-Type": "multipart/form-data" },
-    // });
-
-    alert("המערך נוצר בהצלחה!");
-    // console.log(response.data);
-  } catch (error) {
-    console.error("שגיאה בשליחה:", error);
-    alert("אירעה שגיאה ביצירת מערך הארוחות.");
-  }
-};
+    return Object.entries(grouped).map(([month, days]) => {
+      days.sort((a, b) => a - b);
+      // מציג ימים מופרדים בפסיקים - אפשר לשפר לקבוצות טווחים אם תרצה
+      return `${days.join(', ')} ב${hebrewMonths[Number(month) - 1]}`;
+    }).join('; ');
+  };
+ const { t }: { t: (key: string) => string } = useTranslation();
+  const timeLabels: Record<string, string> = {
+    morning: ` (09:00-12:00)' ${t('CreateMealTrain.morning')}`,
+    afternoon:` (12:00-17:00) ${t('CreateMealTrain.after noon')}'`,
+    evening: ` (17:00-20:00)  ${t('CreateMealTrain.evening')}`,
+  };
 
  
+  return (
+    <div className={styles.container}>
+      <StepIndicator current={5} />
+      <div className={styles.screen_title}> {t('CreateMealTrain.Creation and summary')}</div>
+      <div className={styles.screen_subtitle}>{t('CreateMealTrain.Check the details before creating the meal train')}</div>
 
+      <div className={styles.meal_train_preview}>
+        <div className={styles.preview_title}>{basicInfo.mealTrainName || `${t('CreateMealTrain.Last Name')}`}</div>
+        <div className={styles.preview_detail}>📍 {basicInfo.address || `${t('CreateMealTrain.address')}`}</div>
+        <div className={styles.preview_detail}>🕐  {t('CreateMealTrain.delivery in')}{timeLabels[logistics.selectedTime]}</div>
+        <div className={styles.preview_detail}>
+          👥 {logistics.adultCount} {t('CreateMealTrain.adults')} + {logistics.kidCount} {t('CreateMealTrain.childrens')}
+        </div>
+        <div className={styles.preview_detail}>
+          📅 {selectedDates.length} {t('CreateMealTrain.meals')}: {groupDatesByMonth()}
+        </div>
+        <div className={styles.preview_detail}>
+          🥗 {dietaryPreferences.allergies || '-'} {dietaryPreferences.preferredFoods ? `, ${dietaryPreferences.preferredFoods}` : ''}
+        </div>
+        {extraDetails && (
+          <div className={styles.preview_detail}>
+            ℹ️ {extraDetails}
+          </div>
+        )}
+        {photo && (
+          <div className={styles.preview_detail}>
+            📷 {t('CreateMealTrain.picture')}: {photo.name}
+          </div>
+        )}
+      </div>
 
-//         <div className="max-w-3xl mx-auto p-6 bg-white rounded-xl shadow-lg border border-green-300">
-
-//             <h2 className="text-2xl font-bold mb-4 text-green-800">צור מערך ארוחות</h2>
-
-//             <form className="space-y-4" onSubmit={handleSubmit}>
-//                 {/* Meal Train Name */}
-//                 <div>
-//                     <label className="block text-green-700 font-semibold mb-1">שם המערך</label>
-//                     <input name="name" type="text" value={formData.name} className="w-full border border-gray-300 p-2 rounded" placeholder="למשל: משפחת כהן" onChange={handleChange} />
-//                 </div>
-
-//                 {/* Address */}
-//                 <div>
-//                     <label className="block text-green-700 font-semibold mb-1">כתובת</label>
-//                     <input name="address" type="text" value={formData.address} className="w-full border border-gray-300 p-2 rounded" onChange={handleChange} />
-//                 </div>
-
-//                 {/* Preferred Time */}
-//                 <div>
-//                     <label className="block text-green-700 font-semibold mb-1">שעת משלוח מועדפת</label>
-//                     <input name="deliveryTime" type="time" value={formData.deliveryTime} className="w-full border border-gray-300 p-2 rounded" onChange={handleChange} />
-//                 </div>
-//         {/* Date Selection */}
-// <div>
-//   <label className="block text-green-700 font-semibold mb-1">תאריכים נבחרים</label>
-//   <input
-//     type="date"
-//     onChange={handleDateChange}
-//     className="w-full border border-gray-300 p-2 rounded"
-//   />
-
-//   <div className="mt-2 text-sm text-gray-700">
-//     :תאריכים שנבחרו
-//     <ul className="list-disc pl-5">
-//       {formData.selectedDates.map((date) => (
-//         <li  className="flex justify-start items-center space-x-1">
-//           <span style={{ fontSize: '37px' }}>• </span>
-//           {date}
-//           <button
-//             type="button"
-//             className="text-red-600 ml-2 text-sm"
-//             onClick={() => {
-//               setFormData((prev) => ({
-//                 ...prev,
-//                 selectedDates: prev.selectedDates.filter((d) => d !== date),
-//               }));
-//             }}
-//           >
-//           ❌
-//           </button>
-//         </li>
-//       ))}
-//     </ul>
-//   </div>
-// </div>
-
-
-
-//                 {/* People to Cook For */}
-//                 <div className="grid grid-cols-2 gap-4">
-//                     <div>
-//                         <label className="block text-green-700 font-semibold mb-1">מבוגרים</label>
-//                         <input  name="adults" type="number" min="1" className="w-full border border-gray-300 p-2 rounded" onChange={handleChange} />
-//                     </div>
-//                     <div>
-//                         <label className="block text-green-700 font-semibold mb-1">ילדים</label>
-//                         <input name="childrens" type="number" min="0" className="w-full border border-gray-300 p-2 rounded" onChange={handleChange} />
-//                     </div>
-//                 </div>
-
-//                 {/* Allergies/Preferences */}
-//                 <div>
-//                     <label className="block text-green-700 font-semibold mb-1">אלרגיות / העדפות תזונה</label>
-//                     <textarea onChange={handleChange} name="dietaryInfo" value={formData.dietaryInfo} className="w-full border border-gray-300 p-2 rounded resize-none" rows={3}></textarea>
-//                 </div>
-
-//                 {/* Favorite Foods */}
-//                 <div>
-//                     <label className="block text-green-700 font-semibold mb-1">מאכלים אהובים (לא חובה)</label>
-//                     <input onChange={handleChange} name="favoriteFoods" value={formData.favoriteFoods} type="text" className="w-full border border-gray-300 p-2 rounded" />
-//                 </div>
-
-//                 {/* Extra Details */}
-//                 <div>
-//                     <label className="block text-green-700 font-semibold mb-1">פרטים נוספים</label>
-//                     <textarea onChange={handleChange} name="extraDetails" value={formData.extraDetails} className="w-full border border-gray-300 p-2 rounded resize-none" rows={3}></textarea>
-//                 </div>
-
-//                 {/* Photo Upload */}
-//                 <div>
-//                     <label className="block text-green-700 font-semibold mb-1"  >
-//                       <ImageIcon/>תמונה (לא חובה)
-//                       </label>
-//                      <label htmlFor="thumbnail" >
-                 
-//                   {/* {t('EditEvent.image')} */}
-//                   jjjclassName="block text-sm font-medium text-green-700 mb-1 flex items-center" 
-//                 </label>
-//                  <input
-//                     type="file"
-//                     id="thumbnail"
-//                     name="thumbnail"
-//                     accept="image/*"
-                    
-//                     className="hidden"
-//                   />
-//                     <input name="photo" onChange={handleFileChange} type="file" accept="image/*" className="w-full" />
-//                 </div>
-
-//                 {/* Submit */}
-//                 <div className="flex justify-center">
-//                     <button  type="submit" className="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-lg shadow">
-//                         צור מערך ארוחות
-//                     </button>
-//                 </div>
-//             </form>
-//         </div>
-
-
-
-   return (
-   
-
-
-<div className={`${styles.screen} ${styles.screen_active}`}>
-   <div className={styles.header}>
-    <div className={styles.header_title} >רכבת ארוחות חדשה</div>
-    <button className={styles.back_btn} >←</button>
-    
-   </div>
-
-
-   <div className={styles.container}>
-
-    <div className={styles.step_indicator}>
-                <div className={`${styles.step_dot} ${styles.step_dot_active}`}></div>
-                <div className={styles.step_dot}></div>
-                <div className={styles.step_dot}></div>
-                <div className={styles.step_dot}></div>
-                <div className={styles.step_dot}></div>
-                <div className={styles.step_dot}></div>
+      <button className={styles.primary_btn} onClick={onNext}>{t('CreateMealTrain.Create a meal train')}</button>
+      <button className={styles.back_btn} onClick={onBack}>← {t('CreateMealTrain.next')}</button>
     </div>
-     
-   <div className={styles.screen_title}>פרטים בסיסיים</div>
-            <div className={styles.screen_subtitle}>ניצור שרשרת ארוחות כדי לתמוך במשפחה</div>
-      <div className={styles.form_group}>
-                <label className={styles.form_label}>שם שרשרת הארוחות</label>
-                <input type="text" className={styles.form_input} placeholder="משפחת כהן" id="mealTrainName"/>
-            </div>
-            
-            <div className={styles.form_group}>
-                <label className={styles.form_label}>כתובת המשפחה</label>
-                <input type="text" className={styles.form_input} placeholder="רחוב בן יהודה 15, תל אביב" id="familyAddress"/>
-            </div>
+  );
+};
 
 
+type SuccessScreenProps = {
+  shareLink: string;
+  onGoToMealTrain: () => void;
+};
 
-   </div>
-</div>
-
-
-
-    )
+const SuccessScreen = ({ shareLink, onGoToMealTrain }: SuccessScreenProps) => {
+  const shareWhatsApp = () => {
+    const encodedLink = encodeURIComponent(shareLink);
+    const whatsappUrl = `https://wa.me/?text=${encodedLink}`;
+    window.open(whatsappUrl, '_blank');
+  };
+ const { t }: { t: (key: string) => string } = useTranslation();
+const notifySuccess = (message: string) => {
+  toast(message, {
+    position: "top-center",
+    hideProgressBar: true,
+    autoClose: 3000,
+    closeOnClick: true,
+    pauseOnHover: true,
+    draggable: false,
+    style: {
+      background: '#f0fff4',
+      color: '#2f855a',
+      fontSize: '16px',
+      fontWeight: 'bold',
+      borderRadius: '12px',
+      boxShadow: '0 4px 8px rgba(0,0,0,0.1)',
+      textAlign: 'center',
+    },
+    icon:()=><span>✅</span> ,
+  });
+};
+const notifyError = (message: string) => {
+  toast(`${t('CreateMealTrain.copy link failed')} 😞`, {
+  position: "top-center",
+  icon: <span>❌</span>,
+  style: {
+    background: '#fff5f5',
+    color: '#c53030',
+    fontSize: '16px',
+    fontWeight: 'bold',
+    borderRadius: '12px',
+    boxShadow: '0 4px 8px rgba(0,0,0,0.1)',
+    textAlign: 'center',
+  },
+});
 }
+  const copyLink = () => {
+    navigator.clipboard.writeText(shareLink).then(() => {
+      notifySuccess(`${t('CreateMealTrain.The link was copied successfully!')}`);
+    }, () => {
+     notifyError(`${t('CreateMealTrain.copy link failed')}`);
+
+    });
+  };
+
+  return (
+    <div className={`${styles.screen} ${styles.screen_active}`} >
+      <div className={styles.header}>
+        <div className={styles.header_title}>{t('CreateMealTrain.Meal train created')}  </div>
+      </div>
+
+      <div className={styles.container}>
+        <div className={styles.share_container}>
+          <div className={styles.success_icon}>🎉</div>
+          <div className={styles.share_title}>{t('CreateMealTrain.The meal train has been successfully created!')}</div>
+          <div className={styles.share_subtitle}>
+        {t('CreateMealTrain.Share the link with friends and family so they can sign up for meals.')}
+          </div>
+
+          <div className={styles.share_link}>
+            {shareLink}
+          </div>
+
+          <div className={styles.share_buttons}>
+            <button className={`${styles.share_btn} ${styles.whatsapp_btn}`} onClick={shareWhatsApp}>
+              📱 {t('CreateMealTrain.Share on WhatsApp')}
+            </button>
+            <button className={`${styles.share_btn} ${styles.copy_btn}`} onClick={copyLink}>
+              📋 {t('CreateMealTrain.Copy link')}
+            </button>
+          </div>
+        </div>
+
+        <button className={styles.primary_btn} onClick={onGoToMealTrain}>
+           {t('CreateMealTrain.Go to the meal train')}  
+        </button>
+      </div>
+    </div>
+  );
+};
+export const MealTrainForm = () => {
+
+
+
+  const [currentScreen, setCurrentScreen] = useState(0);
+
+  // פרטים בסיסיים
+  const [mealTrainName, setMealTrainName] = useState('');
+  const [address, setAddress] = useState('');
+
+  // לוגיסטיקה
+  const [selectedTime, setSelectedTime] = useState('afternoon');
+  const [adultCount, setAdultCount] = useState(2);
+  const [kidCount, setKidCount] = useState(2);
+
+  // תאריכים
+  const [selectedDates, setSelectedDates] = useState<string[]>([]);
+
+  // העדפות תזונה
+  const [allergies, setAllergies] = useState('');
+  const [preferredFoods, setPreferredFoods] = useState('');
+
+  // פרטים נוספים ותמונה
+  const [extraDetails, setExtraDetails] = useState('');
+  const [photo, setPhoto] = useState<File | null>(null);
+
+  const shareLink = 'https://yachad.app/meal-train/cohen-family-xyz123';
+  const goToMealTrain = () => {
+    window.location.href = shareLink;
+  };
+
+//פעולה שיוצרת את הmealTrain
+const submit=async()=>{
+  const dates = selectedDates
+  .map(dateStr => new Date(dateStr))
+  .sort((a, b) => a.getTime() - b.getTime());
+ const obj={
+  name:mealTrainName,
+  address:address,
+  startDate:dates[0],
+  endDate:dates[dates.length-1],
+  peopleCount:kidCount+adultCount,
+  dietaryInfo:allergies+" "+extraDetails+" "+preferredFoods,
+  deliveryTime:selectedTime,
+  adminUserId:'1111',
+  shareToken:shareLink,
+  createdAt: new Date,
+  photo:photo
+}
+
+// const newMealTrain = await createMealTrain(obj);
+dates.map(x=>{
+const MealTrainDate= {
+
+  // mealTrainId:newMealTrain.id,
+  date:x,
+  // volunteerUserId:req.user?.userId,
+  volunteerName:"",
+  mealDescription:"",
+  notes:"",
+  reminderDays:1,
+  createdAt:Date
+}}
+// const newMealTrainDate = await createMealTrainDate(MealTrainDate);
+);
+
+}
+
+
+  return (
+    
+    <div className="meal-train-form rtl">
+      <div className={styles.header}>
+        {currentScreen > 0 && currentScreen < 6 && (
+          <button className={styles.back_btn} onClick={() => setCurrentScreen((prev) => prev - 1)}>←</button>
+        )}
+        <div className={styles.header_title}>
+          {currentScreen === 6 ? 'רכבת ארוחות נוצרה' : 'רכבת ארוחות חדשה'}
+        </div>
+      </div>
+
+      {currentScreen === 0 && (
+        <BasicInfoScreen
+          onNext={() => setCurrentScreen(1)}
+          mealTrainName={mealTrainName}
+          setMealTrainName={setMealTrainName}
+          address={address}
+          setAddress={setAddress}
+        />
+      )}
+      {currentScreen === 1 && (
+        <LogisticsScreen
+          onNext={() => setCurrentScreen(2)}
+          onBack={() => setCurrentScreen(0)}
+          selectedTime={selectedTime}
+          setSelectedTime={setSelectedTime}
+          adultCount={adultCount}
+          setAdultCount={setAdultCount}
+          kidCount={kidCount}
+          setKidCount={setKidCount}
+        />
+      )}
+
+      {currentScreen === 2 && (
+        <CalendarScreen
+          onNext={() => setCurrentScreen(3)}
+          onBack={() => setCurrentScreen(1)}
+          selectedDates={selectedDates}
+          setSelectedDates={setSelectedDates}
+        />
+      )}
+      {currentScreen === 3 && (
+        <DietaryPreferencesScreen
+          onNext={() => setCurrentScreen(4)}
+          onBack={() => setCurrentScreen(2)}
+          allergies={allergies}
+          setAllergies={setAllergies}
+          preferredFoods={preferredFoods}
+          setPreferredFoods={setPreferredFoods}
+        />
+      )}
+      {currentScreen === 4 && (
+        <ExtraDetailsScreen
+          onNext={() => setCurrentScreen(5)}
+          onBack={() => setCurrentScreen(3)}
+          extraDetails={extraDetails}
+          setExtraDetails={setExtraDetails}
+          photo={photo}
+          setPhoto={setPhoto}
+        />
+      )}
+      {currentScreen === 5 && (
+        <ReviewScreen
+          onNext={() => setCurrentScreen(6)}
+          onBack={() => setCurrentScreen(4)}
+          basicInfo={{ mealTrainName, address }}
+          logistics={{ selectedTime, adultCount, kidCount }}
+          selectedDates={selectedDates}
+          dietaryPreferences={{ allergies, preferredFoods }}
+          extraDetails={extraDetails}
+          photo={photo}
+        />
+      )}
+
+      {currentScreen === 6 && (
+        <SuccessScreen
+          shareLink={shareLink}
+          onGoToMealTrain={goToMealTrain}
+        />
+      )}
+    </div>
+  );
+};
+
+export default MealTrainForm;
