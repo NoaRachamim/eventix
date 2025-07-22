@@ -21,6 +21,7 @@ import NavBar from './components/NavBar';
 import SignupForm from './components/Signup/SignupForm';
 import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
 import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
+import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
 // Context
 import { AuthProvider } from './context/AuthContext';
 
@@ -102,6 +103,8 @@ function App() {
               <Route path="/menu/:eventId/" element={<MenuDisplay />} />
               <Route path="/ShareLocationFriends" element={<ShareLocationSecond />} />
               <Route path="/shareLocation" element={<ShareLocationFirst />} />
+              <Route path="/shabbat" element={<ShabbatMainScreen />} />
+
               
 
 
