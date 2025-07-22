@@ -333,7 +333,7 @@ export const usersController = {
     }
   },
 
-   deleteAccount: async (req: Request, res: Response) => {
+  deleteAccount: async (req: Request, res: Response) => {
     const userId = req.params.id;
 
     try {
@@ -442,16 +442,16 @@ export const usersController = {
       return res.status(500).json({ success: false, message: 'Failed to remove image' });
     }
   },
-  getUserAccountNumber:async(req: Request, res: Response)=>{
+  getUserAccountNumber: async (req: Request, res: Response) => {
     try {
       const userId = req.params.id;
       const accountIds = await getAccount(userId);
-      res.status(200).json({ accountIds });
-    } 
+      res.status(200).json(accountIds);
+    }
     catch (error) {
       res.status(500).json({ error: (error as Error).message });
     }
-  },getAccountIdForAuthenticatedUser: async (req: Request & { user?: JwtPayload }, res: Response) => {
+  }, getAccountIdForAuthenticatedUser: async (req: Request & { user?: JwtPayload }, res: Response) => {
     try {
       const user = req.user;
       if (!user || !user.userId) {
