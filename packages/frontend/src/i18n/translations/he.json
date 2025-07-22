@@ -425,5 +425,18 @@
       "meal_train_second_title": "תיאום טיפול",
       "meal_train_description": "תמיכה במשפחות בזמנים מאתגרים עם תיאום הספקת ארוחות"
     }
+  },
+  "ShabbatSyncAnalytics": {
+    "title": "תכנונים לשבוע זה",
+    "description": "מספר התכנונים שסונכרנו לשבוע הנוכחי"
+  },
+  "MonthlyActiveUsersCard": {
+    "title": "משתמשים פעילים החודש",
+    "description": "מספר המשתמשים שהיו פעילים במהלך החודש הנוכחי"
+  },
+  "common": {
+    "loading": "טוען",
+    "error": "שגיאה",
+    "noData": "אין נתונים"
   }
 }

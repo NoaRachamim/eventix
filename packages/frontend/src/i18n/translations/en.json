@@ -3,18 +3,6 @@
   "participants": "Participants with dietary restrictions",
   "title": "Eventix",
   "not_found": "404 - Page not found",
-  "titleMealInvitation": "Go to the meal join screen",
-  "join_meal": "Join this meal",
-  "decline_meal": "No thanks",
-  "meal_menu": "Meal Menu",
-  "participants_list": "Participants",
-  "dish_name": "Dish Name",
-  "dish_brought_by": "Brought By",
-  "participant_name": "Participant",
-  "participant_diet": "Dietary Restriction",
-  "none": "—",
-  "error_prefix": "error",
-  "Unknown error": "Unknown error",
   "chart_title": "Active Users by App per Month",
   "Events": {
     "title": "All Events"
@@ -45,7 +33,9 @@
     "create_account": "Don't have an account?",
     "email_error": "Please enter a valid email address",
     "change_here": "Change here",
-    "create": "Register here"
+    "create": "Register here",
+    "login_successful": "Login successful!",
+    "login_failed": "Login failed. Please try again."
   },
   "ChangePassword": {
     "title": "Change Password",
@@ -99,25 +89,6 @@
     "alreadyExists": "User already exists, redirecting to login",
     "emailExists": "Email already registered. Please login",
     "error": "Google login error"
-  },
-  "MealEventView": {
-    "meal_menu": "Meal Menu",
-    "dish_name": "Dish Name",
-    "dish_brought_by": "Brought By",
-    "participants_list": "Participants List",
-    "participant_name": "Participant Name",
-    "participant_diet": "Participants and Dietary Restrictions",
-    "dietary_restrictions": "Participants and Dietary Restrictions",
-    "none": "—",
-    "titleMealInvitation": "Go to the Meal Invitation Page",
-    "join_meal": "Join this Meal",
-    "decline_meal": "No, Thanks",
-    "event_details": "Full Event Details",
-    "join_success_message": "Successfully Joined the Event",
-    "joining_loading": "Joining...",
-    "error_prefix": "Error",
-    "Unknown error": "An Error Occurred",
-    "Participants and dietary restrictions": "Participants and Dietary Restrictions"
   },
   "EventCard": {
     "id": "ID",
@@ -210,24 +181,6 @@
     "duplicate event": "Duplicate Event",
     "save": "Save Changes",
     "cancel": "Cancel"
-  },
-  "addCategory": {
-    "mainButtonName": "Add Category",
-    "insertNewCategory": "Insert New Category",
-    "newCategoryPlaceholder": "Category Name",
-    "addButton": "Add",
-    "cancelButton": "Cancel",
-    "inCorrectInput": {
-      "nothing": "You have not yet entered a category name",
-      "short": "Category name is too short",
-      "startDigit": "Category name can't start with char or digit"
-    }
-  },
-  "alert": {
-    "unknownEvent": "unknown event",
-    "unknownUser": "You are not yet identified",
-    "error": "Adding the category failed :",
-    "success": "new category added successfully"
   },
   "EventExpired": {
     "error_title": "Error",
@@ -353,29 +306,90 @@
     "passwordsMismatch": "Passwords do not match",
     "languageRequired": "Please select a language"
   },
-  "Template": {
-    "create_event": "Create Event",
-    "choose_template": "Choose a Template",
-    "hide_a_peek": "Hide a Peek",
-    "template_choosen": "Template Chosen",
-    "peek": "Peek",
-    "to_create_event": "To Create Event",
-    "choose": "-- Choose --",
-    "party": "Party",
-    "army": "Army",
-    "birthday": "Birthday",
-    "cancel": "Cancel"
+  "MealEventView": {
+    "addCategory": {
+      "mainButtonName": "Add Category",
+      "insertNewCategory": "Insert New Category",
+      "newCategoryPlaceholder": "Category Name",
+      "addButton": "Add",
+      "cancelButton": "Cancel",
+      "inCorrectInput": {
+        "nothing": "You have not yet entered a category name",
+        "short": "Category name is too short",
+        "startDigit": "Category name can't start with char or digit"
+      },
+      "alert": {
+        "unknownEvent": "unknown event",
+        "unknownUser": "You are not yet identified",
+        "error": "Adding the category failed :",
+        "success": "new category added successfully"
+      },
+      "MealEventView ": {
+        "titleMealInvitation": "Go to the meal join screen",
+        "join_meal": "Join this meal",
+        "decline_meal": "No thanks",
+        "meal_menu": "Meal Menu",
+        "participants_list": "Participants",
+        "dish_name": "Dish Name",
+        "dish_brought_by": "Brought By",
+        "participant_name": "Participant",
+        "participant_diet": "Dietary Restriction",
+        "none": "—",
+        "error_prefix": "error",
+        "Unknown error": "Unknown error"
+      }
+    }
   },
-  "AppHome": {
-    "shabat_title": "Shabbat Synchronization",
-    "shabat_second_title": "Weekly Coordination",
-    "shabat_description": "Coordinate with family and friends where to spend Shabbat and holidays",
-    "event_title": "Event Planning",
-    "event_second_title": "Potluck Coordination",
-    "event_description": "Organize potluck events with smart food coordination and avoid duplication",
-    "meal_train_title": "Meal Train",
-    "meal_train_second_title": "Care Coordination",
-    "meal_train_description": "Support families during challenging times with coordinated meal delivery"
+  "Profile": {
+    "Not_entered_yet": "Not entered yet",
+    "Error_loading_profile": "Error loading profile",
+    "User_ID_not_found": "User ID not found. Please try logging in again.",
+    "title": "Personal Profile",
+    "full_name": "Full Name",
+    "email": "Gmail",
+    "preferred_language": "Preferred Language",
+    "language_options": {
+      "he": "Hebrew",
+      "en": "English"
+    },
+    "language": "Language",
+    "not_provided": "Not provided yet",
+    "email_error": "Invalid email",
+    "name_error": "Name must contain only Hebrew or English letters",
+    "save_success": "All changes saved successfully!",
+    "save_error": "Something went wrong. Please try again.",
+    "image_uploaded": ":white_check_mark: Image saved successfully!",
+    "image_uploaded_hint": "To view the updated image, click the refresh button.",
+    "delete_image": "Delete Image",
+    "delete_image_confirm": {
+      "title": "Are you sure you want to remove the picture?",
+      "text": "You will remove the picture from your account.",
+      "confirm": "Yes, remove it",
+      "cancel": "Cancel"
+    },
+    "delete_image_success": "Image removed successfully",
+    "delete_image_error": "Error removing image :x:",
+    "upload_error": "Error uploading image :x:",
+    "upload_tooltip": "Click to upload image",
+    "profile_image_alt": "Profile Image",
+    "change_password": "Change Password",
+    "notification_preferences": "Notification Preferences",
+    "unlink_google": ":x: Unlink Google Account",
+    "logout": "Logout",
+    "logout_confirm": {
+      "title": "Are you sure you want to log out?",
+      "text": "You will be logged out and redirected to the home page.",
+      "confirm": "Yes, log me out",
+      "cancel": "Cancel"
+    },
+    "logout_success": "Logged out successfully",
+    "delete_account": "Delete Account",
+    "delete_account_success": "Account deleted successfully!",
+    "delete_account_error": "Something went wrong. Please try again.",
+    "loading": "Loading profile..."
+  },
+  "EditableField": {
+    "cancel_edit": "Cancel edit"
   },
   "addCategory": {
     "mainButtonName": "Add Category",
@@ -393,71 +407,6 @@
       "unknownUser": "You are not yet identified",
       "error": "Adding the category failed :",
       "success": "new category added successfully"
-    },
-    "MealEventView ": {
-      "titleMealInvitation": "Go to the meal join screen",
-      "join_meal": "Join this meal",
-      "decline_meal": "No thanks",
-      "meal_menu": "Meal Menu",
-      "participants_list": "Participants",
-      "dish_name": "Dish Name",
-      "dish_brought_by": "Brought By",
-      "participant_name": "Participant",
-      "participant_diet": "Dietary Restriction",
-      "none": "—",
-      "error_prefix": "error",
-      "Unknown error": "Unknown error"
-    },
-    "Profile": {
-      "Not_entered_yet": "Not entered yet",
-      "Error_loading_profile": "Error loading profile",
-      "User_ID_not_found": "User ID not found. Please try logging in again.",
-      "title": "Personal Profile",
-      "full_name": "Full Name",
-      "email": "Gmail",
-      "preferred_language": "Preferred Language",
-      "language_options": {
-        "he": "Hebrew",
-        "en": "English"
-      },
-      "language": "Language",
-      "not_provided": "Not provided yet",
-      "email_error": "Invalid email",
-      "name_error": "Name must contain only Hebrew or English letters",
-      "save_success": "All changes saved successfully!",
-      "save_error": "Something went wrong. Please try again.",
-      "image_uploaded": ":white_check_mark: Image saved successfully!",
-      "image_uploaded_hint": "To view the updated image, click the refresh button.",
-      "delete_image": "Delete Image",
-      "delete_image_confirm": {
-        "title": "Are you sure you want to remove the picture?",
-        "text": "You will remove the picture from your account.",
-        "confirm": "Yes, remove it",
-        "cancel": "Cancel"
-      },
-      "delete_image_success": "Image removed successfully",
-      "delete_image_error": "Error removing image :x:",
-      "upload_error": "Error uploading image :x:",
-      "upload_tooltip": "Click to upload image",
-      "profile_image_alt": "Profile Image",
-      "change_password": "Change Password",
-      "notification_preferences": "Notification Preferences",
-      "unlink_google": ":x: Unlink Google Account",
-      "logout": "Logout",
-      "logout_confirm": {
-        "title": "Are you sure you want to log out?",
-        "text": "You will be logged out and redirected to the home page.",
-        "confirm": "Yes, log me out",
-        "cancel": "Cancel"
-      },
-      "logout_success": "Logged out successfully",
-      "delete_account": "Delete Account",
-      "delete_account_success": "Account deleted successfully!",
-      "delete_account_error": "Something went wrong. Please try again.",
-      "loading": "Loading profile..."
-    },
-    "EditableField": {
-      "cancel_edit": "Cancel edit"
     }
   },
   "Template": {
@@ -483,5 +432,26 @@
     "meal_train_title": "Meal Train",
     "meal_train_second_title": "Care Coordination",
     "meal_train_description": "Support families during challenging times with coordinated meal delivery"
+  },
+  "undoAction": {
+    "undoMainButton": "undo last action",
+    "alerts": {
+      "noAction": "No recent actions",
+      "error": "Error occurred while undoing the action",
+      "success": "Action undone successfully"
+    }
+  },
+  "ShabbatSyncAnalytics": {
+    "title": "Plans This Week",
+    "description": "Number of synced plans for this week"
+  },
+  "MonthlyActiveUsersCard": {
+    "title": "Monthly Active Users",
+    "description": "Number of users active during the current month"
+  },
+  "common": {
+    "loading": "Loading",
+    "error": "Error",
+    "noData": "No data"
   }
 }

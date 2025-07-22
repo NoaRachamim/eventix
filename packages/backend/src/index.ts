@@ -22,7 +22,7 @@ import  notificationroutes from './routes/notification.routes'
 import usersRoutes from './routes/users.router';
 import shabbatRoutes from './routes/shabbat.router'
 import './services/socket.service';
-// import statisticsRoutes from './routes/plans.routes';
+import statisticsRoutes from './routes/plans.routes';
 
 dotenv.config();
 setupReminderCronJob();
@@ -31,7 +31,7 @@ setupReminderCronJob();
 
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
 
 // ✅ Middleware (הגדרות לפי סדר חשוב!)
@@ -55,7 +55,7 @@ app.use('/api/notification', notificationroutes);
 
 
 app.use('/api/menu-actions',authMiddleware, menuActionsRoutes);
-// app.use('/api/statistics',authMiddleware, statisticsRoutes);
+app.use('/api/statistics',authMiddleware, statisticsRoutes);
 app.use('/api/meal_train', mealTrainRouter);
 
 app.use('/api/user_events', user_eventsRoutes);
