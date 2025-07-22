@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -6,6 +5,7 @@ import {
   MenuItem,
   MenuAction,
   AssignedMenuResponse,
+  MenuActionType,
   User,} from '../../../shared/src';
 import {
   fetchAssignedMenuItems,
@@ -20,28 +20,13 @@ import { fetchAuthenticatedUser } from '../services/usersService';
 import { useParams } from 'react-router-dom';
 import { useSendSocketMessage } from '../components/hooks/useSendSocketMessage';
 import { useSocketListener } from '../components/hooks/useSocketListener';
+import eventService from '../services/eventsService';
 import {
   DragDropContext,
   Droppable,
   Draggable,
   DropResult,
 } from '@hello-pangea/dnd';
-=======
-import React, { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
-import { AssignedMenuItem, MenuAction, MenuActionType, MenuItem, User } from '../../../shared/src';
-import { useSendSocketMessage } from '../components/hooks/useSendSocketMessage';
-import { useSocketListener } from '../components/hooks/useSocketListener';
-import eventService from '../services/eventsService';
-import { fetchAssignedMenuItems, sendMenuAction } from '../services/menuActionService';
-import { fetchAuthenticatedUser } from '../services/usersService';
-import AddCategoryButton from './AddCategoryButton';
-import ExportMenuButton from './ExportMenuButton';
-import FrontEditDishForm from './FrontEditDish';
-import FronRemovebutton from './FrontRemoveDish';
-import ModalWithButton from './ModalWithButton';
->>>>>>> main
 
 const MenuDisplay: React.FC = () => {
   const { t, i18n }: any = useTranslation();
@@ -54,13 +39,10 @@ const MenuDisplay: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [user, setUser] = useState<User | null>(null);
-<<<<<<< HEAD
   const isCreator = createdBy === user?.id;
   const isAdmin = user?.role === 'administrator';
 
-=======
   const type: MenuActionType = "add_dish";
->>>>>>> main
   const sendSocketMessage = useSendSocketMessage();
 
   // מאזין לעדכונים ב-WebSocket
@@ -335,7 +317,6 @@ const MenuDisplay: React.FC = () => {
                         >
                           <h2 className="text-lg font-semibold text-gray-700 mb-4 border-b pb-1">
                             {category.name}
-                            {category.position}
                           </h2>
                         </div>
 
@@ -382,7 +363,7 @@ const MenuDisplay: React.FC = () => {
 
                                               </p>
                                             )}
-                                            {item.position}
+                                        
                                             {item.tags.length > 0 && (
                                               <div className="mt-1 flex flex-wrap gap-1">
                                                 {item.tags.map((tag, idx) => (
@@ -427,6 +408,7 @@ const MenuDisplay: React.FC = () => {
                                                 <FrontEditDishForm
                                                   dish={item}
                                                   eventId={eventId!}
+                                                  userId={user?.id || ''}
                                                 />
                                               </ModalWithButton>
                                             </div>
@@ -449,6 +431,7 @@ const MenuDisplay: React.FC = () => {
                                                 <FronRemovebutton
                                                   dish={item}
                                                   eventId={eventId!}
+                                                  userId={user?.id || ''}
                                                 />
                                               </ModalWithButton>
                                             </div>
