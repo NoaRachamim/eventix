@@ -56,9 +56,8 @@ export interface Event {
     createdBy: string;
     createdAt: Date;
     updatedAt: Date;
-    isLimited: boolean;
+    isLimited: boolean
     thumbnail:string;
-    userRole?: UserEventRole; // Role של המשתמש הנוכחי באירוע הזה
 }
 export type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 export interface UserEvent {
@@ -80,7 +79,7 @@ export interface MenuAction {
     actionData: MenuActionData;
     timestamp: Date;
 }
-export type MenuActionType = 'add_category' | 'remove_category' | 'update_category' | 'add_dish' | 'remove_dish' | 'update_dish' | 'update_category' | 'move_item' | 'assign_dish' | 'unassign_dish';
+export type MenuActionType = 'add_category' | 'remove_category' | 'update_category' | 'add_dish' | 'remove_dish' | 'update_dish' | 'update_category' | 'move_item' | 'assign_dish' | 'unassign_dish'|'undo_action';
 export interface MenuActionData {
   itemId?: string;
   name?: string;
@@ -203,6 +202,11 @@ export type ShareLinkNotAuthenticatedSuccess = {
   isAuthenticated: false;
 };
 
+export interface AssignedMenuItem{
+  assignedUser?: User;
+  item: MenuItem;
+}
+
 export interface AssignedMenuResponse {
     success: boolean;
     eventName?: string;
@@ -289,6 +293,18 @@ export interface MealTrains {
   deliveryTime:string
   adminUserId:string
   shareToken:string
+  createdAt:Date,
+  photo:File
+}
+export interface MealTrainDates {
+  id:string
+  mealTrainId:string,
+  date:Date,
+  volunteerUserId:string,
+  volunteerName:string,
+  mealDescription:string,
+  notes:string,
+  reminderDays:1|2|3,
   createdAt:Date
 }
 export interface ShabbatDataForFrontend {

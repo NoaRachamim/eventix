@@ -14,6 +14,7 @@ const EventDistributionChart = () => {
     const [data, setData] = useState<EventData[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const ApexChart = ReactApexChart as any;
 
     useEffect(() => {
         const fetchData = async () => {
@@ -104,7 +105,7 @@ const EventDistributionChart = () => {
             </h2>
             <div className="overflow-x-auto">
                 <div className="min-w-[420px]">
-                    <ReactApexChart
+                    <ApexChart
                         options={options}
                         series={series}
                         type="bar"

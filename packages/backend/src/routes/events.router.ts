@@ -7,9 +7,9 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 import { authMiddleware } from '../middlewares/authMiddleware';
-
-// const router = Router();
+import multer from 'multer'
 const router: Router = Router();
+const upload=multer({dest:'uploads/'})
 
 const supabase = createClient(
   process.env.SUPABASE_URL!,
@@ -29,11 +29,21 @@ router.get('/:eventId/attendees', eventsController.getEventAttendees);
 // router.get("/dashboard", authMiddleware, (req, res) => {
 //   res.json({ message: `Hello ${req.params?.email}` });
 // });
+
+//יצירת אירוע חדש
+router.post(
+  '/',
+  authMiddleware,                // בודק שהמשתמש מחובר (ומצרף את ה־user ל־req)
+  upload.single('thumbnail'),    // מקבל קובץ תמונה בשם 'thumbnail' ושם אותו ב־req.file
+  eventsController.createEvent   // הפונקציה שכתבת שמטפלת בלוגיקה של ההעלאה והשמירה
+);
 // עדכון אירוע (רק למשתמש מחובר)
 router.put('/:id', authMiddleware, eventsController.updateEvent);
 // מחיקת אירוע (רק למשתמש מחובר)
 router.delete('/:id', authMiddleware, eventsController.deleteEvent);
-router.post('/', eventsController.createEvent);
+// router.get('/user-events', authMiddleware, eventsController.getUserEventsWithFilter)
+
+//מקבל את כמות המשתתפים לאירוע והדרישות שלהם
 router.get('/getParticipantOfEvent/:id', eventsController.getParticipantOfEvent);
 router.put('/:id', eventsController.updateEvent);
 router.get("/dashboard", authMiddleware, (req, res) => {
