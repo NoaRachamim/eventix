@@ -129,7 +129,7 @@ export const shabbatService = {
 
                     // מציאת הסטטוס שלי (של המשתמש המחובר) באותו מיקום ושבת
                     let myStatusValue = '?';
-                    const userPlanForThisShabbatAndLocation = plansForThisLocationAndShabbat.find(
+                    const userPlanForThisShabbatAndLocation = allRelevantPlans.find(
                         p => p.account_id === accountId
                     );
                     if (userPlanForThisShabbatAndLocation?.status) {
