@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Pencil, RefreshCw, Save, X } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { FaCamera, FaLock, FaTrash } from "react-icons/fa";
-import { FcGoogle } from "react-icons/fc"
 import { FiLogOut } from 'react-icons/fi';
 import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
@@ -23,8 +22,6 @@ import LinkGoogleAccount from "./LinkGoogleAccount";
 import ChangePassword from "./Password";
 import { Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { P } from "framer-motion/dist/types.d-BSoEx4Ea";
-const GoogleIcon = FcGoogle as unknown as React.FC;
 const LockIcon = FaLock as unknown as React.FC;
 const TrashIcon = FaTrash as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const LogoutIcon = FiLogOut as unknown as React.FC;

@@ -49,15 +49,16 @@ const ShareLocationFirst: React.FC = () => {
 
     const shareUrl =
         accountId && selectedLocation
-            ? `http://localhost:3000/share-location?account_id=${accountId}&location_id=${selectedLocation}`
+            ? `http://localhost:3000/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`
             : '';
-
     const copyToClipboard = () => {
         if (shareUrl) {
             navigator.clipboard.writeText(shareUrl);
             alert(t('ShareLocationFirst.copy_success'));
         }
     };
+
+
 
     const shareWhatsapp = () => {
         if (shareUrl) {

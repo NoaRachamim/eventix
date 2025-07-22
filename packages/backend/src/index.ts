@@ -73,6 +73,7 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 app.use('/api/locations',accountsRouter);
+
 app.use('/api/connectionLocations',connecctionLocationsRouter);
 
 
