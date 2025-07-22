@@ -29,15 +29,12 @@ interface ChangePasswordResponse {
   success: boolean;
   error?: string;
   message?: string;
-<<<<<<< HEAD
 }
 interface CardResponse {
   success: boolean;
   error?: string;
   message?: string;
   count?: number;
-=======
->>>>>>> team2_new
 }
 
 interface EventDistributionResponse {
@@ -48,7 +45,6 @@ interface EventDistributionResponse {
 }
 export const changePassword = async (userId: string, oldPassword: string, newPassword: string): Promise<ChangePasswordResponse> => {
   return await postRequest<ChangePasswordResponse>('users/changePassword', { userId, oldPassword, newPassword });
-<<<<<<< HEAD
 };
 export const NumCard = async (): Promise<CardResponse> => {
   const response = await getRequest<CardResponse>('users/bla/bla/getNewUsersCount');
@@ -58,8 +54,6 @@ export const NumCard = async (): Promise<CardResponse> => {
 export const userevent = async (): Promise<EventDistributionResponse> => {
   const response = await getRequest<EventDistributionResponse>('users/bla/bla/getUserDietaryRestrictions');
   return response; 
-=======
->>>>>>> team2_new
 };
 
 export const loginUser = async (email: string, password: string): Promise<boolean> => {
@@ -87,10 +81,6 @@ export const updateUser = async (id: string, name: string, email: string,
     if (response.success) {
       return true;
     } else {
-<<<<<<< HEAD
-
-=======
->>>>>>> team2_new
       throw new Error(response.error || 'Update failed');
     }
   } catch (error: any) {

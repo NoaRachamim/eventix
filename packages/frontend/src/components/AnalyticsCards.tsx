@@ -9,7 +9,7 @@ FaUserPlus as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const AnalyticsCards = () => {
   const [newUsers, setNewUsers] = useState(0);
   const [loading, setLoading] = useState(true); // מצב טעינה
-  const { t } = useTranslation();
+  const { t }: { t: (key: string) => string } = useTranslation();
 
 useEffect(() => {
     const fetchNewUsers = async () => {

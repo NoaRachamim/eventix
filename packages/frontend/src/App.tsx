@@ -23,6 +23,7 @@ import SignupForm from './components/Signup/SignupForm';
 // Context
 import { AuthProvider } from './context/AuthContext';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
+import EventDistributionChart from './components/EventDistributionChart';
 import GeneralStatisticsCard from './components/GeneralStatistics';
 import EventStatisticsCard from './components/EventsStatistics';
 import ShabbatStatisticsCard from './components/ShabbatStatistics';
@@ -91,7 +92,7 @@ function App() {
           <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
             <NavBar></NavBar>
             <Routes>
-              <Route path="/" element={<Login />} />
+              <Route path="/" element={<EventDistributionChart />} />
               <Route path="/Analytics" element={<Analytics />} />
               <Route path="/login_page" element={<LoginPage />} />
               <Route path="/events" element={<EventsList />} />
