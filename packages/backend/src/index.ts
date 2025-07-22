@@ -12,19 +12,11 @@ import dietaryRestrictionRoutes from './routes/dietaryRestriction.routes';
 import emailRoutes from './routes/email.router';
 import eventsRoutes from './routes/events.router';
 import healthRoutes from './routes/health';
-<<<<<<< HEAD
 import userEventsRoutes from './routes/user_event.router';
-import mealTrainRouter from './routes/meal_train.router';
 import menuActionsRoutes from './routes/menuActions.router';
 import notificationRoutes from './routes/notification.routes';
-import userActivityRoutes from './routes/user_activity.router';
-import usersRoutes from './routes/users.router';
-import shabbatRoutes from './routes/shabbat.router';
-import accountsRouter from './routes/accounts.router';
 import connectionLocationsRouter from './routes/connectionLocations.router';
-import shareLinkRoutes from './routes/share-link.routes';
 
-=======
 import menuActionRoutes from './routes/menuActions.router';
 import notificationroutes from './routes/notification.routes';
 import shabbatRoutes from './routes/shabbat.router';
@@ -35,7 +27,6 @@ import shareLinkRoutes from './routes/share-link.routes';
 import userActivityRoutes from './routes/user_activity.router';
 import user_eventsRoutes from './routes/user_event.router';
 import usersRoutes from './routes/users.router';
->>>>>>> 9ec98c09aca16f897c343482b5a0d1302d4b6ed8
 import './services/socket.service';
 
 // הגדרת משתנים
@@ -73,10 +64,7 @@ app.use('/api/meal_train', mealTrainRouter);
 app.use('/api/user_events', userEventsRoutes);
 app.use('/api/email', emailRoutes);
 app.use('/api/share-link', shareLinkRoutes);
-<<<<<<< HEAD
-=======
 app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
->>>>>>> 9ec98c09aca16f897c343482b5a0d1302d4b6ed8
 app.use('/api/shabbat', shabbatRoutes);
 app.use('/api/locations', accountsRouter);
 app.use('/api/connectionLocations', connectionLocationsRouter);
