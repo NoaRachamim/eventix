@@ -22,7 +22,7 @@ import MenuDisplay from './components/MenuDisplay';
 import Navbar from './components/Navbar';
 import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
 import SignupForm from './components/Signup/SignupForm';
-
+import ShareRemindersScreen from './components/ShareRemindersScreen';
 
 
 // :jigsaw: Context לשיתוף WebSocket
@@ -109,6 +109,7 @@ function App() {
             <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
             <Route path="/menu/:eventId/" element={<MenuDisplay />} />
             <Route path='/graph' element={<AcquisitionChart />} />
+             <Route path='/shareRemindersScreen' element={<ShareRemindersScreen />} />
             <Route path="*" element={<div>404 Not Found</div>} />
           </Routes>
 
