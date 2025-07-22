@@ -50,7 +50,7 @@ function MealEventView() {
 
     try {
       // קורא לפונקציית ה-API שלי
-      const eventData = await handleJoinEvent(DEMO_USER_ID, DEMO_TOKEN);
+      await handleJoinEvent(DEMO_USER_ID, DEMO_TOKEN);
       setSuccessMessage(t('join_success_message') || `הצטרפת בהצלחה לאירוע:`);
     } catch (err: any) {
       // אם הקריאה נכשלה, תופסים את השגיאה ומציגים אותה

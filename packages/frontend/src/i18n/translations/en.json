@@ -446,5 +446,28 @@
   "meal_train_title": "Meal Train",
   "meal_train_second_title": "Care Coordination",
   "meal_train_description": "Support families during challenging times with coordinated meal delivery"
+},
+"ShabbatSyncAnalytics": {
+  "title": "Plans This Week",
+  "description": "Number of synced plans for this week"
+},
+"MonthlyActiveUsersCard": {
+  "title": "Monthly Active Users",
+  "description": "Number of users active during the current month"
+},
+"common": {
+  "loading": "Loading",
+  "error": "Error",
+  "noData": "No data"
+},
+"ExportMenuButton": {
+  "export_options": "Export Options",
+  "choose_how": "Choose how to export your menu",
+  "copy_json": "📋 Copy as JSON",
+  "copy_json_desc": "Structured data to clipboard",
+  "download_json": "📄 Download as JSON",
+  "download_json_desc": "Full data for developers",
+  "export_sheets": "📊 Export to Google Sheets",
+  "export_sheets_desc": "Create spreadsheet in Drive"
 }
 }

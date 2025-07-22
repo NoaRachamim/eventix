@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
-import { FaUserCircle, FaCalendarAlt, FaUsers, FaUtensils, FaHome, FaChartBar } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { IconType } from 'react-icons';
+import { FaCalendarAlt, FaChartBar, FaHome, FaUtensils } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 
 function Analytics() {
   const { t }: { t: (key: string) => string } = useTranslation();
-  const UserIcon = FaUserCircle as React.FC;
 
   const statisticsCards = [
     {

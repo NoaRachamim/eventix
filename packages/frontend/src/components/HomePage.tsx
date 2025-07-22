@@ -15,19 +15,19 @@ function AppHome() {
 
     const goToPage= async(appName:string)=>{
         
-        if(appName=="Shabbat"){
+        if(appName==="Shabbat"){
            const result = await userAccount(userId);
            const r=JSON.stringify(result.accountId)
-           if(r=="" || r==undefined)
+           if(r==="" || r===undefined)
              alert("כאן צריך לנתב לרישום")
             else{
               alert("כאן צריך לנתב לשבתות")
             }
         }
-        if(appName=="Events"){
+        if(appName==="Events"){
             navigate("/events")
         }
-        if(appName=="MealTrain"){
+        if(appName==="MealTrain"){
             alert("לנתב לרכבת אירועים")
         }
         await handleAddActivity(appName);
