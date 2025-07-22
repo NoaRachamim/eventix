@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { getMealTrainsForUser } from '../services/meal_trains.sevice';
+import { getMealTrainsForUser } from '../services/meal_train.service';
 export const MealTrainController = {
  getMealTrains:async(req: Request, res: Response)=> {
   try {
@@ -10,4 +10,4 @@ export const MealTrainController = {
     res.status(500).json({ error: (err as Error).message });
   }
 }
-}
+} 

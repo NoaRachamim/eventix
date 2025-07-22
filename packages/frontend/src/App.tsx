@@ -108,7 +108,7 @@ return (
             <Route path="/menu/:eventId" element={<MenuDisplay />} />
             <Route path="/graph" element={<AcquisitionChart />} />
             <Route path="/events" element={<EventsList />} />
-              <Route path='/shareRemindersScreen' element={<ShareRemindersScreen />} />
+              <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
             <Route path="*" element={<div>404 Not Found</div>} />
             <Route path="/general-statistics" element={<GeneralStatisticsCard />} />
                <Route path="/events-statistics" element={<EventStatisticsCard />} />
