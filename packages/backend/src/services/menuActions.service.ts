@@ -1,13 +1,12 @@
-import { MenuAction, MenuActionData, User } from "@eventix/shared";
-import { supabase } from './database.service';
-import { getEventById } from "./events.service";
-import { createSupabaseClientWithToken } from './database.service';
+import { MenuAction, MenuActionData, User, AssignedMenuItem, MenuItem } from "@eventix/shared";
 import { columnMappings, mapKeys } from './column.mapper';
+import { createSupabaseClientWithToken, supabase } from './database.service';
+import { getEventById } from "./events.service";
 import { broadcastMessage } from './socket.service';
+import createHttpError from 'http-errors';
 
 export const addMenuAction = async (menuAction: any, accessToken: string) => {
   const supabase = createSupabaseClientWithToken(accessToken);
-
   const { data, error } = await supabase
     .from('menuaction')
     .insert(menuAction)
@@ -604,6 +603,53 @@ export async function getMenuActionById(id: string): Promise<MenuAction | null> 
     actionData,
   };
 }
+
+export async function getMenuActionsByEventID(eventId: string): Promise<MenuAction[]> {
+  const { data, error } = await supabase
+    .from(tableName)
+    .select('*')
+    .eq('eventid', eventId) 
+    .order('timestamp', { ascending: true });
+
+  if (error) {
+    console.log(error);
+    throw new Error(error.message);
+  }
+
+  if (!data) return [];
+
+  return data.map(row => {
+    const base = mapKeys(
+      {
+        id: row.id,
+        eventid: row.eventid,
+        userid: row.userid,
+        actiontype: row.actiontype,
+        timestamp: row.timestamp,
+      },
+      toCamel
+    );
+
+    const actionData = mapKeys(
+      {
+        itemid: row.itemid,
+        name: row.name,
+        notes: row.notes,
+        tags: row.tags,
+        assignedto: row.assignedto,
+        categoryid: row.categoryid,
+        position: row.position,
+        newposition: row.newposition,
+        iscategory: row.iscategory,
+      },
+      toCamelData
+    );
+    return {
+      ...base,
+      actionData,
+    };
+  });
+}
 export async function createMenuAction(menuAction: Omit<MenuAction, 'id'>): Promise<MenuAction> {
   const flatMenuAction = {
     eventId: menuAction.eventId,
@@ -637,6 +683,329 @@ export async function createMenuAction(menuAction: Omit<MenuAction, 'id'>): Prom
     },
   };
 }
+
+// --- פונקציה שמסננת פעולות שבוטלו ע"י undo_action ---
+export function filterUndoneActions(actions: MenuAction[]): MenuAction[] {
+  if (!actions || actions.length === 0) {
+    return [];
+  }
+
+  // יצירת מפה של פעולות לביטול לפי משתמש
+  const undoActionsByUser = new Map<string, number[]>();
+  
+  // איסוף כל פעולות ה-undo_action
+  for (let i = 0; i < actions.length; i++) {
+    const action = actions[i];
+    if (action.actionType === 'undo_action') {
+      if (!undoActionsByUser.has(action.userId)) {
+        undoActionsByUser.set(action.userId, []);
+      }
+      undoActionsByUser.get(action.userId)!.push(i);
+    }
+  }
+
+  // אם אין פעולות undo, החזר את המערך המקורי
+  if (undoActionsByUser.size === 0) {
+    return actions;
+  }
+
+  // יצירת Set של אינדקסים לביטול
+  const indicesToRemove = new Set<number>();
+  
+  // עבור כל משתמש עם פעולות undo
+  for (const [userId, undoIndices] of undoActionsByUser) {
+    // מיון האינדקסים בסדר יורד כדי לא לפגוע באינדקסים
+    undoIndices.sort((a, b) => b - a);
+    
+    for (const undoIndex of undoIndices) {
+      // חיפוש הפעולה האחרונה של אותו משתמש לפני ה-undo_action
+      for (let i = undoIndex - 1; i >= 0; i--) {
+        const action = actions[i];
+        if (action.userId === userId && action.actionType !== 'undo_action') {
+          indicesToRemove.add(i);
+          break;
+        }
+      }
+      // הוספת פעולת ה-undo עצמה לביטול
+      indicesToRemove.add(undoIndex);
+    }
+  }
+
+  // יצירת המערך הסופי ללא הפעולות שבוטלו
+  return actions.filter((_, index) => !indicesToRemove.has(index));
+}
+
+export async function getProcessedMenuByEventId(eventId: string): Promise<{
+  eventName: string;
+  eventCreatorID: string;
+  assignedMenuItems: AssignedMenuItem[];
+}> {
+  try {
+    // קריאות מקבילות לבסיס הנתונים
+    const [event, menuActions] = await Promise.all([
+      getEventById(eventId),
+      getMenuActionsByEventID(eventId)
+    ]);
+
+    if (!event) {
+      throw createHttpError(400, 'Invalid event ID – event not found');
+    }
+
+    const eventName = event.title;
+    const eventCreatorID = event.createdBy;
+
+    // סינון פעולות שבוטלו
+    const filteredMenuActions = filterUndoneActions(menuActions);
+
+    if (!filteredMenuActions || filteredMenuActions.length === 0) {
+      return { eventName, eventCreatorID, assignedMenuItems: [] };
+    }
+
+    // הפרדה לקטגוריות ומנות
+    const dishArr: MenuAction[] = [];
+    const categoryArr: MenuAction[] = [];
+
+    for (const action of filteredMenuActions) {
+      if (action.eventId !== eventId) continue;
+      if (action.actionData.isCategory) categoryArr.push(action);
+      else dishArr.push(action);
+    }
+
+    if (categoryArr.length === 0) {
+      return { eventName, eventCreatorID, assignedMenuItems: [] };
+    }
+
+    // עיבוד קטגוריות
+    const categoryMap = new Map<string, MenuAction>();
+    const sortedCategory = [...categoryArr].sort(
+      (a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
+    );
+
+    for (const action of sortedCategory) {
+      const itemId = action.actionData.itemId?.trim();
+      if (!itemId) continue;
+
+      switch (action.actionType) {
+        case 'add_category':
+        case 'update_category':
+          categoryMap.set(itemId, action);
+          break;
+        case 'remove_category':
+          categoryMap.delete(itemId);
+          break;
+        case 'move_item':
+          if (action.actionData.isCategory) {
+            // נבנה מערך של כל הקטגוריות הקיימות
+            const categoriesArr = Array.from(categoryMap.values())
+              .sort((a, b) => (a.actionData.position ?? 0) - (b.actionData.position ?? 0));
+            const fromIndex = categoriesArr.findIndex(c => c.actionData.itemId === itemId);
+            const toIndex = action.actionData.newPosition ?? 0;
+            if (fromIndex !== -1 && toIndex >= 0 && toIndex < categoriesArr.length) {
+              // נוציא את הקטגוריה מהמיקום הישן
+              const [movedCategory] = categoriesArr.splice(fromIndex, 1);
+              // נכניס אותה למיקום החדש
+              categoriesArr.splice(toIndex, 0, movedCategory);
+              // נעדכן את ה-position של כל הקטגוריות
+              categoriesArr.forEach((cat, idx) => {
+                cat.actionData.position = idx;
+                cat.actionData.newPosition = idx;
+                categoryMap.set(cat.actionData.itemId!, cat);
+              });
+            }
+            // נעדכן גם את הקטגוריה שזזה
+            categoryMap.set(itemId, action);
+          }
+          break;
+      }
+    }
+
+    // עיבוד מנות
+    const dishMap = new Map<string, MenuAction>();
+    const sortedDish = [...dishArr].sort((a, b) =>
+      new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
+    );
+
+    for (const action of sortedDish) {
+      const itemId = action.actionData.itemId?.trim();
+      if (!itemId) continue;
+
+      switch (action.actionType) {
+        case 'add_dish':
+        case 'update_dish':
+        case 'assign_dish':
+        case 'unassign_dish':
+          dishMap.set(itemId, action);
+          break;
+        case 'remove_dish':
+          dishMap.delete(itemId);
+          break;
+        case 'move_item':
+          const categoryId = action.actionData.categoryId;
+          if (categoryId) {
+            // נבנה מערך של כל המנות בקטגוריה הנוכחית
+            const dishesInCategory = Array.from(dishMap.values())
+              .filter(d => d.actionData.categoryId === categoryId)
+              .sort((a, b) => (a.actionData.position ?? 0) - (b.actionData.position ?? 0));
+            // נמצא את המנה שזזה ואת המיקום הישן והחדש
+            const fromIndex = dishesInCategory.findIndex(d => d.actionData.itemId === itemId);
+            const toIndex = action.actionData.newPosition ?? 0;
+            if (fromIndex !== -1 && toIndex >= 0 && toIndex < dishesInCategory.length) {
+              // נוציא את המנה מהמיקום הישן
+              const [movedDish] = dishesInCategory.splice(fromIndex, 1);
+              // נכניס אותה למיקום החדש
+              dishesInCategory.splice(toIndex, 0, movedDish);
+              // נעדכן את ה-position של כל המנות בקטגוריה
+              dishesInCategory.forEach((dish, idx) => {
+                dish.actionData.position = idx;
+                dish.actionData.newPosition = idx;
+                dishMap.set(dish.actionData.itemId!, dish);
+              });
+            }
+            // נעדכן גם את המנה שזזה
+            dishMap.set(itemId, action);
+          }
+          break;
+      }
+    }
+
+    // סינון מנות ששייכות לקטגוריות קיימות
+    const existingCategoryItemIds = new Set(
+      Array.from(categoryMap.values()).map(c => c.actionData.itemId).filter(id => !!id)
+    );
+
+    const validDishes = Array.from(dishMap.values()).filter(dish => {
+      const categoryId = dish.actionData.categoryId;
+      return categoryId && existingCategoryItemIds.has(categoryId);
+    });
+
+    // איסוף כל ה-IDs של משתמשים שמוקצים למנות
+    const assignedUserIds = new Set<string>();
+    for (const dish of validDishes) {
+      if (dish.actionData.assignedTo) {
+        assignedUserIds.add(dish.actionData.assignedTo);
+      }
+    }
+
+    // שליפת משתמשים רק לפי ה-IDs הנדרשים
+    const users = assignedUserIds.size > 0 
+      ? await getUsersByIds(Array.from(assignedUserIds))
+      : [];
+
+    // יצירת מפת משתמשים לגישה מהירה
+    const userMap = new Map(users.map(user => [user.id, user]));
+
+    // יצירת מפת תאריכי יצירה
+    const createdAtMap = new Map<string, Date>();
+    for (const action of menuActions) {
+      if (
+        (action.actionType === 'add_dish' || action.actionType === 'add_category') &&
+        action.actionData.itemId
+      ) {
+        if (!createdAtMap.has(action.actionData.itemId)) {
+          createdAtMap.set(action.actionData.itemId, action.timestamp);
+        }
+      }
+    }
+
+    // יצירת התוצאה הסופית
+    const allItems = [...validDishes, ...categoryMap.values()];
+    const assignedMenuItems: AssignedMenuItem[] = allItems.map((action) => {
+      const data = action.actionData;
+      const createdAt = createdAtMap.get(data.itemId!) ?? action.timestamp;
+      const updatedAt = action.timestamp;
+      
+      const item: MenuItem = {
+        id: data.itemId!,
+        name: data.name ?? '',
+        notes: data.notes ?? '',
+        tags: data.tags ?? [],
+        assignedTo: data.assignedTo ?? undefined,
+        categoryId: data.categoryId ?? undefined,
+        position: data.newPosition ?? data.position!,
+        isCategory: data.isCategory ?? false,
+        createdAt,
+        updatedAt,
+      };
+
+      const assignedUser = item.isCategory || !data.assignedTo
+        ? undefined
+        : userMap.get(data.assignedTo);
+
+      return {
+        assignedUser,
+        item,
+      };
+    });
+
+    return { eventName, eventCreatorID, assignedMenuItems };
+  } catch (error: any) {
+    throw error;
+  }
+}
+
+// פונקציה חדשה לשליפת משתמשים לפי IDs
+async function getUsersByIds(userIds: string[]): Promise<User[]> {
+  if (userIds.length === 0) return [];
+  
+  const { data, error } = await supabase
+    .from('users')
+    .select('*')
+    .in('id', userIds);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  if (!data) return [];
+
+  return data.map(row => mapKeys<User>(row, columnMappings.users.toCamel));
+}
+
+export function groupAndSortDishesByCategory(
+  assignedMenuItems: AssignedMenuItem[]
+): {
+  category: AssignedMenuItem;
+  categoryName: string;
+  dishes: AssignedMenuItem[];
+}[] {
+  // הפרדת קטגוריות ומנות
+  const categories = assignedMenuItems
+    .filter(item => item.item.isCategory)
+    .sort((a, b) => a.item.position - b.item.position);
+
+  const dishes = assignedMenuItems
+    .filter(item => !item.item.isCategory)
+    .sort((a, b) => a.item.position - b.item.position);
+
+  const seenDishIds = new Set<string>();
+  const result: {
+    category: AssignedMenuItem;
+    categoryName: string;
+    dishes: AssignedMenuItem[];
+  }[] = [];
+
+  for (const category of categories) {
+    const categoryId = category.item.id;
+    const categoryName = category.item.name?.trim() || `Unnamed (${categoryId})`;
+
+    // סינון מנות ששייכות לקטגוריה ושעוד לא ראינו
+    const dishesInCategory = dishes
+      .filter(dish => dish.item.categoryId === categoryId && !seenDishIds.has(dish.item.id))
+      .map(dish => {
+        seenDishIds.add(dish.item.id);
+        return dish;
+      });
+
+    result.push({
+      category,
+      categoryName,
+      dishes: dishesInCategory,
+    });
+  }
+
+  return result;
+}
+
   //בדיקת הרשאות
 export async function canEditOrRemoveDish(eventId: string, userId: string): Promise<boolean> {
   const isCreatedBy = await getEventById(eventId);
