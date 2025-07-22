@@ -480,5 +480,15 @@
     "copy_success": "הקישור הועתק!",
     "no_location_alert": "אנא בחר מיקום",
     "load_error": "טעינת המיקומים נכשלה. נסה שוב מאוחר יותר."
+  },
+  "ExportMenuButton": {
+    "export_options": "אפשרויות ייצוא",
+    "choose_how": "בחר כיצד לייצא את התפריט",
+    "copy_json": "📋 העתק כ-JSON",
+    "copy_json_desc": "העתקת נתונים למחשב",
+    "download_json": "📄 הורד כ-JSON",
+    "download_json_desc": "קובץ מלא למפתחים",
+    "export_sheets": "📊 ייצוא ל-Google Sheets",
+    "export_sheets_desc": "צור גיליון בדרייב"
   }
 }
