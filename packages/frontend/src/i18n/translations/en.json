@@ -331,6 +331,51 @@
   "meal_train_title": "Meal Train",
   "meal_train_second_title": "Care Coordination",
   "meal_train_description": "Support families during challenging times with coordinated meal delivery"
-}
+},
+"ProfileSetting": {
+  "title": "Profile & Settings ",
+  "account_members": "Account Members",
+  "invite_family": "Invite Family Member",
+  "invite_description": "Send a link to add someone to this account",
+  "share_invite_link": "share invite link 📱",
+  "my_locations": "My Locations",
+  "sharing_privacy": "Sharing & Privacy",
+  "add": " +add",
+  "edit": "edit"
+},
+"LocationModal": {
+  "editTitle": "Edit Location",
+  "addTitle": "Add New Location",
+  "name": "Name",
+  "address": "Address",
+  "street": "Street",
+  "houseNumber": "House Number",
+  "city": "City",
+  "type": "Location Type",
+  "selectType": "Select type",
+  "home": "🏠 Home",
+  "parents": "👨‍👩‍👧‍👦 Parents",
+  "inlaws": "👰 In-laws",
+  "friends": "👥 Friends",
+  "other": "📍 Other",
+  "save": "Save",
+  "update": "Update"
+},
+"Errors": {
+  "unauthorized": "Access is denied for unauthenticated users. Please log in to continue.",
+  "users": "An error occurred while loading users. Please try again later.",
+  "locations": "An error occurred while loading locations. Please try again.",
+  "general": "An unexpected error occurred. Please try again or contact support."
+},
+ 
+"Success": {
+    "locationSaved": "📍 Location saved successfully!",
+    "locationUpdated": "📍 Location updated successfully!"
+  },
+  "Validation": {
+    "required": "Please fill in all fields",
+    "house_number_numeric": "House number must be numeric only",
+    "address_must_contain_number": "Address must contain a house number"
+  }
   }
 
