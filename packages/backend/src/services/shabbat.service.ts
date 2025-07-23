@@ -199,7 +199,7 @@ export const shabbatService = {
 
             if (locationsError) {
                 console.error('Error fetching locations:', locationsError.message);
-                throw new Error('Failed to retrieve locations.');
+                return { status: 500, body: { success: false, error: 'Failed to retrieve locations' } };
             }
 
             const locations = locationsData || [];
@@ -212,16 +212,14 @@ export const shabbatService = {
 
             if (connectionsError) {
                 console.error('Error fetching connections:', connectionsError.message);
-                throw new Error('Failed to retrieve connections.');
+                return { status: 500, body: { success: false, error: 'Failed to retrieve connections' } };
             }
-            // יוצר מערך של כל מזהי החברים מהתוצאות
+
             const connectionAccountIds = (connectionsData || []).map(
                 (conn: { account_b_id: string }) => conn.account_b_id
             );
 
             //  שלב 2.5: שליפת השמות של הקשרים
-
-            // יוצר מפה ריקה לאחסון מזהה => שם
             let accountNamesMap = new Map<string, string>();
             if (connectionAccountIds.length > 0) {
                 const { data: accountsData, error: accountsError } = await supabase
@@ -231,7 +229,7 @@ export const shabbatService = {
 
                 if (accountsError) {
                     console.error('Error fetching account names:', accountsError.message);
-                    throw new Error('Failed to retrieve account names.');
+                    return { status: 500, body: { success: false, error: 'Failed to retrieve account names' } };
                 }
 
                 accountNamesMap = new Map<string, string>(
@@ -251,7 +249,7 @@ export const shabbatService = {
 
             if (plansError) {
                 console.error('Error fetching plans:', plansError.message);
-                throw new Error('Failed to retrieve plans.');
+                return { status: 500, body: { success: false, error: 'Failed to retrieve plans' } };
             }
 
             const plans = plansData || [];
@@ -324,12 +322,13 @@ export const shabbatService = {
             result.away = isaway;
 
             //  שלב 7: החזרת התוצאה
-            return result;
+            return { status: 200, body: { success: true, data: result } };
         } catch (error) {
             console.error('Error in shabbatService.getShabbatDecisionData:', error);
-            throw new Error('Failed to fetch Shabbat decision data.');
+            return { status: 500, body: { success: false, error: 'Failed to fetch Shabbat decision data' } };
         }
     },
+
     /**
      * שומר את החלטת השבת של המשתמש עבור תאריך מסוים.
      * 
