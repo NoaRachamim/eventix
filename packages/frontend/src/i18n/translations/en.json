@@ -160,6 +160,8 @@
       "no_event_id": "No event ID provided."
     },
     "EditEvent": {
+      "create event": "create event",
+    "create new event":"create new event",
       "edit event": "Edit Event",
       "title": "Title",
       "description": "Description",
@@ -180,10 +182,13 @@
         "other": "Other"
       },
       "expected count": "Expected Count",
-      "is limited": "Is Limited",
+      "is limited": "Is count of people limited?",
+       "yes": "yes",
+    "no": "no",
       "duplicate event": "Duplicate Event",
       "save": "Save Changes",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "image":"image"
     },
 
 
