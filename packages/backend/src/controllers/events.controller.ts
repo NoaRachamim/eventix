@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent, createEventShareLink } from '../services/events.service';
-import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared';
+import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent, createEventShareLink, getAllEventsForUser } from '../services/events.service';
+import { EventsResponse, EventResponse, AttendeesResponse, UserEvent, EventsUserResponse } from '@eventix/shared';
 import { getEventPreviewHtml } from '../services/events.service';
 import fs from 'fs';
 import { JwtPayload } from 'jsonwebtoken';
@@ -27,8 +27,38 @@ export const eventsController = {
       res.json({ success: false, error: error.message, data: [] } as EventsResponse);
     }
   },
+getAllEventsForUser: async (req: Request , res: Response) => {
+  debugger
+  try {
+    // קבלת page ו-limit מה-query עם ערכים ברירת מחדל
+    const page = parseInt(req.query.page as string) || 1;
+    const limit = parseInt(req.query.limit as string) || 5;
 
-  getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
+    // הנחה ש-userId נמצא ב-req.user.id
+    // const userId = req.user?.userId;
+      const userId = '46bb2c19-0c5f-4972-85da-b5269cdd0671';
+    console.log("userId",userId)
+    if (!userId) {
+      return res.status(401).json({ success: false, error: 'Unauthorized: userId missing', data: [] });
+    }
+
+    // קריאה לפונקציה עם userId
+    const { data, totalItems, totalPages } = await getAllEventsForUser(userId, page, limit);
+
+    const response: EventsUserResponse = {
+      success: true,
+      data,
+      totalItems,
+      totalPages,
+      currentPage: page
+    };
+    res.json(response);
+  } catch (error: any) {
+    res.status(500).json({ success: false, error: error.message, data: [] } as EventsUserResponse);
+  }
+},
+
+getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
 
     try {
       //ברגד שיהיה middleWare מסודר
@@ -80,10 +110,7 @@ export const eventsController = {
       mealType,
       expectedCount,
     } = req.body;
-    // if (!title || !datetime) {
-    //   return res.status(400).json({ success: false, error: 'Missing required fields' });
-    // }
-
+  
     try {
       let imagePath = null;
 

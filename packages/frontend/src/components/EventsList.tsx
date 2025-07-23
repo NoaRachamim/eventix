@@ -24,7 +24,7 @@ import TablePagination from '@mui/material/TablePagination';
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const UserIcon = FaUserCircle as React.FC;
-  const [events, setEvents] = useState<Event[]>([]);
+ const [events, setEvents] = useState<  Event[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [healthStatus, setHealthStatus] = useState<string>('checking...');
@@ -48,10 +48,11 @@ function EventsList() {
   const pageFromUrl = parseInt(queryParams.get('page') || '1', 10);
   const loadEvents = async (page: number = currentPage, perPage: number = itemsPerPage) => {
     try {
+      console.log("!!!!!!!!!!!!!!!!!!1")
       setLoading(true);
       setError(null);
       const response = await eventService.getEvents(page, perPage);
-          // const response = await eventService.getUserEventsWithFilter(page, perPage);
+      //     const response = await eventService.getEventsForUser(page, perPage);
       if (response.success) {
         const fetchedEvents = response.data;
         setEvents(response.data);

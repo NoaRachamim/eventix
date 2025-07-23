@@ -54,17 +54,39 @@ export async function getAllEvents(page = 1, limit = 5): Promise<{
     totalPages,
   };
 }
-// public async getAllEvents( page = 1, limit = 10): Promise<Event[]> {
-//   const { data, error } = await supabase
-//     .from(tableName)
-//     .select('*')
-//     .order('datetime', { ascending: true });
-//   if (error) {
-//     throw new Error(error.message);
-//   }
-//   if (!data) return [];
-//   return data.map(row => mapKeys<Event>(row, toCamel));
-// }
+export async function getAllEventsForUser(userId: string, page = 1, limit = 5): Promise<{
+  data: { event: Event; role: string }[];
+  totalItems: number;
+  totalPages: number;
+}> {
+  const from = (page - 1) * limit;
+  const to = from + limit - 1;
+
+  // שליפת כל האירועים של המשתמש כולל role
+  const { data, error, count } = await supabase
+    .from('user_events')
+    .select('role, event:events(*)', { count: 'exact' }) // קשר לטבלת Event
+    .eq('user_id', userId)
+    .range(from, to);
+
+  if (error) throw new Error(error.message);
+
+  const mapped = (data || []).map(item => ({
+    role: item.role,
+    event: mapKeys<Event>(item.event, toCamel as unknown as Record<string, keyof Event>),
+  }));
+
+  const totalItems = count || 0;
+  const totalPages = Math.ceil(totalItems / limit);
+
+  return {
+    data: mapped,
+    totalItems,
+    totalPages,
+  };
+}
+
+
 export async function getEventById(id: string): Promise<Event | null> {
   const { data, error } = await supabase
     .from(tableName)
@@ -155,20 +177,7 @@ export async function deleteEvent(id: string, userId: string): Promise<void> {
   if (!event) {
     throw new Error('Event not found');
   }
-  // שלב 2: בדיקת הרשאה
-  //   const { data: user, error: userError } = await supabase
-  //   .from('user_events').select('user_id')
-  //   .eq('event_id', id).eq('user_id', userId).eq('role', 'admin');
-  //   console.log("user:"+user+"-----------------------------"+"userError:"+userError);
-  // // console.log("user:"+user+"-----------------------------"+"userError:"+userError);
-  // if (userError) {
-  //    console.log("-------------------4444"+user+"123456");
-  //   throw new Error(userError.message);
-  // }
-  // if (!user || user.length === 0) {
-  //   console.log("-------------------------"+user+"123456");
-  //   throw new Error('Permission denied: User is not registered for this event'+user);
-  // }
+  
   if (event.createdBy.toString() !== userId) {
     throw new Error('Permission denied: Only the organizer can delete this event');
   }
@@ -212,38 +221,7 @@ export async function deleteEvent(id: string, userId: string): Promise<void> {
     // await sendEventDeletedEmail(event, emails);
   }
 }
-// public async  updateEvent(id: string, updates: Partial<Event>, userId: string): Promise<Event> {
-//   // שלב 1: שליפת האירוע
-//   const event = await this.getEventById(id);
-//   if (!event) {
-//     throw new Error('Event not found');
-//   }
-//   // // שלב 2: בדיקת הרשאה
-//   const { data: user, error: userError } = await supabase
-//     .from('user_events').select('*')
-//     .eq('event_id', id).eq('user_id', userId).eq('role', 'admin');
-//   if (userError) throw new Error(userError.message);
-//   if (!user) {
-//     throw new Error('Permission denied: User is not registered for this event');
-//   }
-//   // if (event.createdBy.toString() !== userId) {
-//   //   throw new Error('Permission denied: Only the organizer can update this event');
-//   // }
-//   // שלב 3: עדכון האירוע
-//   const snakeCaseUpdates = mapKeys(updates, toSnake);
-//   const { data, error } = await supabase
-//     .from(tableName)
-//     .update(snakeCaseUpdates)
-//     .eq('id', id)
-//     .select()
-//     .single();
-//   if (error) {
-//     console.log(error);
-//     throw new Error(error.message);
-//   }
-//   if (!data) throw new Error('Failed to update event');
-//   return mapKeys<Event>(data, toCamel);
-// }
+
 export async function updateEvent(id: string, updatedFields: Partial<Event>): Promise<Event> {
   const snakeFields = mapKeys(updatedFields, toSnake);
   const { data, error } = await supabase

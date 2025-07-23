@@ -1,4 +1,8 @@
 import { supabase } from './database.service';
+import { BaseResponse, MealTrainDates, MealTrainResponse, MealTrains } from '@eventix/shared';
+import { v4 as uuidv4 } from 'uuid';
+import { columnMappings, mapKeys } from './column.mapper';
+import { createMealTrainDate } from './mealTrainDates.service';
 
 export async function getMealTrainsForUser(userId: string) {
     // שליפת כל ה-meal_train_id שבהם המשתמש מתנדב
@@ -45,4 +49,76 @@ export async function getMealTrainsForUser(userId: string) {
         };
     });
     return result;
+}
+export interface CreateMealTrainInput {
+    name: string;
+    address: string;
+    start_date: string;       // "YYYY-MM-DD"
+    end_date: string;         // "YYYY-MM-DD"
+    adults: number;
+    childrens: number;
+    dietary_info: string;
+    delivery_time: string;
+    admin_user_id: string;
+    reminder_days: number;
+}
+const { toCamel, toSnake } = columnMappings.meal_train;
+
+export async function createMealTrain(mealtrain: Omit<MealTrains, 'id'>): Promise<MealTrains> {
+  const shareToken = uuidv4();
+
+  const snakeCaseMeal = mapKeys(mealtrain, toSnake);
+  const { data, error } = await supabase
+    .from('meal_trains')
+    .insert([snakeCaseMeal])
+    .select()
+    .single();
+
+  if (error) {
+    throw new Error('Failed to create meal train: ' + error.message);
+  }
+
+  const mealTrain = mapKeys<MealTrains>(
+    data,
+    toCamel as unknown as Record<string, keyof MealTrains>
+  );
+    const meal_train_id = mealTrain.id;
+
+    // 2. יוצרים את טווח התאריכים
+    const dates: Date[] = generateDateRange(mealtrain.startDate, mealtrain.endDate);
+//  date: 'date',
+//   volunteerUserId: 'volunteer_user_id',
+//   volunteerName: 'volunteer_name',
+//   mealDescription:'meal_description',
+//   notes: 'notes',
+//   reminderDays:'reminder_days',
+//   createdAt: 'created_at'
+dates.map(x=>{
+    const i:Omit<MealTrainDates, 'id'>={
+        date:x,
+        volunteerUserId:null,
+          volunteerName:"",
+          mealDescription:"",
+      mealTrainId:meal_train_id,
+      notes:"",
+      reminderDays:1,
+      createdAt:new Date()
+    }
+      createMealTrainDate(i)
+})
+    return mealTrain;
+}
+
+// פונקציית עזר: מייצרת מערך תאריכים בין start ל־end כולל, בפורמט Date
+function generateDateRange(start: Date, end: Date): Date[] {
+  const result: Date[] = [];
+  const current = new Date(start);
+  const last = new Date(end);
+
+  while (current <= last) {
+    result.push(new Date(current)); // הוספת עותק חדש כדי לא לשתף את אותו האובייקט
+    current.setDate(current.getDate() + 1);
+  }
+
+  return result;
 }

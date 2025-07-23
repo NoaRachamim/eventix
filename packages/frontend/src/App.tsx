@@ -96,7 +96,7 @@ return (
         <Router>
           <NavBar />
           <Routes>
-            <Route path="/" element={<Login />} />
+            <Route path="/" element={<MealTrainForm />} />
             <Route path="/login" element={<Login />} />
             <Route path="/login_page" element={<LoginPage />} />
             <Route path="/register" element={<SignupForm />} />

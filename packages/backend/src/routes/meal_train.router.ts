@@ -5,5 +5,5 @@ import { authMiddleware } from '../middlewares/authMiddleware';
 const router = express.Router();
 
 router.get('/',authMiddleware, MealTrainController.getMealTrains);
-
+router.post('/', MealTrainController.createMealTrainController);
 export default router;

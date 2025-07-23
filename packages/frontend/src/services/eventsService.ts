@@ -1,4 +1,4 @@
-import { Event, AccessLevel } from '@eventix/shared';
+import { Event, AccessLevel, EventsUserResponse } from '@eventix/shared';
 import { EventResponse, EventsResponse } from '@eventix/shared';
 import { EventDetailsView } from '@eventix/shared/src';
 import { getRequest, postRequest, putRequest, deleteRequest } from './apiServices';
@@ -43,6 +43,25 @@ const eventService = {
       totalItems:response.totalItems??0
     };
   },
+  getEventsForUser: async (page: number = 1, limit: number = 5): Promise<{
+  success: boolean;
+  data: { event: Event; role: string }[];  // ← שינוי כאן
+  totalPages: number;
+  currentPage: number;
+  totalItems: number;
+}> => {
+  debugger
+  const response = await getRequest<EventsUserResponse>(`/events/getAllEventsForUser?page=${page}&limit=${limit}`);
+
+  return {
+    success: response.success,
+    data: response.data, // עכשיו כולל גם role לצד כל event
+    totalPages: response.totalPages ?? 1,
+    currentPage: response.currentPage ?? 1,
+    totalItems: response.totalItems ?? 0,
+  };
+},
+
 
   getEventById: async (eventId: string, checkAuth: boolean = true): Promise<Event> => {
   const url = `/events/${eventId}?checkAuth=${checkAuth}`;
