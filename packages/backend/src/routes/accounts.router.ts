@@ -2,8 +2,12 @@ import { Router } from 'express';
 import { accountsController} from '../controllers/accounts.controller';
 import { authMiddleware } from '../middlewares/authMiddleware';
 
+const router=Router();
+router.get('/',  authMiddleware,accountsController.getLocationsByUserId);
+router.get('/:accountId', accountsController.getCurrentUserAccountId);
+router.get('/Location/:locationId', accountsController.getLocationByLocationId);
+router.put('/putLocation', authMiddleware, accountsController.putLocation);
 
-const router = Router();
 router.get('/',  authMiddleware,accountsController.getLocationsByUserId);
 router.get('/my-account/users',authMiddleware, accountsController.getUsersInMyAccount);
 router.get('/my-account/locations',authMiddleware, accountsController.getLocationsInMyAccount);

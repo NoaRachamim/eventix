@@ -25,6 +25,7 @@ import ShareRemindersScreen from './components/ShareRemindersScreen';
 import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
 import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
 import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
+
 // Context
 import EventStatisticsCard from './components/EventsStatistics';
 import GeneralStatisticsCard from './components/GeneralStatistics';
@@ -101,6 +102,13 @@ function App() {
 
               <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
               <Route path="*" element={<div>404 Not Found</div>} />
+              <Route path="/shabbat" element={<ShabbatMainScreen />} />
+              <Route path="/events" element={
+                <ThemeProvider theme={theme}>
+                  <CssBaseline />
+                  <EventsList />
+                </ThemeProvider>
+              } />
               <Route path="/Analytics" element={<Analytics />} />
               <Route path='/bar' element={<MonthlyActiveUsersByApp />} />
               <Route path="*" element={<div>404 Not Found</div>} />
