@@ -34,11 +34,6 @@ export interface SharedEventResponse {
   };
 }
 
-interface JoinEventResponse {
-  success: boolean;
-  data: Event;
-  error?: string;
-}
 interface UserEventsResponse {
   success: boolean;
   data: (Event & { role: string })[];
@@ -177,11 +172,16 @@ getCompletedEvents: async (): Promise<Event[]> => {
             ? 'הצטרפת בהצלחה'
             : 'הצטרפת לרשימת הממתינים להשתתפות באירוע';
         return { status: 200, message: msg };
-      } else {
-        throw {
-          response: { status: 400, data: { error: response.error } },
-        };
-      }
+      // } else {
+      //   throw {
+      //     response: { status: 400, data: { error: response.error } },
+      //   };
+      // }
+    } else {
+      const error = new Error(response.error);
+      (error as any).response = { status: 400, data: { error: response.error } };
+      throw error;
+    }    
     } catch (error: any) {
       let errorMessage = 'שגיאה בלתי צפויה בהצטרפות לאירוע.';
 
