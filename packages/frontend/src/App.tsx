@@ -217,7 +217,7 @@ function App() {
               <Route path="/events" element={<EventsList />} />
               <Route path="/menu/:eventId/" element={<MenuDisplay />} />
               <Route path="/ShareLocationFriends" element={<ShareLocationSecond />} />
-              <Route path="/shareLocation" element={<ShareLocationFirst />} />
+              <Route path="shabbat-profile/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
 
               <Route path="/desicion" element={<Decision />} />

@@ -519,7 +519,8 @@
     "my_locations": "המיקומים שלי",
     "sharing_privacy": "שיתוף ופרטיות",
     "add": "+ הוספה",
-    "edit": "עריכה"
+    "edit": "עריכה",
+    "sharing_location":"קישור מיקום משותף עם אחרים"
   },
   "LocationModal": {
     "editTitle": "עריכת מיקום",

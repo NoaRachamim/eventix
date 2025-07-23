@@ -491,7 +491,8 @@
     "my_locations": "My Locations",
     "sharing_privacy": "Sharing & Privacy",
     "add": " +add",
-    "edit": "edit"
+    "edit": "edit",
+    "sharing_location":"share location with others"
   },
   "LocationModal": {
     "editTitle": "Edit Location",
