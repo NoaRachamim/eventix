@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { savePlan } from "../services/shabbatService"; // תתאים את הנתיב לפי הפרויקט שלך
+import { savePlan } from "../services/shabbatService"; 
 
 type Person = {
   name: string;
