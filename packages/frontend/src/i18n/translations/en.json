@@ -142,7 +142,7 @@
     "delete success": "Event deleted successfully",
     "delete error": "Error deleting event"
   },
-"MenuDisplay": {
+  "MenuDisplay": {
     "loading": "Loading menu...",
     "title": "Menu for",
     "no_items": "No categories or dishes to display.",
@@ -156,15 +156,17 @@
     "no_dishes_in_category": "No dishes in this category.",
     "no_event_id": "No event ID provided.",
     "editdish": " ✏️  edit dish",
-    "removedish": " 🗑️ remove dish "
+    "removedish": " 🗑️ remove dish ",
+    "error_drag_dish": "You cannot move a dish to a different category",
+    "add_dish": "Add Dish"
   },
   "addDish": {
-  "alert": {
-    "error": "Failed to add dish:",
-    "success": "Dish added successfully!",
-    "unknownEvent": "Unknown event",
-    "unknownUser": "Unknown user"
-  },
+    "alert": {
+      "error": "Failed to add dish:",
+      "success": "Dish added successfully!",
+      "unknownEvent": "Unknown event",
+      "unknownUser": "Unknown user"
+    },
     "inCorrectInput": {
       "nothing": "Please enter a name for the dish",
       "short": "Dish name is too short",
@@ -242,7 +244,7 @@
     "edit_cancel": "Cancel",
     "edit_empty": " Category name cannot be empty"
   },
-"button": {
+  "button": {
     "cancel": "Cancel",
     "delete": "Delete"
   },
@@ -592,7 +594,6 @@
     "house_number_numeric": "House number must be numeric only",
     "address_must_contain_number": "Address must contain a house number"
   },
-  
   "addDishForm": {
     "title": "Add New Dish",
     "namePlaceholder": "Dish Name",
@@ -617,7 +618,4 @@
     "kosher": "Kosher",
     "vegan": "Vegan"
   }
-  
-
 }
-

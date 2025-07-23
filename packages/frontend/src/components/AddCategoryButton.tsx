@@ -10,9 +10,11 @@ import { useSendSocketMessage } from "./hooks/useSendSocketMessage";
 import styles from "../css/AddCategoryButton.module.css";
 
 interface AddCategoryButtonProps {
-  assignedMenuItemsProps: AssignedMenuItem[] | null;
+    assignedMenuItemsProps: AssignedMenuItem[] | null;
+    onCategoryAdded: (dish: any) => void;
 }
-const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItemsProps }) => {
+const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItemsProps, onCategoryAdded }) => {
+      const [name, setName] = useState('');
     const [isClicked, setIsClicked] = useState(false);
     const [inputValue, setInputValue] = useState<string | null>(null);
     const [incorrectInput, setIncorrectInput] = useState<string | null>(null);
@@ -91,17 +93,19 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
                     position: menuActionData.position
                 }
             });
-                  const x: AssignedMenuItem = {
-        item: {
-          id: menuActionResponse.id,
-          name: menuActionResponse.name,
-          position: menuActionResponse.position,
-          isCategory: menuActionResponse.iscategory,
-          tags: menuActionResponse.tags,
-          createdAt: new Date(),
-          updatedAt: new Date()
-        }
-      }
+            const x: AssignedMenuItem = {
+                item: {
+                    id: menuActionResponse.id,
+                    name: menuActionResponse.name,
+                    position: menuActionResponse.position,
+                    isCategory: menuActionResponse.iscategory,
+                    tags: menuActionResponse.tags,
+                    createdAt: new Date(),
+                    updatedAt: new Date()
+                }
+            }
+                  onCategoryAdded(name);
+
         }
         catch (err) {
             toast.error(`${t('addCategory.alert.error')} ${err instanceof Error && err.message}`);
@@ -152,8 +156,8 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
                 </button>)}
 
 
-    </>
-  );
+        </>
+    );
 };
 
 export default AddCategoryButton;
