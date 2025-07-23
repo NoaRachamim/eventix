@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { putRequest, getRequest } from "../services/apiServices";
 import { toast } from "react-toastify";
-
 // טיפוסים
 interface BooleanNotificationPreferences {
   notify_joined_event: boolean;
@@ -9,13 +8,10 @@ interface BooleanNotificationPreferences {
   notify_menu_changed: boolean;
   notify_delete_event: boolean;
 }
-
 interface ComplexNotificationPreferences {
   notify_reminder: string[];
 }
-
 type NotificationPreferences = BooleanNotificationPreferences & ComplexNotificationPreferences;
-
 export default function NotificationPreferencesModal({
   userId,
   onClose,
@@ -30,17 +26,14 @@ export default function NotificationPreferencesModal({
     notify_delete_event: false,
     notify_reminder: [],
   });
-
   useEffect(() => {
     const toastId = "preferences-missing";
-
     getRequest<{ data: any }>(`notification/notification-preferences/${userId}`)
       .then((res) => {
         const data = res.data;
         const parsedReminderTimes = typeof data.notify_reminder === "string"
           ? JSON.parse(data.notify_reminder)
           : data.notify_reminder || [];
-
         setPreferences({
           notify_joined_event: data.notify_joined_event,
           notify_event_updated: data.notify_event_updated,
@@ -55,7 +48,6 @@ export default function NotificationPreferencesModal({
         }
       });
   }, [userId]);
-
   const handleSave = async () => {
     try {
       await putRequest(`notification/notification-preferences/${userId}`, {
@@ -69,14 +61,12 @@ export default function NotificationPreferencesModal({
       toast.error("שגיאה בשמירת ההעדפות");
     }
   };
-
   const booleanFields: { key: keyof BooleanNotificationPreferences; label: string }[] = [
     { key: "notify_joined_event", label: "קבלת מייל על הצטרפות לארוע" },
     { key: "notify_event_updated", label: "קבלת מייל על שינוי פרטי אירוע" },
     { key: "notify_menu_changed", label: "עדכון על שינוי בתפריט" },
     { key: "notify_delete_event", label: "קבלת מייל על מחיקת אירוע" },
   ];
-
   const reminderOptions = [
     { value: "1_hour_before", label: "שעה לפני" },
     { value: "2_hours_before", label: "שעתיים לפני" },
@@ -87,14 +77,12 @@ export default function NotificationPreferencesModal({
     { value: "1_month_before", label: "חודש לפני" },
     { value: "same_day", label: "באותו יום" },
   ];
-
   return (
     <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
       <div className="bg-white rounded-xl shadow-lg p-6 w-full max-w-md text-right">
         <h2 className="text-xl font-semibold mb-4 text-green-700">
           העדפות קבלת מיילים
         </h2>
-
         <div className="flex flex-col gap-4">
           {booleanFields.map(({ key, label }) => (
             <div key={key} className="flex items-center justify-between">
@@ -112,7 +100,6 @@ export default function NotificationPreferencesModal({
               </label>
             </div>
           ))}
-
           {/* תזכורות */}
           <div className="mt-4">
             <label className="block font-semibold text-green-700 mb-2">מתי לקבל תזכורות?</label>
@@ -138,11 +125,10 @@ export default function NotificationPreferencesModal({
                     setPreferences((prev) => ({ ...prev, notify_reminder: updated }));
                   }}
                 >
-                  ✖
+                  :heavy_multiplication_x:
                 </button>
               </div>
             ))}
-
             <button
               className="mt-2 px-4 py-1 bg-green-600 text-white rounded hover:bg-green-700"
               onClick={() =>
@@ -152,11 +138,10 @@ export default function NotificationPreferencesModal({
                 }))
               }
             >
-              ➕ הוסף תזכורת
+              :heavy_plus_sign: הוסף תזכורת
             </button>
           </div>
         </div>
-
         <div className="flex justify-end gap-2 mt-6">
           <button
             onClick={onClose}

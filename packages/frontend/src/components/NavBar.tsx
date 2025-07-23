@@ -1,18 +1,55 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaUserCircle } from 'react-icons/fa';
 import { Link, useLocation } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import Profile from '../components/Proffile';
 import { useAuth } from '../context/AuthContext';
+import { fetchAddUserActivity } from '../services/userActivityService';
 import LanguageSwitcher from './LanguageSwitcher';
 function NavBar() {
     const { t }: { t: (key: string) => string } = useTranslation();
-    const UserIcon = FaUserCircle as React.FC;
     const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [profileImage, setProfileImage] = useState<string | null>(null);
     const { user } = useAuth();
     const location = useLocation();
     const seeProfile = !["/", "/register"].includes(location.pathname);
+
+    const handleAddActivity = async (appName: string) => {
+        try {
+            const response = await fetchAddUserActivity(appName);            
+            console.log('Activity added:', response);
+        }
+        catch (error: any) {
+            console.error(error);
+            toast.error('Activity added failed: ' + (error.message || 'Unknown error'));
+        }
+    };
+
+    useEffect(() => {
+        const appName = getAppNameFromPath(location.pathname); // פונקציה שתמצא את השם המתאים
+        if(appName === 'Events' || appName === 'Shabbat' || appName === 'MealTrain' ){
+            handleAddActivity(appName);  // כאן תוכל לשים את שם האפליקציה או הערך המתאים
+        }
+    }, [location.pathname]);
+
+    // פונקציה שמחזירה את שם האפליקציה לפי ה-pathname
+    const getAppNameFromPath = (pathname: string) => {
+        switch (pathname) {
+            case '/AppHome':
+                return 'AppHome';
+            case '/events':
+                return 'Events';
+            case '/Shabbat':
+                return 'Shabbat';
+            case '/meals':
+                return 'MealTrain';
+            // הוסף עוד מקרים לפי הצורך
+            default:
+                return 'Unknown App'; // ברירת מחדל אם לא מצאנו את הנתיב
+        }
+    };
+    
     return (
         <>
             <header className="fixed top-0 left-0 w-full z-50 bg-gradient-to-r from-black via-gray-900 to-black shadow-2xl border-b border-gray-800 py-4">
@@ -66,7 +103,7 @@ function NavBar() {
                                 </>)
                             }
                             <StyledLink to="/events">{t("NavBar.Events_Button")}</StyledLink>
-                            <StyledLink to="/Shabbat">{t("NavBar.Shabbat_Button")}</StyledLink>
+                            <StyledLink to="/shabbat">{t("NavBar.Shabbat_Button")}</StyledLink>
                             <StyledLink to="/meals">{t("NavBar.Meals_Button")}</StyledLink>
                         </nav>
                     )}

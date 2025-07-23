@@ -96,7 +96,6 @@ function Login() {
             </div>
             {emailError && <p className={styles.errorText}>{t('Login.email_error')}</p>}
           </div>
-          {/* <AverageAttendeesCard /> */}
           <div>
             <label htmlFor="password" className={styles.label}>{t('Login.password')}</label>
             <div className={styles.inputWrapper} style={{ position: "relative" }}>
@@ -161,7 +160,6 @@ function Login() {
             {t('Login.create')}
           </button>
         </p>
-        <ToastContainer position="top-center" autoClose={3000} />
       </div>
     </div>
   );

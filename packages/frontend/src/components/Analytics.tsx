@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
-import { FaUserCircle, FaCalendarAlt, FaUsers, FaUtensils, FaHome, FaChartBar } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { IconType } from 'react-icons';
+import { FaCalendarAlt, FaChartBar, FaHome, FaUtensils } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 
 function Analytics() {
   const { t }: { t: (key: string) => string } = useTranslation();
-  const UserIcon = FaUserCircle as React.FC;
 
   const statisticsCards = [
     {
@@ -26,7 +25,7 @@ function Analytics() {
     {
       title: t('Analytics.title_shabbat') ,
       icon: FaHome,
-      link: "/shabat-statistics",
+      link: "/shabbat-statistics",
       gradient: "linear-gradient(135deg, #2b6a2c 0%, #4ca64a 50%, #78c27b 100%)",
       description: t('Analytics.description_shabbat') 
     },

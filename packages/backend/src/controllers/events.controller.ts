@@ -1,11 +1,15 @@
 import { Request, Response } from 'express';
 import { getEventPreviewHtml } from '../services/events.service';
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
+import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent ,createEventShareLink} from '../services/events.service';
+// import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
+// import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
 import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared';
+import fs from 'fs';
 import { JwtPayload } from 'jsonwebtoken';
 import { UserEventService } from '../services/event_user.service';
 //import { getAllUsers } from '../services/users.service';
 import { getAverageActualAttendees } from "../services/events.service";
+import {supabase} from '../services/database.service';
 
 const userEventService = new UserEventService();
 export const eventsController = {
@@ -27,22 +31,9 @@ export const eventsController = {
       res.json({ success: false, error: error.message, data: [] } as EventsResponse);
     }
   },
-  //ברגד שיהיה middleWare מסודר
-  //  getEventById: async (req: Request& { user?: JwtPayload }, res: Response) => {
-
-// getAllUser: async (req: Request, res: Response) => {
-//   try {
-//     console.log('Fetching all users');
-//     const users = await getAllUsers();
-//     res.status(200).json({ success: true, data: users });
-//   } catch (error: any) {
-//     res.status(500).json({ success: false, error: error.message, data: [] });
-//   }
-// },
-
 
   getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
-    
+
     try {
       //ברגד שיהיה middleWare מסודר
       // const userId = req.user?.userId;
@@ -55,10 +46,10 @@ export const eventsController = {
       const userEvent = await userEventService.getUserEventByUserId(userId);
       console.log(userEvent)
       //מוודא שלמשתמש יש גישה לראות את פרטי האירוע
-      if(checkAuth){
-      if (userEvent.find(x => x.eventId == eventId && x.userId == userId) == null)
-        return res.status(404).json({ success: false, error: 'you dont have access to see this event' });
-    }
+      if (checkAuth) {
+        if (userEvent.find(x => x.eventId == eventId && x.userId == userId) == null)
+          return res.status(404).json({ success: false, error: 'you dont have access to see this event' });
+      }
       //שולחת לפעולה של הדתה לקבל את פרטי האירוע
       const event = await getEventById(req.params.id);
       console.log(event)
@@ -80,9 +71,11 @@ export const eventsController = {
       res.status(404).send(error.message || 'שגיאה בטעינת האירוע');
     }
   },
-  //  createEvent: async (req: Request& { user?: JwtPayload }, res: Response) => {
-  // פעולה להוספת אירוע
+
+
+  //פעולה להוספת אירוע
   createEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
+    console.log("📸 File received:", req.file);
     const {
       title,
       description,
@@ -92,32 +85,67 @@ export const eventsController = {
       mealType,
       expectedCount,
     } = req.body;
-    // ולידציה דינמית לשדות חובה
-    if (!title || !datetime) {
-      return res.status(400).json({
-        success: false,
-        error: 'Missing required fields: title, datetime, or createdBy'
-      });
-    }
+    // // ולידציה דינמית לשדות חובה
+    // if (!title || !datetime) {
+    //   return res.status(400).json({
+    //     success: false,
+    //     error: 'Missing required fields: title, datetime, or createdBy'
+    //   });
+    // }
 
-    // בדיקת ערך לערך מספרי
-    if (typeof expectedCount != 'number') {
-      return res.status(400).json({
-        success: false,
-        error: 'The type of expectedCount and actualCount must be a number'
-      });
-    }
-    // בדיקת ערך לערך מספרי
-    if (typeof expectedCount != 'number') {
-      return res.status(400).json({
-        success: false,
-        error: 'Expected count must be a number',
-      });
-    }
+    // // בדיקת ערך לערך מספרי
+    // if (typeof expectedCount != 'number') {
+    //   return res.status(400).json({
+    //     success: false,
+    //     error: 'The type of expectedCount and actualCount must be a number'
+    //   });
+    // }
+    // // בדיקת ערך לערך מספרי
+    // if (typeof expectedCount != 'number') {
+    //   return res.status(400).json({
+    //     success: false,
+    //     error: 'Expected count must be a number',
+    //   });
+    // }
+    // try {
+    //   //שולפת את האירוע מהבודי
+    //   // createdBy req.user?.userId,
+    //   const event = { ...req.body, createdBy: '04fc1787-e65f-43fc-bed9-4c6902d760ba' }
+    // if (!title || !datetime) {
+    //   return res.status(400).json({ success: false, error: 'Missing required fields' });
+    // }
+
     try {
-      //שולפת את האירוע מהבודי
-      // createdBy req.user?.userId,
-      const event = { ...req.body, createdBy: '04fc1787-e65f-43fc-bed9-4c6902d760ba' }
+      let imagePath = null;
+
+      if (req.file) {
+        const file = req.file;
+        const buffer = fs.readFileSync(file.path);
+        const sanitizedFileName = file.originalname
+          .normalize("NFD")                      // מפרק תווים עם ניקוד
+          .replace(/[\u0300-\u036f]/g, "")       // מסיר ניקוד
+          .replace(/[^\w.-]/g, "_");             // כל תו שאינו אות, מספר, מקף, קו תחתון או נקודה – יהפוך לקו תחתון
+        const fileName = `event-thumbnails/${Date.now()}_${sanitizedFileName}`;
+
+        const { error } = await supabase.storage
+          .from('event-thumbnails')
+          .upload(fileName, buffer, {
+            contentType: file.mimetype,
+          });
+
+        if (error) {
+          console.error('Upload error:', error);
+          return res.status(500).json({ success: false, error: 'Failed to upload image' });
+        }
+
+        imagePath = fileName;
+      }
+
+      const event = {
+        ...req.body,
+        createdBy: req.user?.userId,
+        thumbnail: imagePath, // שים את הנתיב של Supabase
+      };
       //שןלחת לפעולה שכתובה בדתה
       const newEvent = await createEvent(event)
       console.log(newEvent)
@@ -135,8 +163,12 @@ export const eventsController = {
         const response = {
           success: true,
           data: newEvent
-        }
+        } 
+      const newShareLink=   await createEventShareLink(newEvent.id, req.user?.userId, 'join_and_edit');
+console.log(newShareLink)
         return res.status(200).json(response)
+      
+
       }
       //אחרת מחזירה שגיאה
       else {
@@ -172,6 +204,40 @@ export const eventsController = {
     }
   },
   updateEvent: async (req: Request, res: Response) => {
+    // try {
+    //   const eventId = req.params.id;
+    //   const {
+    //     title,
+    //     description,
+    //     location,
+    //     datetime,
+    //     language,
+    //     mealType,
+    //     expectedCount,
+    //     isLimited
+    //   } = req.body;
+    //   if (!title || !datetime) {
+    //     return res.status(400).json({
+    //       success: false,
+    //       error: 'Missing required fields: title or datetime',
+    //     });
+    //   }
+    //   const updatedData = {
+    //     title,
+    //     description,
+    //     location,
+    //     datetime,
+    //     language,
+    //     mealType,
+    //     expectedCount,
+    //     isLimited,
+    //     updatedAt: new Date(),
+    //   };
+    //   const updatedEvent = await updateEvent(eventId, updatedData);
+    //   if (!updatedEvent) {
+    //     return res.status(404).json({ success: false, error: 'Event not found or not updated' });
+    //   }
+    //   return res.status(200).json({ success: true, data: updatedEvent });
     const eventId = req.params.id;
     const updates = req.body;
     // const userId = (req as any).user.userId;
@@ -221,20 +287,8 @@ export const eventsController = {
       res.status(500).json({ success: false, error: error.message });
     }
   },
-  // getParticipantOfEvent: async (req: Request, res: Response) => {
-  //   try {
-  //     const eventId = req.params.id
-  //     const detailsParticipant = await getParticipantOfEvent(eventId)
-  //     console.log(detailsParticipant)
-  //     if (!detailsParticipant)
-  //       return res.status(400).json({ success: false, error: 'אין משתתפים באירוע שלך' })
-  //     return res.status(200).json({ success: true, data: detailsParticipant })
-  //   }
-  //   catch (error) {
-  //     console.log(error)
-  //     return res.status(500).json({ success: false, error: 'אירעה שגיאה' })
-  //   }
-  // },
+
+
   getEventAttendees: async (req: Request, res: Response) => {
     try {
       const { eventId } = req.params;
@@ -277,5 +331,6 @@ export const averageActualAttendeesController = async (req: Request, res: Respon
     res.status(500).json({ error: "Internal server error" });
   }
 };
+
 
 

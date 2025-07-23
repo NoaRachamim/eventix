@@ -104,11 +104,6 @@
           "error": "שגיאה בהתחברות עם גוגל"
         }
       },
-      "imageUploader": {
-        "uploadTooltip": "לחץ כדי להעלות תמונה",
-        "altText": "תמונת פרופיל",
-        "deleteButton": "מחק תמונה"
-      },
       "errors": {
         "usernameRequired": "נא להזין שם",
         "emailRequired": "נא להזין אימייל",
@@ -121,6 +116,11 @@
         "passwordsMismatch": "הסיסמאות לא תואמות",
         "languageRequired": "יש לבחור שפה"
       }
+    },
+    "imageUploader": {
+      "uploadTooltip": "לחץ כדי להעלות תמונה",
+      "altText": "תמונת פרופיל",
+      "deleteButton": "מחק תמונה"
     }
   },
   "EventCard": {
@@ -131,7 +131,9 @@
     "where": "איפה",
     "when": "מתי",
     "delete": "מחק אירוע",
-    "limited": "מוגבל"
+    "limited": "מוגבל",
+    "organizer": "organizer",
+    "participant": "participant"
   },
   "EventDetails": {
     "loading details": "טוען נתונים",
@@ -162,7 +164,7 @@
     "error": "שגיאה",
     "card display": "תצוגת כרטיסים",
     "row display": "תצוגת שורות",
-    "Number of events per page": "מספר אירועים לעמוד",
+    "Number of events per page": "כמות אירועים לעמוד",
     "refresh": "רענן",
     "loading": "טוען",
     "backend status": "מצב אחורי",
@@ -237,19 +239,81 @@
     "copyLink": "העתק קישור",
     "linkCopied": "הקישור הועתק"
   },
-  "MealEventView": {
-    "titleMealInvitation": "עבור למסך ההצטרפות לארוחה",
-    "join_meal": "הצטרף לארוחה זו",
-    "decline_meal": "לא תודה",
-    "meal_menu": "תפריט הארוחה",
-    "participants_list": "רשימת משתתפים",
-    "dish_name": "שם המנה",
-    "dish_brought_by": "מי מביא",
-    "participant_name": "שם משתתף",
-    "participant_diet": "מגבלת תזונה",
-    "none": "—",
-    "error_prefix": "שגיאה",
-    "Unknown error": "נתקל בשגיאה"
+  "CreateMealTrain": {
+    "next": "המשך",
+    "address example": "רחוב בן יהודה 15, תל אביב",
+    "family address": "כתובת המשפחה",
+    "We will create a meal train to support the family": " ניצור רכבת ארוחות כדי לתמוך במשפחה",
+    "Basic details": "פרטים בסיסיים",
+    "Name of the meal train": "שם רכבת הארוחות",
+    "Cohen family": "משפחת כהן",
+    "back": "חזרה",
+    "childrens": "ילדים",
+    "adults": "מבוגרים",
+    "How many people to cook for?": " ?כמה אנשים לבשל עבורם",
+    "morning": "בוקר",
+    "afternoon": "אחה\"צ",
+    "evening": "ערב",
+    "Preffered time delvery": "זמן משלוח מועדף",
+    "When and for how many people to cook": "? מתי ולכמה אנשים לבשל",
+    "logistique": "לוגיסטיקה",
+    "months": [
+      "ינואר",
+      "פברואר",
+      "מרץ",
+      "אפריל",
+      "מאי",
+      "יוני",
+      "יולי",
+      "אוגוסט",
+      "ספטמבר",
+      "אוקטובר",
+      "נובמבר",
+      "דצמבר"
+    ],
+    "days": [
+      "א",
+      "ב",
+      "ג",
+      "ד",
+      "ה",
+      "ו",
+      "ש"
+    ],
+    "Selected dates": "תאריכים נבחרים",
+    "On what dates does the family need meals?": "? באילו תאריכים המשפחה צריכה ארוחות",
+    "Select dates": " בחירת תאריכים",
+    "Dates": "תאריכים",
+    "optional": " רשות",
+    "for example...": "למשל: פסטה, עוף בתנור, מרק ירקות",
+    "Favorite foods": " מאכלים מועדפים ",
+    "For example nut allergy kosher vegetarian": "למשל: אלרגיה לאגוזים, כשר, צמחוני...",
+    "Allergies and dietary restrictions": "אלרגיות והגבלות תזונה",
+    "Help volunteers know what to cook": "עזרו למתנדבים לדעת מה לבשל",
+    "Dietary preferences": "העדפות תזונה",
+    "more details": "פרטים נוספים",
+    "Additional information to help volunteers": "מידע נוסף שיעזור למתנדבים",
+    "For example There are dogs in the yard we need to coordinate with the neighbor": "למשל: יש כלבים בחצר, נוודא לתאם עם השכן...",
+    "Photo of the family": "תמונה של המשפחה",
+    "Click to add a picture": "לחץ להוספת תמונה",
+    "Add image (optionnaly)": "הוסף תמונה (רשות)",
+    "after noon": " אחר הצהריים ",
+    "Creation and summary": "סיכום ויצירה",
+    "Check the details before creating the meal train": "בדקו את הפרטים לפני יצירת רכבת הארוחות",
+    "Last Name": "שם משפחה",
+    "delivery in": " משלוח ב",
+    "meals": " ארוחות",
+    "picture": "תמונה",
+    "Create a meal train": "צור רכבת ארוחות",
+    "The link was copied successfully!": " !הקישור הועתק בהצלחה",
+    "Copy link failed": "העתקת הקישור נכשלה",
+    "Meal train created": "רכבת ארוחות נוצרה",
+    "The meal train has been successfully created!": "!רכבת הארוחות נוצרה בהצלחה",
+    "Share the link with friends and family so they can sign up for meals.": "Share the link with friends and family so they can sign up for meals.",
+    "Share on WhatsApp": " שתף בוואטסאפ",
+    "Copy link": " העתק קישור",
+    "Go to the meal train": " עבור לרכבת הארוחות",
+    "address": "כתובת"
   },
   "Profile": {
     "Not entered yet": "לא הוזן עדיין",
@@ -317,20 +381,20 @@
       "unknownUser": "אינך מזוהה",
       "error": "הוספת הקטגוריה נכשלה :",
       "success": "הקטגוריה החדשה נוספה בהצלחה"
-    },
-    "Template": {
-      "create_event": "יצירת אירוע",
-      "choose_template": "בחר טמפלט",
-      "hide_a_peek": "הסתר הצצה",
-      "template_choosen": "בחירת טמפלט זה",
-      "peek": "הצצה",
-      "to_create_event": "ליצירת אירוע",
-      "choose": "-- בחר --",
-      "party": "מסיבה",
-      "army": "צבא",
-      "birthday": "יום הולדת",
-      "cancel": "ביטול"
     }
+  },
+  "Template": {
+    "create_event": "יצירת אירוע",
+    "choose_template": "בחר טמפלט",
+    "hide_a_peek": "הסתר הצצה",
+    "template_choosen": "בחירת טמפלט זה",
+    "peek": "הצצה",
+    "to_create_event": "ליצירת אירוע",
+    "choose": "-- בחר --",
+    "party": "מסיבה",
+    "army": "צבא",
+    "birthday": "יום הולדת",
+    "cancel": "ביטול"
   },
   "AppHome": {
     "shabat_title": "סינכרון שבתות",
@@ -343,20 +407,88 @@
     "meal_train_second_title": "תיאום טיפול",
     "meal_train_description": "תמיכה במשפחות בזמנים מאתגרים עם תיאום הספקת ארוחות"
   },
+  "undoAction": {
+    "undoMainButton": "ביטול פעולה אחרונה",
+    "alerts": {
+      "noAction": "אין פעולות אחרונות",
+      "error": "אירעה שגיאה בעת ביטול הפעולה",
+      "success": "הפעולה בוטלה בהצלחה"
+    }
+  },
+  "ShabbatSyncAnalytics": {
+    "title": "תכנונים לשבוע זה",
+    "description": "מספר התכנונים שסונכרנו לשבוע הנוכחי"
+  },
+  "MonthlyActiveUsersCard": {
+    "title": "משתמשים פעילים החודש",
+    "description": "מספר המשתמשים שהיו פעילים במהלך החודש הנוכחי"
+  },
+  "common": {
+    "loading": "טוען",
+    "error": "שגיאה",
+    "noData": "אין נתונים"
+  },
+  "MealEventView": {
+    "titleMealInvitation": "עבור למסך ההצטרפות לארוחה",
+    "join_meal": "הצטרף לארוחה זו",
+    "decline_meal": "לא תודה",
+    "meal_menu": "תפריט הארוחה",
+    "participants_list": "רשימת משתתפים",
+    "dish_name": "שם המנה",
+    "dish_brought_by": "מי מביא",
+    "participant_name": "שם משתתף",
+    "participant_diet": "מגבלת תזונה",
+    "none": "—",
+    "error_prefix": "שגיאה",
+    "Unknown error": "נתקל בשגיאה",
+    "join_success_message": "🎉 הצטרפת בהצלחה! נשלח אליך מייל אישור...",
+    "joining_loading": "מצטרף...",
+    "waitlist_message": "⏳ האירוע מלא כרגע. נרשמת לרשימת ההמתנה, ונשלח אליך מייל. נחזיר אותך לדף האירוע בעוד 10 שניות...",
+    "dietary_restrictions": "מגבלות תזונתיות",
+    "event_details": "פרטי האירוע",
+    "ShareLocationFirst": {
+      "step_1_title": "שיתוף מיקום",
+      "step_2_title": "שיתוף התכניות שלך",
+      "step_indicator": "שלב",
+      "choose_location_title": "איזה מיקום ברצונך לשתף?",
+      "choose_location_subtitle": "תן לאחרים לדעת מתי אתה במקום הזה",
+      "continue_button": "המשך",
+      "share_created_title": "קישור לשיתוף נוצר! 🎉",
+      "share_created_subtitle": "שלח את זה למשפחה וחברים",
+      "sharing_label": "משתף:",
+      "whatsapp_button": "📱 וואטסאפ",
+      "copy_button": "📋 העתק קישור",
+      "back_home_button": "חזרה לדף הבית",
+      "copy_success": "הקישור הועתק!",
+      "no_location_alert": "אנא בחר מיקום",
+      "load_error": "טעינת המיקומים נכשלה. נסה שוב מאוחר יותר."
+    }
+  },
   "ShareLocationFirst": {
     "step_1_title": "שיתוף מיקום",
     "step_2_title": "שיתוף התכניות שלך",
-    "step_indicator": "שלב {{step}} מתוך 2",
+    "step_indicator": "שלב",
     "choose_location_title": "איזה מיקום ברצונך לשתף?",
     "choose_location_subtitle": "תן לאחרים לדעת מתי אתה במקום הזה",
     "continue_button": "המשך",
     "share_created_title": "קישור לשיתוף נוצר! 🎉",
     "share_created_subtitle": "שלח את זה למשפחה וחברים",
-    "sharing_label": "משתף: {{locationName}}",
+    "sharing_label": "משתף:",
     "whatsapp_button": "📱 וואטסאפ",
     "copy_button": "📋 העתק קישור",
     "back_home_button": "חזרה לדף הבית",
     "copy_success": "הקישור הועתק!",
-    "no_location_alert": "אנא בחר מיקום"
+    "no_location_alert": "אנא בחר מיקום",
+    "load_error": "טעינת המיקומים נכשלה. נסה שוב מאוחר יותר."
+  },
+  "ExportMenuButton": {
+    "export_options": "אפשרויות ייצוא",
+    "choose_how": "בחר כיצד לייצא את התפריט",
+    "copy_json": "📋 העתק כ-JSON",
+    "copy_json_desc": "העתקת נתונים למחשב",
+    "download_json": "📄 הורד כ-JSON",
+    "download_json_desc": "קובץ מלא למפתחים",
+    "export_sheets": "📊 ייצוא ל-Google Sheets",
+    "export_sheets_desc": "צור גיליון בדרייב"
   }
 }

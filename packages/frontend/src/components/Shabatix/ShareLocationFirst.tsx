@@ -6,8 +6,7 @@ import { getCurrentUserAccountId } from '../../services/usersService';
 import { Location } from '@eventix/shared';
 
 const ShareLocationFirst: React.FC = () => {
-    const { t } = useTranslation();
-    const [step, setStep] = useState(0);
+const { t }: { t: (key: string) => string } = useTranslation();    const [step, setStep] = useState(0);
     const [locations, setLocations] = useState<Location[]>([]);
     const [selectedLocation, setSelectedLocation] = useState<string>('');
     const [accountId, setAccountId] = useState<string>('');
@@ -61,13 +60,12 @@ const ShareLocationFirst: React.FC = () => {
 
 
     const shareWhatsapp = () => {
-        if (shareUrl) {
-            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
-                t('ShareLocationFirst.whatsapp_text', { shareUrl })
-            )}`;
-            window.open(whatsappUrl, '_blank');
-        }
-    };
+    if (shareUrl) {
+        const text = `${t('ShareLocationFirst.whatsapp_text')} ${shareUrl}`;
+        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+        window.open(whatsappUrl, '_blank');
+    }
+};
 
     return (
         <div className="min-h-screen bg-gray-50 flex flex-col w-full">
@@ -85,7 +83,7 @@ const ShareLocationFirst: React.FC = () => {
             </header>
 
             <div className="text-xs text-gray-500 text-center mt-1 mb-1 w-full">
-                {t('ShareLocationFirst.step_indicator', { step: step + 1 })}
+                {`${t('ShareLocationFirst.step_indicator')} ${step + 1}/2`}
             </div>
 
             <main className="flex-grow px-5 w-full overflow-auto space-y-6">
@@ -139,7 +137,7 @@ const ShareLocationFirst: React.FC = () => {
 
                         <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
                             <div className="font-semibold mb-2">
-                                {t('ShareLocationFirst.sharing_label', { locationName })}
+                                {`${t('ShareLocationFirst.sharing_label')} ${locationName}`}
                             </div>
                             <div className="font-mono text-xs text-gray-600 bg-white p-2 rounded break-words cursor-pointer mb-4" onClick={copyToClipboard}>
                                 {shareUrl}
