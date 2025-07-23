@@ -1,8 +1,9 @@
 import { getUpcomingShabbatsFromCalendar } from './calendar.service';
 import { supabase } from './database.service';
 import moment from 'moment-timezone';
-import { ShabbatDataForFrontend, LocationDataForFrontend } from '@eventix/shared/types';
+import { ShabbatDataForFrontend , LocationDataForFrontend } from '@eventix/shared/types';
 import { getAccountIdByUserId } from '../services/users.service';
+// import { ShabbatDataForFrontend,LocationDataForFrontend } from '@eventix/shared';
 
 export const shabbatService = {
     getAllUpcomingShabbats: async (
