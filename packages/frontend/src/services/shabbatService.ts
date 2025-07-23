@@ -14,8 +14,8 @@ export const savePlan = async (
   locationId: string | null,
   status: "going" | "maybe" | "away"
 ): Promise<{ success: boolean; message?: string; data?: any }> => {
-  const endpoint = '/shabbat/plan'; // או '/plan' - תלוי בהגדרת backend
-  console.log("POST to endpoint:", endpoint);
+  const endpoint = '/shabbat/plan'; 
+  
   try {
     const response = await postRequest('/shabbat/plan', {
       date,

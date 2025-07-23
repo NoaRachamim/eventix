@@ -21,10 +21,10 @@ type Location = {
 
 type ShabbatData = {
   date: string;
-  dateEnglish?: string;  // אופציונלי, תאריך באנגלית
-  dateHebrew?: string;   // אופציונלי, תאריך בעברית
+  dateEnglish?: string;  
+  dateHebrew?: string;  
   parasha: string;
-  locations: any[]; // אפשר להרחיב לפי הצורך
+  locations: any[]; 
 };
 
 export default function Decision() {

@@ -363,7 +363,7 @@ export const shabbatService = {
     locationId: string | null,
     status: 'going' | 'maybe' | 'away'
 ): Promise<{ success: boolean; status: number; data?: any; message?: string }> => {
-     console.log("📍 savePlan התחילה לרוץ", { accountId, date, locationId, status });
+    
     // 1️⃣ בדיקת תקינות סטטוס
     if (!['going', 'maybe', 'away'].includes(status)) {
         return { success: false, status: 400, data: null, message: 'Invalid status' };
