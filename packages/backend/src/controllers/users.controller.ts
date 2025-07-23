@@ -7,6 +7,7 @@ import { Request, Response } from 'express';
 import { OAuth2Client } from 'google-auth-library';
 import { supabase } from '../services/database.service';
 import { UserEventService } from '../services/event_user.service';
+import { getAccountIdByUserId } from '../services/users.service';
 import { getAccount, getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, getUserDietaryRestrictions, isStrongPassword, linkGoogleAccount, removeProfileImage, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById, verifyGoogleToken } from '../services/users.service';
 const userEventService = new UserEventService();
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
@@ -15,7 +16,6 @@ if (!CLIENT_ID) {
   throw new Error('Missing Google Client ID');
 }
 const client = new OAuth2Client(CLIENT_ID);
-
 export const usersController = {
   // Authenticated user info (GET /auth/user)
   getAuthenticatedUser: async (req: Request & { user?: { userId: string, name?: string, email?: string, role?: UserRole } }, res: Response) => {
@@ -451,7 +451,24 @@ export const usersController = {
     catch (error) {
       res.status(500).json({ error: (error as Error).message });
     }
-  },
+  },getAccountIdForAuthenticatedUser: async (req: Request & { user?: JwtPayload }, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user || !user.userId) {
+        return res.status(401).json({ message: 'Unauthorized: Missing user ID' });
+      }
+
+      const accountId = await getAccountIdByUserId(user.userId);
+      if (!accountId) {
+        return res.status(404).json({ message: 'Account ID not found for user' });
+      }
+
+      return res.status(200).json({ accountId });
+    } catch (error: any) {
+      console.error('[getAccountIdForAuthenticatedUser] Error:', error.message);
+      return res.status(500).json({ message: 'Internal server error', error: error.message });
+    }
+  }
 
 };
 

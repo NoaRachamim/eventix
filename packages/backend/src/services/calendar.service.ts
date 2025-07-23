@@ -1,6 +1,6 @@
-import { HebrewCalendar, HDate, Event } from '@hebcal/core';
-import moment from 'moment-timezone';
+import { HDate, HebrewCalendar } from '@hebcal/core';
 import gematriya from 'gematriya';
+import moment from 'moment-timezone';
 
 export interface ShabbatCalendarEntry {
     date: Date;

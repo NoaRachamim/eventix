@@ -9,6 +9,8 @@ router.get('/', authMiddleware, shabbatController.getAllShabbat);
 router.get('/location-shares',authMiddleware,shabbatController.getMyLocationShares);
 
 router.delete('/location-shares/:accountBId', shabbatController.deleteMyLocationShare);
+// router.get('/decision', authMiddleware, shabbatController.getShabbatDecision);
+router.get('/decision', shabbatController.getShabbatDecision);
 
 //לצורך בדיקות- להחליף בין השורות
 // router.get('/', shabbatController.getAllShabbat);
