@@ -1,13 +1,12 @@
 import { Request, Response } from 'express';
-import { getEventPreviewHtml } from '../services/events.service';
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent ,createEventShareLink} from '../services/events.service';
+import { createEvent, createEventShareLink, deleteEvent, getAllEvents, getEventAttendees, getEventById, getEventPreviewHtml, getEventsCreatedThisMonth, getParticipantOfEvent, handleJoinEvent, updateEvent } from '../services/events.service';
 // import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 // import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
-import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared';
+import { AttendeesResponse, EventResponse, EventsResponse, UserEvent } from '@eventix/shared';
 import fs from 'fs';
 import { JwtPayload } from 'jsonwebtoken';
+import { supabase } from '../services/database.service';
 import { UserEventService } from '../services/event_user.service';
-import {supabase} from '../services/database.service';
 
 const userEventService = new UserEventService();
 export const eventsController = {
@@ -314,5 +313,20 @@ console.log(newShareLink)
       console.error('Join error:', err);
       return res.status(500).json({ success: false, error: 'Internal server error' });
     }
+  },
+
+  //אנליטיקות
+getEventsCreatedThisMonthController: async (req: Request, res: Response) => {
+  try {
+    console.log("getEventsCreatedThisMonthController");
+    
+    const eventCount = await getEventsCreatedThisMonth();
+    console.log("Event count:", eventCount);
+
+    res.json({ eventsCreatedThisMonth: eventCount });
+  } catch (error) {
+    res.status(500).json({ error: 'An error occurred while fetching the event count' });
   }
+}
+
 };

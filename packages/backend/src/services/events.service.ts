@@ -1,25 +1,18 @@
-import {UserEventRole } from '@eventix/shared';
-import { Event } from '@eventix/shared';
-import { Attendee } from '@eventix/shared';
+import { Attendee, Event } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
-import {  MealType } from '@eventix/shared';
 // import { log } from 'console';
-import { subDays, addDays } from 'date-fns';
-import { Request, Response, NextFunction } from "express";
-import { send } from 'process';
 import { sendMail } from '../services/email.Service';
 // טבלת האירועים
 const tableName2='user_events'
 
-import fs from 'fs';
-import path from 'path';
-import jwt from 'jsonwebtoken';
 import dotenv from 'dotenv';
+import fs from 'fs';
+import jwt from 'jsonwebtoken';
+import path from 'path';
 dotenv.config();
 console.log('JWT_SECRET =', process.env.JWT_SECRET);
 // import { sendMail } from './email.Service';
-import { createClient } from '@supabase/supabase-js';
 
 
 // טבלת האירועים
@@ -560,3 +553,25 @@ export async function createEventShareLink(
 
 
 
+//אנליטיקות
+export async function getEventsCreatedThisMonth(): Promise<any> {
+  const currentDate = new Date();
+  const startOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).toISOString();
+  const endOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).toISOString();
+
+  const { data, error } = await supabase
+    .from('events')  // טבלה שבה נשמרים האירועים
+    .select('id')  // בוחרים רק את ה-id של כל אירוע
+    .gte('created_at', startOfMonth)
+    .lte('created_at', endOfMonth);
+    // .gte('created_at', new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString()); // בודקים את האירועים שנוצרו מהתחלת החודש
+
+  if (error) {
+    console.error('Error fetching data', error);
+    throw error;
+  }
+
+  console.log("#############data.length: ", data.length);
+
+  return data.length; // מחזירים את מספר האירועים
+};

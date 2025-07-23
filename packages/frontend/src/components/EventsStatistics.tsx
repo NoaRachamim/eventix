@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import EventsCreatedThisMonth from './EventsCreatedThisMonth';
 
 const EventStatisticsCard = () => (
     <div>
@@ -36,6 +37,11 @@ const EventStatisticsCard = () => (
             >
                 Go to Analytics
             </Link>
+        </div>
+
+        {/* קריאה לקומפוננטה EventsCreatedThisMonth */}
+        <div>
+            <EventsCreatedThisMonth />
         </div>
     </div>
 
