@@ -6,4 +6,6 @@ const router = express.Router();
 
 router.get('/',authMiddleware, MealTrainController.getMealTrains);
 
+
+
 export default router;
