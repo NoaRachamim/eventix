@@ -21,6 +21,8 @@ import { useParams } from 'react-router-dom';
 import { useSendSocketMessage } from '../components/hooks/useSendSocketMessage';
 import { useSocketListener } from '../components/hooks/useSocketListener';
 import eventService from '../services/eventsService';
+import AddDishForm from './AddDish/AddDishForm';
+
 import {
   DragDropContext,
   Droppable,
@@ -44,6 +46,8 @@ const MenuDisplay: React.FC = () => {
 
   const type: MenuActionType = "add_dish";
   const sendSocketMessage = useSendSocketMessage();
+  const [showAddDishForm, setShowAddDishForm] = useState(false);
+
 
   // מאזין לעדכונים ב-WebSocket
   useSocketListener((items) => {
@@ -443,6 +447,47 @@ const hasItems = assignedMenuItems.length > 0;
       {t('MenuDisplay.title')}
       {eventName && <span className="font-medium text-gray-500"> {eventName}</span>}
     </h1>
+      <div
+        className={`flex ${t('language') === 'he' ? 'justify-start' : 'justify-end'
+          } mb-4`}
+      >
+        {loggedInUserId === createdBy && (
+          <AddCategoryButton
+            refresh={(assignedMenuItem: AssignedMenuItem) =>
+              setAssignedMenuItems((prev) =>
+                prev ? [...prev, assignedMenuItem] : [assignedMenuItem]
+              )
+            }
+            assignedMenuItemsProps={assignedMenuItems}
+          />
+        )}
+      </div>
+{showAddDishForm && (
+  <AddDishForm
+    onClose={() => setShowAddDishForm(false)}
+    onDishAdded={(dish) => {
+      console.log('מנה נוספה:', dish);
+      // אם את רוצה לרענן את הרשימה:
+      loadMenu(); 
+    }}
+    categories={assignedMenuItems}
+  />
+)}
+
+<button
+  onClick={() => setShowAddDishForm(true)}
+  style={{
+    marginTop: '20px',
+    padding: '8px 16px',
+    backgroundColor: '#28a745',
+    color: 'white',
+    border: 'none',
+    borderRadius: '4px',
+    cursor: 'pointer',
+  }}
+>
+  + הוסף מנה
+</button>
 
     {/* כפתור הוספת קטגוריה */}
     <div className={`flex ${t('language') === 'he' ? 'justify-start' : 'justify-end'} mb-4`}>

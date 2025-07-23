@@ -12,6 +12,7 @@ import eventsRoutes from './routes/events.router';
 import healthRoutes from './routes/health';
 import menuActionRoutes from './routes/menuActions.router';
 import notificationroutes from './routes/notification.routes';
+import accountRouter from './routes/accounts.router'
 import shabbatRoutes from './routes/shabbat.router';
 import { menuActionsController } from './controllers/menuActions.controller';
 import accountsRouter from './routes/accounts.router';
@@ -60,6 +61,13 @@ app.use('/api/meal_train', mealTrainRouter);
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
 app.use(authRoutes);
+app.use('/api/accounts', accountRouter);
+
+
+app.use('/api/user-activity', userActivityRoutes);
+app.use('/api/notification', notificationroutes);
+
+
 app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // הצגת קבצים סטטיים
 
 
