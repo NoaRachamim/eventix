@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import MonthlyActiveUsersByApp from './MonthlyActiveUsersByApp'; // ודא שייבאת את הקומפוננטה
+ import MonthlyActiveUsersCard from './MonthlyActiveUsersCard'; // **הוספה: ייבוא MonthlyActiveUsersCard**
 
 const GeneralStatisticsCard = () => (
   <div>
@@ -42,7 +43,15 @@ const GeneralStatisticsCard = () => (
     <div style={{ marginTop: '30px' }}>
       <MonthlyActiveUsersByApp />
     </div>
+
+    {/* **ה: קריאה לקומפוננטהMonthlyActiveUsersCard** */}
+    <div style={{ marginTop: '30px' }}>
+      <MonthlyActiveUsersCard />
+    </div>
   </div>
+ 
+
+  
 );
 
 export default GeneralStatisticsCard;

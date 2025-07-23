@@ -534,5 +534,16 @@
     "required": "יש למלא את כל השדות",
     "house_number_numeric": "מספר הבית צריך להיות מספר בלבד",
     "address_must_contain_number": "הכתובת חייבת להכיל מספר בית"
+  },
+  "MonthlyActiveUsersCard": {
+    "title": "משתמשים פעילים החודש",
+    "description": "מספר המשתמשים הפעילים החודש"
+  },
+  "common": {
+    "loading": "טוען",
+    "error": "שגיאה",
+    "failedToFetchData": "אירעה שגיאה בעת בקשת הנתונים",
+    "unexpectedError": "אירעה שגיאה לא צפויה",
+    "noData": "אין נתונים"
   }
 }
