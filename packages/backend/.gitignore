@@ -1,4 +1,5 @@
 # Compiled output
+dist/
 build/
 *.tsbuildinfo
 
