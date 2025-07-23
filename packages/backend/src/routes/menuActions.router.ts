@@ -10,8 +10,8 @@ const router = Router();
 
 router.get('/', menuActionsController.getAllMenuActions);
 router.get('/:id', menuActionsController.getMenuActionById);
-router.get('/event-menu/:eventId', menuActionsController.getMenuActionsByEventId);
-
+router.get('/event-menu/:eventId',authMiddleware, menuActionsController.getMenuByEventId);
+router.get('/export-menu/JSON/:eventId',authMiddleware, menuActionsController.exportJSONmenu);
 router.get('/createEditAndRemoveDishRoute/:eventId/:userId',menuActionsController.getAccessToEditOrRemove)
 
 router.post('/',authMiddleware ,postMenuAction);

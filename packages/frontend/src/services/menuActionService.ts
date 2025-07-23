@@ -1,10 +1,25 @@
-import { AssignedMenuItem,MenuAction,MenuActionData} from '@eventix/shared/src'; 
+import { AssignedMenuItem,MenuAction,MenuActionData} from '@eventix/shared'; 
 import { getRequest ,postRequest} from './apiServices';
 import { error } from 'console';
 interface MenuActionResponse {
   success: boolean;
   data: any[];
   error?: string;
+}
+interface MenuActionsResponse {
+  success:boolean;
+  data: MenuAction[];
+}
+export const fetchMenuActionsByUserId = async (eventId: string,userId:string): Promise<MenuAction[]> => {
+  try {
+    console.log(eventId);
+    const response = await getRequest<MenuActionsResponse>(`/getMenuActionsByUserId/${eventId}/${userId}`);
+    return response.data;
+  }
+  catch (err) {
+    console.log(err);
+    throw new Error(err instanceof Error ? err.message : "failed to fetch menu action by event");
+  }
 }
 
 export const addMenuAction = async (menuAction: MenuAction): Promise<any[]> => {
@@ -50,6 +65,26 @@ export const fetchAssignedMenuItems = async (eventId?: string): Promise<Assigned
 // export const sendMenuAction = async (menuAction: MenuAction, userId?: string) => {
 //   return await postRequest('/menu-actions', { menuAction, userId });
 // };
+export const getMenuActionsByEventId = async (eventId?: string): Promise<AssignedMenuResponse> => {
+  try {
+    const response = await getRequest<AssignedMenuResponse>(`/menu-actions/event-menu/${eventId}`);
+
+    if (response.success) {
+      return response;
+    } else {
+      // יש תגובה מהשרת אבל היא לא מוצלחת
+      throw new Error(response.error || 'השרת החזיר תשובה לא תקינה');
+    }
+
+  } catch (err: any) {
+    // שגיאת תקשורת או חריג לא צפוי
+    const message = err?.message || 'שגיאה לא ידועה בעת קבלת הנתונים';
+    throw new Error(`קריאה נכשלה: ${message}`);
+  }
+};
+
+
+
 export const sendMenuAction = async (menuAction: MenuAction, userId?: string) => {
   const response = await postRequest('/menu-actions', { menuAction, userId });
 
@@ -62,5 +97,15 @@ export const sendMenuAction = async (menuAction: MenuAction, userId?: string) =>
 };
 
 
-
+export const fetchMenuActions = async (eventId: string): Promise<MenuAction[]> => {
+  try {
+    console.log(eventId);
+    const response = await getRequest<MenuActionsResponse>(`/menu-actions/all/${eventId}`);
+    return response.data;
+  }
+  catch (err) {
+    console.log(err);
+    throw new Error(err instanceof Error ? err.message : "failed to fetch menu action by event");
+  }
+}
 

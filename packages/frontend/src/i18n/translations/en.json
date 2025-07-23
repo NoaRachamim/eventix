@@ -3,8 +3,27 @@
   "participants": "Participants with dietary restrictions",
   "title": "Eventix",
   "not_found": "404 - Page not found",
+  "chart_title": "Active Users by App per Month",
   "Events": {
     "title": "All Events"
+  },
+  "NavBar": {
+    "Home_Button": "Home page",
+    "Analytics_Button": "Analytics",
+    "User_Management_Button": "User management",
+    "Events_Button": "Events",
+    "Shabbat_Button": "Shabbat",
+    "Meals_Button": "Meals"
+  },
+  "Analytics": {
+    "title_general": "General Statistics",
+    "description_general": "View data and statistics of activity in the system",
+    "title_events": "Event Statistics",
+    "description_events": "View data and statistics of events",
+    "title_shabbat": "Shabbat Statistics",
+    "description_shabbat": "View data and statistics of Shabbat",
+    "title_meals": "Meal Statistics",
+    "description_meals": "View data and statistics of meals"
   },
   "Login": {
     "email": "Email",
@@ -78,7 +97,9 @@
     "where": "Where",
     "when": "When",
     "delete": "Delete Event",
-    "limited": "Is Limited"
+    "limited": "Is Limited",
+    "organizer": "organizer",
+    "participant": "participant"
   },
   "EventDetails": {
     "loading details": "Loading details",
@@ -214,15 +235,6 @@
     "error": "error",
     "errormassage": "Failed to update the package"
   },
-  "tags": {
-    "Gluten": "Gluten",
-    "peanuts": "peanuts",
-    "soya": "soya",
-    "milk": "milk",
-    "eggs": "eggs",
-    "kosher": "kosher",
-    "vegan": "vegan"
-  },
   "swal": {
     "edit_title": "Edit Category Name",
     "edit_input": "Enter the new name for the category",
@@ -281,19 +293,81 @@
     "copyLink": "Copy link",
     "linkCopied": "Link copied"
   },
-  "MealEventView ": {
-    "titleMealInvitation": "Go to the meal join screen",
-    "join_meal": "Join this meal",
-    "decline_meal": "No thanks",
-    "meal_menu": "Meal Menu",
-    "participants_list": "Participants",
-    "dish_name": "Dish Name",
-    "dish_brought_by": "Brought By",
-    "participant_name": "Participant",
-    "participant_diet": "Dietary Restriction",
-    "none": "—",
-    "error_prefix": "error",
-    "Unknown error": "Unknown error"
+  "CreateMealTrain": {
+    "next": "Next",
+    "address example": "Street Ben Yeuda 15 Tel Aviv",
+    "family address": "Family Address",
+    "We will create a meal train to support the family": " We will create a meal train to support the family",
+    "Basic details": "Basic Details",
+    "Name of the meal train": "Name of the Meal Train",
+    "Cohen family": "Cohen Family",
+    "back": "Back",
+    "childrens": "Childrens",
+    "adults": "Adults",
+    "How many people to cook for?": "How many people to cook for?",
+    "morning": "Morning",
+    "afternoon": "Afternoon",
+    "evening": "Evening",
+    "Preffered time delvery": "Preffered time delvery",
+    "When and for how many people to cook": "When and for how many people to cook?",
+    "logistique": "Logistics",
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "days": [
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "Selected dates": "Selected Dates",
+    "On what dates does the family need meals?": "On what dates does the family need meals?",
+    "Select dates": "Select Dates",
+    "Dates": "Dates",
+    "optional": "Optinal",
+    "for example...": "For example: pasta, oven-baked chicken, vegetable soup",
+    "Favorite foods": " Favorite Foods",
+    "For example nut allergy kosher vegetarian": "For example: nut allergy, kosher, vegetarian...",
+    "Allergies and dietary restrictions": "Allergies and dietary restrictions",
+    "Help volunteers know what to cook": "Help volunteers know what to cook",
+    "Dietary preferences": "Dietary preferences",
+    "more details": "More details",
+    "Additional information to help volunteers": "Additional information to help volunteers",
+    "For example There are dogs in the yard we need to coordinate with the neighbor": "For example: There are dogs in the yard, we need to coordinate with the neighbor...",
+    "Photo of the family": "Photo of the family",
+    "Click to add a picture": "Click to add a picture",
+    "Add image (optionnaly)": "Add image (optionnaly)",
+    "after noon": " Afternoon",
+    "Creation and summary": "Creation and summary",
+    "Check the details before creating the meal train": "Check the details before creating the meal train",
+    "Last Name": "Last Name",
+    "delivery in": " Delivery in:",
+    "meals": " Meals",
+    "picture": "Picture",
+    "Create a meal train": "Create a meal train",
+    "The link was copied successfully!": " The link was copied successfully!",
+    "Copy link failed": "Copy link failed",
+    "Meal train created": "Meal train created",
+    "The meal train has been successfully created!": "The meal train has been successfully created!",
+    "Share the link with friends and family so they can sign up for meals.": "Share the link with friends and family so they can sign up for meals.",
+    "Share on WhatsApp": "Share on WhatsApp",
+    "Copy link": " Copy link",
+    "Go to the meal train": "Go to the meal train",
+    "address": "Address"
   },
   "imageUploader": {
     "uploadTooltip": "Click to upload image",
@@ -312,44 +386,10 @@
     "passwordsMismatch": "Passwords do not match",
     "languageRequired": "Please select a language"
   },
-  "addCategory": {
-    "mainButtonName": "Add Category",
-    "insertNewCategory": "Insert New Category",
-    "newCategoryPlaceholder": "Category Name",
-    "addButton": "Add",
-    "cancelButton": "Cancel",
-    "inCorrectInput": {
-      "nothing": "You have not yet entered a category name",
-      "short": "Category name is too short",
-      "startDigit": "Category name can't start with char or digit"
-    },
-    "alert": {
-      "unknownEvent": "unknown event",
-      "unknownUser": "You are not yet identified",
-      "error": "Adding the category failed :",
-      "success": "new category added successfully"
-    },
-    "MealEventView": {
-      "MealEventView ": {
-        "titleMealInvitation": "Go to the meal join screen",
-        "join_meal": "Join this meal",
-        "decline_meal": "No thanks",
-        "meal_menu": "Meal Menu",
-        "participants_list": "Participants",
-        "dish_name": "Dish Name",
-        "dish_brought_by": "Brought By",
-        "participant_name": "Participant",
-        "participant_diet": "Dietary Restriction",
-        "none": "—",
-        "error_prefix": "error",
-        "Unknown error": "Unknown error"
-      }
-    }
-  },
   "Profile": {
-    "Not entered yet": "Not entered yet",
-    "Error loading profile": "Error loading profile",
-    "User ID not found": "User ID not found. Please try logging in again.",
+    "Not_entered_yet": "Not entered yet",
+    "Error_loading_profile": "Error loading profile",
+    "User_ID_not_found": "User ID not found. Please try logging in again.",
     "title": "Personal Profile",
     "full_name": "Full Name",
     "email": "Gmail",
@@ -364,7 +404,7 @@
     "name_error": "Name must contain only Hebrew or English letters",
     "save_success": "All changes saved successfully!",
     "save_error": "Something went wrong. Please try again.",
-    "image_uploaded": "✅ Image saved successfully!",
+    "image_uploaded": ":white_check_mark: Image saved successfully!",
     "image_uploaded_hint": "To view the updated image, click the refresh button.",
     "delete_image": "Delete Image",
     "delete_image_confirm": {
@@ -374,13 +414,13 @@
       "cancel": "Cancel"
     },
     "delete_image_success": "Image removed successfully",
-    "delete_image_error": "Error removing image ❌",
-    "upload_error": "Error uploading image ❌",
+    "delete_image_error": "Error removing image :x:",
+    "upload_error": "Error uploading image :x:",
     "upload_tooltip": "Click to upload image",
     "profile_image_alt": "Profile Image",
     "change_password": "Change Password",
     "notification_preferences": "Notification Preferences",
-    "unlink_google": "❌ Unlink Google Account",
+    "unlink_google": ":x: Unlink Google Account",
     "logout": "Logout",
     "logout_confirm": {
       "title": "Are you sure you want to log out?",
@@ -397,6 +437,24 @@
   "EditableField": {
     "cancel_edit": "Cancel edit"
   },
+  "addCategory": {
+    "mainButtonName": "Add Category",
+    "insertNewCategory": "Insert New Category",
+    "newCategoryPlaceholder": "Category Name",
+    "addButton": "Add",
+    "cancelButton": "Cancel",
+    "inCorrectInput": {
+      "nothing": "You have not yet entered a category name",
+      "short": "Category name is too short",
+      "startDigit": "Category name can't start with char or digit"
+    },
+    "alert": {
+      "unknownEvent": "unknown event",
+      "unknownUser": "You are not yet identified",
+      "error": "Adding the category failed :",
+      "success": "new category added successfully"
+    }
+  },
   "Template": {
     "create_event": "Create Event",
     "choose_template": "Choose a Template",
@@ -410,6 +468,75 @@
     "birthday": "Birthday",
     "cancel": "Cancel"
   },
+  "ShareLocationFirst": {
+    "step_1_title": "Share Location Plans",
+    "step_2_title": "Share Your Plans",
+    "step_indicator": "Step",
+    "choose_location_title": "Which location do you want to share?",
+    "choose_location_subtitle": "Let others know when you'll be at this place",
+    "continue_button": "Continue",
+    "share_created_title": "Share link created! 🎉",
+    "share_created_subtitle": "Send this to family and friends",
+    "sharing_label": "Sharing:",
+    "whatsapp_button": "📱 WhatsApp",
+    "copy_button": "📋 Copy Link",
+    "back_home_button": "Back to Home",
+    "copy_success": "Link copied!",
+    "no_location_alert": "Please select a location",
+    "load_error": "Failed to load locations. Please try again later."
+  },
+  "undoAction": {
+    "undoMainButton": "undo last action",
+    "alerts": {
+      "noAction": "No recent actions",
+      "error": "Error occurred while undoing the action",
+      "success": "Action undone successfully"
+    }
+  },
+  "ShabbatSyncAnalytics": {
+    "title": "Plans This Week",
+    "description": "Number of synced plans for this week"
+  },
+  "MonthlyActiveUsersCard": {
+    "title": "Monthly Active Users",
+    "description": "Number of users active during the current month"
+  },
+  "common": {
+    "loading": "Loading",
+    "error": "Error",
+    "noData": "No data"
+  },
+  "ExportMenuButton": {
+    "export_options": "Export Options",
+    "choose_how": "Choose how to export your menu",
+    "copy_json": "📋 Copy as JSON",
+    "copy_json_desc": "Structured data to clipboard",
+    "download_json": "📄 Download as JSON",
+    "download_json_desc": "Full data for developers",
+    "export_sheets": "📊 Export to Google Sheets",
+    "export_sheets_desc": "Create spreadsheet in Drive"
+  },
+  "MealEventView": {
+    "titleMealInvitation": "Go to the meal invitation screen",
+    "join_meal": "Join this meal",
+    "decline_meal": "No thanks",
+    "meal_menu": "Meal Menu",
+    "participants_list": "Participants List",
+    "dish_name": "Dish Name",
+    "dish_brought_by": "Brought By",
+    "participant_name": "Participant Name",
+    "participant_diet": "Dietary Restriction",
+    "none": "—",
+    "error_prefix": "Error",
+    "Unknown error": "An error occurred",
+    "join_success_message": "🎉 You've joined successfully! A confirmation email has been sent...",
+    "joining_loading": "Joining...",
+    "waitlist_message": "⏳ This event is currently full. You've been added to the waitlist, and we'll email you when there's room. Redirecting to the event page in 10 seconds...",
+    "event_details": "Event Details",
+    "dietary_restrictions": "Dietary Restrictions",
+    "starters": "Starters",
+    "main_course": "Main Course"
+  },
   "AppHome": {
     "shabat_title": "Shabbat Synchronization",
     "shabat_second_title": "Weekly Coordination",
@@ -420,5 +547,77 @@
     "meal_train_title": "Meal Train",
     "meal_train_second_title": "Care Coordination",
     "meal_train_description": "Support families during challenging times with coordinated meal delivery"
+  },
+  "ProfileSetting": {
+    "title": "Profile & Settings ",
+    "account_members": "Account Members",
+    "invite_family": "Invite Family Member",
+    "invite_description": "Send a link to add someone to this account",
+    "share_invite_link": "share invite link 📱",
+    "my_locations": "My Locations",
+    "sharing_privacy": "Sharing & Privacy",
+    "add": " +add",
+    "edit": "edit"
+  },
+  "LocationModal": {
+    "editTitle": "Edit Location",
+    "addTitle": "Add New Location",
+    "name": "Name",
+    "address": "Address",
+    "street": "Street",
+    "houseNumber": "House Number",
+    "city": "City",
+    "type": "Location Type",
+    "selectType": "Select type",
+    "home": "🏠 Home",
+    "parents": "👨‍👩‍👧‍👦 Parents",
+    "inlaws": "👰 In-laws",
+    "friends": "👥 Friends",
+    "other": "📍 Other",
+    "save": "Save",
+    "update": "Update"
+  },
+  "Errors": {
+    "unauthorized": "Access is denied for unauthenticated users. Please log in to continue.",
+    "users": "An error occurred while loading users. Please try again later.",
+    "locations": "An error occurred while loading locations. Please try again.",
+    "general": "An unexpected error occurred. Please try again or contact support."
+  },
+  "Success": {
+    "locationSaved": "📍 Location saved successfully!",
+    "locationUpdated": "📍 Location updated successfully!"
+  },
+  "Validation": {
+    "required": "Please fill in all fields",
+    "house_number_numeric": "House number must be numeric only",
+    "address_must_contain_number": "Address must contain a house number"
+  },
+  
+  "addDishForm": {
+    "title": "Add New Dish",
+    "namePlaceholder": "Dish Name",
+    "descriptionPlaceholder": "Description",
+    "selectCategory": "Select Category",
+    "tagsLabel": "Tags",
+    "submitButton": "Submit",
+    "cancelButton": "Cancel",
+    "errors": {
+      "nameAndCategoryRequired": "Dish name and category are required fields",
+      "eventIdRequired": "eventId is a required field",
+      "userIdRequired": "userId is a required field",
+      "serverError": "Error submitting to server"
+    }
+  },
+  "tags": {
+    "Gluten": "Gluten",
+    "peanuts": "Peanuts",
+    "soya": "Soy",
+    "milk": "Milk",
+    "eggs": "Eggs",
+    "kosher": "Kosher",
+    "vegan": "Vegan"
   }
+  
+
 }
+

@@ -1,35 +1,38 @@
 import dotenv from 'dotenv';
-dotenv.config();
-
-import { WebSocketServer, WebSocket } from 'ws';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
 import path from 'path';
+import { setupReminderCronJob } from './cron-jobs/reminder.cron';
 import { authMiddleware } from './middlewares/authMiddleware';
 import authRoutes from './routes/auth.router';
 import dietaryRestrictionRoutes from './routes/dietaryRestriction.routes';
 import emailRoutes from './routes/email.router';
 import eventsRoutes from './routes/events.router';
-import menuActionRoutes from './routes/menuActions.router';
 import healthRoutes from './routes/health';
-import user_eventsRoutes from './routes/user_event.router';
-import menuActionsRoutes from './routes/menuActions.router';
-import shareLinkRoutes from './routes/share-link.routes';
-
+import menuActionRoutes from './routes/menuActions.router';
 import notificationroutes from './routes/notification.routes';
-import { setupReminderCronJob } from './cron-jobs/reminder.cron';
-setupReminderCronJob();
-import userActivityRoutes from './routes/user_activity.router';
-import usersRoutes from './routes/users.router';
-import './services/socket.service'; 
+import accountRouter from './routes/accounts.router'
+import shabbatRoutes from './routes/shabbat.router';
 import { menuActionsController } from './controllers/menuActions.controller';
+import accountsRouter from './routes/accounts.router';
+import connecctionLocationsRouter from './routes/connectionLocations.router';
+import shareLinkRoutes from './routes/share-link.routes';
+import userActivityRoutes from './routes/user_activity.router';
+import user_eventsRoutes from './routes/user_event.router';
+import usersRoutes from './routes/users.router';
+import './services/socket.service';
+import statisticsRoutes from './routes/plans.routes';
+import mealTrainRouter from './routes/meal_train.router';
+
+dotenv.config();
+setupReminderCronJob();
 
 
 
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
 
 // ✅ Middleware (הגדרות לפי סדר חשוב!)
@@ -40,6 +43,7 @@ app.use(cors({
 app.use(express.json());
 app.use(cookieParser());
 
+
 // Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
@@ -47,16 +51,19 @@ app.use('/api/auth', authRoutes);
 app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
 app.use('/api/users', usersRoutes);
 app.use('/api/user-activity', userActivityRoutes);
-
 app.use('/api/notification', notificationroutes);
 
 
 app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
+app.use('/api/statistics',authMiddleware, statisticsRoutes);
+app.use('/api/meal_train', mealTrainRouter);
 
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
 app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
 app.use(authRoutes);
+app.use('/api/accounts', accountRouter);
+
 
 app.use('/api/user-activity', userActivityRoutes);
 app.use('/api/notification', notificationroutes);
@@ -72,11 +79,14 @@ console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ..
 
 // Routes
 app.use('/api/share-link', shareLinkRoutes);
+app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
+app.use('/api/shabbat', shabbatRoutes);
 app.use(cookieParser());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-
+app.use('/api/locations',accountsRouter);
+app.use('/api/connectionLocations',connecctionLocationsRouter);
 
 
 // עבור כל בקשה שלא תואמת ל-API routes, החזר את קובץ index.html של ה-React
@@ -96,4 +106,3 @@ app.listen(PORT, () => {
   console.log(`:memo: Environment: ${process.env.NODE_ENV || 'development'}`);
   console.log(`:globe_with_meridians: CORS enabled for: ${CORS_ORIGIN}`);
 });
-

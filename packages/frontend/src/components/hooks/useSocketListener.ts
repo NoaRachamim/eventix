@@ -2,7 +2,6 @@
 import { useEffect, useContext } from 'react';
 import { SocketContext } from '../../App';
 import { AssignedMenuItem } from '@eventix/shared/src';
-
 export type WebSocketAction =
   | 'assign'
   | 'unassign'
@@ -14,7 +13,6 @@ export type WebSocketAction =
   | 'move'; 
 
 export type WebSocketType = 'dish' | 'category';
-
 export type WebSocketPayload = {
   itemId?: string;
   assignedUser?: {
@@ -28,24 +26,19 @@ export type WebSocketPayload = {
   position?: number;
   previousState?: any;
 };
-
 export type WebSocketMessage = {
   type: WebSocketType;
   action: WebSocketAction;
   payload: WebSocketPayload;
 };
-
 export function useSocketListener(
   setAssignedMenuItems: React.Dispatch<React.SetStateAction<AssignedMenuItem[] | null>>
 ) {
   const socket = useContext(SocketContext);
-
   useEffect(() => {
     if (!socket) return;
-
     socket.onmessage = (event: MessageEvent) => {
       if (!event.data) return;
-
       try {
         const message: WebSocketMessage = JSON.parse(event.data);
         const { type, action, payload } = message;
@@ -60,13 +53,11 @@ export function useSocketListener(
             ) ?? []
           );
         };
-
         const removeItem = () => {
           setAssignedMenuItems(prev =>
             prev?.filter(i => i.item.id !== payload.itemId) ?? []
           );
         };
-
         const addItem = () => {
           setAssignedMenuItems(prev => [
             ...(prev ?? []),
@@ -86,7 +77,6 @@ export function useSocketListener(
             }
           ]);
         };
-
         const restorePrevious = () => {
           updateItem(i => ({
             ...i,
@@ -96,7 +86,6 @@ export function useSocketListener(
             }
           }));
         };
-
         const moveItem = () => {
           updateItem(i => ({
             ...i,
@@ -107,7 +96,6 @@ export function useSocketListener(
             }
           }));
         };
-
         switch (type) {
           case 'dish':
           case 'category':
@@ -115,7 +103,6 @@ export function useSocketListener(
               case 'add':
                 addItem();
                 break;
-
               case 'update':
                 updateItem(i => ({
                   ...i,
@@ -157,24 +144,21 @@ export function useSocketListener(
                   }
                 }));
                 break;
-
               case 'unassign':
                 updateItem(i => ({
                   ...i,
                   assignedUser: undefined
                 }));
                 break;
-
               default:
                 break;
             }
             break;
-
           default:
             break;
         }
       } catch (err) {
-        console.error('❗ שגיאה בפענוח הודעת WebSocket:', err);
+        console.error(':exclamation: שגיאה בפענוח הודעת WebSocket:', err);
       }
     };
   }, [socket, setAssignedMenuItems]);

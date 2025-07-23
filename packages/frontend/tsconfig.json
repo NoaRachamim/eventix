@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "strictNullChecks": true,
     "target": "es5",
     "lib": [
       "dom",
@@ -20,9 +21,9 @@
     "noEmit": true,
     "jsx": "react-jsx",
     // "typeRoots": ["./node_modules/@types", "./src/i18n"]
-
   },
   "include": [
-    "src"
+    "src",
+    "src/types",
    ]
   }
