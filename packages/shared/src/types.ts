@@ -153,14 +153,7 @@ export interface BaseResponse {
 export interface EventResponse extends BaseResponse {
   data: Event;
 }
-export interface EventsResponse extends BaseResponse {
-    success: boolean;
-    data: Event[];
-    totalItems?: number;     // סך כל האירועים במערכת
-    totalPages?: number;     // כמה עמודים יש בסה"כ
-    currentPage?: number;    // העמוד הנוכחי
-    error?: string;
-}
+
 // מייצג משתתף בארוע עם העדפת התזונה שלו
 export interface Attendee {
   name: string;
@@ -227,10 +220,22 @@ export interface EventResponse extends BaseResponse {
 
 export interface EventsResponse extends BaseResponse {
     success: boolean;
-    data: Event[];
-    totalItems?: number;     // סך כל האירועים במערכת
-    totalPages?: number;     // כמה עמודים יש בסה"כ
-    currentPage?: number;    // העמוד הנוכחי
+     data: Event[];
+   
+    totalItems?: number;
+    totalPages?: number;
+    currentPage?: number;
+    error?: string;
+}
+export interface EventsUserResponse extends BaseResponse {
+    success: boolean;
+         data: { 
+       event: Event;
+       role: string;
+     }[];
+    totalItems?: number;
+    totalPages?: number;
+    currentPage?: number;
     error?: string;
 }
 export interface UserEventResponse extends BaseResponse {
@@ -318,19 +323,20 @@ export interface MealTrains {
   address:string
   startDate:Date
   endDate:Date
-  peopleCount:number,
+  adults:number,
+  childrens:number,
   dietaryInfo:string
   deliveryTime:string
   adminUserId:string
   shareToken:string
   createdAt:Date,
-  photo:File
+
 }
 export interface MealTrainDates {
   id:string
   mealTrainId:string,
   date:Date,
-  volunteerUserId:string,
+  volunteerUserId:string|null,
   volunteerName:string,
   mealDescription:string,
   notes:string,
@@ -349,6 +355,26 @@ export interface connectionLocations{
   locationIdA:string,
   accountIdB:string,
   locationIdB:string,
+}
+export interface MealTrains {
+  id: string,
+  name: string,
+  address: string
+  startDate: Date
+  endDate: Date
+  adults:number,
+        childrens:number,
+  dietaryInfo: string
+  deliveryTime: string
+  adminUserId: string
+  shareToken: string
+  createdAt: Date
+}
+
+export interface MealTrainResponse extends BaseResponse{
+    success: boolean;
+    data: MealTrains;
+    error?: string;
 }
 export interface Location {
   id: string;

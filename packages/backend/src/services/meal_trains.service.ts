@@ -1,12 +1,15 @@
 import { supabase } from './database.service';
-
+import { BaseResponse, MealTrainDates, MealTrainResponse, MealTrains } from '@eventix/shared';
+import { v4 as uuidv4 } from 'uuid';
+import { columnMappings, mapKeys } from './column.mapper';
+import { createMealTrainDate } from '../services/mealTrainDates.service';
+const { toCamel, toSnake } = columnMappings.meal_train;
 export async function getMealTrainsForUser(userId: string) {
     // שליפת כל ה-meal_train_id שבהם המשתמש מתנדב
     const { data: volunteerDates } = await supabase
         .from('meal_train_dates')
         .select('meal_train_id')
         .eq('volunteer_user_id', userId);
-      
     const volunteerTrainIds = volunteerDates?.map((row: any) => row.meal_train_id) || [];
     // שליפת כל ה-meal trains שהמשתמש אדמין בהם
     const { data: adminTrains, error: adminError } = await supabase
@@ -28,32 +31,6 @@ export async function getMealTrainsForUser(userId: string) {
     const allTrains = [...(adminTrains || []), ...volunteerTrains]
         .filter((v, i, a) => a.findIndex(t => t.id === v.id) === i)
         .sort((a, b) => new Date(b.start_date).getTime() - new Date(a.start_date).getTime());
-        for(const train of allTrains) {
-            
-        const { data: mealTrainDates, error: datesError } = await supabase
-    .from('meal_train_dates')
-    .select('*')
-    .eq('meal_train_id', train.id);
-        
-if (datesError){
-     throw datesError;
-     
-}
-
-const startDate = new Date((train as any).start_date);
-const endDate = new Date((train as any).end_date);
-const timeDifference = endDate.getTime() - startDate.getTime();
-const totalDates = Math.ceil(timeDifference / (1000 * 3600 * 24)) + 1; // הוסף 1 כדי לכלול את היום הראשון
-
-
-const bookedDates = mealTrainDates.filter(date => date.volunteer_user_id !== null).length;
-const availableDates = totalDates - bookedDates;
-        train.progress = {
-            total_dates: totalDates,
-            booked_dates: bookedDates,
-            available_dates: availableDates 
-        }    
-    }     
     // שליפת שמות אדמינים
     const adminIds = [...new Set(allTrains.map((m: any) => m.admin_user_id))];
     const { data: admins } = await supabase
@@ -76,12 +53,58 @@ const availableDates = totalDates - bookedDates;
 
 
 
+export async function createMealTrain(mealtrain: Omit<MealTrains, 'id'>): Promise<MealTrains> {
+  const shareToken = uuidv4();
 
+  const snakeCaseMeal = mapKeys(mealtrain, toSnake);
+  const { data, error } = await supabase
+    .from('meal_trains')
+    .insert([snakeCaseMeal])
+    .select()
+    .single();
 
-import { columnMappings, mapKeys } from './column.mapper'
-import { MealTrains } from '@eventix/shared';
-const { toCamel } = columnMappings.events;
+  if (error) {
+    throw new Error('Failed to create meal train: ' + error.message);
+  }
 
+  const mealTrain = mapKeys<MealTrains>(
+    data,
+    toCamel as unknown as Record<string, keyof MealTrains>
+  );
+    const meal_train_id = mealTrain.id;
+
+    // 2. יוצרים את טווח התאריכים
+    const dates: Date[] = generateDateRange(mealtrain.startDate, mealtrain.endDate);
+
+dates.map(x=>{
+    const i:Omit<MealTrainDates, 'id'>={
+        date:x,
+        volunteerUserId:null,
+          volunteerName:"",
+          mealDescription:"",
+      mealTrainId:meal_train_id,
+      notes:"",
+      reminderDays:1,
+      createdAt:new Date()
+    }
+      createMealTrainDate(i)
+})
+    return mealTrain;
+}
+
+// פונקציית עזר: מייצרת מערך תאריכים בין start ל־end כולל, בפורמט Date
+function generateDateRange(start: Date, end: Date): Date[] {
+  const result: Date[] = [];
+  const current = new Date(start);
+  const last = new Date(end);
+
+  while (current <= last) {
+    result.push(new Date(current)); // הוספת עותק חדש כדי לא לשתף את אותו האובייקט
+    current.setDate(current.getDate() + 1);
+  }
+
+  return result;
+}
 export async function getMealTrainById(id: string): Promise<MealTrains | null> {
    console. log("getMealTrainById", id);
     const { data: mealtain, error } = await supabase
