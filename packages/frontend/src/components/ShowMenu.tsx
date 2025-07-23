@@ -7,10 +7,10 @@ import { useNavigate } from 'react-router-dom';
 import { Attendee } from '@eventix/shared/src/types';
 import 'tailwindcss/tailwind.css';
 
-// type Props = {
-//     eventId: string;
-// };
- 
+type Props = {
+    eventId: string;
+};
+
 type ShowMenuProps = {
     eventId: string;
 };
@@ -52,35 +52,37 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
 
 
 
-    const fetchEventAttendees = async (eventId: string): Promise<Attendee []> => {
+    const fetchEventAttendees = async (eventId: string): Promise<Attendee[]> => {
         const response = await axios.get(`${API_URL}/api/events/${eventId}/attendees`);
         return (response.data as { data: Attendee[] }).data;
     };
 
     return (
         <Box>
-            <Button
+            <button
                 onClick={() => navigate(`/menu/${eventId}`)}
-                variant="contained"
-                className="m-2 normal-case"
+                className="m-2 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
             >
                 {t('menu')}
-            </Button>
+            </button>
 
-            <Button onClick={handleOpen} variant="contained" className="m-2 normal-case">
+            <button
+                onClick={handleOpen}
+                className="m-2 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
+            >
                 {t('participants')}
-            </Button>
+            </button>
 
 
             <Dialog open={participantsOpen} onClose={handleClose}>
                 <DialogTitle>משתתפים עם הגבלות תזונה </DialogTitle>
-                <DialogContent> 
+                <DialogContent>
                     {loading && <Typography>טוען נתונים...</Typography>}
 
                     {!loading && participants && (
                         <Box>
                             {participants.map((p, index) => (
-                                 <Typography key={index}>
+                                <Typography key={index}>
                                     {p.name} - {p.dietaryRestrictions?.join(', ') || 'ללא הגבלות'}
                                 </Typography>
                             ))}

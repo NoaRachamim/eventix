@@ -64,7 +64,7 @@ export async function sendReminderEmails() {
           .eq('event_id', event.id)
           .eq('reminder_type', reminder)
           .maybeSingle();
-
+          
         if (existingReminder) {
           console.log(`⏩ תזכורת ${reminder} כבר נשלחה למשתמש ${userId} על אירוע ${event.id}`);
           break;
@@ -135,8 +135,8 @@ function shouldSendReminder(reminder: string, eventDateStr: string, now: Date): 
       return diffDays <= 30 && diffDays > 29;
     case 'same_day':
       return eventDate.getUTCDate() === now.getUTCDate() &&
-             eventDate.getUTCMonth() === now.getUTCMonth() &&
-             eventDate.getUTCFullYear() === now.getUTCFullYear();
+        eventDate.getUTCMonth() === now.getUTCMonth() &&
+        eventDate.getUTCFullYear() === now.getUTCFullYear();
     default:
       return false;
   }

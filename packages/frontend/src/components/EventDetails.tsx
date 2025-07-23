@@ -1,11 +1,13 @@
+import { FC, useEffect, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Event } from '@eventix/shared';
 import { Square2StackIcon } from '@heroicons/react/24/outline';
-import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+
+import { toast } from 'react-toastify';
+// import 'react-toastify/dist/ReactToastify.css';
 import eventsService from '../services/eventsService';
+import { FaWhatsapp } from "react-icons/fa";
 import { getTokenForEvent } from '../services/shareLinkService';
 import { fetchAuthenticatedUser } from '../services/usersService';
 import EditEvent from './EditEvent';
@@ -26,6 +28,8 @@ const EventDetails = () => {
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   const page = queryParams.get('page') || '1';
+  const FaWhatsappIcon = FaWhatsapp as unknown as FC<{ className?: string }>;
+
   // Fetch the current user ID to check if the user is the organizer of the event
   useEffect(() => {
     const loadUser = async () => {
@@ -156,6 +160,8 @@ const EventDetails = () => {
       console.error("שגיאה בהעתקה", err);
     }
   };
+const message = `היי! ראיתי אירוע שיכול לעניין אותך 🎉\n\n${fullUrl}`;
+const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
   return (
     <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
       <div>
@@ -199,7 +205,7 @@ const EventDetails = () => {
             style={{ maxWidth: '100%', borderRadius: '8px', marginTop: '10px' }}
           />
         )}
-        <ShowMenu eventId={id != undefined ? id : "123"} />
+        <ShowMenu eventId={id !== undefined ? id : "123"} />
         <div className="max-w-md mx-auto bg-gray-50 p-4 rounded-xl shadow-lg border border-gray-200">
           <div className="flex items-center justify-between bg-white px-4 py-3 rounded-lg">
             <span className="text-sm text-gray-700 break-all bg-gray-100 px-3 py-1.5 rounded-full">
@@ -212,6 +218,14 @@ const EventDetails = () => {
             >
               <Square2StackIcon className="h-6 w-6 text-gray-600 hover:text-gray-800 transition-colors" />
             </button>
+            <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="שתף בוואטסאפ"
+          >
+            <FaWhatsappIcon className="h-5 w-5 text-green-500 hover:text-green-700 transition" />
+          </a>
           </div>
         </div>
         {copied && (
@@ -226,7 +240,7 @@ const EventDetails = () => {
           >
             {t('EventDetails.edit event')}
           </button>
-        )}
+        )}  
       </div>
       {selectedEvent && (
         <EditEvent
@@ -240,7 +254,6 @@ const EventDetails = () => {
           isDuplicate={isDuplicateMode} // ← זה מה שמסתיר את כפתור השמירה במצב שכפול
         />
       )}
-      <ToastContainer aria-label="Toast notifications container" />
     </main>
   );
 };

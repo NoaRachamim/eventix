@@ -34,11 +34,11 @@ export interface SharedEventResponse {
   };
 }
 
-// interface JoinEventResponse {
-//   success: boolean;
-//   data: Event;
-//   error?: string;
-// }
+interface JoinEventResponse {
+  success: boolean;
+  data: Event;
+  error?: string;
+}
 interface UserEventsResponse {
   success: boolean;
   data: (Event & { role: string })[];
@@ -86,10 +86,19 @@ const eventService = {
     const url = `/events/${eventId}?checkAuth=${checkAuth}`;
     const response = await getRequest<EventResponse>(url);
 
-    if (response.success && response.data) {
-      return response.data;
-    }
-    throw new Error(response.error || 'Failed to fetch event');
+  if (response.success && response.data) {
+    return response.data;
+  }
+  throw new Error(response.error || 'Failed to fetch event');
+},
+getCompletedEvents: async (): Promise<Event[]> => {
+  const response = await getRequest<EventsResponse>(`/events/completed`);
+  if (response.success && response.data) {
+    return response.data;
+  }
+  throw new Error(response.error || 'Failed to fetch completed events');
+
+   
   },
 
   // Update event function

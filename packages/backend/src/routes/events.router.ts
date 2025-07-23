@@ -24,6 +24,8 @@ router.get('/', eventsController.getAllEvents);
 router.get('/events-created-this-month', eventsController.getEventsCreatedThisMonthController);
 
 
+//  מחזיר את רשימת האירועים שהסתיימו
+router.get('/completed', eventsController.getCompletedEvents);
 router.get('/preview/:id', eventsController.previewEventHtml);
 
 // router.get('/:id', eventsController.getEventById);
@@ -54,6 +56,8 @@ router.post('/', eventsController.createEvent);
 
 //מקבל את כמות המשתתפים לאירוע והדרישות שלהם
 router.get('/getParticipantOfEvent/:id', eventsController.getParticipantOfEvent);
+
+
 router.put('/:id', eventsController.updateEvent);
 router.get("/dashboard", authMiddleware, (req, res) => {
   res.json({ message: `Hello ${req.params?.email}` });
