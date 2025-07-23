@@ -3,7 +3,149 @@ import { accountsService } from "../services/accounts.service";
 import { JwtPayload } from '../middlewares/authMiddleware';
 import { put } from "axios";
 
-export const accountController = {
+interface AuthenticatedRequest extends Request {
+    user?: {
+      userId: string;
+      email?: string;
+    };
+  }
+
+
+export const accountsController = {
+    getUsersInMyAccount : async (req: AuthenticatedRequest, res: Response) => {
+      try {
+      const userId = req.user?.userId;
+      console.log("from controller userId", userId)
+
+      if (!userId) throw new Error('No user detected');
+        
+      const accountId = await accountsService.getAccountIdByUserId(userId);
+      const accountName =await accountsService.getAccountNameByAccountId(accountId);
+      console.log("from controller accountId", accountId)
+      const users = await accountsService.getUsersByAccountId(accountId);
+        
+      res.json({
+        success: true,
+        data: users,
+        accountName:accountName
+      });
+      } 
+      catch (error: any) {
+        res.json({
+          success: false,
+          error: error.message,
+          data: []
+        });
+      }
+    
+    },
+
+    getLocationsInMyAccount: async (req: AuthenticatedRequest, res: Response) => {
+      try {
+      const userId = req.user?.userId;
+      console.log("from controller userId", userId)
+
+      if (!userId) throw new Error('No user detected');
+        
+      const accountId = await accountsService.getAccountIdByUserId(userId);
+      console.log("from controller accountId", accountId)
+      const locations = await accountsService.getLocationsByAccountId(accountId);
+        
+      res.json({
+        success: true,
+        data: locations,
+      });
+      } 
+      catch (error: any) {
+        res.json({
+          success: false,
+          error: error.message,
+          data: []
+        });
+      }
+    
+    },
+
+    addLocationToMyAccount: async (req: AuthenticatedRequest, res: Response) => {
+      try {
+        const userId = req.user?.userId;
+        if (!userId) throw new Error('No user detected');
+    
+        const accountId = await accountsService.getAccountIdByUserId(userId);
+    
+        const location = req.body as {
+          name: string;
+          address: string;
+          locationType: 'home' | 'inlaws' | 'parents' | 'friends' | 'other';
+        };
+    
+        if (
+          typeof location.name !== 'string' || location.name.trim() === '' ||
+          typeof location.address !== 'string' || location.address.trim() === '' ||
+          typeof location.locationType !== 'string' ||
+          !['home', 'inlaws', 'parents', 'friends', 'other'].includes(location.locationType)
+        ) {
+          throw new Error('Invalid or missing location data');
+        }
+        
+    
+        const newLocation = await accountsService.addLocationToAccount(accountId, location);
+    
+        res.json({
+          success: true,
+          message: 'Location added successfully',
+          locationId: newLocation.id,
+        });
+      } catch (error: any) {
+        res.json({
+          success: false,
+          error: error.message,
+        });
+      }
+    },
+
+    updateLocationInMyAccount: async (req: AuthenticatedRequest, res: Response) => {
+      try {
+        const userId = req.user?.userId;
+        if (!userId) throw new Error('No user detected');
+
+        const locationId = req.params.id;
+        if (!locationId) throw new Error('Missing location id in params');
+
+    
+        const location = req.body as {
+          name: string;
+          address: string;
+          locationType: 'home' | 'inlaws' | 'parents' | 'friends' | 'other';
+        };
+    
+        if (
+          typeof location.name !== 'string' || location.name.trim() === '' ||
+          typeof location.address !== 'string' || location.address.trim() === '' ||
+          typeof location.locationType !== 'string' ||
+          !['home', 'inlaws', 'parents', 'friends', 'other'].includes(location.locationType)
+        ) {
+          throw new Error('Invalid or missing location data');
+        }
+        
+    
+        const locationToUpdate = { id: locationId, ...location };
+
+        const updatedLocation = await accountsService.updateLocationInAccount(locationToUpdate);
+    
+        res.json({
+          success: true,
+          message: 'Location updated successfully',
+          locationId: updatedLocation.id,
+        });
+      } catch (error: any) {
+        res.json({
+          success: false,
+          error: error.message,
+        });
+      }
+    },
+    
     getLocationsByUserId: async (req: Request & { user?: JwtPayload }, res: Response) => {
         try {
             const user = req.user as JwtPayload;
@@ -70,4 +212,8 @@ export const accountController = {
             return res.status(500).json({ message: 'Internal server error', error: (error as Error).message });
         }
     }
-};
+  
+  }
+
+
+
