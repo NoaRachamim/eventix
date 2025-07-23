@@ -409,9 +409,19 @@ const MenuDisplay: React.FC = () => {
 
   if (error) return <div className="p-6 text-red-600">{error}</div>;
 
-  if (!assignedMenuItems || assignedMenuItems.length === 0) {
-    return <div className="p-6 text-gray-600">{t('MenuDisplay.no_items')}</div>;
+
+  if (!assignedMenuItems) {
+    return (
+      <main className="max-w-6xl mx-auto px-4 py-10 text-gray-900">
+        <div className="p-6 text-gray-600 text-center">
+          {t('MenuDisplay.no_items')}
+        </div>
+      </main>
+    );
   }
+
+  // בדיקה אם יש מנות
+const hasItems = assignedMenuItems.length > 0;
 
   // מפריד קטגוריות ומנות
   const categories = assignedMenuItems
@@ -423,36 +433,32 @@ const MenuDisplay: React.FC = () => {
     .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
 
   return (
-    <main className="max-w-6xl mx-auto px-4 py-10 text-gray-900">
-      <div
-        className={`absolute ${i18n.language === 'he' ? 'right-0 mr-6' : 'left-0 ml-6'
-          }`}
-      >
-        <ExportMenuButton eventId={eventId ?? ''} eventName={eventName ?? ''} />
-      </div>
-      <h1 className="text-4xl font-extrabold mb-10 text-center text-gray-800">
-        {t('MenuDisplay.title')}
-        {eventName && <span className="font-medium text-gray-500"> {eventName}</span>}
-      </h1>
+   <main className="max-w-6xl mx-auto px-4 py-10 text-gray-900">
+    {/* כפתור ייצוא וראשית */}
+    <div className={`absolute ${i18n.language === 'he' ? 'right-0 mr-6' : 'left-0 ml-6'}`}>
+      <ExportMenuButton eventId={eventId ?? ''} eventName={eventName ?? ''} />
+    </div>
 
-      <div
-        className={`flex ${t('language') === 'he' ? 'justify-start' : 'justify-end'
-          } mb-4`}
-      >
-        {loggedInUserId === createdBy && (
-          <AddCategoryButton
-            refresh={(assignedMenuItem: AssignedMenuItem) =>
-              setAssignedMenuItems((prev) =>
-                prev ? [...prev, assignedMenuItem] : [assignedMenuItem]
-              )
-            }
-            assignedMenuItemsProps={assignedMenuItems}
-          />
-        )}
-      </div>
+    <h1 className="text-4xl font-extrabold mb-10 text-center text-gray-800">
+      {t('MenuDisplay.title')}
+      {eventName && <span className="font-medium text-gray-500"> {eventName}</span>}
+    </h1>
 
+    {/* כפתור הוספת קטגוריה */}
+    <div className={`flex ${t('language') === 'he' ? 'justify-start' : 'justify-end'} mb-4`}>
+      {loggedInUserId === createdBy && (
+        <AddCategoryButton
+          refresh={(assignedMenuItem: AssignedMenuItem) =>
+            setAssignedMenuItems((prev) =>
+              prev ? [...prev, assignedMenuItem] : [assignedMenuItem]
+            )
+          }
+          assignedMenuItemsProps={assignedMenuItems}
+        />
+      )}
+    </div>
       <DragDropContext onDragEnd={onDragEnd}>
-        {/* קטגוריות – גרירה אופקית */}
+        {}
         <Droppable droppableId="categories"
          
           type="category">
@@ -716,8 +722,17 @@ const MenuDisplay: React.FC = () => {
           )}
         </Droppable>
       </DragDropContext>
+      {/* אם אין מנות, מציגה הודעה מתאימה */}
+      {!hasItems && (
+    <div className="text-lg text-gray-600 text-center mt-0 pt-2">
+  {t('MenuDisplay.no_items')}
+</div>
+
+      )}
+
     </main>
   );
+  
 };
 
 export default MenuDisplay;
