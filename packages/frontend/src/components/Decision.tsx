@@ -1,4 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { savePlan } from "../services/shabbatService"; // תתאים את הנתיב לפי הפרויקט שלך
+import { date } from "yup";
+import {  LocationDataForFrontend } from '@eventix/shared';
 
 type Person = {
   name: string;
@@ -12,14 +16,70 @@ type Location = {
   count: number;
   priorityPeople: Person[];
   others: Person[];
+  status: string | null;
 };
 
-type Props = {
-  shabbatName: string;
-  locations: Location[];
+type ShabbatData = {
+  date: string;
+  dateEnglish?: string;  // אופציונלי, תאריך באנגלית
+  dateHebrew?: string;   // אופציונלי, תאריך בעברית
+  parasha: string;
+  locations: any[]; // אפשר להרחיב לפי הצורך
 };
 
-export default function Decision({ shabbatName, locations }: Props) {
+export default function Decision() {
+  const location = useLocation();
+  const shabbat: ShabbatData | null = location.state || null;
+
+  const [locations, setLocations] = useState<Location[]>([]);
+
+  useEffect(() => {
+     console.log('shabbat.locations raw:', shabbat?.locations);
+    if (shabbat?.locations) {
+      const mappedLocations: Location[] = shabbat.locations.map((loc: any) => ({
+        id: loc.id,
+        name: loc.name,
+        count: (loc.confirmedCount || 0) + (loc.pendingCount || 0),
+        priorityPeople: (loc.confirmedNames || []).map((name: string) => ({
+          name,
+          status: "confirmed",
+          starred: true,
+        })),
+        others: (loc.pendingNames || []).map((name: string) => ({
+          name,
+          status: "tentative",
+          starred: false,
+        })),
+        status: loc.myStatus || null,
+      }));
+      setLocations(mappedLocations);
+    }
+  }, [shabbat]);
+
+  if (!shabbat) return <div>אין נתוני שבת להצגה.</div>;
+
+  
+  // הפונקציה שמבצעת את העדכון של הסטטוס ע"י קריאה לשירות
+  const handleSavePlan = async (date: string,locationId: string, status: "going" | "maybe" | "away") => {
+    console.log('handleSavePlan called with:', { date,locationId, status });
+    try {
+      const result = await savePlan( date,locationId, status);
+      if (result.success) {
+        // אם הצליח, עדכן את המיקום המקומי
+        setLocations((prev) =>
+          prev.map((loc) =>
+            loc.id === locationId ? { ...loc, status: status === "going" ? "going" : status === "maybe" ? "tentative" : null } : loc
+          )
+        );
+      } else {
+        alert("שגיאה בעדכון התכנון: " + (result.message || "שגיאה לא ידועה"));
+      }
+    } catch (error) {
+      console.error("שגיאה בשמירת התוכנית:", error);
+      alert("שגיאה בשמירת התוכנית");
+    }
+  };
+
   return (
     <div
       style={{
@@ -30,12 +90,25 @@ export default function Decision({ shabbatName, locations }: Props) {
       }}
     >
       <div style={{ textAlign: "center", marginBottom: 30 }}>
-        <div style={{ color: "#666", fontSize: 14, marginBottom: 8 }}>
-          Shabbat Parshat {shabbatName}
-        </div>
-        <h1 style={{ fontSize: 24, fontWeight: 600, color: "#333" }}>
-          Where to be this Shabbat?
+        <h1
+          style={{
+            fontSize: 20,
+            fontWeight: 500,
+            color: "#555",
+            marginBottom: 8,
+          }}
+        >
+          {shabbat.parasha}
         </h1>
+        <h2
+          style={{
+            fontSize: 28,
+            fontWeight: 700,
+            color: "#333",
+          }}
+        >
+          איפה להיות בשבת הזו?
+        </h2>
       </div>
 
       {locations.map((location) => (
@@ -63,14 +136,13 @@ export default function Decision({ shabbatName, locations }: Props) {
               {location.name}
             </div>
             <div style={{ fontSize: 14, color: "#666" }}>
-              {location.count} people planning to be here
+              {location.count} אנשים מתכננים להיות כאן
             </div>
           </div>
 
-          <PeopleSection title="⭐ Priority People" people={location.priorityPeople} />
-          <PeopleSection title="Other Friends" people={location.others} />
+          <PeopleSection title="⭐ אנשים בעדיפות" people={location.priorityPeople} />
+          <PeopleSection title="חברים נוספים" people={location.others} />
 
-          {/* כפתורי החלטה */}
           <div
             style={{
               marginTop: 16,
@@ -81,18 +153,22 @@ export default function Decision({ shabbatName, locations }: Props) {
             }}
           >
             <HoverButton
-              text={`Confirm: We'll be at ${location.name}`}
+            
+              text={`אשרו: נהיה ב${location.name}`}
               borderColor="#007bff"
               hoverBg="#007bff"
               hoverText="white"
-              defaultText="#007bff"
+              onClick={() => {  
+              console.log('location.id:', location.id);
+              handleSavePlan(shabbat?.dateEnglish || '', location.id, "going");          
+}}
             />
             <HoverButton
-              text={`Tentative: Maybe ${location.name}`}
+              text={`אולי: אולי ב${location.name}`}
               borderColor="#ffc107"
               hoverBg="#ffc107"
               hoverText="black"
-              defaultText="#ffc107"
+              onClick={() => handleSavePlan(shabbat?.dateEnglish || '', location.id,"maybe")}
             />
           </div>
         </div>
@@ -137,24 +213,24 @@ function PeopleSection({ title, people }: { title: string; people: Person[] }) {
   );
 }
 
-// כפתור עם אפקט ריחוף (hover)
 function HoverButton({
   text,
   borderColor,
   hoverBg,
   hoverText,
-  defaultText,
+  onClick,
 }: {
   text: string;
   borderColor: string;
   hoverBg: string;
   hoverText: string;
-  defaultText: string;
+  onClick: () => void;
 }) {
-  const [hovered, setHovered] = useState(false);
+  const [hovered, setHovered] = React.useState(false);
 
   return (
     <button
+      onClick={onClick}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
@@ -162,7 +238,7 @@ function HoverButton({
         padding: 12,
         border: `2px solid ${borderColor}`,
         background: hovered ? hoverBg : "white",
-        color: hovered ? hoverText : defaultText,
+        color: hovered ? hoverText : borderColor,
         borderRadius: 8,
         fontWeight: 600,
         cursor: "pointer",
@@ -175,7 +251,6 @@ function HoverButton({
   );
 }
 
-// פונקציות עיצוב לבועות האנשים
 function getBackgroundColor(person: Person): string {
   if (person.starred) {
     switch (person.status) {

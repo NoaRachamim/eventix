@@ -12,6 +12,13 @@ router.delete('/location-shares/:accountBId', shabbatController.deleteMyLocation
 // router.get('/decision', authMiddleware, shabbatController.getShabbatDecision);
 router.get('/decision', shabbatController.getShabbatDecision);
 
+
+router.get('/decision', authMiddleware, shabbatController.getShabbatDecision);
+
+router.post('/plan', authMiddleware, shabbatController.savePlan);
+
+
+
 //לצורך בדיקות- להחליף בין השורות
 // router.get('/', shabbatController.getAllShabbat);
 

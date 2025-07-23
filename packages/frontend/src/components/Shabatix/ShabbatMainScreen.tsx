@@ -48,7 +48,8 @@ const ShabbatMainScreen = () => {
               {shabbat.locations.map((loc, idx) => (
                 <div
                   key={idx}
-                  onClick={() => navigate('/desicion',{ state: shabbat })} // כאן מבצעים ניווט
+                
+                  onClick={() => {console.log('Sending to /desicion state:', shabbat);navigate('/desicion', { state: shabbat });}}
                   className="flex items-center justify-between border-b last:border-b-0 py-2"
                 >
                   <div className="flex items-center gap-3 flex-1">

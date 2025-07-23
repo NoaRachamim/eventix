@@ -155,6 +155,7 @@ export const shabbatService = {
                     }
 
                     locationsForThisShabbat.push({
+                        id: userLocation.id,
                         type: userLocation.location_type || 'home',
                         name: userLocation.name,
                         subtitle: userLocation.address,
@@ -229,44 +230,34 @@ export const shabbatService = {
                 .from('locations')
                 .select('id, name, location_type, address')
                 .eq('account_id', accountId);
-
             if (locationsError) {
                 console.error('Error fetching locations:', locationsError.message);
-                throw new Error('Failed to retrieve locations.');
+                return { status: 500, body: { success: false, error: 'Failed to retrieve locations' } };
             }
-
             const locations = locationsData || [];
-
             //  שלב 2: שליפת הקשרים של המשתמש
             const { data: connectionsData, error: connectionsError } = await supabase
                 .from('location_connections')
                 .select('account_b_id')
                 .eq('account_a_id', accountId);
-
             if (connectionsError) {
                 console.error('Error fetching connections:', connectionsError.message);
-                throw new Error('Failed to retrieve connections.');
+                return { status: 500, body: { success: false, error: 'Failed to retrieve connections' } };
             }
-            // יוצר מערך של כל מזהי החברים מהתוצאות
             const connectionAccountIds = (connectionsData || []).map(
                 (conn: { account_b_id: string }) => conn.account_b_id
             );
-
             //  שלב 2.5: שליפת השמות של הקשרים
-
-            // יוצר מפה ריקה לאחסון מזהה => שם
             let accountNamesMap = new Map<string, string>();
             if (connectionAccountIds.length > 0) {
                 const { data: accountsData, error: accountsError } = await supabase
                     .from('accounts')
                     .select('id, full_name')
                     .in('id', connectionAccountIds);
-
                 if (accountsError) {
                     console.error('Error fetching account names:', accountsError.message);
-                    throw new Error('Failed to retrieve account names.');
+                    return { status: 500, body: { success: false, error: 'Failed to retrieve account names' } };
                 }
-
                 accountNamesMap = new Map<string, string>(
                     (accountsData || []).map((a: { id: string; full_name: string }) => [
                         a.id,
@@ -274,21 +265,17 @@ export const shabbatService = {
                     ])
                 );
             }
-
             //  שלב 3: שליפת התכניות
             const { data: plansData, error: plansError } = await supabase
                 .from('plans')
                 .select('account_id, location_id, status')
                 .eq('date', date)
                 .in('account_id', [accountId, ...connectionAccountIds]);
-
             if (plansError) {
                 console.error('Error fetching plans:', plansError.message);
-                throw new Error('Failed to retrieve plans.');
+                return { status: 500, body: { success: false, error: 'Failed to retrieve plans' } };
             }
-
             const plans = plansData || [];
-
             //  שלב 4: בניית התוצאה
             const result = {
                 date,
@@ -303,16 +290,13 @@ export const shabbatService = {
                 }[],
                 away: false,
             };
-
             //  שלב 5: עבור כל מיקום – חיבור סטטוס אישי ורשימת קשרים
             for (const location of locations) {
                 const locationId = location.id;
-
                 const myPlan = plans.find(
                     (p) => p.account_id === accountId && p.location_id === locationId
                 );
                 const status = myPlan?.status || null;
-
                 const confirmed = plans
                     .filter(
                         (p) =>
@@ -325,7 +309,6 @@ export const shabbatService = {
                             accountNamesMap.get(p.account_id) ||
                             `Account ${p.account_id}`
                     );
-
                 const maybe = plans
                     .filter(
                         (p) =>
@@ -338,7 +321,6 @@ export const shabbatService = {
                             accountNamesMap.get(p.account_id) ||
                             `Account ${p.account_id}`
                     );
-
                 result.locations.push({
                     id: locationId,
                     name: location.name,
@@ -349,20 +331,19 @@ export const shabbatService = {
                     maybe,
                 });
             }
-
-            // "away" שלב 6: בדיקה אם המשתמש סימן שהוא 
+            // "away" שלב 6: בדיקה אם המשתמש סימן שהוא
             const isaway = plans.some(
                 (p) => p.account_id === accountId && p.status === 'away'
             );
             result.away = isaway;
-
             //  שלב 7: החזרת התוצאה
-            return result;
+            return { status: 200, body: { success: true, data: result } };
         } catch (error) {
             console.error('Error in shabbatService.getShabbatDecisionData:', error);
-            throw new Error('Failed to fetch Shabbat decision data.');
+            return { status: 500, body: { success: false, error: 'Failed to fetch Shabbat decision data' } };
         }
     },
+
     /**
      * שומר את החלטת השבת של המשתמש עבור תאריך מסוים.
      * 

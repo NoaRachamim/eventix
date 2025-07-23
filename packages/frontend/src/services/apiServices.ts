@@ -93,7 +93,7 @@ export const apiService  = axios.create({
   },
 });
 
-// בקשת טוקן מה־cookie והוספה לכותרת
+//בקשת טוקן מה־cookie והוספה לכותרת
 // apiService.interceptors.request.use(
 //   (config:any) => {
 //     const token = Cookies.get('token');
@@ -104,8 +104,8 @@ export const apiService  = axios.create({
 //   },
 //   (error:any) => Promise.reject(error)
 // );
-// טיפול בתשובות שגיאה
-// Handle global response errors
+//טיפו בתשובות שגיאה
+//Handle global response errors
 apiService.interceptors.response.use(
   (response:any) => response,
   (error:any) => {

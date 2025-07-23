@@ -16,6 +16,9 @@ import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 // 🧩 Context לשיתוף WebSocket
 
+import Decision from './components/Decision';
+
+
 import AppHome from './components/HomePage';
 import MenuDisplay from './components/MenuDisplay';
 import NavBar from './components/NavBar';
@@ -98,6 +101,7 @@ function App() {
               <Route path="/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
 
+              <Route path="/desicion" element={<Decision />} />
               
 
 
