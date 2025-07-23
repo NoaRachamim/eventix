@@ -265,7 +265,7 @@ const MenuDisplay: React.FC = () => {
 
   useEffect(() => {
     loadMenu();
-  }, [eventId, t]);
+  }, [eventId, t, loadMenu]);
 
 
   // יוצרת אובייקט פעולה להזזת פריט (מנה/קטגוריה)
@@ -721,7 +721,6 @@ const MenuDisplay: React.FC = () => {
 };
 
 export default MenuDisplay;
-
 
 
 
