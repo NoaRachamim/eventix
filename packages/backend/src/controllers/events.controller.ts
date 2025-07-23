@@ -1,7 +1,11 @@
 import { Request, Response } from 'express';
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent, createEventShareLink, getAllEventsForUser } from '../services/events.service';
-import { EventsResponse, EventResponse, AttendeesResponse, UserEvent, EventsUserResponse } from '@eventix/shared';
+import { getAllEventsForUser } from '../services/events.service';
+import {EventsUserResponse } from '@eventix/shared';
 import { getEventPreviewHtml } from '../services/events.service';
+import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent ,createEventShareLink} from '../services/events.service';
+// import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
+// import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
+import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared';
 import fs from 'fs';
 import { JwtPayload } from 'jsonwebtoken';
 import { UserEventService } from '../services/event_user.service';
@@ -97,6 +101,7 @@ getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
       res.status(404).send(error.message || 'שגיאה בטעינת האירוע');
     }
   },
+
 
   //פעולה להוספת אירוע
   createEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
@@ -199,9 +204,41 @@ console.log(newShareLink)
       return res.status(500).json({ success: false, error: 'אירעה שגיאה' })
     }
   },
-
-
   updateEvent: async (req: Request, res: Response) => {
+    // try {
+    //   const eventId = req.params.id;
+    //   const {
+    //     title,
+    //     description,
+    //     location,
+    //     datetime,
+    //     language,
+    //     mealType,
+    //     expectedCount,
+    //     isLimited
+    //   } = req.body;
+    //   if (!title || !datetime) {
+    //     return res.status(400).json({
+    //       success: false,
+    //       error: 'Missing required fields: title or datetime',
+    //     });
+    //   }
+    //   const updatedData = {
+    //     title,
+    //     description,
+    //     location,
+    //     datetime,
+    //     language,
+    //     mealType,
+    //     expectedCount,
+    //     isLimited,
+    //     updatedAt: new Date(),
+    //   };
+    //   const updatedEvent = await updateEvent(eventId, updatedData);
+    //   if (!updatedEvent) {
+    //     return res.status(404).json({ success: false, error: 'Event not found or not updated' });
+    //   }
+    //   return res.status(200).json({ success: true, data: updatedEvent });
     const eventId = req.params.id;
     const updates = req.body;
     // const userId = (req as any).user.userId;
@@ -280,9 +317,5 @@ console.log(newShareLink)
       console.error('Join error:', err);
       return res.status(500).json({ success: false, error: 'Internal server error' });
     }
-  },
-
-
- 
-
+  }
 };

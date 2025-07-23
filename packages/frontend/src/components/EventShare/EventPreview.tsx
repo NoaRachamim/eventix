@@ -4,7 +4,6 @@ import { useNavigate, useParams } from "react-router-dom"
 
 function EventPreview(){
      const { t }: { t: (key: string) => string } = useTranslation();
-     const { id } = useParams<{ id: string }>();
     const navigate=useNavigate();
     const { token = '' } = useParams();
 
