@@ -12,6 +12,9 @@ import { ToastContainer, toast } from 'react-toastify';
 import { Square2StackIcon } from '@heroicons/react/24/outline';
 import { FaWhatsapp } from "react-icons/fa";
 import { getTokenForEvent } from '../services/shareLinkService';
+import AddDishForm from './AddDish/AddDishForm';
+
+
 const EventDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
