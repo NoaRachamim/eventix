@@ -8,6 +8,7 @@ return await getRequest<ShabbatDataForFrontend[]>('/shabbat?limit=4&offset=0');}
 
 
 
+
 export const savePlan = async (
   date: string,
   locationId: string | null,

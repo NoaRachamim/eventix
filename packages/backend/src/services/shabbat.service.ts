@@ -357,99 +357,92 @@ export const shabbatService = {
      * @param locationId מזהה המיקום (אם נדרש)
      * @param status סטטוס ההחלטה
      */
-    savePlan: async (
-        accountId: string,
-        date: string,
-        locationId: string | null,
-        status: 'going' | 'maybe' | 'away'
-    ): Promise<{ success: boolean; status: number; data?: any; message?: string }> => {
-
-        // 1️⃣ בדיקת תקינות סטטוס
-        if (!['going', 'maybe', 'away'].includes(status)) {
-            return { success: false, status: 400, data: null, message: 'Invalid status' };
-        }
-
-        // 2️⃣ בדיקת תקינות תאריך והאם הוא עתידי
-        const planDate = moment(date, 'YYYY-MM-DD');
-        if (!planDate.isValid() || planDate.isBefore(moment(), 'day')) {
-            return { success: false, status: 400, data: null, message: 'Invalid or past date' };
-        }
-
-        // 3️⃣ בדיקת תקינות מיקום — נדרש ל־'going' ול־'maybe'
-        if (status !== 'away') {
-            if (!locationId) {
-                return { success: false, status: 400, data: null, message: 'locationId is required for going or maybe' };
-            }
-
-            // 3.1 שליפת המיקום מהמסד ואימות שייך למשתמש
-            const { data: locationData, error: locationError } = await supabase
-                .from('locations')
-                .select('id, account_id')
-                .eq('id', locationId)
-                .single();
-
-            if (locationError || !locationData || locationData.account_id !== accountId) {
-                return { success: false, status: 403, data: null, message: 'Invalid locationId' };
-            }
-        }
-
-        // 4️⃣ טיפול ב־'going' או 'away' — מחיקה ואז הוספה
-        if (status === 'going' || status === 'away') {
-
-            // 4.1 מחיקת כל תכנונים קיימים מסוג 'going' או 'away' לאותו תאריך
-            const { error: deleteError } = await supabase
-                .from('plans')
-                .delete()
-                .eq('account_id', accountId)
-                .eq('date', planDate.format('YYYY-MM-DD'))
-                .in('status', ['going', 'away']);
-
-            if (deleteError) {
-                return { success: false, status: 500, data: null, message: 'Failed to remove existing plan' };
-            }
-
-            // 4.2 הוספת תכנון חדש ל־'going' או 'away'
-            const { data: insertedData, error: insertError } = await supabase
-                .from('plans')
-                .insert({
-                    account_id: accountId,
-                    location_id: status === 'away' ? null : locationId,
-                    date: planDate.format('YYYY-MM-DD'),
-                    status,
-                    created_at: new Date().toISOString()
-                })
-                .select();
-
-            if (insertError) {
-                return { success: false, status: 500, data: null, message: 'Failed to save plan' };
-            }
-
-            return { success: true, status: 201, data: insertedData };
-        }
-
-        // 5️⃣ טיפול ב־'maybe' — הוספת תכנון חדש בלי למחוק אחרים
-        if (status === 'maybe') {
-            const { data: maybeInsertedData, error: insertMaybeError } = await supabase
-                .from('plans')
-                .insert({
-                    account_id: accountId,
-                    location_id: locationId,
-                    date: planDate.format('YYYY-MM-DD'),
-                    status: 'maybe',
-                    created_at: new Date().toISOString()
-                })
-                .select();
-
-            if (insertMaybeError) {
-                return { success: false, status: 500, data: null, message: 'Failed to save maybe plan' };
-            }
-
-            return { success: true, status: 201, data: maybeInsertedData };
-        }
-
-        // 6️⃣ ברירת מחדל — לא אמור להגיע לפה
-        return { success: true, status: 200, data: null };
+   savePlan: async (
+    accountId: string,
+    date: string, // לדוגמה "July 26,2025"
+    locationId: string | null,
+    status: 'going' | 'maybe' | 'away'
+): Promise<{ success: boolean; status: number; data?: any; message?: string }> => {
+     console.log("📍 savePlan התחילה לרוץ", { accountId, date, locationId, status });
+    // 1️⃣ בדיקת תקינות סטטוס
+    if (!['going', 'maybe', 'away'].includes(status)) {
+        return { success: false, status: 400, data: null, message: 'Invalid status' };
     }
 
+    // 2️⃣ פריסינג של תאריך: "July 26,2025" ➜ moment תומך בזה אם נותנים פורמט מדויק
+    const planDate = moment(date, 'MMMM D,YYYY'); // שם חודש מלא, מספר יום, פסיק, שנה
+    if (!planDate.isValid() || planDate.isBefore(moment(), 'day')) {
+        return { success: false, status: 400, data: null, message: 'Invalid or past date' };
+    }
 
+    // 3️⃣ בדיקת תקינות מיקום — נדרש ל־'going' ול־'maybe'
+    if (status !== 'away') {
+        if (!locationId) {
+            return { success: false, status: 400, data: null, message: 'locationId is required for going or maybe' };
+        }
+
+        const { data: locationData, error: locationError } = await supabase
+            .from('locations')
+            .select('id, account_id')
+            .eq('id', locationId)
+            .single();
+
+        if (locationError || !locationData || locationData.account_id !== accountId) {
+            return { success: false, status: 403, data: null, message: 'Invalid locationId' };
+        }
+    }
+
+    // 4️⃣ טיפול ב־'going' או 'away' — מחיקה ואז הוספה
+    if (status === 'going' || status === 'away') {
+        const { error: deleteError } = await supabase
+            .from('plans')
+            .delete()
+            .eq('account_id', accountId)
+            .eq('date', planDate.format('YYYY-MM-DD'))
+            .in('status', ['going', 'away']);
+
+        if (deleteError) {
+            return { success: false, status: 500, data: null, message: 'Failed to remove existing plan' };
+        }
+
+        const { data: insertedData, error: insertError } = await supabase
+            .from('plans')
+            .insert({
+                account_id: accountId,
+                location_id: status === 'away' ? null : locationId,
+                date: planDate.format('YYYY-MM-DD'),
+                status,
+                created_at: new Date().toISOString()
+            })
+            .select();
+
+        if (insertError) {
+            return { success: false, status: 500, data: null, message: 'Failed to save plan' };
+        }
+
+        return { success: true, status: 201, data: insertedData };
+    }
+
+    // 5️⃣ טיפול ב־'maybe'
+    if (status === 'maybe') {
+        const { data: maybeInsertedData, error: insertMaybeError } = await supabase
+            .from('plans')
+            .insert({
+                account_id: accountId,
+                location_id: locationId,
+                date: planDate.format('YYYY-MM-DD'),
+                status: 'maybe',
+                created_at: new Date().toISOString()
+            })
+            .select();
+
+        if (insertMaybeError) {
+            return { success: false, status: 500, data: null, message: 'Failed to save maybe plan' };
+        }
+
+        return { success: true, status: 201, data: maybeInsertedData };
+    }
+
+    return { success: true, status: 200, data: null };
+}
 }
