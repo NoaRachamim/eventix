@@ -54,17 +54,54 @@ public async  createUserEvent(user_event: Omit<UserEvent, 'id'>): Promise<UserEv
 
   return mapKeys<UserEvent>(data, toCamel);
 }
-async removeUserFromEvents(userId: string, eventId: string): Promise<void> {
+public async removeUserFromEvents(userId: string, eventId: string): Promise<void> {
   console.log(`Removing user ${userId} from event ${eventId}` );
-  
-    const { error } = await supabase
+    const {data, error:e} = await supabase
       .from('user_events')
       .delete()
       .eq('user_id', userId)
       .eq('event_id', eventId);
-
+      if(e)
+      {throw new Error(e.message);}
+      if((data as any)?.length===0)
+      {
+        throw new Error("no user or no event or not user in this");
+      }
+    const {data: d, error} = await supabase
+      .from('user_events')
+      .delete()
+      .eq('user_id', userId)
+      .eq('event_id', eventId);
+    console.log(`Delete result:`, d, error);
     if (error) {
+      console.log(userId,"remove-------------------------");
       throw new Error(error.message);
     }
   }
+  public async getEventById(eventId: string): Promise<UserEvent | null> {
+  const { data, error } = await supabase
+    .from(tableName)
+    .select('*')
+    .eq('id', eventId)
+    .single();
+  if (error) {
+    throw new Error(error.message);
+  }
+  return data ? mapKeys<UserEvent>(data, toCamel) : null;
+}
+public async checkIfUserIsAdmin(userId: string,eventId:string): Promise<boolean> {
+  const { data, error } = await supabase
+    .from('user_events')
+    .select('*')
+    .eq('user_id', userId)
+    .eq('event_id', eventId) // או כל ערך אחר שמייצג מנהל
+   .single();
+  if (error) {
+    console.log(error);
+    throw new Error(error.message);
+  }
+  return data ? data.role === 'admin' : false; // או כל ערך אחר שמייצג מנהל
+  }
+
+
 }
