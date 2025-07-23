@@ -1,14 +1,12 @@
-// meal_train.controller.ts
+// ✅ meal_train.controller.ts - כולל שינויים נדרשים בלבד
+
 import { Request, Response } from 'express';
 import { MealTrainService } from '../services/meal_train.service';
 import { MealTrains, MealTrainDates } from '@eventix/shared';
 import { sendMail } from '../services/email.Service';
-; // פונקציה לבדוק אם המשתמש הוא מנהל
-
 const mealTrainService = new MealTrainService();
-import { getMealTrainById, getMealTrainDate, getMealTrainsForUser } from '../services/meal_train.service';
+
 export const MealTrainController = {
-  // קבלת כל רכבות הארוחות
   getAllMealTrains: async (req: Request, res: Response) => {
     try {
       const mealTrains = await mealTrainService.getAllMealTrains();
@@ -18,7 +16,6 @@ export const MealTrainController = {
     }
   },
 
-  // יצירת רכבת ארוחות חדשה
   createMealTrain: async (req: Request, res: Response) => {
     try {
       const mealTrain: MealTrains = req.body;
@@ -29,7 +26,6 @@ export const MealTrainController = {
     }
   },
 
-  // קבלת כל תאריכי רכבות הארוחות
   getAllMealTrainDates: async (req: Request, res: Response) => {
     try {
       const mealTrainDates = await mealTrainService.getAllMealTrainDates();
@@ -39,7 +35,6 @@ export const MealTrainController = {
     }
   },
 
-  // יצירת תאריך רכבת ארוחות חדשה
   createMealTrainDate: async (req: Request, res: Response) => {
     try {
       const mealTrainDate: MealTrainDates = req.body;
@@ -50,9 +45,8 @@ export const MealTrainController = {
     }
   },
 
-  // פונקציה לקבלת מידע על כמות המתנדבים
   getVolunteerCountByMealTrainId: async (req: Request, res: Response) => {
-    const { meal_train_id } = req.params; // קבלת מזהה רכבת הארוחות מהפרונט
+    const { meal_train_id } = req.params;
     try {
       const { total, count } = await mealTrainService.getVolunteerCountByMealTrainId(meal_train_id);
       res.json({ success: true, total, count });
@@ -61,10 +55,19 @@ export const MealTrainController = {
     }
   },
 
-  // פונקציה לעדכון פרטי רכבת הארוחות
+  getVolunteerUserIds: async (req: Request, res: Response) => {
+    const { meal_train_id } = req.params;
+    try {
+      const userIds = await mealTrainService.getVolunteerUserIds(meal_train_id);
+      res.json({ success: true, data: userIds });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
+
   updateMealTrain: async (req: Request, res: Response) => {
-    const { id } = req.params; // קבלת מזהה רכבת הארוחות לעדכון
-    const updates = req.body; // קבלת הנתונים החדשים מהפרונט
+    const { id } = req.params;
+    const updates = req.body;
     try {
       const updatedMealTrain = await mealTrainService.updateMealTrain(id, updates);
       res.json({ success: true, data: updatedMealTrain });
@@ -73,15 +76,13 @@ export const MealTrainController = {
     }
   },
 
-  // פונקציה לשליחת עדכון למתנדבים
   sendUpdateToVolunteers: async (req: Request, res: Response) => {
-    const { meal_train_id } = req.params; // קבלת מזהה רכבת הארוחות
-    const { message } = req.body; // קבלת תוכן המייל מהפרונט
+    const { meal_train_id } = req.params;
+    const { message } = req.body;
     try {
       const emails = await mealTrainService.getVolunteerEmails(meal_train_id);
-      // שליחת המיילים למתנדבים
       for (const email of emails) {
-        await sendMail(email, 'עדכון רכבת הארוחות', message); // שימוש בתוכן המייל מהפרונט
+        await sendMail(email, 'עדכון רכבת הארוחות', message);
       }
       res.json({ success: true, message: 'Updates sent to volunteers.' });
     } catch (error: any) {
@@ -89,10 +90,9 @@ export const MealTrainController = {
     }
   },
 
-  // פונקציה להתנדבות לתאריך
   volunteerForDate: async (req: Request, res: Response) => {
-    const { meal_train_date_id } = req.params; // קבלת מזהה תאריך רכבת הארוחות
-    const { userId, userName } = req.body; // קבלת מזהה המתנדב ושמו מהבקשה
+    const { meal_train_date_id } = req.params;
+    const { userId, userName } = req.body;
     try {
       const updatedMealTrainDate = await mealTrainService.volunteerForDate(meal_train_date_id, userId, userName);
       res.json({ success: true, data: updatedMealTrainDate });
@@ -100,28 +100,21 @@ export const MealTrainController = {
       res.status(500).json({ success: false, error: error.message });
     }
   },
-   getMealTrains:async(req: Request, res: Response)=> {
-  try {
-    const userId = (req as any).user.userId;
-    const mealTrains = await getMealTrainsForUser(userId);
-    res.json(mealTrains);
-  } catch (err) {
-    res.status(500).json({ error: (err as Error).message });
-  }
-},
-// פונקציה לבדוק אם המשתמש הוא מנהל
-checkIfAdmin: async (req: Request, res: Response) => {
-    const { meal_train_id } = req.params; // קבלת מזהה רכבת הארוחות
-    const userId = (req as any).user.userId; // קבלת מזהה המשתמש הנוכחי
 
+  // בדיקה אם המשתמש הוא מנהל רכבת הארוחות
+
+  checkIfAdmin: async (req: Request, res: Response) => {
+    const { meal_train_id } = req.params;
+    const userId = (req as any).user.userId;
     try {
-        const isAdmin = await mealTrainService.isAdmin(meal_train_id, userId);
-        res.json({ success: true, isAdmin });
+      const isAdmin = await mealTrainService.isAdmin(meal_train_id, userId);
+      res.json({ success: true, isAdmin });
     } catch (error: any) {
-        res.status(500).json({ success: false, error: error.message });
+      res.status(500).json({ success: false, error: error.message });
     }
-},
-getMealTrainById: async (req: Request, res: Response) => {
+  },
+ 
+  getMealTrainById: async (req: Request, res: Response) => {
     const { id } = req.params;
     try {
       const mealTrain = await mealTrainService.getMealTrainById(id);
@@ -131,25 +124,18 @@ getMealTrainById: async (req: Request, res: Response) => {
     }
   },
 
-
-
-getMyMealTrainById: async (req: Request, res: Response) => {
-try
- {    
-// מהאימות      
-const mealTrainId= req.params.mealTrainId;
- const userId = (req as any).user.userId;
-const mealTrain = await getMealTrainDate(userId,mealTrainId);     
-if (! mealTrain) {
-        return res.status(404).json({ message: ' mealTrain not found' });
+  getMyMealTrainById: async (req: Request, res: Response) => {
+    try {
+      const mealTrainId = req.params.mealTrainId;
+      const userId = (req as any).user.userId;
+      const mealTrain = await mealTrainService.getMealTrainDate(userId, mealTrainId);
+      if (!mealTrain) {
+        return res.status(404).json({ message: 'mealTrain not found' });
       }
-      res.json( mealTrain);
-    } 
-catch
- (error) {
-      console.error(error); res.status(500).json({ message: 'Server error' });}
-}
-}
-
-
-
+      res.json(mealTrain);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ message: 'Server error' });
+    }
+  },
+};
