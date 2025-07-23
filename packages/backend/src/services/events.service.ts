@@ -614,8 +614,5 @@ export async function getEventsCreatedThisMonth(): Promise<any> {
     console.error('Error fetching data', error);
     throw error;
   }
-
-  console.log("#############data.length: ", data.length);
-
   return data.length; // מחזירים את מספר האירועים
 };

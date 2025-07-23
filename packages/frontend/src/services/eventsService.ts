@@ -274,22 +274,9 @@ getCompletedEvents: async (): Promise<Event[]> => {
   },
 
   //אנליטיקות
-  // getEventsCreatedThisMonth: async (): Promise<number> =>{
-  //   try {
-  //     const response = await getRequest<number>('events/events-created-this-month');
-  //     console.log("#############response: ", response);
-      
-  //     return response;
-  //   } catch (error) {
-  //     console.error('Error fetching event count:', error);
-  //     return -1;
-  //   }
-  // },
   getEventsCreatedThisMonth: async (): Promise<any> => {
     try {
-      const response = await getRequest<any>('events/events-created-this-month');
-      console.log("#############response: ", response);
-      
+      const response = await getRequest<any>('events/events-created-this-month');      
       return response;  // מחזיר את התגובה המלאה, כך שבצד הלקוח תוכל לשלוף את המפתח הנכון
     } catch (error) {
       console.error('Error fetching event count:', error);
