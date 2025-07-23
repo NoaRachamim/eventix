@@ -1,5 +1,6 @@
 import { deleteRequest, getRequest, putRequest, postRequest } from './apiServices';
 import { UsersInAccountResponse, LocationsInAccountResponse, AccountLocation } from '@eventix/shared'
+import { Location } from '@eventix/shared/src'; // או הנתיב המתאים אצלך
 
 interface AddLocationResponse {
   success: boolean;
@@ -57,3 +58,7 @@ export const {
 
 export default accountService;
 
+
+export const getLocationsByUserId = async (): Promise<Location[]> => {
+  return await getRequest<Location[]>(`/locations`);
+};

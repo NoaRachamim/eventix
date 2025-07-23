@@ -59,7 +59,6 @@ export async function createUser(user: Omit<User, 'id'>): Promise<User> {
    if (!data) throw new Error('Failed to create user');
    return mapKeys<User>(data, toCamel);
 }
-
 export async function getUserById(id: string): Promise<User | null> {
    try {
       const { data, error } = await supabase
@@ -81,7 +80,6 @@ export async function getUserById(id: string): Promise<User | null> {
       throw error;
    }
 }
-
 //Function to create tokens and save them in a cookie
 export function setAuthCookies(res: Response, user: { id: string, email: string }) {
    // Create an Access Token: Sign an access token (JWT)
@@ -119,7 +117,6 @@ export function setAuthCookies(res: Response, user: { id: string, email: string 
       sameSite: 'lax',
    });
 }
-
 /**
  * Retrieve a user by their unique ID
  * @param id - the ID of the user to search
@@ -148,7 +145,6 @@ export async function getAuthenticatedUserInfo(id: string):
       // אם רוצים אפשר להוסיף default
    };
 }
-
 /**
 * Retrieve a user by email address
 * @param email - the email address to search
@@ -194,13 +190,11 @@ export async function getUserByEmail(email: string): Promise<User | null> {
       throw error;
    }
 }
-
 export function clearAuthCookies(res: Response) {
    res.clearCookie('accessToken', { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax' });
    res.clearCookie('refreshToken', { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax' });
    res.clearCookie('lastActivity', { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax' });
 }
-
 /**
  * Verifies a Google ID token,
  * and sets authentication tokens (JWT) as HttpOnly cookies.
@@ -212,7 +206,7 @@ export function clearAuthCookies(res: Response) {
  */
 export async function verifyGoogleToken(idToken: string, res: Response): Promise<boolean> {
    try {
-      console.log('[verifyGoogleToken] :mag: Verifying Google ID token...');
+      console.log('[verifyGoogleToken]  Verifying Google ID token...');
       // Verifying the ID Token against Google servers.Including checking for
       // signature, validity,and that the token was indeed created for our application
       const ticket = await client.verifyIdToken({
@@ -222,12 +216,12 @@ export async function verifyGoogleToken(idToken: string, res: Response): Promise
       // The payload contains the user information
       const payload = ticket.getPayload();
       if (!payload || !payload.email) {
-         console.error('[verifyGoogleToken] :x: Failed to extract payload from token');
+         console.error('[verifyGoogleToken]  Failed to extract payload from token');
          return false;
       }
       const email = payload['email'];  // User's email
-      console.log('[verifyGoogleToken] :white_check_mark: Token verified successfully.');
-      console.log('[verifyGoogleToken] :bust_in_silhouette: Extracted user:', { email });
+      console.log('[verifyGoogleToken]  Token verified successfully.');
+      console.log('[verifyGoogleToken]  Extracted user:', { email });
       let user;
       try {
          user = await getUserByEmail(email);
@@ -246,16 +240,15 @@ export async function verifyGoogleToken(idToken: string, res: Response): Promise
          setAuthCookies(res, { id: user.id, email: user.email });
          return true;
       } catch (dbError) {
-         console.error('[verifyGoogleToken] :x: DB error during user lookup:', dbError);
+         console.error('[verifyGoogleToken]  DB error during user lookup:', dbError);
          throw dbError;
       }
    }
    catch (error: any) {
-      console.error('[verifyGoogleToken] :x: Unexpected error:', error.message || error);
+      console.error('[verifyGoogleToken]  Unexpected error:', error.message || error);
       throw error;
    }
 }
-
 /**
 * Updates a user by ID in the database.
 * @param id User ID
@@ -295,11 +288,9 @@ export async function updateUser(id: string,
       throw error;
    }
 }
-
 export function isStrongPassword(password: string): boolean {
    return /^(?=.*[A-Z])(?=.*[\W_]).{8,}$/.test(password);
 }
-
 export async function sendPasswordChangeEmail(email: string) {
    const transporter = nodemailer.createTransport({
       service: 'gmail',
@@ -323,7 +314,6 @@ export async function sendPasswordChangeEmail(email: string) {
       console.error('Failed to send email:', err);
    }
 }
-
 export async function updateUserPasswordHashById(userId: string
    , newHash: string) {
    try {
@@ -347,9 +337,6 @@ export async function updateUserPasswordHashById(userId: string
       return false; // החזר false במקרה של שגיאה בלתי צפויה
    }
 }
-
-
-
 
 /**
  * Updates the user's profile image (stored as bytea) in the database
@@ -377,7 +364,6 @@ export async function updateUserProfileImage(
       throw err;
    }
 }
-
 /**
  * Retrieves the user's profile image as a base64 string (for frontend display)
  * @param userId - ID of the user
@@ -403,7 +389,6 @@ export async function getUserProfileImage(userId: string): Promise<string | null
    const base64Image = Buffer.from(imageData).toString('base64');
    return `data:image/jpeg;base64,${base64Image}`;
 }
-
 /**
  * Links a Google account to an existing user by verifying the Google ID token
  * and updating the user record with the Google ID.
@@ -450,7 +435,6 @@ export async function linkGoogleAccount(userId: string, idToken: string): Promis
       throw error;
    }
 }
-
 export const unlinkGoogle = async (userId: string) => {
    // await supabase
    const { data, error } = await supabase
@@ -465,7 +449,6 @@ export const unlinkGoogle = async (userId: string) => {
    }
    return data;
 }
-
 export const saveImageUrl = async (userId: string, imageUrl: string) => {
    const { data, error } = await supabase
       .from("users")
@@ -512,18 +495,46 @@ export const removeProfileImage = async (userId: string): Promise<boolean> => {
    return true;
 };
 
-export const getAccount=async (userId:string | null)=>{
+export const getAccount = async (userId: string | null) => {
 
+   const { data, error } = await supabase
+      .from(tableName)
+      .select('account_id')
+      .eq('id', userId);
 
-     const { data, error } = await supabase
-    .from(tableName)
-    .select('account_id')
-    .eq('id', userId);
+   if (error) {
+      throw new Error(`Error fetching account IDs: ${error.message}`);
+   }
+   return { accountId: data[0]?.account_id };
+};
+//פונקציה להחזרת מזהה חשבון לפי מזהה משתמש
+export async function getAccountIdByUserId(userId: string): Promise<string | null> {
+   try {
+      const { data, error } = await supabase
+         .from('users')
+         .select('account_id')
+         .eq('id', userId)
+         .single(); // שימוש ב-single() כי אנו מצפים לתוצאה אחת בלבד
 
-  if (error) {
-    throw new Error(`Error fetching account IDs: ${error.message}`);
-  }
+      if (error) {
+         // אם השגיאה היא "לא נמצא", נחזיר null במקום לזרוק שגיאה
+         if (error.code === 'PGRST116') { // PGRST116 הוא קוד שגיאה של Supabase ל"לא נמצא"
+            console.warn(`[getAccountIdByUserId] No user found with ID: ${userId}`);
+            return null;
+         }
+         console.error(`[getAccountIdByUserId] Error fetching account_id for user ${userId}:`, error.message);
+         throw new Error(`Failed to retrieve account ID for user ${userId}: ${error.message}`);
+      }
 
-  return data.map((row) => row.account_id);
-
- };
+      // וודא ש-data קיים וש-account_id אינו null או undefined
+      if (data && data.account_id) {
+         return data.account_id;
+      } else {
+         console.warn(`[getAccountIdByUserId] User ${userId} found but has no account_id.`);
+         return null; // או לזרוק שגיאה אם account_id הוא חובה
+      }
+   } catch (error: any) {
+      console.error('[getAccountIdByUserId] Unexpected error:', error.message || error);
+      throw error;
+   }
+}

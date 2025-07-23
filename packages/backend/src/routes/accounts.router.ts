@@ -4,7 +4,7 @@ import { authMiddleware } from '../middlewares/authMiddleware';
 
 
 const router = Router();
-
+router.get('/',  authMiddleware,accountsController.getLocationsByUserId);
 router.get('/my-account/users',authMiddleware, accountsController.getUsersInMyAccount);
 router.get('/my-account/locations',authMiddleware, accountsController.getLocationsInMyAccount);
 router.post('/my-account/locations',authMiddleware, accountsController.addLocationToMyAccount);

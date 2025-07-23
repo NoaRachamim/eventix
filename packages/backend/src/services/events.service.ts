@@ -1,25 +1,36 @@
-import { Attendee, Event } from '@eventix/shared';
+import {UserEventRole } from '@eventix/shared';
+import { Event } from '@eventix/shared';
+import { Attendee } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
+import {  MealType } from '@eventix/shared';
+// import { log } from 'console';
+import { subDays, addDays } from 'date-fns';
+import { Request, Response, NextFunction } from "express";
+import { send } from 'process';
+import { sendMail } from '../services/email.Service';
+// טבלת האירועים
+const tableName2='user_events'
+
 import fs from 'fs';
 import path from 'path';
 import jwt from 'jsonwebtoken';
-
-
 import dotenv from 'dotenv';
 dotenv.config();
 console.log('JWT_SECRET =', process.env.JWT_SECRET);
-
-
+// import { sendMail } from './email.Service';
+import { createClient } from '@supabase/supabase-js';
 
 
 // טבלת האירועים
 const tableName = 'events';
 //טבלת הקישורים
 const shareLinksTableName = 'share_link';
+const JWT_SECRET = process.env.JWT_SECRET!;
 const { toCamel, toSnake } = columnMappings.events;
 const { toCamel: shareLinkToCamel, toSnake: shareLinkToSnake } = columnMappings.shareLinks;
-//גיטי צריכה לעשותא ת זה
+
+//גיטי צריכה לעשות את זה
 export async function getAllEvents(page = 1, limit = 5): Promise<{
   data: Event[];
   totalItems: number;
@@ -27,6 +38,18 @@ export async function getAllEvents(page = 1, limit = 5): Promise<{
 }> {
   const from = (page - 1) * limit;
   const to = from + limit - 1;
+
+  // // שליפת האירועים של הדף הנוכחי
+  // const { data, error, count } = await supabase
+  //   .from(tableName)
+  //   .select('*', { count: 'exact' }) // נדרש לקבל גם את הספירה הכוללת
+  //   .order('datetime', { ascending: true })
+  //   .range(from, to);
+
+  // if (error) {
+  //   throw new Error(error.message);
+  // }
+
   const { data, error, count } = await supabase
     .from(tableName)
     .select('*', { count: 'exact' })
@@ -96,6 +119,7 @@ export async function createEvent(event: Omit<Event, 'id'>): Promise<Event> {
 
 }
 export async function getParticipantOfEvent(id: string): Promise<Object[] | undefined> {
+
   // שליפת כל רשומות user_event עם ה־eventId
   const { data: userEvents, error: error } = await supabase
     .from('user_events')
@@ -265,17 +289,18 @@ export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
     ) || []
   }));
 }
+// const JWT_SECRET = process.env.JWT_SECRET!;
 
 //פונקציה להצטרפות לאירוע מסויים
 export async function handleJoinEvent(userId: string, token: string): Promise<{
   status: number;
   body: object;
 }> {
-  const SECRET = '9RlT$gJ2Wq3q!2pL5o7@vxLzD0eA6FR9v';
   let decodedToken: any;
+
   // שלב 1: פענוח הטוקן
   try {
-    decodedToken = jwt.verify(token, SECRET);
+    decodedToken = jwt.verify(token, JWT_SECRET);
   } catch (error: any) {
     if (error.name === 'TokenExpiredError') {
       return { status: 410, body: { success: false, error: 'Link has expired' } };
@@ -283,9 +308,11 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
     return { status: 401, body: { success: false, error: 'Invalid or malformed token' } };
   }
   const { eventId, accessLevel } = decodedToken;
+
   if (accessLevel === 'view_only') {
     return { status: 403, body: { success: false, error: 'View-only access' } };
   }
+
   // שלב 2: בדיקה אם המשתמש כבר הצטרף
   const { data: existing } = await supabase
     .from('user_events')
@@ -293,28 +320,36 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
     .eq('user_id', userId)
     .eq('event_id', eventId)
     .maybeSingle();
+
   if (existing) {
     return { status: 409, body: { success: false, error: 'User already joined this event' } };
   }
+
   // שלב 3: בדיקת מקסימום משתתפים לאירוע
   const { data: event, error: eventError } = await supabase
     .from('events')
-    .select('expected_count')
+    .select('expected_count,title, datetime')
     .eq('id', eventId)
     .maybeSingle();
+
   if (eventError || !event) {
     return { status: 404, body: { success: false, error: 'Event not found' } };
   }
+
   const maxParticipants = event.expected_count;
+
   // שלב 4: ספירת המשתמשים שכבר רשומים לאירוע
   const { count: currentCount, error: countError } = await supabase
     .from('user_events')
     .select('*', { count: 'exact', head: true })
     .eq('event_id', eventId);
+
   if (countError) {
     return { status: 500, body: { success: false, error: 'Failed to count participants' } };
   }
+
   const newCount = (currentCount || 0) + 1;
+
   // שלב 5: בדיקה אם יש מקום
   if (newCount <= maxParticipants) {
     // הכנסת המשתמש
@@ -328,11 +363,58 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
       }])
       .select()
       .single();
+
     console.log(insertError);
+
     if (insertError) {
       return { status: 500, body: { success: false, error: 'Failed to join event' } };
     }
-    return { status: 201, body: { success: true, data: inserted } };
+
+    // שלב 6: שליחת מייל אישור הצטרפות לפי העדפה
+    const { data: userData, error: userError } = await supabase
+      .from('users')
+      .select('email, name')
+      .eq('id', userId)
+      .maybeSingle();
+
+    const { data: notificationPrefs, error: prefError } = await supabase
+      .from('notification_preferences')
+      .select('notify_joined_event')
+      .eq('user_id', userId)
+      .maybeSingle();
+
+    let emailSent = false;
+
+    if (
+      !userError &&
+      !prefError &&
+      userData?.email &&
+      notificationPrefs?.notify_joined_event
+    ) {
+      const subject = `🎉 הצטרפת לאירוע: ${event.title}`;
+      const text = `שלום ${userData.name || ''},\n\nהצטרפת בהצלחה לאירוע "${event.title}".\n\nתאריך האירוע: ${new Date(event.datetime).toLocaleString()}\n\nנתראה שם!`;
+      const result = await sendMail(userData.email, subject, text);
+      emailSent = result.success;
+
+      if (emailSent) {
+        console.log(`📧 מייל נשלח ל־${userData.email}`);
+      } else {
+        console.error(`❌ כשלון בשליחת מייל ל־${userData.email}`);
+      }
+    }
+
+    return {
+      status: 201,
+      body: {
+        success: true,
+        data: inserted,
+        emailSent,
+        message: notificationPrefs?.notify_joined_event
+          ? "מייל נשלח בהצלחה"
+          : "לא נשלח מייל לפי העדפות המשתמש",
+      },
+    };
+
   } else {
     // אין מקום – הוספה לרשימת המתנה
     const { data: waitRow, error: waitError } = await supabase
@@ -344,12 +426,59 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
       }])
       .select()
       .single();
+
     if (waitError) {
       return { status: 500, body: { success: false, error: 'Failed to join waiting list' } };
     }
-    return { status: 202, body: { success: true, message: 'Added to waiting list', data: waitRow } };
+
+    // שליחת מייל הצטרפות לרשימת המתנה לפי העדפה
+    const { data: userData, error: userError } = await supabase
+      .from('users')
+      .select('email, name')
+      .eq('id', userId)
+      .maybeSingle();
+
+    const { data: notificationPrefs, error: prefError } = await supabase
+      .from('notification_preferences')
+      .select('notify_joined_event')
+      .eq('user_id', userId)
+      .maybeSingle();
+
+    let emailSent = false;
+
+    if (
+      !userError &&
+      !prefError &&
+      userData?.email &&
+      notificationPrefs?.notify_joined_event
+    ) {
+      const subject = `📋 נרשמת לרשימת המתנה: ${event.title}`;
+      const text = `שלום ${userData.name || ''},\n\nנרשמת לרשימת ההמתנה לאירוע "${event.title}". נעדכן אותך אם יתפנה מקום.\n\nתודה!`;
+      const result = await sendMail(userData.email, subject, text);
+      emailSent = result.success;
+
+      if (emailSent) {
+        console.log(`📧 מייל רשימת המתנה נשלח ל־${userData.email}`);
+      } else {
+        console.error(`❌ כשלון בשליחת מייל ל־${userData.email}`);
+      }
+    }
+
+    return {
+      status: 202,
+      body: {
+        success: true,
+        message: 'Added to waiting list',
+        data: waitRow,
+        emailSent,
+        messageDetail: notificationPrefs?.notify_joined_event
+          ? "מייל נשלח בהצלחה"
+          : "לא נשלח מייל לפי העדפות המשתמש",
+      },
+    };
   }
 }
+
 export async function getEventPreviewHtml(id: string): Promise<string> {
   const { data: event, error } = await supabase
     .from('events')
@@ -379,8 +508,6 @@ export async function getEventPreviewHtml(id: string): Promise<string> {
 
 
 
-const JWT_SECRET = process.env.JWT_SECRET!;
-
 export async function createEventShareLink(
   eventId: string,
   createdBy: string,
@@ -409,7 +536,6 @@ export async function createEventShareLink(
     JWT_SECRET,
     { expiresIn: Math.floor((expiresAt.getTime() - Date.now()) / 1000) } // שניות
   );
-
   //  שומר במסד הנתונים
   const { error: insertError } = await supabase
     .from('share_link')
@@ -423,12 +549,10 @@ export async function createEventShareLink(
         created_by: createdBy,
       },
     ]);
-
   if (insertError) {
     console.error('Insert error full details:', insertError);
     throw new Error(`Failed to save share link: ${insertError.message || JSON.stringify(insertError)}`);
   }
-
   const link = `https://eventix.app/join?token=${token}`;
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(link)}`;
   return whatsappUrl;

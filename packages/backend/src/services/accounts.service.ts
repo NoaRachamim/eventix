@@ -3,103 +3,119 @@ import { AccountLocation } from '@eventix/shared';
 import { mapKeys ,columnMappings} from './column.mapper';
 
 
-export async function getAccountIdByUserId(userId: string): Promise<string | ''> {
+export const accountsService = {
+  getAccountIdByUserId: async (userId: string): Promise<string | ''> => {
     const { data, error } = await supabase
       .from('users')
       .select('account_id')
       .eq('id', userId)
       .single();
-  
-      if (error || !data) {
-        throw new Error('account not found for this user   ');
-      }
+
+    if (error || !data) {
+      throw new Error('account not found for this user   ');
+    }
     return data.account_id;
-  }
-  
+  },
 
+  getUsersByAccountId: async (
+    accountId: string
+  ): Promise<{ name: string; profile_image: string }[]> => {
+    const { data, error } = await supabase
+      .from('users')
+      .select('name, profile_image')
+      .eq('account_id', accountId);
 
-export async function getUsersByAccountId(accountId: string): Promise<{ name: string; profile_image: string }[]> {
-  const { data, error } = await supabase
-    .from('users')
-    .select('name, profile_image')
-    .eq('account_id', accountId);
+    if (error) {
+      throw new Error(error.message);
+    }
 
-  if (error) {
-    throw new Error(error.message);
-  }
+    return data || [];
+  },
 
-  return data || [];
-}
+  getAccountNameByAccountId: async (accountId: string): Promise<string> => {
+    const { data, error } = await supabase
+      .from('accounts')
+      .select('name')
+      .eq('id', accountId)
+      .single();
+    if (error) {
+      throw new Error(error.message);
+    }
 
-export async function getAccountNameByAccountId(accountId: string): Promise<string> {
-  const { data, error } = await supabase
-    .from('accounts')
-    .select('name')
-    .eq('id', accountId)
-    .single(); 
-  if (error) {
-    throw new Error(error.message);
-  }
+    return data.name.trim();
+  },
 
-  return data.name.trim();
-}
+  getLocationsByAccountId: async (accountId: string): Promise<AccountLocation[]> => {
+    const { data, error } = await supabase
+      .from('locations')
+      .select('id, name, address, location_type')
+      .eq('account_id', accountId);
 
+    if (error) {
+      throw new Error(error.message);
+    }
 
-export async function getLocationsByAccountId(accountId: string): Promise<AccountLocation[]> {
-  const { data, error } = await supabase
-    .from('locations')
-    .select('id, name, address, location_type')
-    .eq('account_id', accountId);
+    return (data || []).map((item) =>
+      mapKeys<AccountLocation>(item, columnMappings.location.toCamel)
+    );
+  },
 
-  if (error) {
-    throw new Error(error.message);
-  }
+  addLocationToAccount: async (
+    accountId: string,
+    location: {
+      name: string;
+      address: string;
+      locationType: 'home' | 'inlaws' | 'parents' | 'friends' | 'other';
+    }
+  ): Promise<AccountLocation> => {
+    const { data, error } = await supabase
+      .from('locations')
+      .insert([
+        {
+          account_id: accountId,
+          name: location.name,
+          address: location.address,
+          location_type: location.locationType,
+        },
+      ])
+      .select()
+      .single();
 
-  return (data || []).map((item) =>
-    mapKeys<AccountLocation>(item, columnMappings.location.toCamel)
-  );
-}
+    if (error) {
+      throw new Error(error.message);
+    }
 
-export async function addLocationToAccount(accountId: string, location: {
-  name: string;
-  address: string;
-  locationType: 'home' | 'inlaws' | 'parents' | 'friends' | 'other';
-}): Promise<AccountLocation> {
-  const { data, error } = await supabase
-    .from('locations')
-    .insert([
-      {
-        account_id: accountId,
-        name: location.name,
-        address: location.address,
-        location_type: location.locationType,
-      },
-    ])
-    .select() 
-    .single(); 
+    return data!;
+  },
 
-  if (error) {
-    throw new Error(error.message);
-  }
+  updateLocationInAccount: async (
+    location: AccountLocation
+  ): Promise<{ id: string; name: string; address: string; location_type: string }> => {
+    const dbPayload = mapKeys(location, columnMappings.location.toSnake);
+    const { data, error } = await supabase
+      .from('locations')
+      .update(dbPayload)
+      .eq('id', dbPayload.id)
+      .select()
+      .single();
 
-  return data!;
-}
+    if (error) {
+      throw new Error(error.message);
+    }
 
-export async function updateLocationInAccount(location: AccountLocation):
- Promise<{ id: string; name: string; address: string; location_type: string }> {
-  const dbPayload = mapKeys(location, columnMappings.location.toSnake);
-  const { data, error } = await supabase
-    .from('locations')
-    .update(dbPayload)
-    .eq('id', dbPayload.id)
-    .select()
-    .single();
+    return data!;
+  },
 
-  if (error) {
-    throw new Error(error.message);
-  }
-
-  return data!;
-}
-
-
+  getLocationsByUserId: async (user_id: string) => {
+    const account_id = await accountsService.getAccountIdByUserId(user_id);
+    if (!account_id) {
+      console.warn(`User ${user_id} not found or has no account_id.`);
+    }
+    const { data: locations, error } = await supabase
+      .from('locations')
+      .select('id,name,address,location_type')
+      .eq('account_id', account_id);
+    if (error) throw new Error(error.message);
+    return locations;
+  },
+};

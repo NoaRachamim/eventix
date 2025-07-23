@@ -1,36 +1,31 @@
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import axios from "axios";
 import { AnimatePresence, motion } from "framer-motion";
-import { Pencil, RefreshCw, Save, X } from "lucide-react";
+import { Loader2, Pencil, RefreshCw, Save, X } from "lucide-react";
 import React, { useEffect, useState } from "react";
-import { FaCamera, FaLock, FaTrash } from "react-icons/fa";
-import { FcGoogle } from "react-icons/fc"
+import { useTranslation } from "react-i18next";
+import { FaCamera, FaLock, FaTrash, FaUserCircle } from "react-icons/fa";
 import { FiLogOut } from 'react-icons/fi';
 import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Swal from 'sweetalert2';
-import { fetchDietaryRestrictions } from "../services/apiServices";
-//import { set } from "react-hook-form";
-import { getUserDietaryRestrictions } from "../services/usersService";
-import { removeProfileImage } from "../services/usersService";
-import { FaUserCircle } from 'react-icons/fa';
 import NotificationPreferencesModal from "../components/NotificationPreferences";
-import { useAuth } from '../context/AuothContext';
-import { deleteAccount, fetchAuthenticatedUser, sendAccountDeletedEmail, unlinkGoogleAccount, updateUser } from "../services/usersService"; // הוסיפי ייבוא
+import { useAuth } from '../context/AuthContext';
+import { fetchDietaryRestrictions } from "../services/apiServices";
+import { deleteAccount, fetchAuthenticatedUser, getUserDietaryRestrictions, removeProfileImage, sendAccountDeletedEmail, unlinkGoogleAccount, updateUser } from "../services/usersService";
 import DietaryRestrictionsList from "./DietaryRestrictionsList";
 import LinkGoogleAccount from "./LinkGoogleAccount";
 import ChangePassword from "./Password";
-import { Loader2, X as XIcon } from "lucide-react";
-import { useTranslation } from "react-i18next";
-
-const GoogleIcon = FcGoogle as unknown as React.FC;
 const LockIcon = FaLock as unknown as React.FC;
 const TrashIcon = FaTrash as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const LogoutIcon = FiLogOut as unknown as React.FC;
 const RefreshCwIcon = RefreshCw as unknown as React.FC;
 const UserIcon = FaUserCircle as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
-
+const PencilIcon = Pencil as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+const XIcon = X as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+const SaveIcon = Save as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+const LoaderIcon = Loader2 as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 function EditableField({
 
   label,
@@ -69,74 +64,76 @@ function EditableField({
       <label className="block font-semibold mb-2 text-gray-800">{label}</label>
 
       <AnimatePresence mode="wait" initial={false}>
-        {!isEditing ? (
-          <motion.div
-            key="view"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            transition={{ duration: 0.3 }}
-            className="flex justify-between items-center"
-          >
-            <span className="text-gray-700">
-              {isSelect
-                ? options.find((opt) => opt.value === value)?.label || value
-                : value || t('profile.Not entered yet')}          </span>
-            <Pencil
-              className="text-green-700 hover:text-green-800 cursor-pointer"
-              onClick={() => setIsEditing(true)}
-              size={18}
-            />
-          </motion.div>
-        ) : (
-          <motion.div
-            key="edit"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3 }}
-          >
-            {isTextarea ? (
-              <textarea
-                value={tempValue}
-                onChange={(e) => handleInputChange(e.target.value)}
-                rows={3}
-                className="w-full p-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500"
+        {isEditing !== null && (
+          !isEditing ? (
+            <motion.div
+              key="view"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 10 }}
+              transition={{ duration: 0.3 }}
+              className="flex justify-between items-center"
+            >
+              <span className="text-gray-700">
+                {isSelect
+                  ? options.find((opt) => opt.value === value)?.label || value
+                  : value || t('profile.Not entered yet')}          </span>
+              <PencilIcon
+                className="text-green-700 hover:text-green-800 cursor-pointer"
+                onClick={() => setIsEditing(true)}
+                width={18}
+                height={18}
               />
-            ) : isSelect ? (
-              <select
-                value={tempValue}
-                onChange={(e) => handleInputChange(e.target.value)}
-                className="w-full p-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500"
-              >
-                {options.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <input
-                type="text"
-                value={tempValue}
-                onChange={(e) => handleInputChange(e.target.value)}
-                className="w-full p-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500"
-              />
-            )}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="edit"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3 }}
+            >
+              {isTextarea ? (
+                <textarea
+                  value={tempValue}
+                  onChange={(e) => handleInputChange(e.target.value)}
+                  rows={3}
+                  className="w-full p-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500"
+                />
+              ) : isSelect ? (
+                <select
+                  value={tempValue}
+                  onChange={(e) => handleInputChange(e.target.value)}
+                  className="w-full p-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500"
+                >
+                  {options.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  type="text"
+                  value={tempValue}
+                  onChange={(e) => handleInputChange(e.target.value)}
+                  className="w-full p-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500"
+                />
+              )}
 
-            {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
+              {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
 
-            <div className="flex justify-end">
-              <X
-                onClick={() => {
-                  setTempValue(value); // מחזיר לערך המקורי
-                  setIsEditing(false); // סוגר עריכה
-                }}
-                className="text-red-500 hover:text-red-700 cursor-pointer"
-              />
-            </div>
-          </motion.div>
-        )}
+              <div className="flex justify-end">
+                <XIcon
+                  onClick={() => {
+                    setTempValue(value); // מחזיר לערך המקורי
+                    setIsEditing(false); // סוגר עריכה
+                  }}
+                  className="text-red-500 hover:text-red-700 cursor-pointer"
+                />
+              </div>
+            </motion.div>
+          ))}
       </AnimatePresence>
     </div>
   );
@@ -466,17 +463,18 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         />
         <div className="bg-gray-100 rounded-xl p-4 mb-4 shadow-sm w-full flex justify-between items-center">
           <span className="text-gray-800 font-semibold">{t('Profile.notification_preferences')}</span>
-          <Pencil
-            onClick={() => setShowNotificationModal(true)} 
+          <PencilIcon
+            onClick={() => setShowNotificationModal(true)}
             className="text-green-700 hover:text-green-800 cursor-pointer"
-            size={18}
+            width={18}
+            height={18}
           />
         </div>
 
         {showNotificationModal && (
           <NotificationPreferencesModal
             userId={userId!}
-            onClose={() => setShowNotificationModal(false)} 
+            onClose={() => setShowNotificationModal(false)}
           />
         )}
 
@@ -488,7 +486,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
             onClick={() => setShowChangePassword(true)}
           >
             <LockIcon />
-             {t('Profile.change_password')}
+            {t('Profile.change_password')}
           </button>
         ) : (
 
@@ -554,7 +552,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
             onClick={handleSaveAll}
             className="w-full sm:w-auto flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto"
           >
-            {isSaving ? <Loader2 className="animate-spin" /> : <Save size={20} />}
+            {isSaving ? <LoaderIcon className="animate-spin" /> : <SaveIcon width={20} height={20} />}
           </button>
         </div>
       </div>

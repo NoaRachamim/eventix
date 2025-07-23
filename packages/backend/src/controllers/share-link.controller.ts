@@ -1,6 +1,21 @@
 import { Request, Response } from 'express';
-import { getEventByShareToken } from '../services/share-link.service';
+import { getEventByShareToken, getShareTokenByEventId } from '../services/share-link.service';
 import { authMiddleware } from '../middlewares/authMiddleware';
+
+export const getTokenForEvent = async (req: Request, res: Response) => {
+  const { eventId } = req.params;
+
+  const token = await getShareTokenByEventId(eventId);
+
+  if (!token) {
+    return res.status(404).json({ success: false, error: 'Token not found' });
+  }
+
+  return res.json({ success: true, token });
+};
+
+
+
 
 
 interface AuthenticatedRequest extends Request {

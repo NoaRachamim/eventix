@@ -1,7 +1,26 @@
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 import { getEventAttendees, getEventById } from './events.service';
-import { Attendee, Event, EventDetailsView, ShareLinkFullEvent,ShareLinkErrorResult,ShareLinkNotAuthenticatedSuccess} from '@eventix/shared/src/types';
+import { Attendee, Event, EventDetailsView, ShareLinkFullEvent, ShareLinkErrorResult, ShareLinkNotAuthenticatedSuccess } from '@eventix/shared';
+
+
+
+export async function getShareTokenByEventId(
+  eventId: string
+): Promise<string | null> {
+  const { data, error } = await supabase
+    .from('share_link') // או tableName אם יש לך משתנה מוגדר
+    .select('token')
+    .eq('event_id', eventId)
+    // .single();
+    .limit(1).maybeSingle() // מצפה לרשומה אחת בלבד אם קיימות כמה שורות לאותו event_id
+  if (error) {
+    console.error('Error fetching share token:', error);
+    return null;
+  }
+
+  return data?.token || null;
+}
 
 // טבלת קישורים
 const tableName = 'share_link';
@@ -28,13 +47,13 @@ export async function getEventByShareToken(
     .from(tableName)
     .select('*')
     .eq('token', token);
-    
+
   if (error) {
     return { error: 'Database error while fetching share link', status: 500 };
   }
 
   const link = links?.[0];
-  console.log("from service",link,token)
+  console.log("from service", link, token)
 
   if (!link) {
     return { error: 'Share link not found', status: 404 };
@@ -54,7 +73,7 @@ export async function getEventByShareToken(
 
   // שלב 4: בדיקת משתמש מחובר
   const isAuthenticated = !!userId;
-  console.log("is Authenticated ",isAuthenticated)
+  console.log("is Authenticated ", isAuthenticated)
   if (isAuthenticated) {
     const participants = await getEventAttendees(link.event_id);
     return {

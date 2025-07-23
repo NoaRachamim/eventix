@@ -1,6 +1,8 @@
 
 // Core TypeScript Types for Meals Together
 // User and Authentication Types
+
+
 export interface User {
     id: string;
     name: string;
@@ -56,7 +58,7 @@ export interface Event {
     createdBy: string;
     createdAt: Date;
     updatedAt: Date;
-    isLimited: boolean;
+    isLimited: boolean
     thumbnail:string;
 }
 export type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
@@ -79,7 +81,7 @@ export interface MenuAction {
     actionData: MenuActionData;
     timestamp: Date;
 }
-export type MenuActionType = 'add_category' | 'remove_category' | 'update_category' | 'add_dish' | 'remove_dish' | 'update_dish' | 'update_category' | 'move_item' | 'assign_dish' | 'unassign_dish';
+export type MenuActionType = 'add_category' | 'remove_category' | 'update_category' | 'add_dish' | 'remove_dish' | 'update_dish' | 'update_category' | 'move_item' | 'assign_dish' | 'unassign_dish'|'undo_action';
 export interface MenuActionData {
   itemId?: string;
   name?: string;
@@ -202,9 +204,15 @@ export type ShareLinkNotAuthenticatedSuccess = {
   isAuthenticated: false;
 };
 
+export interface AssignedMenuItem{
+  assignedUser?: User;
+  item: MenuItem;
+}
+
 export interface AssignedMenuResponse {
     success: boolean;
     eventName?: string;
+    eventCreatorID?: string;
     assignedMenuItems: AssignedMenuItem[];
     error?: string;
 }
@@ -213,6 +221,10 @@ export interface MenuActionsResponse extends BaseResponse {
   data: MenuAction[];
 }
 
+
+export interface EventResponse extends BaseResponse {
+  data: Event;
+}
 
 export interface EventsResponse extends BaseResponse {
     success: boolean;
@@ -312,7 +324,39 @@ export interface MealTrains {
   deliveryTime:string
   adminUserId:string
   shareToken:string
+  createdAt:Date,
+  photo:File
+}
+export interface MealTrainDates {
+  id:string
+  mealTrainId:string,
+  date:Date,
+  volunteerUserId:string,
+  volunteerName:string,
+  mealDescription:string,
+  notes:string,
+  reminderDays:1|2|3,
   createdAt:Date
 }
+export interface ShabbatDataForFrontend {
+    dateEnglish: string;
+    dateHebrew: string;
+    parasha: string;
+    locations: LocationDataForFrontend[];
+}
+export interface connectionLocations{
+  createdAt?:Date,
+  accountIdA:string,
+  locationIdA:string,
+  accountIdB:string,
+  locationIdB:string,
+}
+export interface Location {
+  id: string;
+  name: string;
+  address: string;
+  location_type: 'home' | 'parents' | 'inlaws' | 'other';  // שים לב: location_type
+}
+
 
 //# sourceMappingURL=types.d.ts.map
