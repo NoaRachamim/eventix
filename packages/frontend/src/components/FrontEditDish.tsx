@@ -1,9 +1,8 @@
 import React from "react";
-import { useEffect, useState } from "react";
-import { checkPermission, UseHandleMenuActionFunction } from "../services/apiServices";
+import { useState } from "react";
+import { UseHandleMenuActionFunction } from "../services/apiServices";
 import { MenuActionType } from "@eventix/shared";
-import { fetchAuthenticatedUser } from "../services/usersService";
-import { User } from "@eventix/shared/src";
+
 const FrontEditDishForm = ({ dish, eventId, onClose,userId }: {
     dish: any;
     eventId: string;

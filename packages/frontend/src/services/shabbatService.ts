@@ -1,4 +1,4 @@
-import { deleteRequest, getRequest, putRequest, postRequest} from './apiServices';
+import {  getRequest } from './apiServices';
 import { ShabbatDataForFrontend } from '@eventix/shared';
 
 // פונקציה שמביאה את הנתונים

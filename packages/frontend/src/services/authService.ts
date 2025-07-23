@@ -1,6 +1,6 @@
 import { User } from "@eventix/shared";
-import { postRequest,getRequest  } from "./apiServices";
-import * as jwtDecode from 'jwt-decode';
+import { postRequest, getRequest } from "./apiServices";
+import { jwtDecode } from 'jwt-decode'; // ✅ ייבוא נכון לגרסה 4.0.0
 
 interface GoogleTokenPayload {
   email: string;
@@ -22,7 +22,7 @@ export const registerUser = async (payload: RegisterPayload) => {
 };
 
 export const registerWithGoogle = async (token: string) => {
-  const decoded = (jwtDecode as any)(token);
+  const decoded = jwtDecode<GoogleTokenPayload>(token); // ✅ שימוש נכון בגרסה 4
   if (!decoded.picture) {
     throw new Error("No profile picture found in token");
   }

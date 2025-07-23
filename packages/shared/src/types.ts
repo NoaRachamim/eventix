@@ -1,4 +1,3 @@
-
 // Core TypeScript Types for Meals Together
 // User and Authentication Types
 
