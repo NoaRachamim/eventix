@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import eventService from '../services/eventsService';
-import { Event } from '@eventix/shared';
+import { Event } from '@eventix/shared/src/types';
 import EventCard from './EventCard';
 import { apiService, CheckHealth } from '../services/apiServices';
 import { useTranslation } from 'react-i18next';
@@ -18,7 +18,7 @@ import Swal from 'sweetalert2';
 import EventCreateModeDialog from './templatesDialog'; // ton dialog de choix
 import { eventTemplates, EventTemplateType, EventTemplate } from './eventTemplates'; // adapte le chemin si besoin
 import Form from './Form'; // <-- c'est ton vrai composant de formulaire
-import styles from "../css/Login.module.css";
+// import styles from "../css/Login.module.css";
 import FormTailwind from './Form'; // ייבוא הטופס
 import TablePagination from '@mui/material/TablePagination';
 function EventsList() {

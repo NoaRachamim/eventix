@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Event } from '@eventix/shared';
+import { Event } from '@eventix/shared/src/types';
 import { fetchAuthenticatedUser } from '../services/usersService';
 
 interface EventCardProps {

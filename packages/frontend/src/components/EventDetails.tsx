@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Event } from '@eventix/shared';
+import { Event } from '@eventix/shared/src';
 import EventCard from './EventCard';
 import EditEvent from './EditEvent';
 import eventsService from '../services/eventsService';
@@ -247,7 +247,7 @@ const EventDetails = () => {
             >
               <Square2StackIcon className="h-6 w-6 text-gray-600 hover:text-gray-800 transition-colors" />
             </button>
-          </div>
+          </div>npm install @heroicons/react@2.0.18
         </div>
         {copied && (
           <div className="fixed bottom-4 right-4 bg-white text-600 text-sm px-4 py-2 rounded shadow-lg z-50">
