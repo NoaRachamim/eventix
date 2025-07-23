@@ -29,7 +29,7 @@ export async function addCategory(cat: MenuAction, user: User) {
       return { status: 404, body: { success: false, error: `אינך רשאי לבצע פעולה זו` } };
     //הוספה לטבלת menuAction
     const toInsert = flattenMenuAction3ForCategory(cat);
-    const { data, error } = await supabase.from("menuaction").insert([toInsert]);
+    const { data, error } = await supabase.from("menuaction").insert([toInsert]).select();
     if (error) return { status: 404, body: { success: false, error: `שגיאה בהוספת הקטגוריה: ${error.message}` } };
     console.log("הקטגוריה נוספה בהצלחה:", data);
     //שליחת הודעה ל webSocket
@@ -41,7 +41,16 @@ export async function addCategory(cat: MenuAction, user: User) {
         name: cat.actionData.name
       }
     });
-    return { status: 200, body: { success: true, data: "הקטגוריה נוספה בהצלחה" } };
+    // return { status: 200, body: { success: true, data: "הקטגוריה נוספה בהצלחה" } };
+    console.log("-----------------------------micallllllllllllllllll------------------------------------")
+    console.log(data)
+        return {
+      status: 200,
+      body: {
+        success: true,
+        data: data[0], // זה כולל את ה־itemId שנוצר
+      }
+    };
   } catch (err) {
     const errorMessage = err instanceof Error ? err.message : "שגיאה לא מזוהה";
     console.error(errorMessage);
@@ -156,9 +165,16 @@ export async function addDish(dish: MenuAction, user: User) {
       payload: {
         itemId: dish.actionData.itemId,
         name: dish.actionData.name,
-        categoryId:dish.actionData.categoryId
-
+        categoryId: dish.actionData.categoryId,
+        notes: dish.actionData.notes,
+        tags: dish.actionData.tags,
+        position: dish.actionData.position,
+        assignedUser: {
+          id: dish.userId,
+          name: dish.userId
+        }
       }
+
     });
 
     // return { status: 200, body: { success: true, data: data }, newItem: data[0]};
@@ -166,7 +182,7 @@ export async function addDish(dish: MenuAction, user: User) {
       status: 200,
       body: {
         success: true,
-        newItem: data[0], // זה כולל את ה־itemId שנוצר
+        data: data[0], // זה כולל את ה־itemId שנוצר
       }
     };
 

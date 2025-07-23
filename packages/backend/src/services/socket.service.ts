@@ -10,7 +10,7 @@ wss.on('connection', (ws: WebSocket) => {
   ws.on('message', (message: Buffer) => {
     const msgString = message.toString();
     console.log('📨 התקבלה הודעה מהלקוח:', msgString);
-    ws.send('✅ קיבלנו את ההודעה!');
+    ws.send(JSON.stringify({ message: 'get message' }));
   });
 
   ws.on('close', () => {

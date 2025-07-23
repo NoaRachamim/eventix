@@ -20,7 +20,7 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
   const [userId, setUserId] = useState<string | null>(null);
   const [send, setSending] = useState<boolean>(false);
   const { eventId } = useParams<{ eventId: string }>();
-  const { send: sendSocket } = useSendSocketMessage(); 
+  const { send: sendSocket } = useSendSocketMessage();
 
   useEffect(() => {
     if (incorrectInput) {
@@ -79,7 +79,7 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
         timestamp: new Date()
       };
 
-      const menuActionResponse: boolean = await addMenuAction(menuAction);
+      const menuActionResponse: any = await addMenuAction(menuAction);
       toast.success(t('addCategory.alert.success'));
 
       // 🟢 שידור WebSocket לצד ה־Client!
@@ -91,6 +91,19 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
           position: menuActionData.position
         }
       });
+      console.log('menuActionResponse');
+      console.log(menuActionResponse);
+      const x: AssignedMenuItem = {
+        item: {
+          id: menuActionResponse.id,
+          name: menuActionResponse.name,
+          position: menuActionResponse.position,
+          isCategory: menuActionResponse.iscategory,
+          tags: menuActionResponse.tags,
+          createdAt: new Date(),
+          updatedAt: new Date()
+        }
+      }
 
     } catch (err) {
       toast.error(`${t('addCategory.alert.error')} ${err instanceof Error && err.message}`);

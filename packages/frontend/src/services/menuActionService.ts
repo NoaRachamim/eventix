@@ -3,14 +3,14 @@ import { getRequest ,postRequest} from './apiServices';
 import { error } from 'console';
 interface MenuActionResponse {
   success: boolean;
-  data?: string;
+  data: any[];
   error?: string;
 }
 
-export const addMenuAction = async (menuAction: MenuAction): Promise<boolean> => {
+export const addMenuAction = async (menuAction: MenuAction): Promise<any[]> => {
   try {
     const addedMenuAction = await postRequest<MenuActionResponse>('/menu-actions', { menuAction });
-    return addedMenuAction.success;
+    return addedMenuAction.data;
   }
   catch (err: any) {
     console.log(err);
