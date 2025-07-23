@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { savePlan } from "../services/shabbatService"; // תתאים את הנתיב לפי הפרויקט שלך
-import { date } from "yup";
-import {  LocationDataForFrontend } from '@eventix/shared';
 
 type Person = {
   name: string;
@@ -29,6 +28,7 @@ type ShabbatData = {
 
 export default function Decision() {
   const location = useLocation();
+  const { t }: { t: (key: string) => string } = useTranslation();
   const shabbat: ShabbatData | null = location.state || null;
 
   const [locations, setLocations] = useState<Location[]>([]);
@@ -56,7 +56,7 @@ export default function Decision() {
     }
   }, [shabbat]);
 
-  if (!shabbat) return <div>אין נתוני שבת להצגה.</div>;
+  if (!shabbat) return <div>{t('Decision.no_data')}</div>;
 
   
   // הפונקציה שמבצעת את העדכון של הסטטוס ע"י קריאה לשירות
@@ -72,11 +72,11 @@ export default function Decision() {
           )
         );
       } else {
-        alert("שגיאה בעדכון התכנון: " + (result.message || "שגיאה לא ידועה"));
+        alert(t('Decision.save_failed').replace('{{message}}', result.message || t('Decision.error_saving')));
       }
     } catch (error) {
       console.error("שגיאה בשמירת התוכנית:", error);
-      alert("שגיאה בשמירת התוכנית");
+      alert(t('Decision.error_saving'));
     }
   };
 
@@ -98,7 +98,7 @@ export default function Decision() {
             marginBottom: 8,
           }}
         >
-          {shabbat.parasha}
+          {t('Decision.parasha').replace('{{parasha}}', shabbat.parasha)}
         </h1>
         <h2
           style={{
@@ -107,7 +107,7 @@ export default function Decision() {
             color: "#333",
           }}
         >
-          איפה להיות בשבת הזו?
+          {t('Decision.title')}
         </h2>
       </div>
 
@@ -136,12 +136,18 @@ export default function Decision() {
               {location.name}
             </div>
             <div style={{ fontSize: 14, color: "#666" }}>
-              {location.count} אנשים מתכננים להיות כאן
+              {t('Decision.count').replace('{{count}}', location.count.toString())}
             </div>
           </div>
 
-          <PeopleSection title="⭐ אנשים בעדיפות" people={location.priorityPeople} />
-          <PeopleSection title="חברים נוספים" people={location.others} />
+          <PeopleSection 
+            title={t('Decision.priority_people')} 
+            people={location.priorityPeople} 
+          />
+          <PeopleSection 
+            title={t('Decision.other_people')} 
+            people={location.others} 
+          />
 
           <div
             style={{
@@ -153,18 +159,17 @@ export default function Decision() {
             }}
           >
             <HoverButton
-            
-              text={`אשרו: נהיה ב${location.name}`}
+              text={t('Decision.confirm_button').replace('{{location}}', location.name)}
               borderColor="#007bff"
               hoverBg="#007bff"
               hoverText="white"
               onClick={() => {  
               console.log('location.id:', location.id);
               handleSavePlan(shabbat?.dateEnglish || '', location.id, "going");          
-}}
+            }}
             />
             <HoverButton
-              text={`אולי: אולי ב${location.name}`}
+              text={t('Decision.maybe_button').replace('{{location}}', location.name)}
               borderColor="#ffc107"
               hoverBg="#ffc107"
               hoverText="black"
