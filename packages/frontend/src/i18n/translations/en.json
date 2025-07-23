@@ -1,3 +1,4 @@
+
 {
   "menu": "Show Menu",
   "participants": "Participants with dietary restrictions",
@@ -111,7 +112,8 @@
     "update error": "Error updating event",
     "no changes made": "No changes were made to the event",
     "duplicate success": "New event duplicated successfully!",
-    "duplicate error": "Error duplicating new event"
+    "duplicate error": "Error duplicating new event",
+    "duplicate event": "Duplicate Event"
   },
   "EventList": {
     "event details": "Event Details",
@@ -178,7 +180,7 @@
     },
     "expected count": "Expected Count",
     "is limited": "Is Limited",
-    "duplicate event": "Duplicate Event",
+    
     "save": "Save Changes",
     "cancel": "Cancel"
   },
@@ -391,17 +393,6 @@
     "no_location_alert": "Please select a location",
     "load_error": "Failed to load locations. Please try again later."
   },
-  "AppHome": {
-    "shabat_title": "Shabbat Synchronization",
-    "shabat_second_title": "Weekly Coordination",
-    "shabat_description": "Coordinate with family and friends where to spend Shabbat and holidays",
-    "event_title": "Event Planning",
-    "event_second_title": "Potluck Coordination",
-    "event_description": "Organize potluck events with smart food coordination and avoid duplication",
-    "meal_train_title": "Meal Train",
-    "meal_train_second_title": "Care Coordination",
-    "meal_train_description": "Support families during challenging times with coordinated meal delivery"
-  },
   "undoAction": {
     "undoMainButton": "undo last action",
     "alerts": {
@@ -453,5 +444,60 @@
     "dietary_restrictions": "Dietary Restrictions",
     "starters": "Starters",
     "main_course": "Main Course"
+  },
+  "AppHome": {
+    "shabat_title": "Shabbat Synchronization",
+    "shabat_second_title": "Weekly Coordination",
+    "shabat_description": "Coordinate with family and friends where to spend Shabbat and holidays",
+    "event_title": "Event Planning",
+    "event_second_title": "Potluck Coordination",
+    "event_description": "Organize potluck events with smart food coordination and avoid duplication",
+    "meal_train_title": "Meal Train",
+    "meal_train_second_title": "Care Coordination",
+    "meal_train_description": "Support families during challenging times with coordinated meal delivery"
+  },
+  "ProfileSetting": {
+    "title": "Profile & Settings ",
+    "account_members": "Account Members",
+    "invite_family": "Invite Family Member",
+    "invite_description": "Send a link to add someone to this account",
+    "share_invite_link": "share invite link 📱",
+    "my_locations": "My Locations",
+    "sharing_privacy": "Sharing & Privacy",
+    "add": " +add",
+    "edit": "edit"
+  },
+  "LocationModal": {
+    "editTitle": "Edit Location",
+    "addTitle": "Add New Location",
+    "name": "Name",
+    "address": "Address",
+    "street": "Street",
+    "houseNumber": "House Number",
+    "city": "City",
+    "type": "Location Type",
+    "selectType": "Select type",
+    "home": "🏠 Home",
+    "parents": "👨‍👩‍👧‍👦 Parents",
+    "inlaws": "👰 In-laws",
+    "friends": "👥 Friends",
+    "other": "📍 Other",
+    "save": "Save",
+    "update": "Update"
+  },
+  "Errors": {
+    "unauthorized": "Access is denied for unauthenticated users. Please log in to continue.",
+    "users": "An error occurred while loading users. Please try again later.",
+    "locations": "An error occurred while loading locations. Please try again.",
+    "general": "An unexpected error occurred. Please try again or contact support."
+  },
+  "Success": {
+    "locationSaved": "📍 Location saved successfully!",
+    "locationUpdated": "📍 Location updated successfully!"
+  },
+  "Validation": {
+    "required": "Please fill in all fields",
+    "house_number_numeric": "House number must be numeric only",
+    "address_must_contain_number": "Address must contain a house number"
   }
 }

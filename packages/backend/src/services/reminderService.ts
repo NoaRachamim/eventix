@@ -64,7 +64,7 @@ export async function sendReminderEmails() {
           .eq('event_id', event.id)
           .eq('reminder_type', reminder)
           .maybeSingle();
-
+          
         if (existingReminder) {
           console.log(`⏩ תזכורת ${reminder} כבר נשלחה למשתמש ${userId} על אירוע ${event.id}`);
           break;

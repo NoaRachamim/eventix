@@ -275,8 +275,6 @@ const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
           isDuplicate={isDuplicateMode} // ← זה מה שמסתיר את כפתור השמירה במצב שכפול
         />
       )}
-
-      <ToastContainer aria-label="Toast notifications container" />
     </main>
   );
 };

@@ -5,7 +5,7 @@ import { getMenuActionsByEventId } from '../../services/menuActionService';
 import i18n from '../../i18n/i18n';
 import { AssignedMenuItem } from '@eventix/shared';
 import { useNavigate, useParams } from 'react-router-dom';
-import { jwtDecode } from 'jwt-decode';
+import  {jwtDecode}  from 'jwt-decode';
 
 const tdStyle: React.CSSProperties = {
   padding: '10px',

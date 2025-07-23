@@ -121,6 +121,15 @@ checkIfAdmin: async (req: Request, res: Response) => {
         res.status(500).json({ success: false, error: error.message });
     }
 },
+getMealTrainById: async (req: Request, res: Response) => {
+    const { id } = req.params;
+    try {
+      const mealTrain = await mealTrainService.getMealTrainById(id);
+      res.json({ success: true, data: mealTrain });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
 
 };
 

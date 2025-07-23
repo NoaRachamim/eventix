@@ -114,7 +114,15 @@ export class MealTrainService {
     
     return data.admin_user_id === userId;
 }
-
+public async getMealTrainById(id: string): Promise<MealTrains> {
+    const { data, error } = await supabase
+      .from(tableNameMealTrains)
+      .select('*')
+      .eq('id', id)
+      .single();
+    if (error) throw new Error(error.message);
+    return data;
+  }
 
 }
 

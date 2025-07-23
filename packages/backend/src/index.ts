@@ -19,6 +19,7 @@ import connectionLocationsRouter from './routes/connectionLocations.router';
 
 import menuActionRoutes from './routes/menuActions.router';
 import notificationroutes from './routes/notification.routes';
+import accountRouter from './routes/accounts.router'
 import shabbatRoutes from './routes/shabbat.router';
 import { menuActionsController } from './controllers/menuActions.controller';
 import accountsRouter from './routes/accounts.router';
@@ -63,6 +64,23 @@ app.use('/api/statistics',authMiddleware, statisticsRoutes);
 app.use('/api/meal_train', mealTrainRouter);
 app.use('/api/user_events', userEventsRoutes);
 app.use('/api/email', emailRoutes);
+app.use(authRoutes);
+app.use('/api/accounts', accountRouter);
+
+
+app.use('/api/user-activity', userActivityRoutes);
+app.use('/api/notification', notificationroutes);
+
+
+app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // הצגת קבצים סטטיים
+
+
+console.log(":jigsaw: Users route loaded"); 
+
+// Routes
+console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ...)
+
+// Routes
 app.use('/api/share-link', shareLinkRoutes);
 app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
 app.use('/api/shabbat', shabbatRoutes);
