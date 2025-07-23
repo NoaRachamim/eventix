@@ -21,7 +21,7 @@ function AppHome() {
            if(r==="" || r===undefined)
              alert("כאן צריך לנתב לרישום")
             else{
-              alert("כאן צריך לנתב לשבתות")
+              navigate("/shabbat");
             }
         }
         if(appName==="Events"){

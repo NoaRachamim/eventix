@@ -6,6 +6,8 @@
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@floating-ui/dom": "^1.7.2",
+    "@hello-pangea/dnd": "^18.0.1",
+    "@heroicons/react": "^2.0.18",
     "@hookform/resolvers": "^5.1.1",
     "@mui/base": "^5.0.0-beta.70",
     "@mui/icons-material": "^7.2.0",
@@ -27,8 +29,9 @@
     "axios": "^1.4.0",
     "core-js-pure": "^3.44.0",
     "dotenv-expand": "^5.1.0",
-    "framer-motion": "^12.19.1",
+    "framer-motion": "^12.23.6",
     "html-entities": "^2.6.0",
+    "i18next": "^25.3.2",
     "i18next-browser-languagedetector": "^8.2.0",
     "i18next-http-backend": "^3.0.2",
     "i18next-xhr-backend": "^3.2.0",
@@ -84,8 +87,8 @@
     "@heroicons/react": "^2.0.18",
     "@types/axios": "^0.9.36",
     "@types/js-cookie": "^3.0.6",
-    "@types/jwt-decode": "^2.2.1",
     "@types/react-modal": "^3.16.3",
+    "@types/react-toastify": "^4.0.2",
     "autoprefixer": "^10.4.21",
     "case-sensitive-paths-webpack-plugin": "^2.4.0",
     "html-webpack-plugin": "^5.6.3",
@@ -93,7 +96,9 @@
     "postcss": "^8.5.6",
     "react-dev-utils": "^12.0.1",
     "tailwindcss": "^3.4.17",
-    "typescript": "4.9.5"
+    "typescript": "4.9.5",
+ 
+    "webpack-manifest-plugin": "^4.1.1"
   },
   "proxy": "http://localhost:3001"
 }
