@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import MonthlyActiveUsersByApp from './MonthlyActiveUsersByApp';
 import AcquisitionChart from './AcquisitionChart';
-
+ 
 const GeneralStatisticsCard = () => (
   <div className="p-4">
     {/* כפתור לינק */}
@@ -63,7 +63,11 @@ const GeneralStatisticsCard = () => (
       {/* כאן להכניס את הקומפוננטות של הגרפים */}
       {/* <YourGraphComponent /> */}
       <MonthlyActiveUsersByApp />
+
+
       <AcquisitionChart />
+ 
+      
       {/* <AnotherGraphComponent /> */}
     </div>
   </div>
