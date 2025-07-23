@@ -537,62 +537,59 @@ export async function calculateEventDistribution() {
     }
 
     const distribution = {
-        '0-1': 0,
-        '2-3': 0,
-        '4-5': 0,
-        '6+': 0
+        '1-10': 0,
+        '11-20': 0,
+        '21-50': 0,
+        '50+': 0
     };
 
     // עדכון התפלגות האירועים
     events.forEach(event => {
         const count = eventCountMap.get(event.id) || 0;
-        if (count >= 0 && count <= 1) {
-            distribution['0-1']++;
-        } else if (count >= 2 && count <= 3) {
-            distribution['2-3']++;
-        } else if (count >= 4 && count <= 5) {
-            distribution['4-5']++;
-        } else if (count > 5) {
-            distribution['6+']++;
+        if (count >= 0 && count <= 10) {
+            distribution['1-10']++;
+        } else if (count >= 11 && count <= 20) {
+            distribution['11-20']++;
+        } else if (count >= 21 && count <= 50) {
+            distribution['21-50']++;
+        } else if (count > 50) {
+            distribution['50+']++;
         }
     });
 
     return distribution;
 }
 
-export const getAccount=async (userId:string | null)=>{
+export const getAccount = async (userId: string | null) => {
 
+   const { data, error } = await supabase
+      .from(tableName)
+      .select('account_id')
+      .eq('id', userId);
 
-     const { data, error } = await supabase
-    .from(tableName)
-    .select('account_id')
-    .eq('id', userId);
-
-  if (error) {
-    throw new Error(`Error fetching account IDs: ${error.message}`);
-  }
-
-  return data.map((row) => row.account_id);
-
- };
- //פונקציה להחזרת מזהה חשבון לפי מזהה משתמש
+   if (error) {
+      throw new Error(`Error fetching account IDs: ${error.message}`);
+   }
+   return { accountId: data[0]?.account_id };
+};
+//פונקציה להחזרת מזהה חשבון לפי מזהה משתמש
 export async function getAccountIdByUserId(userId: string): Promise<string | null> {
-    try {
-        const { data, error } = await supabase
-            .from('users')
-            .select('account_id')
-            .eq('id', userId)
-            .single(); // שימוש ב-single() כי אנו מצפים לתוצאה אחת בלבד
+   try {
+      const { data, error } = await supabase
+         .from('users')
+         .select('account_id')
+         .eq('id', userId)
+         .single(); // שימוש ב-single() כי אנו מצפים לתוצאה אחת בלבד
 
-        if (error) {
-            // אם השגיאה היא "לא נמצא", נחזיר null במקום לזרוק שגיאה
-            if (error.code === 'PGRST116') { // PGRST116 הוא קוד שגיאה של Supabase ל"לא נמצא"
-                console.warn(`[getAccountIdByUserId] No user found with ID: ${userId}`);
-                return null;
-            }
-            console.error(`[getAccountIdByUserId] Error fetching account_id for user ${userId}:`, error.message);
-            throw new Error(`Failed to retrieve account ID for user ${userId}: ${error.message}`);
-        }
+      if (error) {
+         // אם השגיאה היא "לא נמצא", נחזיר null במקום לזרוק שגיאה
+         if (error.code === 'PGRST116') { // PGRST116 הוא קוד שגיאה של Supabase ל"לא נמצא"
+            console.warn(`[getAccountIdByUserId] No user found with ID: ${userId}`);
+            return null;
+         }
+         console.error(`[getAccountIdByUserId] Error fetching account_id for user ${userId}:`, error.message);
+         throw new Error(`Failed to retrieve account ID for user ${userId}: ${error.message}`);
+      }
 
         // וודא ש-data קיים וש-account_id אינו null או undefined
         if (data && data.account_id) {

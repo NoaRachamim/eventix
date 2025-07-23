@@ -3,36 +3,25 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import eventService from '../services/eventsService';
 import { Event } from '@eventix/shared';
 import EventCard from './EventCard';
-import { apiService, CheckHealth } from '../services/apiServices';
 import { useTranslation } from 'react-i18next';
-import { FaUserCircle } from 'react-icons/fa';
 import 'react-tooltip/dist/react-tooltip.css';
-import Profile from '../components/Proffile';
-import { Tooltip } from 'react-tooltip';
 import eventsService from '../services/eventsService';
 import { fetchAuthenticatedUser } from '../services/usersService';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Swal from 'sweetalert2';
-// import FormTailwind from './Form'; // ייבוא הטופס
 import EventCreateModeDialog from './templatesDialog'; // ton dialog de choix
-import { eventTemplates, EventTemplateType, EventTemplate } from './eventTemplates'; // adapte le chemin si besoin
+import { EventTemplate } from './eventTemplates'; // adapte le chemin si besoin
 import Form from './Form'; // <-- c'est ton vrai composant de formulaire
-import styles from "../css/Login.module.css";
-import FormTailwind from './Form'; // ייבוא הטופס
 import TablePagination from '@mui/material/TablePagination';
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
-  const UserIcon = FaUserCircle as React.FC;
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [healthStatus, setHealthStatus] = useState<string>('checking...');
   const [Upcomingevents, setUpcomingEvents] = useState<Event[]>([]);
   const [PastEvents, setPastEvents] = useState<Event[]>([]);
   const [viewMode, setViewMode] = useState<'cards' | 'rows'>('cards');
-  const [isProfileOpen, setIsProfileOpen] = useState(false);
-  const [profileImage, setProfileImage] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState<number>(5); // ברירת מחדל 5
@@ -85,18 +74,6 @@ function EventsList() {
       setLoading(false);
     }
   };
-  const checkHealth = async () => {
-    try {
-      const health = await CheckHealth();
-      if (typeof health === 'object' && health !== null && 'success' in health) {
-        setHealthStatus((health as { success: boolean }).success ? 'healthy' : 'unhealthy');
-      } else {
-        setHealthStatus('unhealthy');
-      }
-    } catch (err) {
-      setHealthStatus('unhealthy');
-    }
-  };
   // בתוך הקומפוננטה שלך
 const getPaginationBtnClass = () => {
   if (itemsPerPage <= 5) return 'px-2 py-0.5 text-xs';       // קטן מאוד
@@ -107,12 +84,12 @@ const getPaginationBtnClass = () => {
   // בטעינה ראשונית
   useEffect(() => {
     loadEvents(pageFromUrl, itemsPerPage); // טעינה לפי הפרמטר מה-URL
-    checkHealth();  
-  }, []);
+    // checkHealth();  
+  }, [loadEvents, pageFromUrl, itemsPerPage]);
   // כל פעם שמשתנה itemsPerPage
   useEffect(() => {
     loadEvents(1, itemsPerPage); // חזרה לעמוד ראשון
-  }, [itemsPerPage]);
+  }, [loadEvents, itemsPerPage]);
   const handleEventClick = (event: Event) => {
     navigate(`/event/${event.id}?page=${currentPage}`);
   };
@@ -135,14 +112,6 @@ const getPaginationBtnClass = () => {
     } catch (err) {
       toast.error(t('EventList.delete error'), { position: 'top-center', autoClose: 3000 });
     }
-  };
-  // פתיחת הטופס
-  const openForm = () => {
-    setIsFormOpen(true);
-  };
-  // סגירת הטופס
-  const closeForm = () => {
-    setIsFormOpen(false);
   };
   // טיפול בהצלחת יצירת אירוע
   const handleFormSuccess = () => {
@@ -541,7 +510,6 @@ const getPaginationBtnClass = () => {
           </div>
         )}
       </main>
-      <ToastContainer  aria-label="Toast notifications container"/>
     </div>
   );
 }

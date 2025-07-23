@@ -20,7 +20,7 @@ const LoginPage: React.FC = () => {
     const handleCredentialResponse = async (response: any) => {
         try {
             // Sending the ID Token to the Backend for verification.
-            const data = await verifyGoogleToken(response.credential);
+            await verifyGoogleToken(response.credential);
             console.log('Login succeeded');
             toast.success('Registration successful! You are being redirected to your events page');
             setTimeout(() => {
@@ -90,7 +90,7 @@ const LoginPage: React.FC = () => {
             }
         }, 100);
         return () => clearInterval(interval);
-    }, []);
+    }, [handleCredentialResponse]);
     return (
         <div style={{
             display: 'flex',            // Use flexbox to center content

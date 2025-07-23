@@ -1,5 +1,5 @@
 const { validationResult } = require('express-validator');
-import { UserResponse, UserRole, UsersResponse } from '@eventix/shared/src/types';
+import { UserResponse, UserRole, UsersResponse } from '@eventix/shared';
 import { JwtPayload } from '@supabase/supabase-js';
 import bcrypt from 'bcryptjs';
 import { log } from 'console';
@@ -8,6 +8,7 @@ import { OAuth2Client } from 'google-auth-library';
 import { supabase } from '../services/database.service';
 import { UserEventService } from '../services/event_user.service';
 import { getAccount, getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, getUserDietaryRestrictions, isStrongPassword, linkGoogleAccount, removeProfileImage, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById, verifyGoogleToken,calculateEventDistribution,getNewUsersCount } from '../services/users.service';
+import { getAccountIdByUserId } from '../services/users.service';
 const userEventService = new UserEventService();
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 if (!CLIENT_ID) {
@@ -332,7 +333,7 @@ export const usersController = {
     }
   },
 
-   deleteAccount: async (req: Request, res: Response) => {
+  deleteAccount: async (req: Request, res: Response) => {
     const userId = req.params.id;
 
     try {
@@ -470,12 +471,29 @@ getEventDistribution: async (req: Request, res: Response): Promise<void> => {
     try {
       const userId = req.params.id;
       const accountIds = await getAccount(userId);
-      res.status(200).json({ accountIds });
-    } 
+      res.status(200).json(accountIds);
+    }
     catch (error) {
       res.status(500).json({ error: (error as Error).message });
     }
-  },
+  }, getAccountIdForAuthenticatedUser: async (req: Request & { user?: JwtPayload }, res: Response) => {
+    try {
+      const user = req.user;
+      if (!user || !user.userId) {
+        return res.status(401).json({ message: 'Unauthorized: Missing user ID' });
+      }
+
+      const accountId = await getAccountIdByUserId(user.userId);
+      if (!accountId) {
+        return res.status(404).json({ message: 'Account ID not found for user' });
+      }
+
+      return res.status(200).json({ accountId });
+    } catch (error: any) {
+      console.error('[getAccountIdForAuthenticatedUser] Error:', error.message);
+      return res.status(500).json({ message: 'Internal server error', error: error.message });
+    }
+  }
 
 };
 

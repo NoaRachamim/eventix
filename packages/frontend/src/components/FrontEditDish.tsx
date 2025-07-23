@@ -1,56 +1,49 @@
 import React from "react";
-import { useEffect, useState } from "react";
-import { checkPermission, UseHandleMenuActionFunction } from "../services/apiServices";
+import { useState } from "react";
+import { UseHandleMenuActionFunction } from "../services/apiServices";
 import { MenuActionType } from "@eventix/shared";
-import { fetchAuthenticatedUser } from "../services/usersService";
-import { User } from "@eventix/shared/src";
 
-const FrontEditDishForm = ({ dish, eventId, onClose }: {
+const FrontEditDishForm = ({ dish, eventId, onClose,userId }: {
     dish: any;
     eventId: string;
+    userId:string;
     onClose?: () => void;
 }) => {
-    const [canEditOrRemove, setCanEditOrRemove] = useState<boolean | null>(null);
+    // const [canEditOrRemove, setCanEditOrRemove] = useState<boolean | null>(null);
     const [Tags, setTags] = useState<string[]>(dish.tags || []);
     const [dishName, setDishName] = useState(dish.name || '');
     const [dishNotes, setDishNotes] = useState(dish.notes || '');
-    const [userId,setUser]=useState <User|null>(null);
+    // const [userId,setUser]=useState <User|null>(null);
     const myAction: MenuActionType = 'update_dish';
     const today: Date = new Date();
-    const [showNoPermission, setShowNoPermission] = useState(false);
-    useEffect(() => {
-      const init = async () => {
-        try {
-          const u = await fetchAuthenticatedUser();
-          setUser(u);    
-          const hasPermission = await checkPermission(eventId, u?.id ?? '');
-          setCanEditOrRemove(hasPermission);
-    
-          if (!hasPermission) {
-            setShowNoPermission(true);
-    
-            const timer = setTimeout(() => {
-              onClose?.();
-            }, 1000);
-    
-            return () => clearTimeout(timer);
-          }
-    
-        } catch (err) {
-          console.error('Failed to fetch user or permission:', err);
-          setUser(null);
-        }
-      };
-    
-      init();
-    }, [eventId]);
-    
+    // const [showNoPermission, setShowNoPermission] = useState(false);
+    // useEffect(() => {
+    //   const init = async () => {
+    //     try {
+    //       const u = await fetchAuthenticatedUser();
+    //       setUser(u);
+    //       const hasPermission = await checkPermission(eventId, u?.id ?? '');
+    //       setCanEditOrRemove(hasPermission);
+    //       if (!hasPermission) {
+    //         setShowNoPermission(true);
+    //         const timer = setTimeout(() => {
+    //           onClose?.();
+    //         }, 1000);
+    //         return () => clearTimeout(timer);
+    //       }
+    //     } catch (err) {
+    //       console.error('Failed to fetch user or permission:', err);
+    //       setUser(null);
+    //     }
+    //   };
+    //   init();
+    // }, [eventId]);
     const toggleTags = (value: string) => {
         setTags(prev => prev.includes(value) ? prev.filter(v => v !== value) : [...prev, value]);
     };
     const SaveChanges = async () => {
         try {
-          const userIdStr = userId?.id ?? '';
+          const userIdStr = userId;
             const updatedRow = {
                 id: dish.id,
                 eventId: eventId,
@@ -69,7 +62,7 @@ const FrontEditDishForm = ({ dish, eventId, onClose }: {
                 },
                 timestamp: today
             };
-            const result = await UseHandleMenuActionFunction(updatedRow, userId?.id ?? '');
+            const result = await UseHandleMenuActionFunction(updatedRow, userId);
             if (result)
                 alert("השינויים נשמרו בהצלחה");
             onClose?.();
@@ -77,10 +70,8 @@ const FrontEditDishForm = ({ dish, eventId, onClose }: {
             console.error("שגיאה בשמירה:", error);
         }
     };
-
-    if (canEditOrRemove === null) return <div>טוען הרשאות...</div>;
-    if (showNoPermission) return <div>אין הרשאה לעריכה</div>;
-
+    // if (canEditOrRemove === null) return <div>טוען הרשאות...</div>;
+    // if (showNoPermission) return <div>אין הרשאה לעריכה</div>;
     return (
     <div style={{
         border: "1px solid #ccc",
@@ -89,11 +80,10 @@ const FrontEditDishForm = ({ dish, eventId, onClose }: {
         marginTop: "20px",
         maxWidth: "500px",
         marginInline: "auto",
-        backgroundColor: "#fdfdfd",
+        backgroundColor: "#FDFDFD",
         boxShadow: "0 4px 8px rgba(0,0,0,0.1)"
       }}>
         <h3 style={{ textAlign: 'center', marginBottom: '20px' }}>עריכת מנה</h3>
-      
         <div style={{ marginBottom: "15px" }}>
           <label style={{ display: "block", fontWeight: "bold", marginBottom: "5px" }}>שם מנה:</label>
           <input
@@ -109,7 +99,6 @@ const FrontEditDishForm = ({ dish, eventId, onClose }: {
             }}
           />
         </div>
-      
         <div style={{ marginBottom: "15px" }}>
           <label style={{ display: "block", fontWeight: "bold", marginBottom: "5px" }}>הערות:</label>
           <input
@@ -125,7 +114,6 @@ const FrontEditDishForm = ({ dish, eventId, onClose }: {
             }}
           />
         </div>
-      
         <div style={{ marginBottom: "15px" }}>
           <label style={{ display: "block", fontWeight: "bold", marginBottom: "10px" }}>תגיות:</label>
           <div style={{
@@ -142,7 +130,7 @@ const FrontEditDishForm = ({ dish, eventId, onClose }: {
                 border: '1px solid #ccc',
                 padding: '5px 10px',
                 borderRadius: '6px',
-                backgroundColor: '#f9f9f9'
+                backgroundColor: '#F9F9F9'
               }}>
                 <input
                   type="checkbox"
@@ -154,7 +142,6 @@ const FrontEditDishForm = ({ dish, eventId, onClose }: {
             ))}
           </div>
         </div>
-      
         <div style={{
           display: 'flex',
           justifyContent: 'center',
@@ -163,29 +150,26 @@ const FrontEditDishForm = ({ dish, eventId, onClose }: {
         }}>
           <button onClick={SaveChanges} style={{
             padding: '10px 20px',
-            border: '2px solid #007bff',
+            border: '2px solid #007BFF',
             borderRadius: '8px',
-            backgroundColor: '#f0f8ff',
-            color: '#007bff',
+            backgroundColor: '#F0F8FF',
+            color: '#007BFF',
             fontWeight: 'bold',
             cursor: 'pointer',
             boxShadow: '0 2px 6px rgba(0, 0, 0, 0.1)'
           }}>שמור</button>
-      
           <button onClick={onClose} style={{
             padding: '10px 20px',
-            border: '2px solid #dc3545',
+            border: '2px solid #DC3545',
             borderRadius: '8px',
-            backgroundColor: '#fff0f0',
-            color: '#dc3545',
+            backgroundColor: '#FFF0F0',
+            color: '#DC3545',
             fontWeight: 'bold',
             cursor: 'pointer',
             boxShadow: '0 2px 6px rgba(0, 0, 0, 0.1)'
           }}>ביטול</button>
         </div>
       </div>
-      
     );
 };
-
 export default FrontEditDishForm;

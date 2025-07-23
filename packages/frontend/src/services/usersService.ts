@@ -38,10 +38,10 @@ interface CardResponse {
 }
 
 interface EventDistributionResponse {
-  '0-1': number;
-  '2-3': number;
-  '4-5': number;
-  '6+': number;
+  '1-10': number;
+  '11-20': number;
+  '21-50': number;
+  '50+': number;
 }
 export const changePassword = async (userId: string, oldPassword: string, newPassword: string): Promise<ChangePasswordResponse> => {
   return await postRequest<ChangePasswordResponse>('users/changePassword', { userId, oldPassword, newPassword });
@@ -180,3 +180,8 @@ export const sendAccountDeletedEmail = async (
 export const userAccount = async (id: string): Promise<{ accountId: string }> => {
   return await getRequest<{ accountId: string }>(`/users/accountNum/${id}`);
 };
+export const getCurrentUserAccountId = async (): Promise<{ data: { accountId: string } }> => {
+  const accountId = await getRequest<{ accountId: string }>('users/account-id');
+  return { data: accountId };
+};
+  

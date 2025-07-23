@@ -24,10 +24,10 @@ const EventDistributionChart = () => {
                 const distribution = await userevent();
                 if (distribution && typeof distribution === 'object') {
                     const chartData: EventData[] = [
-                        { range: '0-1', count: distribution['0-1'] || 0 },
-                        { range: '2-3', count: distribution['2-3'] || 0 },
-                        { range: '4-5', count: distribution['4-5'] || 0 },
-                        { range: '6+', count: distribution['6+'] || 0 },
+                        { range: '1-10', count: distribution['1-10'] || 0 },
+                        { range: '11-20', count: distribution['11-20'] || 0 },
+                        { range: '21-50', count: distribution['21-50'] || 0 },
+                        { range: '50+', count: distribution['50+'] || 0 },
                     ];
                     setData(chartData);
                 } else {

@@ -1,6 +1,7 @@
-
 // Core TypeScript Types for Meals Together
 // User and Authentication Types
+
+
 export interface User {
     id: string;
     name: string;
@@ -210,6 +211,7 @@ export interface AssignedMenuItem{
 export interface AssignedMenuResponse {
     success: boolean;
     eventName?: string;
+    eventCreatorID?: string;
     assignedMenuItems: AssignedMenuItem[];
     error?: string;
 }
@@ -265,6 +267,34 @@ export interface AttendeesResponse {
     error?: string;
 }
 //# sourceMappingURL=types.d.ts.map
+
+
+export interface AccountUser {
+    name: string;
+    profile_image: string;
+  }
+
+  export interface UsersInAccountResponse {
+    success: boolean;
+    accountName: string;
+    data: AccountUser[];
+    error?: string;
+  }
+
+export type LocationType = 'home' | 'inlaws' | 'parents'|'friends' | 'other';
+
+export interface AccountLocation {
+  id:string;
+  name: string;
+  address: string;
+  locationType: LocationType;
+}
+
+export interface LocationsInAccountResponse {
+  success: boolean;
+  data: AccountLocation[];
+  error?: string;
+}
 export interface ShabbatDataForFrontend {
     dateEnglish: string;
     dateHebrew: string;
@@ -320,4 +350,12 @@ export interface connectionLocations{
   accountIdB:string,
   locationIdB:string,
 }
+export interface Location {
+  id: string;
+  name: string;
+  address: string;
+  location_type: 'home' | 'parents' | 'inlaws' | 'other';  // שים לב: location_type
+}
+
+
 //# sourceMappingURL=types.d.ts.map

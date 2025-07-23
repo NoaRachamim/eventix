@@ -26,7 +26,6 @@ interface AuthenticatedRequest extends Request {
 }
 export const shareLinkController = {
   getEventByToken: async (req: AuthenticatedRequest, res: Response) => {
-    console.log("from controller")
     const { token } = req.params;
     const userId = req.user?.userId;
 

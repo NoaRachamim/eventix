@@ -10,7 +10,7 @@ import 'tailwindcss/tailwind.css';
 type Props = {
     eventId: string;
 };
- 
+
 type ShowMenuProps = {
     eventId: string;
 };
@@ -23,17 +23,17 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
 
 
     console.log("eventId שהתקבל:", eventId)
-    const [menuOpen, setMenuOpen] = useState(false);
+    // const [menuOpen, setMenuOpen] = useState(false);
     const [participantsOpen, setParticipantsOpen] = useState(false);
-    const [menu, setMenu] = useState<any>(null);
+    // const [menu, setMenu] = useState<any>(null);
     const [participants, setParticipants] = useState<Attendee[] | null>(null);
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate()
 
     const handleClose = () => {
-        setMenuOpen(false);
+        // setMenuOpen(false);
         setParticipantsOpen(false);
-        setMenu(null);
+        // setMenu(null);
         setParticipants(null);
     };
 
@@ -52,35 +52,37 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
 
 
 
-    const fetchEventAttendees = async (eventId: string): Promise<Attendee []> => {
+    const fetchEventAttendees = async (eventId: string): Promise<Attendee[]> => {
         const response = await axios.get(`${API_URL}/api/events/${eventId}/attendees`);
         return (response.data as { data: Attendee[] }).data;
     };
 
     return (
         <Box>
-            <Button
+            <button
                 onClick={() => navigate(`/menu/${eventId}`)}
-                variant="contained"
-                className="m-2 normal-case"
+                className="m-2 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
             >
                 {t('menu')}
-            </Button>
+            </button>
 
-            <Button onClick={handleOpen} variant="contained" className="m-2 normal-case">
+            <button
+                onClick={handleOpen}
+                className="m-2 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
+            >
                 {t('participants')}
-            </Button>
+            </button>
 
 
             <Dialog open={participantsOpen} onClose={handleClose}>
                 <DialogTitle>משתתפים עם הגבלות תזונה </DialogTitle>
-                <DialogContent> 
+                <DialogContent>
                     {loading && <Typography>טוען נתונים...</Typography>}
 
                     {!loading && participants && (
                         <Box>
                             {participants.map((p, index) => (
-                                 <Typography key={index}>
+                                <Typography key={index}>
                                     {p.name} - {p.dietaryRestrictions?.join(', ') || 'ללא הגבלות'}
                                 </Typography>
                             ))}
