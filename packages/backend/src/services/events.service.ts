@@ -260,7 +260,7 @@ export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
     .from('user_events')
     .select(`
       users!inner(
-        name,
+        name,id,
         user_dietary_restriction(
           dietary_restriction(name)
         )
@@ -272,11 +272,13 @@ export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
   }
   return (data || []).map((row: any) => ({
     name: row.users.name,
+    id: row.users.id,
     dietaryRestrictions: row.users.user_dietary_restriction?.map(
       (r: any) => r.dietary_restriction.name
     ) || []
   }));
 }
+
 
 //פונקציה להצטרפות לאירוע מסויים
 export async function handleJoinEvent(userId: string, token: string): Promise<{
