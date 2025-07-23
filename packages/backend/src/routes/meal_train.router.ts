@@ -6,6 +6,8 @@ import express from 'express';
 
 const router = Router();
 router.get('/',authMiddleware, MealTrainController.getMealTrains);
+router.get('/my/:mealTrainId', authMiddleware, MealTrainController.getMyMealTrainById);
+router.get('/:mealTrainId', authMiddleware, MealTrainController.getMealTrainById);
 
 // עבור טבלת meal_trains
 router.get('/meal-trains', MealTrainController.getAllMealTrains);

@@ -144,46 +144,62 @@
     "delete success": "Event deleted successfully",
     "delete error": "Error deleting event"
   },
-  "MenuDisplay": {
-    "loading": "Loading menu...",
-    "title": "Menu for",
-    "no_items": "No categories or dishes to display.",
-    "tags": "Tags",
-    "none": "None",
-    "assigned_to": "Assigned to:",
-    "not_assigned": "Not Assigned",
-    "notes": "Notes:",
-    "unassign": "Unassign",
-    "assign_to_user": "Assign",
-    "no_dishes_in_category": "No dishes in this category.",
-    "no_event_id": "No event ID provided."
-  },
-  "EditEvent": {
-    "edit event": "Edit Event",
-    "title": "Title",
-    "description": "Description",
-    "location": "Location",
-    "date": "Date",
-    "time": "& Time",
-    "language": "Language",
-    "select language": "Select Language",
-    "meal type": "Meal Type",
-    "select meal type": "Select Meal Type",
-    "meal types": {
-      "meat": "Meat",
-      "dairy": "Dairy",
-      "vegetarian": "Vegetarian",
-      "vegan": "Vegan",
-      "kosher": "Kosher",
-      "bbq": "BBQ",
-      "other": "Other"
+
+
+
+    "MenuDisplay": {
+      "loading": "Loading menu...",
+      "title": "Menu for",
+      "no_items": "No categories or dishes to display.",
+      "tags": "Tags",
+      "none": "None",
+      "assigned_to": "Assigned to:",
+      "not_assigned": "Not Assigned",
+      "notes": "Notes:",
+      "unassign": "Unassign",
+      "assign_to_user": "Assign",
+      "no_dishes_in_category": "No dishes in this category.",
+      "no_event_id": "No event ID provided."
     },
     "expected count": "Expected Count",
     "is limited": "Is Limited",
     
     "save": "Save Changes",
-    "cancel": "Cancel"
-  },
+    "cancel": "Cancel",
+  
+    "EditEvent": {
+      "create event": "create event",
+    "create new event":"create new event",
+      "edit event": "Edit Event",
+      "title": "Title",
+      "description": "Description",
+      "location": "Location",
+      "date": "Date",
+      "time": "& Time",
+      "language": "Language",
+      "select language": "Select Language",
+      "meal type": "Meal Type",
+      "select meal type": "Select Meal Type",
+      "meal types": {
+        "meat": "Meat",
+        "dairy": "Dairy",
+        "vegetarian": "Vegetarian",
+        "vegan": "Vegan",
+        "kosher": "Kosher",
+        "bbq": "BBQ",
+        "other": "Other"
+      },
+      "expected count": "Expected Count",
+      "is limited": "Is count of people limited?",
+       "yes": "yes",
+    "no": "no",
+      "duplicate event": "Duplicate Event",
+      "save": "Save Changes",
+      "cancel": "Cancel",
+      "image":"image"
+    },
+
+  
   "EventExpired": {
     "error_title": "Error",
     "expired_message": "This event has been cancelled or has already passed.",
