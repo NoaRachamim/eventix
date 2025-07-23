@@ -356,19 +356,8 @@ export interface connectionLocations{
   accountIdB:string,
   locationIdB:string,
 }
-export interface MealTrains {
-  id: string,
-  name: string,
-  address: string
-  startDate: Date
-  endDate: Date
-  adults:number,
-        childrens:number,
-  dietaryInfo: string
-  deliveryTime: string
-  adminUserId: string
-  shareToken: string
-  createdAt: Date
+export interface MealTrainWithRole extends MealTrains {
+  role: 'admin' | 'volunteer' | 'viewer';
 }
 
 export interface MealTrainResponse extends BaseResponse{

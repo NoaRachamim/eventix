@@ -3,7 +3,6 @@
   "participants": "משתתפים עם הגבלות תזונה",
   "not_found": "404 - הדף לא נמצא",
   "chart_title": "משתמשים פעילים לפי אפליקציה בחלוקה לחודשים",
-
   "Events": {
     "title": "כל האירועים"
   },
@@ -25,12 +24,12 @@
     "title_meals": "סטטיסטיקות ארוחות",
     "description_meals": "צפה בנתונים ובסטטיסטיקות של הארוחות"
   },
- "AnalyticsCard": {
-  "CompletedEventsCard": {
-    "title": "אירועים שהושלמו",
-    "description": "מספר אירועים שהסתיימו בהצלחה"
-  }
- }, 
+  "AnalyticsCard": {
+    "CompletedEventsCard": {
+      "title": "אירועים שהושלמו",
+      "description": "מספר אירועים שהסתיימו בהצלחה"
+    }
+  },
   "Login": {
     "email": "מייל",
     "password": "סיסמה",
@@ -541,6 +540,41 @@
     "required": "יש למלא את כל השדות",
     "house_number_numeric": "מספר הבית צריך להיות מספר בלבד",
     "address_must_contain_number": "הכתובת חייבת להכיל מספר בית"
+  },
+  "MyMealTrain": {
+    "my_meal_trains": "רכבות הארוחות שלי",
+    "create_meal_train": "צור רכבת ארוחות",
+    "all": "הכל",
+    "admin": "מנהל",
+    "volunteer": "מתנדב",
+    "meal_trains": "רכבות ארוחות",
+    "no_meal_trains": "אין רכבות ארוחות זמינות",
+    "try_filtering": "נסה לסנן בדרך אחרת או צור אחת חדשה",
+    "search_placeholder": "חיפוש לפי שם משפחה",
+    "loading": "טוען רכבות ארוחות..."
+  },
+  "MealTrainCard": {
+    "status": {
+      "active": "פעיל",
+      "upcoming": "עתיד",
+      "completed": "הושלם"
+    },
+    "completed_successfully": "הושלם בהצלחה",
+    "registration_progress": "התקדמות רישום",
+    "meals": "ארוחות",
+    "you_provide_at": "אתם מספקים ב",
+    "manage": "נהל",
+    "share": "שתף",
+    "my_meal_train": "הארוחה שלי",
+    "view": "צפה",
+    "volunteer": "התנדב",
+    "view_summary": "צפה בסיכום",
+    "thanks": "תודות",
+    "date_range": "טווח תאריכים",
+    "people_count": "מספר משתתפים",
+    "delivery_time": "שעת משלוח",
+    "dietary_info": "העדפות תזונה",
+    "adults": "מבוגרים",
+    "children": "ילדים"
   }
-
 }

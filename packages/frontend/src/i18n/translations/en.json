@@ -25,12 +25,12 @@
     "title_meals": "Meal Statistics",
     "description_meals": "View data and statistics of meals"
   },
-   "AnalyticsCard": {
-  "CompletedEventsCard": {
-    "title": "Completed Events",
-    "description": "Number of events completed successfully"
-  }
- }, 
+  "AnalyticsCard": {
+    "CompletedEventsCard": {
+      "title": "Completed Events",
+      "description": "Number of events completed successfully"
+    }
+  },
   "Login": {
     "email": "Email",
     "password": "Password",
@@ -148,56 +148,51 @@
     "delete success": "Event deleted successfully",
     "delete error": "Error deleting event"
   },
-
-
-
-    "MenuDisplay": {
-      "loading": "Loading menu...",
-      "title": "Menu for",
-      "no_items": "No categories or dishes to display.",
-      "tags": "Tags",
-      "none": "None",
-      "assigned_to": "Assigned to:",
-      "not_assigned": "Not Assigned",
-      "notes": "Notes:",
-      "unassign": "Unassign",
-      "assign_to_user": "Assign",
-      "no_dishes_in_category": "No dishes in this category.",
-      "no_event_id": "No event ID provided."
+  "MenuDisplay": {
+    "loading": "Loading menu...",
+    "title": "Menu for",
+    "no_items": "No categories or dishes to display.",
+    "tags": "Tags",
+    "none": "None",
+    "assigned_to": "Assigned to:",
+    "not_assigned": "Not Assigned",
+    "notes": "Notes:",
+    "unassign": "Unassign",
+    "assign_to_user": "Assign",
+    "no_dishes_in_category": "No dishes in this category.",
+    "no_event_id": "No event ID provided."
+  },
+  "EditEvent": {
+    "create event": "create event",
+    "create new event": "create new event",
+    "edit event": "Edit Event",
+    "title": "Title",
+    "description": "Description",
+    "location": "Location",
+    "date": "Date",
+    "time": "& Time",
+    "language": "Language",
+    "select language": "Select Language",
+    "meal type": "Meal Type",
+    "select meal type": "Select Meal Type",
+    "meal types": {
+      "meat": "Meat",
+      "dairy": "Dairy",
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan",
+      "kosher": "Kosher",
+      "bbq": "BBQ",
+      "other": "Other"
     },
-    "EditEvent": {
-      "create event": "create event",
-    "create new event":"create new event",
-      "edit event": "Edit Event",
-      "title": "Title",
-      "description": "Description",
-      "location": "Location",
-      "date": "Date",
-      "time": "& Time",
-      "language": "Language",
-      "select language": "Select Language",
-      "meal type": "Meal Type",
-      "select meal type": "Select Meal Type",
-      "meal types": {
-        "meat": "Meat",
-        "dairy": "Dairy",
-        "vegetarian": "Vegetarian",
-        "vegan": "Vegan",
-        "kosher": "Kosher",
-        "bbq": "BBQ",
-        "other": "Other"
-      },
-      "expected count": "Expected Count",
-      "is limited": "Is count of people limited?",
-       "yes": "yes",
+    "expected count": "Expected Count",
+    "is limited": "Is count of people limited?",
+    "yes": "yes",
     "no": "no",
-      "duplicate event": "Duplicate Event",
-      "save": "Save Changes",
-      "cancel": "Cancel",
-      "image":"image"
-    },
-
-  
+    "duplicate event": "Duplicate Event",
+    "save": "Save Changes",
+    "cancel": "Cancel",
+    "image": "image"
+  },
   "EventExpired": {
     "error_title": "Error",
     "expired_message": "This event has been cancelled or has already passed.",
@@ -513,5 +508,41 @@
     "required": "Please fill in all fields",
     "house_number_numeric": "House number must be numeric only",
     "address_must_contain_number": "Address must contain a house number"
+  },
+  "MyMealTrain": {
+    "my_meal_trains": "My Meal Trains",
+    "create_meal_train": "Create Meal Train",
+    "all": "All",
+    "admin": "Admin",
+    "volunteer": "Volunteer",
+    "meal_trains": "Meal Trains",
+    "no_meal_trains": "No meal trains available",
+    "try_filtering": "Try filtering another way or create a new one",
+    "search_placeholder": "Search by last name",
+    "loading": "Loading meal trains..."
+  },
+  "MealTrainCard": {
+    "status": {
+      "active": "Active",
+      "upcoming": "Upcoming",
+      "completed": "Completed"
+    },
+    "completed_successfully": "Completed successfully",
+    "registration_progress": "Registration Progress",
+    "meals": "Meals",
+    "you_provide_at": "You provide at",
+    "manage": "Manage",
+    "share": "Share",
+    "my_meal_train": "My Meal Train",
+    "view": "View",
+    "volunteer": "Volunteer",
+    "view_summary": "View Summary",
+    "thanks": "Thanks",
+    "date_range": "Date Range",
+    "people_count": "People Count",
+    "delivery_time": "Delivery Time",
+    "dietary_info": "Dietary Info",
+    "adults": "Adults",
+    "children": "Children"
   }
 }
