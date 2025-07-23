@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "nodemon src/index.ts",
     "build": "tsc",
-    "start": "echo 'Checking dist folder' && ls dist && npm run build && node dist/index.js",
-    "clean": "echo 'Cleaning dist folder...' && rm -rf dist"
+    "start": "ls dist && npm run build && node dist/index.js",
+    "clean": "rm -rf dist"
   },
   "dependencies": {
     "@eventix/shared": "^1.0.0",
