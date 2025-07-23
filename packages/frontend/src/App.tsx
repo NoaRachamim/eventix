@@ -25,13 +25,7 @@ import SignupForm from './components/Signup/SignupForm';
 import EventStatisticsCard from './components/EventsStatistics';
 import GeneralStatisticsCard from './components/GeneralStatistics';
 import MealsStatisticsCard from './components/MealsStatistics';
-<<<<<<< HEAD
-import CompletedEventsCard from './components/CompletedEventsSummary';
-import AnalyticsCards from './components/AnalyticsCards';
-
-=======
 import ShabbatSyncAnalytics from './components/ShabbatSyncAnalytics';
->>>>>>> main
 // i18n Configuration
 
 
