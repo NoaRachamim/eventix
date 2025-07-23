@@ -85,11 +85,11 @@ const getPaginationBtnClass = () => {
   useEffect(() => {
     loadEvents(pageFromUrl, itemsPerPage); // טעינה לפי הפרמטר מה-URL
     // checkHealth();  
-  }, []);
+  }, [loadEvents, pageFromUrl, itemsPerPage]);
   // כל פעם שמשתנה itemsPerPage
   useEffect(() => {
     loadEvents(1, itemsPerPage); // חזרה לעמוד ראשון
-  }, [itemsPerPage]);
+  }, [loadEvents, itemsPerPage]);
   const handleEventClick = (event: Event) => {
     navigate(`/event/${event.id}?page=${currentPage}`);
   };
@@ -112,14 +112,6 @@ const getPaginationBtnClass = () => {
     } catch (err) {
       toast.error(t('EventList.delete error'), { position: 'top-center', autoClose: 3000 });
     }
-  };
-  // פתיחת הטופס
-  const openForm = () => {
-    setIsFormOpen(true);
-  };
-  // סגירת הטופס
-  const closeForm = () => {
-    setIsFormOpen(false);
   };
   // טיפול בהצלחת יצירת אירוע
   const handleFormSuccess = () => {

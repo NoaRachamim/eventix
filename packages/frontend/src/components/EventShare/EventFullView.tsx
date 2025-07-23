@@ -62,7 +62,8 @@ function MealEventView() {
     } else {
       setError(t('MealEventView.error_prefix') + ': ' + t('MealEventView.Unknown error'));
     }
-  }, [token]);
+  }, [token, t]);
+
   useEffect(() => {
     const fetchMenu = async () => {
       if (!eventId) return;
@@ -79,7 +80,8 @@ function MealEventView() {
       }
     };
     fetchMenu();
-  }, [eventId]);
+  }, [eventId, t]);
+
   useEffect(() => {
     const fetchParticipants = async () => {
       if (!eventId) return;
@@ -102,7 +104,8 @@ function MealEventView() {
       }
     };
     fetchParticipants();
-  }, [eventId]);
+  }, [eventId, t]);
+
   // const handleJoin = async () => {
   //   setLoading(true);
   //   setError(null);

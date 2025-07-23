@@ -25,6 +25,12 @@
     "title_meals": "Meal Statistics",
     "description_meals": "View data and statistics of meals"
   },
+   "AnalyticsCard": {
+  "CompletedEventsCard": {
+    "title": "Completed Events",
+    "description": "Number of events completed successfully"
+  }
+ }, 
   "Login": {
     "email": "Email",
     "password": "Password",
@@ -142,6 +148,7 @@
     "delete success": "Event deleted successfully",
     "delete error": "Error deleting event"
   },
+
   "MenuDisplay": {
     "loading": "Loading menu...",
     "title": "Menu for",
@@ -156,31 +163,40 @@
     "no_dishes_in_category": "No dishes in this category.",
     "no_event_id": "No event ID provided."
   },
-  "EditEvent": {
-    "edit event": "Edit Event",
-    "title": "Title",
-    "location": "Location",
-    "date": "Date",
-    "time": "& Time",
-    "language": "Language",
-    "select language": "Select Language",
-    "meal type": "Meal Type",
-    "select meal type": "Select Meal Type",
-    "meal types": {
-      "meat": "Meat",
-      "dairy": "Dairy",
-      "vegetarian": "Vegetarian",
-      "vegan": "Vegan",
-      "kosher": "Kosher",
-      "bbq": "BBQ",
-      "other": "Other"
+  
+    "EditEvent": {
+      "create event": "create event",
+    "create new event":"create new event",
+      "edit event": "Edit Event",
+      "title": "Title",
+      "description": "Description",
+      "location": "Location",
+      "date": "Date",
+      "time": "& Time",
+      "language": "Language",
+      "select language": "Select Language",
+      "meal type": "Meal Type",
+      "select meal type": "Select Meal Type",
+      "meal types": {
+        "meat": "Meat",
+        "dairy": "Dairy",
+        "vegetarian": "Vegetarian",
+        "vegan": "Vegan",
+        "kosher": "Kosher",
+        "bbq": "BBQ",
+        "other": "Other"
+      },
+      "expected count": "Expected Count",
+      "is limited": "Is count of people limited?",
+       "yes": "yes",
+    "no": "no",
+      "duplicate event": "Duplicate Event",
+      "save": "Save Changes",
+      "cancel": "Cancel",
+      "image":"image"
     },
-    "expected count": "Expected Count",
-    "is limited": "Is Limited",
-    "duplicate event": "Duplicate Event",
-    "save": "Save Changes",
-    "cancel": "Cancel"
-  },
+
+  
   "EventExpired": {
     "error_title": "Error",
     "expired_message": "This event has been cancelled or has already passed.",

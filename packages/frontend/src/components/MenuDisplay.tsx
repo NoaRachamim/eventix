@@ -44,10 +44,11 @@ const Aaa: React.FC = () => {
     }
   };
   useEffect(() => {
-    if (eventId) {
-      loadMenu();
-    }
-  }, [eventId]);
+    loadMenu();
+  }, [eventId, t, loadMenu]);
+
+
+  // יוצרת אובייקט פעולה להזזת פריט (מנה/קטגוריה)
   const buildMenuAction = (
     item: MenuItem,
     oldPosition: number,

@@ -7,7 +7,6 @@ import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import './App.css';
-import AcquisitionChart from './components/AcquisitionChart';
 import Analytics from './components/Analytics';
 import EventDetails from './components/EventDetails';
 import EventShareRouter from './components/EventShare/EventShareRouter';
@@ -31,7 +30,6 @@ import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
 import EventStatisticsCard from './components/EventsStatistics';
 import GeneralStatisticsCard from './components/GeneralStatistics';
 import MealsStatisticsCard from './components/MealsStatistics';
-import ShabbatSyncAnalytics from './components/ShabbatSyncAnalytics';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
 import ShabbatStatisticsCard from './components/ShabbatStatistics';
 // i18n Configuration
@@ -95,7 +93,6 @@ function App() {
               <Route path="/event/:id" element={<EventDetails />} />
               <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
               <Route path="/menu/:eventId" element={<MenuDisplay />} />
-              <Route path="/graph" element={<AcquisitionChart />} />
               <Route path="/events" element={<EventsList />} />
               <Route path="/menu/:eventId/" element={<MenuDisplay />} />
               <Route path="/ShareLocationFriends" element={<ShareLocationSecond />} />

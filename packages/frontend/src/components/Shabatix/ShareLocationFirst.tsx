@@ -19,7 +19,7 @@ const { t }: { t: (key: string) => string } = useTranslation();    const [step, 
                 setLocations(Array.isArray(locs) ? locs : []);
                 if (locs.length > 0) setSelectedLocation(locs[0].id);
 
-                type AccountIdResponse = { accountId: string };
+                // type AccountIdResponse = { accountId: string };
                 const response = await getCurrentUserAccountId();
                 if (response.data?.accountId) {
                     setAccountId(response.data.accountId);
