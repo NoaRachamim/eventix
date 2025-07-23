@@ -150,6 +150,7 @@ if (type === 'category') {
       {error ? <div className="text-red-600">{error}</div> : null}
       <DragDropContext onDragEnd={onDragEnd}>
         <Droppable droppableId="categories" direction="horizontal" type="category">
+          
           {(provided) => (
             <div ref={provided.innerRef} {...provided.droppableProps} className="flex gap-4">
               {assignedMenuItems
@@ -202,6 +203,7 @@ if (type === 'category') {
               {String(provided.placeholder)}
             </div>
           )}
+          
         </Droppable>
       </DragDropContext>
     </div>

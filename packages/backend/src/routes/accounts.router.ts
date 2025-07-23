@@ -8,10 +8,10 @@ router.get('/:accountId', accountsController.getCurrentUserAccountId);
 router.get('/Location/:locationId', accountsController.getLocationByLocationId);
 router.put('/putLocation', authMiddleware, accountsController.putLocation);
 
-// router.get('/',  authMiddleware,accountsController.getLocationsByUserId);
-// router.get('/my-account/users',authMiddleware, accountsController.getUsersInMyAccount);
-// router.get('/my-account/locations',authMiddleware, accountsController.getLocationsInMyAccount);
-// router.post('/my-account/locations',authMiddleware, accountsController.addLocationToMyAccount);
-// router.put('/my-account/locations/:id', authMiddleware, accountsController.updateLocationInMyAccount);
+router.get('/',  authMiddleware,accountsController.getLocationsByUserId);
+router.get('/my-account/users',authMiddleware, accountsController.getUsersInMyAccount);
+router.get('/my-account/locations',authMiddleware, accountsController.getLocationsInMyAccount);
+router.post('/my-account/locations',authMiddleware, accountsController.addLocationToMyAccount);
+router.put('/my-account/locations/:id', authMiddleware, accountsController.updateLocationInMyAccount);
 
 export default router;

@@ -7,39 +7,8 @@ import { getLocationsByUserId, putLocation } from '../../services/accountService
 import { Location } from '@eventix/shared';
 import { getCurrentUserAccountId as getCurrentUser } from '../../services/usersService';
 import Swal from 'sweetalert2';
-import { set } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
-
-
-// const locationsStep4: Location[] = [
-//   {
-//     id: 'myhome',
-//     type: 'home',
-//     name: 'My Home (Tel Aviv)',
-//     address: 'רוטשילד 45, תל אביב',
-//     icon: '🏠',
-//     iconBg: 'bg-blue-100',
-//     iconColor: 'text-blue-700',
-//   },
-//   {
-//     id: 'myparents',
-//     type: 'parents',
-//     name: 'Parents (Tel Aviv)',
-//     address: 'דיזנגוף 123, תל אביב',
-//     icon: '👨‍👩‍👧‍👦',
-//     iconBg: 'bg-orange-100',
-//     iconColor: 'text-orange-700',
-//   },
-//   {
-//     id: 'createNew',
-//     type: 'other',
-//     name: 'Create New Location',
-//     address: 'Add "Tel Aviv" as a new place',
-//     icon: '➕',
-//     iconBg: 'bg-gray-200',
-//     iconColor: 'text-gray-600',
-//   },
-// ];
 
 const LocationItem = ({
   location,
@@ -102,7 +71,7 @@ const getIconColor = (location_type: string) => {
 
 const ShareLocationSecond: React.FC = () => {
   const location = useLocation();
-
+  const { t }: { t: (key: string) => string } = useTranslation(); 
   const navigate = useNavigate();
   const [accountId, setAccountId] = useState<string>('');
   const [searchParams] = useSearchParams();
@@ -119,10 +88,10 @@ const ShareLocationSecond: React.FC = () => {
       const locationId = searchParams.get("location_id");
       setLocationId(locationId || '');
       try {
-        const response = await getCurrentUser(); 
+        const response = await getCurrentUser();
         console.log(response.data);
         setAccountIdB(response.data.accountId);
-        
+
       }
       catch (error) {
         console.error('Error fetching current user:', error);
@@ -160,28 +129,28 @@ const ShareLocationSecond: React.FC = () => {
   const back = () => setStep(s => Math.max(2, s - 1));
 
   const headerTitle = [
-    'Invitation Received',
-    'Connect Locations',
-    'Connection Complete!',
+    t('ShareLocationSecond.Invitation Received'),
+    t('ShareLocationSecond.Connect Locations'),
+    t('ShareLocationSecond.Complete Connection'),
   ][step - 2];
   const handleShareClick = async () => {
     const result = await Swal.fire({
       title: shareBack
-        ? `🤝 שיתוף הדדי עם ${friendName}`
-        : `שיתוף חד צדדי`,
+        ? `🤝 ${t('ShareLocationSecond.Mutual sharing with')}${friendName}`
+        : `${t('ShareLocationSecond.One-sided sharing')}`,
       text: shareBack
-        ? `את/ה משתפ/ת כעת את התוכניות שלך עם ${friendName}.`
-        : `${friendName} משתף/ת איתך תוכניות, אך את/ה עדיין לא משתפ/ת חזרה.`,
+        ? `${t('ShareLocationSecond.You are now sharing your plans with')}${friendName}.`
+        : `${friendName} ${t('ShareLocationSecond.Sharing plans with you but you still arent sharing back')}.`,
       icon: shareBack ? 'success' : 'info',
       showCancelButton: true,
-      confirmButtonText: 'אישור',
-      cancelButtonText: 'ביטול',
+      confirmButtonText: t('ShareLocationSecond.OK'),
+      cancelButtonText: t('ShareLocationSecond.Cancel'),
     });
 
     if (result.isConfirmed) {
       try {
         putLocation(
-          accountId, selectedLocation,accountIdB,location_id );
+          accountId, selectedLocation, accountIdB, location_id);
       }
       catch (error) {
         console.error('Error putting location:', error);
@@ -196,58 +165,59 @@ const ShareLocationSecond: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col w-full">
       {/* Header */}
-      <header className="bg-white px-5 py-4 border-b sticky top-0 z-10">
+      <header className="bg-white px-5 py-3 border-b sticky top-0 z-10 min-h-[60px]">
         <div className="flex items-center">
           {step > 2 ? (
             <button onClick={back} className="text-blue-600 text-2xl font-bold mr-5">←</button>
           ) : <div className="w-8 mr-5" />}
           <h1 className="text-lg font-semibold text-gray-800 flex-1">{headerTitle}</h1>
         </div>
+        <div className="bg-red-100">{t('ShareLocationSecond.step')} {step - 1}/3 – {t('ShareLocationSecond.Friend’s View')}</div>
+
       </header>
 
       {/* Step Indicator */}
-      <div className="text-xs text-gray-500 text-center mt-2 mb-4 w-full">
-        Step {step - 1}/3 – Friend’s View
-      </div>
+
 
       {/* Main Content */}
-      <main className="flex-grow px-5 w-full overflow-auto space-y-6">
+      <main className="flex-1 px-5 w-full overflow-auto space-y-6 pt-0 mt-0">
         {/* Step 2 - Invitation received */}
         {step === 2 && (
           <div className="bg-white rounded-xl shadow-md overflow-hidden">
             <div className="text-center p-8 space-y-4">
               <div className="text-6xl">🤝</div>
               <div className="text-xl font-semibold">
-                {friendName ? `!${friendName} want to share with you` : '...Loading invitation'}
+                {friendName ? `!${friendName} ${t('ShareLocationSecond.want to share with you')}` : `${t('ShareLocationSecond.Loading invitation')}`}
               </div>
               <div className="text-gray-600">
-                {friendAddress || 'Loading location...'} :Location
+                {friendAddress || t('ShareLocationSecond.Loading locations')} {t('ShareLocationSecond.Location')}
               </div>
             </div>
             <button
               onClick={next}
               className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold"
             >
-              Connect to My Locations
+              {t('ShareLocationSecond.Connect to My Locations')}
             </button>
           </div>
         )}
+
         {/* Step 3 - Match with your location */}
         {step === 3 && (
           <div className="bg-white rounded-xl shadow-md overflow-hidden space-y-4">
             <div className="border-b px-5 py-4">
-              <div className="text-lg font-semibold">?Which of your locations matches theirs</div>
+              <div className="text-lg font-semibold">{t('ShareLocationSecond.locations matches')}</div>
             </div>
             <div className="bg-gray-100 rounded-lg p-4">
               <div className="flex items-center justify-center gap-3">
                 <div className="flex-1 bg-white border p-3 text-center">
-                  <div className="text-xs text-gray-600">The {friendName}</div>
-                  <div className="text-sm font-medium">{friendAddress || 'Loading location...'}</div>
+                  <div className="text-xs text-gray-600">{t('ShareLocationSecond.The')} {friendName}</div>
+                  <div className="text-sm font-medium">{friendAddress || t('ShareLocationSecond.Loading locations')}</div>
                 </div>
                 <div className="text-blue-600 text-2xl">🔗</div>
                 <div className="flex-1 bg-blue-50 border-blue-600 border p-3 text-center">
-                  <div className="text-xs text-gray-600">Your Location</div>
-                  <div className="text-sm font-medium">Choose below ↓</div>
+                  <div className="text-xs text-gray-600">{t('ShareLocationSecond.Your Locations')}</div>
+                  <div className="text-sm font-medium">{t('ShareLocationSecond.Choose below')} ↓</div>
                 </div>
               </div>
             </div>
@@ -284,7 +254,7 @@ const ShareLocationSecond: React.FC = () => {
               onClick={next}
               className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold"
             >
-              Connect Locations
+              {t('ShareLocationSecond.Connect Locations')}
             </button>
           </div>
         )}
@@ -294,18 +264,18 @@ const ShareLocationSecond: React.FC = () => {
           <div className="bg-white rounded-xl shadow-md overflow-hidden space-y-6">
             <div className="text-center p-8 space-y-4">
               <div className="text-6xl">✅</div>
-              <div className="text-xl font-semibold">!Connected</div>
-              <div className="text-gray-600">You'll see when The {friendName} are in {friendAddress || 'Loading location...'}</div>
+              <div className="text-xl font-semibold">{t('ShareLocationSecond.Connected')}</div>
+              <div className="text-gray-600">{t('ShareLocationSecond.Youll see when The')} {friendName} {t('ShareLocationSecond.are in')} {friendAddress || t('ShareLocationSecond.Loading locations')}</div>
             </div>
 
             <div className="bg-green-50 border border-green-300 rounded-lg p-5">
-              <div className="text-green-700 font-semibold mb-2">?Share your plans back</div>
+              <div className="text-green-700 font-semibold mb-2">{t('ShareLocationSecond.Share your plans back')}</div>
               <LocationItem
                 location={{
                   id: 'yes',
                   location_type: 'home',
-                  name: `Yes, share my ${locationName} plans`,
-                  address: `They'll see when I'm ${locationName} too`,
+                  name: `${t('ShareLocationSecond.Yes share my')} ${locationName} ${t('ShareLocationSecond.plans')} ${friendName}`,
+                  address: `${t('ShareLocationSecond.Theyll see when Im')} ${locationName} `,
                 }}
                 selected={shareBack}
                 onClick={() => setShareBack(true)}
@@ -314,8 +284,8 @@ const ShareLocationSecond: React.FC = () => {
                 location={{
                   id: 'no',
                   // type: 'other',
-                  name: 'No, keep my plans private',
-                  address: "They won't see my plans",
+                  name: t('ShareLocationSecond.No keep my plans private'),
+                  address: t('ShareLocationSecond.They wont see my plans') + ` ${friendName}`,
                   // icon: '🔒',
                   // iconBg: 'bg-gray-100',
                   // iconColor: 'text-gray-600',
@@ -329,7 +299,7 @@ const ShareLocationSecond: React.FC = () => {
             <button onClick={handleShareClick}
               className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold"
 
-            >Complete Connection</button>
+            >{t('ShareLocationSecond.Complete Connection')}</button>
 
             {/* Complete Connection
             </button> */}
