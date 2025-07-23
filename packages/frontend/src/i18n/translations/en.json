@@ -158,7 +158,8 @@
       "assign_to_user": "Assign",
       "no_dishes_in_category": "No dishes in this category.",
       "no_event_id": "No event ID provided.",
-       "error_drag_dish": "You cannot move a dish to a different category"
+       "error_drag_dish": "You cannot move a dish to a different category",
+       "add_dish": "Add Dish"
 
     },
     "EditEvent": {
@@ -509,5 +510,31 @@
     "required": "Please fill in all fields",
     "house_number_numeric": "House number must be numeric only",
     "address_must_contain_number": "Address must contain a house number"
+  },
+  
+  "addDishForm": {
+    "title": "Add New Dish",
+    "namePlaceholder": "Dish Name",
+    "descriptionPlaceholder": "Description",
+    "selectCategory": "Select Category",
+    "tagsLabel": "Tags",
+    "submitButton": "Submit",
+    "cancelButton": "Cancel",
+    "errors": {
+      "nameAndCategoryRequired": "Dish name and category are required fields",
+      "eventIdRequired": "eventId is a required field",
+      "userIdRequired": "userId is a required field",
+      "serverError": "Error submitting to server"
+    }
+  },
+  "tags": {
+    "Gluten": "Gluten",
+    "peanuts": "Peanuts",
+    "soya": "Soy",
+    "milk": "Milk",
+    "eggs": "Eggs",
+    "kosher": "Kosher",
+    "vegan": "Vegan"
   }
 }
+

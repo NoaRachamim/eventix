@@ -221,7 +221,8 @@
     "assign_to_user": "שייך",
     "no_dishes_in_category": "אין מנות לקטגוריה זו.",
     "no_event_id": "לא סופק מזהה אירוע.",
-    "error_drag_dish": "אי אפשר להעביר מנה לקטגוריה אחרת"
+    "error_drag_dish": "אי אפשר להעביר מנה לקטגוריה אחרת",
+    "add_dish": "הוסף מנה"
   },
   "EventPreview": {
     "menu": "תפריט",
@@ -535,5 +536,32 @@
     "required": "יש למלא את כל השדות",
     "house_number_numeric": "מספר הבית צריך להיות מספר בלבד",
     "address_must_contain_number": "הכתובת חייבת להכיל מספר בית"
+  },
+  
+  "addDishForm": {
+    "title": "הוספת מנה חדשה",
+    "namePlaceholder": "שם המנה",
+    "descriptionPlaceholder": "תיאור",
+    "selectCategory": "בחר קטגוריה",
+    "tagsLabel": "תגיות",
+    "submitButton": "אישור",
+    "cancelButton": "ביטול",
+    "errors": {
+      "nameAndCategoryRequired": "שם המנה והקטגוריה הם שדות חובה",
+      "eventIdRequired": "eventId הוא שדה חובה",
+      "userIdRequired": "userid הוא שדה חובה",
+      "serverError": "שגיאה בשליחה לשרת"
+    }
+  },
+  "tags": {
+    "Gluten": "גלוטן",
+    "peanuts": "בוטנים",
+    "soya": "סויה",
+    "milk": "חלב",
+    "eggs": "ביצים",
+    "kosher": "כשר",
+    "vegan": "טבעוני"
   }
+
+
 }

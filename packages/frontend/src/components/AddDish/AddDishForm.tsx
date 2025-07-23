@@ -1,12 +1,10 @@
-
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './AddDishForm.css';
 import { addMenuAction } from '../../services/menuActionService';
 import { AssignedMenuItem, MenuAction, MenuActionData, User } from '@eventix/shared';
 import { useParams } from 'react-router-dom';
-import { useEffect } from 'react'
 import { fetchAuthenticatedUser } from '../../services/usersService';
-
+import { useTranslation } from 'react-i18next'; // 🟢 ייבוא ה־t
 
 interface Category {
   id: string;
@@ -20,6 +18,8 @@ interface AddDishFormProps {
 }
 
 const AddDishForm: React.FC<AddDishFormProps> = ({ onClose, onDishAdded, categories }) => {
+  const { t }: any = useTranslation(); // 🟢 שימוש ב־t
+
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [imageUrl, setImageUrl] = useState('');
@@ -27,42 +27,45 @@ const AddDishForm: React.FC<AddDishFormProps> = ({ onClose, onDishAdded, categor
   const [error, setError] = useState('');
   const { eventId } = useParams<{ eventId: string }>();
   const [userid, setUserId] = useState<string>();
+  const [Tags, setTags] = useState<string[]>([]);
+
   const toggleTags = (value: string) => {
-        setTags(prev => prev.includes(value) ? prev.filter(v => v !== value) : [...prev, value]);
-    };
-    const [Tags, setTags] = useState<string[]>([]);
+    setTags(prev => prev.includes(value) ? prev.filter(v => v !== value) : [...prev, value]);
+  };
+
   useEffect(() => {
     const getUser = async () => {
       const user: User = await fetchAuthenticatedUser();
       setUserId(user.id);
-    }
+    };
     getUser();
-  }, [])
-  const handleSubmit = async (e: React.FormEvent) => {
+  }, []);
 
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!name || !selectedCategoryId) {
-      setError('שם המנה והקטגוריה הם שדות חובה');
+      setError(t('addDishForm.errors.nameAndCategoryRequired'));
       return;
     }
     if (!eventId) {
-      setError(' eventId הם שדות חובה');
+      setError(t('addDishForm.errors.eventIdRequired'));
       return;
     }
     if (!userid) {
-      setError(' userid הם שדות חובה');
+      setError(t('addDishForm.errors.userIdRequired'));
       return;
     }
-    // כאן יוצרים את האובייקט
+
     const actionData: MenuActionData = {
       name,
       notes: description,
       categoryId: selectedCategoryId,
       isCategory: false,
-      tags:Tags,
+      tags: Tags,
       position: 2
     };
+
     const menuAction: MenuAction = {
       id: "",
       eventId: eventId,
@@ -70,31 +73,31 @@ const AddDishForm: React.FC<AddDishFormProps> = ({ onClose, onDishAdded, categor
       actionType: 'add_dish',
       actionData: actionData,
       timestamp: new Date(),
+    };
 
-    }
     try {
-      const response = await addMenuAction(menuAction)
+      const response = await addMenuAction(menuAction);
       onDishAdded(name);
       onClose();
     } catch (err) {
-      setError('שגיאה בשליחה לשרת');
+      setError(t('addDishForm.errors.serverError'));
     }
   };
 
   return (
     <div className="modal-overlay">
       <div className="modal-content">
-        <h2>הוספת מנה חדשה</h2>
+        <h2>{t('addDishForm.title')}</h2>
         {error && <p style={{ color: 'red' }}>{error}</p>}
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <input
             type="text"
-            placeholder="שם המנה"
+            placeholder={t('addDishForm.namePlaceholder')}
             value={name}
             onChange={(e) => setName(e.target.value)}
           />
           <textarea
-            placeholder="תיאור"
+            placeholder={t('addDishForm.descriptionPlaceholder')}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
           />
@@ -103,7 +106,7 @@ const AddDishForm: React.FC<AddDishFormProps> = ({ onClose, onDishAdded, categor
             onChange={(e) => setSelectedCategoryId(e.target.value)}
             required
           >
-            <option value="">בחר קטגוריה</option>
+            <option value="">{t('addDishForm.selectCategory')}</option>
             {categories
               .filter((cat) => cat.item && cat.item.isCategory === true)
               .map((cat) => (
@@ -112,37 +115,41 @@ const AddDishForm: React.FC<AddDishFormProps> = ({ onClose, onDishAdded, categor
                 </option>
               ))}
           </select>
-         <div style={{ marginBottom: "15px" }}>
-          <label style={{ display: "block", fontWeight: "bold", marginBottom: "10px" }}>תגיות:</label>
-          <div style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '10px',
-          }}>
-            {["Gluten", "peanuts", "soya", "milk", "eggs", "kosher", "vegan"].map(tag => (
-              <label key={tag} style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '5px',
-                minWidth: '120px',
-                border: '1px solid #ccc',
-                padding: '5px 10px',
-                borderRadius: '6px',
-                backgroundColor: '#F9F9F9'
-              }}>
-                <input
-                  type="checkbox"
-                  checked={Tags.includes(tag)}
-                  onChange={() => toggleTags(tag)}
-                />
-                {tag}
-              </label>
-            ))}
+
+          <div style={{ marginBottom: "15px" }}>
+            <label style={{ display: "block", fontWeight: "bold", marginBottom: "10px" }}>
+              {t('addDishForm.tagsLabel')}:
+            </label>
+            <div style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '10px',
+            }}>
+              {["Gluten", "peanuts", "soya", "milk", "eggs", "kosher", "vegan"].map(tag => (
+                <label key={tag} style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  minWidth: '120px',
+                  border: '1px solid #ccc',
+                  padding: '5px 10px',
+                  borderRadius: '6px',
+                  backgroundColor: '#F9F9F9'
+                }}>
+                  <input
+                    type="checkbox"
+                    checked={Tags.includes(tag)}
+                    onChange={() => toggleTags(tag)}
+                  />
+                  {t(`tags.${tag}`)}
+                </label>
+              ))}
+            </div>
           </div>
-        </div>
-          <button type="submit">אישור</button>
+
+          <button type="submit">{t('addDishForm.submitButton')}</button>
         </form>
-        <button onClick={onClose} style={{ marginTop: '10px' }}>ביטול</button>
+        <button onClick={onClose} style={{ marginTop: '10px' }}>{t('addDishForm.cancelButton')}</button>
       </div>
     </div>
   );
