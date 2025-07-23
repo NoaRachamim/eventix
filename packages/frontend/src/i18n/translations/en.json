@@ -96,6 +96,18 @@
     "emailExists": "Email already registered. Please login",
     "error": "Google login error"
   },
+  "Decision": {
+  "parasha": "{{parasha}}",
+  "title": "Where will you be this Shabbat?",
+  "count": "{{count}} people plan to be here",
+  "priority_people": "⭐ Priority People",
+  "other_people": "Other Friends",
+  "confirm_button": "Confirm: I'll be at {{location}}",
+  "maybe_button": "Maybe: Might be at {{location}}",
+  "no_data": "No Shabbat data to display.",
+  "error_saving": "Error saving plan",
+  "save_failed": "Error saving plan: {{message}}"
+},
   "EventCard": {
     "id": "ID",
     "role": "Role",

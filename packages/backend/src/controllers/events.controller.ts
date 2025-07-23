@@ -9,7 +9,11 @@ import { getEventPreviewHtml } from '../services/events.service';
 import fs from 'fs';
 import { JwtPayload } from 'jsonwebtoken';
 import { UserEventService } from '../services/event_user.service';
+import { getMonthlyEventCreationStats } from '../services/events.service';
+//import { getAllUsers } from '../services/users.service';
+
 import {supabase} from '../services/database.service';
+
 
 const userEventService = new UserEventService();
 export const eventsController = {
@@ -325,5 +329,18 @@ console.log(newShareLink)
       console.error('Join error:', err);
       return res.status(500).json({ success: false, error: 'Internal server error' });
     }
-  }
+  },
+  getMonthlyEventStats: async (req: Request, res: Response) => {
+    try {
+      // אפשר לקבל פרמטר שנה מה-query, ברירת מחדל לשנה הנוכחית
+      const year = parseInt(req.query.year as string) || new Date().getFullYear();
+      const stats = await getMonthlyEventCreationStats(year);
+      res.json({ success: true, year, data: stats });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
+ 
+  
 };
+
