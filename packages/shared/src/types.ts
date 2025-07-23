@@ -212,6 +212,7 @@ export interface AssignedMenuItem{
 export interface AssignedMenuResponse {
     success: boolean;
     eventName?: string;
+    eventCreatorID?: string;
     assignedMenuItems: AssignedMenuItem[];
     error?: string;
 }
@@ -267,6 +268,34 @@ export interface AttendeesResponse {
     error?: string;
 }
 //# sourceMappingURL=types.d.ts.map
+
+
+export interface AccountUser {
+    name: string;
+    profile_image: string;
+  }
+
+  export interface UsersInAccountResponse {
+    success: boolean;
+    accountName: string;
+    data: AccountUser[];
+    error?: string;
+  }
+
+export type LocationType = 'home' | 'inlaws' | 'parents'|'friends' | 'other';
+
+export interface AccountLocation {
+  id:string;
+  name: string;
+  address: string;
+  locationType: LocationType;
+}
+
+export interface LocationsInAccountResponse {
+  success: boolean;
+  data: AccountLocation[];
+  error?: string;
+}
 export interface ShabbatDataForFrontend {
     dateEnglish: string;
     dateHebrew: string;

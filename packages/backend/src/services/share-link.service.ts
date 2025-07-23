@@ -1,7 +1,7 @@
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 import { getEventAttendees, getEventById } from './events.service';
-import { Attendee, Event, EventDetailsView, ShareLinkFullEvent, ShareLinkErrorResult, ShareLinkNotAuthenticatedSuccess } from '@eventix/shared/src/types';
+import { Attendee, Event, EventDetailsView, ShareLinkFullEvent, ShareLinkErrorResult, ShareLinkNotAuthenticatedSuccess } from '@eventix/shared';
 
 
 
@@ -12,7 +12,8 @@ export async function getShareTokenByEventId(
     .from('share_link') // או tableName אם יש לך משתנה מוגדר
     .select('token')
     .eq('event_id', eventId)
-    .single(); // מצפה לרשומה אחת בלבד
+    // .single();
+    .limit(1).maybeSingle() // מצפה לרשומה אחת בלבד אם קיימות כמה שורות לאותו event_id
   if (error) {
     console.error('Error fetching share token:', error);
     return null;

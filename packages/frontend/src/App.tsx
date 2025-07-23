@@ -14,12 +14,15 @@ import EventShareRouter from './components/EventShare/EventShareRouter';
 import EventsList from './components/EventsList';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
+import ProfileSettings from './components/Shabatix/ProfileSetting';
 // 🧩 Context לשיתוף WebSocket
 
 import AppHome from './components/HomePage';
 import MenuDisplay from './components/MenuDisplay';
 import NavBar from './components/NavBar';
 import SignupForm from './components/Signup/SignupForm';
+import ShareRemindersScreen from './components/ShareRemindersScreen';
+
 import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
 import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
 import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
@@ -97,10 +100,9 @@ function App() {
               <Route path="/ShareLocationFriends" element={<ShareLocationSecond />} />
               <Route path="/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
+              <Route path="/shabbat-profile" element={<ProfileSettings />} />
 
-              
-
-
+              <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
               <Route path="*" element={<div>404 Not Found</div>} />
               <Route path="/Analytics" element={<Analytics />} />
               <Route path='/bar' element={<MonthlyActiveUsersByApp />} />

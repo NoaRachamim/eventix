@@ -396,17 +396,6 @@
     "birthday": "יום הולדת",
     "cancel": "ביטול"
   },
-  "AppHome": {
-    "shabat_title": "סינכרון שבתות",
-    "shabat_second_title": "תיאום שבועי",
-    "shabat_description": "תאמו עם המשפחה והחברים איפה לבלות בשבת ובחגים",
-    "event_title": "תכנון אירועים ",
-    "event_second_title": "תיאום פוטלק (Potluck)",
-    "event_description": "ארגון אירועי פוטלאק עם תיאום חכם של מזון ומניעת כפילויות",
-    "meal_train_title": "רכבת ארוחות (meal train) ",
-    "meal_train_second_title": "תיאום טיפול",
-    "meal_train_description": "תמיכה במשפחות בזמנים מאתגרים עם תיאום הספקת ארוחות"
-  },
   "undoAction": {
     "undoMainButton": "ביטול פעולה אחרונה",
     "alerts": {
@@ -490,5 +479,60 @@
     "download_json_desc": "קובץ מלא למפתחים",
     "export_sheets": "📊 ייצוא ל-Google Sheets",
     "export_sheets_desc": "צור גיליון בדרייב"
+  },
+  "AppHome": {
+    "shabat_title": "סינכרון שבתות",
+    "shabat_second_title": "תיאום שבועי",
+    "shabat_description": "תאמו עם המשפחה והחברים איפה לבלות בשבת ובחגים",
+    "event_title": "תכנון אירועים ",
+    "event_second_title": "תיאום פוטלק (Potluck)",
+    "event_description": "ארגון אירועי פוטלאק עם תיאום חכם של מזון ומניעת כפילויות",
+    "meal_train_title": "רכבת ארוחות (meal train) ",
+    "meal_train_second_title": "תיאום טיפול",
+    "meal_train_description": "תמיכה במשפחות בזמנים מאתגרים עם תיאום הספקת ארוחות"
+  },
+  "ProfileSetting": {
+    "title": "פרופיל והגדרות",
+    "account_members": "חברי החשבון",
+    "invite_family": "הזמן בן משפחה",
+    "invite_description": " שלחו קישור כדי להוסיף מישהו לחשבון הזה",
+    "share_invite_link": "📱 שתף קישור הזמנה",
+    "my_locations": "המיקומים שלי",
+    "sharing_privacy": "שיתוף ופרטיות",
+    "add": "+ הוספה",
+    "edit": "עריכה"
+  },
+  "LocationModal": {
+    "editTitle": "עריכת מיקום",
+    "addTitle": "הוספת מיקום חדש",
+    "name": "שם",
+    "address": "כתובת",
+    "street": "רחוב",
+    "houseNumber": "מספר בית",
+    "city": "עיר",
+    "type": "סוג מיקום",
+    "selectType": "בחר סוג",
+    "home": "🏠 בית",
+    "parents": "👨‍👩‍👧‍👦 הורים",
+    "inlaws": "👰 חמות",
+    "friends": "👥 חברים",
+    "other": "📍 אחר",
+    "save": "שמירה",
+    "update": "עדכון"
+  },
+  "Errors": {
+    "unauthorized": "הגישה חסומה למשתמשים לא מחוברים. היכנס לחשבונך כדי להמשיך.",
+    "users": "אירעה שגיאה בעת טעינת המשתמשים. נסה שוב מאוחר יותר.",
+    "locations": "אירעה שגיאה בעת טעינת מיקומים. אנא נסה שוב.",
+    "general": "שגיאה בלתי צפויה. אנא נסה שוב או פנה לתמיכה."
+  },
+  "Success": {
+    "locationSaved": "📍 המיקום נשמר בהצלחה!",
+    "locationUpdated": "📍 המיקום עודכן בהצלחה!"
+  },
+  "Validation": {
+    "required": "יש למלא את כל השדות",
+    "house_number_numeric": "מספר הבית צריך להיות מספר בלבד",
+    "address_must_contain_number": "הכתובת חייבת להכיל מספר בית"
   }
 }
