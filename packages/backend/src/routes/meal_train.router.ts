@@ -9,4 +9,6 @@ router.post('/', MealTrainController.createMealTrainController);
 router.get('/my/:mealTrainId', authMiddleware, MealTrainController.getMyMealTrainById);
 router.get('/:mealTrainId', authMiddleware, MealTrainController.getMealTrainById);
 
+
+
 export default router;

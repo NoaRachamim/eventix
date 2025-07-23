@@ -1,6 +1,6 @@
 import { FC, useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Event } from '@eventix/shared';
+import { Event } from '@eventix/shared/src';
 import EventCard from './EventCard';
 import EditEvent from './EditEvent';
 import eventsService from '../services/eventsService';
@@ -176,7 +176,7 @@ const EventDetails = () => {
       setTimeout(() => setCopied(false), 2000); // מחזיר את המצב לאחר 2 שניות
     } catch (err) {
       console.error("שגיאה בהעתקה", err);
-    } 
+    }
   };
 const message = `היי! ראיתי אירוע שיכול לעניין אותך 🎉\n\n${fullUrl}`;
 const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
@@ -215,13 +215,23 @@ const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
         <h2>{t('EventDetails.event details')} </h2>
         {loading && <p>{t('EventDetails.loading details')}...</p>}
         {error && <p style={{ color: 'red' }}>{error}</p>}
-        {selectedEvent && <EventCard event={selectedEvent} />}
-        {selectedEvent?.thumbnail && (
-          <img
-            src={getImageUrl(selectedEvent.thumbnail)}
-            alt={selectedEvent.title}
-            style={{ maxWidth: '100%', borderRadius: '8px', marginTop: '10px' }}
-          />
+        {selectedEvent && (
+          <div className="max-w-md mx-auto bg-gray-50 p-4 rounded-xl shadow-lg border border-gray-200 mb-6">
+            {selectedEvent.thumbnail ? (
+              <div className="flex justify-center mb-4">
+                <img
+                  src={getImageUrl(selectedEvent.thumbnail)}
+                  alt={selectedEvent.title}
+                  className="max-w-md w-full rounded-xl shadow-md object-cover"
+                />
+              </div>
+            ) : (
+              <div className="flex justify-center mb-4 text-gray-400">
+                <span>אין תמונה לאירוע זה</span>
+              </div>
+            )}
+            <EventCard event={selectedEvent} />
+          </div>
         )}
         <ShowMenu eventId={id != undefined ? id : "123"} />
 
