@@ -1,14 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { FaUserPlus } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
-import { NumCard } from "../services/usersService";
+import { NumCard } from "../services/usersService"; // להשתמש בשירות מותאם אישית
 
-const UserPlusIcon = 
-FaUserPlus as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+const UserPlusIcon = FaUserPlus as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 
 const AnalyticsCards = () => {
-  const [newUsers, setNewUsers] = useState(0);
-  const [loading, setLoading] = useState(true); // מצב טעינה
+  const [newUsers, setNewUsers] = useState<number | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
   const { t }: { t: (key: string) => string } = useTranslation();
 
 useEffect(() => {
@@ -30,70 +30,37 @@ useEffect(() => {
   }, []); // התלות ריקה, כך שהקריאה תתבצע רק כאשר הרכיב נטען
 
   return (
-    <div style={{ backgroundColor: '#fff', minHeight: '100vh', padding: '20px' }}>
-      <div
-        style={{
-          backgroundColor: '#fff',
-          border: '1px solid #dee2e6',
-          borderRadius: '0.5rem',
-          boxShadow: '0 0.5rem 1rem rgba(0, 0, 0, 0.15)',
-          transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-          maxWidth: '300px',
-          margin: '0 auto',
-        }}
-      >
-        <div
-          style={{
-            backgroundColor: '#f8f9fa',
-            borderBottom: '1px solid #dee2e6',
-            borderTopLeftRadius: '0.5rem',
-            borderTopRightRadius: '0.5rem',
-            padding: '1rem',
-          }}
-        >
-          <h5 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 600, color: '#6c757d' }}>
+    <div className="bg-gray-100 h-screen grid place-items-center">
+      <div className="bg-white border border-gray-200 rounded-lg shadow-lg transition-transform duration-300 ease-in-out max-w-xs w-full hover:scale-105">
+        <div className="bg-gray-50 border-b border-gray-200 rounded-t-lg p-4">
+          <h5 className="m-0 text-xl font-semibold text-gray-600">
             {t('NewUsersCard.title')}
           </h5>
         </div>
-        <div style={{ padding: '1.5rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center' }}>
-            <UserPlusIcon style={{ fontSize: '2.5rem', color: '#06653fff', marginRight: '0.75rem' }} />
+        <div className="p-6">
+          <div className="flex items-center">
+            <UserPlusIcon className="text-4xl text-green-600 mr-4" />
             {loading ? (
-              <div className="spinner" style={{ border: '2px solid #045937ff', borderRadius: '50%', width: '1rem',
-              height: '1rem', borderTop: '2px solid transparent', animation: 'spin 1s linear infinite', marginRight: '0.75rem' }} />
+              <h4 className="m-0 text-3xl font-bold text-gray-700">
+                {t('common.loading')}...
+              </h4>
+            ) : error ? (
+              <h4 className="m-0 text-xl font-bold text-red-600">
+                {t('common.error')}: {error}
+              </h4>
             ) : (
-              <h4 style={{ margin: 0, fontSize: '2rem', fontWeight: 600, color: '#343a40' }}>
-                {newUsers}
+              <h4 className="m-4 text-3xl font-bold text-gray-800">
+                {newUsers !== null ? newUsers : t('common.noData')}
               </h4>
             )}
           </div>
-          <p style={{ margin: 0, fontSize: '1rem', color: '#495057' }}>
+          <p className="m-0 text-base text-gray-700 mt-0">
             {t('NewUsersCard.description')}
           </p>
         </div>
       </div>
-      <style>
-        {`
-          @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-          }
-        `}
-      </style>
     </div>
   );
 };
 
 export default AnalyticsCards;
-
-
-
-
-
-
-
-
-
-
-
-

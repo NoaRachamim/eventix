@@ -537,23 +537,23 @@ export async function calculateEventDistribution() {
     }
 
     const distribution = {
-        '1-10': 0,
-        '11-20': 0,
-        '21-50': 0,
-        '50+': 0
+        '0-1': 0,
+        '2-3': 0,
+        '4-5': 0,
+        '6+': 0
     };
 
     // עדכון התפלגות האירועים
     events.forEach(event => {
         const count = eventCountMap.get(event.id) || 0;
-        if (count >= 1 && count <= 10) {
-            distribution['1-10']++;
-        } else if (count >= 11 && count <= 20) {
-            distribution['11-20']++;
-        } else if (count >= 21 && count <= 50) {
-            distribution['21-50']++;
-        } else if (count > 50) {
-            distribution['50+']++;
+        if (count >= 0 && count <= 1) {
+            distribution['0-1']++;
+        } else if (count >= 2 && count <= 3) {
+            distribution['2-3']++;
+        } else if (count >= 4 && count <= 5) {
+            distribution['4-5']++;
+        } else if (count > 5) {
+            distribution['6+']++;
         }
     });
 

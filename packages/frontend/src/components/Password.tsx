@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
 
@@ -196,7 +196,6 @@ function ChangePasswordPrompt({ onClose }: { onClose: () => void }) {
                 >
                     {t('ChangePassword.closeButton')}
                 </button>
-                <ToastContainer aria-label="Toast notifications container" position="top-center" autoClose={3000} />
             </div>
         </div>
     );

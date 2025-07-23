@@ -24,10 +24,10 @@ const EventDistributionChart = () => {
                 const distribution = await userevent();
                 if (distribution && typeof distribution === 'object') {
                     const chartData: EventData[] = [
-                        { range: '1-10', count: distribution['1-10'] || 0 },
-                        { range: '11-20', count: distribution['11-20'] || 0 },
-                        { range: '21-50', count: distribution['21-50'] || 0 },
-                        { range: '50+', count: distribution['50+'] || 0 },
+                        { range: '0-1', count: distribution['0-1'] || 0 },
+                        { range: '2-3', count: distribution['2-3'] || 0 },
+                        { range: '4-5', count: distribution['4-5'] || 0 },
+                        { range: '6+', count: distribution['6+'] || 0 },
                     ];
                     setData(chartData);
                 } else {
@@ -46,13 +46,23 @@ const EventDistributionChart = () => {
     }, []);
 
     const colors = ['#008FFB', '#00E396', '#FEB019', '#FF4560'];
+    const series = [
+        {
+            name: 'Event Distribution',
+            data: data.map((item, index) => ({
+                x: item.range,
+                y: item.count,
+                fillColor: colors[index % colors.length],
+            })),
+        },
+    ];
 
     const options: ApexOptions = {
         chart: {
             type: 'bar',
+            height: 400,
             zoom: { enabled: true },
-            toolbar: { show: false },
-            background: '#f0f0f0' 
+            toolbar: { show: true },
         },
         plotOptions: {
             bar: {
@@ -61,57 +71,49 @@ const EventDistributionChart = () => {
                 columnWidth: '50%',
             },
         },
-        tooltip: {
-            shared: true,
-            intersect: false,
-            style: {
-                fontSize: isMobile ? '10px' : '12px',
-            },
-            marker: {
-                show: true,
-            },
-        },
         xaxis: {
             categories: data.length > 0 ? data.map(item => item.range) : ['No Data'],
             labels: {
                 rotate: isMobile ? -45 : 0,
-                style: { fontSize: isMobile ? '10px' : '12px' },
+                style: {
+                    fontSize: isMobile ? '10px' : '12px',
+                },
             },
+            tickAmount: isMobile ? 5 : undefined,
         },
         yaxis: {
-            title: { text: 'Event Count' },
+            title: {
+                text: 'Event Count',
+            },
             labels: {
-                style: { fontSize: isMobile ? '10px' : '12px' },
+                style: {
+                    fontSize: isMobile ? '10px' : '12px',
+                },
             },
         },
-        colors: colors.slice(0, data.length), // צבעים לכל סדרות הנתונים
-    };
-
-    const series = [
-        {
-            name: 'Event Distribution',
-            data: data.length > 0 ? data.map(item => item.count) : [0],
+        colors: colors.slice(0, data.length), // מבטח שהצבעים יותאמו למספר העמודות
+        grid: {
+            padding: {
+                left: isMobile ? 0 : 20,
+                right: isMobile ? 0 : 20,
+            },
         },
-    ];
-
+        tooltip: {
+            shared: true,
+            intersect: false,
+        },
+    };
 
     if (loading) return <div>Loading...</div>;
     if (error) return <div>Error: {error}</div>;
 
     return (
-        <div className="bg-white rounded-2xl shadow-md p-4 sm:p-6 max-w-5xl mx-auto">
-            <h2 className="text-xl sm:text-2xl font-bold text-gray-800 text-center">
+        <div className="bg-white rounded-2xl shadow-md p-6 max-w-5xl mx-auto">
+            <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
                 Event Distribution Chart
             </h2>
-            <div className="overflow-x-auto">
-                <div className="min-w-[420px]">
-                    <ApexChart
-                        options={options}
-                        series={series}
-                        type="bar"
-                        height={400}
-                    />
-                </div>
+            <div style={{ minWidth: '600px', maxWidth: '100%' }}>
+                <ApexChart options={options} series={series} type="bar" height={400} width="100%" />
             </div>
         </div>
     );
