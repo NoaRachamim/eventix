@@ -167,7 +167,18 @@ export const menuActionsController = {
       });
     }
   },
-
+  getMenuActionsByUserId: async (req: Request, res: Response) => {
+    const { eventId, userId } = req.params;
+    try {
+      const menuActions = await getMenuActionsByUserId();
+      return res.status(200).json({
+        success: true,
+        data: menuActions,
+      });
+    } catch (error: any) {
+      return res.status(500).json({ success: false, error: error.message });
+    }
+  },
   exportJSONmenu: async (req: Request, res: Response) => {
     const { eventId } = req.params;
 

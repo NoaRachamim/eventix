@@ -484,6 +484,7 @@
 
     "no_location_alert": "Please select a location",
     "load_error": "Failed to load locations. Please try again later."
+  }
   },
   "undoAction": {
     "undoMainButton": "undo last action",
@@ -491,8 +492,7 @@
       "noAction": "No recent actions",
       "error": "Error occurred while undoing the action",
       "success": "Action undone successfully"
-    }
-  },
+    },
   "ShabbatSyncAnalytics": {
     "title": "Plans This Week",
     "description": "Number of synced plans for this week"

@@ -12,11 +12,13 @@ const UndoButton: React.FC = () => {
     const [userId, setUserId] = useState<string | null>(null);
     const { eventId } = useParams<{ eventId: string }>();
     const { send: sendSocket } = useSendSocketMessage();
-
+    const [menuActions, setMenuActions] = useState<MenuAction[]>([]);
     useEffect(() => {
         const getUser = async () => {
             const user: User = await fetchAuthenticatedUser();
             setUserId(user.id);
+            const menuActions: MenuAction[] = await fetchMenuActions(eventId || "");
+            setMenuActions(await fetchMenuActions(eventId || ""));
         }
         getUser();
     }, []);
@@ -38,12 +40,11 @@ const UndoButton: React.FC = () => {
     };
 
     const undoAction = async () => {
-        const menuActions: MenuAction[] = await fetchMenuActions(eventId || "");
+        setMenuActions(await fetchMenuActions(eventId || ""));
         if (!menuActions || menuActions.length === 0) {
             toast.error(t("undoAction.alerts.noAction"));
             return;
         }
-
         const menuActionsForThisUser = menuActions.filter(item => item.userId === userId);
         if (menuActionsForThisUser.length === 0) {
             toast.error(t("undoAction.alerts.noAction"));
@@ -76,5 +77,3 @@ const UndoButton: React.FC = () => {
     );
 }
 export default UndoButton;
-
-

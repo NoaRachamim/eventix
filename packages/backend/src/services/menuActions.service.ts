@@ -1022,4 +1022,36 @@ export async function canEditOrRemoveDish(eventId: string, userId: string): Prom
     return false;
   return isCreatedBy.createdBy === userId;
 }
+export async function getMenuActionsByUserId(eventId: string, userId: string) {
+  const { data, error } = await supabase
+    .from('menuaction')
+    .select('*')
+    .eq('eventid', eventId)
+    .eq('userid', userId);
 
+  if (error) {
+    console.error("שגיאה בשליפת פעולות התפריט:", error);
+    throw new Error(error.message);
+  }
+
+  if (!data) return [];
+  filterUndoneActions(data);
+  return data.map(row => ({
+    id: row.id,
+    eventId: row.eventid,
+    userId: row.userid,
+    actionType: row.actiontype,
+    timestamp: row.timestamp,
+    actionData: {
+      itemId: row.itemid,
+      name: row.name,
+      notes: row.notes,
+      tags: row.tags,
+      assignedTo: row.assignedto,
+      categoryId: row.categoryid,
+      position: row.position,
+      newPosition: row.newposition,
+      isCategory: row.iscategory
+    }
+  }));
+}
