@@ -220,7 +220,8 @@
     "unassign": "הסר שיוך",
     "assign_to_user": "שייך",
     "no_dishes_in_category": "אין מנות לקטגוריה זו.",
-    "no_event_id": "לא סופק מזהה אירוע."
+    "no_event_id": "לא סופק מזהה אירוע.",
+    "error_drag_dish": "אי אפשר להעביר מנה לקטגוריה אחרת"
   },
   "EventPreview": {
     "menu": "תפריט",

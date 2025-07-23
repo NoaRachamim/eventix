@@ -154,7 +154,10 @@
     "unassign": "Unassign",
     "assign_to_user": "Assign",
     "no_dishes_in_category": "No dishes in this category.",
-    "no_event_id": "No event ID provided."
+    "no_event_id": "No event ID provided.",
+    "error_drag_dish": "You cannot move a dish to a different category"
+
+
   },
   "EditEvent": {
     "edit event": "Edit Event",

@@ -308,7 +308,7 @@ const MenuDisplay: React.FC = () => {
     if (type === 'dish') {
       // מוודא שהמנה נגררת רק בתוך אותה קטגוריה
       if (destination.droppableId !== source.droppableId) {
-        alert('אי אפשר להעביר מנה לקטגוריה אחרת');
+        alert(t('MenuDisplay.error_drag_dish'));
         return;
       }
 
