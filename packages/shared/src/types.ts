@@ -357,7 +357,6 @@ export interface connectionLocations{
   accountIdB:string,
   locationIdB:string,
 }
-<<<<<<< HEAD
 export interface MealTrains {
   id: string,
   name: string,
@@ -370,8 +369,7 @@ export interface MealTrains {
   deliveryTime: string
   adminUserId: string
   shareToken: string
-  createdAt: Date,
-  photo: File
+  createdAt: Date
 }
 
 export interface MealTrainResponse extends BaseResponse{
@@ -379,7 +377,6 @@ export interface MealTrainResponse extends BaseResponse{
     data: MealTrains;
     error?: string;
 }
-=======
 export interface Location {
   id: string;
   name: string;
@@ -388,5 +385,4 @@ export interface Location {
 }
 
 
->>>>>>> 4b99dedfd71ef7e8933ca21ec7ab1766c142803f
 //# sourceMappingURL=types.d.ts.map

@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
-import { createMealTrain, getMealTrainsForUser } from '../services/meal_trains.sevice';
+import { createMealTrain, getMealTrainsForUser } from '../services/meal_trains.service';
 import { MealTrainResponse } from '@eventix/shared';
-import { getMealTrainById } from 'src/services/meal_train.service';
+import { getMealTrainById, getMealTrainDate } from '../services/meal_trains.service';
 export const MealTrainController = {
  getMealTrains:async(req: Request, res: Response)=> {
   try {
@@ -40,7 +40,7 @@ export const MealTrainController = {
 
  
     const mealTrain = await createMealTrain({
-        name,
+     name,
       address,
       startDate,
       endDate,
@@ -49,10 +49,8 @@ export const MealTrainController = {
       dietaryInfo,
       deliveryTime,
       adminUserId,
-      shareToken,
+   shareToken,
       createdAt,
-    
-      
     });
 
         return res.status(201).json({
