@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from 'react-router-dom';
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { FaEnvelope, FaLock } from "react-icons/fa";
 import styles from "../css/Login.module.css";
@@ -150,7 +150,6 @@ function Login() {
             {t('Login.create')}
           </button>
         </p>
-        <ToastContainer aria-label="Toast notifications container" position="top-center" autoClose={3000} />
       </div>
     </div>
   );

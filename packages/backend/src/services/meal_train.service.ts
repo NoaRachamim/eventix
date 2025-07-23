@@ -80,8 +80,7 @@ const availableDates = totalDates - bookedDates;
 
 import { columnMappings, mapKeys } from './column.mapper'
 import { MealTrains } from '@eventix/shared';
-import { log } from 'util';
-const { toCamel, toSnake } = columnMappings.events;
+const { toCamel } = columnMappings.events;
 
 export async function getMealTrainById(id: string): Promise<MealTrains | null> {
    console. log("getMealTrainById", id);
@@ -132,3 +131,4 @@ export async function getMealTrainDate(volunteerUserId: string, mealTrainDateId:
 
   return data;
 }
+
