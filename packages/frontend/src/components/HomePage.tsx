@@ -19,7 +19,7 @@ function AppHome() {
            const result = await userAccount(userId);
            const r=JSON.stringify(result.accountId)
            if(r==="" || r===undefined)
-             alert("כאן צריך לנתב לרישום")
+             navigate("/shabbat-signUp");
             else{
               alert("כאן צריך לנתב לשבתות")
             }

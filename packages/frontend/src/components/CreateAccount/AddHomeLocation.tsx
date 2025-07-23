@@ -5,18 +5,45 @@ import { NewAccountData } from './OnboadingFlow';
 interface Props {
   onNext: () => void;
   onBack: () => void;
-  data:NewAccountData;
-  setData:React.Dispatch<React.SetStateAction<NewAccountData>>;
+  data: NewAccountData;
+  setData: React.Dispatch<React.SetStateAction<NewAccountData>>;
 }
 
 function AddHomeLocation({ onNext, onBack, data, setData }: Props) {
   const { t }: { t: (key: string) => string } = useTranslation();
 
+  const AddHomeLocationToAccount = async () => {
+    try {
+      const response = await fetch('/api/onboarding/complete', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+
+        body: JSON.stringify({
+          userId: data.id,
+          email: data.email,
+          accountName: data.accountName,
+          homeLocation: {
+            name: data.homeLocation.name,
+            address: data.homeLocation.address,
+          },
+          locationType: 'home',
+
+        })
+
+      });
+
+        onNext();
+    } catch (error) {
+      console.error('Error adding home location:', error);
+    }
+  }
   return (
     <div className="min-h-screen bg-gray-50 font-sans">
       {/* Header */}
       <div className="bg-white px-5 py-4 border-b border-gray-200 flex items-center sticky top-0 z-50">
-        <button 
+        <button
           onClick={onBack}
           className="text-lg text-blue-500 cursor-pointer mr-4 hover:text-blue-700"
         >
@@ -32,7 +59,7 @@ function AddHomeLocation({ onNext, onBack, data, setData }: Props) {
         <div className="text-2xl font-semibold text-gray-800 mb-3 text-center">
           {t('where_is_home') || 'Where is "home" for you?'}
         </div>
-        
+
         <div className="text-sm text-gray-600 mb-8 text-center">
           {t('main_location_subtitle') || 'This will be your main location for Shabbat planning'}
         </div>
@@ -45,7 +72,7 @@ function AddHomeLocation({ onNext, onBack, data, setData }: Props) {
           <input
             type="text"
             value={data.homeLocation.name}
-            onChange={(e) => setData(prev =>({
+            onChange={(e) => setData(prev => ({
               ...prev,
               homeLocation: {
                 ...prev.homeLocation,
@@ -65,22 +92,21 @@ function AddHomeLocation({ onNext, onBack, data, setData }: Props) {
           <input
             type="text"
             value={data.homeLocation.address}
-            onChange={(e) => setData(prev=>({
+            onChange={(e) => setData(prev => ({
               ...prev,
               homeLocation: {
                 ...prev.homeLocation,
                 address: e.target.value
               }
-            }))}            
+            }))}
             placeholder="בנמיני 2, תל אביב"
             className="w-full px-4 py-3.5 border-2 border-gray-200 rounded-lg text-base box-border outline-none focus:border-blue-500"
           />
         </div>
 
         {/* Location Preview */}
-        <div className={`bg-white border-2 rounded-lg p-4 my-4 flex items-center ${
-          data.homeLocation.name && data.homeLocation.address ? 'border-green-500 bg-green-50' : 'border-gray-200'
-        }`}>
+        <div className={`bg-white border-2 rounded-lg p-4 my-4 flex items-center ${data.homeLocation.name && data.homeLocation.address ? 'border-green-500 bg-green-50' : 'border-gray-200'
+          }`}>
           <div className="w-11 h-11 rounded-lg flex items-center justify-center mr-3 text-lg bg-blue-100 text-blue-800">
             🏠
           </div>
@@ -103,7 +129,9 @@ function AddHomeLocation({ onNext, onBack, data, setData }: Props) {
 
         {/* Primary Button */}
         <button
-          onClick={onNext}
+          onClick={() => {
+            AddHomeLocationToAccount();
+          }}
           className="w-full px-4 py-4 bg-blue-500 text-white border-none rounded-lg text-base font-semibold cursor-pointer mt-5 hover:bg-blue-600 transition-colors"
         >
           {t('add_location') || 'Add Location'}

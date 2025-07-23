@@ -6,8 +6,10 @@ import AddLocations from './AddLocations';
 import InvitePartners from './InvitePartners';
 import SharingHome from './SharingHome';
 import OnboardingComplete from './OnboadingComplete';
+import { UUID } from 'crypto';
 
 export interface NewAccountData {
+  id?: string;
   name: string;
   email: string;
   accountName: string;
@@ -18,10 +20,10 @@ export interface NewAccountData {
   };
   invitedPartnersEmail?: string[];
   additionalLocations?: {
-     name: string; 
-     address: string 
-     type?:string;
-    }[];
+    name: string;
+    address: string
+    type?: string;
+  }[];
   sharedWithFamily?: boolean;
 }
 
@@ -82,7 +84,7 @@ function OnboardingFlow() {
       data={formData}
       setData={setFormData} />,
     <OnboardingComplete
-    data={formData} />,
+      data={formData} />,
   ];
 
   return (

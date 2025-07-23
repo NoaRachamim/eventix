@@ -1,7 +1,9 @@
 import { supabase } from './database.service';
-//import { v4 as uuidv4 } from 'uuid';
 import { LocationType, OnboardingInput } from '@eventix/shared';
-
+type HomeLocation = {
+  name: string;
+  address: string;
+};
 export const createAccountAndLinkToUser = async (
   userId: string,
   accountName: string,
@@ -40,28 +42,36 @@ export const createAccountAndLinkToUser = async (
   }
   return { accountId: account.id };
 };
-// :white_check_mark: פונקציה להוספת מיקום לחשבון
+//פונקציה להוספת מיקום לחשבון
 export const addLocationForAccount = async (
   accountId: string,
-  name: string,
-  address: string,
+  homeLocation: HomeLocation,
   locationType: 'home' | 'parents' | 'inlaws' | 'friends' | 'other'
 ): Promise<{ locationId: string }> => {
+  if (!accountId) {
+    console.error('accountId is missing!');
+    throw new Error('Cannot insert location without valid accountId');
+  }
+  // console.log('Trying to insert location with values:', {
+  //   account_id: accountId,
+  //   name,
+  //   address,
+  //   location_type: locationType,
+  // });
   const { data: location, error } = await supabase
     .from('locations')
-    .insert([{ account_id: accountId, name, address, location_type: locationType }])
+    .insert([{
+      account_id: accountId,
+      name: homeLocation.name,
+      address: homeLocation.address,
+      location_type: locationType
+    }])
     .select()
     .single();
-if (!accountId) {
-  console.error('accountId is missing!');
-  throw new Error('Cannot insert location without valid accountId');
-}
-  if (error) {
-  console.error('Failed to insert location:1', JSON.stringify(error, null, 2));
-  throw new Error('Failed to insert location2');
-}
   if (error || !location) {
-    throw new Error('Failed to insert location3');
+    console.error('Insert error:', error);
+    console.error('Returned location is:', location);
+    throw new Error('Failed to insert location');
   }
   return { locationId: location.id };
 };

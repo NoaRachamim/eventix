@@ -13,10 +13,37 @@ const AddLocations: React.FC<AddLocationsProps> = ({ onNext, onBack, data, setDa
   const { t }: { t: (key: string) => string } = useTranslation();
   const [parentsAddress, setParentsAddress] = useState<string>('');
   const [inlawsAddress, setInlawsAddress] = useState<string>('');
-
+  const locations: { name: string; address: string; type: string }[] = [];
   const handleSaveLocations = (): void => {
-    const locations: { name: string; address: string; type: string }[] = [];
 
+    const AddHomeLocationToAccount = async () => {
+      try {
+        const response = await fetch('/api/onboarding/complete', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+
+          body: JSON.stringify({
+            accountName: data.accountName,
+            homeLocation: {
+              name: data.homeLocation?.name ?? '',
+              address: data.homeLocation?.address ?? '',
+            },
+            locationType: 'parents',
+            additionalLocations: locations
+          })
+
+        });
+        console.log("🔍 Response status:", response.status);
+        console.log("📦 Response headers:", response.headers);
+        console.log("🧾 Raw text:", await response.text());
+
+        //onNext();
+      } catch (error) {
+        console.error('Error adding home location:', error);
+      }
+    }
     if (data.additionalLocations) {
       locations.push(
         ...data.additionalLocations.map(loc => ({

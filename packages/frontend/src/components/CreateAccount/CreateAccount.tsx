@@ -28,6 +28,7 @@ function CreateAccount({ onNext, data, setData }: Props) {
           ...prev,
           id: user.id,
           email: user.email,
+
         }));
       } catch (error: any) {
         console.error('Error fetching user:', error.message);
@@ -54,29 +55,44 @@ function CreateAccount({ onNext, data, setData }: Props) {
   };
 
   const signUp = async () => {
-    try{
+    // שלב 1: בדיקת טופס
+    if (!validate()) return;
+
+    try {
       const response = await fetch('/api/onboarding/complete', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
+
         body: JSON.stringify({
-          name: data.name,
+          userId: data.id, 
           email: data.email,
           accountName: data.accountName,
-          homeLocation: data.homeLocation,
-          additionalLocations: data.additionalLocations,
-        }),
+
+
+        })
+
       });
+      console.log("🔍 Response status:", response.status);
+console.log("📦 Response headers:", response.headers);
+console.log("🧾 Raw text:", response.text);
+
+
       if (!response.ok) {
+
         throw new Error('Failed to create account');
       }
-    }catch (error) {
-      console.error('Error during sign up:', error);
-    if (validate()) {
+
+      // שלב 2: מעבר לשלב הבא
       onNext();
+
+    } catch (error) {
+      console.error('Error during sign up:', error);
+
     }
-  }};
+  };
+
 
   return (
     <div className="max-w-2xl mx-auto p-8">
@@ -104,18 +120,17 @@ function CreateAccount({ onNext, data, setData }: Props) {
             setData((prev) => ({ ...prev, accountName: e.target.value }));
             setErrors((prev) => ({ ...prev, accountName: undefined })); // מנקה שגיאה
           }}
-          className={`w-full px-4 py-3 text-base border-2 rounded-lg box-border focus:outline-none ${
-            errors.accountName ? 'border-red-500' : 'border-gray-300 focus:border-blue-500'
-          }`}
+          className={`w-full px-4 py-3 text-base border-2 rounded-lg box-border focus:outline-none ${errors.accountName ? 'border-red-500' : 'border-gray-300 focus:border-blue-500'
+            }`}
         />
         {errors.accountName && (
           <div className="text-red-500 text-sm mt-1">{errors.accountName}</div>
         )}
       </div>
-        {/* Step Indicator */}
-        <div className="absolute top-[-30px] right-0 bg-black bg-opacity-10 px-2 py-1 rounded-xl text-xs text-gray-600">
-          Step 1/6
-        </div>
+      {/* Step Indicator */}
+      <div className="absolute top-[-30px] right-0 bg-black bg-opacity-10 px-2 py-1 rounded-xl text-xs text-gray-600">
+        Step 1/6
+      </div>
       {/* סוג חשבון – זוגי או אישי */}
       <div className="flex gap-3 mb-2 mt-8 relative">
         <AccountTypeOption
@@ -165,11 +180,10 @@ function AccountTypeOption(props: {
   return (
     <div
       onClick={props.onClick}
-      className={`flex-1 p-5 border-2 rounded-xl cursor-pointer text-center transition-all relative ${
-        props.selected 
-          ? 'border-blue-600 bg-blue-50' 
+      className={`flex-1 p-5 border-2 rounded-xl cursor-pointer text-center transition-all relative ${props.selected
+          ? 'border-blue-600 bg-blue-50'
           : 'border-gray-300 bg-white hover:border-gray-400'
-      }`}
+        }`}
     >
       <div className="text-3xl mb-2">{props.icon}</div>
       <div className="font-bold text-base mb-1">{props.title}</div>

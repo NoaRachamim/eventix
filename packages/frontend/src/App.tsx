@@ -74,7 +74,6 @@ function App() {
           <Router>
             <NavBar />
             <Routes>
-              <Route path="/aaa" element={<OnboardingFlow />} />
               <Route path="/" element={<Login />} />
               <Route path="/login" element={<Login />} />
               <Route path="/login_page" element={<LoginPage />} />
@@ -92,6 +91,7 @@ function App() {
               <Route path="/events-statistics" element={<EventStatisticsCard />} />
               <Route path="/shabbat-statistics" element={<ShabbatSyncAnalytics />} />
               <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
+               <Route path="/shabbat-signUp" element={<OnboardingFlow />} />
             </Routes>
           </Router>
           <ToastContainer aria-label="Toast notifications container" />
