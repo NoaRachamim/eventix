@@ -149,22 +149,21 @@
     "delete error": "Error deleting event"
   },
 
-
-
-    "MenuDisplay": {
-      "loading": "Loading menu...",
-      "title": "Menu for",
-      "no_items": "No categories or dishes to display.",
-      "tags": "Tags",
-      "none": "None",
-      "assigned_to": "Assigned to:",
-      "not_assigned": "Not Assigned",
-      "notes": "Notes:",
-      "unassign": "Unassign",
-      "assign_to_user": "Assign",
-      "no_dishes_in_category": "No dishes in this category.",
-      "no_event_id": "No event ID provided."
-    },
+  "MenuDisplay": {
+    "loading": "Loading menu...",
+    "title": "Menu for",
+    "no_items": "No categories or dishes to display.",
+    "tags": "Tags",
+    "none": "None",
+    "assigned_to": "Assigned to:",
+    "not_assigned": "Not Assigned",
+    "notes": "Notes:",
+    "unassign": "Unassign",
+    "assign_to_user": "Assign",
+    "no_dishes_in_category": "No dishes in this category.",
+    "no_event_id": "No event ID provided."
+  },
+  
     "EditEvent": {
       "create event": "create event",
     "create new event":"create new event",
@@ -214,6 +213,20 @@
     "participants": "Number of participants",
     "copyLink": "Copy link",
     "linkCopied": "Link copied"
+  },
+  "MealEventView ": {
+    "titleMealInvitation": "Go to the meal join screen",
+    "join_meal": "Join this meal",
+    "decline_meal": "No thanks",
+    "meal_menu": "Meal Menu",
+    "participants_list": "Participants",
+    "dish_name": "Dish Name",
+    "dish_brought_by": "Brought By",
+    "participant_name": "Participant",
+    "participant_diet": "Dietary Restriction",
+    "none": "—",
+    "error_prefix": "error",
+    "Unknown error": "Unknown error"
   },
   "CreateMealTrain": {
     "next": "Next",
@@ -308,6 +321,49 @@
     "passwordsMismatch": "Passwords do not match",
     "languageRequired": "Please select a language"
   },
+  "MealEventView": {
+    "addCategory": {
+      "mainButtonName": "Add Category",
+      "insertNewCategory": "Insert New Category",
+      "newCategoryPlaceholder": "Category Name",
+      "addButton": "Add",
+      "cancelButton": "Cancel",
+      "inCorrectInput": {
+        "nothing": "You have not yet entered a category name",
+        "short": "Category name is too short",
+        "startDigit": "Category name can't start with char or digit"
+      },
+      "alert": {
+        "unknownEvent": "unknown event",
+        "unknownUser": "You are not yet identified",
+        "error": "Adding the category failed :",
+        "success": "new category added successfully"
+      },
+      "MealEventView ": {
+        "join_success_message": "🎉 You've joined successfully! A confirmation email has been sent...",
+        "joining_loading": "Joining...",
+        "waitlist_message": "⏳ This event is currently full. You've been added to the waitlist, and we'll email you when there's room. Redirecting to the event page in 10 seconds...",
+        "event_details": "Event Details",
+        "dietary_restrictions": "Dietary Restrictions",
+        "starters": "Starters",
+        "main_course": "Main Course",
+        "titleMealInvitation": "Go to the meal join screen",
+        "join_meal": "Join this meal",
+        "decline_meal": "No thanks",
+        "meal_menu": "Meal Menu",
+        "participants_list": "Participants",
+        "dish_name": "Dish Name",
+        "dish_brought_by": "Brought By",
+        "participant_name": "Participant",
+        "participant_diet": "Dietary Restriction",
+        "none": "—",
+        "error_prefix": "error",
+        "Unknown error": "Unknown error"
+      }
+    },
+    "error_prefix": "Error",
+    "Unknown_error": "Unknown error"
+  },
   "Profile": {
     "Not_entered_yet": "Not entered yet",
     "Error_loading_profile": "Error loading profile",
@@ -395,6 +451,26 @@
     "description": "New users that signed up this month",
     "no_users": "No new users in the last 30 days"
   },
+  "AppHome": {
+    "shabat_title": "Shabbat Synchronization",
+    "shabat_second_title": "Weekly Coordination",
+    "shabat_description": "Coordinate with family and friends where to spend Shabbat and holidays",
+    "event_title": "Event Planning",
+    "event_second_title": "Potluck Coordination",
+    "event_description": "Organize potluck events with smart food coordination and avoid duplication",
+    "meal_train_title": "Meal Train",
+    "meal_train_second_title": "Care Coordination",
+    "meal_train_description": "Support families during challenging times with coordinated meal delivery"
+  },
+  "AverageAttendeesCard": {
+    "title": "Average Attendees",
+    "description": "Average number of attendees per event",
+    "no_data": "No data available for this event"
+  },
+  "ShareLocationFirst": {
+    "step_1_title": "Share Location Plans",
+    "step_2_title": "Share Your Plans",
+    "step_indicator": "Step {{step}}/2",
   "ShareLocationFirst": {
     "step_1_title": "Share Location Plans",
     "step_2_title": "Share Your Plans",
@@ -404,11 +480,13 @@
     "continue_button": "Continue",
     "share_created_title": "Share link created! 🎉",
     "share_created_subtitle": "Send this to family and friends",
-    "sharing_label": "Sharing:",
+    "sharing_label": "Sharing: {{locationName}}",
+
     "whatsapp_button": "📱 WhatsApp",
     "copy_button": "📋 Copy Link",
     "back_home_button": "Back to Home",
     "copy_success": "Link copied!",
+
     "no_location_alert": "Please select a location",
     "load_error": "Failed to load locations. Please try again later."
   },
@@ -519,4 +597,45 @@
     "house_number_numeric": "House number must be numeric only",
     "address_must_contain_number": "Address must contain a house number"
   }
+},
+"ShareLocationSecond": {
+  "headerTitle": "Share Location Plans",
+  "step":"Step",
+  "Friend’s View": "Friend’s View",
+  "Location": "Location:",
+  "back": "Back",
+  "Connect to My Locations": "Connect to My Locations",
+  "continue": "Continue",
+  "locations matches": "Which of your locations matches theirs?",
+  "The":"The",
+  "Loading locations": "Loading locations...",
+  "Your Locations": "Your Locations",
+  "Choose below": "Choose below",
+  "Connect Locations": "Connect Locations",
+  "Connected": "Connected!",
+  "Youll see when The":"You'll see when The",
+  "are in":" are in",
+  "Share your plans back":"?Share your plans back",
+  "yes": "Yes",
+  "no": "No",
+  "home": "Home",
+  "Yes share my": "Yes, share my",
+  "plans": "plans",
+  "Theyll see when Im": "They'll see when I'm",
+  "No keep my plans private": "No, keep my plans private",
+  "They wont see my plans": "They won't see my plans",
+  "Mutual sharing with": "Mutual sharing with",
+  "You are now sharing your plans with": "You are now sharing your plans with",
+  "Sharing plans with you but you still arent sharing back": "Sharing plans with you, but you still aren't sharing back.",
+  "OK": "OK",
+  "Cancel": "Cancel",
+  "want to share with you": "wants to share with you",
+  "Loading invitations": "...Loading invitations",
+  "Complete Connection": "Complete Connection",
+  "locationShared": "Location shared successfully!",
+  "errorSharingLocation": "Error sharing location. Please try again.",
+  "noLocationSelected": "Please select a location to share.",
+  "shareLinkCopied": "Share link copied to clipboard!",
+  "Invitation Received": "Invitation Received"
+}
 }

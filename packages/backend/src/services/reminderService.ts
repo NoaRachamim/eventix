@@ -52,7 +52,7 @@ export async function sendReminderEmails() {
       } else if (Array.isArray(preferences.notify_reminder)) {
         reminderTimes = preferences.notify_reminder;
       }
-
+      
       for (const reminder of reminderTimes) {
         if (!shouldSendReminder(reminder, event.datetime, now)) continue;
 

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getLocationsByUserId } from '../../services/accountService';
 import { getCurrentUserAccountId } from '../../services/usersService';
-import { Location } from '@eventix/shared/src';
+import { Location } from '@eventix/shared';
 
 const ShareLocationFirst: React.FC = () => {
 const { t }: { t: (key: string) => string } = useTranslation();    const [step, setStep] = useState(0);
@@ -56,6 +56,9 @@ const { t }: { t: (key: string) => string } = useTranslation();    const [step, 
             alert(t('ShareLocationFirst.copy_success'));
         }
     };
+
+
+
     const shareWhatsapp = () => {
     if (shareUrl) {
         const text = `${t('ShareLocationFirst.whatsapp_text')} ${shareUrl}`;
