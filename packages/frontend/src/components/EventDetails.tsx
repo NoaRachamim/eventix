@@ -4,7 +4,7 @@ import { Event } from '@eventix/shared';
 import { Square2StackIcon } from '@heroicons/react/24/outline';
 import { useTranslation } from 'react-i18next';
 
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 // import 'react-toastify/dist/ReactToastify.css';
 import eventsService from '../services/eventsService';
 import { FaWhatsapp } from "react-icons/fa";
@@ -205,7 +205,7 @@ const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
             style={{ maxWidth: '100%', borderRadius: '8px', marginTop: '10px' }}
           />
         )}
-        <ShowMenu eventId={id != undefined ? id : "123"} />
+        <ShowMenu eventId={id !== undefined ? id : "123"} />
         <div className="max-w-md mx-auto bg-gray-50 p-4 rounded-xl shadow-lg border border-gray-200">
           <div className="flex items-center justify-between bg-white px-4 py-3 rounded-lg">
             <span className="text-sm text-gray-700 break-all bg-gray-100 px-3 py-1.5 rounded-full">
