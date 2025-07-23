@@ -33,6 +33,9 @@ router.get('/preview/:id', eventsController.previewEventHtml);
 // router.get('/:id', eventsController.getEventById);
 router.get('/:id',authMiddleware, eventsController.getEventById);
 
+router.get('/stats/monthly-event-creation', eventsController.getMonthlyEventStats);
+
+
 router.get('/:eventId/attendees', eventsController.getEventAttendees);
 
 

@@ -10,7 +10,7 @@ import { fetchAssignedMenuItems, sendMenuAction } from '../services/menuActionSe
 import { fetchAuthenticatedUser } from '../services/usersService';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-const Aaa: React.FC = () => {
+const MenuDisplay: React.FC = () => {
   const { t } = useTranslation();
   const { eventId } = useParams();
   const [user, setUser] = useState<User | null>(null);
@@ -210,4 +210,8 @@ if (type === 'category') {
     </div>
   );
 };
-export default Aaa;
+
+export default MenuDisplay;
+
+
+
