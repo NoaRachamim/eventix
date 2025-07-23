@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { fetchEventByToken } from "../../services/eventsService";
 import EventPreview from './EventPreview';
-import EventFullView from "./EventFullView";
 import EventExpired from "./EventExpired";
 import EventShareView from "./EventShareView";
 import {EventDetailsView} from '@eventix/shared'
@@ -14,7 +13,7 @@ const EventShareRouter: React.FC = () => {
     const [event, setEvent] = useState<EventDetailsView | null>(null);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [isExpired, setIsExpired] = useState(false);
-    const { token = '' } = useParams();
+    const { token = '' } = useParams<{ token?: string }>();
     console.log(token);
     
     useEffect(() => {

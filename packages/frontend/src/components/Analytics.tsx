@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
-import { FaUserCircle, FaCalendarAlt, FaUsers, FaUtensils, FaHome, FaChartBar } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { IconType } from 'react-icons';
+import { FaCalendarAlt, FaChartBar, FaHome, FaUtensils } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 
 function Analytics() {
   const { t }: { t: (key: string) => string } = useTranslation();
-  const UserIcon = FaUserCircle as React.FC;
 
   const statisticsCards = [
     {
@@ -161,24 +160,5 @@ const StatisticsCard = ({ title, icon: Icon, link, gradient, description }: {
     </Link>
   );
 };
-
-const StyledLink = ({ to, children }: { to: string; children: React.ReactNode }) => (
-  <Link
-    to={to}
-    style={{
-      color: 'white',
-      textDecoration: 'none',
-      fontWeight: 'bold',
-      fontSize: '16px',
-      padding: '6px 12px',
-      borderRadius: '4px',
-      transition: 'background-color 0.2s',
-    }}
-    onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#3c4049')}
-    onMouseOut={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
-  >
-    {children}
-  </Link>
-);
 
 export default Analytics;
