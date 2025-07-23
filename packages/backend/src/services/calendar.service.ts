@@ -22,6 +22,7 @@ export const getUpcomingShabbatsFromCalendar = (startDate: Date, numShabbats: nu
     const shabbats: ShabbatCalendarEntry[] = [];
     let currentDate = moment(startDate).tz('Asia/Jerusalem');
 
+
     if (currentDate.day() !== 6) {
         currentDate = currentDate.day(6);
     }
@@ -68,7 +69,6 @@ export const getUpcomingShabbatsFromCalendar = (startDate: Date, numShabbats: nu
 
             return isParashatCategory || isParashatDesc;
         });
-
         if (parashaEvent) {
             let tempParashaName = 'אין פרשה';
             try {

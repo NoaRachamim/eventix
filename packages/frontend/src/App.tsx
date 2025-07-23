@@ -22,7 +22,6 @@ import SignupForm from './components/Signup/SignupForm';
 import { CssBaseline } from '@mui/material';
 import AppHome from './components/HomePage';
 import Navbar from './components/Navbar';
-import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
 function App() {

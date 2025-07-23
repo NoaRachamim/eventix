@@ -13,7 +13,7 @@ export function ProfileImageUploader({
   imageBase64,
   onImageChange,
 }: ProfileImageUploaderProps) {
-  const { t } = useTranslation();
+  const { t }: { t: (key: string) => string } = useTranslation();
   const inputFileRef = useRef<HTMLInputElement | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
