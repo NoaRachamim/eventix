@@ -675,6 +675,7 @@
   "tapDecide":"Tap to see details and decide",
   "load":"load more shabatts",
   "endList":"You have reached the end of the list",
-  "loading":"loading"
+  "loading":"loading",
+  "status":"MY STATUS"
 }
 }

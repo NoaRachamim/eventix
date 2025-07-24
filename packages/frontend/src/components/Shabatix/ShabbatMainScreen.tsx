@@ -359,7 +359,7 @@ const ShabbatMainScreen = () => {
                             :t('shabbatMainAcreen.noSignal')
                       }
                     >
-                      {"my status"}
+                      {t('shabbatMainAcreen.status')}
                     </div>
 
                   </div>
