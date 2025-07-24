@@ -19,14 +19,14 @@ export const UserEventsController = {
     }
   },
 
-//פעולה שמחזירה את כל האירועים שהמשתמש מארגן או משתתף
+  //פעולה שמחזירה את כל האירועים שהמשתמש מארגן או משתתף
   getUserEventByUserId: async (req: Request, res: Response) => {
     try {
       const event = await userEventService.getUserEventByUserId(req.params.id);
       if (!event) {
         return res.status(404).json({ success: false, error: 'UserEvent not found' });
       }
-      console.log("event",event)
+      console.log("event", event)
       const response: UserEventsResponse = { success: true, data: event };
       res.json(response);
     } catch (error: any) {
@@ -55,14 +55,14 @@ export const UserEventsController = {
 
   removeUserFromEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
     try {
-      console.log('userIdToDelete:', req.query.userIdToDelete);
-      console.log('eventId:', req.query.eventId);
-      console.log('user:', req.user);
       const userIdToDelete = req.query.userIdToDelete as string;
       const eventId = req.query.eventId as string;
       const UserId = req.user?.id;
       const currentUserRole = req.user?.role;
-      const role = await userEventService.checkIfUserIsAdmin(UserId, eventId);
+      console.log('userIdToDelete:', userIdToDelete);
+      console.log('eventId:', eventId);
+      //console.log('user:', user);
+      const role = await userEventService.checkIfUserIsAdmin(userIdToDelete, eventId);
       let isAllowedToDelete = false;
       if (currentUserRole === 'administrator' && !role) {
         isAllowedToDelete = true;
@@ -84,7 +84,7 @@ export const UserEventsController = {
 
 
 };
-  
 
- 
+
+
 

@@ -1,4 +1,4 @@
-import { columnMappings,mapKeys } from './column.mapper';
+import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 import { UserEvent } from '@eventix/shared';
 
@@ -7,101 +7,96 @@ const tableName = 'user_events';
 
 const { toCamel, toSnake } = columnMappings.user_events;
 export class UserEventService {
-static getUserEventByUserId: any;
-public async  getAllUser_Events(): Promise<UserEvent[]> {
-  const { data, error } = await supabase
-    .from(tableName)
-    .select('*');
+  static getUserEventByUserId: any;
+  public async getAllUser_Events(): Promise<UserEvent[]> {
+    const { data, error } = await supabase
+      .from(tableName)
+      .select('*');
 
-  if (error) {
-    throw new Error(error.message);
-  }
-
-  if (!data) return [];
-
-  return data.map(row => mapKeys<UserEvent>(row, toCamel));
-}
-
-public async  getUserEventByUserId(id: string): Promise<UserEvent[] | []> {
-  const { data, error } = await supabase
-    .from(tableName)
-    .select('*')
-    .eq('user_id', id);
-
-  if (error) {
-    if (error.code === 'PGRST116') return [];
-    throw new Error(error.message);
-  }
-
-  if (!data) return [];
-
-  return data.map((row:UserEvent) => mapKeys<UserEvent>(row, toCamel)) ;
-}
-
-public async  createUserEvent(user_event: Omit<UserEvent, 'id'>): Promise<UserEvent> {
-  const snakeCaseEvent = mapKeys(user_event, toSnake);
-  const { data, error } = await supabase
-    .from(tableName)
-    .insert([snakeCaseEvent])
-    .select()
-    .single();
-
-  if (error) {
-    throw new Error(error.message);
-  }
-
-  if (!data) throw new Error('Failed to create event');
-
-  return mapKeys<UserEvent>(data, toCamel);
-}
-public async removeUserFromEvents(userId: string, eventId: string): Promise<void> {
-  console.log(`Removing user ${userId} from event ${eventId}` );
-    const {data, error:e} = await supabase
-      .from('user_events')
-      .delete()
-      .eq('user_id', userId)
-      .eq('event_id', eventId);
-      if(e)
-      {throw new Error(e.message);}
-      if((data as any)?.length===0)
-      {
-        throw new Error("no user or no event or not user in this");
-      }
-    const {data: d, error} = await supabase
-      .from('user_events')
-      .delete()
-      .eq('user_id', userId)
-      .eq('event_id', eventId);
-    console.log(`Delete result:`, d, error);
     if (error) {
-      console.log(userId,"remove-------------------------");
       throw new Error(error.message);
     }
+
+    if (!data) return [];
+
+    return data.map(row => mapKeys<UserEvent>(row, toCamel));
+  }
+
+  public async getUserEventByUserId(id: string): Promise<UserEvent[] | []> {
+    const { data, error } = await supabase
+      .from(tableName)
+      .select('*')
+      .eq('user_id', id);
+
+    if (error) {
+      if (error.code === 'PGRST116') return [];
+      throw new Error(error.message);
+    }
+
+    if (!data) return [];
+
+    return data.map((row: UserEvent) => mapKeys<UserEvent>(row, toCamel));
+  }
+
+  public async createUserEvent(user_event: Omit<UserEvent, 'id'>): Promise<UserEvent> {
+    const snakeCaseEvent = mapKeys(user_event, toSnake);
+    const { data, error } = await supabase
+      .from(tableName)
+      .insert([snakeCaseEvent])
+      .select()
+      .single();
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    if (!data) throw new Error('Failed to create event');
+
+    return mapKeys<UserEvent>(data, toCamel);
+  }
+  public async removeUserFromEvents(userId: string, eventId: string): Promise<void> {
+    console.log(`Removing user ${userId} from event ${eventId}`);
+
+    const { data, error } = await supabase
+      .from('user_events')
+      .delete()
+      .eq('user_id', userId)
+      .eq('event_id', eventId)
+      .select(); // ← זה מחזיר את הרשומות שנמחקו
+
+    if (error) {
+      console.log(userId, 'remove-------------------------');
+      throw new Error(error.message);
+    }
+
+    if (!data || data.length === 0) {
+      throw new Error('no user or no event or not user in this');
+    }
+
+    console.log('Delete result:', data);
   }
   public async getEventById(eventId: string): Promise<UserEvent | null> {
-  const { data, error } = await supabase
-    .from(tableName)
-    .select('*')
-    .eq('id', eventId)
-    .single();
-  if (error) {
-    throw new Error(error.message);
+    const { data, error } = await supabase
+      .from(tableName)
+      .select('*')
+      .eq('id', eventId)
+      .single();
+    if (error) {
+      throw new Error(error.message);
+    }
+    return data ? mapKeys<UserEvent>(data, toCamel) : null;
   }
-  return data ? mapKeys<UserEvent>(data, toCamel) : null;
-}
-public async checkIfUserIsAdmin(userId: string,eventId:string): Promise<boolean> {
-  const { data, error } = await supabase
-    .from('user_events')
-    .select('*')
-    .eq('user_id', userId)
-    .eq('event_id', eventId) // או כל ערך אחר שמייצג מנהל
-   .single();
-  if (error) {
-    console.log(error);
-    throw new Error(error.message);
+  public async checkIfUserIsAdmin(userId: string, eventId: string): Promise<boolean> {
+    const { data, error } = await supabase
+      .from('user_events')
+      .select('*')
+      .eq('user_id', userId)
+      .eq('event_id', eventId)
+      .maybeSingle(); // ← שינוי פה בלבד
+    if (error) {
+      console.log(error);
+      throw new Error(error.message);
+    }
+    return data ? data.role === 'admin' : false;
   }
-  return data ? data.role === 'admin' : false; // או כל ערך אחר שמייצג מנהל
-  }
-
-
 }
