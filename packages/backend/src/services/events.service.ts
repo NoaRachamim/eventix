@@ -1,16 +1,16 @@
-import {UserEventRole } from '@eventix/shared';
+import { UserEventRole } from '@eventix/shared';
 import { Event } from '@eventix/shared';
 import { Attendee } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
-import {  MealType } from '@eventix/shared';
+import { MealType } from '@eventix/shared';
 // import { log } from 'console';
 import { subDays, addDays } from 'date-fns';
 import { Request, Response, NextFunction } from "express";
 import { send } from 'process';
 import { sendMail } from '../services/email.Service';
 // טבלת האירועים
-const tableName2='user_events'
+const tableName2 = 'user_events'
 
 import fs from 'fs';
 import path from 'path';
@@ -173,50 +173,36 @@ export async function getParticipantOfEvent(id: string): Promise<Object[] | unde
   });
   return result;
 }
-
-// public async  updateEvent(id: string, updates: Partial<Event>, userId: string): Promise<Event> {
-//   // שלב 1: שליפת האירוע
-//   const event = await this.getEventById(id);
-//   if (!event) {
-//     throw new Error('Event not found');
-//   }
-//   // // שלב 2: בדיקת הרשאה
-//   const { data: user, error: userError } = await supabase
-//     .from('user_events').select('*')
-//     .eq('event_id', id).eq('user_id', userId).eq('role', 'admin');
-//   if (userError) throw new Error(userError.message);
-//   if (!user) {
-//     throw new Error('Permission denied: User is not registered for this event');
-//   }
-//   // if (event.createdBy.toString() !== userId) {
-//   //   throw new Error('Permission denied: Only the organizer can update this event');
-//   // }
-//   // שלב 3: עדכון האירוע
-//   const snakeCaseUpdates = mapKeys(updates, toSnake);
-//   const { data, error } = await supabase
-//     .from(tableName)
-//     .update(snakeCaseUpdates)
-//     .eq('id', id)
-//     .select()
-//     .single();
-//   if (error) {
-//     console.log(error);
-//     throw new Error(error.message);
-//   }
-//   if (!data) throw new Error('Failed to update event');
-//   return mapKeys<Event>(data, toCamel);
-// }
-export async function updateEvent(id: string, updatedFields: Partial<Event>): Promise<Event> {
-  const snakeFields = mapKeys(updatedFields, toSnake);
+export async function updateEvent(id: string, updates: Partial<Event>, userId: string): Promise<Event> {
+  // שלב 1: שליפת האירוע
+  const event = await getEventById(id);
+  if (!event) {
+    throw new Error('Event not found');
+  }
+  // // שלב 2: בדיקת הרשאה
+  const { data: user, error: userError } = await supabase
+    .from('user_events').select('*')
+    .eq('event_id', id).eq('user_id', userId).eq('role', 'admin');
+  if (userError) throw new Error(userError.message);
+  if (!user || user.length === 0) {
+    throw new Error('Permission denied: User is not registered for this event');
+  }
+  // שלב 3: עדכון האירוע
+  const snakeCaseUpdates = mapKeys(updates, toSnake);
   const { data, error } = await supabase
     .from(tableName)
-    .update(snakeFields)
+    .update(snakeCaseUpdates)
     .eq('id', id)
     .select()
     .single();
-  if (error || !data) throw new Error(error?.message || 'Failed to update event');
+  if (error) {
+    console.log(error);
+    throw new Error(error.message);
+  }
+  if (!data) throw new Error('Failed to update event');
   return mapKeys<Event>(data, toCamel);
 }
+
 export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
   const { data, error } = await supabase
     .from('user_events')
@@ -513,46 +499,46 @@ export async function deleteEvent(id: string, userId: string): Promise<void> {
     throw new Error('Event not found');
   }
   // שלב 2: בדיקת הרשאה
-    const { data: user, error: userError } = await supabase
+  const { data: user, error: userError } = await supabase
     .from('user_events').select('user_id')
     .eq('event_id', id).eq('user_id', userId).eq('role', 'admin')
-    
+
   if (userError) {
     throw new Error(userError.message);
   }
   if (!user || user.length === 0) {
     throw new Error('Permission denied: Only the organizer can delete this event');
   }
-  
+
 
   // שלב 3: שליפת כל המשתתפים שרוצים לקבל עדכון לפני מחיקה
-const { data: participants, error: participantsError } = await supabase
-  .from('user_events')
-  .select('user_id, users(email)')
-  .eq('event_id', id);
+  const { data: participants, error: participantsError } = await supabase
+    .from('user_events')
+    .select('user_id, users(email)')
+    .eq('event_id', id);
 
-if (participantsError) throw new Error(participantsError.message);
+  if (participantsError) throw new Error(participantsError.message);
 
-const userIds = participants.map((p: any) => p.user_id);
-console.log('User IDs to notify:', userIds);
+  const userIds = participants.map((p: any) => p.user_id);
+  console.log('User IDs to notify:', userIds);
 
-// שלב 3.1: שליפת משתמשים שמעדיפים לקבל עדכון על מחיקה
-const { data: notifyUsers, error: notifyError } = await supabase
-  .from('notification_preferences')
-  .select('user_id')
-  .in('user_id', userIds)
-  .eq('notify_delete_event',1);
+  // שלב 3.1: שליפת משתמשים שמעדיפים לקבל עדכון על מחיקה
+  const { data: notifyUsers, error: notifyError } = await supabase
+    .from('notification_preferences')
+    .select('user_id')
+    .in('user_id', userIds)
+    .eq('notify_delete_event', 1);
 
-if (notifyError) throw new Error(notifyError.message);
-console.log('notifyUsers:', notifyUsers);
-const notifyUserIds = notifyUsers.map((n: any) => n.user_id);
+  if (notifyError) throw new Error(notifyError.message);
+  console.log('notifyUsers:', notifyUsers);
+  const notifyUserIds = notifyUsers.map((n: any) => n.user_id);
 
-// שלב 3.2: סינון המיילים של המשתמשים שרוצים לקבל עדכון
-const emails = participants
-  .filter((p: any) => notifyUserIds.includes(p.user_id))
-  .map((p: any) => p.users?.email)
-  .filter((email: string | undefined) => !!email);
- 
+  // שלב 3.2: סינון המיילים של המשתמשים שרוצים לקבל עדכון
+  const emails = participants
+    .filter((p: any) => notifyUserIds.includes(p.user_id))
+    .map((p: any) => p.users?.email)
+    .filter((email: string | undefined) => !!email);
+
   // שלב 4: מחיקת user_events
   const { error: userEventsError } = await supabase
     .from('user_events')
@@ -572,7 +558,7 @@ const emails = participants
     .from('share_link')
     .delete()
     .eq('event_id', id);
-  if (sharedLinkError) throw new Error(sharedLinkError.message+'shared_link'+id);
+  if (sharedLinkError) throw new Error(sharedLinkError.message + 'shared_link' + id);
 
   // שלב 7: מחיקת האירוע עצמו
   const { error } = await supabase
@@ -584,7 +570,7 @@ const emails = participants
   }
 
   // שלב 8: שליחת עדכון במייל לכל המשתתפים
- 
+
   console.log(emails);
   if (emails && emails.length > 0) {
     for (const email of emails) {
