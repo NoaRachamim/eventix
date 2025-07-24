@@ -6,7 +6,7 @@ import CardWrapper from './CardWrapper';
 const AnalyticsCards: React.FC = () => {
   const [newUsers, setNewUsers] = useState<number | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
-  const [error] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const { t }: { t: (key: string) => string } = useTranslation();
 
   useEffect(() => {
