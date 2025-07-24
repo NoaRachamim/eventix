@@ -1,28 +1,12 @@
-<<<<<<< HEAD
 
 import { log } from 'console';
-
-import jwt from 'jsonwebtoken';
-import {UserEventRole } from '@eventix/shared';
-import { Event } from '@eventix/shared';
-import { Attendee } from '@eventix/shared';
-=======
 import { Event , Attendee , MealType ,UserEventRole  } from '@eventix/shared';
->>>>>>> 4e9b4416dd8ff9f23570260d01c44aa63aea1b9b
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 // import { log } from 'console';
 import { sendMail } from '../services/email.Service';
 // טבלת האירועים
 const tableName2 = 'user_events'
-
-<<<<<<< HEAD
-import fs from 'fs';
-import path from 'path';
-
-
-=======
->>>>>>> 4e9b4416dd8ff9f23570260d01c44aa63aea1b9b
 import dotenv from 'dotenv';
 import fs from 'fs';
 import jwt from 'jsonwebtoken';

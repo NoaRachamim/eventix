@@ -617,6 +617,7 @@ export interface MenuActionResponse extends BaseResponse {
 export interface Attendee {
   name: string;
   dietaryRestrictions?: string[];
+  id: string;
 }
 // תגובה מהשרת שמכיל דטה של כל המשתתפים בארוע עם העדפות התזונה שלהם
 export interface AttendeesResponse {

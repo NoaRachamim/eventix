@@ -54,6 +54,7 @@ async removeUserFromEvents(userId: string, eventId: string): Promise<void> {
   if (error) {
     throw new Error(error.message);
   }
+  console.log('Deleted data:', JSON.stringify(data));
 
   if (!data || data.length === 0) {
     throw new Error("No matching user or event found to delete.");

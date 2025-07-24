@@ -1,30 +1,20 @@
 import { Request, Response } from 'express';
-<<<<<<< HEAD
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent ,createEventShareLink} from '../services/events.service';
-=======
 import { createEvent, createEventShareLink, deleteEvent, getAllEvents, getCompletedEvents, getEventAttendees, getEventById, getEventPreviewHtml, getEventsCreatedThisMonth, getMonthlyEventCreationStats, getParticipantOfEvent, handleJoinEvent, updateEvent } from '../services/events.service';
->>>>>>> 4e9b4416dd8ff9f23570260d01c44aa63aea1b9b
 // import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 // import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
 import { AttendeesResponse, EventResponse, EventsResponse, UserEvent } from '@eventix/shared';
 
 import fs from 'fs';
 import { JwtPayload } from 'jsonwebtoken';
-<<<<<<< HEAD
 import { Event, MealType } from '@eventix/shared';
 import path from 'path'
 import multer from 'multer';
 import { UserEventService } from '../services/event_user.service';
 //import { getAllUsers } from '../services/users.service';
-import  {getEventPreviewHtml}  from '../services/events.service';
 import {supabase} from '../services/database.service';
-=======
-import { supabase } from '../services/database.service';
-import { UserEventService } from '../services/event_user.service';
 //import { getAllUsers } from '../services/users.service';
 import { getAverageActualAttendees } from "../services/events.service";
 
->>>>>>> 4e9b4416dd8ff9f23570260d01c44aa63aea1b9b
 
 const userEventService = new UserEventService();
 export const eventsController = {

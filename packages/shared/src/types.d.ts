@@ -152,10 +152,7 @@ export interface EventsResponse extends BaseResponse {
     currentPage?: number;
     error?: string;
 }
-export interface Attendee {
-    name: string;
-    dietaryRestrictions?: string[];
-}
+
 export interface AttendeesResponse {
     success: boolean;
     data: Attendee[];
@@ -242,6 +239,7 @@ export interface MenuActionResponse extends BaseResponse {
 export interface Attendee {
     name: string;
     dietaryRestrictions?: string[];
+    id: string;
 }
 export interface AttendeesResponse {
     success: boolean;
