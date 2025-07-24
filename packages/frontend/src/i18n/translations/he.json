@@ -570,5 +570,12 @@
     "failedToFetchData": "אירעה שגיאה בעת בקשת הנתונים",
     "unexpectedError": "אירעה שגיאה לא צפויה",
     "noData": "אין נתונים"
-  }
+  },
+  "shabbatMainAcreen":{
+  
+  "going": "מגיע",
+  "maybe": "אולי",
+  "noSignal": "לא סימנת הגעה או התלבטות",
+  "noSignalGeneral":"אין אנשים שסימנו הגעה או התלבטות"
+}
 }

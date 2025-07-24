@@ -664,5 +664,11 @@
     "failedToFetchData": "Failed to fetch data",
     "unexpectedError": "An unexpected error occurred",
     "noData": "No data available"
-  }
+  },
+  "shabbatMainAcreen":{
+  "going": "going",
+  "maybe": "maybe",
+  "noSignal": "You didn't signal arrival or hesitation",
+  "noSignalGeneral":"No people have marked arrival or hesitation"
+}
 }
