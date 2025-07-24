@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import EventsCreatedThisMonth from './EventsCreatedThisMonth';
 import CompletedEventsCard from './CompletedEventsSummary';
+import AverageAttendeesCard from './AverageAttendees';
+
 import EventDistributionChart from './EventDistributionChart';
 
 const EventStatisticsCard = () => (
