@@ -24,6 +24,7 @@ import SignupForm from './components/Signup/SignupForm';
 import { CssBaseline } from '@mui/material';
 import AppHome from './components/HomePage';
 import Navbar from './components/Navbar';
+import AccountVerificationPofile from './components/emailVerification';
 
 
 
@@ -102,6 +103,7 @@ function App() {
           <Route path='/verify' element={<AccountVerification />} />
           <Route path="/menu/:eventId/" element={<MenuDisplay />} />
           <Route path='/graph' element={<AcquisitionChart />} />
+          <Route path='/verify-profile' element={<AccountVerificationPofile />} />
           <Route path="*" element={<div>404 Not Found</div>} />
                    <Route path="/AppHome" element={<AppHome/> }/>
           <Route path="/" element={<Login/> }/>
@@ -116,6 +118,7 @@ function App() {
             <Route path="/register" element={<SignupForm />} />
             <Route path="/login_page" element={<LoginPage />} />
             <Route path="/login" element={<Login />} />
+            
             <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
             <Route path="/menu/:eventId/" element={<MenuDisplay />} />
             <Route path="*" element={<div>404 Not Found</div>} />

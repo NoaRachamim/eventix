@@ -1,68 +1,130 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Save } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { fetchAuthenticatedUser, sendVerificationCode, verifyCode } from "../../services/usersService"; // פונקציה לקבלת משתמש מחובר
+import {
+    fetchAuthenticatedUser,
+    sendVerificationCode,
+    verifyCode,
+    insertUserToEmailVerify,
+    updateUserEmail // הוספת הפונקציה לעדכון המייל
+} from "../../services/usersService";
 import { toast, ToastContainer } from "react-toastify";
-import styles from '../../css/Login.module.css'; // ודאי שקיים
-// import { sendVerificationCode, verifyCode } from "../../services/usersService"; // פונקציות לשליחת קוד ואימות
+import styles from '../../css/Login.module.css';
+import { useTranslation } from "react-i18next";
 
 export default function AccountVerification() {
+    const { t } = useTranslation();
     const navigate = useNavigate();
+
     const [code, setCode] = useState("");
     const [isSending, setIsSending] = useState(false);
     const [isVerifying, setIsVerifying] = useState(false);
     const [isSend, setIsSend] = useState(false);
+    const [isEditingEmail, setIsEditingEmail] = useState(false);
+    const [newEmail, setNewEmail] = useState("");
+    const [userId, setUserId] = useState(""); // הוספת state למזהה המשתמש
+
+    const hasInitialized = useRef(false);
+    const from = "signup";
+
+    useEffect(() => {
+        const initializeUserVerification = async () => {
+            if (hasInitialized.current) return;
+            hasInitialized.current = true;
+
+            try {
+                const user = await fetchAuthenticatedUser();
+                setUserId(user.id); // שמירת מזהה המשתמש
+                await insertUserToEmailVerify(user.id, from);
+            } catch (error) {
+                console.error("Error initializing user verification:", error);
+                toast.error(t('account_verification.user_fetch_error'));
+                navigate("/login");
+            }
+        };
+
+        initializeUserVerification();
+    }, [navigate, t]);
 
     const handleSendCode = async () => {
         const user = await fetchAuthenticatedUser();
+        const email = user.email;
 
-        const email = user.email; // קבלת האימייל מהמשתמש המחובר
         if (!email) {
-            toast.error("לא ניתן לשלוח קוד אימות ללא אימייל");
+            toast.error(t('account_verification.sent_token.missimng_email'));
             return;
         }
-        setIsSending(true); // ← הפעלת הספינר
+
+        setIsSending(true);
+
         try {
-            const response = await sendVerificationCode(email);
+            
+            const response = await sendVerificationCode(
+                user.id,
+                email,
+                t('account_verification.sent_token.subject'),
+                t('account_verification.sent_token.text')
+            );
             if (response !== false) {
-                toast.success("קוד האימות נשלח בהצלחה!");
+                toast.success(t('account_verification.sent_token.success'));
             }
-        } catch (error: any) {
-            toast.error( "שגיאה בשליחת המייל, בדוק אם המייל תקין");
+        } catch (error) {
+            toast.error(t('account_verification.sent_token.error'));
         } finally {
-            setIsSending(false); // ← כיבוי הספינר
+            setIsSending(false);
         }
     };
 
-    // אימות הקוד
     const handleVerifyCode = async () => {
-        if (isSend) return; // חסום לחיצות נוספות
+        if (isSend) return;
 
-        setIsSend(true); // חסום את הכפתור
+        setIsSend(true);
         setTimeout(() => setIsSend(false), 10000);
         if (!code) {
-            toast.error("יש להזין קוד אימות");
+            toast.error(t('account_verification.verify_code.existing_code'));
             return;
         }
-        setIsVerifying(true); // ← הפעלת הספינר
+        setIsVerifying(true);
         try {
             const user = await fetchAuthenticatedUser();
+            const userId = user.id;
             const email = user.email;
-            const response = await verifyCode(email, code);
+
+            const response = await verifyCode(userId,email, code);
             if (response) {
-                toast.success("הקוד אומת בהצלחה, החשבון נשמר!");
+                toast.success(t('account_verification.verify_code.success'));
                 setTimeout(() => {
                     navigate("/events");
                 }, 5000);
-
             } else {
-                toast.error("אימות הקוד נכשל, נסה שנית");
+                toast.error(t('account_verification.verify_code.error'));
             }
-        } catch (error: any) {
-            toast.error("אימות הקוד נכשל, נסה שנית");
+        } catch (error) {
+            toast.error(t('account_verification.verify_code.error'));
         } finally {
-            setIsVerifying(false); // ← כיבוי הספינר
+            setIsVerifying(false);
+        }
+    };
+
+    const handleSaveEmail = async () => {
+        try {
+           
+            const success = await updateUserEmail(userId, newEmail);
+           
+            if (success) {
+               // הודעת הצלחה
+                toast.success(t('account_verification.email_update.success')); 
+                setTimeout(() => {
+                    setIsEditingEmail(false);
+                }, 5000);// הודעת הצלחה
+                // חזרה לכרטיס הקודם
+                setNewEmail(""); // ניקוי השדה
+            } else {
+                toast.error(t('account_verification.email_update.error')); // הודעת שגיאה
+            }
+        } catch (error) {
+            toast.error(t('account_verification.email_update.error')); // הודעת שגיאה במקרה של חריגה
         }
     };
 
@@ -73,43 +135,81 @@ export default function AccountVerification() {
             className={`${styles.container} flex flex-col items-center justify-center min-h-[60vh]`}
             dir="rtl"
         >
-            <div className={styles.card} style={{ maxWidth: 400, width: "100%" }}>
-                <h2 className="text-2xl text-green-700 font-bold text-center mb-8">אימות חשבון</h2>
+            {!isEditingEmail && (
+                <div className={styles.card} style={{ maxWidth: 400, width: "100%" }}>
+                    <h2 className="text-2xl text-green-700 font-bold text-center mb-8">
+                        {t('account_verification.title')}
+                    </h2>
+                    <button
+                        onClick={handleSendCode}
+                        className="w-full flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mb-6"
+                        disabled={isSending}
+                    >
+                        {isSending && <span className="inline-block w-4 h-4 border-2 border-white border-t-green-400 rounded-full animate-spin"></span>}
+                        {t('account_verification.sent_Email')}
+                    </button>
 
-                {/* כפתור שליחת קוד */}
-                <button
-                    onClick={handleSendCode}
-                    className="w-full flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mb-6"
-                    disabled={isSending}
-                >
-                    {isSending && <span className="inline-block w-4 h-4 border-2 border-white border-t-green-400 rounded-full animate-spin"></span>}
-                    שליחת קוד אימות לאימייל
-                </button>
+                    <div className="bg-gray-100 rounded-xl p-4 mb-4 shadow-sm w-full">
+                        <label className="block font-semibold mb-2 text-gray-800">
+                            {t('account_verification.verification_code')}
+                        </label>
+                        <input
+                            type="text"
+                            value={code}
+                            onChange={e => setCode(e.target.value)}
+                            className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                            placeholder={t('account_verification.enter_code')}
+                        />
+                    </div>
 
-                {/* שדה קוד (כמו EditableField) */}
-                <div className="bg-gray-100 rounded-xl p-4 mb-4 shadow-sm w-full">
-                    <label className="block font-semibold mb-2 text-gray-800">קוד אימות</label>
-                    <input
-                        type="text"
-                        value={code}
-                        onChange={e => setCode(e.target.value)}
-                        className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
-                        placeholder="הכנס/י קוד שקיבלת במייל"
-                    />
+                    <button
+                        onClick={handleVerifyCode}
+                        className="w-full flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition"
+                        disabled={isVerifying}
+                    >
+                        <Save size={20} />
+                        {isVerifying ? t('account_verification.is_verifying.on_click') : t('account_verification.is_verifying.click')}
+                    </button>
+
+                    <a
+                        href="#"
+                        onClick={() => setIsEditingEmail(true)}
+                        className="text-blue-500 underline mt-4"
+                    >
+                        <br></br>
+                        לשינוי המייל
+                    </a>
                 </div>
+            )}
 
-                {/* כפתור אימות */}
-                <button
-                    onClick={handleVerifyCode}
-                    className="w-full flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition"
-                    disabled={isVerifying}
-                >
-                    <Save size={20} />
-                    {isVerifying ? "מאמת..." : "אימות הקוד"}
-                </button>
-            </div>
+            {isEditingEmail && (
+                <div className="absolute bg-white shadow-lg rounded-xl p-4 w-[90%] max-w-md z-20 mt-4">
+                    <label className="block font-semibold mb-2 text-gray-800">
+                        אימייל חדש
+                    </label>
+                    <input
+                        type="email"
+                        value={newEmail}
+                        onChange={e => setNewEmail(e.target.value)}
+                        className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                        placeholder="הכנס אימייל חדש"
+                    />
+                    <button
+                        onClick={handleSaveEmail}
+                        className="w-full flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mt-4"
+                    >
+                        לשינוי
+                    </button>
+                    <a
+                        href="#"
+                        onClick={() => setIsEditingEmail(false)}
+                        className="text-red-500 underline mt-2 block text-center"
+                    >
+                        חזרה
+                    </a>
+                </div>
+            )}
             <ToastContainer position="top-center" autoClose={3000} />
         </motion.div>
     );
-};
-
+}

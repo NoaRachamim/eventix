@@ -7,9 +7,9 @@ import { Request, Response } from 'express';
 import { OAuth2Client } from 'google-auth-library';
 import { supabase } from '../services/database.service';
 import { UserEventService } from '../services/event_user.service';
-import { getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, isStrongPassword, linkGoogleAccount, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById, verifyGoogleToken } from '../services/users.service';
+import { getAllUsers, updateUserEmail, getAuthenticatedUserInfo, getUserByEmail, getUserById, insertUserToEmailV, isStrongPassword, linkGoogleAccount, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById, verifyGoogleToken } from '../services/users.service';
 import crypto from "crypto";
-import{checkUserIdExists} from "../services/users.service";
+import { checkUserIdExists } from "../services/users.service";
 import { sendMail } from "../services/email.Service";
 import {
   getUserIdByEmail,
@@ -17,7 +17,7 @@ import {
   insertVerificationToken,
   isValidVerificationToken,
 } from "../services/users.service";
-import { getAccount,getUserDietaryRestrictions,  removeProfileImage } from '../services/users.service';
+import { getAccount, getUserDietaryRestrictions, removeProfileImage } from '../services/users.service';
 
 function generateToken() {
   return crypto.randomBytes(4).toString("hex").toUpperCase();
@@ -282,7 +282,7 @@ export const usersController = {
       res.json({ success: false, error: error.message, data: [] } as UsersResponse);
     }
   },
-  
+
 
   uploadImage: async (req: Request, res: Response) => {
     try {
@@ -323,7 +323,10 @@ export const usersController = {
         });
       }
 
-      // ...המשך הקוד הקיים שלך...
+      // מחיקת טוקן אימות דוא"ל
+      await deleteVerificationToken(userId);
+
+      // מחיקת המשתמש
       const { data, error } = await supabase
         .from('users')
         .delete()
@@ -340,8 +343,8 @@ export const usersController = {
       res.status(500).json({ message: 'Something went wrong' });
     }
   },
-  
-  
+
+
   changePassword: async (req: Request & { user?: { userId: string; name?: string; email?: string; role?: UserRole } }, res: Response) => {
     const { oldPassword, newPassword } = req.body;
     const userId = req.user?.userId;
@@ -391,34 +394,44 @@ export const usersController = {
     }
   },
   sendToken: async (req: Request, res: Response) => {
-    const { email } = req.body;
+    const {userId, email, subject, text, from } = req.body;
     if (!email) return res.status(400).json({ error: "Email is required" });
-
-    const userId = await getUserIdByEmail(email);
-    if (!userId) return res.status(404).json({ error: "User not found" });
-
     const token = generateToken();
-
-    await deleteVerificationToken(userId);
-    await insertVerificationToken(userId, token, 2 * 60 * 1000); // 2 דקות
-
-    const subject = "קוד אימות לאתר";
-    const text = `קוד האימות שלך:\n${token}`;
-    const result = await sendMail(email, subject, text);
-
+    await deleteVerificationToken(userId); // מחיקת טוקן קיים אם יש
+    await insertUserToEmailV(userId, from)
+    await insertVerificationToken(userId, token, 5 * 60 * 1000,from); // 5 דקות
+    const subject1 = `${subject}`;
+    const text1 = `${text}\n ${token}`;
+    const result = await sendMail(email, subject1, text1);
     if (result.success) {
+      console.log("usersemail 📫📫✉✉📧", result.success);
       res.json({ success: true, message: "Verification code sent to email" });
     } else {
       res.status(500).json({ error: "Failed to send email" });
     }
   },
 
-  verifyToken: async (req: Request, res: Response) => {
-    const { email, token } = req.body;
-    if (!email || !token) return res.status(400).json({ error: "Email and token are required" });
+  insertUserToEmailVerify: async (req: Request, res: Response) => {
+    const { userId, from } = req.body;
+    if (!userId) return res.status(400).json({ error: "User ID is required" });
 
-    const userId = await getUserIdByEmail(email);
-    if (!userId) return res.status(404).json({ error: "User not found" });
+    try {
+      const exists = await checkUserIdExists(userId);
+      console.log("User exists:", exists);
+      if (!exists) {
+        await deleteVerificationToken(userId); // מחיקת טוקן קיים אם יש
+        await insertUserToEmailV(userId, from);
+      }
+      res.json({ success: true, message: "User added to email verification" });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to insert user for email verification" });
+    }
+  },
+
+
+  verifyToken: async (req: Request, res: Response) => {
+    const { userId,email, token } = req.body;
+    if (!email || !token) return res.status(400).json({ error: "Email and token are required" });
 
     const isValid = await isValidVerificationToken(userId, token);
     if (!isValid) {
@@ -430,24 +443,50 @@ export const usersController = {
     return res.status(200).json({ success: true, message: "Email verified successfully" });
   },
 
-  
- checkUser : async (req: Request, res: Response) => {
-  const { userId } = req.body; // קבלת ה-ID מה-BODY
 
-  if (!userId) {
-    return res.status(400).json({ error: 'userId is required' });
-  }
+  checkUser: async (req: Request, res: Response) => {
+    const { userId } = req.body; // קבלת ה-ID מה-BODY
 
-  try {
-    const exists = await checkUserIdExists(userId);
-    res.status(200).json({ success: true, exists });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: 'Database query failed' });
-  }
-},
+    if (!userId) {
+
+      return res.status(400).json({ error: 'userId is required' });
+    }
+
+    try {
+      console.log("Checking user existence for ID:", userId);
+
+      const result = await checkUserIdExists(userId);
+      console.log("User exists:", result);
+      if (result) {
+        console.log("User exists:", result);
+        return res.status(200).json({ success: true, from: result });
+      } else {
+        return res.status(200).json({ success: true, from: 'notExist' });
+      }
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: 'Database query failed' });
+    }
+  },// userController.ts
 
 
+
+
+  updateEmail: async (req: Request, res: Response) => {
+    const { userId, email } = req.body;
+
+    if (!userId || !email) {
+      return res.status(400).json({ message: 'UserId and email are required' });
+    }
+
+    const success = await updateUserEmail(userId, email);
+
+    if (success) {
+      return res.status(200).json({ success: true, message: 'Email updated successfully' });
+    } else {
+      return res.status(500).json({ success: false, message: 'Failed to update email' });
+    }
+  },
   getUserById: async (req: Request, res: Response) => {
     try {
       const user = await getUserById(req.params.id);
@@ -483,10 +522,10 @@ export const usersController = {
   //         res.status(500).json({ success: false, error: 'Server error' });
   //       }
   //   },
-  
 
 
-  
+
+
 
 
   getUserDietaryRestrictions: async (req: Request, res: Response) => {
@@ -517,12 +556,12 @@ export const usersController = {
       return res.status(500).json({ success: false, message: 'Failed to remove image' });
     }
   },
-  getUserAccountNumber:async(req: Request, res: Response)=>{
+  getUserAccountNumber: async (req: Request, res: Response) => {
     try {
       const userId = req.params.id;
       const accountIds = await getAccount(userId);
       res.status(200).json({ accountIds });
-    } 
+    }
     catch (error) {
       res.status(500).json({ error: (error as Error).message });
     }

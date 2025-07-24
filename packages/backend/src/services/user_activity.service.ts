@@ -104,3 +104,31 @@ export async function getUserAcquisitionAnalytics(): Promise<any[]> {
   console.log('📊 Final result:', result);
   return result;
 }
+export async function getCrossPlatformAdoptionRate(): Promise<any> {
+  // שליפת כל המשתמשים והאפליקציות
+  const { data, error } = await supabase
+    .from(tableName)
+    .select('user_id, app_name');
+
+  if (error) throw new Error(`Error fetching user activity: ${error.message}`);
+  if (!data) throw new Error('No data returned from Supabase');
+
+  const userAppCount: { [key: string]: Set<string> } = {};
+  
+  data.forEach((row) => {
+    if (!userAppCount[row.user_id]) {
+      userAppCount[row.user_id] = new Set();
+    }
+    userAppCount[row.user_id].add(row.app_name);
+  });
+
+  const totalUsers = Object.keys(userAppCount).length;
+  const multiAppUsers = Object.values(userAppCount).filter(apps => apps.size >= 2).length;
+
+  const adoptionRate = totalUsers > 0 ? Number(((multiAppUsers / totalUsers) * 100).toFixed(0)) : 0;
+
+  return {
+    adoptionRate
+  };
+}
+

@@ -476,9 +476,7 @@ export const saveImageUrl = async (userId: string, imageUrl: string) => {
    }
    return data;
 }
-/* 
- */
-// שליפת משתמש לפי אימייל
+
 export async function getUserIdByEmail(email: string): Promise<string | null> {
    const { data, error } = await supabase
       .from("users")
@@ -491,21 +489,43 @@ export async function getUserIdByEmail(email: string): Promise<string | null> {
 
 // מחיקת טוקן קודם
 export async function deleteVerificationToken(userId: string) {
+   console.log("I am in deleteVerificationToken function");
+   
    await supabase.from("email_verification").delete().eq("user_id", userId);
 }
 
 // יצירת טוקן חדש
-export async function insertVerificationToken(userId: string, token: string, expiresInMs: number) {
-   await supabase.from("email_verification").insert([{
-      user_id: userId,
+export async function insertVerificationToken(userId: string, token: string, expiresInMs: number,from:string) {
+   await supabase.from("email_verification").update({
       token,
       created_at: new Date().toISOString(),
       expires_at: new Date(Date.now() + expiresInMs).toISOString(),
-   }]);
+      from:from
+   }).eq('user_id', userId);
 }
+
+// NEW: Insert user to email verification table with empty token fields
+export async function insertUserToEmailV(userId: string,from:string) {
+   console.log("I am in insertUserToEmailVerify function");
+   
+    const{ error}=await supabase.from("email_verification").upsert({
+      user_id: userId,
+      token: null,
+      created_at: null,
+      expires_at: null,
+      from:from
+   });
+
+   if (error) {
+      console.error("Error inserting user to email verification:", error);
+      throw error;
+   }
+}
+
 
 // בדיקת טוקן
 export async function isValidVerificationToken(userId: string, token: string): Promise<boolean> {
+   console.log("I am in isValidVerificationToken function",userId);
    const { data } = await supabase
       .from("email_verification")
       .select("*")
@@ -514,19 +534,26 @@ export async function isValidVerificationToken(userId: string, token: string): P
       .gt("expires_at", new Date().toISOString());
    return !!(data && data.length > 0);
 }
-export const checkUserIdExists = async (userId: string): Promise<boolean> => {
+export const checkUserIdExists = async (userId: string): Promise<string | undefined> => {
+  console.log("checkUserIdExists called with userId:", userId);
+  
   const { data, error } = await supabase
     .from('email_verification')
-    .select('user_id', { count: 'exact' })
-    .eq('user_id', userId);
+    .select('from')
+    .eq('user_id', userId)
+    .single(); // עדיין נשאיר את .single() כאן כדי להחזיר שורה אחת
 
-  if (error) {
+  // אם יש שגיאה, נבדוק אם היא נובעת ממחסור בשורות
+  if (error && error.code !== 'PGRST116') {
     console.error('Error executing query', error);
     throw new Error('Database query failed');
   }
 
-  return data && data.length > 0; // מחזיר true אם קיים, false אם לא
+  // מחזירים את הערך של 'from' אם קיים, אחרת מחזירים undefined
+  return data ? data.from : undefined;
 };
+
+
 export const getUserDietaryRestrictions = async (userId: string) => {
    console.log("userId:", userId); // האם הוא undefined?
 
@@ -578,3 +605,19 @@ export const getAccount=async (userId:string | null)=>{
   return data.map((row) => row.account_id);
 
  };
+// userService.ts
+
+
+export const updateUserEmail = async (userId: string, email: string): Promise<boolean> => {
+  const { data, error } = await supabase
+    .from('users') // הנח שהשם של הטבלה הוא 'users'
+    .update({ email: email })
+    .eq('id', userId);
+
+  if (error) {
+    console.error('Error updating email', error);
+    return false; // מחזירים false במקרה של שגיאה
+  }
+
+  return true; // מחזירים true אם העדכון הצליח
+};

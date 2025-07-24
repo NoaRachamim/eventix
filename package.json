@@ -44,6 +44,7 @@
     "@types/pg": "^8.15.4",
     "@types/react-router-dom": "^5.3.3",
     "@types/react-tooltip": "^3.11.0",
+    "antd": "^5.26.6",
     "autoprefixer": "^10.4.21",
     "axios": "^1.10.0",
     "bcrypt": "^6.0.0",
@@ -73,10 +74,9 @@
     "react-router-dom": "^7.6.2",
     "react-toastify": "^11.0.5",
     "react-tooltip": "^5.29.1",
-
-    "uuid": "^11.1.0",
     "recharts": "^3.1.0",
     "sweetalert2": "^11.22.2",
+    "uuid": "^11.1.0",
     "ws": "^8.18.3"
   }
 }

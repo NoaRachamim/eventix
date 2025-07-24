@@ -17,12 +17,13 @@ router.post('/login', usersController.login);
 router.post('/changePassword', authMiddleware, usersController.changePassword);
 router.get('/:email', usersController.getUserByEmail);
 router.post('/:userId/uploadImage', upload.single('image'), usersController.uploadImage);
+router.post('/insertEmailVerify', usersController.insertUserToEmailVerify);
 router.post('/send-token', usersController.sendToken);
 router.post('/verify-token', usersController.verifyToken);
 router.post('/check-newUser', usersController.checkUser); 
 router.delete('/account/:id', usersController.deleteAccount); 
 router.get('/user', authMiddleware, usersController.getAuthenticatedUser);
-
+router.put('/update-email', usersController.updateEmail);
 router.post('/login', usersController.login); // Assuming you have a loginUser method in your controller
 // router.post('/upload-image', authMiddleware, upload.single('profileImage'), usersController.uploadProfileImage);
 router.post('/logout', async (req, res) => {

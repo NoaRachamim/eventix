@@ -68,7 +68,8 @@ function Login() {
           const user = await fetchAuthenticatedUser();
           const userId = user.id;
           const response = await existUserInEmailVerify(userId);
-          if (response) {
+          console.log("I am in login", response);
+          if (response==="signup") {
             navigate("/verify");
           } else {
             // לאחר שההודעה הוצגה, נעבור לעמוד EVENTS
