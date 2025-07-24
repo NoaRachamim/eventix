@@ -1,16 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import EventsCreatedThisMonth from './EventsCreatedThisMonth';
-
-// 👉 אם יש לך כרטיס לדוגמה
 import CompletedEventsCard from './CompletedEventsSummary';
-
-
+import EventDistributionChart from './EventDistributionChart';
 
 const EventStatisticsCard = () => (
     <div style={{ padding: '20px' }}>
         {/* 🔘 כפתור לינק */}
-        <div style={{ marginBottom: '1px' }}>
+        <div style={{ marginBottom: '15px' }}> {/* שיניתי ל-marginBottom */}
             <Link
                 to="/Analytics"
                 style={{
@@ -49,10 +46,9 @@ const EventStatisticsCard = () => (
                 flexWrap: 'wrap',
                 justifyContent: 'center',
                 gap: '20px',
-                marginBottom: '40px',
+                marginTop: '-200px', // שיניתי ל-marginTop חיובי
             }}
         >
-        {/* כל אחת תכניס את הכרטיס שלה כאן */}
             <CompletedEventsCard />
             <EventsCreatedThisMonth />
         </div>
@@ -64,10 +60,10 @@ const EventStatisticsCard = () => (
                 gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
                 gap: '30px',
                 justifyItems: 'center',
+                marginTop: '-70px', // שיניתי ל-marginTop חיובי
             }}
         >
-            {/* כל אחת תכניס את הגרף שלה כאן */}
-
+            <EventDistributionChart />
         </div>
     </div>
 );
