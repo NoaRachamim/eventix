@@ -1,87 +1,68 @@
 import { Link } from 'react-router-dom';
 import AcquisitionChart from './AcquisitionChart';
- import AnalyticsCards from './AnalyticsCards';
-import MonthlyActiveUsersByApp from './MonthlyActiveUsersByApp'; // ודא שייבאת את הקומפוננטה
-import MonthlyActiveUsersCard from './MonthlyActiveUsersCard'; // **הוספה: ייבוא MonthlyActiveUsersCard**
-
- const GeneralStatisticsCard = () => (
-  <div className="p-4">
-    {/* כפתור לינק */}
-    <div style={{ marginTop: '15px' }}>
+import AnalyticsCards from './AnalyticsCards';
+import MonthlyActiveUsersByApp from './MonthlyActiveUsersByApp';
+import MonthlyActiveUsersCard from './MonthlyActiveUsersCard';
+const GeneralStatisticsCard = () => (
+  <div style={{ padding: '20px' }}>
+    {/* :radio_button: כפתור לינק */}
+    <div style={{ marginBottom: '15px' }}>
       <Link
         to="/Analytics"
         style={{
           display: 'inline-block',
           padding: '8px 20px',
           backgroundColor: 'transparent',
-          color: '#2b6a2c',
+          color: '#2B6A2C',
           borderRadius: '20px',
-          border: '2px solid #2b6a2c',
+          border: '2px solid #2B6A2C',
           textDecoration: 'none',
           fontWeight: 'bold',
           fontSize: '1em',
           transition: 'background-color 0.3s, color 0.3s',
         }}
         onMouseOver={(e) => {
-          e.currentTarget.style.backgroundColor = '#2b6a2c';
+          e.currentTarget.style.backgroundColor = '#2B6A2C';
           e.currentTarget.style.color = '#fff';
         }}
         onMouseOut={(e) => {
           e.currentTarget.style.backgroundColor = 'transparent';
-          e.currentTarget.style.color = '#2b6a2c';
+          e.currentTarget.style.color = '#2B6A2C';
         }}
         onClick={(e) => {
           e.currentTarget.style.backgroundColor = '#fff';
-          e.currentTarget.style.color = '#2b6a2c';
+          e.currentTarget.style.color = '#2B6A2C';
         }}
       >
         Go to Analytics
       </Link>
     </div>
-
-    {/* כרטיסים - אנליטיקות */}
+    {/* אזור הכרטיסים */}
     <div
       style={{
         display: 'flex',
         flexWrap: 'wrap',
         justifyContent: 'center',
         gap: '20px',
-        marginTop: '40px',
+        marginTop: '20', // עדכון ל-marginTop חיובי
       }}
     >
-      {/* כאן להכניס את הקומפוננטות של הכרטיסים */}
-      {/* <YourCardComponent /> */}
       <AnalyticsCards />
+      <MonthlyActiveUsersCard />
     </div>
-
-    {/* גרפים - אנליטיקות */}
+    {/* אזור הגרפים */}
     <div
       style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
         gap: '30px',
-        marginTop: '50px',
+        justifyItems:'center',
+        marginTop: '100px', // עדכון ל-marginTop חיובי
       }}
     >
-      {/* כאן להכניס את הקומפוננטות של הגרפים */}
-      {/* <YourGraphComponent /> */}
       <MonthlyActiveUsersByApp />
-
-
       <AcquisitionChart />
- 
-      
-      {/* <AnotherGraphComponent /> */}
-    </div>
-
-    {/* **ה: קריאה לקומפוננטהMonthlyActiveUsersCard** */}
-    <div style={{ marginTop: '30px' }}>
-      <MonthlyActiveUsersCard />
     </div>
   </div>
- 
-
-  
 );
-
 export default GeneralStatisticsCard;
