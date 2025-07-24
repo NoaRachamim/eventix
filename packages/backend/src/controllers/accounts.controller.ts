@@ -1,7 +1,6 @@
 import { Request, Response } from "express";
 import { accountsService } from "../services/accounts.service";
 import { JwtPayload } from '../middlewares/authMiddleware';
-import { put } from "axios";
 
 interface AuthenticatedRequest extends Request {
     user?: {

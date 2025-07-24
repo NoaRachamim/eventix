@@ -15,6 +15,18 @@
     "Shabbat_Button": "שבתות",
     "Meals_Button": "ארוחות"
   },
+  "Decision": {
+  "parasha": "{{parasha}}",
+  "title": "איפה להיות בשבת הזו?",
+  "count_people": "{{count}} אנשים מתכננים להיות כאן",
+  "priority_people": "⭐ אנשים בעדיפות",
+  "other_people": "חברים נוספים",
+  "confirm_button": "אשרו: נהיה ב{{location}}",
+  "maybe_button": "אולי: אולי ב{{location}}",
+  "no_data": "אין נתוני שבת להצגה.",
+  "error_saving": "שגיאה בעדכון התכנון",
+  "save_failed": "שגיאה בשמירת התוכנית: {{message}}"
+},
   "Analytics": {
     "title_general": "סטטיסטיקות כלליות",
     "description_general": "צפה בנתונים ובסטטיסטיקות של הפעילות במערכת",
@@ -245,6 +257,11 @@
     "participants": "מספר המשתתפים",
     "copyLink": "העתק קישור",
     "linkCopied": "הקישור הועתק"
+  },
+  "NewUsersCard": {
+    "title": "משתמשים חדשים החודש",
+    "description": "משתמשים חדשים שנרשמו החודש",
+    "no_users": "אין משתמשים חדשים ב-30 הימים האחרונים"
   },
   "CreateMealTrain": {
     "next": "המשך",
@@ -507,7 +524,8 @@
     "my_locations": "המיקומים שלי",
     "sharing_privacy": "שיתוף ופרטיות",
     "add": "+ הוספה",
-    "edit": "עריכה"
+    "edit": "עריכה",
+    "sharing_location":"קישור מיקום משותף עם אחרים"
   },
   "LocationModal": {
     "editTitle": "עריכת מיקום",
@@ -542,44 +560,15 @@
     "house_number_numeric": "מספר הבית צריך להיות מספר בלבד",
     "address_must_contain_number": "הכתובת חייבת להכיל מספר בית"
   },
-  "ShareLocationSecond": {
-    "step_1_title": "שיתוף מיקום",
-    "step_2_title": "שיתוף התכניות שלך",
-    "step": "שלב",
-    "Friend’s View": "תצוגת חבר",
-    "Location": "מיקום",
-    "Connect to My Locations": "חבר למיקומים שלי",
-    "locations matches": " איזה מהמיקומים שלי מתאים למיקום זה?",
-    "The":"ה",
-    "Loading locations": "טוען מיקומים...",
-    "Your Locations": "המיקומים שלי",
-    "Choose below": "בחר למטה",
-    "Connect Locations": "חבר מיקומים",
-    "Connected": "חובר!",
-    "Youll see when The":" אתה תראה מתי ש",
-    "are in": "נמצאים",
-    "Share your plans back": "שתף את התכניות שלך בחזרה?",
-    "yes": "כן",
-    "no": "לא",
-    "home": "🏠 בית",
-    "Yes share my": "כן, שתף את",
-    "plans": "תכניות שלי",
-    "Theyll see when Im": " הם יראו מתי אני ב" ,
-    "No keep my plans private": "לא, שמור את התכניות שלי פרטיות",
-    "They wont see my plans": " הם לא יראו את התכניות שלי",
-    "Mutual sharing with": "שיתוף הדדי עם",
-    "You are now sharing your plans with": "אתה משתף כעת את התכניות שלך עם",
-    "Sharing plans with you but you still arent sharing back": "משתף את התכניות שלו איתך, אך עדיין לא משתף בחזרה.",
-    "OK": "אישור",
-    "Cancel": "ביטול",
-    "want to share with you": "רוצה לשתף איתך",
-    "Loading invitation": "...טוען הזמנה",
-    "Complete Connection": "השלמת החיבור",
-    "Invitation Received": "הזמנה התקבלה"
-   
-    
-
-    
+  "MonthlyActiveUsersCard": {
+    "title": "משתמשים פעילים החודש",
+    "description": "מספר המשתמשים הפעילים החודש"
+  },
+  "common": {
+    "loading": "טוען",
+    "error": "שגיאה",
+    "failedToFetchData": "אירעה שגיאה בעת בקשת הנתונים",
+    "unexpectedError": "אירעה שגיאה לא צפויה",
+    "noData": "אין נתונים"
   }
-
 }

@@ -96,6 +96,18 @@
     "emailExists": "Email already registered. Please login",
     "error": "Google login error"
   },
+  "Decision": {
+  "parasha": "{{parasha}}",
+  "title": "Where will you be this Shabbat?",
+  "count": "{{count}} people plan to be here",
+  "priority_people": "⭐ Priority People",
+  "other_people": "Other Friends",
+  "confirm_button": "Confirm: I'll be at {{location}}",
+  "maybe_button": "Maybe: Might be at {{location}}",
+  "no_data": "No Shabbat data to display.",
+  "error_saving": "Error saving plan",
+  "save_failed": "Error saving plan: {{message}}"
+},
   "EventCard": {
     "id": "ID",
     "role": "Role",
@@ -446,6 +458,11 @@
     "birthday": "Birthday",
     "cancel": "Cancel"
   },
+    "NewUsersCard": {
+    "title": "New Users This Month",
+    "description": "New users that signed up this month",
+    "no_users": "No new users in the last 30 days"
+  },
   "AppHome": {
     "shabat_title": "Shabbat Synchronization",
     "shabat_second_title": "Weekly Coordination",
@@ -496,15 +513,6 @@
   "ShabbatSyncAnalytics": {
     "title": "Plans This Week",
     "description": "Number of synced plans for this week"
-  },
-  "MonthlyActiveUsersCard": {
-    "title": "Monthly Active Users",
-    "description": "Number of users active during the current month"
-  },
-  "common": {
-    "loading": "Loading",
-    "error": "Error",
-    "noData": "No data"
   },
   "ExportMenuButton": {
     "export_options": "Export Options",
@@ -557,7 +565,8 @@
     "my_locations": "My Locations",
     "sharing_privacy": "Sharing & Privacy",
     "add": " +add",
-    "edit": "edit"
+    "edit": "edit",
+    "sharing_location":"share location with others"
   },
   "LocationModal": {
     "editTitle": "Edit Location",
@@ -591,6 +600,17 @@
     "required": "Please fill in all fields",
     "house_number_numeric": "House number must be numeric only",
     "address_must_contain_number": "Address must contain a house number"
+  },
+   "MonthlyActiveUsersCard": {
+    "title": "Monthly Active Users",
+    "description": "Number of users active this month"
+  },
+  "common": {
+    "loading": "Loading",
+    "error": "Error",
+    "failedToFetchData": "Failed to fetch data",
+    "unexpectedError": "An unexpected error occurred",
+    "noData": "No data available"
   }
 },
 "ShareLocationSecond": {
@@ -632,5 +652,17 @@
   "noLocationSelected": "Please select a location to share.",
   "shareLinkCopied": "Share link copied to clipboard!",
   "Invitation Received": "Invitation Received"
-}
+},
+
+  "MonthlyActiveUsersCard": {
+    "title": "Monthly Active Users",
+    "description": "Number of users active this month"
+  },
+  "common": {
+    "loading": "Loading",
+    "error": "Error",
+    "failedToFetchData": "Failed to fetch data",
+    "unexpectedError": "An unexpected error occurred",
+    "noData": "No data available"
+  }
 }

@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
-import MonthlyActiveUsersByApp from './MonthlyActiveUsersByApp';
 import AcquisitionChart from './AcquisitionChart';
+ import AnalyticsCards from './AnalyticsCards';
+import MonthlyActiveUsersByApp from './MonthlyActiveUsersByApp'; // ודא שייבאת את הקומפוננטה
+import MonthlyActiveUsersCard from './MonthlyActiveUsersCard'; // **הוספה: ייבוא MonthlyActiveUsersCard**
 
-const GeneralStatisticsCard = () => (
+ const GeneralStatisticsCard = () => (
   <div className="p-4">
     {/* כפתור לינק */}
     <div style={{ marginTop: '15px' }}>
@@ -44,11 +46,12 @@ const GeneralStatisticsCard = () => (
         flexWrap: 'wrap',
         justifyContent: 'center',
         gap: '20px',
-        marginTop: '40px',
+        marginTop: '-200px',
       }}
     >
       {/* כאן להכניס את הקומפוננטות של הכרטיסים */}
       {/* <YourCardComponent /> */}
+      <AnalyticsCards />
     </div>
 
     {/* גרפים - אנליטיקות */}
@@ -57,16 +60,28 @@ const GeneralStatisticsCard = () => (
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
         gap: '30px',
-        marginTop: '50px',
+        marginTop: '-70px',
       }}
     >
       {/* כאן להכניס את הקומפוננטות של הגרפים */}
       {/* <YourGraphComponent /> */}
       <MonthlyActiveUsersByApp />
+
+
       <AcquisitionChart />
+ 
+      
       {/* <AnotherGraphComponent /> */}
     </div>
+
+    {/* **ה: קריאה לקומפוננטהMonthlyActiveUsersCard** */}
+    <div style={{ marginTop: '30px' }}>
+      <MonthlyActiveUsersCard />
+    </div>
   </div>
+ 
+
+  
 );
 
 export default GeneralStatisticsCard;
