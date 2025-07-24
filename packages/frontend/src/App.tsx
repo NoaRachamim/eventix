@@ -11,25 +11,23 @@ import './App.css';
 // ייבוא קומפוננטות - מסודר לפי אלפביתי
 import AcquisitionChart from './components/AcquisitionChart';
 import Analytics from './components/Analytics';
-import AppHome from './components/HomePage'; // שם הקובץ: HomePage.tsx
 import EventDetails from './components/EventDetails';
 import EventShareRouter from './components/EventShare/EventShareRouter';
-import EventStatisticsCard from './components/EventsStatistics';
 import EventsList from './components/EventsList';
+import EventStatisticsCard from './components/EventsStatistics';
 import GeneralStatisticsCard from './components/GeneralStatistics';
+import AppHome from './components/HomePage'; // שם הקובץ: HomePage.tsx
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import MealsStatisticsCard from './components/MealsStatistics';
 import MenuDisplay from './components/MenuDisplay';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp'; // ייבוא זה נחוץ
-import MonthlyActiveUsersCard from './components/MonthlyActiveUsersCard'; // **הוספה: ייבוא MonthlyActiveUsersCard**
 import NavBar from './components/NavBar';
 import ProfileSettings from './components/Shabatix/ProfileSetting';
 import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
-import ShabbatStatisticsCard from './components/ShabbatStatistics';
-import ShabbatSyncAnalytics from './components/ShabbatSyncAnalytics';
 import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
 import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
+import ShabbatStatisticsCard from './components/ShabbatStatistics';
 import ShareRemindersScreen from './components/ShareRemindersScreen';
 import SignupForm from './components/Signup/SignupForm';
 
@@ -60,8 +58,8 @@ function App() {
   // **חיבור ל־WebSocket - הסר/י את בלוק הקוד הזה אם אינך משתמש/ת ב-WebSockets**
   // **זה הקוד שגורם לשגיאת "WebSocket connection to 'ws://localhost:8080/' failed"**
   useEffect(() => {
-    // const ws = new WebSocket('ws://localhost:8080');
-    const ws = new WebSocket(`${window.location.origin}`);
+    const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+    const ws = new WebSocket(`${wsProtocol}${window.location.host}`);
     ws.onopen = () => {
       console.log(':white_check_mark: התחברנו ל־WebSocket');
       ws.send('שלום מהקליינט :tada:');

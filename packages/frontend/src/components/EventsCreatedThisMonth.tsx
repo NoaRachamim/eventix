@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import { getEventsCreatedThisMonth } from '../services/eventsService';
-import { useTranslation } from 'react-i18next';
 import { CursorArrowRaysIcon } from '@heroicons/react/24/outline';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { getEventsCreatedThisMonth } from '../services/eventsService';
 import CardWrapper from './CardWrapper';
 
 const EventsCreatedThisMonthAnalytics = () => {
@@ -32,15 +32,13 @@ const EventsCreatedThisMonthAnalytics = () => {
       title={t('AnalyticsCard.CreatedEvents.title') || 'אירועים שנוצרו'}
       icon={
         <CursorArrowRaysIcon
-          className="text-green-600"
-          style={{ width: '36px', height: '36px' }}
+          className="text-4xl text-green-600"
+          style={{ width: '50px', height: '50px' }}
         />
       }
       value={
         loading ? (
-          <span className="text-3xl font-bold text-gray-700">
-            {t('common.loading')}...
-          </span>
+          <span className="inline-block w-4 h-4 border-2 border-[#045937] border-t-transparent rounded-full animate-spin" />
         ) : error ? (
           <span className="text-xl font-bold text-red-600">{error}</span>
         ) : (

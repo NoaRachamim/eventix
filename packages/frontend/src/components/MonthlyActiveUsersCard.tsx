@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
-import { useTranslation } from 'react-i18next';
 import { BaseResponse } from '@eventix/shared';
+import axios from 'axios';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import CardWrapper from './CardWrapper';
 
 interface MonthlyActiveUsersResponse extends BaseResponse {
@@ -58,9 +58,7 @@ const MonthlyActiveUsersCard = () => {
       icon={<span className="text-4xl text-green-600">👤</span>}
       value={
         loading ? (
-          <span className="text-3xl font-bold text-gray-700">
-            {t('common.loading')}...
-          </span>
+          <span className="inline-block w-4 h-4 border-2 border-[#045937] border-t-transparent rounded-full animate-spin" />
         ) : error ? (
           <span className="text-xl font-bold text-red-600">
             {t('common.error')}: {error}
