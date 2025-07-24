@@ -81,7 +81,7 @@ function App() {
     // const ws = new WebSocket(`${wsProtocol}${wsHost}`);
 
     const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-    const wsHost = process.env.REACT_APP_BACKEND_WS_URL || `${wsProtocol}${window.location.host}`;
+    const wsHost = `${wsProtocol}${process.env.REACT_APP_BACKEND_WS_URL}` || `${wsProtocol}${window.location.host}`;
     console.log("wsHost: ", wsHost);
     const ws = new WebSocket(wsHost);
 
