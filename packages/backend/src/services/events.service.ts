@@ -86,15 +86,42 @@ export async function getAllEventsForUser(userId: string, page = 1, limit = 5): 
     totalPages,
   };
 }
-export async function updateEvent(id: string, updatedFields: Partial<Event>): Promise<Event> {
-  const snakeFields = mapKeys(updatedFields, toSnake);
+export async function  updateEvent(id: string, updates: Partial<Event>, userId: string): Promise<Event> {
+  // שלב 1: שליפת האירוע
+  const event = await getEventById(id);
+  if (!event) {
+    throw new Error('Event not found');
+  }
+  
+  // שלב 2: בדיקת הרשאה
+  // const { data: user, error: userError } = await supabase
+  //   .from('user_events').select('*')
+  //   .eq('event_id', id).eq('user_id', userId).eq('role', 'admin');
+  // if (userError) throw new Error(userError.message);
+  // if (!user|| user.length === 0) {
+  //   throw new Error('Permission denied: User is not registered for this event');
+  // }
+  if (event.createdBy.toString() !== userId) {
+    throw new Error('Permission denied: Only the organizer can update this event');
+  }
+   if (updates.thumbnail === null) {
+    // אם רוצים להסיר תמונה - יש למחוק את השדה או לעדכן ל-null
+    updates.thumbnail = undefined;
+  }
+  // שלב 3: עדכון האירוע
+  const snakeCaseUpdates = mapKeys(updates, toSnake);
   const { data, error } = await supabase
     .from(tableName)
-    .update(snakeFields)
+    .update(snakeCaseUpdates)
     .eq('id', id)
     .select()
     .single();
-  if (error || !data) throw new Error(error?.message || 'Failed to update event');
+  if (error) {
+    console.log(error);
+    
+    throw new Error(error.message);
+  }
+  if (!data) throw new Error('Failed to update event');
   return mapKeys<Event>(data, toCamel);
 }
 export async function getEventAttendees(eventId: string): Promise<Attendee[]> {

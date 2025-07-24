@@ -40,7 +40,7 @@ router.post(
   eventsController.createEvent   // הפונקציה שכתבת שמטפלת בלוגיקה של ההעלאה והשמירה
 );
 // עדכון אירוע (רק למשתמש מחובר)
-router.put('/:id', authMiddleware, eventsController.updateEvent);
+router.put('/:id', authMiddleware,upload.single('thumbnail'), eventsController.updateEvent);
 // מחיקת אירוע (רק למשתמש מחובר)
 router.delete('/:id', authMiddleware, eventsController.deleteEvent);
 router.post('/', eventsController.createEvent);

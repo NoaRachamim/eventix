@@ -25,6 +25,8 @@ const EventDetails = () => {
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
   const [isDuplicateMode, setIsDuplicateMode] = useState(false); // מצב שכפו
   const [userRole, setUserRole] = useState<string | null>(null);
+  const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
+
 
 
   const [token, setToken] = useState<string | null>(null);
@@ -54,9 +56,9 @@ const EventDetails = () => {
         setError(null);
         const data = await eventsService.getEventById(id, false);
         setSelectedEvent(data);
-        const tokenFromServer = await getTokenForEvent(id);
-        console.log("Fetched token:", tokenFromServer);
-        setToken(tokenFromServer);
+        // const tokenFromServer = await getTokenForEvent(id);
+        // console.log("Fetched token:", tokenFromServer);
+        // setToken(tokenFromServer);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Error loading event data');
       } finally {
@@ -86,6 +88,12 @@ const EventDetails = () => {
       toast.error(t('EventDetails.duplicate error'), { position: 'top-center', autoClose: 2500 });
     }
   };
+  const handleThumbnailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files.length > 0) {
+      setThumbnailFile(e.target.files[0]);
+    }
+  };
+
   // עריכה רגילה
   const handleEditEvent = () => {
     if (selectedEvent) {
@@ -118,15 +126,28 @@ const EventDetails = () => {
   // Handle saving changes in the edit dialog
   const handleSaveChanges = async () => {
     if (!id) return;
-    if (Object.keys(editedEvent).length === 0) {
+    if (Object.keys(editedEvent).length === 0 && !thumbnailFile) {
       toast.warn(t('EventDetails.no changes made'), { position: 'top-center', autoClose: 2500 });
       setEditDialogOpen(false);
       return;
     }
     try {
-      const updatedEvent = { ...selectedEvent!, ...editedEvent };
-      await eventsService.updateEvent(id, updatedEvent);
-      setSelectedEvent(updatedEvent);
+      const formData = new FormData();
+      // הוספת שדות האירוע ל-FormData
+      Object.entries(editedEvent).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          formData.append(key, value.toString());
+        }
+      });
+      // הוספת קובץ התמונה אם קיים
+      if (thumbnailFile) {
+        formData.append('thumbnail', thumbnailFile);
+      }
+
+      await eventsService.updateEventWithImage(id, formData);
+      // אם רוצים, ניתן לעדכן את selectedEvent כאן מחדש או לטעון מחדש
+
+      // סגירת הדיאלוג והצגת הודעה
       setEditDialogOpen(false);
       toast.success(t('EventDetails.update success'), { position: 'top-center', autoClose: 2500 });
     } catch (error) {
@@ -134,6 +155,7 @@ const EventDetails = () => {
       toast.error(t('EventDetails.update error'), { position: 'top-center', autoClose: 2500 });
     }
   };
+
   // Handle creating a new event in the edit dialog
   // This function is called when the user clicks "Create New Event" in the edit dialog
   const handleCreateNewEvent = async (eventData: Partial<Event>) => {
@@ -167,8 +189,8 @@ const EventDetails = () => {
       console.error("שגיאה בהעתקה", err);
     }
   };
-const message = `היי! ראיתי אירוע שיכול לעניין אותך 🎉\n\n${fullUrl}`;
-const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
+  const message = `היי! ראיתי אירוע שיכול לעניין אותך 🎉\n\n${fullUrl}`;
+  const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
   return (
     <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
       <div>
@@ -226,13 +248,13 @@ const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
               <Square2StackIcon className="h-6 w-6 text-gray-600 hover:text-gray-800 transition-colors" />
             </button>
             <a
-            href={whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="שתף בוואטסאפ"
-          >
-            <FaWhatsappIcon className="h-5 w-5 text-green-500 hover:text-green-700 transition" />
-          </a>
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="שתף בוואטסאפ"
+            >
+              <FaWhatsappIcon className="h-5 w-5 text-green-500 hover:text-green-700 transition" />
+            </a>
           </div>
         </div>
         {copied && (
@@ -247,7 +269,7 @@ const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
           >
             {t('EventDetails.edit event')}
           </button>
-        )}  
+        )}
       </div>
       {selectedEvent && (
         <EditEvent
@@ -257,7 +279,9 @@ const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
           onCreateNewEvent={handleCreateNewEvent}
           editedEvent={editedEvent}
           originalEvent={selectedEvent}
+          onThumbnailChange={handleThumbnailChange}
           onChange={handleInputChange}
+
           isDuplicate={isDuplicateMode} // ← זה מה שמסתיר את כפתור השמירה במצב שכפול
         />
       )}

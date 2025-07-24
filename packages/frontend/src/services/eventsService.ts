@@ -130,6 +130,28 @@ getCompletedEvents: async (): Promise<Event[]> => {
     }
     throw new Error(response.error || 'Failed to update event');
   },
+updateEventWithImage: async (id: string, formData: FormData): Promise<Event> => {
+  const response = await fetch(`/api/events/${id}`, {
+    method: 'PUT',
+    body: formData,
+    // שימי לב: אין להוסיף Content-Type, הדפדפן מוסיף אותו לבד עם boundary
+  });
+
+  if (!response.ok) {
+    const text = await response.text();
+    throw new Error(`Failed to update event. Server response: ${text}`);
+  }
+
+  const json = await response.json();
+
+  if (json.success && json.data) {
+    return json.data as Event;
+  } else {
+    throw new Error(json.error || 'Failed to update event');
+  }
+},
+
+
 
   // Delete event function
   delete: async (id: string): Promise<void> => {
@@ -304,7 +326,8 @@ export const {
   fetchEventByToken,
   handleJoinEvent,
   getParticipantsWithDiets,
-  getUserEventsWithFilter
+  getUserEventsWithFilter,
+  updateEventWithImage
 } = eventService;
 
 export default eventService;
