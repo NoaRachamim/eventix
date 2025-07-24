@@ -19,6 +19,11 @@ const supabase = createClient(
 );
 
 router.get('/', eventsController.getAllEvents);
+
+//אנליטיקות
+router.get('/events-created-this-month', eventsController.getEventsCreatedThisMonthController);
+
+
 //  מחזיר את רשימת האירועים שהסתיימו
 router.get('/completed', eventsController.getCompletedEvents);
 router.get('/preview/:id', eventsController.previewEventHtml);
@@ -28,7 +33,11 @@ router.get('/preview/:id', eventsController.previewEventHtml);
 // router.get('/:id', eventsController.getEventById);
 router.get('/:id',authMiddleware, eventsController.getEventById);
 
+router.get('/stats/monthly-event-creation', eventsController.getMonthlyEventStats);
+
+
 router.get('/:eventId/attendees', eventsController.getEventAttendees);
+
 
 // router.get("/dashboard", authMiddleware, (req, res) => {
 //   res.json({ message: `Hello ${req.params?.email}` });
@@ -53,4 +62,7 @@ router.get("/dashboard", authMiddleware, (req, res) => {
   res.json({ message: `Hello ${req.params?.email}` });
 });
 router.post('/JoiningTheEvent', authMiddleware , eventsController.joinEvent);
+
+
+
 export default router;

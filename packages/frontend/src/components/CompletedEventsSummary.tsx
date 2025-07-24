@@ -28,6 +28,11 @@ const CompletedEventsCard: React.FC = () => {
   }, [t]);
 
   return (
+    <div className="bg-gray-100 h-screen grid place-items-center">
+    <div>
+      <div className="flex justify-center mb-8">
+        {/* הכרטיס למידע נוסף (אם צריך) */}
+      </div>
     <div className="bg-white border border-gray-200 rounded-lg shadow-lg transition-transform duration-300 ease-in-out max-w-xs w-full hover:scale-105">
       <div className="bg-gray-50 border-b border-gray-200 rounded-t-lg p-4">
         <h5 className="m-0 text-xl font-semibold text-gray-600">
@@ -54,6 +59,9 @@ const CompletedEventsCard: React.FC = () => {
         </p>
       </div>
     </div>
+    </div>
+    </div>
+
   );
 };
 

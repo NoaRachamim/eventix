@@ -15,10 +15,12 @@ const ProfileSettings: React.FC = () => {
   const [accountName, setAccountName] = useState<string | null>(null);
   const [locations, setLocations] = useState<AccountLocation[] | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [accountId, setAccountId] = useState<string>('');
   const [locationToEdit, setLocationToEdit] = useState<AccountLocation | null>(null);
   const { t }: { t: (key: string) => string } = useTranslation();
   const isRTL = i18n.dir() === 'rtl';
   const navigate = useNavigate()
+
 
 
 
@@ -56,8 +58,16 @@ const ProfileSettings: React.FC = () => {
       })
       .catch((err) => handleError(err, 'locations'));
   };
+  const handleCopyLink = () => {
+    if (accountId) {
+      const inviteUrl = `${window.location.origin}/invite/${accountId}`;
+      navigator.clipboard.writeText(inviteUrl);
+      toast.success(t('ShareLocationFirst.copy_success'));
+    }
+  };
+
   const handleShareWhatsApp = () => {
-    const inviteUrl = `${window.location.origin}/invite/${accountName}`;
+    const inviteUrl = `${window.location.origin}/invite/${accountId}`;
     const message = `היי! יצרתי חשבון שיתוף שבת עבורנו 😊\n\nהצטרפ/י אליי כאן: ${inviteUrl}`;
     const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
     window.open(whatsappLink, '_blank');
@@ -107,9 +117,10 @@ const ProfileSettings: React.FC = () => {
   useEffect(() => {
     getUsersInMyAccount()
       .then((res) => {
-        console.log(res.data);
+        console.log(res);
         setMembers(res.data);
         setAccountName(res.accountName);
+        setAccountId(res.accountId);
       })
       .catch((err) => handleError(err, 'users'));
 
@@ -172,26 +183,55 @@ const ProfileSettings: React.FC = () => {
             ))}
           </div>
           <div className="bg-gray-100 border-t border-gray-200 px-5 py-4">
-            <div className="text-sm font-semibold text-gray-800 mb-1">{t('ProfileSetting.invite_family')}</div>
-            <div className="text-xs text-gray-500 mb-3">{t('ProfileSetting.invite_description')}</div>
-            <button
-              onClick={handleShareWhatsApp}
-              className="w-full bg-green-600 hover:bg-green-700 text-white text-sm font-semibold py-2 rounded-md"
-            >
-              {t('ProfileSetting.share_invite_link')}
-            </button>
+            <div className="text-sm font-semibold text-gray-800 mb-1">
+              {t('ProfileSetting.invite_family')}
+            </div>
+            <div className="text-xs text-gray-500 mb-3">
+              {t('ProfileSetting.invite_description')}
+            </div>
+
+            <div className="flex gap-3">
+              <button
+                onClick={handleShareWhatsApp}
+                className="flex-1 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold py-2 rounded-md"
+              >
+                {t('ProfileSetting.share_invite_link')}
+              </button>
+
+              <button
+                onClick={handleCopyLink}
+                className="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 text-sm font-semibold py-2 rounded-md"
+              >
+                {t('ProfileSetting.copy_link')}
+              </button>
+            </div>
           </div>
+
         </div>
 
         {/* Locations */}
         <div className="bg-white rounded-xl shadow mb-5 overflow-hidden">
           <div className="flex justify-between items-center border-b border-gray-100 px-5 py-4">
             <div className="text-base font-semibold text-gray-800">{t('ProfileSetting.my_locations')}</div>
-            <button onClick={() => {
-              setLocationToEdit(null);
-              setIsModalOpen(true);
-            }} className="bg-blue-600 hover:bg-blue-800 text-white text-sm font-semibold py-1.5 px-4 rounded-full">{t('ProfileSetting.add')}</button>
+            <div className="flex gap-2">
+              <button
+                onClick={() => {
+                  setLocationToEdit(null);
+                  setIsModalOpen(true);
+                }}
+                className="bg-blue-600 hover:bg-blue-800 text-white text-sm font-semibold py-1.5 px-4 rounded-full"
+              >
+                {t('ProfileSetting.add')}
+              </button>
+              <button
+                onClick={() => navigate('shareLocation')}
+                className="bg-blue-600 hover:bg-blue-800 text-white text-sm font-semibold py-1.5 px-4 rounded-full"
+              >
+                {t('ProfileSetting.sharing_location')}
+              </button>
+            </div>
           </div>
+
           <div className="px-5 pb-4">
             {locations?.map((loc, i) => {
               let icon = '📍';

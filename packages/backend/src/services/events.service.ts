@@ -1,25 +1,18 @@
-import { UserEventRole } from '@eventix/shared';
-import { Event } from '@eventix/shared';
-import { Attendee } from '@eventix/shared';
+import { Event , Attendee , MealType ,UserEventRole  } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
-import { MealType } from '@eventix/shared';
 // import { log } from 'console';
-import { subDays, addDays } from 'date-fns';
-import { Request, Response, NextFunction } from "express";
-import { send } from 'process';
 import { sendMail } from '../services/email.Service';
 // טבלת האירועים
 const tableName2 = 'user_events'
 
-import fs from 'fs';
-import path from 'path';
-import jwt from 'jsonwebtoken';
 import dotenv from 'dotenv';
+import fs from 'fs';
+import jwt from 'jsonwebtoken';
+import path from 'path';
 dotenv.config();
 console.log('JWT_SECRET =', process.env.JWT_SECRET);
 // import { sendMail } from './email.Service';
-import { createClient } from '@supabase/supabase-js';
 
 
 // טבלת האירועים
@@ -627,6 +620,50 @@ export async function createEventShareLink(
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(link)}`;
   return whatsappUrl;
 }
+export async function getMonthlyEventCreationStats(year?: number): Promise<{ month: number; count: number }[]> {
+  const targetYear = year || new Date().getFullYear();
+
+  const { data, error } = await supabase
+    .from('events')
+    .select(`created_at`, { count: 'exact' })   
+    .gte('created_at', `${targetYear}-01-01`)
+    .lt('created_at', `${targetYear + 1}-01-01`);
+
+  if (error) {
+    throw new Error(error.message);
+  }
 
 
+  const monthlyCounts: { [key: number]: number } = {};
 
+  data?.forEach(event => {
+    const month = new Date(event.created_at).getMonth() + 1; // החודש (1-12)
+    monthlyCounts[month] = (monthlyCounts[month] || 0) + 1;
+  });
+
+  const result = Array.from({ length: 12 }, (_, i) => ({
+    month: i + 1,
+    count: monthlyCounts[i + 1] || 0,
+  }));
+
+  return result;
+}
+//אנליטיקות
+export async function getEventsCreatedThisMonth(): Promise<any> {
+  const currentDate = new Date();
+  const startOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).toISOString();
+  const endOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).toISOString();
+
+  const { data, error } = await supabase
+    .from('events')  // טבלה שבה נשמרים האירועים
+    .select('id')  // בוחרים רק את ה-id של כל אירוע
+    .gte('created_at', startOfMonth)
+    .lte('created_at', endOfMonth);
+    // .gte('created_at', new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString()); // בודקים את האירועים שנוצרו מהתחלת החודש
+
+  if (error) {
+    console.error('Error fetching data', error);
+    throw error;
+  }
+  return data.length; // מחזירים את מספר האירועים
+};

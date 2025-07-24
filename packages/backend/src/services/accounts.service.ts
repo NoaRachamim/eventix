@@ -1,7 +1,6 @@
 
 import { supabase } from "./database.service"
 import { getAccountIdByUserId } from '../services/users.service';
-import { put } from "axios";
 import { mapKeys ,columnMappings} from './column.mapper';
 import { AccountLocation } from '@eventix/shared';
 export const accountsService = {

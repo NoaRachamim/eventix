@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { averageActualAttendeesController } from "../controllers/events.controller";
+import { eventsController } from "../controllers/events.controller";
 const router: Router = Router();
 
-router.get("/analytics/average-attendees-actual", averageActualAttendeesController);
+router.get("/analytics/average-attendees-actual", eventsController.averageActualAttendeesController);
 
 export default router;
