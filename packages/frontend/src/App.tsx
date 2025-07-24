@@ -57,7 +57,7 @@ function App() {
   }, [i18n.language]);
   // יצירת חיבור ל־WebSocket
   useEffect(() => {
-    const ws = new WebSocket('ws://localhost:8080');
+    const ws = new WebSocket('ws://https://eventix-backend-hiii.onrender.com:8080');
     ws.onopen = () => {
       console.log(':white_check_mark: התחברנו ל־WebSocket');
       ws.send('שלום מהקליינט :tada:');
