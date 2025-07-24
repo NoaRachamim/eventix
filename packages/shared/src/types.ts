@@ -662,6 +662,7 @@ export interface ShabbatDataForFrontend {
 }
 
 export interface LocationDataForFrontend {
+    id:string;
     type: string;
     name: string;
     subtitle: string;
