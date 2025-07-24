@@ -322,14 +322,14 @@ const ShabbatMainScreen = () => {
                     <div
                       className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-800 font-semibold cursor-pointer"
                       data-tooltip-id={`tooltip-confirmed-${index}-${idx}`}
-                      data-tooltip-content={loc.confirmedNames?.length > 0 ?t('shabbatMainAcreen.going') + loc.confirmedNames.join(', ') :t('shabbatMainAcreen.noSignalGeneral') }
+                      data-tooltip-content={loc.confirmedNames?.length > 0 ?t('shabbatMainAcreen.going')+": " + loc.confirmedNames.join(', ') :t('shabbatMainAcreen.noGoing') }
                     >
                       {loc.confirmedCount ?? 0}
                     </div>
                     <div
                       className="text-xs px-2 py-1 rounded-full bg-yellow-100 text-yellow-800 font-semibold cursor-pointer"
                       data-tooltip-id={`tooltip-pending-${index}-${idx}`}
-                      data-tooltip-content={loc.pendingNames?.length > 0 ?t('shabbatMainAcreen.maybe') + loc.pendingNames.join(', ') : 'אין אנשים שסימנו התלבטות'}
+                      data-tooltip-content={loc.pendingNames?.length > 0 ?t('shabbatMainAcreen.maybe')+": " + loc.pendingNames.join(', ') :t('shabbatMainAcreen.noMaybe') }
                     >
                       {loc.pendingCount ?? 0}
                     </div>
@@ -368,7 +368,7 @@ const ShabbatMainScreen = () => {
             </div>
 
             <div className="text-center text-xs text-gray-500 py-2 bg-gray-100">
-              Tap to see details and decide
+              {t('shabbatMainAcreen.tapDecide')}
             </div>
           </div>
         ))}
@@ -379,11 +379,11 @@ const ShabbatMainScreen = () => {
             className={`bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-full transition duration-300 ease-in-out
       ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
-            {loading ? 'טוען...' : 'טען עוד שבתות'}
+            {loading ? t('shabbatMainAcreen.loading')+"...": t('shabbatMainAcreen.load')}
           </button>
         ) : (
           <p className="bg-blue-200 text-blue-800 font-bold py-2 px-4 rounded-full text-center mt-4">
-            הגעת לסוף הרשימה
+           {t('shabbatMainAcreen.endList')}
           </p>
         )}
 
