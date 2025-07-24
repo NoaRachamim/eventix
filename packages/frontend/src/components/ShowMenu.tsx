@@ -1,15 +1,12 @@
 
-import { Box, Button, Dialog, DialogTitle, DialogContent, Typography } from '@mui/material';
+import { Box, Dialog, DialogTitle, DialogContent, Typography } from '@mui/material';
 import axios from 'axios';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Attendee } from '@eventix/shared/src/types';
 import 'tailwindcss/tailwind.css';
 
-type Props = {
-    eventId: string;
-};
 
 type ShowMenuProps = {
     eventId: string;

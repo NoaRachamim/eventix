@@ -1,9 +1,9 @@
+import { Location } from '@eventix/shared';
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 import { getLocationsByUserId } from '../../services/accountService';
 import { getCurrentUserAccountId } from '../../services/usersService';
-import { Location } from '@eventix/shared';
 
 const ShareLocationFirst: React.FC = () => {
     const { t }: { t: (key: string) => string } = useTranslation();
@@ -33,7 +33,7 @@ const ShareLocationFirst: React.FC = () => {
         };
 
         fetchData();
-    }, []);
+    }, [t]);
 
     const next = () => {
         if (!selectedLocation) {
