@@ -68,8 +68,9 @@ import axios from 'axios';
 import Cookies from 'js-cookie';
 import { MenuAction } from '@eventix/shared';
 import { promises } from 'dns';
+const backendUrl = process.env.REACT_APP_BACKEND_URL;
 
-const BASE_URL = 'http://localhost:3001/api/';
+const BASE_URL =  `${backendUrl}/api/`;
 interface CheckPermissionResponse {
   success: boolean;
   canEdit: boolean;

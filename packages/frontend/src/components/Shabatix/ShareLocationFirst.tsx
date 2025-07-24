@@ -12,6 +12,7 @@ const ShareLocationFirst: React.FC = () => {
     const [selectedLocation, setSelectedLocation] = useState<string>('');
     const [accountId, setAccountId] = useState<string>('');
     const navigate = useNavigate();
+    const frontendUrl = process.env.REACT_APP_FRONTEND_URL;
 
     useEffect(() => {
         const fetchData = async () => {
@@ -48,7 +49,7 @@ const ShareLocationFirst: React.FC = () => {
 
     const copyToClipboard = () => {
         if (accountId && selectedLocation) {
-            const url = `http://localhost:3000/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`;
+            const url = `${frontendUrl}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`;
             navigator.clipboard.writeText(url);
             alert(t('ShareLocationFirst.copy_success'));
         }
@@ -58,7 +59,7 @@ const ShareLocationFirst: React.FC = () => {
 
     const shareWhatsapp = () => {
         if (accountId && selectedLocation) {
-            const url = `http://localhost:3000/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`;
+            const url = `${frontendUrl}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`;
             const text = `היי התחבר למיקום המשותף שלנו!!\n\n${url}`;
             const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
             window.open(whatsappUrl, '_blank');
@@ -140,7 +141,7 @@ const ShareLocationFirst: React.FC = () => {
                                 {`${t('ShareLocationFirst.sharing_label')} ${locationName}`}
                             </div>
                             <div className="font-mono text-xs text-gray-600 bg-white p-2 rounded break-words cursor-pointer mb-4" onClick={copyToClipboard}>
-                                {accountId && selectedLocation ? `http://localhost:3000/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}` : ''}
+                                {accountId && selectedLocation ? `${frontendUrl}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}` : ''}
                             </div>
 
                             <div className="flex justify-center gap-4">
