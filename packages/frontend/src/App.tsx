@@ -61,13 +61,24 @@ function App() {
     // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
     // const wsPort = window.location.host === "localhost" ? "8080" : "10000";
     // const ws = new WebSocket(`${wsProtocol}${window.location.host}:${wsPort}`);
+
+    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+    // const wsHost = window.location.hostname === "localhost"
+    //   ? "localhost"
+    //   : "eventix-backend-hiii.onrender.com"; // כתובת השרת ב־Render
+    // const wsPort = window.location.hostname === "localhost" ? "8080" : "10000"; // הפורט הוא 10000 בפרודקשן
+    // const ws = new WebSocket(`${wsProtocol}${wsHost}:${wsPort}`);
+
+    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+    // const wsHost = window.location.host;  // זה כבר מכסה את הדומיין והפורט
+    // const ws = new WebSocket(`${wsProtocol}${wsHost}`);
+    
     const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-    const wsHost = window.location.hostname === "localhost"
+    const wsHost = window.location.host === "localhost"
       ? "localhost"
       : "eventix-backend-hiii.onrender.com"; // כתובת השרת ב־Render
-    const wsPort = window.location.hostname === "localhost" ? "8080" : "10000"; // הפורט הוא 10000 בפרודקשן
-    const ws = new WebSocket(`${wsProtocol}${wsHost}:${wsPort}`);
-    
+    const ws = new WebSocket(`${wsProtocol}${wsHost}`);
+
     ws.onopen = () => {
       console.log(':white_check_mark: התחברנו ל־WebSocket');
       ws.send('שלום מהקליינט :tada:');
