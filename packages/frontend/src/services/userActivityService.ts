@@ -1,11 +1,18 @@
-import { getRequest } from "./apiServices";
+import { getRequest, postRequest } from './apiServices'; // assuming getRequest is defined somewhere else
 
-export const fetchMonthlyActiveUsersByApp = async (): Promise<any> => {
+type ActiveUsers = {
+  [appName: string]: number;
+};
+
+export const fetchMonthlyActiveUsersByApp = async (): Promise<ActiveUsers> => {
   try {
-    // השתמש ב-getRequest לקריאה ל-API
-    const response = await getRequest('user-activity/monthly-active-users-by-app');
-    return response;  // מחזיר את הנתונים שהתקבלו מה-API
+    // קריאה ל-API
+    const response = await getRequest<ActiveUsers>('user-activity/monthly-active-users-by-app');
+    // const data = response.data;
+    console.log("fetchMonthlyActiveUsersByApp -> response: ", response);
+    return response;
   } catch (error: any) {
+    console.error('Error fetching data:', error);
     throw new Error(error.message || 'An error occurred while fetching data');
   }
 };
@@ -18,4 +25,7 @@ export const fetchPlatformAdoptionRate = async (): Promise<any> => {
   } catch (error: any) {
     throw new Error(error.message || 'An error occurred while fetching cross-platform adoption rate');
   }
+};
+export const fetchAddUserActivity = async (app_name: string): Promise<boolean> => {  
+  return await postRequest<boolean>('user-activity/add', { app_name });
 };

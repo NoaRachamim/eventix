@@ -1,4 +1,4 @@
-import { columnMappings,mapKeys } from './column.mapper';
+import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 import { UserEvent } from '@eventix/shared';
 
@@ -7,51 +7,68 @@ const tableName = 'user_events';
 
 const { toCamel, toSnake } = columnMappings.user_events;
 export class UserEventService {
-static getUserEventByUserId: any;
-public async  getAllUser_Events(): Promise<UserEvent[]> {
-  const { data, error } = await supabase
-    .from(tableName)
-    .select('*');
+  static getUserEventByUserId: any;
+  public async getAllUser_Events(): Promise<UserEvent[]> {
+    const { data, error } = await supabase
+      .from(tableName)
+      .select('*');
 
-  if (error) {
-    throw new Error(error.message);
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    if (!data) return [];
+
+    return data.map(row => mapKeys<UserEvent>(row, toCamel));
   }
 
-  if (!data) return [];
+  public async getUserEventByUserId(id: string): Promise<UserEvent[] | []> {
+    const { data, error } = await supabase
+      .from(tableName)
+      .select('*')
+      .eq('user_id', id);
 
-  return data.map(row => mapKeys<UserEvent>(row, toCamel));
-}
+    if (error) {
+      if (error.code === 'PGRST116') return [];
+      throw new Error(error.message);
+    }
 
-public async  getUserEventByUserId(id: string): Promise<UserEvent[] | []> {
-  const { data, error } = await supabase
-    .from(tableName)
-    .select('*')
-    .eq('user_id', id);
+    if (!data) return [];
 
-  if (error) {
-    if (error.code === 'PGRST116') return [];
-    throw new Error(error.message);
+    return data.map((row: UserEvent) => mapKeys<UserEvent>(row, toCamel));
   }
 
-  if (!data) return [];
+  public async createUserEvent(user_event: Omit<UserEvent, 'id'>): Promise<UserEvent> {
+    const snakeCaseEvent = mapKeys(user_event, toSnake);
+    const { data, error } = await supabase
+      .from(tableName)
+      .insert([snakeCaseEvent])
+      .select()
+      .single();
 
-  return data.map((row:UserEvent) => mapKeys<UserEvent>(row, toCamel)) ;
-}
+    if (error) {
+      throw new Error(error.message);
+    }
 
-public async  createUserEvent(user_event: Omit<UserEvent, 'id'>): Promise<UserEvent> {
-  const snakeCaseEvent = mapKeys(user_event, toSnake);
-  const { data, error } = await supabase
-    .from(tableName)
-    .insert([snakeCaseEvent])
-    .select()
-    .single();
+    if (!data) throw new Error('Failed to create event');
 
-  if (error) {
-    throw new Error(error.message);
+    return mapKeys<UserEvent>(data, toCamel);
+
+    if (!data) throw new Error('Failed to create event');
+
+    return mapKeys<UserEvent>(data, toCamel);
   }
+  async removeUserFromEvents(userId: string, eventId: string): Promise<void> {
+    console.log(`Removing user ${userId} from event ${eventId}`);
 
-  if (!data) throw new Error('Failed to create event');
+    const { error } = await supabase
+      .from('user_events')
+      .delete()
+      .eq('user_id', userId)
+      .eq('event_id', eventId);
 
-  return mapKeys<UserEvent>(data, toCamel);
-}
+    if (error) {
+      throw new Error(error.message);
+    }
+  }
 }

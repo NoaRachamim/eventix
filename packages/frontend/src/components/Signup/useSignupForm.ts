@@ -37,7 +37,7 @@ export function useSignupForm(profileImageBase64: string) {
   const {
     register,
     handleSubmit,
-    reset,
+    // reset,
     watch,
     setValue,
     formState: { errors },

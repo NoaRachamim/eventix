@@ -1,14 +1,19 @@
 import { Router } from 'express';
-import { userActinityController } from '../controllers/user_activity.controller';
+import { userActivityController } from '../controllers/user_activity.controller';
 import { authMiddleware } from '../middlewares/authMiddleware';
 
 const router: Router = Router();
 
-router.post('/add', authMiddleware, userActinityController.addUserActivity);
-router.get('/monthly-active-users-by-app', userActinityController.getMonthlyActiveUsersByApp)
+router.post('/add', authMiddleware, userActivityController.addUserActivity);
+router.get('/monthly-active-users-by-app', userActivityController.getMonthlyActiveUsersByApp)
   
-router.get('/cross-platform-adoption', userActinityController.getCrossPlatformAdoptionRate);
+router.get('/cross-platform-adoption', userActivityController.getCrossPlatformAdoptionRate);
+router.post('/add', authMiddleware, userActivityController.addUserActivity);
+router.get('/monthly-active-users-by-app', userActivityController.getMonthlyActiveUsersByApp);
+router.get('/overall-monthly-active-users', authMiddleware, userActivityController.getOverallMonthlyActiveUsers);
 
-router.get('/analytics/user-acquisition', userActinityController.getUserAcquisitionAnalytics);
+router.get('/analytics/user-acquisition', userActivityController.getUserAcquisitionAnalytics);
 
 export default router;
+
+ 

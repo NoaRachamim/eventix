@@ -1,11 +1,12 @@
-import { UUID } from "crypto";
+// packages/backend/src/services/user_activity.service.ts
+
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 
 const tableName = 'user_activity';
 const { toCamel, toSnake } = columnMappings.userActivity;
 
-export async function addUserActivity(appName: string, userId: UUID): Promise<any> {
+export async function addUserActivity(appName: string, userId: string | undefined): Promise<any> {
   const activityData = mapKeys(
     { app_name: appName, user_id: userId },
     toSnake
@@ -17,7 +18,8 @@ export async function addUserActivity(appName: string, userId: UUID): Promise<an
     .single();
   if (error) throw new Error(`Error inserting data: ${error.message}`);
   if (!data) throw new Error('Failed to create user activity');
-  return data; // מחזירים את הנתונים שהוזנו
+  // return data; // מחזירים את הנתונים שהוזנו
+  return true;
 };
 
 export async function getMonthlyActiveUsersByApp(): Promise<any> {
@@ -37,7 +39,7 @@ export async function getMonthlyActiveUsersByApp(): Promise<any> {
   }
   if (!data) throw new Error('No data found');
 
-  const activeUsersByApp: { [key: string]: Set<string> } = {};
+  const activeUsersByApp: { [appName: string]: Set<string> } = {};
 
   data.forEach((row) => {
     if (!activeUsersByApp[row.app_name]) {
@@ -52,6 +54,47 @@ export async function getMonthlyActiveUsersByApp(): Promise<any> {
   }, {});
 
   return result;
+}
+
+// **תיקון כאן:** הפכתי אותה לפונקציה מיוצאת והשתמשתי ב-'tableName' במקום 'this.userActivityTableName'
+export async function getOverallMonthlyActiveUsers(year: number, month: number): Promise<number> {
+  const startDate = new Date(year, month - 1, 1);
+  const endDate = new Date(year, month, 1);
+
+
+
+  console.log(`Calculating overall active users for: ${startDate.toISOString()} to ${endDate.toISOString()}`);
+
+  try {
+    const { data, error } = await supabase
+      .from(tableName) // שונה מ-this.userActivityTableName
+      .select('user_id')
+      .gte('activity_date', startDate.toISOString())
+      .lt('activity_date', endDate.toISOString());
+
+    if (error) {
+      console.error('Error fetching overall user activity from Supabase:', error);
+      throw new Error(`Failed to fetch overall user activity: ${error.message}`);
+    }
+
+    const uniqueUserIds = new Set<string>();
+    if (data) {
+      data.forEach((row: { user_id: string }) => {
+        uniqueUserIds.add(row.user_id);
+      });
+    }
+
+    console.log('Start date:', startDate.toISOString());
+    console.log('End date:', endDate.toISOString());
+
+    const activeUsersCount = uniqueUserIds.size;
+    console.log(`Found ${activeUsersCount} overall distinct active users for ${month}/${year}.`);
+    return activeUsersCount;
+
+  } catch (error) {
+    console.error('An unexpected error occurred in getOverallMonthlyActiveUsers:', error);
+    throw error;
+  }
 }
 
 // ✅ פונקציה חדשה – שליפת משתמשים פעילים לפי חודש ואפליקציה בשנה האחרונה
@@ -102,6 +145,10 @@ export async function getUserAcquisitionAnalytics(): Promise<any[]> {
     }
   }
   console.log('📊 Final result:', result);
+
+
+
+
   return result;
 }
 export async function getCrossPlatformAdoptionRate(): Promise<any> {

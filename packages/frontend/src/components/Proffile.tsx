@@ -1,36 +1,33 @@
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import axios from "axios";
 import { AnimatePresence, motion } from "framer-motion";
-import { Pencil, RefreshCw, Save, X } from "lucide-react";
+import { Loader2, Pencil, RefreshCw, Save, X } from "lucide-react";
 import React, { useEffect, useState } from "react";
-import { FaCamera, FaLock, FaTrash } from "react-icons/fa";
+import { useTranslation } from "react-i18next";
 import { FcGoogle } from "react-icons/fc";
+import { FaCamera, FaLock, FaTrash, FaUserCircle } from "react-icons/fa";
 import { FiLogOut } from 'react-icons/fi';
 import { Navigate, useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Swal from 'sweetalert2';
-import { fetchDietaryRestrictions } from "../services/apiServices";
-import { getUserDietaryRestrictions } from "../services/usersService";
-import { removeProfileImage } from "../services/usersService";
-import { FaUserCircle } from 'react-icons/fa';
 import NotificationPreferencesModal from "../components/NotificationPreferences";
-import { useAuth } from '../context/AuothContext';
-import { deleteAccount, fetchAuthenticatedUser, sendEmail, unlinkGoogleAccount, updateUser } from "../services/usersService";
+import { useAuth } from '../context/AuthContext';
+import { fetchDietaryRestrictions } from "../services/apiServices";
+import { deleteAccount, fetchAuthenticatedUser, getUserDietaryRestrictions, removeProfileImage, sendEmail, unlinkGoogleAccount, updateUser } from "../services/usersService";
 import DietaryRestrictionsList from "./DietaryRestrictionsList";
 import LinkGoogleAccount from "./LinkGoogleAccount";
 import ChangePassword from "./Password";
-import { Loader2 } from "lucide-react";
-import { useTranslation } from "react-i18next";
-import { use } from "i18next";
-import { set } from "react-hook-form";
 
-const GoogleIcon = FcGoogle as unknown as React.FC;
 const LockIcon = FaLock as unknown as React.FC;
 const TrashIcon = FaTrash as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const LogoutIcon = FiLogOut as unknown as React.FC;
 const RefreshCwIcon = RefreshCw as unknown as React.FC;
 const UserIcon = FaUserCircle as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+const PencilIcon = Pencil as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+const XIcon = X as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+const SaveIcon = Save as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+const LoaderIcon = Loader2 as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 
 function EditableField({
   label,
@@ -63,7 +60,6 @@ function EditableField({
     setTempValue(value);
   }, [value]);
 
-
   const handleInputChange = (val: string) => {
     setTempValue(val);
     onChange(val);
@@ -74,11 +70,13 @@ function EditableField({
       localStorage.setItem("userEmail", val);
     }
   };
+  
   const navigate = useNavigate();
   const handleVerifyEmail = () => {
     onValidate(tempValue); // שמירה על הלוגיקה הקודמת
     navigate('/verify-profile'); // ניווט לדף החדש
   };
+
   return (
     <div className="bg-gray-100 rounded-xl p-4 mb-4 shadow-sm w-full">
       <label className="block font-semibold mb-2 text-gray-800">{label}</label>
@@ -141,9 +139,9 @@ function EditableField({
             )}
 
             {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
-
+            
             <div className="flex items-center justify-between space-x-2">
-              <X
+              <XIcon
                 onClick={() => {
                   setTempValue(value);
                   setIsEditing(false);
@@ -178,7 +176,6 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   const [showImageSavedModal, setShowImageSavedModal] = useState(false);
   const [showNotificationModal, setShowNotificationModal] = useState(false);
   const [image, setImage] = useState<string>("https://i.imgur.com/abc123.jpg");
-  const [allDietaryOptions, setAllDietaryOptions] = useState<DietaryOption[]>([]);
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleteDisabled, setIsDeleteDisabled] = useState(false);
   const [newEmail, setNewEmail] = useState("");
@@ -200,7 +197,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
 
  
 
-  useEffect(() => {
+   useEffect(() => {
     const savedEmail = localStorage.getItem("userEmail");
     if (savedEmail) {
       setNewEmail(savedEmail);
@@ -268,8 +265,12 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
           imageUrl = hexToString(imageUrl);
         }
         setImage(imageUrl);
-        const allOptions = await fetchDietaryRestrictions();
-        setAllDietaryOptions(allOptions);
+
+        // שליפת כל האפשרויות מהשרת (כולל ID)
+        const allOptions = await fetchDietaryRestrictions(); // מחזיר [{id, name}]
+        // setAllDietaryOptions(allOptions);
+
+        // שליפת ההעדפות של המשתמש לפי שם
         const userRestrictions = await getUserDietaryRestrictions(userData.id);
         const matchedIds = allOptions
           .filter(opt => userRestrictions.some(ur => ur.name === opt.name))
@@ -531,10 +532,11 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         />
         <div className="bg-gray-100 rounded-xl p-4 mb-4 shadow-sm w-full flex justify-between items-center">
           <span className="text-gray-800 font-semibold">{t('Profile.notification_preferences')}</span>
-          <Pencil
+          <PencilIcon
             onClick={() => setShowNotificationModal(true)}
             className="text-green-700 hover:text-green-800 cursor-pointer"
-            size={18}
+            width={18}
+            height={18}
           />
         </div>
         {showNotificationModal && (
@@ -612,7 +614,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
             disabled={isSaveButtonDisabled}
             className={`w-full sm:w-auto flex items-center justify-center gap-2 ${isSaveDisabled ? 'bg-gray-400' : 'bg-green-700'} text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto`}
           >
-            {isSaving ? <Loader2 className="animate-spin" /> : <Save size={20} />}
+            {isSaving ? <LoaderIcon className="animate-spin" /> : <SaveIcon width={20} height={20} />}
           </button>
         </div>
       </div>
@@ -634,5 +636,4 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     </motion.div>
   );
 }
-
 export default Profile;

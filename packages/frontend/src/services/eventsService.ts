@@ -1,7 +1,28 @@
-import { Event, AccessLevel } from '@eventix/shared';
-import { EventResponse, EventsResponse } from '@eventix/shared';
+// import { Event } from '@eventix/shared';
+// import { apiService, postRequest } from './apiServices';
+// import { getRequest } from './apiServices';
+// import { useTranslation } from 'react-i18next';
+// import { EventsResponse } from '@eventix/shared';
+// import { EventResponse } from '@eventix/shared';
+import { EventsResponse } from '@eventix/shared';
+import { Event } from '@eventix/shared/src/types';
+// import { EventResponse } from '@eventix/shared';
+import { AccessLevel } from '@eventix/shared';
 import { EventDetailsView } from '@eventix/shared/src';
-import { getRequest, postRequest, putRequest, deleteRequest } from './apiServices';
+import { deleteRequest, putRequest, getRequest, postRequest } from './apiServices';
+
+// interface EventsResponse {
+//   success: boolean;
+//   data: Event[];
+//   error?: string;
+// }
+
+interface EventResponse {
+  success: boolean;
+  data: Event;
+  error?: string;
+}
+
 
 export interface SharedEventResponse {
   success: boolean;
@@ -13,11 +34,28 @@ export interface SharedEventResponse {
   };
 }
 
-interface JoinEventResponse {
+interface UserEventsResponse {
   success: boolean;
-  data: Event;
-  error?: string;
+  data: (Event & { role: string })[];
+  total: number; // סך כל הפריטים לאחר סינון
 }
+const PAGE_SIZE_DEFAULT = 150;
+
+export interface EventParticipant {
+  userId: string;
+  name: string;
+  dietaryRestrictions: string[] | string;
+}
+
+interface UserEventInfo {
+  role: string;
+  joined_at: string;
+  status: string;
+  // שדות אחרים מטבלת user_events אם יש
+}
+
+// טיפוס שמכיל גם אירוע וגם מידע משתמש
+interface EventWithUserInfo extends Event, UserEventInfo { }
 
 const eventService = {
   getEvents: async (page: number = 1, limit: number = 5): Promise<{
@@ -25,29 +63,38 @@ const eventService = {
     data: Event[];
     totalPages: number;
     currentPage: number;
-    totalItems:number
+    totalItems: number
   }> => {
 
-     const response = await getRequest<EventsResponse>(`/events?page=${page}&limit=${limit}`);
-   console.log("aaa",response.data)
-     return {
+    const response = await getRequest<EventsResponse>(`/events?page=${page}&limit=${limit}`);
+    console.log("aaa", response.data)
+    return {
       success: response.success,
       data: response.data,
       totalPages: response.totalPages ?? 1,
       currentPage: response.currentPage ?? 1,
-      totalItems:response.totalItems??0
+      totalItems: response.totalItems ?? 0
     };
   },
 
   getEventById: async (eventId: string, checkAuth: boolean = true): Promise<Event> => {
-  const url = `/events/${eventId}?checkAuth=${checkAuth}`;
-  const response = await getRequest<EventResponse>(url);
+    const url = `/events/${eventId}?checkAuth=${checkAuth}`;
+    const response = await getRequest<EventResponse>(url);
 
   if (response.success && response.data) {
     return response.data;
   }
   throw new Error(response.error || 'Failed to fetch event');
 },
+getCompletedEvents: async (): Promise<Event[]> => {
+  const response = await getRequest<EventsResponse>(`/events/completed`);
+  if (response.success && response.data) {
+    return response.data;
+  }
+  throw new Error(response.error || 'Failed to fetch completed events');
+
+   
+  },
 
   // Update event function
   updateEvent: async (id: string, updatedData: Partial<Event>): Promise<Event> => {
@@ -73,7 +120,7 @@ const eventService = {
     }
     throw new Error(response.error || 'Failed to create event');
   },
-  
+
   fetchEventDetails: async (eventId: string): Promise<Event> => {
     const response = await getRequest<EventResponse>(`/events/${eventId}`);
     if (response.success && response.data) {
@@ -100,44 +147,66 @@ const eventService = {
     }
   },
 
-  handleJoinEvent: async (userId: string, token: string): Promise<Event> => {
+  handleJoinEvent: async (
+    token: string
+  ): Promise<{ status: number; message: string }> => {
     try {
-      const response = await postRequest<JoinEventResponse>(
+      const response = await postRequest<{ success: boolean; data?: EventWithUserInfo; error?: string, status?: number; }>(
         '/events/JoiningTheEvent',
-        { userId, token }
+        { token }
       );
 
-      if (response.success && response.data) {
-        return response.data;
-      } else {
-        throw new Error(response.error || 'Unknown error');
-      }
+      if (response.success) {
+        const role = response.data?.role;
 
+
+        if (response.status === 201) {
+          return { status: 201, message: 'הצטרפת בהצלחה לאירוע' };
+        } 
+        else if (response.status === 202) {
+          return { status: 202, message: 'הצטרפת לרשימת ההמתנה לאירוע' };
+        }
+
+        const msg =
+          role === 'participant'
+            ? 'הצטרפת בהצלחה'
+            : 'הצטרפת לרשימת הממתינים להשתתפות באירוע';
+        return { status: 200, message: msg };
+      // } else {
+      //   throw {
+      //     response: { status: 400, data: { error: response.error } },
+      //   };
+      // }
+    } else {
+      const error = new Error(response.error);
+      (error as any).response = { status: 400, data: { error: response.error } };
+      throw error;
+    }    
     } catch (error: any) {
-      let errorMessage = 'Failed to join event: An unexpected error occurred.';
+      let errorMessage = 'שגיאה בלתי צפויה בהצטרפות לאירוע.';
 
       if (error.response && error.response.status) {
-        switch (error.response.status) {
+        const status = error.response.status;
+        const serverError = error.response.data?.error;
+        switch (status) {
           case 400:
-            errorMessage = error.response.data?.error || 'Missing token or user data.';
+            errorMessage = serverError || 'חסרים פרטי טוקן או משתמש.';
+            break;
+          case 401:
+          case 403:
+            errorMessage = serverError || 'אין גישה.';
             break;
           case 404:
-            errorMessage = error.response.data?.error || 'Invalid or expired link.';
-            break;
-          case 410:
-            errorMessage = error.response.data?.error || 'Link has expired.';
-            break;
-          case 403:
-            errorMessage = error.response.data?.error || 'Access denied or event is full.';
+            errorMessage = serverError || 'האירוע לא נמצא.';
             break;
           case 409:
-            errorMessage = error.response.data?.error || 'You have already joined this event.';
+            errorMessage = serverError || 'כבר הצטרפת לאירוע.';
             break;
-          case 500:
-            errorMessage = error.response.data?.error || 'Internal server error.';
+          case 410:
+            errorMessage = serverError || 'הקישור פג תוקף.';
             break;
           default:
-            errorMessage = error.response.data?.error || `Server error: ${error.response.status}`;
+            errorMessage = serverError || `שגיאת שרת (${status})`;
         }
       } else if (error.message) {
         errorMessage = error.message;
@@ -145,8 +214,79 @@ const eventService = {
 
       throw new Error(errorMessage);
     }
+  }
+
+  ,
+  getParticipantsWithDiets: async (eventId: string): Promise<EventParticipant[]> => {
+    const response = await getRequest<{ success: boolean; data: EventParticipant[]; error?: string }>(
+      `/events/getParticipantOfEvent/${eventId}`
+    );
+
+
+    if (response.success && response.data) {
+      return response.data;
+    }
+    throw new Error(response.error || 'Failed to fetch participants');
   },
+
+  getUserEventsWithFilter: async (
+    page: number = 1,
+    limit: number = PAGE_SIZE_DEFAULT,
+    filters: Record<string, any> = {}
+  ): Promise<{
+    success: boolean;
+    data: (Event & { role: string })[];
+    totalPages: number;
+    currentPage: number;
+    totalItems: number;
+  }> => {
+    // בניית query string עם page, limit ושאר המסננים
+    const params = new URLSearchParams({
+      page: page.toString(),
+      pageSize: limit.toString(),
+      ...filters,
+    });
+
+    const response = await fetch(`/api/user/events?${params.toString()}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error('Failed to fetch user events');
+    }
+
+    const json: UserEventsResponse = await response.json();
+
+    const totalItems = json.total ?? 0;
+    const totalPages = Math.max(1, Math.ceil(totalItems / limit));
+
+    return {
+      success: json.success,
+      data: json.data,
+      totalPages,
+      currentPage: page,
+      totalItems,
+    };
+  },
+
+  //אנליטיקות
+  getEventsCreatedThisMonth: async (): Promise<any> => {
+    try {
+      const response = await getRequest<any>('events/events-created-this-month');      
+      return response;  // מחזיר את התגובה המלאה, כך שבצד הלקוח תוכל לשלוף את המפתח הנכון
+    } catch (error) {
+      console.error('Error fetching event count:', error);
+      return { eventsCreatedThisMonth: -1 };  // ערך ברירת מחדל אם יש בעיה
+    }
+  },
+  
 };
+
+
 
 // כאן מייצאים גם את הפונקציות עצמן
 export const {
@@ -155,6 +295,9 @@ export const {
   fetchEventDetails,
   fetchEventByToken,
   handleJoinEvent,
+  getParticipantsWithDiets,
+  getUserEventsWithFilter,
+  getEventsCreatedThisMonth
 } = eventService;
 
 export default eventService;

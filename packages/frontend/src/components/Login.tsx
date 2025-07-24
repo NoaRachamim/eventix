@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { toast, ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { FaEnvelope, FaLock } from "react-icons/fa";
@@ -8,54 +8,25 @@ import LoginPage from "./LoginPage";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { existUserInEmailVerify, loginUser, fetchAuthenticatedUser } from "../services/usersService";
 import { useTranslation } from "react-i18next";
+// import AverageAttendeesCard from '../components/AverageAttendees';
+import { useAuth } from '../context/AuthContext';
 
 const UserIcon = FaEnvelope as React.FC;
 const UserIcon2 = FaLock as React.FC;
 const EyeIcon = FaEye as React.FC;
 const EyeSlashIcon = FaEyeSlash as React.FC;
 function Login() {
+  const location = useLocation();
+
+  const from = (location.state?.from?.pathname + location.state?.from?.search) || '/';
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [emailError, setEmailError] = useState("");
-  //   const navigate = useNavigate();
-  //  const handleSubmit = async (e: React.FormEvent) => {
-  //   e.preventDefault();
-  //   try {
-  //     debugger;
-  //     const response = await fetch("http://localhost:3000/api/users/login", {
-  //       method: "POST",
-  //       headers: {
-  //         "Content-Type": "application/json"
-  //       },
-  //       credentials: "include",
-  //       body: JSON.stringify({ email, password })
-  //     });
-  //     const data = await response.json();
-  //     if (response.ok && data.success) {
-  //       toast.success("Login successful!");
-  //       setTimeout(() => {
-  //     //     const s=localStorage.getItem('eventShsredUrl')
-  //     // if(s!=null){
-  //     //   localStorage.removeItem('eventShsredUrl')
-  //     //  navigate(s)
-  //     // }
-  //     // else{
-  //     //   navigate('/events')
-  //     // }
-  //         navigate("/ChangePassword");
-  //       }, 1000);
-  //     } else {
-  //       toast.error(data.error || "Login failed");
-  //     }
-  //   } catch (error) {
-  //     console.error("Login error:", error);
-  //     toast.error("Something went wrong");
-  //   }
-  // };
   const [showPassword, setShowPassword] = useState(false);
   const { t }: { t: (key: string) => string } = useTranslation();
-
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -128,7 +99,6 @@ function Login() {
             </div>
             {emailError && <p className={styles.errorText}>{t('Login.email_error')}</p>}
           </div>
-
           <div>
             <label htmlFor="password" className={styles.label}>{t('Login.password')}</label>
             <div className={styles.inputWrapper} style={{ position: "relative" }}>
@@ -167,8 +137,9 @@ function Login() {
           >
             {t('Login.login')}
           </button>
+          {/* <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID!}> */}
           <LoginPage />
-
+          {/* </GoogleOAuthProvider> */}
 
         </form>
 
@@ -192,7 +163,6 @@ function Login() {
             {t('Login.create')}
           </button>
         </p>
-        <ToastContainer position="top-center" autoClose={3000} />
       </div>
     </div>
   );
