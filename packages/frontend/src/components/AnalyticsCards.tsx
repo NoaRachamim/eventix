@@ -8,7 +8,7 @@ const UserPlusIcon = FaUserPlus as unknown as React.FC<React.SVGProps<SVGSVGElem
 const AnalyticsCards = () => {
   const [newUsers, setNewUsers] = useState<number | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error] = useState<string | null>(null);
   const { t }: { t: (key: string) => string } = useTranslation();
 
 useEffect(() => {
