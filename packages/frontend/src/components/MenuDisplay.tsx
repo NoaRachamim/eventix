@@ -20,7 +20,7 @@ import { useSendSocketMessage } from '../components/hooks/useSendSocketMessage';
 import { useSocketListener } from '../components/hooks/useSocketListener';
 import { useCategoryActions } from "./CategoryAction";
 import { useDishActions } from './EditAndRemoveDish';
-
+import { toast } from 'react-toastify';
 import AddDishForm from './AddDish/AddDishForm';
 
 import {
@@ -446,17 +446,7 @@ const MenuDisplay: React.FC = () => {
     if (type === 'dish') {
       // מוודא שהמנה נגררת רק בתוך אותה קטגוריה
       if (destination.droppableId !== source.droppableId) {
-        const errorDiv = document.createElement('div');
-        errorDiv.className = `
-  fixed bottom-6 left-1/2 transform -translate-x-1/2
-  bg-red-500 text-white px-4 py-2 rounded-lg shadow-lg
-  text-sm font-medium z-50 pointer-events-none
-`;
-        errorDiv.innerText = t('MenuDisplay.error_drag_dish');
-        document.body.appendChild(errorDiv);
-        setTimeout(() => {
-          errorDiv.remove();
-        }, 3000);
+        toast.error(t('MenuDisplay.error_drag_dish'));
         return;
       }
       const categoryId = source.droppableId;
@@ -797,7 +787,7 @@ const MenuDisplay: React.FC = () => {
         ) : (
           <>
             {/* כפתור הוספת קטגוריה */}
-            <div className={`flex ${t('language') === 'he' ? 'justify-start' : 'justify-end'} mb-4`}>
+            <div className={`flex ${t('language') === 'he' ? 'justify-end mr-0' : 'justify-start ml-0'} mb-4 mt-4`}>
               {loggedInUserId === createdBy && (
                 <AddCategoryButton
                   onCategoryAdded={() => {
