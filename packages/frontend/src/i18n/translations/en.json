@@ -113,6 +113,12 @@
     "organizer": "organizer",
     "participant": "participant"
   },
+  "MonthChart": {
+  "monthly_event_chart": "Monthly Events Created",
+  "yaxis_events_created": "Events Created",
+  "events": "Events",
+  "month": "Month"
+},
   "EventDetails": {
     "loading details": "Loading details",
     "event details": "Event Details",
