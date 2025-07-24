@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  addMenuAction,
   fetchAssignedMenuItems,
   sendMenuAction,
 } from '../services/menuActionService';
@@ -13,7 +12,6 @@ import {
   MenuActionType,
   User,
 } from '../../../shared/src';
-import ModalWithButton from './ModalWithButton';
 import AddCategoryButton from './AddCategoryButton';
 import ExportMenuButton from './ExportMenuButton';
 import { fetchAuthenticatedUser } from '../services/usersService';
@@ -585,7 +583,11 @@ const MenuDisplay: React.FC = () => {
           />
         )}
         {(assignedMenuItems && assignedMenuItems.length > 0) &&
-          <UndoButton></UndoButton>}
+          <UndoButton
+            onUndoAction={() => {
+              loadMenu();
+            }}
+          ></UndoButton>}
       </div>
       <DragDropContext onDragEnd={onDragEnd}>
         { }

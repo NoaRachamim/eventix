@@ -7,7 +7,11 @@ import { useParams } from "react-router-dom";
 import { toast } from 'react-toastify';
 import { useSendSocketMessage } from "./hooks/useSendSocketMessage";
 
-const UndoButton: React.FC = () => {
+interface UndoButtonProps {
+    onUndoAction: () => void;
+}
+
+const UndoButton: React.FC<UndoButtonProps> = ({onUndoAction}) => {
     const { t }: { t: (key: string) => string } = useTranslation();
     const [userId, setUserId] = useState<string | null>(null);
     const { eventId } = useParams<{ eventId: string }>();
@@ -28,7 +32,7 @@ const UndoButton: React.FC = () => {
             setMenuActions(await fetchMenuActionsByUserId(eventId, user.id));
         }
         getUser();
-    }, []);
+    }, [eventId, userId, t]);
 
     const menuActionData: MenuActionData = {
         itemId: "",
@@ -72,6 +76,7 @@ const UndoButton: React.FC = () => {
                 payload: {
                 }
             });
+            onUndoAction();
         } catch (err) {
             console.error("Error:", err);
             toast.error(`${err instanceof Error ? err.message : t("undoAction.alerts.error")}`);

@@ -149,7 +149,6 @@
 
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
-import { addMenuAction } from "../services/menuActionService";
 import { MenuActionType } from "@eventix/shared";
 import { useSendSocketMessage } from "./hooks/useSendSocketMessage";
 import { UseHandleMenuActionFunction } from "../services/apiServices";
