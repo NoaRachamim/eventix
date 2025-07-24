@@ -56,7 +56,7 @@ export const columnMappings = {
       updated_at: 'updatedAt',
       is_limited:'isLimited'
 
-
+      
     } as const,
   },
   

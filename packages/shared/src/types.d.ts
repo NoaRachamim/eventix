@@ -73,7 +73,7 @@ export interface MenuAction {
     actionData: MenuActionData;
     timestamp: Date;
 }
-export type MenuActionType = 'add_category' | 'remove_category' | 'update_category' | 'add_dish' | 'remove_dish' | 'update_dish' | 'update_category' | 'move_item' | 'assign_dish' | 'unassign_dish';
+export type MenuActionType = 'add_category' | 'remove_category' | 'update_category' | 'add_dish' | 'remove_dish' | 'update_dish' | 'update_category' | 'move_item' | 'assign_dish' | 'unassign_dish' | 'undo_action';
 export interface MenuActionData {
     itemId?: string;
     name?: string;
@@ -187,7 +187,15 @@ export type ShareLinkNotAuthenticatedSuccess = {
 };
 export interface AssignedMenuResponse {
     success: boolean;
+    eventName?: string;}
+export interface AssignedMenuItem {
+    assignedUser?: User;
+    item: MenuItem;
+}
+export interface AssignedMenuResponse {
+    success: boolean;
     eventName?: string;
+    eventCreatorID?: string;
     assignedMenuItems: AssignedMenuItem[];
     error?: string;
 }
@@ -204,6 +212,11 @@ export interface EventsResponse extends BaseResponse {
     totalPages?: number;
     currentPage?: number;
     error?: string;
+}
+export interface BaseResponse {
+    success: boolean;
+    error?: string;
+    message?: string;
 }
 export interface UserEventResponse extends BaseResponse {
     data: UserEvent;
@@ -233,6 +246,28 @@ export interface Attendee {
 export interface AttendeesResponse {
     success: boolean;
     data: Attendee[];
+    error?: string;
+}
+export interface AccountUser {
+    name: string;
+    profile_image: string;
+}
+export interface UsersInAccountResponse {
+    success: boolean;
+    accountName: string;
+    data: AccountUser[];
+    error?: string;
+}
+export type LocationType = 'home' | 'inlaws' | 'parents' | 'friends' | 'other';
+export interface AccountLocation {
+    id: string;
+    name: string;
+    address: string;
+    locationType: LocationType;
+}
+export interface LocationsInAccountResponse {
+    success: boolean;
+    data: AccountLocation[];
     error?: string;
 }
 export interface ShabbatDataForFrontend {
@@ -288,5 +323,11 @@ export interface connectionLocations {
     locationIdA: string;
     accountIdB: string;
     locationIdB: string;
+}
+export interface Location {
+    id: string;
+    name: string;
+    address: string;
+    location_type: 'home' | 'parents' | 'inlaws' | 'other';
 }
 //# sourceMappingURL=types.d.ts.map

@@ -155,10 +155,9 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   const [showImageSavedModal, setShowImageSavedModal] = useState(false);
   const [showNotificationModal, setShowNotificationModal] = useState(false);
   const [image, setImage] = useState<string>("https://i.imgur.com/abc123.jpg");
-  const [allDietaryOptions, setAllDietaryOptions] = useState<DietaryOption[]>([]);
   const [isSaving, setIsSaving] = useState(false);
 
-  const { logout, isAuthenticated } = useAuth();
+  const { logout } = useAuth();
   interface DietaryOption {
     id: string;
     name: string;
@@ -197,7 +196,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
 
         // שליפת כל האפשרויות מהשרת (כולל ID)
         const allOptions = await fetchDietaryRestrictions(); // מחזיר [{id, name}]
-        setAllDietaryOptions(allOptions);
+        // setAllDietaryOptions(allOptions);
 
         // שליפת ההעדפות של המשתמש לפי שם
         const userRestrictions = await getUserDietaryRestrictions(userData.id);

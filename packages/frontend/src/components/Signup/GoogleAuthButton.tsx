@@ -18,7 +18,7 @@ export function GoogleAuthButton() {
           localStorage.setItem("currentUser", JSON.stringify(user));
 
           toast.success(t("signupForm.google.success"));
-          setTimeout(() => navigate("/events"), 2000);
+          setTimeout(() => navigate("/AppHome"), 2000);
         } else {
           toast.error(t("signupForm.google.emailExists"));
           setTimeout(() => navigate("/login"), 2000);

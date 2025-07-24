@@ -7,7 +7,17 @@ import { clearAuthCookies } from '../services/users.service';
 const router: Router = Router();
 
 // ---------- Authentication ----------
-router.post('/login', usersController.login);
+router.post('/changePassword', authMiddleware, usersController.changePassword);
+router.get('/:email', usersController.getUserByEmail);
+router.post('/:userId/uploadImage', upload.single('image'), usersController.uploadImage);
+router.get('/bla/bla/getNewUsersCount', usersController.getNewUsersCount);
+router.get('/bla/bla/getUserDietaryRestrictions', usersController.getEventDistribution);
+
+// router.delete('/account/:id', usersController.deleteAccount); 
+router.get('/user', authMiddleware, usersController.getAuthenticatedUser);
+
+router.post('/login', usersController.login); // Assuming you have a loginUser method in your controller
+// router.post('/upload-image', authMiddleware, upload.single('profileImage'), usersController.uploadProfileImage);
 router.post('/logout', async (req, res) => {
   try {
     clearAuthCookies(res);

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { useNavigate } from 'react-router-dom';
-import { toast } from "react-toastify";
+import { useNavigate, useLocation } from 'react-router-dom';
+import { toast, ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { FaEnvelope, FaLock } from "react-icons/fa";
 import styles from "../css/Login.module.css";
@@ -8,14 +8,18 @@ import LoginPage from "./LoginPage";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { fetchAuthenticatedUser, loginUser } from "../services/usersService";
 import { useTranslation } from "react-i18next";
+// import AverageAttendeesCard from '../components/AverageAttendees';
 import { useAuth } from '../context/AuthContext';
-import { GoogleOAuthProvider } from "@react-oauth/google";
 
 const UserIcon = FaEnvelope as React.FC;
 const UserIcon2 = FaLock as React.FC;
 const EyeIcon = FaEye as React.FC;
 const EyeSlashIcon = FaEyeSlash as React.FC;
 function Login() {
+  const location = useLocation();
+
+  const from = (location.state?.from?.pathname + location.state?.from?.search) || '/';
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [emailError, setEmailError] = useState("");
@@ -40,7 +44,13 @@ function Login() {
               try {
                 const fetchedUser = await fetchAuthenticatedUser();
                 login(fetchedUser);
-                navigate('/AppHome');
+                console.log("Redirecting back to:", from);
+                if(from==='/')
+                {
+                  navigate('/AppHome');
+                }
+                else
+                  navigate(from, { replace: true });
               } catch (err) {
                 console.error('Failed to fetch user:', err);
               }
@@ -85,7 +95,6 @@ function Login() {
             </div>
             {emailError && <p className={styles.errorText}>{t('Login.email_error')}</p>}
           </div>
-
           <div>
             <label htmlFor="password" className={styles.label}>{t('Login.password')}</label>
             <div className={styles.inputWrapper} style={{ position: "relative" }}>
@@ -125,7 +134,7 @@ function Login() {
             {t('Login.login')}
           </button>
           {/* <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID!}> */}
-            <LoginPage />
+          <LoginPage />
           {/* </GoogleOAuthProvider> */}
 
         </form>

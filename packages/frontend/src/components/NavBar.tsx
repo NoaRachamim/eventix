@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FaUserCircle } from 'react-icons/fa';
 import { Link, useLocation } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import Profile from '../components/Proffile';
@@ -26,11 +25,12 @@ function NavBar() {
         }
     };
 
-    useEffect(() => {
+  useEffect(() => {
         const appName = getAppNameFromPath(location.pathname); // פונקציה שתמצא את השם המתאים
         if(appName === 'Events' || appName === 'Shabbat' || appName === 'MealTrain' ){
             handleAddActivity(appName);  // כאן תוכל לשים את שם האפליקציה או הערך המתאים
         }
+        setIsProfileOpen(false);
     }, [location.pathname]);
 
     // פונקציה שמחזירה את שם האפליקציה לפי ה-pathname
