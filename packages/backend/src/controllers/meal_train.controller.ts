@@ -7,7 +7,7 @@ export const MealTrainController = {
   try {
     const userId = (req as any).user.userId;
     const userRole= (req as any).user.role;
-    const mealTrains = await getMealTrainsForUser(userId, userRole);
+    const mealTrains = await getMealTrainsForUser(userId,userRole);
     res.json(mealTrains);
   } catch (err) {
     res.status(500).json({ error: (err as Error).message });

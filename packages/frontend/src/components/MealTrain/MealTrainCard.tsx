@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { MealTrainWithRole } from '@eventix/shared/src';
+import { MealTrainWithRole } from '@eventix/shared';
 import { format, differenceInCalendarDays, isBefore, isAfter } from 'date-fns';
 import { he, enUS } from 'date-fns/locale';
 import i18n from '../../i18n/i18n';

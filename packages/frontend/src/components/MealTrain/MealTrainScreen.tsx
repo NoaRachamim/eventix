@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import MealTrainCard from './MealTrainCard';
 import { useTranslation } from 'react-i18next';
 import { MealTrainService } from '../../services/mealTrainService';
-import { MealTrainWithRole } from '@eventix/shared/src';
+import { MealTrainWithRole } from '@eventix/shared';
 
 function MealTrainScreen() {
   const { t }: { t: (key: string) => string } = useTranslation();
@@ -56,21 +56,22 @@ function MealTrainScreen() {
 
         {/* Tabs */}
         <div className="bg-white rounded-lg shadow mb-4 flex overflow-hidden">
-          {['all', 'admin', 'volunteer'].map((tab) => (
+          {['all', 'admin', 'volunteer', 'viewer'].map((tab) => (
             <button
               key={tab}
-              className={`flex-1 py-2 text-sm font-bold text-center transition ${
-                filter === tab
+              className={`flex-1 py-2 text-sm font-bold text-center transition ${filter === tab
                   ? 'bg-blue-600 text-white'
                   : 'text-gray-600 hover:bg-gray-100'
-              }`}
+                }`}
               onClick={() => setFilter(tab as any)}
             >
               {tab === 'all'
                 ? t('MyMealTrain.all')
                 : tab === 'admin'
-                ? t('MyMealTrain.admin')
-                : t('MyMealTrain.volunteer')}
+                  ? t('MyMealTrain.admin')
+                  : tab === 'volunteer'
+                    ? t('MyMealTrain.volunteer')
+                    : t('MyMealTrain.viewer')}
             </button>
           ))}
         </div>
