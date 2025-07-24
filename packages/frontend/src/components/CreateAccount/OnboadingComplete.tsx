@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NewAccountData } from './OnboadingFlow';
+import { Navigate, useNavigate } from 'react-router-dom';
 
 interface OnboardingCompleteProps {
   onStartPlanning?: () => void;
@@ -14,9 +15,9 @@ interface ChecklistItem {
 
 const OnboardingComplete: React.FC<OnboardingCompleteProps> = ({ onStartPlanning, data }) => {
   const { t }: { t: (key: string, options?: any) => string } = useTranslation();
-
+  const navigate = useNavigate();
   const handleStartPlanning = (): void => {
-    alert('🎉 Welcome to Yachad! Taking you to your main planning screen...');
+    navigate('/shabbat');
     if (onStartPlanning) {
       onStartPlanning();
     }
