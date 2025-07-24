@@ -465,10 +465,6 @@
   "ShareLocationFirst": {
     "step_1_title": "Share Location Plans",
     "step_2_title": "Share Your Plans",
-    "step_indicator": "Step {{step}}/2",
-  "ShareLocationFirst": {
-    "step_1_title": "Share Location Plans",
-    "step_2_title": "Share Your Plans",
     "step_indicator": "Step",
     "choose_location_title": "Which location do you want to share?",
     "choose_location_subtitle": "Let others know when you'll be at this place",
@@ -591,8 +587,7 @@
     "required": "Please fill in all fields",
     "house_number_numeric": "House number must be numeric only",
     "address_must_contain_number": "Address must contain a house number"
-  }
-},
+  },
 "ShareLocationSecond": {
   "headerTitle": "Share Location Plans",
   "step":"Step",

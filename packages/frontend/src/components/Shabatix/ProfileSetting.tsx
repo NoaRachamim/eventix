@@ -30,6 +30,7 @@ const ProfileSettings: React.FC = () => {
 
     if ((status === 401 || message.includes('401')) && !toast.isActive(toastId)) {
       toast.error(t('Errors.unauthorized'), { toastId });
+      navigate('/login');
       return;
     }
 
@@ -55,7 +56,12 @@ const ProfileSettings: React.FC = () => {
       })
       .catch((err) => handleError(err, 'locations'));
   };
-
+  const handleShareWhatsApp = () => {
+    const inviteUrl = `${window.location.origin}/invite/${accountName}`;
+    const message = `היי! יצרתי חשבון שיתוף שבת עבורנו 😊\n\nהצטרפ/י אליי כאן: ${inviteUrl}`;
+    const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    window.open(whatsappLink, '_blank');
+  };
 
   function hexToString(hex: string): string {
     if (hex.startsWith('\\x')) {
@@ -168,7 +174,12 @@ const ProfileSettings: React.FC = () => {
           <div className="bg-gray-100 border-t border-gray-200 px-5 py-4">
             <div className="text-sm font-semibold text-gray-800 mb-1">{t('ProfileSetting.invite_family')}</div>
             <div className="text-xs text-gray-500 mb-3">{t('ProfileSetting.invite_description')}</div>
-            <button className="w-full bg-green-600 hover:bg-green-700 text-white text-sm font-semibold py-2 rounded-md">{t('ProfileSetting.share_invite_link')}</button>
+            <button
+              onClick={handleShareWhatsApp}
+              className="w-full bg-green-600 hover:bg-green-700 text-white text-sm font-semibold py-2 rounded-md"
+            >
+              {t('ProfileSetting.share_invite_link')}
+            </button>
           </div>
         </div>
 
