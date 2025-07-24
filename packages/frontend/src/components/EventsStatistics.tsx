@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 // 👉 אם יש לך כרטיס לדוגמה
 import CompletedEventsCard from './CompletedEventsSummary';
-
+import AverageAttendeesCard from './AverageAttendees';
 
 
 const EventStatisticsCard = () => (
@@ -53,6 +53,9 @@ const EventStatisticsCard = () => (
     >
        {/* כל אחת תכניס את הכרטיס שלה כאן */}
       <CompletedEventsCard />
+      <AverageAttendeesCard />
+      {/* אפשר להוסיף עוד כרטיסים כאן */}
+
     
     </div>
 
