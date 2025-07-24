@@ -31,8 +31,8 @@
     "description": "Number of events completed successfully"
   },
   "CreatedManyEventsCard":{
-    "title":"users created events",
-    "description":"users created more than two events"
+    "title":"event management users",
+    "description":"number of users created more than two events"
   }
  }, 
   "Login": {
