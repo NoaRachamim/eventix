@@ -60,7 +60,7 @@ function App() {
   useEffect(() => {
     const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
     const wsPort = window.location.hostname === "localhost" ? "8080" : "10000";
-    const ws = new WebSocket(`${wsProtocol}${window.location.hostname}:${wsPort}`);
+    const ws = new WebSocket(`${wsProtocol}${window.location.host}:${wsPort}`);
     
     ws.onopen = () => {
       console.log(':white_check_mark: התחברנו ל־WebSocket');
