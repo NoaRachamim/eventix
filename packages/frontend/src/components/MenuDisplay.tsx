@@ -75,83 +75,83 @@ const MenuDisplay: React.FC = () => {
     if (!destination || !assignedMenuItems || !user) return;
     if (destination.droppableId === source.droppableId && destination.index === source.index) return;
     const updated = [...assignedMenuItems];
-if (type === 'dish') {
-  if (destination.droppableId !== source.droppableId) {
-    console.log(':no_entry: לא ניתן לגרור מנה בין קטגוריות שונות');
-    return;
-  }
-  const categoryId = source.droppableId;
-  const dishesInCategory = updated
-    .filter(i => !i.item.isCategory && i.item.categoryId === categoryId)
-    .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
-  const draggedIndex = source.index;
-  const targetIndex = destination.index;
-  if (draggedIndex === -1 || targetIndex === -1) return;
-  const originalPositions = dishesInCategory.map(d => d.item.position);
-  const [movedItem] = dishesInCategory.splice(draggedIndex, 1);
-  dishesInCategory.splice(targetIndex, 0, movedItem);
-  dishesInCategory.forEach((dish, index) => {
-    dish.item.position = originalPositions[index];
-  });
-  const newAssigned = updated.map(i => {
-    const found = dishesInCategory.find(d => d.item.id === i.item.id);
-    return found ? { ...i, item: { ...i.item, position: found.item.position } } : i;
-  });
-  setAssignedMenuItems(newAssigned);
-  const oldPosition = originalPositions[draggedIndex];
-  const newPosition = originalPositions[targetIndex];
-  const action = buildMenuAction(movedItem.item, oldPosition, newPosition);
-  try {
-    await sendMenuAction(action);
-    console.log(':outbox_tray: פעולה נשלחה לשרת:', action);
-  } catch (err) {
-    console.error(':x: שגיאה בשליחה:', err);
-  }
-}
-if (type === 'category') {
-  const categories = updated
-    .filter(i => i.item.isCategory)
-    .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
-  const draggedIndex = categories.findIndex(i => i.item.id === draggableId);
-  if (draggedIndex === -1) return;
-  const [movedCategory] = categories.splice(draggedIndex, 1);
-  categories.splice(destination.index, 0, movedCategory);
-  const oldPosition = movedCategory.item.position ?? 0;
-  // :brain: שלב חדש: רשימת מיקומים מקוריים לפי סדר קודם
-  const originalPositions = categories.map(cat => cat.item.position ?? 0).sort((a, b) => a - b);
-  // :brain: הצמדה של כל קטגוריה לסדר החדש – אך עם מיקום מהישן
-  const categoriesWithNewPositions = categories.map((cat, index) => ({
-    ...cat,
-    item: {
-      ...cat.item,
-      position: originalPositions[index]  // בלי קפיצות
+    if (type === 'dish') {
+      if (destination.droppableId !== source.droppableId) {
+        console.log(':no_entry: לא ניתן לגרור מנה בין קטגוריות שונות');
+        return;
+      }
+      const categoryId = source.droppableId;
+      const dishesInCategory = updated
+        .filter(i => !i.item.isCategory && i.item.categoryId === categoryId)
+        .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
+      const draggedIndex = source.index;
+      const targetIndex = destination.index;
+      if (draggedIndex === -1 || targetIndex === -1) return;
+      const originalPositions = dishesInCategory.map(d => d.item.position);
+      const [movedItem] = dishesInCategory.splice(draggedIndex, 1);
+      dishesInCategory.splice(targetIndex, 0, movedItem);
+      dishesInCategory.forEach((dish, index) => {
+        dish.item.position = originalPositions[index];
+      });
+      const newAssigned = updated.map(i => {
+        const found = dishesInCategory.find(d => d.item.id === i.item.id);
+        return found ? { ...i, item: { ...i.item, position: found.item.position } } : i;
+      });
+      setAssignedMenuItems(newAssigned);
+      const oldPosition = originalPositions[draggedIndex];
+      const newPosition = originalPositions[targetIndex];
+      const action = buildMenuAction(movedItem.item, oldPosition, newPosition);
+      try {
+        await sendMenuAction(action);
+        console.log(':outbox_tray: פעולה נשלחה לשרת:', action);
+      } catch (err) {
+        console.error(':x: שגיאה בשליחה:', err);
+      }
     }
-  }));
-  const newPosition = categoriesWithNewPositions.find(c => c.item.id === movedCategory.item.id)?.item.position ?? oldPosition;
-  // עדכון סטייט
-  const newAssigned = updated.map(i => {
-    if (!i.item.isCategory) return i;
-    const updatedCat = categoriesWithNewPositions.find(c => c.item.id === i.item.id);
-    return updatedCat ?? i;
-  });
-  setAssignedMenuItems(newAssigned);
-  // שליחת פעולה רק עבור הקטגוריה שזזה
-  const action = buildMenuAction(movedCategory.item, oldPosition, newPosition);
-  try {
-    await sendMenuAction(action);
-    console.log(':outbox_tray: פעולה נשלחה לשרת:', action);
-  } catch (err) {
-    console.error(':x: שגיאה בשליחה:', err);
-  }
-}
-    };
+    if (type === 'category') {
+      const categories = updated
+        .filter(i => i.item.isCategory)
+        .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
+      const draggedIndex = categories.findIndex(i => i.item.id === draggableId);
+      if (draggedIndex === -1) return;
+      const [movedCategory] = categories.splice(draggedIndex, 1);
+      categories.splice(destination.index, 0, movedCategory);
+      const oldPosition = movedCategory.item.position ?? 0;
+      // :brain: שלב חדש: רשימת מיקומים מקוריים לפי סדר קודם
+      const originalPositions = categories.map(cat => cat.item.position ?? 0).sort((a, b) => a - b);
+      // :brain: הצמדה של כל קטגוריה לסדר החדש – אך עם מיקום מהישן
+      const categoriesWithNewPositions = categories.map((cat, index) => ({
+        ...cat,
+        item: {
+          ...cat.item,
+          position: originalPositions[index]  // בלי קפיצות
+        }
+      }));
+      const newPosition = categoriesWithNewPositions.find(c => c.item.id === movedCategory.item.id)?.item.position ?? oldPosition;
+      // עדכון סטייט
+      const newAssigned = updated.map(i => {
+        if (!i.item.isCategory) return i;
+        const updatedCat = categoriesWithNewPositions.find(c => c.item.id === i.item.id);
+        return updatedCat ?? i;
+      });
+      setAssignedMenuItems(newAssigned);
+      // שליחת פעולה רק עבור הקטגוריה שזזה
+      const action = buildMenuAction(movedCategory.item, oldPosition, newPosition);
+      try {
+        await sendMenuAction(action);
+        console.log(':outbox_tray: פעולה נשלחה לשרת:', action);
+      } catch (err) {
+        console.error(':x: שגיאה בשליחה:', err);
+      }
+    }
+  };
   return (
     <div className="p-4">
       {loading ? <div>טוען...</div> : null}
       {error ? <div className="text-red-600">{error}</div> : null}
       <DragDropContext onDragEnd={onDragEnd}>
         <Droppable droppableId="categories" direction="horizontal" type="category">
-          
+
           {(provided) => (
             <div ref={provided.innerRef} {...provided.droppableProps} className="flex gap-4">
               {assignedMenuItems
@@ -167,7 +167,7 @@ if (type === 'category') {
                       >
                         <div {...providedCat.dragHandleProps} className="font-bold border-b mb-2">
                           {cat.item.name}
-                          { cat.item.position !== undefined ? ` (${cat.item.position})` : ''}
+                          {cat.item.position !== undefined ? ` (${cat.item.position})` : ''}
                         </div>
                         <Droppable droppableId={cat.item.id} type="dish">
                           {(providedDish) => (
@@ -204,7 +204,7 @@ if (type === 'category') {
               {String(provided.placeholder)}
             </div>
           )}
-          
+
         </Droppable>
       </DragDropContext>
     </div>

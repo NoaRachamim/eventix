@@ -50,8 +50,7 @@ const GeneralStatisticsCard = () => (
 
       {/* כאן להכניס את הקומפוננטות של הכרטיסים */}
       {/* <YourCardComponent /> */}
-          <AnalyticsCards />   
-          <AnalyticsCards />   
+          <AnalyticsCards />      
         
        
             {/* <AnotherCardComponent /> */}
