@@ -25,6 +25,12 @@
     "title_meals": "Meal Statistics",
     "description_meals": "View data and statistics of meals"
   },
+   "AnalyticsCard": {
+  "CompletedEventsCard": {
+    "title": "Completed Events",
+    "description": "Number of events completed successfully"
+  }
+ }, 
   "Login": {
     "email": "Email",
     "password": "Password",
@@ -90,6 +96,18 @@
     "emailExists": "Email already registered. Please login",
     "error": "Google login error"
   },
+  "Decision": {
+  "parasha": "{{parasha}}",
+  "title": "Where will you be this Shabbat?",
+  "count": "{{count}} people plan to be here",
+  "priority_people": "⭐ Priority People",
+  "other_people": "Other Friends",
+  "confirm_button": "Confirm: I'll be at {{location}}",
+  "maybe_button": "Maybe: Might be at {{location}}",
+  "no_data": "No Shabbat data to display.",
+  "error_saving": "Error saving plan",
+  "save_failed": "Error saving plan: {{message}}"
+},
   "EventCard": {
     "id": "ID",
     "role": "Role",
@@ -100,6 +118,12 @@
     "limited": "Is Limited",
     "organizer": "organizer",
     "participant": "participant"
+  },
+"MonthlyEventChart": {
+    "title": "Events Created by Month", 
+    "month": "Month",
+    "events_created": "Events Created",
+    "events": "Events"
   },
   "EventDetails": {
     "loading details": "Loading details",
@@ -142,46 +166,56 @@
     "delete success": "Event deleted successfully",
     "delete error": "Error deleting event"
   },
-  "MenuDisplay": {
-    "loading": "Loading menu...",
-    "title": "Menu for",
-    "no_items": "No categories or dishes to display.",
-    "tags": "Tags",
-    "none": "None",
-    "assigned_to": "Assigned to:",
-    "not_assigned": "Not Assigned",
-    "notes": "Notes:",
-    "unassign": "Unassign",
-    "assign_to_user": "Assign",
-    "no_dishes_in_category": "No dishes in this category.",
-    "no_event_id": "No event ID provided."
-  },
-  "EditEvent": {
-    "edit event": "Edit Event",
-    "title": "Title",
-    "description": "Description",
-    "location": "Location",
-    "date": "Date",
-    "time": "& Time",
-    "language": "Language",
-    "select language": "Select Language",
-    "meal type": "Meal Type",
-    "select meal type": "Select Meal Type",
-    "meal types": {
-      "meat": "Meat",
-      "dairy": "Dairy",
-      "vegetarian": "Vegetarian",
-      "vegan": "Vegan",
-      "kosher": "Kosher",
-      "bbq": "BBQ",
-      "other": "Other"
+
+
+
+    "MenuDisplay": {
+      "loading": "Loading menu...",
+      "title": "Menu for",
+      "no_items": "No categories or dishes to display.",
+      "tags": "Tags",
+      "none": "None",
+      "assigned_to": "Assigned to:",
+      "not_assigned": "Not Assigned",
+      "notes": "Notes:",
+      "unassign": "Unassign",
+      "assign_to_user": "Assign",
+      "no_dishes_in_category": "No dishes in this category.",
+      "no_event_id": "No event ID provided."
     },
-    "expected count": "Expected Count",
-    "is limited": "Is Limited",
-    "duplicate event": "Duplicate Event",
-    "save": "Save Changes",
-    "cancel": "Cancel"
-  },
+    "EditEvent": {
+      "create event": "create event",
+    "create new event":"create new event",
+      "edit event": "Edit Event",
+      "title": "Title",
+      "description": "Description",
+      "location": "Location",
+      "date": "Date",
+      "time": "& Time",
+      "language": "Language",
+      "select language": "Select Language",
+      "meal type": "Meal Type",
+      "select meal type": "Select Meal Type",
+      "meal types": {
+        "meat": "Meat",
+        "dairy": "Dairy",
+        "vegetarian": "Vegetarian",
+        "vegan": "Vegan",
+        "kosher": "Kosher",
+        "bbq": "BBQ",
+        "other": "Other"
+      },
+      "expected count": "Expected Count",
+      "is limited": "Is count of people limited?",
+       "yes": "yes",
+    "no": "no",
+      "duplicate event": "Duplicate Event",
+      "save": "Save Changes",
+      "cancel": "Cancel",
+      "image":"image"
+    },
+
+  
   "EventExpired": {
     "error_title": "Error",
     "expired_message": "This event has been cancelled or has already passed.",
@@ -463,7 +497,8 @@
     "my_locations": "My Locations",
     "sharing_privacy": "Sharing & Privacy",
     "add": " +add",
-    "edit": "edit"
+    "edit": "edit",
+    "sharing_location":"share location with others"
   },
   "LocationModal": {
     "editTitle": "Edit Location",

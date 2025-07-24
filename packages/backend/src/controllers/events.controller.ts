@@ -1,13 +1,19 @@
 import { Request, Response } from 'express';
+import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent, createEventShareLink, getCompletedEvents } from '../services/events.service';
+import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared';
 import { getEventPreviewHtml } from '../services/events.service';
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent ,createEventShareLink} from '../services/events.service';
+
 // import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 // import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
-import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared';
+
 import fs from 'fs';
 import { JwtPayload } from 'jsonwebtoken';
 import { UserEventService } from '../services/event_user.service';
+import { getMonthlyEventCreationStats } from '../services/events.service';
+//import { getAllUsers } from '../services/users.service';
+
 import {supabase} from '../services/database.service';
+
 
 const userEventService = new UserEventService();
 export const eventsController = {
@@ -29,6 +35,15 @@ export const eventsController = {
       res.json({ success: false, error: error.message, data: [] } as EventsResponse);
     }
   },
+//  מחזיר אירועים שהסתיימו – מיועד לתצוגה בממשק הניהול
+getCompletedEvents: async (req: Request, res: Response) => {
+  try {
+    const events = await getCompletedEvents();
+    res.json({ success: true, data: events });
+  } catch (error: any) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+},
 
   getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
 
@@ -314,5 +329,18 @@ console.log(newShareLink)
       console.error('Join error:', err);
       return res.status(500).json({ success: false, error: 'Internal server error' });
     }
-  }
+  },
+  getMonthlyEventStats: async (req: Request, res: Response) => {
+    try {
+      // אפשר לקבל פרמטר שנה מה-query, ברירת מחדל לשנה הנוכחית
+      const year = parseInt(req.query.year as string) || new Date().getFullYear();
+      const stats = await getMonthlyEventCreationStats(year);
+      res.json({ success: true, year, data: stats });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
+ 
+  
 };
+
