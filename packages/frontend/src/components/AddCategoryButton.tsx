@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { AssignedMenuItem, MenuAction, MenuActionData, MenuActionType, User } from "@eventix/shared";
+import { AssignedMenuItem, MenuAction, MenuActionData, User } from "@eventix/shared";
 import { addMenuAction } from "../services/menuActionService";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import i18n from "../i18n/i18n";
 import { fetchAuthenticatedUser } from "../services/usersService";
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import { useSendSocketMessage } from "./hooks/useSendSocketMessage";
 import styles from "../css/AddCategoryButton.module.css";
 
@@ -14,7 +14,7 @@ interface AddCategoryButtonProps {
     onCategoryAdded: (dish: any) => void;
 }
 const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItemsProps, onCategoryAdded }) => {
-      const [name, setName] = useState('');
+    const [name, setName] = useState('');
     const [isClicked, setIsClicked] = useState(false);
     const [inputValue, setInputValue] = useState<string | null>(null);
     const [incorrectInput, setIncorrectInput] = useState<string | null>(null);

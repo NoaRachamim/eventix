@@ -27,11 +27,12 @@ import AddDishForm from './AddDish/AddDishForm';
 
 import {
   DragDropContext,
-  Draggable,
   Droppable,
+  Draggable,
   DropResult,
 } from '@hello-pangea/dnd';
 import i18n from '../i18n/i18n';
+import UndoButton from './UndoButton';
 
 
 
@@ -41,6 +42,13 @@ const MenuDisplay: React.FC = () => {
   const [showSuggestions, setShowSuggestions] = React.useState(false);
   const { t }: any = useTranslation();
   const { eventId } = useParams();
+  const [createdBy, setCreatedBy] = useState<string | null>(null);
+  const [assignedMenuItems, setAssignedMenuItems] = useState<
+    AssignedMenuItem[] | null
+  >(null);
+  const [eventName, setEventName] = useState<string | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const type: MenuActionType = 'add_dish';
   const [hoveredMeal, setHoveredMeal] = useState<null | {
@@ -245,13 +253,17 @@ const MenuDisplay: React.FC = () => {
         setUser(currentUser);
         if (!eventId) return;
       } catch (err) {
-        console.error('שגיאה בשליפת משתמש:', err);
+        console.error(err);
       }
     };
     getUser();
-  }, []);
+  }, [eventId]);
+
+  // טעינת התפריט
   const loadMenu = async () => {
+    if (!eventId) return;
     setLoading(true);
+    setError(null);
     try {
       const response: AssignedMenuResponse = await fetchAssignedMenuItems(eventId);
       setAssignedMenuItems(response.assignedMenuItems);
@@ -264,9 +276,10 @@ const MenuDisplay: React.FC = () => {
       setLoading(false);
     }
   };
+
   useEffect(() => {
     loadMenu();
-  }, [eventId, t, loadMenu]);
+  }, [eventId, t]);
 
 
   const { handleDelete, handleEdit } = useCategoryActions({
@@ -371,6 +384,7 @@ const MenuDisplay: React.FC = () => {
       return;
     const updated = [...assignedMenuItems];
     if (type === 'dish') {
+      // מוודא שהמנה נגררת רק בתוך אותה קטגוריה
       if (destination.droppableId !== source.droppableId) {
         const errorDiv = document.createElement('div');
         errorDiv.className = `
@@ -387,7 +401,7 @@ const MenuDisplay: React.FC = () => {
       }
       const categoryId = source.droppableId;
       const dishesInCategory = updated
-        .filter(i => !i.item.isCategory && i.item.categoryId === categoryId)
+        .filter((i) => !i.item.isCategory && i.item.categoryId === categoryId)
         .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
       const draggedIndex = source.index;
       const targetIndex = destination.index;
@@ -411,15 +425,14 @@ const MenuDisplay: React.FC = () => {
       const action = buildMenuAction(movedItem.item, oldPosition, newPosition);
       try {
         await sendMenuAction(action);
-        console.log(':outbox_tray: פעולה נשלחה לשרת:', action);
       } catch (err) {
-        console.error(':x: שגיאה בשליחה:', err);
+        console.error('שגיאה בשליחת עדכון גרירה:', err);
       }
     }
     if (type === 'category') {
       // גרירת קטגוריות אופקית
       const categories = updated
-        .filter(i => i.item.isCategory)
+        .filter((i) => i.item.isCategory)
         .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
       const draggedIndex = categories.findIndex((i) => i.item.id === draggableId);
       if (draggedIndex === -1) return;
@@ -433,12 +446,12 @@ const MenuDisplay: React.FC = () => {
         ...cat,
         item: {
           ...cat.item,
-          position: originalPositions[index]  // בלי קפיצות
-        }
+          position: originalPositions[index],
+        },
       }));
       const newAssigned = updated.map((i) => {
         if (!i.item.isCategory) return i;
-        const updatedCat = categoriesWithNewPositions.find(c => c.item.id === i.item.id);
+        const updatedCat = categoriesWithNewPositions.find((c) => c.item.id === i.item.id);
         return updatedCat ?? i;
       });
       setAssignedMenuItems(newAssigned);
@@ -449,9 +462,8 @@ const MenuDisplay: React.FC = () => {
       const action = buildMenuAction(movedCategory.item, oldPosition, newPosition);
       try {
         await sendMenuAction(action);
-        console.log(':outbox_tray: פעולה נשלחה לשרת:', action);
       } catch (err) {
-        console.error(':x: שגיאה בשליחה:', err);
+        console.error('שגיאה בשליחת עדכון גרירת קטגוריה:', err);
       }
     }
   };
@@ -572,6 +584,8 @@ const MenuDisplay: React.FC = () => {
             assignedMenuItemsProps={assignedMenuItems}
           />
         )}
+        {(assignedMenuItems && assignedMenuItems.length > 0) &&
+          <UndoButton></UndoButton>}
       </div>
       <DragDropContext onDragEnd={onDragEnd}>
         { }
@@ -593,13 +607,13 @@ const MenuDisplay: React.FC = () => {
                   )
                   .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
 
-          {(provided) => (
-            <div ref={provided.innerRef} {...provided.droppableProps} className="flex gap-4">
-              {assignedMenuItems
-                ?.filter(i => i.item.isCategory)
-                .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0))
-                .map((cat, index) => (
-                  <Draggable key={cat.item.id} draggableId={cat.item.id} index={index}>
+                return (
+                  <Draggable
+                    key={category.id}
+                    draggableId={category.id}
+                    index={catIndex}
+                    isDragDisabled={!isCreator && !isAdmin}
+                  >
                     {(providedCat) => (
                       <div
                         ref={providedCat.innerRef}
@@ -632,17 +646,29 @@ const MenuDisplay: React.FC = () => {
                             )}
                           </div>
                         </div>
-                        <Droppable droppableId={cat.item.id} type="dish">
+
+                        {/* מנות בתוך קטגוריה - גרירה אנכית */}
+                        <Droppable
+                          droppableId={category.id}
+                          // direction="vertical"
+                          type="dish"
+                        >
                           {(providedDish) => (
-                            <div ref={providedDish.innerRef} {...providedDish.droppableProps}>
-                              {assignedMenuItems
-                                .filter(i => !i.item.isCategory && i.item.categoryId === cat.item.id)
-                                .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0))
-                                .map((dish, dishIndex) => (
+                            <div
+                              ref={providedDish.innerRef}
+                              {...providedDish.droppableProps}
+                              className="space-y-3"
+                            >
+                              {categoryDishes?.map(({ item, assignedUser }, dishIndex) => {
+                                const isAssigned = !!assignedUser;
+                                const isMine = assignedUser?.id === loggedInUserId;
+
+                                return (
                                   <Draggable
-                                    key={dish.item.id}
-                                    draggableId={dish.item.id}
+                                    key={item.id}
+                                    draggableId={item.id}
                                     index={dishIndex}
+                                    isDragDisabled={!isCreator && !isAdmin}
                                   >
                                     {(providedDishItem) => (
                                       <div
@@ -835,19 +861,20 @@ const MenuDisplay: React.FC = () => {
                                       </div>
                                     )}
                                   </Draggable>
-                                ))}
-                              {String(providedDish.placeholder)}
+                                );
+                              })}
+                              {providedDish.placeholder}
                             </div>
                           )}
                         </Droppable>
                       </div>
                     )}
                   </Draggable>
-                ))}
-              {String(provided.placeholder)}
+                );
+              })}
+              {provided.placeholder}
             </div>
           )}
-
         </Droppable>
       </DragDropContext>
       {/* אם אין מנות, מציגה הודעה מתאימה */}
@@ -864,4 +891,3 @@ const MenuDisplay: React.FC = () => {
 };
 
 export default MenuDisplay;
-
