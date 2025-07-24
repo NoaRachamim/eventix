@@ -1,4 +1,4 @@
-// ✅ meal_train.controller.ts - כולל שינויים נדרשים בלבד
+// ✅ meal_train.controller.ts 
 
 import { Request, Response } from 'express';
 import { MealTrainService } from '../services/meal_train.service';
@@ -100,7 +100,26 @@ export const MealTrainController = {
       res.status(500).json({ success: false, error: error.message });
     }
   },
+ getVolunteerEmailById: async (req: Request, res: Response) => {
+    const { user_id } = req.params;
+    try {
+      const email = await mealTrainService.mailByIdVolunteer(user_id);
+      res.json({ success: true, email });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
 
+  updateReminderDays: async (req: Request, res: Response) => {
+    const { meal_train_date_id } = req.params;
+    const { days } = req.body;
+    try {
+      const updated = await mealTrainService.updateReminderDays(meal_train_date_id, days);
+      res.json({ success: true, data: updated });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
   // בדיקה אם המשתמש הוא מנהל רכבת הארוחות
 
   checkIfAdmin: async (req: Request, res: Response) => {

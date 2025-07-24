@@ -1,5 +1,8 @@
+// ✅ meal_train.service.ts - כולל את הפונקציות החדשות
+
 import { supabase } from './database.service';
 import { MealTrains, MealTrainDates } from '@eventix/shared';
+
 const tableNameMealTrains = 'meal_trains';
 const tableNameMealTrainDates = 'meal_train_dates';
 const tableNameUsers = 'users';
@@ -37,7 +40,6 @@ export class MealTrainService {
     return data;
   }
 
-  // עודכן ✅ - קבלת כמות מתנדבים לפי ID שמתקבל מהפרונט
   public async getVolunteerCountByMealTrainId(mealTrainId: string): Promise<{ total: number; count: number }> {
     const { data, error } = await supabase
       .from(tableNameMealTrainDates)
@@ -63,7 +65,6 @@ export class MealTrainService {
     return data;
   }
 
-  // נוסף ✅ - קבלת מזהי מתנדבים לפי רכבת ארוחות
   public async getVolunteerUserIds(mealTrainId: string): Promise<string[]> {
     const { data, error } = await supabase
       .from(tableNameMealTrainDates)
@@ -75,7 +76,6 @@ export class MealTrainService {
     return (data || []).map(r => r.volunteer_user_id).filter(Boolean);
   }
 
-  // עודכן ✅ - קבלת מיילים רק עבור מתנדבים בפועל
   public async getVolunteerEmails(mealTrainId: string): Promise<string[]> {
     const volunteerIds = await this.getVolunteerUserIds(mealTrainId);
 
@@ -125,6 +125,7 @@ export class MealTrainService {
     if (error) throw new Error(error.message);
     return data;
   }
+
   public async getMealTrainDate(userId: string, mealTrainId: string): Promise<MealTrainDates | null> {
     const { data, error } = await supabase
       .from(tableNameMealTrainDates)
@@ -140,5 +141,27 @@ export class MealTrainService {
 
     return data;
   }
+
+  // ✅ חדש - קבלת מייל לפי מזהה משתמש
+  public async mailByIdVolunteer(userId: string): Promise<string> {
+    const { data, error } = await supabase
+      .from(tableNameUsers)
+      .select('email')
+      .eq('id', userId)
+      .single();
+    if (error) throw new Error(error.message);
+    return data.email;
+  }
+
+  // ✅ חדש - עדכון reminder_days לפי ID
+  public async updateReminderDays(id: string, days: number): Promise<MealTrainDates> {
+    const { data, error } = await supabase
+      .from(tableNameMealTrainDates)
+      .update({ reminder_days: days })
+      .match({ id })
+      .select()
+      .single();
+    if (error) throw new Error(error.message);
+    return data;
+  }
 }
-    

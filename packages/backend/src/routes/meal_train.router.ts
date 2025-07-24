@@ -23,8 +23,10 @@ router.post('/meal-train-dates', MealTrainController.createMealTrainDate);
 router.get('/meal-train-dates/volunteers/:meal_train_id', MealTrainController.getVolunteerCountByMealTrainId);
 router.post('/meal-train-dates/send-update/:meal_train_id', MealTrainController.sendUpdateToVolunteers);
 router.post('/meal-train-dates/volunteer/:meal_train_date_id', MealTrainController.volunteerForDate);
+router.put('/meal-train-dates/reminder/:meal_train_date_id', MealTrainController.updateReminderDays);
 
-// ✅ נתיב חדש לקבלת מזהי המתנדבים
 router.get('/meal-train-dates/volunteer-users/:meal_train_id', MealTrainController.getVolunteerUserIds);
+//טבלאות שונות
+router.get('/users/email/:user_id',  MealTrainController.getVolunteerEmailById);
 
 export default router;
