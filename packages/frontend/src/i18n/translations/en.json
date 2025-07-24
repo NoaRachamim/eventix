@@ -114,11 +114,11 @@
     "participant": "participant"
   },
 "MonthlyEventChart": {
-  "title": "אירועים שנוצרו לפי חודש", 
-  "month": "חודש",
-  "events_created": "אירועים שנוצרו",
-  "events": "אירועים"
-},
+    "title": "Events Created by Month", 
+    "month": "Month",
+    "events_created": "Events Created",
+    "events": "Events"
+  },
   "EventDetails": {
     "loading details": "Loading details",
     "event details": "Event Details",
