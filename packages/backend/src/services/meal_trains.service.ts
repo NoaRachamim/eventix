@@ -1,5 +1,5 @@
 import { supabase } from './database.service';
-import { sendMail } from '../services/email.Service';
+import { sendMail } from './email.Service';
 
 export async function getMealTrainsForUser(userId: string) {
     // שליפת כל ה-meal_train_id שבהם המשתמש מתנדב
@@ -96,11 +96,14 @@ export async function sendParticipantsRemindersByPreference(): Promise<void> {
   const today = new Date();
 
   for (const date of mealTrainDates) {
+    
     // נניח שיש שדה days_before שמייצג כמה ימים לפני המשתתף רוצה תזכורת
     const participantDate = new Date(date.date);
     const diffDays = Math.ceil((participantDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+    
 
     if (diffDays === date.reminder_days) {
+      
       // שליפת פרטי המשתמש
       const { data: user } = await supabase
         .from('users')
@@ -112,11 +115,21 @@ export async function sendParticipantsRemindersByPreference(): Promise<void> {
 
       await sendMail(
         user.email,
-        `תזכורת: רכבת הארוחות "${date.meal_description}" בעוד ${date.days_before} ימים`,
+        `תזכורת: רכבת הארוחות "${date.meal_description}" בעוד ${date.reminder_days} ימים`,
         `שלום ${user.name},\n\nהתחייבת ליום ${date.date}.\nהערות: ${date.notes || 'אין'}\n\nבהצלחה!`
       );
     }
   }
 }
-  
+ 
+export async function getMealTrainDatesByTrainId(mealTrainId: string): Promise<any[]> {
+  const { data, error } = await supabase
+    .from('meal_train_dates')
+    .select('*') // בוחרים רק את העמודה date
+    .eq('meal_train_id', mealTrainId)
+    .order('date', { ascending: true });
+  if (error) throw error;
+  // מחזירים רק את הערכים של התאריכים כמערך פשוט
+  return data || [];
+}
 

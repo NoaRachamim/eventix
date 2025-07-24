@@ -61,7 +61,6 @@ export const UserEventsController = {
       const currentUserRole = req.user?.role;
       console.log('userIdToDelete:', userIdToDelete);
       console.log('eventId:', eventId);
-      //console.log('user:', user);
       const role = await userEventService.checkIfUserIsAdmin(userIdToDelete, eventId);
       let isAllowedToDelete = false;
       if (currentUserRole === 'administrator' && !role) {
@@ -75,6 +74,7 @@ export const UserEventsController = {
         return res.json({ success: false });
       }
       await userEventService.removeUserFromEvents(userIdToDelete, eventId);
+      console.log('User removed from event successfully');
       return res.json({ success: true }); // שימי לב שתיקנתי מ־false ל־true כאן
     } catch (error: any) {
       console.log(error);

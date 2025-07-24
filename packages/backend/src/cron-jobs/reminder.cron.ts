@@ -1,6 +1,6 @@
 import cron from 'node-cron';
 import { sendReminderEmails } from '../services/reminderService';
-import { sendAdminReminder, sendParticipantsRemindersByPreference } from '../services/meal_trains.sevice';
+import { sendAdminReminder, sendParticipantsRemindersByPreference } from '../services/meal_trains.service';
 import { supabase } from '../services/database.service';
 
 export function setupReminderCronJob() {

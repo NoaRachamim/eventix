@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { getMealTrainsForUser} from '../services/meal_trains.sevice';
+import { getMealTrainDatesByTrainId, getMealTrainsForUser, sendAdminReminder, sendParticipantsRemindersByPreference} from '../services/meal_trains.service';
 export const MealTrainController = {
  getMealTrains:async(req: Request, res: Response)=> {
   try {
@@ -11,24 +11,41 @@ export const MealTrainController = {
   }
 },
 // תזכורת למנהל
-  // async sendAdminReminder(req: Request, res: Response) {
-  //   try {
-  //     const { mealTrainId } = req.params;
-  //     await sendAdminReminder(mealTrainId);
-  //     res.json({ success: true });
-  //   } catch (error: any) {
-  //     res.status(500).json({ success: false, error: error.message });
-  //   }
-  // },
+  async sendAdminReminder(req: Request, res: Response) {
+    try {
+      
+      await sendAdminReminder();
+      res.json({ success: true });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
 
-  // // תזכורת למשתתף
-  // async sendParticipantReminder(req: Request, res: Response) {
-  //   try {
-  //     const { mealTrainId, userId, daysBefore } = req.body;
-  //     await sendParticipantReminder(mealTrainId, userId, daysBefore);
-  //     res.json({ success: true });
-  //   } catch (error: any) {
-  //     res.status(500).json({ success: false, error: error.message });
-  //   }
-  // }
+  // תזכורת למשתתף
+  async sendParticipantReminder(req: Request, res: Response) {
+    try {
+    
+      await sendParticipantsRemindersByPreference();
+      res.json({ success: true });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
+
+  async getMealTrainDates(req: Request, res: Response) {
+  try {
+    const { mealTrainId } = req.params;
+    const dates = await getMealTrainDatesByTrainId(mealTrainId);
+    res.json(dates); // מחזירים את המערך של האובייקטים
+  } catch (err) {
+    res.status(500).json({ error: (err as Error).message });
+  }
+},
+
+
+
+
+
+
+
 }

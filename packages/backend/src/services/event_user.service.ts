@@ -54,27 +54,23 @@ export class UserEventService {
 
     return mapKeys<UserEvent>(data, toCamel);
   }
-  public async removeUserFromEvents(userId: string, eventId: string): Promise<void> {
-    console.log(`Removing user ${userId} from event ${eventId}`);
-
-    const { data, error } = await supabase
-      .from('user_events')
-      .delete()
-      .eq('user_id', userId)
-      .eq('event_id', eventId)
-      .select(); // ← זה מחזיר את הרשומות שנמחקו
-
-    if (error) {
-      console.log(userId, 'remove-------------------------');
-      throw new Error(error.message);
-    }
-
-    if (!data || data.length === 0) {
-      throw new Error('no user or no event or not user in this');
-    }
-
-    console.log('Delete result:', data);
+  async removeUserFromEvents(userId: string, eventId: string): Promise<void> {
+  console.log(`Removing user ${userId} from event ${eventId}`);
+  const { data, error } = await supabase
+    .from('user_events')
+    .delete()
+    .eq('user_id', userId)
+    .eq('event_id', eventId)
+    .select(); // ← מחזיר את השורות שנמחקו
+  if (error) {
+    throw new Error(error.message);
   }
+  if (!data || data.length === 0) {
+    throw new Error("No matching user or event found to delete.");
+  }
+  console.log('Deleted:', data);
+}
+
   public async getEventById(eventId: string): Promise<UserEvent | null> {
     const { data, error } = await supabase
       .from(tableName)
