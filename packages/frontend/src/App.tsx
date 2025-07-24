@@ -59,7 +59,7 @@ function App() {
   // **זה הקוד שגורם לשגיאת "WebSocket connection to 'ws://localhost:8080/' failed"**
   useEffect(() => {
     const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-    const ws = new WebSocket(`${wsProtocol}`);
+    const ws = new WebSocket(`${wsProtocol}${window.location.host}`);
     ws.onopen = () => {
       console.log(':white_check_mark: התחברנו ל־WebSocket');
       ws.send('שלום מהקליינט :tada:');
