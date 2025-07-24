@@ -113,7 +113,7 @@ const ProfileSettings: React.FC = () => {
         setLocations(res.data);
       })
       .catch((err) => handleError(err, 'locations'));
-  }, []);
+  }, [handleError]);
 
 
 

@@ -1,13 +1,12 @@
 import React, { useState } from "react";
-import { useNavigate, useLocation } from 'react-router-dom';
-import { toast, ToastContainer } from "react-toastify";
-import 'react-toastify/dist/ReactToastify.css';
-import { FaEnvelope, FaLock } from "react-icons/fa";
-import styles from "../css/Login.module.css";
-import LoginPage from "./LoginPage";
-import { FaEye, FaEyeSlash } from "react-icons/fa";
-import { fetchAuthenticatedUser, loginUser } from "../services/usersService";
 import { useTranslation } from "react-i18next";
+import { FaEnvelope, FaEye, FaEyeSlash, FaLock } from "react-icons/fa";
+import { useLocation, useNavigate } from 'react-router-dom';
+import { toast } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
+import styles from "../css/Login.module.css";
+import { fetchAuthenticatedUser, loginUser } from "../services/usersService";
+import LoginPage from "./LoginPage";
 // import AverageAttendeesCard from '../components/AverageAttendees';
 import { useAuth } from '../context/AuthContext';
 

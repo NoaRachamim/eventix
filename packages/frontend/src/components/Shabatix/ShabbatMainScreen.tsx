@@ -205,28 +205,28 @@
 
 // export default ShabbatMainScreen;
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { getShabbatList } from '../../services/shabbatService'; // נניח שזו פונקציה שיכולה לקבל offset ו-limit
 import { ShabbatDataForFrontend } from '@eventix/shared';
 import { useNavigate } from 'react-router-dom';
 import { Tooltip } from 'react-tooltip';
-import ReactTooltip from 'react-tooltip'; 
 import { fetchAuthenticatedUser } from '../../services/usersService';
 import { useTranslation } from "react-i18next";
 
 const SHABBATS_PER_LOAD = 4; // כמה שבתות לטעון בכל לחיצה
-const MAX_LOAD_CLICKS = 6; // הגבלת מקסימום לחיצות
+// const MAX_LOAD_CLICKS = 6; // הגבלת מקסימום לחיצות
 
 const ShabbatMainScreen = () => {
   const [shabbatList, setShabbatList] = useState<ShabbatDataForFrontend[]>([]);
   const [loading, setLoading] = useState(true);
-  const [currentOffset, setCurrentOffset] = useState(0); // מתחילים מ-0
+  // const [currentOffset, setCurrentOffset] = useState(0); // מתחילים מ-0
   const [hasMore, setHasMore] = useState(true); // קובע אם יש עוד נתונים לטעון
-  const [loadClicks, setLoadClicks] = useState(0);
+  // const [loadClicks, setLoadClicks] = useState(0);
   const [reachedEnd, setReachedEnd] = useState(false);
+  setReachedEnd(false)//!!!הוספה של אילה שכרוב - שלא יהיו אזהרות. אם לא צריך את המשתנה - למחוק
   const navigate = useNavigate();
   const { t }: { t: (key: string) => string } = useTranslation();
-  const cases=["GOING","MAYBE","You did'nt signal arrival or hesitation."]
+  // const cases=["GOING","MAYBE","You did'nt signal arrival or hesitation."]
 
   // פונקציית טעינת הנתונים המרכזית
   const fetchData = async (offset: number, limit: number, append: boolean = false) => {
@@ -270,13 +270,13 @@ const ShabbatMainScreen = () => {
     if (hasMore) {
       const offset = shabbatList.length;
       fetchData(offset, SHABBATS_PER_LOAD, true);
-      setLoadClicks(prev => {
-        const next = prev + 1;
-        if (next >= 6) {
-          setReachedEnd(true);
-        }
-        return next;
-      });
+      // setLoadClicks(prev => {
+      //   const next = prev + 1;
+      //   if (next >= 6) {
+      //     setReachedEnd(true);
+      //   }
+      //   return next;
+      // });
     }
   };
 
@@ -423,11 +423,11 @@ const getIconColor = (type: string) => {
   }
 };
 
-const getPeopleCountStyle = (status: string) => {
-  if (status === 'confirmed') return 'bg-blue-100 text-blue-700';
-  if (status === 'tentative') return 'bg-yellow-100 text-yellow-700';
-  return 'bg-gray-200 text-gray-800';
-};
+// const getPeopleCountStyle = (status: string) => {
+//   if (status === 'confirmed') return 'bg-blue-100 text-blue-700';
+//   if (status === 'tentative') return 'bg-yellow-100 text-yellow-700';
+//   return 'bg-gray-200 text-gray-800';
+// };
 
 const getMyStatusStyle = (status: string) => {
   switch ((status || '').toLowerCase()) {
