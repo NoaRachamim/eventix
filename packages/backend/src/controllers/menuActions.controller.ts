@@ -1,6 +1,6 @@
 // controllers/menuActions.controller.ts
 import { Request, Response } from 'express';
-import { getAllMenuActions, getMenuActionById, getProcessedMenuByEventId, groupAndSortDishesByCategory} from '../services/menuActions.service';
+import { getAllMenuActions, getMenuActionById, getMenuActionsByUserId, getProcessedMenuByEventId, groupAndSortDishesByCategory } from '../services/menuActions.service';
 import { AssignedMenuItem, MenuAction, MenuActionResponse, MenuActionsResponse, MenuItem, User } from '@eventix/shared';
 import { get } from 'http';
 import { getAllUsers } from '../services/users.service';
@@ -151,7 +151,7 @@ export const menuActionsController = {
   getMenuByEventId: async (req: Request, res: Response) => {
     const { eventId } = req.params;
     try {
-      const { eventName,eventCreatorID, assignedMenuItems } = await getProcessedMenuByEventId(eventId);
+      const { eventName, eventCreatorID, assignedMenuItems } = await getProcessedMenuByEventId(eventId);
       return res.status(200).json({
         success: true,
         eventName,
@@ -170,7 +170,7 @@ export const menuActionsController = {
   getMenuActionsByUserId: async (req: Request, res: Response) => {
     const { eventId, userId } = req.params;
     try {
-      const menuActions = await getMenuActionsByUserId();
+      const menuActions = await getMenuActionsByUserId(eventId, userId);
       return res.status(200).json({
         success: true,
         data: menuActions,

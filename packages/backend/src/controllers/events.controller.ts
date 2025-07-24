@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { createEvent, createEventShareLink, deleteEvent, getAllEvents, getCompletedEvents, getEventAttendees, getEventById, getEventPreviewHtml, getEventsCreatedThisMonth, getParticipantOfEvent, handleJoinEvent, updateEvent } from '../services/events.service';
+import { countUsersWithMoreThanTwoEvents, createEvent, createEventShareLink, deleteEvent, getAllEvents, getCompletedEvents, getEventAttendees, getEventById, getEventPreviewHtml, getEventsCreatedThisMonth, getParticipantOfEvent, handleJoinEvent, updateEvent } from '../services/events.service';
 // import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 // import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
 import { AttendeesResponse, EventResponse, EventsResponse, UserEvent } from '@eventix/shared';
@@ -352,8 +352,15 @@ export const eventsController = {
       console.error("Controller error:", err);
       res.status(500).json({ error: "Internal server error" });
     }
+  },
+  getUsersWithMoreThanTwoEventsCount:async(req: Request, res: Response) =>{
+  try {
+    const count = await countUsersWithMoreThanTwoEvents();
+    console.log("Users with more than two events:", count);
+    res.status(200).json({ success:true,data:count });
+  } catch (error: any) {
+    res.status(500).json({ error: error.message || "Failed to get users count" });
   }
+}
 };
-
-
 

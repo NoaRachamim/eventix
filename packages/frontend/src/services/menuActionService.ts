@@ -66,10 +66,10 @@ interface MenuActionsResponse {
   success:boolean;
   data: MenuAction[];
 }
-export const fetchMenuActions = async (eventId: string): Promise<MenuAction[]> => {
+export const fetchMenuActionsByUserId = async (eventId: string,userId:string): Promise<MenuAction[]> => {
   try {
     console.log(eventId);
-    const response = await getRequest<MenuActionsResponse>(`/menu-actions/all/${eventId}`);
+    const response = await getRequest<MenuActionsResponse>(`/menu-actions/getMenuActionsByUserId/${eventId}/${userId}`);
     return response.data;
   }
   catch (err) {

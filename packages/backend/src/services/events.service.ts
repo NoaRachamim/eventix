@@ -644,3 +644,25 @@ export async function getEventsCreatedThisMonth(): Promise<any> {
   }
   return data.length; // מחזירים את מספר האירועים
 };
+
+export async function countUsersWithMoreThanTwoEvents(): Promise<number> {
+  const { data, error } = await supabase
+    .from('events')
+    .select('*');
+
+  if (error) throw new Error(error.message);
+  if (!data) return 0;
+
+  // סופרים כמה אירועים יש לכל משתמש
+  const userEventCounts: Record<string, number> = {};
+  data.forEach(event => {
+    userEventCounts[event.created_by] = (userEventCounts[event.created_by] || 0) + 1;
+  });
+console.log("userEventCounts:", userEventCounts);
+  // סופרים כמה משתמשים יש להם יותר מ-2 אירועים
+  const count = Object.values(userEventCounts).filter(c => c >= 2).length;
+  console.log("count:", count);
+  return count;
+}
+
+

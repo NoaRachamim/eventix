@@ -1,6 +1,6 @@
 import { MenuAction, MenuActionData, User } from "@eventix/shared";
 import { useTranslation } from "react-i18next";
-import { addMenuAction, fetchMenuActions } from "../services/menuActionService";
+import { addMenuAction, fetchMenuActionsByUserId } from "../services/menuActionService";
 import { useEffect, useState } from "react";
 import { fetchAuthenticatedUser } from "../services/usersService";
 import { useParams } from "react-router-dom";
@@ -17,8 +17,15 @@ const UndoButton: React.FC = () => {
         const getUser = async () => {
             const user: User = await fetchAuthenticatedUser();
             setUserId(user.id);
-            const menuActions: MenuAction[] = await fetchMenuActions(eventId || "");
-            setMenuActions(await fetchMenuActions(eventId || ""));
+            if (!eventId) {
+                toast.error(t('addCategory.alert.unknownEvent'));
+                return;
+            }
+            if (!userId && !user.id) {
+                toast.error(t('addCategory.alert.unknownUser'));
+                return;
+            }
+            setMenuActions(await fetchMenuActionsByUserId(eventId, user.id));
         }
         getUser();
     }, []);
@@ -40,18 +47,23 @@ const UndoButton: React.FC = () => {
     };
 
     const undoAction = async () => {
-        setMenuActions(await fetchMenuActions(eventId || ""));
-        if (!menuActions || menuActions.length === 0) {
-            toast.error(t("undoAction.alerts.noAction"));
-            return;
-        }
-        const menuActionsForThisUser = menuActions.filter(item => item.userId === userId);
-        if (menuActionsForThisUser.length === 0) {
-            toast.error(t("undoAction.alerts.noAction"));
-            return;
-        }
-
         try {
+            if (!eventId) {
+                throw new Error(t('addCategory.alert.unknownEvent'));
+            }
+            if (!userId) {
+                throw new Error(t('addCategory.alert.unknownUser'));
+            }
+            setMenuActions(await fetchMenuActionsByUserId(eventId, userId));
+            if (!menuActions || menuActions.length === 0) {
+                toast.error(t("undoAction.alerts.noAction"));
+                return;
+            }
+            const menuActionsForThisUser = menuActions.filter(item => item.userId === userId);
+            if (menuActionsForThisUser.length === 0) {
+                toast.error(t("undoAction.alerts.noAction"));
+                return;
+            }
             await addMenuAction(menuAction);
             toast.success(t("undoAction.alerts.success"));
             sendSocket({
@@ -70,6 +82,7 @@ const UndoButton: React.FC = () => {
         <div>
             <button className="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded m-4"
                 onClick={undoAction}
+                disabled={!menuActions || menuActions.length === 0} 
             >
                 {t("undoAction.undoMainButton")}
             </button>

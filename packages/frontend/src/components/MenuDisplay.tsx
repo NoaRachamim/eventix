@@ -36,7 +36,7 @@ const Aaa: React.FC = () => {
     try {
       const result = await fetchAssignedMenuItems(eventId);
       setAssignedMenuItems(result.assignedMenuItems);
-      console.log('מנות נטענו:', result.assignedMenuItems);
+      // console.log('מנות נטענו:', result.assignedMenuItems);
     } catch (err) {
       setError('שגיאה בטעינת התפריט');
       console.error('שגיאה בטעינה:', err);

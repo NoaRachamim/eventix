@@ -1035,23 +1035,31 @@ export async function getMenuActionsByUserId(eventId: string, userId: string) {
   }
 
   if (!data) return [];
-  filterUndoneActions(data);
-  return data.map(row => ({
-    id: row.id,
-    eventId: row.eventid,
-    userId: row.userid,
-    actionType: row.actiontype,
-    timestamp: row.timestamp,
-    actionData: {
-      itemId: row.itemid,
-      name: row.name,
-      notes: row.notes,
-      tags: row.tags,
-      assignedTo: row.assignedto,
-      categoryId: row.categoryid,
-      position: row.position,
-      newPosition: row.newposition,
-      isCategory: row.iscategory
-    }
+  const dataCamel= data.map(item => ({
+    ...mapKeys(
+      {
+        id: item.id,
+        eventid: item.eventid,
+        userid: item.userid,
+        actiontype: item.actiontype,
+        timestamp: item.timestamp,
+      },
+      toCamel
+    ),
+    actionData: mapKeys(
+      {
+        itemid: item.itemid,
+        name: item.name,
+        notes: item.notes,
+        tags: item.tags,
+        assignedto: item.assignedto,
+        categoryid: item.categoryid,
+        position: item.position,
+        newposition: item.newposition,
+        iscategory: item.iscategory,
+      },
+      toCamelData
+    ),
   }));
+  return filterUndoneActions(dataCamel);
 }

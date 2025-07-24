@@ -4,6 +4,7 @@ import EventsCreatedThisMonth from './EventsCreatedThisMonth';
 
 // 👉 אם יש לך כרטיס לדוגמה
 import CompletedEventsCard from './CompletedEventsSummary';
+import UserCreateEventCard from './UserCreateEventCard';
 
 
 
@@ -55,6 +56,7 @@ const EventStatisticsCard = () => (
         {/* כל אחת תכניס את הכרטיס שלה כאן */}
             <CompletedEventsCard />
             <EventsCreatedThisMonth />
+            <UserCreateEventCard />
         </div>
 
         {/* אזור הגרפים */}

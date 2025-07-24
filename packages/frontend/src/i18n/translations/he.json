@@ -29,6 +29,10 @@
   "CompletedEventsCard": {
     "title": "אירועים שהושלמו",
     "description": "מספר אירועים שהסתיימו בהצלחה"
+  },
+   "CreatedManyEventsCard":{
+    "title":"משתמשים שיצרו אירועים",
+    "description":"משתמשים שיצרו יותר מ-2 אירועים"
   }
  }, 
   "Login": {
