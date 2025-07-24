@@ -48,7 +48,7 @@ const ShareLocationFirst: React.FC = () => {
 
     const copyToClipboard = () => {
         if (accountId && selectedLocation) {
-            const url = `http://localhost:3000/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`;
+            const url = `${window.location.origin}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`;
             navigator.clipboard.writeText(url);
             alert(t('ShareLocationFirst.copy_success'));
         }
@@ -56,7 +56,7 @@ const ShareLocationFirst: React.FC = () => {
 
     const shareWhatsapp = () => {
         if (accountId && selectedLocation) {
-            const url = `http://localhost:3000/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`;
+            const url = `${window.location.origin}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`;
             const text = `היי התחבר למיקום המשותף שלנו!!\n\n${url}`;
             const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
             window.open(whatsappUrl, '_blank');
