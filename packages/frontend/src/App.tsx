@@ -166,7 +166,7 @@ import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
 import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
 import ShareRemindersScreen from './components/ShareRemindersScreen';
 import SignupForm from './components/Signup/SignupForm';
-
+import JoinAccountPage from './components/Shabatix/JoinAccount';
 
 // Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
@@ -242,6 +242,7 @@ function App() {
               <Route path="/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/shabbat-profile" element={<ProfileSettings />} />
+              <Route path="/invite/:accountId" element={<JoinAccountPage />} />
               <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
 
               {/* ראוטים של אנליטיקס וסטטיסטיקות */}
