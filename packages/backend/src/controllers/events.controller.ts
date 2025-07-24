@@ -249,6 +249,7 @@ console.log(newShareLink)
       return res.status(500).json({ success: false, error: 'Failed to update event' });
     }
   },
+  
   // updateEvent: async (req: Request, res: Response) => {
   //   const eventId = req.params.id;
   //   const updates = req.body;
@@ -271,9 +272,9 @@ console.log(newShareLink)
   deleteEvent: async (req: Request, res: Response) => {
     const eventId = req.params.id;
     const userId = (req as any).user.userId;
-    // const userId='1ca62447-e5e3-4188-b18d-1a3373bd9100'
+    const userRole= (req as any).user.role;
     try {
-      await deleteEvent(eventId, userId);
+      await deleteEvent(eventId, userId,userRole);
       res.status(204).send();
     } catch (error: any) {
       if (error.message === 'Event not found') {

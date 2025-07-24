@@ -89,6 +89,7 @@ export async function getEventById(id: string): Promise<Event | null> {
   if (!data) return null;
   return mapKeys<Event>(data, toCamel as unknown as Record<string, keyof Event>);
 }
+
 export async function createEvent(event: Omit<Event, 'id'>): Promise<Event> {
   const snakeCaseEvent = mapKeys(event, toSnake);
   const { data, error } = await supabase
@@ -161,14 +162,15 @@ export async function getParticipantOfEvent(id: string): Promise<Object[] | unde
   });
   return result;
 }
- export async function deleteEvent(id: string, userId: string): Promise<void> {
+ export async function deleteEvent(id: string, userId: string,userRole:string): Promise<void> {
   // שלב 1: שליפת האירוע
   const event = await getEventById(id);
   if (!event) {
     throw new Error('Event not found');
   }
   // שלב 2: בדיקת הרשאה
-    const { data: user, error: userError } = await supabase
+    if(userRole !== ' administrator' ) {
+  const { data: user, error: userError } = await supabase
     .from('user_events').select('user_id')
     .eq('event_id', id).eq('user_id', userId).eq('role', 'admin')
     
@@ -178,7 +180,7 @@ export async function getParticipantOfEvent(id: string): Promise<Object[] | unde
   if (!user || user.length === 0) {
     throw new Error('Permission denied: Only the organizer can delete this event');
   }
-  
+} 
 
   // שלב 3: שליפת כל המשתתפים שרוצים לקבל עדכון לפני מחיקה
 const { data: participants, error: participantsError } = await supabase
