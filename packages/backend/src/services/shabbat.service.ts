@@ -1,9 +1,22 @@
 import { getUpcomingShabbatsFromCalendar } from './calendar.service';
 import { supabase } from './database.service';
 import moment from 'moment-timezone';
-import { ShabbatDataForFrontend , LocationDataForFrontend } from '@eventix/shared/types';
+import { ShabbatDataForFrontend, LocationDataForFrontend } from '@eventix/shared';
 import { getAccountIdByUserId } from '../services/users.service';
-// import { ShabbatDataForFrontend,LocationDataForFrontend } from '@eventix/shared';
+type SharedLocation = {
+    id: string;
+    created_at: string;
+    location_b: {
+        id: string;
+        name: string;
+        address: string;
+    }[];
+
+    account_b: {
+        id: string;
+        name: string;
+    }[];
+};
 
 export const shabbatService = {
     getAllUpcomingShabbats: async (
@@ -225,7 +238,7 @@ export const shabbatService = {
             if (connectionAccountIds.length > 0) {
                 const { data: accountsData, error: accountsError } = await supabase
                     .from('accounts')
-                    .select('id, full_name')
+                    .select('id, name')
                     .in('id', connectionAccountIds);
 
                 if (accountsError) {
@@ -234,9 +247,9 @@ export const shabbatService = {
                 }
 
                 accountNamesMap = new Map<string, string>(
-                    (accountsData || []).map((a: { id: string; full_name: string }) => [
+                    (accountsData || []).map((a: { id: string; name: string }) => [
                         a.id,
-                        a.full_name,
+                        a.name,
                     ])
                 );
             }
@@ -435,6 +448,38 @@ export const shabbatService = {
 
         // 6️⃣ ברירת מחדל — לא אמור להגיע לפה
         return { success: true, status: 200, data: null };
+    },
+    getSharedLocationsByUser: async (userId: string) => {
+        const { data, error } = await supabase
+            .from('location_connections')
+            .select(`
+      id,
+      created_at,
+      location_b:location_b_id (
+        id,
+        name,
+        address
+      ),
+      account_b:account_b_id (
+        id,
+        name
+      )
+    `)
+            .eq('account_a_id', userId);
+
+        if (error) throw new Error(error.message);
+        return data;
+    },
+
+    deleteLocationShare: async (accountAId: string, accountBId: string) => {
+        const { error } = await supabase
+            .from('location_connections')
+            .delete()
+            .eq('account_a_id', accountAId)
+            .eq('account_b_id', accountBId);
+
+        if (error)
+            throw new Error(error.message);
     }
 };
 

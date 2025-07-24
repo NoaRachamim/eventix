@@ -124,12 +124,36 @@ const ProfileSettings: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-100 font-sans">
-      <div className="sticky top-[64px] z-30 bg-white border-b border-gray-200 px-5 py-4 flex items-center">
+      {/* <div className="sticky top-[64px] z-30 bg-white border-b border-gray-200 px-5 py-4 flex items-center">
         <button className="text-blue-600 text-lg mr-4 ml-4" onClick={() => navigate('/shabbat')}>
           {isRTL ? '→' : ' ←'}
         </button>
         <div className="text-lg font-semibold text-gray-800">{t('ProfileSetting.title')}</div>
+      </div> */}
+      <div className="sticky top-[64px] z-30 bg-white border-b border-gray-200 px-5 py-4 flex items-center">
+        {/* כפתור חזור בצד ימין */}
+        <button
+          className="text-blue-600 text-lg mr-4"
+          onClick={() => navigate('/shabbat')}
+        >
+          {isRTL ? '→' : '←'}
+        </button>
+
+        {/* כותרת צמודה לימין */}
+        <div className="text-lg font-semibold text-gray-800 ml-auto">
+          {t('ProfileSetting.title')}
+        </div>
+
+        {/* כפתור ניהול חיבורים בצד שמאל */}
+        <button
+          onClick={() => navigate('/connections')}
+          className="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-6 py-2 rounded-full shadow transition ml-4"
+        >
+          {t('ProfileSetting.manage_connections')}
+        </button>
       </div>
+
+
 
       <div className="p-5 ">
         {/* Account Info */}

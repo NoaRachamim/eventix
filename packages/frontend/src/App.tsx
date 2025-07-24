@@ -31,6 +31,7 @@ import GeneralStatisticsCard from './components/GeneralStatistics';
 import MealsStatisticsCard from './components/MealsStatistics';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
 import ShabbatStatisticsCard from './components/ShabbatStatistics';
+import ManageConnectionsScreen from './components/Shabatix/ManageConnectionsScreen';
 // i18n Configuration
 
 
@@ -98,6 +99,7 @@ function App() {
               <Route path="/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/shabbat-profile" element={<ProfileSettings />} />
+              <Route path="/connections" element={<ManageConnectionsScreen />} />
 
               <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
               <Route path="*" element={<div>404 Not Found</div>} />

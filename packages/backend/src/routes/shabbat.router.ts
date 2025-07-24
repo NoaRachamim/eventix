@@ -12,5 +12,10 @@ router.post('/plan', authMiddleware, shabbatController.savePlan);
 //לצורך בדיקות- להחליף בין השורות
 // router.get('/', shabbatController.getAllShabbat);
 
+router.get('/location-shares',authMiddleware,shabbatController.getMyLocationShares);
+
+router.delete('/location-shares/:accountBId', shabbatController.deleteMyLocationShare);
+
+
 export default router;
 

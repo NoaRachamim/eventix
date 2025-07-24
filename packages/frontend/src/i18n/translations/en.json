@@ -25,12 +25,12 @@
     "title_meals": "Meal Statistics",
     "description_meals": "View data and statistics of meals"
   },
-   "AnalyticsCard": {
-  "CompletedEventsCard": {
-    "title": "Completed Events",
-    "description": "Number of events completed successfully"
-  }
- }, 
+  "AnalyticsCard": {
+    "CompletedEventsCard": {
+      "title": "Completed Events",
+      "description": "Number of events completed successfully"
+    }
+  },
   "Login": {
     "email": "Email",
     "password": "Password",
@@ -148,56 +148,51 @@
     "delete success": "Event deleted successfully",
     "delete error": "Error deleting event"
   },
-
-
-
-    "MenuDisplay": {
-      "loading": "Loading menu...",
-      "title": "Menu for",
-      "no_items": "No categories or dishes to display.",
-      "tags": "Tags",
-      "none": "None",
-      "assigned_to": "Assigned to:",
-      "not_assigned": "Not Assigned",
-      "notes": "Notes:",
-      "unassign": "Unassign",
-      "assign_to_user": "Assign",
-      "no_dishes_in_category": "No dishes in this category.",
-      "no_event_id": "No event ID provided."
+  "MenuDisplay": {
+    "loading": "Loading menu...",
+    "title": "Menu for",
+    "no_items": "No categories or dishes to display.",
+    "tags": "Tags",
+    "none": "None",
+    "assigned_to": "Assigned to:",
+    "not_assigned": "Not Assigned",
+    "notes": "Notes:",
+    "unassign": "Unassign",
+    "assign_to_user": "Assign",
+    "no_dishes_in_category": "No dishes in this category.",
+    "no_event_id": "No event ID provided."
+  },
+  "EditEvent": {
+    "create event": "create event",
+    "create new event": "create new event",
+    "edit event": "Edit Event",
+    "title": "Title",
+    "description": "Description",
+    "location": "Location",
+    "date": "Date",
+    "time": "& Time",
+    "language": "Language",
+    "select language": "Select Language",
+    "meal type": "Meal Type",
+    "select meal type": "Select Meal Type",
+    "meal types": {
+      "meat": "Meat",
+      "dairy": "Dairy",
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan",
+      "kosher": "Kosher",
+      "bbq": "BBQ",
+      "other": "Other"
     },
-    "EditEvent": {
-      "create event": "create event",
-    "create new event":"create new event",
-      "edit event": "Edit Event",
-      "title": "Title",
-      "description": "Description",
-      "location": "Location",
-      "date": "Date",
-      "time": "& Time",
-      "language": "Language",
-      "select language": "Select Language",
-      "meal type": "Meal Type",
-      "select meal type": "Select Meal Type",
-      "meal types": {
-        "meat": "Meat",
-        "dairy": "Dairy",
-        "vegetarian": "Vegetarian",
-        "vegan": "Vegan",
-        "kosher": "Kosher",
-        "bbq": "BBQ",
-        "other": "Other"
-      },
-      "expected count": "Expected Count",
-      "is limited": "Is count of people limited?",
-       "yes": "yes",
+    "expected count": "Expected Count",
+    "is limited": "Is count of people limited?",
+    "yes": "yes",
     "no": "no",
-      "duplicate event": "Duplicate Event",
-      "save": "Save Changes",
-      "cancel": "Cancel",
-      "image":"image"
-    },
-
-  
+    "duplicate event": "Duplicate Event",
+    "save": "Save Changes",
+    "cancel": "Cancel",
+    "image": "image"
+  },
   "EventExpired": {
     "error_title": "Error",
     "expired_message": "This event has been cancelled or has already passed.",
@@ -479,7 +474,8 @@
     "my_locations": "My Locations",
     "sharing_privacy": "Sharing & Privacy",
     "add": " +add",
-    "edit": "edit"
+    "edit": "edit",
+    "manage_connections": "Manage Connections"
   },
   "LocationModal": {
     "editTitle": "Edit Location",
@@ -513,5 +509,21 @@
     "required": "Please fill in all fields",
     "house_number_numeric": "House number must be numeric only",
     "address_must_contain_number": "Address must contain a house number"
+  },
+  "ManageConnections": {
+    "title": "Manage Connections",
+    "back": "Back",
+    "network": "Your Network",
+    "description": "List of users you've shared locations with.",
+    "loading": "Loading connections...",
+    "error_loading": "An error occurred while loading connections.",
+    "empty": "No connections to display.",
+    "you": "You",
+    "mutual": "Mutual",
+    "remove": "Remove",
+    "removed": "Connection successfully removed.",
+    "error_removing": "An error occurred while removing the connection.",
+    "confirm_remove": "Are you sure you want to remove this connection?"
   }
+
 }

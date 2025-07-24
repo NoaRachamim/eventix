@@ -302,6 +302,7 @@ export interface ShabbatDataForFrontend {
     locations: LocationDataForFrontend[];
 }
 
+
 export interface LocationDataForFrontend {
     type: string;
     name: string;
@@ -356,6 +357,21 @@ export interface Location {
   address: string;
   location_type: 'home' | 'parents' | 'inlaws' | 'other';  // שים לב: location_type
 }
+export type SharedLocationConnection = {
+  id: string;
+  created_at: string;
+
+  location_b: {
+    id: string;
+    name: string;
+    address: string;
+  };
+
+  account_b: {
+    id: string;
+    name: string;
+  };
+};
 
 
 //# sourceMappingURL=types.d.ts.map
