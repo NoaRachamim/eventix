@@ -4,8 +4,6 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 
 import enTranslation from './translations/en.json';
 import heTranslation from './translations/he.json';
-import { escape } from 'querystring';
-import exp from 'constants';
 
 i18n.use(LanguageDetector)  // Enables automatic language detection
     .use(initReactI18next)

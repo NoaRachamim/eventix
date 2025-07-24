@@ -1,9 +1,11 @@
 import { Request, Response } from 'express';
+import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent, createEventShareLink, getCompletedEvents } from '../services/events.service';
+import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared';
 import { getEventPreviewHtml } from '../services/events.service';
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent ,createEventShareLink} from '../services/events.service';
+
 // import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 // import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
-import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared';
+
 import fs from 'fs';
 import { JwtPayload } from 'jsonwebtoken';
 import { UserEventService } from '../services/event_user.service';
@@ -33,6 +35,15 @@ export const eventsController = {
       res.json({ success: false, error: error.message, data: [] } as EventsResponse);
     }
   },
+//  מחזיר אירועים שהסתיימו – מיועד לתצוגה בממשק הניהול
+getCompletedEvents: async (req: Request, res: Response) => {
+  try {
+    const events = await getCompletedEvents();
+    res.json({ success: true, data: events });
+  } catch (error: any) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+},
 
   getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
 

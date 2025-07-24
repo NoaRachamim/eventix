@@ -1,4 +1,3 @@
-import { EventsResponse } from '@eventix/shared';
 // import axios, { AxiosInstance } from 'axios';
 // import Cookies from 'js-cookie';
 

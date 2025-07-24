@@ -9,7 +9,6 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { fetchAuthenticatedUser, loginUser } from "../services/usersService";
 import { useTranslation } from "react-i18next";
 import { useAuth } from '../context/AuthContext';
-import { GoogleOAuthProvider } from "@react-oauth/google";
 
 const UserIcon = FaEnvelope as React.FC;
 const UserIcon2 = FaLock as React.FC;

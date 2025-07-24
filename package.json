@@ -36,12 +36,14 @@
     "typescript": "^5.8.3"
   },
   "dependencies": {
+    "apexcharts": "^5.3.0",
     "autoprefixer": "^10.4.21",
     "body-parser": "^2.2.0",
     "concurrently": "^8.2.2",
     "google-auth-library": "^10.1.0",
     "http-errors": "^2.0.0",
     "js-cookie": "^3.0.5",
-    "postcss": "^8.5.6"
+    "postcss": "^8.5.6",
+    "react-router": "^7.7.0"
   }
 }

@@ -3,6 +3,7 @@
   "participants": "משתתפים עם הגבלות תזונה",
   "not_found": "404 - הדף לא נמצא",
   "chart_title": "משתמשים פעילים לפי אפליקציה בחלוקה לחודשים",
+
   "Events": {
     "title": "כל האירועים"
   },
@@ -36,6 +37,12 @@
     "title_meals": "סטטיסטיקות ארוחות",
     "description_meals": "צפה בנתונים ובסטטיסטיקות של הארוחות"
   },
+ "AnalyticsCard": {
+  "CompletedEventsCard": {
+    "title": "אירועים שהושלמו",
+    "description": "מספר אירועים שהסתיימו בהצלחה"
+  }
+ }, 
   "Login": {
     "email": "מייל",
     "password": "סיסמה",
@@ -518,7 +525,8 @@
     "my_locations": "המיקומים שלי",
     "sharing_privacy": "שיתוף ופרטיות",
     "add": "+ הוספה",
-    "edit": "עריכה"
+    "edit": "עריכה",
+    "sharing_location":"קישור מיקום משותף עם אחרים"
   },
   "LocationModal": {
     "editTitle": "עריכת מיקום",
@@ -553,4 +561,5 @@
     "house_number_numeric": "מספר הבית צריך להיות מספר בלבד",
     "address_must_contain_number": "הכתובת חייבת להכיל מספר בית"
   }
+
 }

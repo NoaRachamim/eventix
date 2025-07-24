@@ -1,8 +1,6 @@
-import { useEffect, useState } from "react";
-import { checkPermission, UseHandleMenuActionFunction } from "../services/apiServices";
+import { UseHandleMenuActionFunction } from "../services/apiServices";
 import { MenuActionType } from "@eventix/shared";
-import { User } from "@eventix/shared/src";
-import { fetchAuthenticatedUser } from "../services/usersService";
+
 const FronRemovebutton = ({
     dish,
     eventId,
