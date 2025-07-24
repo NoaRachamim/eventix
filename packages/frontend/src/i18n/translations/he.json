@@ -542,44 +542,15 @@
     "house_number_numeric": "מספר הבית צריך להיות מספר בלבד",
     "address_must_contain_number": "הכתובת חייבת להכיל מספר בית"
   },
-  "ShareLocationSecond": {
-    "step_1_title": "שיתוף מיקום",
-    "step_2_title": "שיתוף התכניות שלך",
-    "step": "שלב",
-    "Friend’s View": "תצוגת חבר",
-    "Location": "מיקום",
-    "Connect to My Locations": "חבר למיקומים שלי",
-    "locations matches": " איזה מהמיקומים שלי מתאים למיקום זה?",
-    "The":"ה",
-    "Loading locations": "טוען מיקומים...",
-    "Your Locations": "המיקומים שלי",
-    "Choose below": "בחר למטה",
-    "Connect Locations": "חבר מיקומים",
-    "Connected": "חובר!",
-    "Youll see when The":" אתה תראה מתי ש",
-    "are in": "נמצאים",
-    "Share your plans back": "שתף את התכניות שלך בחזרה?",
-    "yes": "כן",
-    "no": "לא",
-    "home": "🏠 בית",
-    "Yes share my": "כן, שתף את",
-    "plans": "תכניות שלי",
-    "Theyll see when Im": " הם יראו מתי אני ב" ,
-    "No keep my plans private": "לא, שמור את התכניות שלי פרטיות",
-    "They wont see my plans": " הם לא יראו את התכניות שלי",
-    "Mutual sharing with": "שיתוף הדדי עם",
-    "You are now sharing your plans with": "אתה משתף כעת את התכניות שלך עם",
-    "Sharing plans with you but you still arent sharing back": "משתף את התכניות שלו איתך, אך עדיין לא משתף בחזרה.",
-    "OK": "אישור",
-    "Cancel": "ביטול",
-    "want to share with you": "רוצה לשתף איתך",
-    "Loading invitation": "...טוען הזמנה",
-    "Complete Connection": "השלמת החיבור",
-    "Invitation Received": "הזמנה התקבלה"
-   
-    
-
-    
+  "MonthlyActiveUsersCard": {
+    "title": "משתמשים פעילים החודש",
+    "description": "מספר המשתמשים הפעילים החודש"
+  },
+  "common": {
+    "loading": "טוען",
+    "error": "שגיאה",
+    "failedToFetchData": "אירעה שגיאה בעת בקשת הנתונים",
+    "unexpectedError": "אירעה שגיאה לא צפויה",
+    "noData": "אין נתונים"
   }
-
 }

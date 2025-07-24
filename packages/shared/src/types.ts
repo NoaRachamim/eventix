@@ -1,4 +1,4 @@
-// Core TypeScript Types for Meals Together
+ // Core TypeScript Types for Meals Together
 // User and Authentication Types
 export interface User {
     id: string;
@@ -217,6 +217,15 @@ export interface EventsResponse extends BaseResponse {
     currentPage?: number;    // העמוד הנוכחי
     error?: string;
 }
+
+
+export interface BaseResponse {
+      success: boolean;
+      error?: string;
+      message?: string; // **הוסף/י את זה אם חסר**
+    }
+
+    
 export interface UserEventResponse extends BaseResponse {
     data: UserEvent;
 }

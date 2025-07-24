@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
-import MonthlyActiveUsersByApp from './MonthlyActiveUsersByApp';
 import AcquisitionChart from './AcquisitionChart';
  
-const GeneralStatisticsCard = () => (
+import MonthlyActiveUsersByApp from './MonthlyActiveUsersByApp'; // ודא שייבאת את הקומפוננטה
+import MonthlyActiveUsersCard from './MonthlyActiveUsersCard'; // **הוספה: ייבוא MonthlyActiveUsersCard**
+
+ const GeneralStatisticsCard = () => (
   <div className="p-4">
     {/* כפתור לינק */}
     <div style={{ marginTop: '15px' }}>
@@ -70,7 +72,15 @@ const GeneralStatisticsCard = () => (
       
       {/* <AnotherGraphComponent /> */}
     </div>
+
+    {/* **ה: קריאה לקומפוננטהMonthlyActiveUsersCard** */}
+    <div style={{ marginTop: '30px' }}>
+      <MonthlyActiveUsersCard />
+    </div>
   </div>
+ 
+
+  
 );
 
 export default GeneralStatisticsCard;
