@@ -157,10 +157,6 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   const [isSaving, setIsSaving] = useState(false);
 
   const { logout } = useAuth();
-  interface DietaryOption {
-    id: string;
-    name: string;
-  }
   const [showChangePassword, setShowChangePassword] = useState(false);
   const [googleId, setGoogleId] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
