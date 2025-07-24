@@ -85,7 +85,7 @@ const UndoButton: React.FC<UndoButtonProps> = ({onUndoAction}) => {
 
     return (
         <div>
-            <button className="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded m-4"
+            <button className="bg-[#28A745] hover:bg-[#218838]  text-white font-bold py-2 px-4 rounded m-4"
                 onClick={undoAction}
                 disabled={!menuActions || menuActions.length === 0} 
             >

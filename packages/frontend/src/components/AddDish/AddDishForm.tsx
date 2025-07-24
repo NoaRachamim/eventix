@@ -15,9 +15,10 @@ interface AddDishFormProps {
   onClose: () => void;
   onDishAdded: (dish: any) => void;
   categories: AssignedMenuItem[];
+  defaultCategoryId?: string | null;
 }
 
-const AddDishForm: React.FC<AddDishFormProps> = ({ onClose, onDishAdded, categories }) => {
+const AddDishForm: React.FC<AddDishFormProps> = ({ onClose, onDishAdded, categories, defaultCategoryId }) => {
   const { t }: any = useTranslation(); // 🟢 שימוש ב־t
 
   const [name, setName] = useState('');
@@ -40,6 +41,12 @@ const AddDishForm: React.FC<AddDishFormProps> = ({ onClose, onDishAdded, categor
     };
     getUser();
   }, []);
+
+  useEffect(() => {
+    if (defaultCategoryId) {
+      setSelectedCategoryId(defaultCategoryId);
+    }
+  }, [defaultCategoryId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -101,20 +108,23 @@ const AddDishForm: React.FC<AddDishFormProps> = ({ onClose, onDishAdded, categor
             value={description}
             onChange={(e) => setDescription(e.target.value)}
           />
-          <select
-            value={selectedCategoryId}
-            onChange={(e) => setSelectedCategoryId(e.target.value)}
-            required
-          >
-            <option value="">{t('addDishForm.selectCategory')}</option>
-            {categories
-              .filter((cat) => cat.item && cat.item.isCategory === true)
-              .map((cat) => (
-                <option key={cat.item.id} value={cat.item.id}>
-                  {cat.item.name}
-                </option>
-              ))}
-          </select>
+          {/* שדה בחירת קטגוריה – מוצג רק אם אין defaultCategoryId */}
+          {!defaultCategoryId && (
+            <select
+              value={selectedCategoryId}
+              onChange={(e) => setSelectedCategoryId(e.target.value)}
+              required
+            >
+              <option value="">{t('addDishForm.selectCategory')}</option>
+              {categories
+                .filter((cat) => cat.item && cat.item.isCategory === true)
+                .map((cat) => (
+                  <option key={cat.item.id} value={cat.item.id}>
+                    {cat.item.name}
+                  </option>
+                ))}
+            </select>
+          )}
 
           <div style={{ marginBottom: "15px" }}>
             <label style={{ display: "block", fontWeight: "bold", marginBottom: "10px" }}>
