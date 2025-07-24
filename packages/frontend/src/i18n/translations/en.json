@@ -454,6 +454,11 @@
     "birthday": "Birthday",
     "cancel": "Cancel"
   },
+    "NewUsersCard": {
+    "title": "New Users This Month",
+    "description": "New users that signed up this month",
+    "no_users": "No new users in the last 30 days"
+  },
   "AppHome": {
     "shabat_title": "Shabbat Synchronization",
     "shabat_second_title": "Weekly Coordination",
@@ -498,15 +503,6 @@
   "ShabbatSyncAnalytics": {
     "title": "Plans This Week",
     "description": "Number of synced plans for this week"
-  },
-  "MonthlyActiveUsersCard": {
-    "title": "Monthly Active Users",
-    "description": "Number of users active during the current month"
-  },
-  "common": {
-    "loading": "Loading",
-    "error": "Error",
-    "noData": "No data"
   },
   "ExportMenuButton": {
     "export_options": "Export Options",
@@ -611,6 +607,17 @@
   "description": "Someone invited you to join a Shabbat Sharing account. By clicking the button below, you will join the account immediately.",
   "confirm_button": "Confirm joining the account",
   "confirmation_note": "By confirming the invitation, your account will be linked to the account "
-}
+},
+   "MonthlyActiveUsersCard": {
+    "title": "Monthly Active Users",
+    "description": "Number of users active this month"
+  },
+  "common": {
+    "loading": "Loading",
+    "error": "Error",
+    "failedToFetchData": "Failed to fetch data",
+    "unexpectedError": "An unexpected error occurred",
+    "noData": "No data available"
+  }
 
 }

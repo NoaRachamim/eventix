@@ -212,6 +212,3 @@ const MenuDisplay: React.FC = () => {
 };
 
 export default MenuDisplay;
-
-
-
