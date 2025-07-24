@@ -46,7 +46,7 @@ import MonthlyActiveUsersCard from './MonthlyActiveUsersCard'; // **הוספה: 
         flexWrap: 'wrap',
         justifyContent: 'center',
         gap: '20px',
-        marginTop: '40px',
+        marginTop: '-200px',
       }}
     >
       {/* כאן להכניס את הקומפוננטות של הכרטיסים */}
@@ -60,7 +60,7 @@ import MonthlyActiveUsersCard from './MonthlyActiveUsersCard'; // **הוספה: 
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
         gap: '30px',
-        marginTop: '50px',
+        marginTop: '-70px',
       }}
     >
       {/* כאן להכניס את הקומפוננטות של הגרפים */}
