@@ -1,4 +1,4 @@
-// OnboardingFlow.tsx
+
 import React, { useState } from 'react';
 import CreateAccount from './CreateAccount';
 import AddHomeLocation from './AddHomeLocation';
@@ -6,7 +6,7 @@ import AddLocations from './AddLocations';
 import InvitePartners from './InvitePartners';
 import SharingHome from './SharingHome';
 import OnboardingComplete from './OnboadingComplete';
-import { UUID } from 'crypto';
+import { useTranslation } from 'react-i18next';
 
 export interface NewAccountData {
   id?: string;
@@ -28,6 +28,8 @@ export interface NewAccountData {
 }
 
 function OnboardingFlow() {
+  const { t }: { t: (key: string) => string } = useTranslation();
+
   const [step, setStep] = useState(0);
   const [accountType, setAccountType] = useState<'family' | 'individual'>('family');
   const [formData, setFormData] = useState<NewAccountData>({

@@ -50,24 +50,24 @@ function AddHomeLocation({ onNext, onBack, data, setData }: Props) {
           ←
         </button>
         <div className="text-lg font-semibold text-gray-800">
-          {t('add_first_location') || 'Add Your First Location'}
+          {t('AddHomeLocationShabbat.add_first_location') || 'Add Your First Location'}
         </div>
       </div>
 
       {/* Main Content */}
       <div className="px-5 py-5 max-w-sm mx-auto">
         <div className="text-2xl font-semibold text-gray-800 mb-3 text-center">
-          {t('where_is_home') || 'Where is "home" for you?'}
+          {t('AddHomeLocationShabbat.where_is_home') || 'Where is "home" for you?'}
         </div>
 
         <div className="text-sm text-gray-600 mb-8 text-center">
-          {t('main_location_subtitle') || 'This will be your main location for Shabbat planning'}
+          {t('AddHomeLocationShabbat.main_location_subtitle') || 'This will be your main location for Shabbat planning'}
         </div>
 
         {/* Location Name Input */}
         <div className="mb-5">
           <label className="text-sm font-semibold text-gray-800 mb-2 block">
-            {t('location_name') || 'Location name'}
+            {t('AddHomeLocationShabbat.location_name') || 'Location name'}
           </label>
           <input
             type="text"
@@ -87,7 +87,7 @@ function AddHomeLocation({ onNext, onBack, data, setData }: Props) {
         {/* Address Input */}
         <div className="mb-5">
           <label className="text-sm font-semibold text-gray-800 mb-2 block">
-            {t('address') || 'Address'}
+            {t('AddHomeLocationShabbat.address') || 'Address'}
           </label>
           <input
             type="text"
@@ -123,7 +123,7 @@ function AddHomeLocation({ onNext, onBack, data, setData }: Props) {
         {/* Tip Box */}
         <div className="bg-gray-50 border-l-4 border-blue-500 p-3 my-5 rounded-r-lg">
           <div className="text-xs text-gray-600">
-            💡 {t('add_more_locations_tip') || 'You can add more locations (parents, in-laws, etc.) later'}
+            💡 {t('AddHomeLocationShabbat.add_more_locations tip') || 'You can add more locations (parents, in-laws, etc.) later'}
           </div>
         </div>
 
@@ -134,7 +134,7 @@ function AddHomeLocation({ onNext, onBack, data, setData }: Props) {
           }}
           className="w-full px-4 py-4 bg-blue-500 text-white border-none rounded-lg text-base font-semibold cursor-pointer mt-5 hover:bg-blue-600 transition-colors"
         >
-          {t('add_location') || 'Add Location'}
+          {t('AddHomeLocationShabbat.add_location') || 'Add Location'}
         </button>
       </div>
 

@@ -13,60 +13,51 @@ const AddLocations: React.FC<AddLocationsProps> = ({ onNext, onBack, data, setDa
   const { t }: { t: (key: string) => string } = useTranslation();
   const [parentsAddress, setParentsAddress] = useState<string>('');
   const [inlawsAddress, setInlawsAddress] = useState<string>('');
-  const locations: { name: string; address: string; type: string }[] = [];
-  const handleSaveLocations = (): void => {
 
-    const AddHomeLocationToAccount = async () => {
-      try {
-        const response = await fetch('/api/onboarding/complete', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+  const handleSaveLocations = async (): Promise<void> => {
+    const locations: { name: string; address: string; locationType: string }[] = [];
 
-          body: JSON.stringify({
-            accountName: data.accountName,
-            homeLocation: {
-              name: data.homeLocation?.name ?? '',
-              address: data.homeLocation?.address ?? '',
-            },
-            locationType: 'parents',
-            additionalLocations: locations
-          })
-
-        });
-        console.log("🔍 Response status:", response.status);
-        console.log("📦 Response headers:", response.headers);
-        console.log("🧾 Raw text:", await response.text());
-
-        //onNext();
-      } catch (error) {
-        console.error('Error adding home location:', error);
-      }
-    }
     if (data.additionalLocations) {
       locations.push(
         ...data.additionalLocations.map(loc => ({
           name: loc.name,
           address: loc.address,
-          type: loc.type ?? 'other',
+          locationType: loc.type ?? 'other',
         }))
       );
     }
 
     if (parentsAddress) {
-      locations.push({ name: 'Parents', address: parentsAddress, type: 'other' });
+      locations.push({ name: t('AddLocationsShabbat.parents_label'), address: parentsAddress, locationType: 'parents' });
     }
 
     if (inlawsAddress) {
-      locations.push({ name: 'In-Laws', address: inlawsAddress, type: 'other' });
+      locations.push({ name: t('AddLocationsShabbat.inlaws_label'), address: inlawsAddress, locationType: 'inlaws' });
     }
 
     setData((prev: NewAccountData) => ({
       ...prev,
       additionalLocations: locations.length > 0 ? locations : undefined,
     }));
-    onNext();
+
+    try {
+      const response = await fetch('/api/onboarding/locations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          userId: data.id,
+          locations,
+        }),
+      });
+
+      if (response.ok) {
+        onNext();
+      } else {
+        alert(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
+      }
+    } catch (error) {
+      alert(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
+    }
   };
 
   const handleSkip = (): void => {
@@ -88,28 +79,30 @@ const AddLocations: React.FC<AddLocationsProps> = ({ onNext, onBack, data, setDa
         >
           ←
         </button>
-        <h1 className="text-lg font-semibold text-gray-800">Add More Locations</h1>
+        <h1 className="text-lg font-semibold text-gray-800">
+          {t('AddLocationsShabbat.add_more_locations_title')}
+        </h1>
       </div>
 
       {/* Content */}
       <div className="px-5 py-5 max-w-md mx-auto">
         <div className="text-center mb-8">
           <h2 className="text-2xl font-semibold text-gray-800 mb-3">
-            Where else do you spend Shabbat?
+            {t('AddLocationsShabbat.where_else_for_shabbat')}
           </h2>
-          <p className="text-sm text-gray-600">Add your common places</p>
+          <p className="text-sm text-gray-600">{t('AddLocationsShabbat.common_places_subtitle')}</p>
         </div>
 
         {/* Parents Input */}
         <div className="mb-5">
           <label className="block text-sm font-semibold text-gray-800 mb-2">
-            Parents
+            {t('AddLocationsShabbat.parents_label')}
           </label>
           <input
             type="text"
             value={parentsAddress}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setParentsAddress(e.target.value)}
-            placeholder="456 King George St, Jerusalem"
+            onChange={(e) => setParentsAddress(e.target.value)}
+            placeholder={t('AddLocationsShabbat.parents_placeholder')}
             className="w-full px-4 py-3.5 border-2 border-gray-200 rounded-lg text-base focus:outline-none focus:border-blue-500"
           />
         </div>
@@ -117,41 +110,39 @@ const AddLocations: React.FC<AddLocationsProps> = ({ onNext, onBack, data, setDa
         {/* In-Laws Input */}
         <div className="mb-5">
           <label className="block text-sm font-semibold text-gray-800 mb-2">
-            In-Laws
+            {t('AddLocationsShabbat.inlaws_label')}
           </label>
           <input
             type="text"
             value={inlawsAddress}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setInlawsAddress(e.target.value)}
-            placeholder="789 Herzl St, Netanya"
+            onChange={(e) => setInlawsAddress(e.target.value)}
+            placeholder={t('AddLocationsShabbat.inlaws_placeholder')}
             className="w-full px-4 py-3.5 border-2 border-gray-200 rounded-lg text-base focus:outline-none focus:border-blue-500"
           />
         </div>
 
         {/* Location Previews */}
         <div className="space-y-4 mb-5">
-          {/* Parents Preview */}
           <div className="bg-white border-2 border-gray-200 rounded-lg p-4 flex items-center">
             <div className="w-11 h-11 bg-orange-100 text-orange-600 rounded-lg flex items-center justify-center text-lg mr-3">
               👨‍👩‍👧‍👦
             </div>
             <div className="flex-1">
-              <div className="text-sm font-medium text-gray-800">Parents</div>
+              <div className="text-sm font-medium text-gray-800">{t('AddLocationsShabbat.parents_label')}</div>
               <div className="text-xs text-gray-600">
-                {parentsAddress || '456 King George St, Jerusalem'}
+                {parentsAddress || t('AddLocationsShabbat.parents_placeholder')}
               </div>
             </div>
           </div>
 
-          {/* In-Laws Preview */}
           <div className="bg-white border-2 border-gray-200 rounded-lg p-4 flex items-center">
             <div className="w-11 h-11 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center text-lg mr-3">
               👰
             </div>
             <div className="flex-1">
-              <div className="text-sm font-medium text-gray-800">In-Laws</div>
+              <div className="text-sm font-medium text-gray-800">{t('AddLocationsShabbat.inlaws_label')}</div>
               <div className="text-xs text-gray-600">
-                {inlawsAddress || '789 Herzl St, Netanya'}
+                {inlawsAddress || t('AddLocationsShabbat.inlaws_placeholder')}
               </div>
             </div>
           </div>
@@ -162,14 +153,14 @@ const AddLocations: React.FC<AddLocationsProps> = ({ onNext, onBack, data, setDa
           onClick={handleSaveLocations}
           className="w-full bg-blue-500 text-white py-4 rounded-lg text-base font-semibold hover:bg-blue-600 mb-3"
         >
-          Save Locations
+          {t('AddLocationsShabbat.save_locations')}
         </button>
 
         <button
           onClick={handleSkip}
           className="w-full bg-white text-blue-500 border-2 border-blue-500 py-3.5 rounded-lg text-sm font-semibold hover:bg-blue-50"
         >
-          Skip for now
+          {t('AddLocationsShabbat.skip_for_now')}
         </button>
       </div>
 
@@ -181,11 +172,6 @@ const AddLocations: React.FC<AddLocationsProps> = ({ onNext, onBack, data, setDa
         <div className="w-2.5 h-2.5 rounded-full bg-blue-500"></div>
         <div className="w-2.5 h-2.5 rounded-full bg-gray-300"></div>
         <div className="w-2.5 h-2.5 rounded-full bg-gray-300"></div>
-      </div>
-
-      {/* Screen Indicator */}
-      <div className="absolute top-2.5 right-5 bg-black bg-opacity-10 px-2 py-1 rounded-xl text-xs text-gray-600">
-        Step 4/6
       </div>
     </div>
   );

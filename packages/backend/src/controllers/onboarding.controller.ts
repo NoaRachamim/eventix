@@ -1,39 +1,17 @@
-// import { Request, Response } from 'express';
- import { addLocationForAccount, createAccountAndLinkToUser } from '../services/onboarding.service';
-// export const completeOnboarding = async (req: Request, res: Response) => {
-//   try {
-//     const { userId, email, accountName, locationName, address, locationType, additionalLocations  } = req.body;
-//     if (!userId || !accountName || !email) {
-//       return res.status(400).json({ success: false, message: 'Missing required fields' });
-//     }
-//     //שלב 1: יצירת חשבון
-//     const {accountId}  = await createAccountAndLinkToUser(userId, accountName, email);
-//     // שלב 2: הוספת מיקום ראשי
-//     const location = await addLocationForAccount(accountId, HomeLocation, locationType);
-//     // הוספת מיקומים נוספים (אם יש)
-//     if (Array.isArray(additionalLocations)) {
-//       for (const loc of additionalLocations) {
-//         await addLocationForAccount(accountId, loc.name, loc.address, loc.locationType);
-//       }
-//     }
-//     res.status(200).json({ success: true, accountId, locationId: location.locationId });
-//   } catch (err: any) {
-//     console.error('Onboarding Error:', err.message);
-//     res.status(500).json({ success: false, message: err.message });
-//   }
-// };
+
 import { Request, Response } from 'express';
-//import { createAccountAndLinkToUser } from '../services/account.service';
-//import { addLocationForAccount } from '../services/location.service';
+import { addLocationForAccount, createAccountAndLinkToUser } from '../services/onboarding.service';
+import { supabase } from '../services/database.service';
+
+// יצירת חשבון עם מיקום ראשי
 export const completeOnboarding = async (req: Request, res: Response) => {
   try {
     const {
       userId,
       email,
       accountName,
-      homeLocation, // 👈 שינוי כאן
+      homeLocation,
       locationType,
-      additionalLocations,
     } = req.body;
 
     if (!userId || !accountName || !email) {
@@ -42,18 +20,51 @@ export const completeOnboarding = async (req: Request, res: Response) => {
 
     const { accountId } = await createAccountAndLinkToUser(userId, accountName, email);
 
-    const location = await addLocationForAccount(accountId, homeLocation, locationType); 
+    let locationId: string | null = null;
+    if (homeLocation && locationType) {
+      const location = await addLocationForAccount(accountId, homeLocation, locationType);
+      locationId = location.locationId;
+    }
 
-    if (Array.isArray(additionalLocations)) {
-      for (const loc of additionalLocations) {
-        const additionalLocation = { name: loc.name, address: loc.address };
-        await addLocationForAccount(accountId, additionalLocation, loc.locationType);
+    res.status(200).json({ success: true, accountId, locationId });
+
+  } catch (err: any) {
+    console.error('Onboarding Error:', err.message);
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+// קריאה נפרדת להוספת מיקומים נוספים
+export const addAdditionalLocations = async (req: Request, res: Response) => {
+  try {
+    const { userId, locations } = req.body;
+
+    if (!userId || !Array.isArray(locations)) {
+      return res.status(400).json({ success: false, message: 'Invalid input' });
+    }
+
+    const { data: user, error: userError } = await supabase
+      .from('users')
+      .select('account_id')
+      .eq('id', userId)
+      .single();
+
+    if (userError || !user?.account_id) {
+      return res.status(400).json({ success: false, message: 'User or account not found' });
+    }
+
+    const accountId = user.account_id;
+
+    for (const loc of locations) {
+      if (loc.name && loc.address && loc.locationType) {
+        await addLocationForAccount(accountId, { name: loc.name, address: loc.address }, loc.locationType);
       }
     }
 
-    res.status(200).json({ success: true, accountId, locationId: location.locationId });
+    res.status(200).json({ success: true });
+
   } catch (err: any) {
-    console.error('Onboarding Error:', err.message);
+    console.error('Add Locations Error:', err.message);
     res.status(500).json({ success: false, message: err.message });
   }
 };

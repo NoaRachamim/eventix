@@ -463,5 +463,83 @@
   "download_json_desc": "Full data for developers",
   "export_sheets": "📊 Export to Google Sheets",
   "export_sheets_desc": "Create spreadsheet in Drive"
+},
+"AddHomeLocationShabbat":{
+  "add_first_location": "Add Your First Location",
+  "where_is_home": "Where is \"home\" for you?",
+  "main_location_subtitle": "This will be your main location for Shabbat planning",
+  "location_name": "Location name",
+  "address": "Address",
+  "add_more_locations tip": "You can add more locations (parents, in-laws, etc.) later",
+  "add_location": "Add Location"
+},
+"AddLocationsShabbat":{
+  "add_more_locations_title": "Add More Locations",
+  "where_else_for_shabbat": "Where else do you spend Shabbat?",
+  "common_places_subtitle": "Add your common places",
+  "parents_label": "Parents",
+  "parents_placeholder": "456 King George St, Jerusalem",
+  "inlaws_label": "In-Laws",
+  "inlaws_placeholder": "789 Herzl St, Netanya",
+  "save_locations": "Save Locations",
+  "skip_for_now": "Skip for now"
+},
+"CreateAccountShabbat":{
+  "onboarding_tagline": "Plan Shabbat together",
+  "create_account_title": "Create your account",
+  "create_account_subtitle": "Let's get you set up",
+  "account_name": "Account name",
+  "account_name_required": "Account name is required",
+  "account_type_required": "Account type is required",
+  "account_family": "Family",
+  "account_family_desc": "Share with spouse",
+  "account_individual": "Individual",
+  "account_individual_desc": "Just for me",
+  "next": "Next →"
+},
+"InvitePartnersShabbat":{
+  "invite_family_member": "Invite Family Member",
+  "invite_sarah_to_join": "Invite Sarah to join",
+  "share_account_access": "Share account access so you can plan together",
+  "send_invite_whatsapp": "Send Invite via WhatsApp",
+  "send_invite_email": "Send Invite via Email",
+  "both_can_set_plans": "Both of you will be able to set plans for \"David & Sarah\"",
+  "continue": "Continue",
+  "skip_for_now": "Skip for now"
+},
+"SharingHomeShabbat":{
+  "share_with_friends": "Share with Friends",
+  "start_coordinating": "Start coordinating!",
+  "share_tel_aviv_with_friends": "Share your Tel Aviv plans with friends and family",
+  "share_home_location": "Share your home location",
+  "share_tel_aviv_tip": "Let friends know when you're planning to be in Tel Aviv",
+  "youll_be_sharing": "You'll be sharing:",
+  "share_via_whatsapp": "Share via WhatsApp",
+  "copy_share_link": "Copy Share Link",
+  "copied_to_clipboard": "📋 Link copied to clipboard!",
+  "copy_failed": "Failed to copy link. Please try again.",
+  "share_link_tip": "💡 People with this link will see when you're planning to be home in Tel Aviv",
+  "continue": "Continue",
+  "skip_for_now": "Skip for now",
+  "step_5_of_6": "Step 5/6",
+  "whatsapp_message": "Hi! I'm sharing my Tel Aviv Shabbat plans with you. You can see when I'm planning to be home: https://yachad.app/share/xyz789"
+},
+"OnboardingCompleteShabbat": {
+  "screen_title": "Complete!",
+  "congrats_icon": "🎉",
+  "header": "You're all set!",
+  "subtitle": "Ready to start planning your first Shabbat",
+  "checklist_account_created": "Account created for \"{{accountName}}\"",
+  "checklist_home_location": "Added home location: {{homeLocationName}} – {{homeLocationAddress}}",
+  "checklist_additional_locations": "Added {{count}} additional location{{count > 1 ? 's' : ''}}",
+  "checklist_ready_to_share": "Ready to share with friends",
+  "start_planning_button": "Start Planning This Shabbat"
 }
+
+
 }
+
+
+
+
+

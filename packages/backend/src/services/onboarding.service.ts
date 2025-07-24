@@ -1,9 +1,10 @@
 import { supabase } from './database.service';
-import { LocationType, OnboardingInput } from '@eventix/shared';
+
 type HomeLocation = {
   name: string;
   address: string;
 };
+
 export const createAccountAndLinkToUser = async (
   userId: string,
   accountName: string,
@@ -52,12 +53,7 @@ export const addLocationForAccount = async (
     console.error('accountId is missing!');
     throw new Error('Cannot insert location without valid accountId');
   }
-  // console.log('Trying to insert location with values:', {
-  //   account_id: accountId,
-  //   name,
-  //   address,
-  //   location_type: locationType,
-  // });
+
   const { data: location, error } = await supabase
     .from('locations')
     .insert([{

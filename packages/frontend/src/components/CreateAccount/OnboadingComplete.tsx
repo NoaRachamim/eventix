@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { NewAccountData } from './OnboadingFlow';
-// import axios, {AxiosResponse} from 'axios';
-import { useEffect } from 'react';
 
 interface OnboardingCompleteProps {
   onStartPlanning?: () => void;
@@ -13,66 +12,67 @@ interface ChecklistItem {
   text: string;
 }
 
-// const handleFinish = async (data: NewAccountData): Promise<void> => {
-//   try{
-//     const response: AxiosResponse = await axios.post('', data);
-//     console.log('success', response.data);
-//   }catch(error:any){
-//     console.error('Error finishing onboarding:', error.message);
-//   }
-// };
-
 const OnboardingComplete: React.FC<OnboardingCompleteProps> = ({ onStartPlanning, data }) => {
+  const { t }: { t: (key: string, options?: any) => string } = useTranslation();
+
   const handleStartPlanning = (): void => {
     alert('🎉 Welcome to Yachad! Taking you to your main planning screen...');
     if (onStartPlanning) {
       onStartPlanning();
     }
   };
+
   useEffect(() => {
-  console.log('🔄 Account data updated:', data);
-}, [data]);
+    console.log('🔄 Account data updated:', data);
+  }, [data]);
 
   const checklistItems: ChecklistItem[] = [
     {
       icon: '✓',
-      text: `Account created for "${data.accountName}"`
+      text: t('OnboardingCompleteShabbat.checklist_account_created', {
+        accountName: data.accountName,
+      }),
     },
     {
       icon: '✓',
-      text: `Added home location: ${data.homeLocation.name} – ${data.homeLocation.address}`
+      text: t('OnboardingCompleteShabbat.checklist_home_location', {
+        homeLocationName: data.homeLocation.name,
+        homeLocationAddress: data.homeLocation.address,
+      }),
     },
     ...(data.additionalLocations && data.additionalLocations.length > 0
       ? [
           {
             icon: '✓',
-            text: `Added ${data.additionalLocations.length} additional location${data.additionalLocations.length > 1 ? 's' : ''}`
-          }
+            text: t('OnboardingCompleteShabbat.checklist_additional_locations', {
+              count: data.additionalLocations.length,
+            }),
+          },
         ]
       : []),
     {
       icon: '✓',
-      text: 'Ready to share with friends'
-    }
+      text: t('OnboardingCompleteShabbat.checklist_ready_to_share'),
+    },
   ];
 
   return (
     <div className="min-h-screen bg-gray-50 relative">
       {/* Screen Indicator */}
       <div className="absolute top-5 right-5 bg-black bg-opacity-10 px-2 py-1 rounded-xl text-xs text-gray-600">
-        Complete!
+        {t('OnboardingCompleteShabbat.screen_title')}
       </div>
 
       {/* Success Content */}
       <div className="text-center px-5 py-10 max-w-md mx-auto">
-        <div className="text-8xl mb-5">🎉</div>
+        <div className="text-8xl mb-5">{t('OnboardingCompleteShabbat.congrats_icon')}</div>
 
         <h2 className="text-2xl font-semibold text-gray-800 mb-3">
-          You're all set!
+          {t('OnboardingCompleteShabbat.header')}
         </h2>
 
         <p className="text-sm text-gray-600 mb-8">
-          Ready to start planning your first Shabbat
+          {t('OnboardingCompleteShabbat.subtitle')}
         </p>
 
         {/* Checklist */}
@@ -99,7 +99,7 @@ const OnboardingComplete: React.FC<OnboardingCompleteProps> = ({ onStartPlanning
           onClick={handleStartPlanning}
           className="w-full bg-blue-500 text-white py-4 rounded-lg text-base font-semibold hover:bg-blue-600"
         >
-          Start Planning This Shabbat
+          {t('OnboardingCompleteShabbat.start_planning_button')}
         </button>
       </div>
 

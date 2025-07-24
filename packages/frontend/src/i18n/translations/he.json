@@ -443,5 +443,79 @@
     "download_json_desc": "קובץ מלא למפתחים",
     "export_sheets": "📊 ייצוא ל-Google Sheets",
     "export_sheets_desc": "צור גיליון בדרייב"
+  },
+  
+  "AddHomeLocationShabbat": {
+    "add_first_location": "הוסף את המיקום הראשון שלך",
+    "where_is_home": "איפה \"הבית\" שלך?",
+    "main_location_subtitle": "זה יהיה המיקום הראשי שלך לתכנון שבת",
+    "location_name": "שם המיקום",
+    "address": "כתובת",
+    "add_more_locations tip": "תוכל להוסיף מיקומים נוספים (הורים, חמים וכו') מאוחר יותר",
+    "add_location": "הוסף מיקום"
+  },
+  "AddLocationsShabbat": {
+    "add_more_locations_title": "הוסף מיקומים נוספים",
+    "where_else_for_shabbat": "איפה עוד אתה שוהה בשבת?",
+    "common_places_subtitle": "הוסף את המקומות הנפוצים שלך",
+    "parents_label": "הורים",
+    "parents_placeholder": "רח' קינג ג'ורג' 456, ירושלים",
+    "inlaws_label": "חמים",
+    "inlaws_placeholder": "רח' הרצל 789, נתניה",
+    "save_locations": "שמור מיקומים",
+    "skip_for_now": "דלג בשלב זה"
+  },
+  "CreateAccountShabbat": {
+    "onboarding_tagline": "נתכנן שבת יחד",
+    "create_account_title": "צור את החשבון שלך",
+    "create_account_subtitle": "בוא נתחיל",
+    "account_name": "שם החשבון",
+    "account_name_required": "נדרש להזין שם לחשבון",
+    "account_type_required": "נדרש לבחור סוג חשבון",
+    "account_family": "משפחה",
+    "account_family_desc": "שיתוף עם בן/בת זוג",
+    "account_individual": "אישי",
+    "account_individual_desc": "עבורי בלבד",
+    "next": "הבא →"
+  },
+  "InvitePartnersShabbat": {
+    "invite_family_member": "הזמן בן משפחה",
+    "invite_sarah_to_join": "הזמן את שרה להצטרף",
+    "share_account_access": "שתפו גישה לחשבון כדי לתכנן יחד",
+    "send_invite_whatsapp": "שלח הזמנה דרך וואטסאפ",
+    "send_invite_email": "שלח הזמנה דרך אימייל",
+    "both_can_set_plans": "שניכם תוכלו להגדיר תוכניות עבור \"דוד ושרה\"",
+    "continue": "המשך",
+    "skip_for_now": "דלג בשלב זה"
+  },
+  "SharingHomeShabbat": {
+    "share_with_friends": "שתף עם חברים",
+    "start_coordinating": "התחילו לתאם!",
+    "share_tel_aviv_with_friends": "שתף את תוכניות השבת שלך בתל אביב עם חברים ובני משפחה",
+    "share_home_location": "שתף את מיקום הבית שלך",
+    "share_tel_aviv_tip": "תן לחברים לדעת מתי אתה מתכנן להיות בתל אביב",
+    "youll_be_sharing": "אתה עומד לשתף:",
+    "share_via_whatsapp": "שתף דרך וואטסאפ",
+    "copy_share_link": "העתק קישור שיתוף",
+    "copied_to_clipboard": "📋 הקישור הועתק ללוח!",
+    "copy_failed": "העתקת הקישור נכשלה. נסה שוב.",
+    "share_link_tip": "💡 מי שיקבל את הקישור יוכל לראות מתי אתה מתכנן להיות בבית בתל אביב",
+    "continue": "המשך",
+    "skip_for_now": "דלג בשלב זה",
+    "step_5_of_6": "שלב 5 מתוך 6",
+    "whatsapp_message": "היי! אני משתף אותך בתוכניות השבת שלי בתל אביב. תוכל לראות מתי אני מתכנן להיות בבית: https://yachad.app/share/xyz789"
+  },
+    "OnboardingCompleteShabbat": {
+    "screen_title": "השלמת ההרשמה!",
+    "congrats_icon": "🎉",
+    "header": "סיימת בהצלחה!",
+    "subtitle": "מוכנים להתחיל לתכנן את השבת הראשונה שלכם",
+    "checklist_account_created": "נוצר חשבון עבור \"{{accountName}}\"",
+    "checklist_home_location": "מיקום בית נוסף: {{homeLocationName}} – {{homeLocationAddress}}",
+    "checklist_additional_locations": "נוספו {{count}} מיקומים נוספים",
+    "checklist_ready_to_share": "מוכנים לשיתוף עם חברים",
+    "start_planning_button": "התחילו לתכנן את השבת הזו"
   }
+
+
 }
