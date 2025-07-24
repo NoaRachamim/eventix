@@ -58,9 +58,15 @@ function App() {
   // **חיבור ל־WebSocket - הסר/י את בלוק הקוד הזה אם אינך משתמש/ת ב-WebSockets**
   // **זה הקוד שגורם לשגיאת "WebSocket connection to 'ws://localhost:8080/' failed"**
   useEffect(() => {
+    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+    // const wsPort = window.location.host === "localhost" ? "8080" : "10000";
+    // const ws = new WebSocket(`${wsProtocol}${window.location.host}:${wsPort}`);
     const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-    const wsPort = window.location.host === "localhost" ? "8080" : "10000";
-    const ws = new WebSocket(`${wsProtocol}${window.location.host}:${wsPort}`);
+    const wsHost = window.location.hostname === "localhost"
+      ? "localhost"
+      : "eventix-backend-hiii.onrender.com"; // כתובת השרת ב־Render
+    const wsPort = window.location.hostname === "localhost" ? "8080" : "10000"; // הפורט הוא 10000 בפרודקשן
+    const ws = new WebSocket(`${wsProtocol}${wsHost}:${wsPort}`);
     
     ws.onopen = () => {
       console.log(':white_check_mark: התחברנו ל־WebSocket');
