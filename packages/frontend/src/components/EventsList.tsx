@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import 'react-tooltip/dist/react-tooltip.css';
 import eventsService from '../services/eventsService';
 import { fetchAuthenticatedUser } from '../services/usersService';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Swal from 'sweetalert2';
 import EventCreateModeDialog from './templatesDialog'; // ton dialog de choix
@@ -85,11 +85,11 @@ const getPaginationBtnClass = () => {
   useEffect(() => {
     loadEvents(pageFromUrl, itemsPerPage); // טעינה לפי הפרמטר מה-URL
     // checkHealth();  
-  }, []);
+  }, [loadEvents, pageFromUrl, itemsPerPage]);
   // כל פעם שמשתנה itemsPerPage
   useEffect(() => {
     loadEvents(1, itemsPerPage); // חזרה לעמוד ראשון
-  }, [itemsPerPage]);
+  }, [loadEvents, itemsPerPage]);
   const handleEventClick = (event: Event) => {
     navigate(`/event/${event.id}?page=${currentPage}`);
   };
@@ -112,14 +112,6 @@ const getPaginationBtnClass = () => {
     } catch (err) {
       toast.error(t('EventList.delete error'), { position: 'top-center', autoClose: 3000 });
     }
-  };
-  // פתיחת הטופס
-  const openForm = () => {
-    setIsFormOpen(true);
-  };
-  // סגירת הטופס
-  const closeForm = () => {
-    setIsFormOpen(false);
   };
   // טיפול בהצלחת יצירת אירוע
   const handleFormSuccess = () => {
@@ -518,7 +510,6 @@ const getPaginationBtnClass = () => {
           </div>
         )}
       </main>
-      <ToastContainer  aria-label="Toast notifications container"/>
     </div>
   );
 }

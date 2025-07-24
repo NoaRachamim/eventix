@@ -161,23 +161,4 @@ const StatisticsCard = ({ title, icon: Icon, link, gradient, description }: {
   );
 };
 
-const StyledLink = ({ to, children }: { to: string; children: React.ReactNode }) => (
-  <Link
-    to={to}
-    style={{
-      color: 'white',
-      textDecoration: 'none',
-      fontWeight: 'bold',
-      fontSize: '16px',
-      padding: '6px 12px',
-      borderRadius: '4px',
-      transition: 'background-color 0.2s',
-    }}
-    onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#3c4049')}
-    onMouseOut={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
-  >
-    {children}
-  </Link>
-);
-
 export default Analytics;

@@ -55,7 +55,7 @@ export const columnMappings = {
       updated_at: 'updatedAt',
       is_limited:'isLimited'
 
-
+      
     } as const,
   },
   
@@ -138,7 +138,20 @@ export const columnMappings = {
       iscategory: 'isCategory',
     } as const,
   },
-
+  location: {
+    toSnake: {
+      id: 'id',
+      name: 'name',
+      address: 'address',
+      locationType: 'location_type',
+    }as const,
+    toCamel: {
+      id: 'id',
+      name: 'name',
+      address: 'address',
+      location_type: 'locationType',
+    }as const,
+  },
   userActivity: {
     toSnake: {
       userId: 'user_id',

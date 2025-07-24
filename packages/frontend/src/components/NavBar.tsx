@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FaUserCircle } from 'react-icons/fa';
 import { Link, useLocation } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import Profile from '../components/Proffile';
@@ -103,7 +102,7 @@ function NavBar() {
                                 </>)
                             }
                             <StyledLink to="/events">{t("NavBar.Events_Button")}</StyledLink>
-                            <StyledLink to="/Shabbat">{t("NavBar.Shabbat_Button")}</StyledLink>
+                            <StyledLink to="/shabbat">{t("NavBar.Shabbat_Button")}</StyledLink>
                             <StyledLink to="/meals">{t("NavBar.Meals_Button")}</StyledLink>
                         </nav>
                     )}

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
 
@@ -11,6 +11,7 @@ import { changePassword } from "../services/usersService";
 
 function ChangePasswordPrompt({ onClose }: { onClose: () => void }) {
     const { i18n } = useTranslation();
+    const { t }: { t: (key: string) => string } = useTranslation();
     const [showCurrentPassword, setShowCurrentPassword] = useState(false);
     const [showNewPassword, setShowNewPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -22,7 +23,6 @@ function ChangePasswordPrompt({ onClose }: { onClose: () => void }) {
     // RTL/LTR
     const isRTL = i18n.language === 'he';
     const dir = isRTL ? "rtl" : "ltr";
-  const { t }: { t: (key: string) => string } = useTranslation();
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setError('');
@@ -196,7 +196,6 @@ function ChangePasswordPrompt({ onClose }: { onClose: () => void }) {
                 >
                     {t('ChangePassword.closeButton')}
                 </button>
-                <ToastContainer aria-label="Toast notifications container" position="top-center" autoClose={3000} />
             </div>
         </div>
     );

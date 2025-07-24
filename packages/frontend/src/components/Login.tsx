@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from 'react-router-dom';
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { FaEnvelope, FaLock } from "react-icons/fa";
 import styles from "../css/Login.module.css";
@@ -9,7 +9,6 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { fetchAuthenticatedUser, loginUser } from "../services/usersService";
 import { useTranslation } from "react-i18next";
 import { useAuth } from '../context/AuthContext';
-import { GoogleOAuthProvider } from "@react-oauth/google";
 
 const UserIcon = FaEnvelope as React.FC;
 const UserIcon2 = FaLock as React.FC;
@@ -150,7 +149,6 @@ function Login() {
             {t('Login.create')}
           </button>
         </p>
-        <ToastContainer aria-label="Toast notifications container" position="top-center" autoClose={3000} />
       </div>
     </div>
   );

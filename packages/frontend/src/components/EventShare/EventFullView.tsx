@@ -1,6 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { handleJoinEvent } from '../../services/eventsService';
+import { getParticipantsWithDiets, handleJoinEvent } from '../../services/eventsService';
+import { getMenuActionsByEventId } from '../../services/menuActionService';
+import i18n from '../../i18n/i18n';
+import { AssignedMenuItem } from '@eventix/shared';
+import { useNavigate, useParams } from 'react-router-dom';
+import  {jwtDecode}  from 'jwt-decode';
 
 const tdStyle: React.CSSProperties = {
   padding: '10px',
@@ -14,178 +19,357 @@ const thStyle: React.CSSProperties = {
   textAlign: 'right',
 };
 
-// ערכים לדוגמה עבור userId ו-token 
-const DEMO_USER_ID = 'e9449a6d-9af5-4fa0-9166-fc070de2b81c';
-const DEMO_TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJldmVudElkIjoiZmVkMTM5MzAtZDA3Yy00MmQ3LTgxMzYtMWIzYThmZWQwMmE3IiwiY3JlYXRlZEJ5IjoiMDRmYzE3ODctZTY1Zi00M2ZjLWJlZDktNGM2OTAyZDc2MGJhIiwiYWNjZXNzTGV2ZWwiOiJ2aWV3X29ubHkiLCJpYXQiOjE3NTA3Nzc2NjcsImV4cCI6MTc1MTM5NDU5OX0.SYTnag_nz3q4uCfiIMYK0Di7n252ap0TZpU6ZF5JFcY';
+const sectionTitleStyle: React.CSSProperties = {
+  fontSize: 26,
+  marginTop: 40,
+  paddingBottom: 8,
+  borderBottom: '4px solid #28a745',
+  fontWeight: 'bold',
+};
+
+interface TokenPayload {
+  eventId: string;
+}
+
+interface Participant {
+  userId: string;
+  name: string;
+  dietaryRestrictions: string[] | string;
+}
+interface RawParticipant {
+  userId: string;
+  userName: string;
+  requirements?: { requirementName: string }[];
+}
 
 function MealEventView() {
   const { t }: { t: (key: string) => string } = useTranslation();
+  const rtlLanguages = ['he', 'ar', 'fa', 'ur'];
+  const direction: 'rtl' | 'ltr' = rtlLanguages.includes(i18n.language) ? 'rtl' : 'ltr';
 
-  // מצבי קומפוננטה לטיפול בטעינה, שגיאות והצלחה
+  const { token = '' } = useParams();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [menuItems, setMenuItems] = useState<AssignedMenuItem[]>([]);
+  const [eventId, setEventId] = useState<string | null>(null);
+  const [participants, setParticipants] = useState<Participant[]>([]);
+  const navigate = useNavigate();
 
-  // דמו של מנות
-  const demoDishes = [
-    { name: 'סלט חי', broughtBy: 'רות כהן' },
-    { name: 'סלט גזר' },
-    { name: 'עוגת שוקולד', broughtBy: 'מיכל' },
-  ];
-
-  // דמו של משתתפים
-  const demoParticipants = [
-    { name: 'אסתר בן עזרא', dietary: 'ללא גלוטן' },
-    { name: 'אפרת חוגי' },
-    { name: 'אתי מנדלבוים', dietary: 'צמחונית' },
-  ];
-
-  // ---
-
-  // פונקציה לטיפול בלחיצה על כפתור "הצטרף לארוחה"
-  const handleJoin = async () => {
-    setLoading(true); // מציג מצב טעינה
-    setError(null); // מאפס שגיאות קודמות
-    setSuccessMessage(null); // מאפס הודעות הצלחה קודמות
-
-    try {
-      // קורא לפונקציית ה-API שלי
-      await handleJoinEvent(DEMO_USER_ID, DEMO_TOKEN);
-      setSuccessMessage(t('join_success_message') || `הצטרפת בהצלחה לאירוע:`);
-    } catch (err: any) {
-      // אם הקריאה נכשלה, תופסים את השגיאה ומציגים אותה
-      setError(err.message);
-    } finally {
-      setLoading(false); // מסיים מצב טעינה
+  useEffect(() => {
+    if (token) {
+      try {
+        const decoded = jwtDecode<TokenPayload>(token);
+        setEventId(decoded.eventId);
+        console.log("🎉 eventId מהטוקן:", decoded.eventId);
+      } catch (err) {
+        console.error("שגיאה בפענוח הטוקן:", err);
+        setError(t('MealEventView.error_prefix') + ': ' + t('MealEventView.Unknown error'));
+      }
+    } else {
+      setError(t('MealEventView.error_prefix') + ': ' + t('MealEventView.Unknown error'));
     }
-  };
+  }, [token, t]);
 
-  const handleDecline = () => {
-    // להפעיל דחייה או ניווט חזרה
-    console.log('המשתמש דחה את ההזמנה');
-    setError(null);
-    setSuccessMessage(null);
-  };
+  useEffect(() => {
+    const fetchMenu = async () => {
+      if (!eventId) return;
+      setLoading(true);
+      setError(null);
+      try {
+        const response = await getMenuActionsByEventId(eventId);
+        setMenuItems(response.assignedMenuItems || []);
+        console.log("מנות:", response.assignedMenuItems);
+      } catch (err: any) {
+        setError(t('MealEventView.Unknown error'));
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchMenu();
+  }, [eventId, t]);
+
+  useEffect(() => {
+    const fetchParticipants = async () => {
+      if (!eventId) return;
+      setLoading(true);
+      setError(null);
+      try {
+        const response = await getParticipantsWithDiets(eventId);
+        const rawData = response as unknown as RawParticipant[];
+        const mappedParticipants: Participant[] = rawData.map((p) => ({
+          userId: p.userId,
+          name: p.userName,
+          dietaryRestrictions: p.requirements?.map((r) => r.requirementName) || [],
+        }));
+        console.log("משתתפים:", mappedParticipants);
+        setParticipants(mappedParticipants);
+      } catch (err: any) {
+        setError(t('MealEventView.Unknown error'));
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchParticipants();
+  }, [eventId, t]);
+
+  // const handleJoin = async () => {
+  //   setLoading(true);
+  //   setError(null);
+  //   setSuccessMessage(null);
+  //   try {
+  //     await handleJoinEvent(token);
+  //     setSuccessMessage(t('MealEventView.join_success_message'));
+  //     // navigate(`/event/{eventId}`);
+  //   } catch {
+  //     navigate('/MenuDisplay');
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+
+const handleJoin = async () => {
+  setLoading(true);
+  setError(null);
+  setSuccessMessage(null);
+
+  try {
+    const response = await handleJoinEvent(token);
+
+    if (response?.status === 201) {
+      setSuccessMessage('🎉 הצטרפת בהצלחה! נשלח אליך מייל אישור...');
+
+      setTimeout(() => {
+        navigate(`/event/${eventId}`);
+      }, 10000);
+
+    } else if (response?.status === 202) {
+      setSuccessMessage('⏳ האירוע מלא כרגע. נרשמת לרשימת ההמתנה, ונשלח אליך מייל. נחזיר אותך לדף האירוע בעוד 10 שניות...');
+
+      setTimeout(() => {
+        navigate(`/event/${eventId}`);
+      }, 10000);
+
+    } else {
+      setSuccessMessage('הצטרפות בוצעה בהצלחה!');
+    }
+  } catch (err: any) {
+    setError(err.message || 'שגיאה בעת ההצטרפות');
+  } finally {
+    setLoading(false);
+  }
+};
+
+ const handleDecline = () => {
+  setError(null);
+  setSuccessMessage('החלטת לא להצטרף. נחזיר אותך למסך הראשי בעוד 5 שניות...');
+  
+  setTimeout(() => {
+    navigate('/events');
+  }, 5000); // 5 שניות
+};
 
   return (
-    <div style={{ maxWidth: '800px', margin: '0 auto', padding: '30px' }}>
-      <h2 style={{ textAlign: 'center' }}>פרטי האירוע המלאים</h2>
+    <div style={{ direction }}>
+      <div style={{ maxWidth: 800, margin: '0 auto', padding: 30 }}>
+        <h2 style={{ textAlign: 'center' }}>{t('MealEventView.event_details')}</h2>
 
-      {/* הודעת שגיאה גדולה אם קיימת */}
-      {error && (
-        <div
-          style={{
+        {error && (
+          <div style={{
             backgroundColor: '#f8d7da',
             color: '#721c24',
-            padding: '20px',
-            marginBottom: '20px',
-            borderRadius: '8px',
+            padding: 20,
+            marginBottom: 20,
+            borderRadius: 8,
             textAlign: 'center',
-            fontSize: '24px', // גודל טקסט גדול יותר
+            fontSize: 24,
             fontWeight: 'bold',
-          }}
-        >
-          {t('error_prefix') || 'שגיאה: '} {error}
-        </div>
-      )}
+          }}>
+            {error}
+          </div>
+        )}
 
-      {/* הודעת הצלחה אם קיימת */}
-      {successMessage && (
-        <div
-          style={{
+        {successMessage && (
+          <div style={{
             backgroundColor: '#d4edda',
             color: '#155724',
-            padding: '20px',
-            marginBottom: '20px',
-            borderRadius: '8px',
+            padding: 20,
+            marginBottom: 20,
+            borderRadius: 8,
             textAlign: 'center',
-            fontSize: '24px', // גודל טקסט גדול יותר
+            fontSize: 24,
             fontWeight: 'bold',
-          }}
-        >
-          {successMessage}
+          }}>
+            {successMessage}
+          </div>
+        )}
+
+        <h3 style={sectionTitleStyle}>{t('MealEventView.meal_menu')}</h3>
+
+        {menuItems.length > 0 && (
+          <>
+            {Array.from(
+              menuItems.reduce((map, item) => {
+                const categoryId = item.item.isCategory
+                  ? item.item.id
+                  : item.item.categoryId;
+                if (!categoryId) return map;
+                if (!map.has(categoryId)) map.set(categoryId, []);
+                map.get(categoryId)!.push(item);
+                return map;
+              }, new Map<string, AssignedMenuItem[]>())
+            ).map(([categoryId, items]) => {
+              const category = items.find(i => i.item.isCategory);
+              const dishes = items.filter(i => !i.item.isCategory);
+
+              return (
+                <div key={categoryId}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    marginBottom: 30,
+                    gap: 20,
+                    flexDirection: direction === 'rtl' ? 'row-reverse' : 'row',
+                  }}>
+                  <div style={{
+                    backgroundColor: '#f0f0f0',
+                    padding: '10px 16px',
+                    borderRadius: 8,
+                    fontWeight: 'bold',
+                    minWidth: 120,
+                    textAlign: 'center',
+                    fontSize: 18,
+                  }}>
+                    {category?.item.name || t('MealEventView.none')}
+                  </div>
+                  <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                    <thead>
+                      <tr>
+                        <th style={thStyle}>{t('MealEventView.dish_name')}</th>
+                        <th style={thStyle}>{t('MealEventView.dish_brought_by')}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {dishes.map((dish, i) => (
+                        <tr key={i}>
+                          <td style={tdStyle}>{dish.item.name}</td>
+                          <td style={tdStyle}>{dish.assignedUser?.name || t('MealEventView.none')}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              );
+            })}
+          </>
+        )}
+
+        <h3 style={sectionTitleStyle}>{t('MealEventView.dietary_restrictions')}</h3>
+
+        {participants.length > 0 ? (
+          <>
+            {participants.map((participant) => (
+              <div
+                key={participant.userId}
+                style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  marginBottom: 20,
+                  gap: 20,
+                  flexDirection: direction === 'rtl' ? 'row-reverse' : 'row',
+                }}>
+                <div
+                  style={{
+                    backgroundColor: '#f0f0f0',
+                    padding: '10px 16px',
+                    borderRadius: 8,
+                    fontWeight: 'bold',
+                    minWidth: 120,
+                    textAlign: 'center',
+                    fontSize: 18,
+                  }}>
+                  {participant.name}
+                </div>
+                <div
+                  style={{
+                    flexGrow: 1,
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '10px',
+                  }}>
+                  {participant.dietaryRestrictions.length > 0 ? (
+                    (Array.isArray(participant.dietaryRestrictions)
+                      ? participant.dietaryRestrictions
+                      : [participant.dietaryRestrictions]
+                    ).map((restriction, i) => (
+                      <div
+                        key={i}
+                        style={{
+                          backgroundColor: '#e9ecef',
+                          padding: '6px 12px',
+                          borderRadius: 6,
+                        }}>
+                        {restriction}
+                      </div>
+                    ))
+                  ) : (
+                    <div
+                      style={{
+                        backgroundColor: '#e9ecef',
+                        padding: '6px 12px',
+                        borderRadius: 6,
+                      }}>
+                      {t('MealEventView.none')}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </>
+        ) : (
+          <p style={{ textAlign: 'center', marginTop: 40 }}>
+            {t('MealEventView.none')}
+          </p>
+        )}
+
+        <div style={{ textAlign: 'center', marginTop: 40 }}>
+          <button
+            onClick={handleJoin}
+            disabled={loading}
+            style={{
+              backgroundColor: loading ? '#6c757d' : '#28a745',
+              color: 'white',
+              fontSize: 20,
+              padding: '14px 28px',
+              border: 'none',
+              borderRadius: 8,
+              cursor: loading ? 'not-allowed' : 'pointer',
+              fontWeight: 'bold',
+              margin: 10,
+            }}>
+            {loading
+              ? t('MealEventView.joining_loading')
+              : t('MealEventView.join_meal')}
+          </button>
+          <button
+            onClick={handleDecline}
+            disabled={loading}
+            style={{
+              backgroundColor: '#ccc',
+              color: '#333',
+              fontSize: 18,
+              padding: '12px 24px',
+              border: 'none',
+              borderRadius: 8,
+              cursor: loading ? 'not-allowed' : 'pointer',
+              margin: 10,
+            }}>
+            {t('MealEventView.decline_meal')}
+          </button>
         </div>
-      )}
-
-      {/* טבלת מנות */}
-      <h3>{t('meal_menu')}</h3>
-      <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '40px' }}>
-        <thead>
-          <tr style={{ backgroundColor: '#f0f0f0' }}>
-            <th style={thStyle}>{t('dish_name')}</th>
-            <th style={thStyle}>{t('dish_brought_by')}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {demoDishes.map((dish, index) => (
-            <tr key={index}>
-              <td style={tdStyle}>{dish.name}</td>
-              <td style={tdStyle}>{dish.broughtBy || '—'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-
-      {/* טבלת משתתפים */}
-      <h3>{t('participants_list')}</h3>
-      <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '40px' }}>
-        <thead>
-          <tr style={{ backgroundColor: '#f0f0f0' }}>
-            <th style={thStyle}>{t('participant_name')}</th>
-            <th style={thStyle}>{t('participant_diet')}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {demoParticipants.map((p, index) => (
-            <tr key={index}>
-              <td style={tdStyle}>{p.name}</td>
-              <td style={tdStyle}>{p.dietary || '—'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-
-      {/* כפתורים להצטרפות או דחייה */}
-      <div style={{ textAlign: 'center', marginTop: '40px' }}>
-        <button
-          onClick={handleJoin}
-          disabled={loading} // הכפתור יהיה מושבת בזמן טעינה
-          style={{
-            backgroundColor: loading ? '#6c757d' : '#28a745', // שינוי צבע בזמן טעינה
-            color: 'white',
-            fontSize: '20px',
-            padding: '14px 28px',
-            border: 'none',
-            borderRadius: '8px',
-            cursor: loading ? 'not-allowed' : 'pointer', // סמן עכבר שונה בזמן טעינה
-            fontWeight: 'bold',
-            margin: '10px',
-          }}
-        >
-          {loading ? (t('joining_loading') || 'מצטרף...') : (t('join_meal') || 'הצטרף לארוחה זו')}
-        </button>
-
-        <button
-          onClick={handleDecline}
-          disabled={loading} // גם כפתור זה מושבת בזמן טעינה
-          style={{
-            backgroundColor: '#ccc',
-            color: '#333',
-            fontSize: '18px',
-            padding: '12px 24px',
-            border: 'none',
-            borderRadius: '8px',
-            cursor: loading ? 'not-allowed' : 'pointer',
-            margin: '10px',
-          }}
-          
-        >
-          {t('decline_meal') || 'לא תודה'}
-        </button>
       </div>
     </div>
   );
 }
 
 export default MealEventView;
-

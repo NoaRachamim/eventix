@@ -1,33 +1,78 @@
 import React, { useEffect, useState } from 'react';
-import { getShabbatList } from '../../services/shabbatService';
+import { getShabbatList } from '../../services/shabbatService'; // נניח שזו פונקציה שיכולה לקבל offset ו-limit
 import { ShabbatDataForFrontend } from '@eventix/shared';
 import { useNavigate } from 'react-router-dom';
+import { Tooltip } from 'react-tooltip';
+import ReactTooltip from 'react-tooltip'; 
+import { fetchAuthenticatedUser } from '../../services/usersService';
 
+const SHABBATS_PER_LOAD = 4; // כמה שבתות לטעון בכל לחיצה
+const MAX_LOAD_CLICKS = 6; // הגבלת מקסימום לחיצות
 
 const ShabbatMainScreen = () => {
   const [shabbatList, setShabbatList] = useState<ShabbatDataForFrontend[]>([]);
   const [loading, setLoading] = useState(true);
-  const navigate=useNavigate();
+  const [currentOffset, setCurrentOffset] = useState(0); // מתחילים מ-0
+  const [hasMore, setHasMore] = useState(true); // קובע אם יש עוד נתונים לטעון
+  const [loadClicks, setLoadClicks] = useState(0);
+  const [reachedEnd, setReachedEnd] = useState(false);
+  const navigate = useNavigate();
 
- useEffect(() => {
-  const fetchData = async () => {
+  // פונקציית טעינת הנתונים המרכזית
+  const fetchData = async (offset: number, limit: number, append: boolean = false) => {
+    setLoading(true);
+    console.log("Calling fetchData with:", { offset, limit, append });
     try {
-      const data = await getShabbatList();
-      console.log(data);
+      const user = await fetchAuthenticatedUser();
+      const userId = user.id;
+      const data = await getShabbatList(userId, offset, limit);
+      console.log("Fetched data :", data);
+
       // הגנה: אם לא מערך - נכניס מערך ריק
-      setShabbatList(Array.isArray(data) ? data : []);
+      const fetchedShabbats = Array.isArray(data) ? data : [];
+
+      if (append) {
+        // הוספת השבתות החדשות לרשימה הקיימת
+        setShabbatList(prevList => [...prevList, ...fetchedShabbats]);
+      } else {
+        // טעינה ראשונית - מחליפים את הרשימה
+        setShabbatList(fetchedShabbats);
+      }
+      // עדכון האם יש עוד נתונים לטעון
+      setHasMore(fetchedShabbats.length === limit);
+
     } catch (error) {
       console.error('שגיאת בקרת נתונים', error);
-      setShabbatList([]); // גם במקרה של שגיאה - לשים מערך ריק
+      if (!append) { // אם זו טעינה ראשונית ונכשלה, נציג מערך ריק
+        setShabbatList([]);
+      }
+      setHasMore(false); // במקרה של שגיאה, נניח שאין עוד נתונים
     } finally {
       setLoading(false);
     }
   };
 
-  fetchData();
-}, []);
+  useEffect(() => {
+    // בטעינה ראשונית, טוענים את הכמות הראשונית של שבתות
+    fetchData(0, SHABBATS_PER_LOAD, false);
+  }, []);
+  const handleLoadMore = () => {
+    if (hasMore) {
+      const offset = shabbatList.length;
+      fetchData(offset, SHABBATS_PER_LOAD, true);
+      setLoadClicks(prev => {
+        const next = prev + 1;
+        if (next >= 6) {
+          setReachedEnd(true);
+        }
+        return next;
+      });
+    }
+  };
 
-  if (loading) return <p>טוען נתונים....</p>;
+
+
+  if (loading && shabbatList.length === 0) return <p className="text-center mt-8 text-gray-700">טוען נתונים....</p>;
 
   return (
     <div className="bg-gray-100 min-h-screen">
@@ -37,7 +82,7 @@ const ShabbatMainScreen = () => {
 
       <div className="p-4 space-y-6">
         {shabbatList.map((shabbat, index) => (
-          <div key={index} className="bg-white rounded-xl shadow-md overflow-hidden">
+          <div key={shabbat.dateEnglish || index} className="bg-white rounded-xl shadow-md overflow-hidden">
             <div className="px-5 py-4 border-b">
               <div className="text-base font-semibold text-gray-800">{shabbat.dateEnglish}</div>
               <div className="text-sm text-gray-600 font-serif">{shabbat.dateHebrew}</div>
@@ -48,14 +93,12 @@ const ShabbatMainScreen = () => {
               {shabbat.locations.map((loc, idx) => (
                 <div
                   key={idx}
-                  onClick={() => navigate('/desicion',{ state: shabbat })} // כאן מבצעים ניווט
-                  className="flex items-center justify-between border-b last:border-b-0 py-2"
+                  onClick={() => navigate('/desicion', { state: shabbat })}
+                  className="flex items-center justify-between border-b last:border-b-0 py-2 cursor-pointer hover:bg-gray-50 transition duration-150 ease-in-out"
                 >
                   <div className="flex items-center gap-3 flex-1">
                     <div
-                      className={`w-10 h-10 rounded-full flex items-center justify-center text-lg ${getIconBg(
-                        loc.type
-                      )} ${getIconColor(loc.type)}`}
+                      className={`w-10 h-10 rounded-full flex items-center justify-center text-lg ${getIconBg(loc.type)} ${getIconColor(loc.type)}`}
                     >
                       {getIcon(loc.type)}
                     </div>
@@ -66,41 +109,49 @@ const ShabbatMainScreen = () => {
                   </div>
 
                   <div className="flex items-center gap-2">
-                     {/* ✅ מספר מגיעים בטוח */}
-  {loc.confirmedCount > 0 && (
-    <div
-      className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-800 font-semibold cursor-default"
-      title={loc.confirmedNames.join(', ')}
-    >
-      {loc.confirmedCount}
-    </div>
-  )}
-
-  {/* ❓ מספר אולי מגיעים */}
-  {loc.pendingCount > 0 && (
-    <div
-      className="text-xs px-2 py-1 rounded-full bg-yellow-100 text-yellow-800 font-semibold cursor-default"
-      title={loc.pendingNames.join(', ')}
-    >
-      {loc.pendingCount}
-    </div>
-  )}
                     <div
-                      className={`text-xs px-3 py-1 rounded-full font-semibold ${getPeopleCountStyle(
-                        loc.myStatus
-                      )}`}
+                      className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-800 font-semibold cursor-pointer"
+                      data-tooltip-id={`tooltip-confirmed-${index}-${idx}`}
+                      data-tooltip-content={loc.confirmedNames?.length > 0 ? "GOING: " + loc.confirmedNames.join(', ') : 'אין אנשים שאישרו הגעה'}
                     >
-                      {loc.confirmedCount}
+                      {loc.confirmedCount ?? 0}
                     </div>
-                    {loc.myStatus && (
-                      <div
-                        className={`text-xs px-2 py-1 rounded-full uppercase font-semibold ${getMyStatusStyle(
-                          loc.myStatus
-                        )}`}
-                      >
-                        {loc.myStatus}
-                      </div>
-                    )}
+                    <div
+                      className="text-xs px-2 py-1 rounded-full bg-yellow-100 text-yellow-800 font-semibold cursor-pointer"
+                      data-tooltip-id={`tooltip-pending-${index}-${idx}`}
+                      data-tooltip-content={loc.pendingNames?.length > 0 ? "MAYBE: " + loc.pendingNames.join(', ') : 'אין אנשים שסימנו התלבטות'}
+                    >
+                      {loc.pendingCount ?? 0}
+                    </div>
+                    <Tooltip
+                      id={`tooltip-confirmed-${index}-${idx}`}
+                      place="top"
+                      className="!bg-green-100 !text-green-800"
+                    />
+                    <Tooltip
+                      id={`tooltip-pending-${index}-${idx}`}
+                      place="top"
+                      className="!bg-yellow-100 !text-yellow-800"
+                    />
+                    <Tooltip
+                      id={`tooltip-status-${index}-${idx}`}
+                      place="top"
+                      className={getMyStatusStyle(loc.myStatus ?? 'away')}
+                    />
+                    <div
+                      className={`text-xs px-2 py-1 rounded-full uppercase font-semibold ${getMyStatusStyle(loc.myStatus ?? 'away')}`}
+                      data-tooltip-id={`tooltip-status-${index}-${idx}`}
+                      data-tooltip-content={
+                        loc.myStatus === 'going'
+                          ? 'GOING'
+                          : loc.myStatus === 'tentative'
+                            ? 'MAYBE'
+                            : 'לא סימנת הגעה או התלבטות'
+                      }
+                    >
+                      {"my status"}
+                    </div>
+
                   </div>
                 </div>
               ))}
@@ -111,54 +162,54 @@ const ShabbatMainScreen = () => {
             </div>
           </div>
         ))}
+        {!reachedEnd ? (
+          <button
+            onClick={handleLoadMore}
+            disabled={loading}
+            className={`bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-full transition duration-300 ease-in-out
+      ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
+          >
+            {loading ? 'טוען...' : 'טען עוד שבתות'}
+          </button>
+        ) : (
+          <p className="bg-blue-200 text-blue-800 font-bold py-2 px-4 rounded-full text-center mt-4">
+            הגעת לסוף הרשימה
+          </p>
+        )}
+
       </div>
     </div>
   );
 };
 
-// פונקציות עזר
-const getIcon = (type : string) => {
+// פונקציות עזר (ללא שינוי, אך ודא ש-!important נשאר כפי שצוין קודם)
+const getIcon = (type: string) => {
   switch (type) {
-    case 'home':
-      return '🏠';
-    case 'parents':
-      return '👨‍👩‍👧‍👦';
-    case 'inlaws':
-      return '👰';
-    case 'friends':
-      return '👥';
-    default:
-      return '📍';
+    case 'home': return '🏠';
+    case 'parents': return '👨‍👩‍👧‍👦';
+    case 'inlaws': return '👰';
+    case 'friends': return '👥';
+    default: return '📍';
   }
 };
 
-const getIconBg = (type :string) => {
+const getIconBg = (type: string) => {
   switch (type) {
-    case 'home':
-      return 'bg-blue-100';
-    case 'parents':
-      return 'bg-orange-100';
-    case 'inlaws':
-      return 'bg-purple-100';
-    case 'friends':
-      return 'bg-green-100';
-    default:
-      return 'bg-gray-100';
+    case 'home': return 'bg-blue-100';
+    case 'parents': return 'bg-orange-100';
+    case 'inlaws': return 'bg-purple-100';
+    case 'friends': return 'bg-green-100';
+    default: return 'bg-gray-100';
   }
 };
 
 const getIconColor = (type: string) => {
   switch (type) {
-    case 'home':
-      return 'text-blue-700';
-    case 'parents':
-      return 'text-orange-700';
-    case 'inlaws':
-      return 'text-purple-700';
-    case 'friends':
-      return 'text-green-700';
-    default:
-      return 'text-gray-500';
+    case 'home': return 'text-blue-700';
+    case 'parents': return 'text-orange-700';
+    case 'inlaws': return 'text-purple-700';
+    case 'friends': return 'text-green-700';
+    default: return 'text-gray-500';
   }
 };
 
@@ -168,29 +219,14 @@ const getPeopleCountStyle = (status: string) => {
   return 'bg-gray-200 text-gray-800';
 };
 
-// const getMyStatusStyle = (status :string) => {
-//   switch (status) {
-//     case 'Going':
-//       return 'bg-green-100 text-green-800';
-//     case 'Maybe':
-//       return 'bg-yellow-100 text-yellow-800';
-//     case '?':
-//       return 'bg-gray-100 text-gray-600';
-//     default:
-//       return '';
-//   }
-// };
 const getMyStatusStyle = (status: string) => {
-  switch (status.toLowerCase()) {
-    case 'going':
-      return 'bg-green-100 text-green-800';
-    case 'maybe':
-      return 'bg-yellow-100 text-yellow-800';
+  switch ((status || '').toLowerCase()) {
+    case 'going': return '!bg-green-100 !text-green-800';
+    case 'tentative': return '!bg-yellow-100 !text-yellow-800';
     case 'away':
-    default:
-      return 'bg-gray-100 text-gray-600';
+    case '?':
+    default: return '!bg-gray-100 !text-gray-500';
   }
 };
-
 
 export default ShabbatMainScreen;

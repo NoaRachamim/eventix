@@ -21,7 +21,7 @@ function AppHome() {
            if(r==="" || r===undefined)
              navigate("/shabbat-signUp");
             else{
-              alert("כאן צריך לנתב לשבתות")
+              navigate("/shabbat");
             }
         }
         if(appName==="Events"){

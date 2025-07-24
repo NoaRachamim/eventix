@@ -3,6 +3,7 @@
   "participants": "משתתפים עם הגבלות תזונה",
   "not_found": "404 - הדף לא נמצא",
   "chart_title": "משתמשים פעילים לפי אפליקציה בחלוקה לחודשים",
+
   "Events": {
     "title": "כל האירועים"
   },
@@ -14,6 +15,18 @@
     "Shabbat_Button": "שבתות",
     "Meals_Button": "ארוחות"
   },
+  "Decision": {
+  "parasha": "{{parasha}}",
+  "title": "איפה להיות בשבת הזו?",
+  "count_people": "{{count}} אנשים מתכננים להיות כאן",
+  "priority_people": "⭐ אנשים בעדיפות",
+  "other_people": "חברים נוספים",
+  "confirm_button": "אשרו: נהיה ב{{location}}",
+  "maybe_button": "אולי: אולי ב{{location}}",
+  "no_data": "אין נתוני שבת להצגה.",
+  "error_saving": "שגיאה בעדכון התכנון",
+  "save_failed": "שגיאה בשמירת התוכנית: {{message}}"
+},
   "Analytics": {
     "title_general": "סטטיסטיקות כלליות",
     "description_general": "צפה בנתונים ובסטטיסטיקות של הפעילות במערכת",
@@ -24,6 +37,12 @@
     "title_meals": "סטטיסטיקות ארוחות",
     "description_meals": "צפה בנתונים ובסטטיסטיקות של הארוחות"
   },
+ "AnalyticsCard": {
+  "CompletedEventsCard": {
+    "title": "אירועים שהושלמו",
+    "description": "מספר אירועים שהסתיימו בהצלחה"
+  }
+ }, 
   "Login": {
     "email": "מייל",
     "password": "סיסמה",
@@ -132,8 +151,8 @@
     "when": "מתי",
     "delete": "מחק אירוע",
     "limited": "מוגבל",
-     "organizer":"organizer" ,
-   "participant":"participant"
+    "organizer": "organizer",
+    "participant": "participant"
   },
   "EventDetails": {
     "loading details": "טוען נתונים",
@@ -239,19 +258,10 @@
     "copyLink": "העתק קישור",
     "linkCopied": "הקישור הועתק"
   },
-  "MealEventView": {
-    "titleMealInvitation": "עבור למסך ההצטרפות לארוחה",
-    "join_meal": "הצטרף לארוחה זו",
-    "decline_meal": "לא תודה",
-    "meal_menu": "תפריט הארוחה",
-    "participants_list": "רשימת משתתפים",
-    "dish_name": "שם המנה",
-    "dish_brought_by": "מי מביא",
-    "participant_name": "שם משתתף",
-    "participant_diet": "מגבלת תזונה",
-    "none": "—",
-    "error_prefix": "שגיאה",
-    "Unknown error": "נתקל בשגיאה"
+  "NewUsersCard": {
+    "title": "משתמשים חדשים החודש",
+    "description": "משתמשים חדשים שנרשמו החודש",
+    "no_users": "אין משתמשים חדשים ב-30 הימים האחרונים"
   },
   "CreateMealTrain": {
     "next": "המשך",
@@ -395,30 +405,27 @@
       "unknownUser": "אינך מזוהה",
       "error": "הוספת הקטגוריה נכשלה :",
       "success": "הקטגוריה החדשה נוספה בהצלחה"
-    },
-    "Template": {
-      "create_event": "יצירת אירוע",
-      "choose_template": "בחר טמפלט",
-      "hide_a_peek": "הסתר הצצה",
-      "template_choosen": "בחירת טמפלט זה",
-      "peek": "הצצה",
-      "to_create_event": "ליצירת אירוע",
-      "choose": "-- בחר --",
-      "party": "מסיבה",
-      "army": "צבא",
-      "birthday": "יום הולדת",
-      "cancel": "ביטול"
-    },
-    "AppHome": {
-      "shabat_title": "סינכרון שבתות",
-      "shabat_second_title": "תיאום שבועי",
-      "shabat_description": "תאמו עם המשפחה והחברים איפה לבלות בשבת ובחגים",
-      "event_title": "תכנון אירועים ",
-      "event_second_title": "תיאום פוטלק (Potluck)",
-      "event_description": "ארגון אירועי פוטלאק עם תיאום חכם של מזון ומניעת כפילויות",
-      "meal_train_title": "רכבת ארוחות (meal train) ",
-      "meal_train_second_title": "תיאום טיפול",
-      "meal_train_description": "תמיכה במשפחות בזמנים מאתגרים עם תיאום הספקת ארוחות"
+    }
+  },
+  "Template": {
+    "create_event": "יצירת אירוע",
+    "choose_template": "בחר טמפלט",
+    "hide_a_peek": "הסתר הצצה",
+    "template_choosen": "בחירת טמפלט זה",
+    "peek": "הצצה",
+    "to_create_event": "ליצירת אירוע",
+    "choose": "-- בחר --",
+    "party": "מסיבה",
+    "army": "צבא",
+    "birthday": "יום הולדת",
+    "cancel": "ביטול"
+  },
+  "undoAction": {
+    "undoMainButton": "ביטול פעולה אחרונה",
+    "alerts": {
+      "noAction": "אין פעולות אחרונות",
+      "error": "אירעה שגיאה בעת ביטול הפעולה",
+      "success": "הפעולה בוטלה בהצלחה"
     }
   },
   "ShabbatSyncAnalytics": {
@@ -434,6 +441,59 @@
     "error": "שגיאה",
     "noData": "אין נתונים"
   },
+  "MealEventView": {
+    "titleMealInvitation": "עבור למסך ההצטרפות לארוחה",
+    "join_meal": "הצטרף לארוחה זו",
+    "decline_meal": "לא תודה",
+    "meal_menu": "תפריט הארוחה",
+    "participants_list": "רשימת משתתפים",
+    "dish_name": "שם המנה",
+    "dish_brought_by": "מי מביא",
+    "participant_name": "שם משתתף",
+    "participant_diet": "מגבלת תזונה",
+    "none": "—",
+    "error_prefix": "שגיאה",
+    "Unknown error": "נתקל בשגיאה",
+    "join_success_message": "🎉 הצטרפת בהצלחה! נשלח אליך מייל אישור...",
+    "joining_loading": "מצטרף...",
+    "waitlist_message": "⏳ האירוע מלא כרגע. נרשמת לרשימת ההמתנה, ונשלח אליך מייל. נחזיר אותך לדף האירוע בעוד 10 שניות...",
+    "dietary_restrictions": "מגבלות תזונתיות",
+    "event_details": "פרטי האירוע",
+    "ShareLocationFirst": {
+      "step_1_title": "שיתוף מיקום",
+      "step_2_title": "שיתוף התכניות שלך",
+      "step_indicator": "שלב",
+      "choose_location_title": "איזה מיקום ברצונך לשתף?",
+      "choose_location_subtitle": "תן לאחרים לדעת מתי אתה במקום הזה",
+      "continue_button": "המשך",
+      "share_created_title": "קישור לשיתוף נוצר! 🎉",
+      "share_created_subtitle": "שלח את זה למשפחה וחברים",
+      "sharing_label": "משתף:",
+      "whatsapp_button": "📱 וואטסאפ",
+      "copy_button": "📋 העתק קישור",
+      "back_home_button": "חזרה לדף הבית",
+      "copy_success": "הקישור הועתק!",
+      "no_location_alert": "אנא בחר מיקום",
+      "load_error": "טעינת המיקומים נכשלה. נסה שוב מאוחר יותר."
+    }
+  },
+  "ShareLocationFirst": {
+    "step_1_title": "שיתוף מיקום",
+    "step_2_title": "שיתוף התכניות שלך",
+    "step_indicator": "שלב",
+    "choose_location_title": "איזה מיקום ברצונך לשתף?",
+    "choose_location_subtitle": "תן לאחרים לדעת מתי אתה במקום הזה",
+    "continue_button": "המשך",
+    "share_created_title": "קישור לשיתוף נוצר! 🎉",
+    "share_created_subtitle": "שלח את זה למשפחה וחברים",
+    "sharing_label": "משתף:",
+    "whatsapp_button": "📱 וואטסאפ",
+    "copy_button": "📋 העתק קישור",
+    "back_home_button": "חזרה לדף הבית",
+    "copy_success": "הקישור הועתק!",
+    "no_location_alert": "אנא בחר מיקום",
+    "load_error": "טעינת המיקומים נכשלה. נסה שוב מאוחר יותר."
+  },
   "ExportMenuButton": {
     "export_options": "אפשרויות ייצוא",
     "choose_how": "בחר כיצד לייצא את התפריט",
@@ -444,8 +504,88 @@
     "export_sheets": "📊 ייצוא ל-Google Sheets",
     "export_sheets_desc": "צור גיליון בדרייב"
   },
+  "AppHome": {
+    "shabat_title": "סינכרון שבתות",
+    "shabat_second_title": "תיאום שבועי",
+    "shabat_description": "תאמו עם המשפחה והחברים איפה לבלות בשבת ובחגים",
+    "event_title": "תכנון אירועים ",
+    "event_second_title": "תיאום פוטלק (Potluck)",
+    "event_description": "ארגון אירועי פוטלאק עם תיאום חכם של מזון ומניעת כפילויות",
+    "meal_train_title": "רכבת ארוחות (meal train) ",
+    "meal_train_second_title": "תיאום טיפול",
+    "meal_train_description": "תמיכה במשפחות בזמנים מאתגרים עם תיאום הספקת ארוחות"
+  },
+  "ProfileSetting": {
+    "title": "פרופיל והגדרות",
+    "account_members": "חברי החשבון",
+    "invite_family": "הזמן בן משפחה",
+    "invite_description": " שלחו קישור כדי להוסיף מישהו לחשבון הזה",
+    "share_invite_link": "📱 שתף קישור הזמנה",
+    "my_locations": "המיקומים שלי",
+    "sharing_privacy": "שיתוף ופרטיות",
+    "add": "+ הוספה",
+    "edit": "עריכה",
+    "sharing_location":"קישור מיקום משותף עם אחרים"
+  },
+  "LocationModal": {
+    "editTitle": "עריכת מיקום",
+    "addTitle": "הוספת מיקום חדש",
+    "name": "שם",
+    "address": "כתובת",
+    "street": "רחוב",
+    "houseNumber": "מספר בית",
+    "city": "עיר",
+    "type": "סוג מיקום",
+    "selectType": "בחר סוג",
+    "home": "🏠 בית",
+    "parents": "👨‍👩‍👧‍👦 הורים",
+    "inlaws": "👰 חמות",
+    "friends": "👥 חברים",
+    "other": "📍 אחר",
+    "save": "שמירה",
+    "update": "עדכון"
+  },
+  "Errors": {
+    "unauthorized": "הגישה חסומה למשתמשים לא מחוברים. היכנס לחשבונך כדי להמשיך.",
+    "users": "אירעה שגיאה בעת טעינת המשתמשים. נסה שוב מאוחר יותר.",
+    "locations": "אירעה שגיאה בעת טעינת מיקומים. אנא נסה שוב.",
+    "general": "שגיאה בלתי צפויה. אנא נסה שוב או פנה לתמיכה."
+  },
+  "Success": {
+    "locationSaved": "📍 המיקום נשמר בהצלחה!",
+    "locationUpdated": "📍 המיקום עודכן בהצלחה!"
+  },
+  "Validation": {
+    "required": "יש למלא את כל השדות",
+    "house_number_numeric": "מספר הבית צריך להיות מספר בלבד",
+    "address_must_contain_number": "הכתובת חייבת להכיל מספר בית"
+  },
+  "MonthlyActiveUsersCard": {
+    "title": "משתמשים פעילים החודש",
+    "description": "מספר המשתמשים הפעילים החודש"
+  },
+  "common": {
+    "loading": "טוען",
+    "error": "שגיאה",
+    "failedToFetchData": "אירעה שגיאה בעת בקשת הנתונים",
+    "unexpectedError": "אירעה שגיאה לא צפויה",
+    "noData": "אין נתונים"
+  },
+  "shabbatMainAcreen":{
   
-  "AddHomeLocationShabbat": {
+  "going": "מגיע",
+  "maybe": "אולי",
+  "noSignal": "לא סימנת הגעה או התלבטות",
+  "noSignalGeneral":"אין אנשים שסימנו הגעה או התלבטות",
+  "noGoing":"אין אנשים שסימנו הגעה",
+  "noMaybe":"אין אנשים שסימנו התלבטות",
+  "tapDecide":"הקש כדי לראות פרטים ולהחליט",
+  "load":"טען עוד שבתות",
+  "endList":"הגעת לסוף הרשימה",
+  "loading":"טוען",
+  "status":"הסטטוס שלי"
+},
+"AddHomeLocationShabbat": {
     "add_first_location": "הוסף את המיקום הראשון שלך",
     "where_is_home": "איפה \"הבית\" שלך?",
     "main_location_subtitle": "זה יהיה המיקום הראשי שלך לתכנון שבת",
@@ -516,6 +656,4 @@
     "checklist_ready_to_share": "מוכנים לשיתוף עם חברים",
     "start_planning_button": "התחילו לתכנן את השבת הזו"
   }
-
-
 }
