@@ -23,5 +23,4 @@ i18n.use(LanguageDetector)  // Enables automatic language detection
         },
 
     });
-
-export default i18n;    
+export default i18n;   
