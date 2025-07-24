@@ -4,52 +4,83 @@ import { v4 as uuidv4 } from 'uuid';
 import { columnMappings, mapKeys } from './column.mapper';
 import { createMealTrainDate } from '../services/mealTrainDates.service';
 const { toCamel, toSnake } = columnMappings.meal_train;
-export async function getMealTrainsForUser(userId: string) {
-    // שליפת כל ה-meal_train_id שבהם המשתמש מתנדב
-    const { data: volunteerDates } = await supabase
-        .from('meal_train_dates')
-        .select('meal_train_id')
-        .eq('volunteer_user_id', userId);
-    const volunteerTrainIds = volunteerDates?.map((row: any) => row.meal_train_id) || [];
-    // שליפת כל ה-meal trains שהמשתמש אדמין בהם
-    const { data: adminTrains, error: adminError } = await supabase
-        .from('meal_trains')
-        .select(`  * `)
-        .eq('admin_user_id', userId);
-    if (adminError) throw adminError;
-    // שליפת כל ה-meal trains שהמשתמש מתנדב בהם
-    let volunteerTrains: any[] = [];
-    if (volunteerTrainIds.length) {
-        const { data: vData, error: vError } = await supabase
-            .from('meal_trains')
-            .select(`* `)
-            .in('id', volunteerTrainIds);
-        if (vError) throw vError;
-        volunteerTrains = vData || [];
+
+export async function getMealTrainsForUser(userId: string, userRole: string) {
+  // שליפת כל ה-meal_train_id שבהם המשתמש מתנדב
+  const { data: volunteerDates } = await supabase
+    .from('meal_train_dates')
+    .select('meal_train_id')
+    .eq('volunteer_user_id', userId);
+  const volunteerTrainIds = volunteerDates?.map((row: any) => row.meal_train_id) || [];
+  // שליפת כל ה-meal trains שהמשתמש אדמין בהם
+  const { data: adminTrains, error: adminError } = await supabase
+    .from('meal_trains')
+    .select(`  * `)
+    .eq('admin_user_id', userId);
+  if (adminError) throw adminError;
+  // שליפת כל ה-meal trains שהמשתמש מתנדב בהם
+  let volunteerTrains: any[] = [];
+  if (volunteerTrainIds.length) {
+    const { data: vData, error: vError } = await supabase
+      .from('meal_trains')
+      .select(`* `)
+      .in('id', volunteerTrainIds);
+    if (vError) throw vError;
+    volunteerTrains = vData || [];
+  }
+  // איחוד ומיון (הסרת כפילויות)
+  let allTrains = [...(adminTrains || []), ...volunteerTrains]
+    .filter((v, i, a) => a.findIndex(t => t.id === v.id) === i)
+    .sort((a, b) => new Date(b.start_date).getTime() - new Date(a.start_date).getTime());
+  if (userRole === 'administator') {
+    const { data: data, error: Error } = await supabase
+      .from('meal_trains')
+      .select(`* `)
+      .order('start_date', { ascending: false });
+    if (Error) throw Error;
+    allTrains = data;
+  }
+  for (const train of allTrains) {
+    const { data: mealTrainDates, error: datesError } = await supabase
+      .from('meal_train_dates')
+      .select('*')
+      .eq('meal_train_id', train.id);
+    if (datesError) {
+      throw datesError;
     }
-    // איחוד ומיון (הסרת כפילויות)
-    const allTrains = [...(adminTrains || []), ...volunteerTrains]
-        .filter((v, i, a) => a.findIndex(t => t.id === v.id) === i)
-        .sort((a, b) => new Date(b.start_date).getTime() - new Date(a.start_date).getTime());
-    // שליפת שמות אדמינים
-    const adminIds = [...new Set(allTrains.map((m: any) => m.admin_user_id))];
-    const { data: admins } = await supabase
-        .from('users')
-        .select('id, name')
-        .in('id', adminIds);
-    // מיפוי סופי עם role
-    const result = allTrains.map((m: any) => {
-        let role = 'viewer';
-        if (m.admin_user_id === userId) role = 'admin';
-        else if (volunteerTrainIds.includes(m.id)) role = 'volunteer';
-        return {
-            ...m,
-            admin_name: admins?.find((a: any) => a.id === m.admin_user_id)?.name || '',
-            role,
-        };
-    });
-    return result;
+    const startDate = new Date((train as any).start_date);
+    const endDate = new Date((train as any).end_date);
+    const timeDifference = endDate.getTime() - startDate.getTime();
+    const totalDates = Math.ceil(timeDifference / (1000 * 3600 * 24)) + 1; // הוסף 1 כדי לכלול את היום הראשון
+    const bookedDates = mealTrainDates.filter(date => date.volunteer_user_id !== null).length;
+    const availableDates = totalDates - bookedDates;
+    train.progress = {
+      total_dates: totalDates,
+      booked_dates: bookedDates,
+      available_dates: availableDates
+    }
+  }
+  // שליפת שמות אדמינים
+  const adminIds = [...new Set(allTrains.map((m: any) => m.admin_user_id))];
+  const { data: admins } = await supabase
+    .from('users')
+    .select('id, name')
+    .in('id', adminIds);
+  // מיפוי סופי עם role
+  const result = allTrains.map((m: any) => {
+    let role = 'viewer';
+    if (m.admin_user_id === userId) role = 'admin';
+    else if (volunteerTrainIds.includes(m.id)) role = 'volunteer';
+    return {
+      ...m,
+      admin_name: admins?.find((a: any) => a.id === m.admin_user_id)?.name || '',
+      role,
+    };
+  });
+  const mapped = (result || []).map(x => mapKeys(x, toCamel as unknown as Record<string, keyof MealTrains>));
+  return mapped;
 }
+
 
 
 
@@ -71,25 +102,25 @@ export async function createMealTrain(mealtrain: Omit<MealTrains, 'id'>): Promis
     data,
     toCamel as unknown as Record<string, keyof MealTrains>
   );
-    const meal_train_id = mealTrain.id;
+  const meal_train_id = mealTrain.id;
 
-    // 2. יוצרים את טווח התאריכים
-    const dates: Date[] = generateDateRange(mealtrain.startDate, mealtrain.endDate);
+  // 2. יוצרים את טווח התאריכים
+  const dates: Date[] = generateDateRange(mealtrain.startDate, mealtrain.endDate);
 
-dates.map(x=>{
-    const i:Omit<MealTrainDates, 'id'>={
-        date:x,
-        volunteerUserId:null,
-          volunteerName:"",
-          mealDescription:"",
-      mealTrainId:meal_train_id,
-      notes:"",
-      reminderDays:1,
-      createdAt:new Date()
+  dates.map(x => {
+    const i: Omit<MealTrainDates, 'id'> = {
+      date: x,
+      volunteerUserId: null,
+      volunteerName: "",
+      mealDescription: "",
+      mealTrainId: meal_train_id,
+      notes: "",
+      reminderDays: 1,
+      createdAt: new Date()
     }
-      createMealTrainDate(i)
-})
-    return mealTrain;
+    createMealTrainDate(i)
+  })
+  return mealTrain;
 }
 
 // פונקציית עזר: מייצרת מערך תאריכים בין start ל־end כולל, בפורמט Date
@@ -106,26 +137,26 @@ function generateDateRange(start: Date, end: Date): Date[] {
   return result;
 }
 export async function getMealTrainById(id: string): Promise<MealTrains | null> {
-   console. log("getMealTrainById", id);
-    const { data: mealtain, error } = await supabase
-        .from("meal_trains")
-        .select(`
+  console.log("getMealTrainById", id);
+  const { data: mealtain, error } = await supabase
+    .from("meal_trains")
+    .select(`
         *,
         meal_train_dates(*)
       `)
-        .eq('id', id)
-        .single()
-    if (error) {
-        if (error.code === 'PGRST116') return null;
-        throw new Error(error.message);
-    }
+    .eq('id', id)
+    .single()
+  if (error) {
+    if (error.code === 'PGRST116') return null;
+    throw new Error(error.message);
+  }
 
-    if (!mealtain) return null;
+  if (!mealtain) return null;
 
-    return mapKeys<MealTrains>(mealtain, toCamel as unknown as Record<string, keyof MealTrains>);
+  return mapKeys<MealTrains>(mealtain, toCamel as unknown as Record<string, keyof MealTrains>);
 }
 export async function getMealTrainDate(volunteerUserId: string, mealTrainDateId: string) {
-  
+
   const { data, error } = await supabase
     .from('meal_train_dates')
     .select(`

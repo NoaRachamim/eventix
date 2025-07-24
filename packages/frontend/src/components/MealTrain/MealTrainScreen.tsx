@@ -20,7 +20,7 @@ function MealTrainScreen() {
         setMealTrains(trains);
       } catch (err: any) {
         console.error(err);
-        setError('שגיאה בטעינת רכבות ארוחות');
+        setError(t('MyMealTrain.error_loading_mealTrain'));
       } finally {
         setLoading(false);
       }
@@ -38,7 +38,7 @@ function MealTrainScreen() {
 
   return (
     <div dir="rtl" className="bg-[#f8f9fa] min-h-screen">
-      <div className="sticky top-0 bg-white p-4 border-b border-gray-200 flex justify-between items-center z-50">
+      <div className="bg-white p-4 border-b border-gray-200 flex justify-between items-center z-50">
         <h1 className="text-xl font-semibold text-gray-800">{t('MyMealTrain.my_meal_trains')}</h1>
         <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-1 rounded-full text-sm font-semibold">
           {t('MyMealTrain.create_meal_train')}

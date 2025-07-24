@@ -551,7 +551,8 @@
     "no_meal_trains": "אין רכבות ארוחות זמינות",
     "try_filtering": "נסה לסנן בדרך אחרת או צור אחת חדשה",
     "search_placeholder": "חיפוש לפי שם משפחה",
-    "loading": "טוען רכבות ארוחות..."
+    "loading": "טוען ארוחות...",
+    "error_loading_mealTrain":"שגיאה בטעינת הארוחות"
   },
   "MealTrainCard": {
     "status": {
@@ -572,9 +573,17 @@
     "thanks": "תודות",
     "date_range": "טווח תאריכים",
     "people_count": "מספר משתתפים",
-    "delivery_time": "שעת משלוח",
+    "delivery_time": "זמן משלוח",
     "dietary_info": "העדפות תזונה",
+    "no_dietary_info": "אין העדפות תזונה",
     "adults": "מבוגרים",
-    "children": "ילדים"
+    "children": "ילדים",
+    "progress": "התקדמות",
+    "my_meal": "הארוחה שלי",
+    "role":{
+      "admin": "מנהל",
+      "volunteer": "מתנדב",
+      "viewer": "צופה"
+    }
   }
 }

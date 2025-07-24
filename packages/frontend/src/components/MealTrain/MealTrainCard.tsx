@@ -1,12 +1,12 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { MealTrains } from '@eventix/shared';
-
-import { format, differenceInCalendarDays } from 'date-fns';
+import { MealTrainWithRole } from '@eventix/shared/src';
+import { format, differenceInCalendarDays, isBefore, isAfter } from 'date-fns';
 import { he, enUS } from 'date-fns/locale';
 import i18n from '../../i18n/i18n';
+import { useNavigate } from 'react-router-dom';
+import classNames from 'classnames';
 
-// פונקציה לפורמט תאריכים רב לשוני
 function formatDateRange(startDate: Date | string, endDate: Date | string, language: string): string {
     const start = typeof startDate === 'string' ? new Date(startDate) : startDate;
     const end = typeof endDate === 'string' ? new Date(endDate) : endDate;
@@ -14,75 +14,168 @@ function formatDateRange(startDate: Date | string, endDate: Date | string, langu
     if (isNaN(start.getTime()) || isNaN(end.getTime())) return '---';
 
     const locale = language.startsWith('he') ? he : enUS;
-    const startDay = format(start, 'd', { locale });
-    const endDay = format(end, 'd', { locale });
-    const monthName = format(end, 'LLLL', { locale });
     const daysCount = differenceInCalendarDays(end, start) + 1;
 
-    if (language.startsWith('he')) {
-        const dayLabel = daysCount === 1 ? 'יום' : 'ימים';
-        return `${endDay}-${startDay} ב${monthName} (${daysCount} ${dayLabel})`;
+    const sameMonth = start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear();
+
+    const formatDayMonth = (date: Date) => {
+        const day = format(date, 'd', { locale });
+        const month = format(date, 'LLLL', { locale });
+        return language.startsWith('he') ? `${day} ב${month}` : `${month} ${day}`;
+    };
+
+    let rangeStr: string;
+
+    if (sameMonth) {
+        const startDay = format(start, 'd', { locale });
+        const endDay = format(end, 'd', { locale });
+        const month = format(end, 'LLLL', { locale });
+        rangeStr = language.startsWith('he')
+            ? `${endDay}-${startDay} ב${month}`
+            : `${startDay}-${endDay} ${month}`;
     } else {
-        const dayLabel = daysCount === 1 ? 'day' : 'days';
-        return `${startDay}-${endDay} ${monthName} (${daysCount} ${dayLabel})`;
+        const startStr = formatDayMonth(start);
+        const endStr = formatDayMonth(end);
+        rangeStr = language.startsWith('he')
+            ? `${startStr} - ${endStr}`
+            : `${startStr} - ${endStr}`;
     }
+
+    const daysText = language.startsWith('he')
+        ? `${daysCount} ${daysCount === 1 ? 'יום' : 'ימים'}`
+        : `${daysCount} ${daysCount === 1 ? 'day' : 'days'}`;
+
+    return `${rangeStr} (${daysText})`;
 }
 
 
-
 interface Props {
-    train: MealTrains;
+    train: MealTrainWithRole;
 }
 
 export default function MealTrainCard({ train }: Props) {
     const { t }: { t: (key: string) => string } = useTranslation();
-
+    const navigate = useNavigate();
     const language = i18n.language;
-    let formattedDateRange = '---';
 
-    if (train.startDate && train.endDate) {
-        formattedDateRange = formatDateRange(train.startDate, train.endDate, language);
-    }
-    
+    const start = new Date(train.startDate);
+    const end = new Date(train.endDate);
+    const now = new Date();
+
+    // סטטוס: פעיל / עתידי / הושלם
+    let status: 'active' | 'upcoming' | 'completed' = 'upcoming';
+    if (isBefore(end, now)) status = 'completed';
+    else if (isBefore(start, now) && isAfter(end, now)) status = 'active';
+
+    const statusLabel = {
+        active: t('MealTrainCard.status.active'),
+        upcoming: t('MealTrainCard.status.upcoming'),
+        completed: t('MealTrainCard.status.completed'),
+    }[status];
+
+    const statusClasses = {
+        active: 'text-green-600',
+        upcoming: 'text-blue-600',
+        completed: 'text-gray-600',
+    };
+
+    const roleLabel = {
+        admin: t('MealTrainCard.role.admin'),
+        volunteer: t('MealTrainCard.role.volunteer'),
+        viewer: t('MealTrainCard.role.viewer')
+    }[train.role];
+
+    const roleColor = {
+        admin: 'bg-blue-100 text-blue-800',
+        volunteer: 'bg-green-100 text-green-800',
+        viewer: 'bg-orange-100 text-orange-800'
+    }[train.role];
+
+    const formattedDateRange = formatDateRange(train.startDate, train.endDate, language);
+    const total = train.progress?.total_dates || 0;
+    const booked = train.progress?.booked_dates || 0;
+    const progressPercent = total ? (booked / total) * 100 : 0;
 
     return (
         <div className="bg-white rounded-xl shadow mb-4 overflow-hidden">
+
             <div className="p-4 border-b">
-                <div className="text-lg font-bold text-gray-800 mb-1">{train.name}</div>
-                <div className="text-sm text-gray-500">{t('MealTrainCard.date_range')}: {formattedDateRange}</div>
+                <div className="flex justify-between items-center mb-1">
+                    <h2 className="text-lg font-bold text-gray-800">{train.name}</h2>
+                    <span className={`text-xs px-2 py-1 rounded-full font-medium ${roleColor}`}>
+                        {roleLabel}
+                    </span> 
+                </div>
+                <div className={`text-sm font-bold text-right ${statusClasses[status]}`}>
+                    {statusLabel}
+                </div>
+                {/* <p className="text-sm text-gray-500 mt-1">{t('MealTrainCard.date_range')}: {formattedDateRange}</p> */}
             </div>
 
             <div className="px-4 pb-4 pt-2 text-sm text-gray-700 space-y-2">
                 <div className="flex items-center">
-                    <div className="w-4 ml-2">📍</div>
-                    <div>{train.address}</div>
-                </div>
-                {/* <div className="flex items-center">
-                   <div className="w-4 ml-2">📅</div>
-                    <div className="font-bold">{train.dateRange}</div>
-                 </div> */}
-                <div className="flex items-center">
-                    <div className="w-4 ml-2">👥</div>
-                    <div>{t('MealTrainCard.people_count')}: {train.adults} {t('MealTrainCard.adults')} + {train.childrens} {t('MealTrainCard.children')}</div>
-                </div>
-                <div className="flex items-center">
-                    <div className="w-4 ml-2">🕐</div>
-                    <div>{t('MealTrainCard.delivery_time')}: {train.deliveryTime}</div>
-                </div>
-                <div className="flex items-center">
-                    <div className="w-4 ml-2">🥗</div>
-                    <div>{t('MealTrainCard.dietary_info')}: {train.dietaryInfo}</div>
+                    <span className="w-4 ml-2">📍</span>
+                    <span>{train.address}</span>
                 </div>
 
+                <div className="flex items-center">
+                    <span className="w-4 ml-2">📅</span>
+                    <span className="font-bold">{formattedDateRange}</span>
+                </div>
+
+                <div className="flex items-center">
+                    <span className="w-4 ml-2">👥</span>
+                    <span>
+                        {t('MealTrainCard.people_count')}: {train.adults} {t('MealTrainCard.adults')} + {train.childrens} {t('MealTrainCard.children')}
+                    </span>
+                </div>
+
+                <div className="flex items-center">
+                    <span className="w-4 ml-2">🕐</span>
+                    <span>{t('MealTrainCard.delivery_time')}: {train.deliveryTime}</span>
+                </div>
+
+                <div className="flex items-center">
+                    <span className="w-4 ml-2">🥗</span>
+                    <span className={classNames(!train.dietaryInfo && 'text-gray-400 italic')}>
+                        {train.dietaryInfo || t('MealTrainCard.no_dietary_info')}
+                    </span>
+                </div>
+
+                {/* פס התקדמות */}
+                <div className="mt-2">
+                    <div className="text-xs mb-1">{t('MealTrainCard.registration_progress')}: {booked}/{total} {t('MealTrainCard.meals')}</div>
+                    <div className="w-full h-2 bg-gray-200 rounded">
+                        <div className="h-2 bg-green-500 rounded" style={{ width: `${progressPercent}%` }}></div>
+                    </div>
+                </div>
+
+                {/* כפתורים */}
                 <div className="mt-3 flex gap-2">
-                    <button className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-sm font-semibold">
+                    <button
+                        className="flex-1 px-4 py-2 bg-gray-100 text-gray-800 rounded-md hover:bg-gray-200 text-sm font-semibold"
+                        onClick={() => navigate(`/meal-trains/${train.id}`)}
+                    >
                         {t('MealTrainCard.view')}
                     </button>
-                    <button className="flex-1 px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300 text-sm font-semibold">
-                        {t('MealTrainCard.share')}
-                    </button>
+                    {train.role === 'admin' ? (
+                        <button
+                            className="flex-1 px-4 py-2 bg-gray-300 text-gray-900 rounded-md hover:bg-gray-400 text-sm font-semibold"
+                            onClick={() => navigate(`/meal-trains/${train.id}/manage`)}
+                        >
+                            {t('MealTrainCard.manage')}
+                        </button>
+                    ) : (
+                        <button
+                            className="flex-1 px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 text-sm font-semibold"
+                            onClick={() => navigate(`/meal-trains/${train.id}/my-hosting`)}
+                        >
+                            {t('MealTrainCard.my_meal')}
+                        </button>
+                    )}
                 </div>
             </div>
         </div>
     );
 }
+

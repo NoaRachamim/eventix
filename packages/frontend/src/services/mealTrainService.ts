@@ -2,6 +2,7 @@ import axios from 'axios';
 import { getRequest, postRequest } from './apiServices';
 import { MealTrainResponse, MealTrains } from '@eventix/shared';
 import { MealTrainWithRole } from '@eventix/shared/src';
+import { c } from 'framer-motion/dist/types.d-Bq-Qm38R';
 
 
 
@@ -20,7 +21,8 @@ export const MealTrainService = {
 
   getMyMealTrains: async (): Promise<MealTrainWithRole[]> => {
     const response = await getRequest<MealTrainWithRole[]>('/meal_train');
-    return response; // כי getRequest כבר מחזיר רק את ה־data
+    console.log('MealTrainService getMyMealTrains response:', response);
+    return response;
   }
 
 }

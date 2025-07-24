@@ -358,6 +358,10 @@ export interface connectionLocations{
 }
 export interface MealTrainWithRole extends MealTrains {
   role: 'admin' | 'volunteer' | 'viewer';
+   progress?: {
+    total_dates: number;
+    booked_dates: number;
+  };
 }
 
 export interface MealTrainResponse extends BaseResponse{

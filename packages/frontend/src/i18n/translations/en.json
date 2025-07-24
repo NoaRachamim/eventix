@@ -519,7 +519,8 @@
     "no_meal_trains": "No meal trains available",
     "try_filtering": "Try filtering another way or create a new one",
     "search_placeholder": "Search by last name",
-    "loading": "Loading meal trains..."
+    "loading": "Loading meal trains...",
+    "error_loading_mealTrain": "Error load MealTrains"
   },
   "MealTrainCard": {
     "status": {
@@ -542,7 +543,15 @@
     "people_count": "People Count",
     "delivery_time": "Delivery Time",
     "dietary_info": "Dietary Info",
+    "no_dietary_info": "No dietary info",
     "adults": "Adults",
-    "children": "Children"
+    "children": "Children",
+    "progress": "Progress",
+    "my_meal": "My Meal",
+    "role":{
+      "admin": "Admin",
+      "volunteer": "Volunteer",
+      "viewer": "Viewer"
+    }
   }
 }
