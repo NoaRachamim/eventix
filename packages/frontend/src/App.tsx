@@ -1,10 +1,10 @@
+import './App.css';
 import { CssBaseline } from '@mui/material';
 import { enUS, heIL } from '@mui/material/locale';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { createContext, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
-import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import './App.css';
 import Analytics from './components/Analytics';
@@ -13,6 +13,9 @@ import EventShareRouter from './components/EventShare/EventShareRouter';
 import EventsList from './components/EventsList';
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
+import AcquisitionChart from './components/AcquisitionChart';
+import { ToastContainer } from 'react-toastify';
+
 import ProfileSettings from './components/Shabatix/ProfileSetting';
 // 🧩 Context לשיתוף WebSocket
 
@@ -37,9 +40,12 @@ import ShabbatStatisticsCard from './components/ShabbatStatistics';
 
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
+
 function App() {
+  const { t } = useTranslation();
   const { i18n } = useTranslation();
-  const [socket, setSocket] = useState<WebSocket | null>(null);  // יצירת theme לפי שפה
+  const [socket, setSocket] = useState<WebSocket | null>(null);
+
 
   // יוצרים את ה-theme דינמית לפי השפה הנוכחית
   const theme = useMemo(() => {
@@ -50,32 +56,35 @@ function App() {
         direction,
       }, locale);
   }, [i18n.language]);
+
   useEffect(() => {
     const dir = i18n.language === 'he' ? 'rtl' : 'ltr';
     document.documentElement.dir = dir;
     document.documentElement.lang = i18n.language;
   }, [i18n.language]);
-  // יצירת חיבור ל־WebSocket
+
+  // יצירת WebSocket וחיבור
   useEffect(() => {
     const ws = new WebSocket('ws://localhost:8080');
     ws.onopen = () => {
-      console.log(':white_check_mark: התחברנו ל־WebSocket');
-      ws.send('שלום מהקליינט :tada:');
+      console.log('✅ התחברנו ל־WebSocket');
+      ws.send('שלום מהקליינט 🎉');
       setSocket(ws);
     };
     ws.onmessage = (event) => {
       console.log(':incoming_envelope: הודעה מהשרת:', event.data);
     };
     ws.onclose = () => {
-      console.log(':lock: נותק מהשרת');
+      console.log('🔒 נותק מהשרת');
       setSocket(null);
     };
     ws.onerror = (error) => {
-      console.error(':exclamation: שגיאת WebSocket:', error);
+      console.error('❗ שגיאת WebSocket:', error);
       setSocket(null);
     };
     return () => ws.close();
   }, []);
+
   return (
     <SocketContext.Provider value={socket}>
       <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>

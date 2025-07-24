@@ -111,7 +111,7 @@ export async function handleMenuAction(req: JwtPayload, res: Response) {
           return res.status(500).send("שגיאה פנימית בעת שינוי מיקום המנה/הקטגוריה");
         return res.status(result.status).send(result.body);
       case 'undo_action':
-        result = await undoAction(menuAction, user);
+        result = await undoAction(menuAction,user);
         if (!result)
           return res.status(500).send("שגיאה פנימית בעת ביטול פעולה");
         return res.status(result.status).send(result.body);

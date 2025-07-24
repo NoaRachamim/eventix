@@ -152,7 +152,6 @@
     "delete success": "Event deleted successfully",
     "delete error": "Error deleting event"
   },
-
   "MenuDisplay": {
     "loading": "Loading menu...",
     "title": "Menu for",
@@ -165,42 +164,130 @@
     "unassign": "Unassign",
     "assign_to_user": "Assign",
     "no_dishes_in_category": "No dishes in this category.",
-    "no_event_id": "No event ID provided."
+    "no_event_id": "No event ID provided.",
+    "editdish": " ✏️  edit dish",
+    "removedish": " 🗑️ remove dish ",
+    "error_drag_dish": "You cannot move a dish to a different category",
+    "add_dish": "Add Dish"
   },
-  
-    "EditEvent": {
-      "create event": "create event",
-    "create new event":"create new event",
-      "edit event": "Edit Event",
-      "title": "Title",
-      "description": "Description",
-      "location": "Location",
-      "date": "Date",
-      "time": "& Time",
-      "language": "Language",
-      "select language": "Select Language",
-      "meal type": "Meal Type",
-      "select meal type": "Select Meal Type",
-      "meal types": {
-        "meat": "Meat",
-        "dairy": "Dairy",
-        "vegetarian": "Vegetarian",
-        "vegan": "Vegan",
-        "kosher": "Kosher",
-        "bbq": "BBQ",
-        "other": "Other"
-      },
-      "expected count": "Expected Count",
-      "is limited": "Is count of people limited?",
-       "yes": "yes",
-    "no": "no",
-      "duplicate event": "Duplicate Event",
-      "save": "Save Changes",
-      "cancel": "Cancel",
-      "image":"image"
+  "addDish": {
+    "alert": {
+      "error": "Failed to add dish:",
+      "success": "Dish added successfully!",
+      "unknownEvent": "Unknown event",
+      "unknownUser": "Unknown user"
     },
-
-  
+    "inCorrectInput": {
+      "nothing": "Please enter a name for the dish",
+      "short": "Dish name is too short",
+      "startDigit": "Dish name cannot start with a digit"
+    },
+    "insertNewDish": "Enter a new dish",
+    "newDishPlaceholder": "e.g., Vegan stir-fry",
+    "mainButtonName": "Add Dish",
+    "addButton": "Add",
+    "cancelButton": "Cancel"
+  },
+  "Menu suggestions": {
+    "title": "🍽️ Menu suggestions:",
+    "icecream": "ice cream",
+    "icenote": "ice cream vanil with peanuts",
+    "mafrum": "mafrum",
+    "manote": "Mom's food, perfect for Shabbat",
+    "ravyoly": "ravyoly",
+    "ravnote": "ravyoly full of sweet potato",
+    "ban": "ban",
+    "bannote": "Steamed bread stuffed with meat",
+    "pizza": "pizza",
+    "pizzanote": "Crispy bread topped with tomato paste, yellow cheese and toppings of your choice",
+    "nodels": "nodels",
+    "nodnote": "Noodles mixed with vegetables and meat stir-fried in a sweet sauce",
+    "fishandchips": "fish and chips",
+    "fishnote": "Fried fish pieces with chips",
+    "pancake": "pancake",
+    "pancnote": "Soft fried pancakes with maple or chocolate sauce",
+    "cuscus": "Couscous with vegetables",
+    "cuscusnote": "A classic Moroccan dish that no one dislikes",
+    "borecas": "Meat borax",
+    "borenote": "Puff pastry stuffed with meat",
+    "chiken": "spring chicken",
+    "chiknote": "Chicken in sweet and sour sauce"
+  },
+  "messages": {
+    "categoryUpdated": " Category updated successfully",
+    "categoryDeleted": " Category deleted successfully",
+    "updateFailed": " Failed to update category",
+    "deleteFailed": " Failed to delete category"
+  },
+  "confirm": {
+    "deleteCategory": "Are you sure you want to delete this category and all its dishes?",
+    "deleteWarning": "This action cannot be undone.",
+    "deleteEvent": "Are you sure you want to delete this event?"
+  },
+  "RemoveDish": {
+    "title": "delete dish",
+    "text": "are you sure you want to delete this dish",
+    "delete": "delete",
+    "cancel": "cancel",
+    "succeed": "delete",
+    "succeedmassage": "The dish was deleted successfully",
+    "error": "error",
+    "errormassage": "An error occurred while deleting the batch"
+  },
+  "EditDish": {
+    "title": "edit dish",
+    "name": "name",
+    "notes": "notes",
+    "tags": "tags",
+    "save": "save",
+    "cancel": "cancel",
+    "emptyname": "tha name cant be empty",
+    "succeed": "succeed",
+    "succeedmassage": "The dish was updated successfully",
+    "error": "error",
+    "errormassage": "Failed to update the package"
+  },
+  "swal": {
+    "edit_title": "Edit Category Name",
+    "edit_input": "Enter the new name for the category",
+    "edit_confirm": "Update",
+    "edit_cancel": "Cancel",
+    "edit_empty": " Category name cannot be empty"
+  },
+  "button": {
+    "cancel": "Cancel",
+    "delete": "Delete"
+  },
+  "category": {
+    "edit": "Edit Category",
+    "delete": "Delete Category"
+  },
+  "EditEvent": {
+    "edit event": "Edit Event",
+    "title": "Title",
+    "description": "Description",
+    "location": "Location",
+    "date": "Date",
+    "time": "& Time",
+    "language": "Language",
+    "select language": "Select Language",
+    "meal type": "Meal Type",
+    "select meal type": "Select Meal Type",
+    "meal types": {
+      "meat": "Meat",
+      "dairy": "Dairy",
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan",
+      "kosher": "Kosher",
+      "bbq": "BBQ",
+      "other": "Other"
+    },
+    "expected count": "Expected Count",
+    "is limited": "Is Limited",
+    "duplicate event": "Duplicate Event",
+    "save": "Save Changes",
+    "cancel": "Cancel"
+  },
   "EventExpired": {
     "error_title": "Error",
     "expired_message": "This event has been cancelled or has already passed.",
@@ -595,6 +682,30 @@
     "required": "Please fill in all fields",
     "house_number_numeric": "House number must be numeric only",
     "address_must_contain_number": "Address must contain a house number"
+  },
+  "addDishForm": {
+    "title": "Add New Dish",
+    "namePlaceholder": "Dish Name",
+    "descriptionPlaceholder": "Description",
+    "selectCategory": "Select Category",
+    "tagsLabel": "Tags",
+    "submitButton": "Submit",
+    "cancelButton": "Cancel",
+    "errors": {
+      "nameAndCategoryRequired": "Dish name and category are required fields",
+      "eventIdRequired": "eventId is a required field",
+      "userIdRequired": "userId is a required field",
+      "serverError": "Error submitting to server"
+    }
+  },
+  "tags": {
+    "Gluten": "Gluten",
+    "peanuts": "Peanuts",
+    "soya": "Soy",
+    "milk": "Milk",
+    "eggs": "Eggs",
+    "kosher": "Kosher",
+    "vegan": "Vegan"
   }
 },
 "ShareLocationSecond": {

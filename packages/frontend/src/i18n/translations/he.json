@@ -219,7 +219,7 @@
     "cancel": "ביטול",
     "image": "תמונה"
   },
-  "MenuDisplay": {
+"MenuDisplay": {
     "loading": "טוען תפריט...",
     "title": "תפריט",
     "no_items": "אין קטגוריות או מנות להצגה.",
@@ -231,8 +231,105 @@
     "unassign": "הסר שיוך",
     "assign_to_user": "שייך",
     "no_dishes_in_category": "אין מנות לקטגוריה זו.",
-    "no_event_id": "לא סופק מזהה אירוע."
+    "no_event_id": "לא סופק מזהה אירוע.",
+    "editdish": " ✏️ עריכת מנה",
+    "removedish": " 🗑️ מחיקת מנה",
+    "error_drag_dish": "אי אפשר להעביר מנה לקטגוריה אחרת",
+    "add_dish": "הוסף מנה"
   },
+  "addDish": {
+    "alert": {
+      "error": "שגיאה בהוספת מנה:",
+      "success": "המנה נוספה בהצלחה!",
+      "unknownEvent": "אירוע לא ידוע",
+      "unknownUser": "משתמש לא ידוע"
+    },
+    "inCorrectInput": {
+      "nothing": "יש להזין שם למנה",
+      "short": "השם קצר מדי",
+      "startDigit": "השם אינו יכול להתחיל בספרה"
+    },
+    "insertNewDish": "הזן מנה חדשה",
+    "newDishPlaceholder": "לדוגמה: מוקפץ טבעוני",
+    "mainButtonName": "הוסף מנה",
+    "addButton": "הוספה",
+    "cancelButton": "ביטול"
+  },
+  "messages": {
+    "categoryUpdated": " הקטגוריה עודכנה בהצלחה",
+    "categoryDeleted": " הקטגוריה נמחקה בהצלחה",
+    "updateFailed": " העדכון נכשל",
+    "deleteFailed": " המחיקה נכשלה"
+  },
+  "confirm": {
+    "deleteCategory": "האם אתה בטוח שברצונך למחוק את הקטגוריה וכל המנות שבה?",
+    "deleteWarning": "פעולה זו אינה ניתנת לביטול.",
+    "deleteEvent": "האם אתה בטוח שברצונך למחוק את האירוע?"
+  },
+  "swal": {
+    "edit_title": "ערוך שם קטגוריה",
+    "edit_input": "הכנס שם חדש לקטגוריה",
+    "edit_confirm": "עדכן",
+    "edit_cancel": "בטל",
+    "edit_empty": " שם קטגוריה לא יכול להיות ריק"
+  },
+  "button": {
+    "cancel": "בטל",
+    "delete": "מחק"
+  },
+  "category": {
+    "edit": "ערוך קטגוריה",
+    "delete": "מחק קטגוריה"
+  },
+  "RemoveDish": {
+    "title": "מחיקת מנה",
+    "text": "האם את/ה בטוח שברצונך למחוק את המנה ",
+    "delete": "מחק",
+    "cancel": "ביטול",
+    "succeed": "נמחק",
+    "succeedmassage": "המנה נמחקה בהצלחה",
+    "error": "שגיאה",
+    "errormassage": "אירעה שגיאה בעת מחיקת המנה"
+  },
+  "EditDish": {
+    "title": "עריכת מנה",
+    "name": "שם",
+    "notes": "הערות:",
+    "tags": "תגיות",
+    "save": "שמור",
+    "cancel": "ביטול",
+    "emptyname": "שם מנה לא יכול להיות ריק",
+    "succeed": "הצלחה",
+    "succeedmassage": "המנה עודכנה בהצלחה",
+    "error": "שגיאה",
+    "errormassage": "נכשל בעדכון המנה"
+  },
+  "Menu suggestions": {
+    "title": "🍽️ מנות מומלצות:",
+    "icecream": "גלידה",
+    "icenote": "גלידת וניל עם בוטנים",
+    "mafrum": "מפרום",
+    "manote": "אוכל של אמא,מושלם לכבוד שבת",
+    "ravyoly": "רביולי",
+    "ravnote": "רביולים ממולאים בבטטה מתוקה",
+    "ban": "באן",
+    "bannote": "לחם מאודה מומלא בשר מפורק ברוטב חמוץ מתוק",
+    "pizza": "פיצה",
+    "pizzanote": "בצק קריספי ומעליו רוטב עגבניות וגבינה צהובה עם מגוון של תוספות",
+    "nodels": "נודלס",
+    "nodnote": "נודלס מוקפץ עם יקרות ברוטב חמוץ מתוק",
+    "fishandchips": "דגים וציפס",
+    "fishnote": "דגים מתוגנים עם ציפס קריספי",
+    "pancake": "פנקייק",
+    "pancnote": "פנקייקים רכים ברוטב מיפל ושוקולד",
+    "cuscus": "קוקס עם ירקות",
+    "cuscusnote": "מנה מרוקאית שאין מי שלא אוהב",
+    "borecas": "בורקס בשר",
+    "borenote": "בצק עלים ממולא בבשר",
+    "chiken": "פרגית",
+    "chiknote": "פרגית מוקפצת ברוטב חמוץ מתוק"
+  },
+
   "EventPreview": {
     "menu": "תפריט",
     "singin": "התחבר",
@@ -584,6 +681,32 @@
     
 
     
+  },
+  
+  "addDishForm": {
+    "title": "הוספת מנה חדשה",
+    "namePlaceholder": "שם המנה",
+    "descriptionPlaceholder": "תיאור",
+    "selectCategory": "בחר קטגוריה",
+    "tagsLabel": "תגיות",
+    "submitButton": "אישור",
+    "cancelButton": "ביטול",
+    "errors": {
+      "nameAndCategoryRequired": "שם המנה והקטגוריה הם שדות חובה",
+      "eventIdRequired": "eventId הוא שדה חובה",
+      "userIdRequired": "userid הוא שדה חובה",
+      "serverError": "שגיאה בשליחה לשרת"
+    }
+  },
+  "tags": {
+    "Gluten": "גלוטן",
+    "peanuts": "בוטנים",
+    "soya": "סויה",
+    "milk": "חלב",
+    "eggs": "ביצים",
+    "kosher": "כשר",
+    "vegan": "טבעוני"
   }
+
 
 }
