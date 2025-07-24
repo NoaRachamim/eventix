@@ -119,6 +119,12 @@
     "organizer": "organizer",
     "participant": "participant"
   },
+"MonthlyEventChart": {
+    "title": "Events Created by Month", 
+    "month": "Month",
+    "events_created": "Events Created",
+    "events": "Events"
+  },
   "EventDetails": {
     "loading details": "Loading details",
     "event details": "Event Details",

@@ -154,6 +154,12 @@
     "organizer": "organizer",
     "participant": "participant"
   },
+ "MonthlyEventChart": {
+  "title": "אירועים שנוצרו לפי חודש", 
+  "month": "חודש",
+  "events_created": "אירועים שנוצרו",
+  "events": "אירועים"
+},
   "EventDetails": {
     "loading details": "טוען נתונים",
     "event details": "פרטי אירוע",

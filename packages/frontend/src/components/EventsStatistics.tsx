@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 
 // 👉 אם יש לך כרטיס לדוגמה
 import CompletedEventsCard from './CompletedEventsSummary';
+import MonthlyEventChart from './MonthlyEventChart';
 
 
 
@@ -66,6 +67,7 @@ const EventStatisticsCard = () => (
       }}
     >
       {/* כל אחת תכניס את הגרף שלה כאן */}
+      <MonthlyEventChart />
       
     </div>
   </div>

@@ -138,6 +138,9 @@ import LoginPage from './components/LoginPage';
 // 🧩 Context לשיתוף WebSocket
 
 import Decision from './components/Decision';
+import MonthlyEventChart from './components/MonthlyEventChart';
+
+
 
 
 import ProfileSettings from './components/Shabatix/ProfileSetting';
@@ -221,6 +224,7 @@ function App() {
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
 
               <Route path="/desicion" element={<Decision />} />
+              <Route path="/monthly-event-chart" element={<MonthlyEventChart />} />
               
 
 
