@@ -147,12 +147,12 @@
     "organizer": "organizer",
     "participant": "participant"
   },
-  "MonthChart":{ 
-  "monthly_event_chart": "Monthly Events Created",
-  "yaxis_events_created": "Events Created",
-  "events": "Events",
-  "month": "Month"
-  },
+ "MonthlyEventChart": {
+  "title": "אירועים שנוצרו לפי חודש", 
+  "month": "חודש",
+  "events_created": "אירועים שנוצרו",
+  "events": "אירועים"
+},
   "EventDetails": {
     "loading details": "טוען נתונים",
     "event details": "פרטי אירוע",

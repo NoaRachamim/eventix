@@ -12,14 +12,15 @@ interface MonthlyStat {
 }
 
 export default function MonthlyEventChart() {
-  const { t } = useTranslation();
-
-  // פונקציית תרגום עם ברירת מחדל, משתמשת ב-"as any" כדי לעקוף את סוג הפרמטרים
-  const tFn = (key: string, defaultValue?: string) => {
-    const translation = (t as any)(key);
-    return translation === key && defaultValue ? defaultValue : translation;
+  const { t }: { t: (key: string) => string } = useTranslation();
+  
+  // פונקציה שמחזירה תרגום או ברירת מחדל
+  const getTranslation = (key: string, defaultValue: string) => {
+    const translation = t(key);
+    console.log(`Translation for '${key}': '${translation}'`);
+    return translation !== key ? translation : defaultValue;
   };
-
+  
   const [data, setData] = useState<MonthlyStat[]>([]);
   const [loading, setLoading] = useState(true);
   const isMobile = useMediaQuery({ maxWidth: 767 });
@@ -64,7 +65,7 @@ export default function MonthlyEventChart() {
     xaxis: {
       categories,
       title: {
-        text: tFn('month', 'Month'),
+        text: getTranslation('EditEvent.date', 'Month'),
       },
       labels: {
         style: {
@@ -74,7 +75,7 @@ export default function MonthlyEventChart() {
     },
     yaxis: {
       title: {
-        text: tFn('yaxis_events_created', 'Events Created'),
+        text: getTranslation('EventList.events', 'Events Created'),
       },
       labels: {
         style: {
@@ -87,7 +88,7 @@ export default function MonthlyEventChart() {
 
   const series = [
     {
-      name: tFn('events', 'Events'),
+      name: getTranslation('EventList.events', 'Events'),
       data: counts,
     },
   ];
@@ -96,7 +97,7 @@ export default function MonthlyEventChart() {
     <div className="flex justify-center pt-20">
       <div className="bg-white rounded-2xl shadow-md p-6 max-w-5xl w-full mx-auto">
         <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
-          {tFn('monthly_event_chart', 'Monthly Events Created')}
+          {getTranslation('Events.title', 'Monthly Events Created')}
         </h2>
         {loading ? (
           <div className="flex justify-center py-10">
