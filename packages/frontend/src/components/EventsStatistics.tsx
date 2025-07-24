@@ -52,8 +52,10 @@ const EventStatisticsCard = () => (
             }}
         >
             <CompletedEventsCard />
+            <AverageAttendeesCard />
             <EventsCreatedThisMonth />
         </div>
+   
 
         {/* אזור הגרפים */}
         <div
