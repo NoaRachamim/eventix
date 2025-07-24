@@ -42,32 +42,25 @@ public async  createUserEvent(user_event: Omit<UserEvent, 'id'>): Promise<UserEv
   return mapKeys<UserEvent>(data, toCamel);
 }
 async removeUserFromEvents(userId: string, eventId: string): Promise<void> {
-  console.log(`Removing user ${userId} from event ${eventId}` );
-    const {data, error:e} = await supabase
-      .from('user_events')
-      .delete()
-      .eq('user_id', userId)
-      .eq('event_id', eventId);
-      if(e)
-      {throw new Error(e.message);}
-      if((data as any)?.length===0)
-      {
-        throw new Error("no user or no event or not user in this");
-      }
-    const {data: d, error} = await supabase
-      .from('user_events')
-      .delete()
-      .eq('user_id', userId)
-      .eq('event_id', eventId);
-    console.log(`Delete result:`, d, error);
-    
- 
-    if (error) {
-      console.log(userId,"remove-------------------------");
-      
-      throw new Error(error.message);
-    }
+  console.log(`Removing user ${userId} from event ${eventId}`);
+
+  const { data, error } = await supabase
+    .from('user_events')
+    .delete()
+    .eq('user_id', userId)
+    .eq('event_id', eventId)
+    .select(); // ← מחזיר את השורות שנמחקו
+
+  if (error) {
+    throw new Error(error.message);
   }
+
+  if (!data || data.length === 0) {
+    throw new Error("No matching user or event found to delete.");
+  }
+
+  console.log('Deleted:', data);
+}
   public async getEventById(eventId: string): Promise<UserEvent | null> {
   const { data, error } = await supabase
     .from(tableName)

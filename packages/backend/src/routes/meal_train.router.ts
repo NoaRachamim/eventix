@@ -28,5 +28,4 @@ router.put('/meal-train-dates/reminder/:meal_train_date_id', MealTrainController
 router.get('/meal-train-dates/volunteer-users/:meal_train_id', MealTrainController.getVolunteerUserIds);
 //טבלאות שונות
 router.get('/users/email/:user_id',  MealTrainController.getVolunteerEmailById);
-
 export default router;
