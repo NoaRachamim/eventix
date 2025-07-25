@@ -32,7 +32,8 @@ import ShareRemindersScreen from './components/ShareRemindersScreen';
 import SignupForm from './components/Signup/SignupForm';
 import AccountVerification from './components/Signup/emailVerification';
 import AccountVerificationPofile from './components/emailVerification';
-import UserEventsList from './components/EventUserList';
+import UserEventsList from './components/EventUserList'
+import AnalyticsCards  from './components/AnalyticsCards'
 
 // Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
@@ -108,6 +109,7 @@ function App() {
               <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />
               <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
               <Route path="/graph" element={<AcquisitionChart />} />
+              <Route path='/card' element={<AnalyticsCards/>}/>
               <Route path="/events" element={<EventsList />} />
               <Route path="*" element={<div>404 Not Found</div>} />
             </Routes>

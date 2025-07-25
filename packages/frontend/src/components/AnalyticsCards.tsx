@@ -11,7 +11,7 @@ const AnalyticsCards = () => {
   const [newUsers, setNewUsers] = useState(0);
   const [platformData, setPlatformData] = useState({ adoptionRate: 0 });
   const [loading, setLoading] = useState(true);
-  const { t } = useTranslation();
+  const { t }: { t: (key: string) => string } = useTranslation();
   
 
 

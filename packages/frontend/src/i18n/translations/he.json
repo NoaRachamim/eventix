@@ -3,7 +3,6 @@
   "participants": "משתתפים עם הגבלות תזונה",
   "not_found": "404 - הדף לא נמצא",
   "chart_title": "משתמשים פעילים לפי אפליקציה בחלוקה לחודשים",
-
   "Events": {
     "title": "כל האירועים"
   },
@@ -25,12 +24,12 @@
     "title_meals": "סטטיסטיקות ארוחות",
     "description_meals": "צפה בנתונים ובסטטיסטיקות של הארוחות"
   },
- "AnalyticsCard": {
-  "CompletedEventsCard": {
-    "title": "אירועים שהושלמו",
-    "description": "מספר אירועים שהסתיימו בהצלחה"
-  }
- }, 
+  "AnalyticsCard": {
+    "CompletedEventsCard": {
+      "title": "אירועים שהושלמו",
+      "description": "מספר אירועים שהסתיימו בהצלחה"
+    }
+  },
   "Login": {
     "email": "מייל",
     "password": "סיסמה",
@@ -389,7 +388,7 @@
       "unknownUser": "אינך מזוהה",
       "error": "הוספת הקטגוריה נכשלה :",
       "success": "הקטגוריה החדשה נוספה בהצלחה"
-    
+    }
   },
   "Template": {
     "create_event": "יצירת אירוע",
@@ -520,63 +519,60 @@
       "click": "אימות הקוד",
       "on_click": "מאמת..."
     },
-   "ProfileSetting": {
-    "title": "פרופיל והגדרות",
-    "account_members": "חברי החשבון",
-    "invite_family": "הזמן בן משפחה",
-    "invite_description": " שלחו קישור כדי להוסיף מישהו לחשבון הזה",
-    "share_invite_link": "📱 שתף קישור הזמנה",
-    "my_locations": "המיקומים שלי",
-    "sharing_privacy": "שיתוף ופרטיות",
-    "add": "+ הוספה",
-    "edit": "עריכה"
-  },
-  "LocationModal": {
-    "editTitle": "עריכת מיקום",
-    "addTitle": "הוספת מיקום חדש",
-    "name": "שם",
-    "address": "כתובת",
-    "street": "רחוב",
-    "houseNumber": "מספר בית",
-    "city": "עיר",
-    "type": "סוג מיקום",
-    "selectType": "בחר סוג",
-    "home": "🏠 בית",
-    "parents": "👨‍👩‍👧‍👦 הורים",
-    "inlaws": "👰 חמות",
-    "friends": "👥 חברים",
-    "other": "📍 אחר",
-    "save": "שמירה",
-    "update": "עדכון"
-  },
-  "Errors": {
-    "unauthorized": "הגישה חסומה למשתמשים לא מחוברים. היכנס לחשבונך כדי להמשיך.",
-    "users": "אירעה שגיאה בעת טעינת המשתמשים. נסה שוב מאוחר יותר.",
-    "locations": "אירעה שגיאה בעת טעינת מיקומים. אנא נסה שוב.",
-    "general": "שגיאה בלתי צפויה. אנא נסה שוב או פנה לתמיכה."
-  },
-  "Success": {
-    "locationSaved": "📍 המיקום נשמר בהצלחה!",
-    "locationUpdated": "📍 המיקום עודכן בהצלחה!"
-  },
-  "Validation": {
-    "required": "יש למלא את כל השדות",
-    "house_number_numeric": "מספר הבית צריך להיות מספר בלבד",
-    "address_must_contain_number": "הכתובת חייבת להכיל מספר בית"
-  },
-  "MonthlyActiveUsersCard": {
-    "title": "משתמשים פעילים החודש",
-    "description": "מספר המשתמשים הפעילים החודש"
-  },
-  "common": {
-    "loading": "טוען",
-    "error": "שגיאה",
-    "failedToFetchData": "אירעה שגיאה בעת בקשת הנתונים",
-    "unexpectedError": "אירעה שגיאה לא צפויה",
-    "noData": "אין נתונים"
-  }
-  }
+    "ProfileSetting": {
+      "title": "פרופיל והגדרות",
+      "account_members": "חברי החשבון",
+      "invite_family": "הזמן בן משפחה",
+      "invite_description": " שלחו קישור כדי להוסיף מישהו לחשבון הזה",
+      "share_invite_link": "📱 שתף קישור הזמנה",
+      "my_locations": "המיקומים שלי",
+      "sharing_privacy": "שיתוף ופרטיות",
+      "add": "+ הוספה",
+      "edit": "עריכה"
+    },
+    "LocationModal": {
+      "editTitle": "עריכת מיקום",
+      "addTitle": "הוספת מיקום חדש",
+      "name": "שם",
+      "address": "כתובת",
+      "street": "רחוב",
+      "houseNumber": "מספר בית",
+      "city": "עיר",
+      "type": "סוג מיקום",
+      "selectType": "בחר סוג",
+      "home": "🏠 בית",
+      "parents": "👨‍👩‍👧‍👦 הורים",
+      "inlaws": "👰 חמות",
+      "friends": "👥 חברים",
+      "other": "📍 אחר",
+      "save": "שמירה",
+      "update": "עדכון"
+    },
+    "Errors": {
+      "unauthorized": "הגישה חסומה למשתמשים לא מחוברים. היכנס לחשבונך כדי להמשיך.",
+      "users": "אירעה שגיאה בעת טעינת המשתמשים. נסה שוב מאוחר יותר.",
+      "locations": "אירעה שגיאה בעת טעינת מיקומים. אנא נסה שוב.",
+      "general": "שגיאה בלתי צפויה. אנא נסה שוב או פנה לתמיכה."
+    },
+    "Success": {
+      "locationSaved": "📍 המיקום נשמר בהצלחה!",
+      "locationUpdated": "📍 המיקום עודכן בהצלחה!"
+    },
+    "Validation": {
+      "required": "יש למלא את כל השדות",
+      "house_number_numeric": "מספר הבית צריך להיות מספר בלבד",
+      "address_must_contain_number": "הכתובת חייבת להכיל מספר בית"
+    },
+    "MonthlyActiveUsersCard": {
+      "title": "משתמשים פעילים החודש",
+      "description": "מספר המשתמשים הפעילים החודש"
+    },
+    "common": {
+      "loading": "טוען",
+      "error": "שגיאה",
+      "failedToFetchData": "אירעה שגיאה בעת בקשת הנתונים",
+      "unexpectedError": "אירעה שגיאה לא צפויה",
+      "noData": "אין נתונים"
+    }
   }
 }
-
-

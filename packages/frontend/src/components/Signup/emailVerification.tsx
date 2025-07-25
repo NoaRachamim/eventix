@@ -14,7 +14,7 @@ import styles from '../../css/Login.module.css';
 import { useTranslation } from "react-i18next";
 
 export default function AccountVerification() {
-    const { t } = useTranslation();
+    const { t }: { t: (key: string) => string } = useTranslation();
     const navigate = useNavigate();
 
     const [code, setCode] = useState("");

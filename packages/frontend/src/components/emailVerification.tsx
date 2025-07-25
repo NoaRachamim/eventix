@@ -11,92 +11,84 @@ import {
 import { toast, ToastContainer } from "react-toastify";
 import styles from '../css/Login.module.css';
 import { useTranslation } from "react-i18next";
-import { use } from "i18next";
 
 export default function AccountVerificationPofile() {
-    const { t } = useTranslation();
+    
     const navigate = useNavigate();
     const { from } = useParams();
     const [code, setCode] = useState("");
     const [isSending, setIsSending] = useState(false);
     const [isVerifying, setIsVerifying] = useState(false);
     const [isSend, setIsSend] = useState(false);
-    // const [userId, setUserId] = useState<string | null>(null);
-
+    const { t }: { t: (key: string) => string } = useTranslation();
 
     const handleSendCode = async () => {
-    const email = localStorage.getItem("userEmail");
-   
-
-    if (!email) {
-        
-        toast.error(t('account_verification.sent_token.missimng_email'));
-        return;
-    }
-
-    // מניעת לחיצות נוספות
-    if (isSending) return; 
-    setIsSending(true);
-
-    try {
-        const user = await fetchAuthenticatedUser();
-        const userId = user.id;
-        await insertUserToEmailVerify(userId, 'profile');
-        
-        const response = await sendVerificationCode(
-            userId,
-            email,
-            t('account_verification.sent_token.subject'),
-            t('account_verification.sent_token.text')
-        );
-
-        if (response !== false) {
-           
-            toast.success(t('account_verification.sent_token.success'));
-        }
-    } catch (error: any) {
-        console.error("Error:", error);
-        toast.error(t('account_verification.sent_token.error'));
-    } finally {
-        setIsSending(false);
-    }
-};
-
-const handleVerifyCode = async () => {
-    if (isSend || isVerifying) return; // הוסף בדיקה גם על isVerifying
-
-    setIsSend(true);
-    setTimeout(() => setIsSend(false), 10000);
-    
-    if (!code) {
-        toast.error(t('account_verification.verify_code.existing_code'));
-        return;
-    }
-
-    setIsVerifying(true);
-    try {
-        const user = await fetchAuthenticatedUser();
-        const userId = user.id;
         const email = localStorage.getItem("userEmail");
-        
-        if (email) {
-            
-            const response = await verifyCode(userId, email, code);
-            if (response) {
-                localStorage.setItem("changEmail", email);
-                toast.success(t('account_verification.verify_code.success'));
-                setTimeout(() => navigate('/events'), 5000);
-            } else {
-                toast.error(t('account_verification.verify_code.error'));
-            }
+   
+        if (!email) {
+            toast.error(t('account_verification.sent_token.missimng_email'));
+            return;
         }
-    } catch (error: any) {
-        toast.error(t('account_verification.verify_code.error'));
-    } finally {
-        setIsVerifying(false);
-    }
-};
 
+        if (isSending) return; 
+        setIsSending(true);
+
+        try {
+            const user = await fetchAuthenticatedUser();
+            const userId = user.id;
+            await insertUserToEmailVerify(userId, 'profile');
+        
+            const response = await sendVerificationCode(
+                userId,
+                email,
+                t('account_verification.sent_token.subject'),
+                t('account_verification.sent_token.text')
+            );
+
+            if (response !== false) {
+                toast.success(t('account_verification.sent_token.success'));
+            }
+        } catch (error: any) {
+            console.error("Error:", error);
+            toast.error(t('account_verification.sent_token.error'));
+        } finally {
+            setIsSending(false);
+        }
+    };
+
+    const handleVerifyCode = async () => {
+        if (isSend || isVerifying) return;
+
+        setIsSend(true);
+        setTimeout(() => setIsSend(false), 10000);
+    
+        if (!code) {
+            toast.error(t('account_verification.verify_code.existing_code'));
+            return;
+        }
+
+        setIsVerifying(true);
+        try {
+            const user = await fetchAuthenticatedUser();
+            const userId = user.id;
+            const email = localStorage.getItem("userEmail");
+        
+            if (email) {
+                const response = await verifyCode(userId, email, code);
+                if (response) {
+                    localStorage.setItem("changEmail", email);
+                    toast.success(t('account_verification.verify_code.success'));
+                    setTimeout(() => navigate('/events'), 5000);
+                } else {
+                    toast.error(t('account_verification.verify_code.error'));
+                }
+            }
+        } catch (error: any) {
+            toast.error(t('account_verification.verify_code.error'));
+        } finally {
+            setIsVerifying(false);
+        }
+    };
 
     return (
         <motion.div
