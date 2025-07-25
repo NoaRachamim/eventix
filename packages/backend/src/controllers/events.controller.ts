@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import { getAllEventsForUser } from '../services/events.service';
-import {EventsUserResponse } from '@eventix/shared';
+import { getAllEventsForUser, getUserEventsWithFilter } from '../services/events.service';
+import {EventsUserResponse, MealType } from '@eventix/shared';
 import { getEventPreviewHtml } from '../services/events.service';
 import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent ,createEventShareLink} from '../services/events.service';
 // import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
@@ -317,5 +317,91 @@ console.log(newShareLink)
       console.error('Join error:', err);
       return res.status(500).json({ success: false, error: 'Internal server error' });
     }
+  },
+ getUserEventsWithFilter: async (req: Request&{user?:JwtPayload}, res: Response) => {
+  try {
+    debugger
+    const page = parseInt(req.query.page as string) || 1;
+    const pageSize = parseInt(req.query.pageSize as string) || 150;
+    const { page: _p, pageSize: _ps, ...eventFilters } = req.query;
+
+    const result = await getUserEventsWithFilter(req, res, eventFilters);
+
+    if (!result.success) {
+      return res.status(401).json(result);
+    }
+
+    let filteredEvents = result.data;
+
+    if (eventFilters.title) {
+      filteredEvents = filteredEvents.filter(event =>
+        event.title.toLowerCase().includes((eventFilters.title as string).toLowerCase())
+      );
+    }
+    if (eventFilters.fromDate) {
+      const fromDate = new Date(eventFilters.fromDate as string);
+      filteredEvents = filteredEvents.filter(event =>
+        new Date(event.datetime) > fromDate
+      );
+    }
+    if (eventFilters.toDate) {
+      const toDate = new Date(eventFilters.toDate as string);
+      filteredEvents = filteredEvents.filter(event =>
+        new Date(event.datetime) < toDate
+      );
+    }
+    if (eventFilters.mealType) {
+      const mealTypes = Array.isArray(eventFilters.mealType)
+        ? eventFilters.mealType
+        : [eventFilters.mealType];
+      filteredEvents = filteredEvents.filter(event =>
+        mealTypes.includes(event.mealType as MealType)
+      );
+    }
+
+    // סידור
+    switch (eventFilters.sort) {
+      case 'title':
+        filteredEvents.sort((a, b) => a.title.localeCompare(b.title));
+        break;
+      case 'titleDescending':
+        filteredEvents.sort((a, b) => b.title.localeCompare(a.title));
+        break;
+      case 'date':
+        filteredEvents.sort((a, b) => new Date(a.datetime).getTime() - new Date(b.datetime).getTime());
+        break;
+      case 'dateDescending':
+        filteredEvents.sort((a, b) => new Date(b.datetime).getTime() - new Date(a.datetime).getTime());
+        break;
+      case 'mealType':
+        filteredEvents.sort((a, b) => a.mealType.localeCompare(b.mealType));
+        break;
+      case 'mealTypeDescending':
+        filteredEvents.sort((a, b) => b.mealType.localeCompare(a.mealType));
+        break;
+    }
+
+    // Paging סופי
+    const totalItems = filteredEvents.length;
+    const totalPages = Math.ceil(totalItems / pageSize);
+    console.log("totalItems",totalItems,"totalPages",totalPages)
+    const currentPage = page;
+    const paged = filteredEvents.slice((page - 1) * pageSize, page * pageSize);
+
+    res.json({
+      success: true,
+      data: paged,
+      totalItems,
+      totalPages,
+      currentPage,
+    } satisfies EventsResponse);
+  } catch (error: any) {
+    console.error('Error fetching user events:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message,
+      data: [],
+    } satisfies EventsResponse);
   }
-};
+},
+}

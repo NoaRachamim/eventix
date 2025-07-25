@@ -12,19 +12,24 @@ interface EventCardProps {
 
 const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrganizer }) => {
     const { t }: { t: (key: string) => string } = useTranslation();
-  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const [currentUserId, setCurrentUserId] = useState<string | null>("");
 
   useEffect(() => {
     const loadUser = async () => {
       try {
+        debugger
         const user = await fetchAuthenticatedUser();
-        setCurrentUserId(user?.id);
+        setCurrentUserId(user.id);
       } catch (err) {
         console.error('Failed to fetch current user', err);
       }
     };
     loadUser();
   }, []);
+// בדיקה מתי currentUserId משתנה:
+useEffect(() => {
+  console.log('currentUserId updated:', currentUserId);
+}, [currentUserId]);
 
   const formatDate = (date: Date) => {
     return new Date(date).toLocaleString('he-IL', {

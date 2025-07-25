@@ -35,7 +35,7 @@ export interface SharedEventResponse {
     accessLevel: AccessLevel;
   };
 }
-
+export interface EventWithUserInfo extends Event, UserEventInfo { }
 interface JoinEventResponse {
   success: boolean;
   data: Event;
@@ -54,7 +54,7 @@ export interface EventParticipant {
   dietaryRestrictions: string[] | string;
 }
 
-interface UserEventInfo {
+export interface UserEventInfo {
   role: string;
   joined_at: string;
   status: string;
@@ -62,8 +62,16 @@ interface UserEventInfo {
 }
 
 // טיפוס שמכיל גם אירוע וגם מידע משתמש
-interface EventWithUserInfo extends Event, UserEventInfo { }
 
+ export  interface EventFilterOptions {
+  page?: number;
+  pageSize?: number;
+  title?: string;
+  fromDate?: string;       // תאריך בפורמט ISO string
+  toDate?: string;
+  mealType?: string | string[];
+  sort?: 'name' | 'nameDescending' | 'date' | 'dateDescending' | 'mealType' | 'mealTypeDescending';
+}
 const eventService = {
   getEvents: async (page: number = 1, limit: number = 5): Promise<{
     success: boolean;
@@ -83,25 +91,36 @@ const eventService = {
       totalItems: response.totalItems ?? 0
     };
   },
-  getEventsForUser: async (page: number = 1, limit: number = 5): Promise<{
-  success: boolean;
-  data: { event: Event; role: string }[];  // ← שינוי כאן
-  totalPages: number;
-  currentPage: number;
-  totalItems: number;
-}> => {
+
+ 
+ getUserEventsWithFilter :async (
+  params:  EventFilterOptions 
+ 
+): Promise<EventsResponse> => {
   debugger
-  const response = await getRequest<EventsUserResponse>(`/events/getAllEventsForUser?page=${page}&limit=${limit}`);
+  const queryParams = new URLSearchParams();
 
-  return {
-    success: response.success,
-    data: response.data, // עכשיו כולל גם role לצד כל event
-    totalPages: response.totalPages ?? 1,
-    currentPage: response.currentPage ?? 1,
-    totalItems: response.totalItems ?? 0,
-  };
+  if (params.page) queryParams.append('page', params.page.toString());
+  if (params.pageSize) queryParams.append('pageSize', params.pageSize.toString());
+  if (params.title) queryParams.append('title', params.title);
+  if (params.fromDate) queryParams.append('fromDate', params.fromDate);
+  if (params.toDate) queryParams.append('toDate', params.toDate);
+  if (params.sort) queryParams.append('sort', params.sort);
+
+  // תמיכה ב־mealType כערך אחד או מערך
+  if (params.mealType) {
+    if (Array.isArray(params.mealType)) {
+      params.mealType.forEach(type => queryParams.append('mealType', type));
+    } else {
+      queryParams.append('mealType', params.mealType);
+    }
+  }
+
+  const queryString = queryParams.toString();
+  const url = `/events/user-events?${queryString}`;
+
+  return await getRequest<EventsResponse>(url);
 },
-
 
   getEventById: async (eventId: string, checkAuth: boolean = true): Promise<Event> => {
     const url = `/events/${eventId}?checkAuth=${checkAuth}`;
@@ -241,50 +260,7 @@ const eventService = {
     throw new Error(response.error || 'Failed to fetch participants');
   },
 
-  getUserEventsWithFilter: async (
-    page: number = 1,
-    limit: number = PAGE_SIZE_DEFAULT,
-    filters: Record<string, any> = {}
-  ): Promise<{
-    success: boolean;
-    data: (Event & { role: string })[];
-    totalPages: number;
-    currentPage: number;
-    totalItems: number;
-  }> => {
-    // בניית query string עם page, limit ושאר המסננים
-    const params = new URLSearchParams({
-      page: page.toString(),
-      pageSize: limit.toString(),
-      ...filters,
-    });
-
-    const response = await fetch(`/api/user/events?${params.toString()}`, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-
-      },
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to fetch user events');
-    }
-
-    const json: UserEventsResponse = await response.json();
-
-    const totalItems = json.total ?? 0;
-    const totalPages = Math.max(1, Math.ceil(totalItems / limit));
-
-    return {
-      success: json.success,
-      data: json.data,
-      totalPages,
-      currentPage: page,
-      totalItems,
-    };
-  },
-};
+}
 
 
 // כאן מייצאים גם את הפונקציות עצמן

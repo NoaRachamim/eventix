@@ -1,4 +1,4 @@
-import {UserEventRole } from '@eventix/shared';
+import {EventsResponse, UserEventRole } from '@eventix/shared';
 import { Event } from '@eventix/shared';
 import { Attendee } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
@@ -556,4 +556,118 @@ const emails = participants
 
     }
   }
+}
+export async function getUserEventsWithFilter(
+  req: any,
+  res: Response,
+  eventFilters?: Record<string, any>
+): Promise<EventsResponse> {
+  try {
+    const user_id = req.user?.userId;
+
+    if (!user_id) {
+      return { success: false, data: [], error: 'Unauthorized' };
+    }
+
+    const { data: userEvents, error } = await supabase
+      .from('user_events')
+      .select('event_id, role')
+      .eq('user_id', user_id);
+
+    if (error) {
+      return { success: false, data: [], error: error.message };
+    }
+
+    if (!userEvents || userEvents.length === 0) {
+      return { success: true, data: [], totalItems: 0, totalPages: 0, currentPage: 1 };
+    }
+
+    const eventIds = userEvents.map(ue => ue.event_id);
+    const eventRoleMap = userEvents.reduce((map, ue) => {
+      map[ue.event_id] = ue.role;
+      return map;
+    }, {} as Record<string, string>);
+
+    const { data: events, error: eventsError } = await supabase
+      .from('events')
+      .select('*')
+      .in('id', eventIds)
+      .order('created_at', { ascending: true });
+
+    if (eventsError) {
+      return { success: false, data: [], error: eventsError.message };
+    }
+
+    if (!events || events.length === 0) {
+      return { success: true, data: [], totalItems: 0, totalPages: 0, currentPage: 1 };
+    }
+
+    // צירוף role לכל event
+    const eventsWithRole = events.map(event => ({
+      ...event,
+      role: eventRoleMap[event.id] ?? null,
+    }));
+
+    return {
+      success: true,
+      data: eventsWithRole,
+      totalItems: eventsWithRole.length,
+      totalPages: 1,
+      currentPage: 1,
+    };
+  } catch (e: any) {
+    return {
+      success: false,
+      data: [],
+      error: e.message || 'Unknown server error',
+    };
+  }
+}
+
+
+
+export function filterTitle(events: Event[], title?: string): Event[] {
+  if (!title) return events;
+  return events.filter(event =>
+    event.title.toLowerCase().includes(title.toLowerCase())
+  );
+}
+export function filterByFromDate(events: Event[], fromDate?: Date): Event[] {
+  console.log("filterByFromDate called with fromDate:", fromDate);
+  if (!fromDate) return events;
+  return events.filter(event => new Date(event.datetime) > fromDate);
+}
+export function filterByToDate(events: Event[], toDate?: Date): Event[] {
+  console.log("filterByToDate called with toDate:", toDate);
+  if (!toDate) return events;
+  return events.filter(event => new Date(event.datetime) < toDate);
+}
+export function filterByMealTypes(events: Event[], mealTypes?: MealType[]): Event[] {
+  if (!mealTypes || mealTypes.length === 0) return events;
+  return events.filter(event => mealTypes.includes(event.mealType as MealType));
+}
+// פונקציות מיון
+export function sortByname(events: Event[]) {
+  console.log("sortByname called");
+  return [...events].sort((a, b) => a.title.localeCompare(b.title));
+}
+export function sortBynameDescending(events: Event[]) {
+  console.log("sortBynameDescending called");
+  return [...events].sort((a, b) => b.title.localeCompare(a.title));
+}
+export function sortByDate(events: Event[]) {
+  console.log("sortByDate called");
+  return [...events].sort((a, b) => new Date(a.datetime).getTime() - new Date(b.datetime).getTime());
+}
+export function sortByDateDescending(events: Event[]) {
+  console.log("sortByDateDescending called");
+  return [...events].sort((a, b) => new Date(b.datetime).getTime() - new Date(a.datetime).getTime());
+}
+export function sortByMealType(events: Event[]) {
+  console.log("sortByMealType called");
+  return [...events].sort((a, b) => a.mealType.localeCompare(b.mealType));
+}
+ export function sortByMealTypeDescending(events: Event[]) {
+  console.log("sortByMealTypeDescending called" );
+  return [...events].sort((a, b) => b.mealType.localeCompare(a.mealType));
 }
