@@ -454,7 +454,7 @@
     "birthday": "Birthday",
     "cancel": "Cancel"
   },
-    "NewUsersCard": {
+  "NewUsersCard": {
     "title": "New Users This Month",
     "description": "New users that signed up this month",
     "no_users": "No new users in the last 30 days"
@@ -602,13 +602,20 @@
     "Invitation Received": "Invitation Received"
   },
   "JoinAccount": {
-  "title": "You've been invited to join an account ✨",
-  "account_name": "Account name:",
-  "description": "Someone invited you to join a Shabbat Sharing account. By clicking the button below, you will join the account immediately.",
-  "confirm_button": "Confirm joining the account",
-  "confirmation_note": "By confirming the invitation, your account will be linked to the account "
-},
-   "MonthlyActiveUsersCard": {
+    "title": "You've been invited to join an account ✨",
+    "account_name": "Account name:",
+    "description": "Someone invited you to join a Shabbat Sharing account. By clicking the button below, you will join the account immediately.",
+    "confirm_button": "Confirm joining the account",
+    "confirmation_note": "You have successfully joined the account:  ",
+    "errors": {
+      "unauthorized": "You must log in to join the account",
+      "general": "An error occurred while joining the account",
+      "missingAccountId": "Account ID not found",
+      "missingAccountName": "Cannot confirm joining without account name",
+      "loadingAccountName": "An error occurred while loading the account name"
+    }
+  },
+  "MonthlyActiveUsersCard": {
     "title": "Monthly Active Users",
     "description": "Number of users active this month"
   },
@@ -619,5 +626,4 @@
     "unexpectedError": "An unexpected error occurred",
     "noData": "No data available"
   }
-
 }

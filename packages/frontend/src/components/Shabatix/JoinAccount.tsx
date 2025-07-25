@@ -1,28 +1,72 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import accountService from '../../services/accountService';
 import { useTranslation } from "react-i18next";
+import { toast } from 'react-toastify';
+
 
 const JoinAccountPage: React.FC = () => {
   const { accountId } = useParams<{ accountId: string }>();
   const [accountName, setAccountName] = useState<string | null>(null);
   const { t }: { t: (key: string) => string } = useTranslation();
+  const [loading, setLoading] = useState(true);
+  const [notAuthorized, setNotAuthorized] = useState(false);
+  const navigate = useNavigate();
 
+
+  const handleError = (error: any) => {
+    if (error?.response?.status === 401) {
+      toast.error(t('JoinAccount.errors.unauthorized'), { toastId: 'auth-error' });
+    } else {
+      toast.error(t('JoinAccount.errors.general'), { toastId: 'general-error' });
+    }
+    console.error('שגיאה בהצטרפות לחשבון:', error);
+  };
+  
+  const handleAccountJoin = async () => {
+    if (!accountId) {
+      toast.error(t('JoinAccount.errors.missingAccountId'));
+      return;
+    }
+  
+    if (!accountName) {
+      toast.error(t('JoinAccount.errors.missingAccountName'));
+      return;
+    }
+  
+    try {
+      console.log(`מאשר הצטרפות ל: ${accountName}`);
+      await accountService.updateUserAccount(accountId);
+      toast.success(`${t('JoinAccount.confirmation_note')}"${accountName}"!`);
+    } catch (error) {
+      handleError(error);
+    }
+  };
+  
   useEffect(() => {
     const fetchAccountName = async () => {
-
+      setLoading(true);
       try {
         const name = await accountService.getAccountName();
         setAccountName(name);
-        console.log("name", accountName)
-      } catch (error) {
+        setNotAuthorized(false);
+      } catch (error: any) {
+        if (error?.response?.status === 401) {
+          localStorage.setItem('eventSharedUrl', window.location.pathname + window.location.search);
+          setNotAuthorized(true);
+          toast.info(t('JoinAccount.errors.unauthorized'));
+        } else {
+          toast.error(t('JoinAccount.errors.loadingAccountName'));
+        }
         console.error('Failed to fetch account name:', error);
+      } finally {
+        setLoading(false);
       }
     };
-
+  
     fetchAccountName();
   }, [accountId]);
-
+  
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
       <div className="max-w-md w-full bg-white shadow-md rounded-2xl p-8 text-center">
@@ -40,11 +84,9 @@ const JoinAccountPage: React.FC = () => {
         </p>
 
         <button
-          onClick={() => {
-            console.log(`מאשר הצטרפות ל: ${accountName}`);
-            // TODO: קריאה לשרת
-          }}
+          onClick={handleAccountJoin}
           className="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg font-semibold transition duration-200"
+          disabled={!accountId || !accountName}
         >
           {t('JoinAccount.confirm_button')}
         </button>

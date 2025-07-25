@@ -17,6 +17,7 @@ const ProfileSettings: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [accountId, setAccountId] = useState<string>('');
   const [locationToEdit, setLocationToEdit] = useState<AccountLocation | null>(null);
+  const [notAuthorized, setNotAuthorized] = useState(false);
   const { t }: { t: (key: string) => string } = useTranslation();
   const isRTL = i18n.dir() === 'rtl';
   const navigate = useNavigate()
@@ -31,8 +32,9 @@ const ProfileSettings: React.FC = () => {
     const toastId = 'auth-error';
 
     if ((status === 401 || message.includes('401')) && !toast.isActive(toastId)) {
+      localStorage.setItem('eventSharedUrl', window.location.pathname + window.location.search);
+      setNotAuthorized(true);
       toast.error(t('Errors.unauthorized'), { toastId });
-      navigate('/login');
       return;
     }
 
@@ -118,6 +120,7 @@ const ProfileSettings: React.FC = () => {
     getUsersInMyAccount()
       .then((res) => {
         console.log(res);
+        setNotAuthorized(false);
         setMembers(res.data);
         setAccountName(res.accountName);
         setAccountId(res.accountId);
@@ -138,6 +141,22 @@ const ProfileSettings: React.FC = () => {
   //   { icon: '🔗', className: 'bg-blue-100 text-blue-700', name: 'Family Link', details: 'All locations • 5 people have access' },
   //   { icon: '🔗', className: 'bg-gray-100 text-gray-600', name: 'Friends Link', details: 'Tel Aviv only • 8 people have access' },
   // ];
+  if (notAuthorized) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 px-4">
+        <div className="max-w-md w-full bg-white shadow-md rounded-2xl p-8 text-center">
+          <h2 className="text-xl font-bold mb-4">עליך להתחבר</h2>
+          <p className="mb-6">כדי להצטרף לחשבון, אנא התחבר/י קודם.</p>
+          <button
+            onClick={() => navigate('/login', { state: { from: window.location.pathname } })}
+            className="bg-blue-600 hover:bg-blue-700 text-white py-2 px-6 rounded-lg font-semibold"
+          >
+            להתחברות
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-100 font-sans">
