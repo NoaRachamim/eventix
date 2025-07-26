@@ -126,7 +126,6 @@ function App() {
               <Route path="/menu/:eventId" element={<MenuDisplay />} /> {/* כפילות, ניתן להסיר אחד */}
               {/* <Route path="/menu/:eventId/" element={<MenuDisplay />} /> */} {/* כפילות נוספת, ניתן להסיר */}
 
-
               {/* ראוטים של שבתון / מיקומים */}
               <Route path="/ShareLocationFriends" element={<ShareLocationSecond />} />
               <Route path="/shareLocation" element={<ShareLocationFirst />} />
