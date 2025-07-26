@@ -1,15 +1,16 @@
 import { Request, Response } from 'express';
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent, createEventShareLink, getCompletedEvents } from '../services/events.service';
-import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared';
-import { getEventPreviewHtml } from '../services/events.service';
-
+import { createEvent, createEventShareLink, deleteEvent, getAllEvents, getCompletedEvents, getEventAttendees, getEventById, getEventPreviewHtml, getEventsCreatedThisMonth, getMonthlyEventCreationStats, getParticipantOfEvent, handleJoinEvent, updateEvent } from '../services/events.service';
 // import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 // import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
+import { AttendeesResponse, EventResponse, EventsResponse, UserEvent } from '@eventix/shared';
 
 import fs from 'fs';
 import { JwtPayload } from 'jsonwebtoken';
+import { supabase } from '../services/database.service';
 import { UserEventService } from '../services/event_user.service';
-import {supabase} from '../services/database.service';
+//import { getAllUsers } from '../services/users.service';
+import { getAverageActualAttendees } from "../services/events.service";
+
 
 const userEventService = new UserEventService();
 export const eventsController = {
@@ -31,15 +32,15 @@ export const eventsController = {
       res.json({ success: false, error: error.message, data: [] } as EventsResponse);
     }
   },
-//  מחזיר אירועים שהסתיימו – מיועד לתצוגה בממשק הניהול
-getCompletedEvents: async (req: Request, res: Response) => {
-  try {
-    const events = await getCompletedEvents();
-    res.json({ success: true, data: events });
-  } catch (error: any) {
-    res.status(500).json({ success: false, error: error.message });
-  }
-},
+  //  מחזיר אירועים שהסתיימו – מיועד לתצוגה בממשק הניהול
+  getCompletedEvents: async (req: Request, res: Response) => {
+    try {
+      const events = await getCompletedEvents();
+      res.json({ success: true, data: events });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
 
   getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
 
@@ -172,11 +173,11 @@ getCompletedEvents: async (req: Request, res: Response) => {
         const response = {
           success: true,
           data: newEvent
-        } 
-      const newShareLink=   await createEventShareLink(newEvent.id, req.user?.userId, 'join_and_edit');
-console.log(newShareLink)
+        }
+        const newShareLink = await createEventShareLink(newEvent.id, req.user?.userId, 'join_and_edit');
+        console.log(newShareLink)
         return res.status(200).json(response)
-      
+
 
       }
       //אחרת מחזירה שגיאה
@@ -309,12 +310,12 @@ console.log(newShareLink)
     }
   },
   //אפרת עזאני
-  joinEvent: async (req: Request &{user?:JwtPayload}, res: Response) => {
+  joinEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
     try {
-      const token  = req.body;
+      const token = req.body;
       const userId = req.user?.userId;
-      console.log("userId",userId);
-      
+      console.log("userId", userId);
+
 
       if (!userId || !token) {
         return res.status(400).json({ success: false, error: 'Missing token or user' });
@@ -325,5 +326,44 @@ console.log(newShareLink)
       console.error('Join error:', err);
       return res.status(500).json({ success: false, error: 'Internal server error' });
     }
-  }
+  },
+
+  //אנליטיקות
+  getEventsCreatedThisMonthController: async (req: Request, res: Response) => {
+    try {
+      console.log("getEventsCreatedThisMonthController");
+
+      const eventCount = await getEventsCreatedThisMonth();
+      console.log("Event count:", eventCount);
+
+      res.json({ eventsCreatedThisMonth: eventCount });
+    } catch (error) {
+      res.status(500).json({ error: 'An error occurred while fetching the event count' });
+    }
+  },
+
+  averageActualAttendeesController: async (req: Request, res: Response) => {
+    try {
+      const avg = await getAverageActualAttendees();
+      if (avg === null) {
+        return res.status(500).json({ error: "Failed to fetch actual attendees" });
+      }
+      res.json({ average_actual_attendees_per_event: avg });
+    } catch (err) {
+      console.error("Controller error:", err);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  },
+
+  getMonthlyEventStats: async (req: Request, res: Response) => {
+    try {
+      // אפשר לקבל פרמטר שנה מה-query, ברירת מחדל לשנה הנוכחית
+      const year = parseInt(req.query.year as string) || new Date().getFullYear();
+      const stats = await getMonthlyEventCreationStats(year);
+      res.json({ success: true, year, data: stats });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
 };
+

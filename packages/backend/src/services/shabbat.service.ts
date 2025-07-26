@@ -169,6 +169,7 @@ export const shabbatService = {
                     }
 
                     locationsForThisShabbat.push({
+                        id: userLocation.id,
                         type: userLocation.location_type || 'home',
                         name: userLocation.name,
                         subtitle: userLocation.address,
@@ -197,6 +198,39 @@ export const shabbatService = {
             throw new Error('Failed to fetch upcoming shabbats due to a service error. Please try again later.');
         }
     },
+    getSharedLocationsByUser: async (userId: string) => {
+        const { data, error } = await supabase
+            .from('location_connections')
+            .select(`
+      id,
+      created_at,
+      location_b:location_b_id (
+        id,
+        name,
+        address
+      ),
+      account_b:account_b_id (
+        id,
+        full_name,
+        email
+      )
+    `)
+            .eq('account_a_id', userId);
+
+        if (error) throw new Error(error.message);
+        return data;
+    },
+
+    deleteLocationShare: async (accountAId: string, accountBId: string) => {
+        const { error } = await supabase
+            .from('location_connections')
+            .delete()
+            .eq('account_a_id', accountAId)
+            .eq('account_b_id', accountBId);
+
+        if (error)
+            throw new Error(error.message);
+    },
 
 
     //מחזירה למשתמש את כל המיקומים האישיים שלו לשבת מסוימת
@@ -210,29 +244,23 @@ export const shabbatService = {
                 .from('locations')
                 .select('id, name, location_type, address')
                 .eq('account_id', accountId);
-
             if (locationsError) {
                 console.error('Error fetching locations:', locationsError.message);
                 return { status: 500, body: { success: false, error: 'Failed to retrieve locations' } };
             }
-
             const locations = locationsData || [];
-
             //  שלב 2: שליפת הקשרים של המשתמש
             const { data: connectionsData, error: connectionsError } = await supabase
                 .from('location_connections')
                 .select('account_b_id')
                 .eq('account_a_id', accountId);
-
             if (connectionsError) {
                 console.error('Error fetching connections:', connectionsError.message);
                 return { status: 500, body: { success: false, error: 'Failed to retrieve connections' } };
             }
-
             const connectionAccountIds = (connectionsData || []).map(
                 (conn: { account_b_id: string }) => conn.account_b_id
             );
-
             //  שלב 2.5: שליפת השמות של הקשרים
             let accountNamesMap = new Map<string, string>();
             if (connectionAccountIds.length > 0) {
@@ -240,12 +268,10 @@ export const shabbatService = {
                     .from('accounts')
                     .select('id, name')
                     .in('id', connectionAccountIds);
-
                 if (accountsError) {
                     console.error('Error fetching account names:', accountsError.message);
                     return { status: 500, body: { success: false, error: 'Failed to retrieve account names' } };
                 }
-
                 accountNamesMap = new Map<string, string>(
                     (accountsData || []).map((a: { id: string; name: string }) => [
                         a.id,
@@ -253,21 +279,17 @@ export const shabbatService = {
                     ])
                 );
             }
-
             //  שלב 3: שליפת התכניות
             const { data: plansData, error: plansError } = await supabase
                 .from('plans')
                 .select('account_id, location_id, status')
                 .eq('date', date)
                 .in('account_id', [accountId, ...connectionAccountIds]);
-
             if (plansError) {
                 console.error('Error fetching plans:', plansError.message);
                 return { status: 500, body: { success: false, error: 'Failed to retrieve plans' } };
             }
-
             const plans = plansData || [];
-
             //  שלב 4: בניית התוצאה
             const result = {
                 date,
@@ -282,16 +304,13 @@ export const shabbatService = {
                 }[],
                 away: false,
             };
-
             //  שלב 5: עבור כל מיקום – חיבור סטטוס אישי ורשימת קשרים
             for (const location of locations) {
                 const locationId = location.id;
-
                 const myPlan = plans.find(
                     (p) => p.account_id === accountId && p.location_id === locationId
                 );
                 const status = myPlan?.status || null;
-
                 const confirmed = plans
                     .filter(
                         (p) =>
@@ -304,7 +323,6 @@ export const shabbatService = {
                             accountNamesMap.get(p.account_id) ||
                             `Account ${p.account_id}`
                     );
-
                 const maybe = plans
                     .filter(
                         (p) =>
@@ -317,7 +335,6 @@ export const shabbatService = {
                             accountNamesMap.get(p.account_id) ||
                             `Account ${p.account_id}`
                     );
-
                 result.locations.push({
                     id: locationId,
                     name: location.name,
@@ -328,13 +345,11 @@ export const shabbatService = {
                     maybe,
                 });
             }
-
-            // "away" שלב 6: בדיקה אם המשתמש סימן שהוא 
+            // "away" שלב 6: בדיקה אם המשתמש סימן שהוא
             const isaway = plans.some(
                 (p) => p.account_id === accountId && p.status === 'away'
             );
             result.away = isaway;
-
             //  שלב 7: החזרת התוצאה
             return { status: 200, body: { success: true, data: result } };
         } catch (error) {
@@ -449,37 +464,113 @@ export const shabbatService = {
         // 6️⃣ ברירת מחדל — לא אמור להגיע לפה
         return { success: true, status: 200, data: null };
     },
-    getSharedLocationsByUser: async (userId: string) => {
-        const { data, error } = await supabase
-            .from('location_connections')
-            .select(`
-      id,
-      created_at,
-      location_b:location_b_id (
-        id,
-        name,
-        address
-      ),
-      account_b:account_b_id (
-        id,
-        name
-      )
-    `)
-            .eq('account_a_id', userId);
+    // getSharedLocationsByUser: async (userId: string) => {
+    //     const { data, error } = await supabase
+    //         .from('location_connections')
+    //         .select(`
+    //   id,
+    //   created_at,
+    //   location_b:location_b_id (
+    //     id,
+    //     name,
+    //     address
+    //   ),
+    //   account_b:account_b_id (
+    //     id,
+    //     name
+    //   )
+    // `)
+    //         .eq('account_a_id', userId);
 
-        if (error) throw new Error(error.message);
-        return data;
-    },
+    //     if (error) throw new Error(error.message);
+    //     return data;
+    // },
 
-    deleteLocationShare: async (accountAId: string, accountBId: string) => {
-        const { error } = await supabase
-            .from('location_connections')
-            .delete()
-            .eq('account_a_id', accountAId)
-            .eq('account_b_id', accountBId);
+    // deleteLocationShare: async (accountAId: string, accountBId: string) => {
+    //     const { error } = await supabase
+    //         .from('location_connections')
+    //         .delete()
+    //         .eq('account_a_id', accountAId)
+    //         .eq('account_b_id', accountBId);
 
-        if (error)
-            throw new Error(error.message);
-    }
-};
+    //     if (error)
+    //         throw new Error(error.message);
 
+
+    //     // 2️⃣ פריסינג של תאריך: "July 26,2025" ➜ moment תומך בזה אם נותנים פורמט מדויק
+    //     const planDate = moment(date, 'MMMM D,YYYY'); // שם חודש מלא, מספר יום, פסיק, שנה
+    //     if (!planDate.isValid() || planDate.isBefore(moment(), 'day')) {
+    //         return { success: false, status: 400, data: null, message: 'Invalid or past date' };
+    //     }
+
+    //     // 3️⃣ בדיקת תקינות מיקום — נדרש ל־'going' ול־'maybe'
+    //     if (status !== 'away') {
+    //         if (!locationId) {
+    //             return { success: false, status: 400, data: null, message: 'locationId is required for going or maybe' };
+    //         }
+
+    //         const { data: locationData, error: locationError } = await supabase
+    //             .from('locations')
+    //             .select('id, account_id')
+    //             .eq('id', locationId)
+    //             .single();
+
+    //         if (locationError || !locationData || locationData.account_id !== accountId) {
+    //             return { success: false, status: 403, data: null, message: 'Invalid locationId' };
+    //         }
+    //     }
+
+    //     // 4️⃣ טיפול ב־'going' או 'away' — מחיקה ואז הוספה
+    //     if (status === 'going' || status === 'away') {
+    //         const { error: deleteError } = await supabase
+    //             .from('plans')
+    //             .delete()
+    //             .eq('account_id', accountId)
+    //             .eq('date', planDate.format('YYYY-MM-DD'))
+    //             .in('status', ['going', 'away']);
+
+    //         if (deleteError) {
+    //             return { success: false, status: 500, data: null, message: 'Failed to remove existing plan' };
+    //         }
+
+    //         const { data: insertedData, error: insertError } = await supabase
+    //             .from('plans')
+    //             .insert({
+    //                 account_id: accountId,
+    //                 location_id: status === 'away' ? null : locationId,
+    //                 date: planDate.format('YYYY-MM-DD'),
+    //                 status,
+    //                 created_at: new Date().toISOString()
+    //             })
+    //             .select();
+
+    //         if (insertError) {
+    //             return { success: false, status: 500, data: null, message: 'Failed to save plan' };
+    //         }
+
+    //         return { success: true, status: 201, data: insertedData };
+    //     }
+
+    //     // 5️⃣ טיפול ב־'maybe'
+    //     if (status === 'maybe') {
+    //         const { data: maybeInsertedData, error: insertMaybeError } = await supabase
+    //             .from('plans')
+    //             .insert({
+    //                 account_id: accountId,
+    //                 location_id: locationId,
+    //                 date: planDate.format('YYYY-MM-DD'),
+    //                 status: 'maybe',
+    //                 created_at: new Date().toISOString()
+    //             })
+    //             .select();
+
+    //         if (insertMaybeError) {
+    //             return { success: false, status: 500, data: null, message: 'Failed to save maybe plan' };
+    //         }
+
+    //         return { success: true, status: 201, data: maybeInsertedData };
+    //     }
+
+    //     return { success: true, status: 200, data: null };
+    // }
+}

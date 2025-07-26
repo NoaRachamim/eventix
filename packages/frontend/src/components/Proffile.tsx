@@ -157,15 +157,12 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   const [isSaving, setIsSaving] = useState(false);
 
   const { logout } = useAuth();
-  interface DietaryOption {
-    id: string;
-    name: string;
-  }
   const [showChangePassword, setShowChangePassword] = useState(false);
   const [googleId, setGoogleId] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
   const [dietaryRestrictions, setDietaryRestrictions] = useState<string[]>([]);
   const [password, setPassword] = useState<string | null>(null);
+  const backendUrl = process.env.REACT_APP_BACKEND_URL;
 
   function hexToString(hex: string): string {
     if (hex.startsWith('\\x')) {
@@ -227,7 +224,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
       }
     }
     loadUser();
-  }, []);
+  }, [t]);
 
 
 
@@ -241,7 +238,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     try {
       const formData = new FormData();
       formData.append("image", selectedFile);
-      const uploadUrl = `http://localhost:3001/api/users/${userId}/uploadImage`;
+      const uploadUrl = `${backendUrl}/api/users/${userId}/uploadImage`;
       await axios.post(uploadUrl, formData, {
         withCredentials: true,
         headers: { 'Content-Type': 'multipart/form-data' },

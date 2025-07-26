@@ -39,7 +39,7 @@ function AppHome() {
         setUserId(userData.id)
       }
       loadUser();
-    })
+    },[])
 
     const handleAddActivity = async (appName: string) => {
       try {

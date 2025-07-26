@@ -1,0 +1,12 @@
+import { getRequest } from "./apiServices";
+export const fetchAverageAttendees = async (): Promise<number | null> => {
+  try {
+    const response = await getRequest<{ average_actual_attendees_per_event: number }>(
+      "analytics/average-attendees-actual"
+    );
+    return response.average_actual_attendees_per_event;
+  } catch (error) {
+    console.error("Error fetching actual average attendees:", error);
+    return null;
+  }
+};

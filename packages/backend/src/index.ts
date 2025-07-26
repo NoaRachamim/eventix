@@ -10,6 +10,9 @@ import dietaryRestrictionRoutes from './routes/dietaryRestriction.routes';
 import emailRoutes from './routes/email.router';
 import eventsRoutes from './routes/events.router';
 import healthRoutes from './routes/health';
+import user_eventsRoutes from './routes/user_event.router';
+import shareLinkRoutes from './routes/share-link.routes';
+import analystRoter from './routes/analyst.router';
 import menuActionRoutes from './routes/menuActions.router';
 import notificationroutes from './routes/notification.routes';
 import accountRouter from './routes/accounts.router'
@@ -17,9 +20,7 @@ import shabbatRoutes from './routes/shabbat.router';
 import { menuActionsController } from './controllers/menuActions.controller';
 import accountsRouter from './routes/accounts.router';
 import connecctionLocationsRouter from './routes/connectionLocations.router';
-import shareLinkRoutes from './routes/share-link.routes';
 import userActivityRoutes from './routes/user_activity.router';
-import user_eventsRoutes from './routes/user_event.router';
 import usersRoutes from './routes/users.router';
 import './services/socket.service';
 import statisticsRoutes from './routes/plans.routes';
@@ -40,7 +41,8 @@ app.use(cors({
   origin: CORS_ORIGIN,
   credentials: true,
 }));
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(cookieParser());
 
 
@@ -52,6 +54,8 @@ app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
 app.use('/api/users', usersRoutes);
 app.use('/api/user-activity', userActivityRoutes);
 app.use('/api/notification', notificationroutes);
+app.use('/api', analystRoter);
+
 
 
 app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
@@ -80,11 +84,10 @@ console.log("🧩 Users route loaded"); // ← אחרי app.use('/api/users', ..
 app.use('/api/share-link', shareLinkRoutes);
 app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
 app.use('/api/shabbat', shabbatRoutes);
-app.use(cookieParser());
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
 
 app.use('/api/locations',accountsRouter);
+
 app.use('/api/connectionLocations',connecctionLocationsRouter);
 
 
