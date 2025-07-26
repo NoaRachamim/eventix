@@ -633,6 +633,7 @@ export interface AccountUser {
 export interface UsersInAccountResponse {
   success: boolean;
   accountName: string;
+  accountId: string;
   data: AccountUser[];
   error?: string;
 }
@@ -658,15 +659,15 @@ export interface ShabbatDataForFrontend {
   locations: LocationDataForFrontend[];
 }
 export interface LocationDataForFrontend {
-    id: string;
-    type: string;
-    name: string;
-    subtitle: string;
-    myStatus: string;
-    confirmedCount: number;
-    pendingCount: number;
-    confirmedNames: string[];
-    pendingNames: string[];
+  id: string;
+  type: string;
+  name: string;
+  subtitle: string;
+  myStatus: string;
+  confirmedCount: number;
+  pendingCount: number;
+  confirmedNames: string[];
+  pendingNames: string[];
 }
 export interface MealTrains {
   id: string,
@@ -727,6 +728,12 @@ export type SharedLocationConnection = {
     name: string;
   };
 };
+
+ export interface GetAccountNameResponse {
+  success: boolean;
+  data: string | [];
+  error?: string;
+}
 
 
 //# sourceMappingURL=types.d.ts.map

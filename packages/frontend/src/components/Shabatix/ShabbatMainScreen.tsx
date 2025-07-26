@@ -288,6 +288,13 @@ const ShabbatMainScreen = () => {
     <div className="bg-gray-100 min-h-screen">
       <header className="bg-white px-5 py-4 border-b sticky top-0 z-10">
         <h1 className="text-xl font-semibold text-center text-gray-800">שבת Planning</h1>
+        <button
+          onClick={() => navigate('/shabbat-profile')}
+          className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-100 text-indigo-700 font-medium text-sm shadow hover:bg-indigo-200 transition"
+        >
+          <span role="img" aria-label="profile">👥</span>
+         {t('ProfileSetting.profile')}
+        </button>
       </header>
 
       <div className="p-4 space-y-6">

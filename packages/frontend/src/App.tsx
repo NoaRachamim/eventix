@@ -32,7 +32,7 @@ import ManageConnectionsScreen from './components/Shabatix/ManageConnectionsScre
 // i18n Configuration
 import ShareRemindersScreen from './components/ShareRemindersScreen';
 import SignupForm from './components/Signup/SignupForm';
-
+import JoinAccountPage from './components/Shabatix/JoinAccount';
 
 // Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
@@ -136,6 +136,8 @@ function App() {
               <Route path="/shabbat-profile" element={<ProfileSettings />} />
               <Route path="/connections" element={<ManageConnectionsScreen />} />
 
+              <Route path="shabbat-profile/shareLocation" element={<ShareLocationFirst />} />
+              <Route path="/invite/:accountId" element={<JoinAccountPage />} />
               <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
 
               {/* ראוטים של אנליטיקס וסטטיסטיקות */}

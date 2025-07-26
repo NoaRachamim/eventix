@@ -431,6 +431,10 @@
     "title": "תכנונים לשבוע זה",
     "description": "מספר התכנונים שסונכרנו לשבוע הנוכחי"
   },
+  "MonthlyActiveUsersCard": {
+    "title": "משתמשים פעילים החודש",
+    "description": "מספר המשתמשים שהיו פעילים במהלך החודש הנוכחי"
+  },
   "MealEventView": {
     "titleMealInvitation": "עבור למסך ההצטרפות לארוחה",
     "join_meal": "הצטרף לארוחה זו",
@@ -510,13 +514,15 @@
     "account_members": "חברי החשבון",
     "invite_family": "הזמן בן משפחה",
     "invite_description": " שלחו קישור כדי להוסיף מישהו לחשבון הזה",
-    "share_invite_link": "📱 שתף קישור הזמנה",
+    "share_invite_link": "📱 שתף קישור דרך ווצאפ",
+    "copy_link": " 📋 העתק קישור",
     "my_locations": "המיקומים שלי",
     "sharing_privacy": "שיתוף ופרטיות",
     "add": "+ הוספה",
     "edit": "עריכה",
     "manage_connections": "נהל את החיבורים שלי",
-    "sharing_location": "קישור מיקום משותף עם אחרים"
+    "sharing_location": "קישור מיקום משותף עם אחרים",
+    "profile":"פרופיל שבת"
   },
   "LocationModal": {
     "editTitle": "עריכת מיקום",
@@ -566,11 +572,56 @@
     "error_removing": "אירעה שגיאה בעת הסרת החיבור.",
     "confirm_remove": "האם את/ה בטוח/ה שברצונך להסיר את החיבור?"
   },
-
-  "MonthlyActiveUsersCard": {
-    "title": "משתמשים פעילים החודש",
-    "description": "מספר המשתמשים הפעילים החודש"
+  "ShareLocationSecond": {
+    "step_1_title": "שיתוף מיקום",
+    "step_2_title": "שיתוף התכניות שלך",
+    "step": "שלב",
+    "Friend’s View": "תצוגת חבר",
+    "Location": "מיקום",
+    "Connect to My Locations": "חבר למיקומים שלי",
+    "locations matches": " איזה מהמיקומים שלי מתאים למיקום זה?",
+    "The": "ה",
+    "Loading locations": "טוען מיקומים...",
+    "Your Locations": "המיקומים שלי",
+    "Choose below": "בחר למטה",
+    "Connect Locations": "חבר מיקומים",
+    "Connected": "חובר!",
+    "Youll see when The": " אתה תראה מתי ש",
+    "are in": "נמצאים",
+    "Share your plans back": "שתף את התכניות שלך בחזרה?",
+    "yes": "כן",
+    "no": "לא",
+    "home": "🏠 בית",
+    "Yes share my": "כן, שתף את",
+    "plans": "תכניות שלי",
+    "Theyll see when Im": " הם יראו מתי אני ב",
+    "No keep my plans private": "לא, שמור את התכניות שלי פרטיות",
+    "They wont see my plans": " הם לא יראו את התכניות שלי",
+    "Mutual sharing with": "שיתוף הדדי עם",
+    "You are now sharing your plans with": "אתה משתף כעת את התכניות שלך עם",
+    "Sharing plans with you but you still arent sharing back": "משתף את התכניות שלו איתך, אך עדיין לא משתף בחזרה.",
+    "OK": "אישור",
+    "Cancel": "ביטול",
+    "want to share with you": "רוצה לשתף איתך",
+    "Loading invitation": "...טוען הזמנה",
+    "Complete Connection": "השלמת החיבור",
+    "Invitation Received": "הזמנה התקבלה"
   },
+"JoinAccount": {
+  "title": "הוזמנת להצטרף לחשבון ✨",
+  "account_name": "שם החשבון:",
+  "description": "מישהו הזמין אותך להצטרף לחשבון שיתוף שבת. אם תלחצ/י על הכפתור למטה, תצטרפ/י לחשבון באופן מיידי.",
+  "confirm_button": "אשר/י הצטרפות לחשבון",
+  "confirmation_note": "הצטרפת בהצלחה לחשבון ",
+  "errors": {
+    "unauthorized": "עליך להתחבר כדי להצטרף לחשבון",
+    "general": "אירעה שגיאה בעת ההצטרפות לחשבון",
+    "missingAccountId": "לא נמצא מזהה חשבון",
+    "missingAccountName": "לא ניתן לאשר חשבון ללא שם",
+    "loadingAccountName": "אירעה שגיאה בטעינת שם החשבון"
+  }
+},
+
   "common": {
     "loading": "טוען",
     "error": "שגיאה",

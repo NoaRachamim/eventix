@@ -211,8 +211,7 @@ export const shabbatService = {
       ),
       account_b:account_b_id (
         id,
-        full_name,
-        email
+        name
       )
     `)
             .eq('account_a_id', userId);
