@@ -16,7 +16,7 @@ function NavBar() {
 
     const handleAddActivity = async (appName: string) => {
         try {
-            const response = await fetchAddUserActivity(appName);            
+            const response = await fetchAddUserActivity(appName);
             console.log('Activity added:', response);
         }
         catch (error: any) {
@@ -27,7 +27,7 @@ function NavBar() {
 
     useEffect(() => {
         const appName = getAppNameFromPath(location.pathname); // פונקציה שתמצא את השם המתאים
-        if(appName === 'Events' || appName === 'Shabbat' || appName === 'MealTrain' ){
+        if (appName === 'Events' || appName === 'Shabbat' || appName === 'MealTrain') {
             handleAddActivity(appName);  // כאן תוכל לשים את שם האפליקציה או הערך המתאים
         }
     }, [location.pathname]);
@@ -48,7 +48,7 @@ function NavBar() {
                 return 'Unknown App'; // ברירת מחדל אם לא מצאנו את הנתיב
         }
     };
-    
+
     return (
         <>
             <header className="fixed top-0 left-0 w-full z-50 bg-gradient-to-r from-black via-gray-900 to-black shadow-2xl border-b border-gray-800 py-4">
