@@ -1,6 +1,8 @@
 import React from 'react';
 // import { FaHome } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import ShabbatSyncAnalytics from './ShabbatSyncAnalytics';
+import WeeklyActiveAccounts from './WeeklyActiveAccounts';
 
 const ShabbatStatisticsCard = () => (
   <div className="p-4">
@@ -48,7 +50,8 @@ const ShabbatStatisticsCard = () => (
       }}
     >
       {/* כאן להכניס את הקומפוננטות של הכרטיסים */}
-     
+     <ShabbatSyncAnalytics />
+     <WeeklyActiveAccounts />
     </div>
 
     {/* גרפים - אנליטיקות */}

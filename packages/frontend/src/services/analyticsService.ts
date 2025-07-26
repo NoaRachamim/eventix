@@ -10,17 +10,12 @@ export const fetchAverageAttendees = async (): Promise<number | null> => {
     return null;
   }
 };
-interface WeeklyActiveResponse {
-  success: boolean;
-  count: number;
-  message?: string;
-}
 
-export const fetchWeeklyActiveAccounts = async (): Promise<number> => {
-  const response = await getRequest<WeeklyActiveResponse>('/shabbat/analytics/weekly-active');
-  if (response.success) {
-    return response.count;
+export const fetchWeeklyActiveAccounts = async (): Promise<any> => {
+  const response = await getRequest<any>('/analytics/weekly-active');
+  if (response) {
+    return response;
   } else {
-    throw new Error(response.message || 'Failed to fetch weekly active accounts');
+    throw new Error( 'Failed to fetch weekly active accounts');
   }
 };
