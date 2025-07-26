@@ -3,7 +3,6 @@ import axios from 'axios';
 import { FaChartBar } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import CardWrapper from './CardWrapper';
-import ShabbatStatisticsCard from './ShabbatStatistics';
 
 const PlansIcon = FaChartBar as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 

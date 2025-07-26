@@ -1,7 +1,6 @@
-import e from 'express';
-import { deleteRequest, getRequest, putRequest, postRequest } from './apiServices';
-import { UsersInAccountResponse, LocationsInAccountResponse, AccountLocation } from '@eventix/shared'
+import { AccountLocation, LocationsInAccountResponse, UsersInAccountResponse } from '@eventix/shared';
 import { Location } from '@eventix/shared/src'; // או הנתיב המתאים אצלך
+import { getRequest, postRequest, putRequest } from './apiServices';
 
 interface AddLocationResponse {
   success: boolean;

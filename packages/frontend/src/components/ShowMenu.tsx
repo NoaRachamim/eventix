@@ -1,7 +1,7 @@
 
 import { Box, Button, Dialog, DialogTitle, DialogContent, Typography, IconButton } from '@mui/material';
-import axios from 'axios';
 import React, { useState, useEffect } from 'react';
+import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Attendee, Event, User, UserEvent } from '@eventix/shared/src/types';
@@ -16,10 +16,16 @@ import 'tailwindcss/tailwind.css';
 type Props = {
     eventId: string;
 };
+
+const API_URL = 'http://localhost:3001';
+
+
 type ShowMenuProps = {
     eventId: string;
 };
-const API_URL = 'http://localhost:3001';
+
+const backendUrl = process.env.REACT_APP_BACKEND_URL;
+
 const ShowMenu = ({ eventId }: ShowMenuProps) => {
     const { t }: { t: (key: string) => string } = useTranslation();
     console.log("eventId שהתקבל:", eventId)
@@ -81,8 +87,8 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
         }
     };
     const fetchEventAttendees = async (eventId: string): Promise<Attendee[]> => {
-        const response: any = await getRequest(`/events/${eventId}/attendees`);
-        return response.data as Attendee[];
+        const response = await axios.get(`${backendUrl}/api/events/${eventId}/attendees`);
+        return (response.data as { data: Attendee[] }).data;
     };
     const handleRemove = async (attendeeId: string, attendeeName: string, isSelf: boolean) => {
         console.log(attendeeId + "attendeeId")

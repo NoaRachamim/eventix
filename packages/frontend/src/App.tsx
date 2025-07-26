@@ -147,25 +147,23 @@ import './App.css';
 // ייבוא קומפוננטות - מסודר לפי אלפביתי
 import AcquisitionChart from './components/AcquisitionChart';
 import Analytics from './components/Analytics';
-import AppHome from './components/HomePage'; // שם הקובץ: HomePage.tsx
 import EventDetails from './components/EventDetails';
 import EventShareRouter from './components/EventShare/EventShareRouter';
-import EventStatisticsCard from './components/EventsStatistics';
 import EventsList from './components/EventsList';
+import EventStatisticsCard from './components/EventsStatistics';
 import GeneralStatisticsCard from './components/GeneralStatistics';
+import AppHome from './components/HomePage'; // שם הקובץ: HomePage.tsx
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import MealsStatisticsCard from './components/MealsStatistics';
 import MenuDisplay from './components/MenuDisplay';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp'; // ייבוא זה נחוץ
-import MonthlyActiveUsersCard from './components/MonthlyActiveUsersCard'; // **הוספה: ייבוא MonthlyActiveUsersCard**
 import NavBar from './components/NavBar';
 import ProfileSettings from './components/Shabatix/ProfileSetting';
 import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
-import ShabbatStatisticsCard from './components/ShabbatStatistics';
-import ShabbatSyncAnalytics from './components/ShabbatSyncAnalytics';
 import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
 import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
+import ShabbatStatisticsCard from './components/ShabbatStatistics';
 import ShareRemindersScreen from './components/ShareRemindersScreen';
 import SignupForm from './components/Signup/SignupForm';
 
@@ -196,7 +194,33 @@ function App() {
   // **חיבור ל־WebSocket - הסר/י את בלוק הקוד הזה אם אינך משתמש/ת ב-WebSockets**
   // **זה הקוד שגורם לשגיאת "WebSocket connection to 'ws://localhost:8080/' failed"**
   useEffect(() => {
-    const ws = new WebSocket('ws://localhost:8080');
+    // const ws = new WebSocket('ws://localhost:8080');
+    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+    // const wsPort = window.location.host === "localhost" ? "8080" : "10000";
+    // const ws = new WebSocket(`${wsProtocol}${window.location.host}:${wsPort}`);
+
+    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+    // const wsHost = window.location.hostname === "localhost"
+    //   ? "localhost"
+    //   : "eventix-backend-hiii.onrender.com"; // כתובת השרת ב־Render
+    // const wsPort = window.location.hostname === "localhost" ? "8080" : "10000"; // הפורט הוא 10000 בפרודקשן
+    // const ws = new WebSocket(`${wsProtocol}${wsHost}:${wsPort}`);
+
+    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+    // const wsHost = window.location.host;  // זה כבר מכסה את הדומיין והפורט
+    // const ws = new WebSocket(`${wsProtocol}${wsHost}`);
+
+    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+    // const wsHost = window.location.host === "localhost"
+    //   ? "localhost"
+    //   : "eventix-backend-hiii.onrender.com"; // כתובת השרת ב־Render
+    // const ws = new WebSocket(`${wsProtocol}${wsHost}`);
+
+    const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+    const wsHost = `${wsProtocol}${process.env.REACT_APP_BACKEND_WS_URL}` || `${wsProtocol}${window.location.host}`;
+    console.log("wsHost: ", wsHost);
+    const ws = new WebSocket(wsHost);
+
     ws.onopen = () => {
       console.log(':white_check_mark: התחברנו ל־WebSocket');
       ws.send('שלום מהקליינט :tada:');
