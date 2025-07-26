@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
 import { FaUsers } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import CardWrapper from './CardWrapper';
