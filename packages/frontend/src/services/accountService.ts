@@ -1,6 +1,6 @@
 import e from 'express';
 import { deleteRequest, getRequest, putRequest, postRequest } from './apiServices';
-import { UsersInAccountResponse, LocationsInAccountResponse, AccountLocation, GetAccountNameResponse, Location,BaseResponse } from '@eventix/shared/src'
+import { UsersInAccountResponse, LocationsInAccountResponse, AccountLocation, GetAccountNameResponse, Location,BaseResponse } from '@eventix/shared'
 
 
 

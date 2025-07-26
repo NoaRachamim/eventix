@@ -435,11 +435,6 @@
     "title": "משתמשים פעילים החודש",
     "description": "מספר המשתמשים שהיו פעילים במהלך החודש הנוכחי"
   },
-  "common": {
-    "loading": "טוען",
-    "error": "שגיאה",
-    "noData": "אין נתונים"
-  },
   "MealEventView": {
     "titleMealInvitation": "עבור למסך ההצטרפות לארוחה",
     "join_meal": "הצטרף לארוחה זו",
@@ -525,7 +520,8 @@
     "sharing_privacy": "שיתוף ופרטיות",
     "add": "+ הוספה",
     "edit": "עריכה",
-    "sharing_location": "קישור מיקום משותף עם אחרים"
+    "sharing_location": "קישור מיקום משותף עם אחרים",
+    "profile":"פרופיל שבת"
   },
   "LocationModal": {
     "editTitle": "עריכת מיקום",
@@ -608,6 +604,27 @@
     "missingAccountName": "לא ניתן לאשר חשבון ללא שם",
     "loadingAccountName": "אירעה שגיאה בטעינת שם החשבון"
   }
-}
+},
 
+  "common": {
+    "loading": "טוען",
+    "error": "שגיאה",
+    "failedToFetchData": "אירעה שגיאה בעת בקשת הנתונים",
+    "unexpectedError": "אירעה שגיאה לא צפויה",
+    "noData": "אין נתונים"
+  },
+  "shabbatMainAcreen":{
+  
+  "going": "מגיע",
+  "maybe": "אולי",
+  "noSignal": "לא סימנת הגעה או התלבטות",
+  "noSignalGeneral":"אין אנשים שסימנו הגעה או התלבטות",
+  "noGoing":"אין אנשים שסימנו הגעה",
+  "noMaybe":"אין אנשים שסימנו התלבטות",
+  "tapDecide":"הקש כדי לראות פרטים ולהחליט",
+  "load":"טען עוד שבתות",
+  "endList":"הגעת לסוף הרשימה",
+  "loading":"טוען",
+  "status":"הסטטוס שלי"
+}
 }

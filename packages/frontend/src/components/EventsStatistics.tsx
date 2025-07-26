@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import EventsCreatedThisMonth from './EventsCreatedThisMonth';
 import CompletedEventsCard from './CompletedEventsSummary';
+import AverageAttendeesCard from './AverageAttendees';
+
 import EventDistributionChart from './EventDistributionChart';
 
 const EventStatisticsCard = () => (
@@ -46,22 +48,24 @@ const EventStatisticsCard = () => (
                 flexWrap: 'wrap',
                 justifyContent: 'center',
                 gap: '20px',
-                marginTop: '-200px', // שיניתי ל-marginTop חיובי
+                marginTop: '20', // עדכון ל-marginTop חיובי
             }}
         >
             <CompletedEventsCard />
+            <AverageAttendeesCard />
             <EventsCreatedThisMonth />
         </div>
+   
 
         {/* אזור הגרפים */}
         <div
-            style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                gap: '30px',
-                justifyItems: 'center',
-                marginTop: '-70px', // שיניתי ל-marginTop חיובי
-            }}
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+        gap: '30px',
+        justifyItems:'center',
+        marginTop: '100px', // עדכון ל-marginTop חיובי
+      }}
         >
             <EventDistributionChart />
         </div>

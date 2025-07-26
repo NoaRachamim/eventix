@@ -526,7 +526,9 @@
     "add": " +add",
     "edit": "edit",
     "sharing_location": "share location with others",
-    "link_copied": "Link copied to clipboard!"
+    "link_copied": "Link copied to clipboard!",
+    "profile":"Shabbat profile"
+
   },
   "LocationModal": {
     "editTitle": "Edit Location",
@@ -626,4 +628,19 @@
     "unexpectedError": "An unexpected error occurred",
     "noData": "No data available"
   }
+
+  ,
+  "shabbatMainAcreen":{
+  "going": "going",
+  "maybe": "maybe",
+  "noSignal": "You didn't signal arrival or hesitation",
+  "noSignalGeneral":"No people have marked arrival or hesitation",
+  "noGoing":"No people have marked arrival",
+  "noMaybe":"No people have marked hesitation",
+  "tapDecide":"Tap to see details and decide",
+  "load":"load more shabatts",
+  "endList":"You have reached the end of the list",
+  "loading":"loading",
+  "status":"MY STATUS"
+}
 }
