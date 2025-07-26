@@ -1,18 +1,19 @@
-import { Event } from '@eventix/shared';
-import TablePagination from '@mui/material/TablePagination';
 import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
+import eventService from '../services/eventsService';
+import { Event } from '@eventix/shared';
+import EventCard from './EventCard';
+import { useTranslation } from 'react-i18next';
+import 'react-tooltip/dist/react-tooltip.css';
+import eventsService from '../services/eventsService';
+import { fetchAuthenticatedUser } from '../services/usersService';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import 'react-tooltip/dist/react-tooltip.css';
 import Swal from 'sweetalert2';
-import { default as eventService, default as eventsService } from '../services/eventsService';
-import { fetchAuthenticatedUser } from '../services/usersService';
-import EventCard from './EventCard';
+import EventCreateModeDialog from './templatesDialog'; // ton dialog de choix
 import { EventTemplate } from './eventTemplates'; // adapte le chemin si besoin
 import Form from './Form'; // <-- c'est ton vrai composant de formulaire
-import EventCreateModeDialog from './templatesDialog'; // ton dialog de choix
+import TablePagination from '@mui/material/TablePagination';
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [events, setEvents] = useState<Event[]>([]);

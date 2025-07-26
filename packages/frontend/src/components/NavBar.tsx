@@ -25,12 +25,11 @@ function NavBar() {
         }
     };
 
-  useEffect(() => {
+    useEffect(() => {
         const appName = getAppNameFromPath(location.pathname); // פונקציה שתמצא את השם המתאים
         if(appName === 'Events' || appName === 'Shabbat' || appName === 'MealTrain' ){
             handleAddActivity(appName);  // כאן תוכל לשים את שם האפליקציה או הערך המתאים
         }
-        setIsProfileOpen(false);
     }, [location.pathname]);
 
     // פונקציה שמחזירה את שם האפליקציה לפי ה-pathname

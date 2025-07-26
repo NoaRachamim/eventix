@@ -3,6 +3,7 @@
   "participants": "משתתפים עם הגבלות תזונה",
   "not_found": "404 - הדף לא נמצא",
   "chart_title": "משתמשים פעילים לפי אפליקציה בחלוקה לחודשים",
+
   "Events": {
     "title": "כל האירועים"
   },
@@ -14,18 +15,6 @@
     "Shabbat_Button": "שבתות",
     "Meals_Button": "ארוחות"
   },
-  "Decision": {
-    "parasha": "{{parasha}}",
-    "title": "איפה להיות בשבת הזו?",
-    "count_people": "{{count}} אנשים מתכננים להיות כאן",
-    "priority_people": "⭐ אנשים בעדיפות",
-    "other_people": "חברים נוספים",
-    "confirm_button": "אשרו: נהיה ב{{location}}",
-    "maybe_button": "אולי: אולי ב{{location}}",
-    "no_data": "אין נתוני שבת להצגה.",
-    "error_saving": "שגיאה בעדכון התכנון",
-    "save_failed": "שגיאה בשמירת התוכנית: {{message}}"
-  },
   "Analytics": {
     "title_general": "סטטיסטיקות כלליות",
     "description_general": "צפה בנתונים ובסטטיסטיקות של הפעילות במערכת",
@@ -36,12 +25,16 @@
     "title_meals": "סטטיסטיקות ארוחות",
     "description_meals": "צפה בנתונים ובסטטיסטיקות של הארוחות"
   },
-  "AnalyticsCard": {
-    "CompletedEventsCard": {
-      "title": "אירועים שהושלמו",
-      "description": "מספר אירועים שהסתיימו בהצלחה"
-    }
+ "AnalyticsCard": {
+  "CompletedEventsCard": {
+    "title": "אירועים שהושלמו",
+    "description": "מספר אירועים שהסתיימו בהצלחה"
   },
+   "CreatedManyEventsCard":{
+    "title":"משתמשים מנהלי אירועים",
+    "description":"מספר המשתמשים שיצרו יותר מ-2 אירועים"
+  }
+ }, 
   "Login": {
     "email": "מייל",
     "password": "סיסמה",
@@ -226,7 +219,7 @@
     "cancel": "ביטול",
     "image": "תמונה"
   },
-  "MenuDisplay": {
+"MenuDisplay": {
     "loading": "טוען תפריט...",
     "title": "תפריט",
     "no_items": "אין קטגוריות או מנות להצגה.",
@@ -336,6 +329,7 @@
     "chiken": "פרגית",
     "chiknote": "פרגית מוקפצת ברוטב חמוץ מתוק"
   },
+
   "EventPreview": {
     "menu": "תפריט",
     "singin": "התחבר",
@@ -352,11 +346,6 @@
     "participants": "מספר המשתתפים",
     "copyLink": "העתק קישור",
     "linkCopied": "הקישור הועתק"
-  },
-  "NewUsersCard": {
-    "title": "משתמשים חדשים החודש",
-    "description": "משתמשים חדשים שנרשמו החודש",
-    "no_users": "אין משתמשים חדשים ב-30 הימים האחרונים"
   },
   "CreateMealTrain": {
     "next": "המשך",
@@ -531,6 +520,11 @@
     "title": "משתמשים פעילים החודש",
     "description": "מספר המשתמשים שהיו פעילים במהלך החודש הנוכחי"
   },
+  "common": {
+    "loading": "טוען",
+    "error": "שגיאה",
+    "noData": "אין נתונים"
+  },
   "MealEventView": {
     "titleMealInvitation": "עבור למסך ההצטרפות לארוחה",
     "join_meal": "הצטרף לארוחה זו",
@@ -644,14 +638,11 @@
     "account_members": "חברי החשבון",
     "invite_family": "הזמן בן משפחה",
     "invite_description": " שלחו קישור כדי להוסיף מישהו לחשבון הזה",
-    "share_invite_link": "📱 שתף קישור דרך ווצאפ",
-    "copy_link": " 📋 העתק קישור",
+    "share_invite_link": "📱 שתף קישור הזמנה",
     "my_locations": "המיקומים שלי",
     "sharing_privacy": "שיתוף ופרטיות",
     "add": "+ הוספה",
-    "edit": "עריכה",
-    "sharing_location": "קישור מיקום משותף עם אחרים",
-    "profile": "פרופיל שבת"
+    "edit": "עריכה"
   },
   "LocationModal": {
     "editTitle": "עריכת מיקום",
@@ -694,13 +685,13 @@
     "Location": "מיקום",
     "Connect to My Locations": "חבר למיקומים שלי",
     "locations matches": " איזה מהמיקומים שלי מתאים למיקום זה?",
-    "The": "ה",
+    "The":"ה",
     "Loading locations": "טוען מיקומים...",
     "Your Locations": "המיקומים שלי",
     "Choose below": "בחר למטה",
     "Connect Locations": "חבר מיקומים",
     "Connected": "חובר!",
-    "Youll see when The": " אתה תראה מתי ש",
+    "Youll see when The":" אתה תראה מתי ש",
     "are in": "נמצאים",
     "Share your plans back": "שתף את התכניות שלך בחזרה?",
     "yes": "כן",
@@ -708,7 +699,7 @@
     "home": "🏠 בית",
     "Yes share my": "כן, שתף את",
     "plans": "תכניות שלי",
-    "Theyll see when Im": " הם יראו מתי אני ב",
+    "Theyll see when Im": " הם יראו מתי אני ב" ,
     "No keep my plans private": "לא, שמור את התכניות שלי פרטיות",
     "They wont see my plans": " הם לא יראו את התכניות שלי",
     "Mutual sharing with": "שיתוף הדדי עם",
@@ -720,7 +711,12 @@
     "Loading invitation": "...טוען הזמנה",
     "Complete Connection": "השלמת החיבור",
     "Invitation Received": "הזמנה התקבלה"
+   
+    
+
+    
   },
+  
   "addDishForm": {
     "title": "הוספת מנה חדשה",
     "namePlaceholder": "שם המנה",
@@ -744,25 +740,7 @@
     "eggs": "ביצים",
     "kosher": "כשר",
     "vegan": "טבעוני"
-  },
-  "common": {
-    "loading": "טוען",
-    "error": "שגיאה",
-    "failedToFetchData": "אירעה שגיאה בעת בקשת הנתונים",
-    "unexpectedError": "אירעה שגיאה לא צפויה",
-    "noData": "אין נתונים"
-  },
-  "shabbatMainAcreen": {
-    "going": "מגיע",
-    "maybe": "אולי",
-    "noSignal": "לא סימנת הגעה או התלבטות",
-    "noSignalGeneral": "אין אנשים שסימנו הגעה או התלבטות",
-    "noGoing": "אין אנשים שסימנו הגעה",
-    "noMaybe": "אין אנשים שסימנו התלבטות",
-    "tapDecide": "הקש כדי לראות פרטים ולהחליט",
-    "load": "טען עוד שבתות",
-    "endList": "הגעת לסוף הרשימה",
-    "loading": "טוען",
-    "status": "הסטטוס שלי"
   }
+
+
 }

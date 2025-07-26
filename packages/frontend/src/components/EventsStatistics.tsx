@@ -1,16 +1,17 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import EventsCreatedThisMonth from './EventsCreatedThisMonth';
-import CompletedEventsCard from './CompletedEventsSummary';
-import AverageAttendeesCard from './AverageAttendees';
 
-import EventDistributionChart from './EventDistributionChart';
+// 👉 אם יש לך כרטיס לדוגמה
+import CompletedEventsCard from './CompletedEventsSummary';
 import UserCreateEventCard from './UserCreateEventCard';
+
+
 
 const EventStatisticsCard = () => (
     <div style={{ padding: '20px' }}>
         {/* 🔘 כפתור לינק */}
-        <div style={{ marginBottom: '15px' }}> {/* שיניתי ל-marginBottom */}
+        <div style={{ marginBottom: '1px' }}>
             <Link
                 to="/Analytics"
                 style={{
@@ -49,27 +50,26 @@ const EventStatisticsCard = () => (
                 flexWrap: 'wrap',
                 justifyContent: 'center',
                 gap: '20px',
-                marginTop: '20', // עדכון ל-marginTop חיובי
+                marginBottom: '40px',
             }}
         >
+        {/* כל אחת תכניס את הכרטיס שלה כאן */}
             <CompletedEventsCard />
-            <AverageAttendeesCard />
             <EventsCreatedThisMonth />
             <UserCreateEventCard />
         </div>
-   
 
         {/* אזור הגרפים */}
         <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-        gap: '30px',
-        justifyItems:'center',
-        marginTop: '100px', // עדכון ל-marginTop חיובי
-      }}
+            style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                gap: '30px',
+                justifyItems: 'center',
+            }}
         >
-            <EventDistributionChart />
+            {/* כל אחת תכניס את הגרף שלה כאן */}
+
         </div>
     </div>
 );
