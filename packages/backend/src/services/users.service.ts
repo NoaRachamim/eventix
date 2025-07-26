@@ -602,4 +602,16 @@ export async function getAccountIdByUserId(userId: string): Promise<string | nul
         console.error('[getAccountIdByUserId] Unexpected error:', error.message || error);
         throw error;
     }
+    
 }
+export async function updateAccountIdForUser (userId: string, accountId: string): Promise<void>  {
+   const { error } = await supabase
+     .from('users')
+     .update({ account_id: accountId })
+     .eq('id', userId);
+ 
+   if (error) {
+     throw new Error(error.message);
+   }
+ }
+ 

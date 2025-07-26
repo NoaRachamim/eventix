@@ -253,9 +253,9 @@ export const eventsController = {
     // const userId = (req as any).user.userId;
     // const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba';
     try {
-      const updatedEvent = await updateEvent(eventId, updates);
-      const response: EventResponse = { success: true, data: updatedEvent };
-      res.json(response);
+      // const updatedEvent = await updateEvent(eventId, updates);
+      // const response: EventResponse = { success: true, data: updatedEvent };
+      // res.json(response);
     } catch (error: any) {
       console.error('Update error:', error);
       return res.status(500).json({ success: false, error: 'Failed to update event' });
@@ -265,7 +265,6 @@ export const eventsController = {
   //   const eventId = req.params.id;
   //   const updates = req.body;
   //   const userId = (req as any).user.userId;
-  //   //  const userId='1ca62447-e5e3-4188-b18d-1a3373bd9100';
   //   try {
   //     const updatedEvent = await updateEvent(eventId, updates, userId);
   //     const response: EventResponse = { success: true, data: updatedEvent };
