@@ -7,6 +7,7 @@ import { supabase } from './database.service';
 import { sendMail } from '../services/email.Service';
 // טבלת האירועים
 const tableName2 = 'user_events'
+
 import dotenv from 'dotenv';
 import fs from 'fs';
 import jwt from 'jsonwebtoken';
@@ -106,7 +107,6 @@ export async function getCompletedEvents(): Promise<Event[]> {
 }
 
 export async function getParticipantOfEvent(id: string): Promise<Object[] | undefined> {
-
   // שליפת כל רשומות user_event עם ה־eventId
   const { data: userEvents, error: error } = await supabase
     .from('user_events')
@@ -114,8 +114,7 @@ export async function getParticipantOfEvent(id: string): Promise<Object[] | unde
     .eq('event_id', id);
   if (error) throw new Error(error.message);
   if (!userEvents || userEvents.length === 0) return [];
-
-const userIds = userEvents.map(ue => ue.user_id);
+  const userIds = userEvents.map(ue => ue.user_id);
   const { data: users, error: userError } = await supabase
     .from('users')
     .select('id, name')
@@ -275,6 +274,7 @@ export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
   const { data, error } = await supabase
     .from('user_events')
     .select(`
+      user_id,
       users!inner(
         name,
         user_dietary_restriction(
@@ -283,17 +283,19 @@ export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
       )
     `)
     .eq('event_id', eventId);
+
   if (error) {
     throw new Error(`Failed to fetch user names for event ${eventId}: ${error.message}`);
   }
+
   return (data || []).map((row: any) => ({
-    name: row.users.name,
-    dietaryRestrictions: row.users.user_dietary_restriction?.map(
+     id: row.user_id, // ← זה מה שהיה חסר!
+     name: row.users.name,
+     dietaryRestrictions: row.users.user_dietary_restriction?.map(
       (r: any) => r.dietary_restriction.name
     ) || []
   }));
 }
-// const JWT_SECRET = process.env.JWT_SECRET!;
 
 //פונקציה להצטרפות לאירוע מסויים
 export async function handleJoinEvent(userId: string, token: string): Promise<{

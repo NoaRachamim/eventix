@@ -1,6 +1,6 @@
 //types.ts
 // Core TypeScript Types for Meals Together
- // Core TypeScript Types for Meals Together
+// Core TypeScript Types for Meals Together
 // User and Authentication Types
 
 // // Core TypeScript Types for Meals Together
@@ -519,10 +519,7 @@ export interface EventsResponse extends BaseResponse {
   error?: string;
 }
 // מייצג משתתף בארוע עם העדפת התזונה שלו
-export interface Attendee {
-  name: string;
-  dietaryRestrictions?: string[];
-}
+
 // תגובה מהשרת שמכיל דטה של כל המשתתפים בארוע עם העדפות התזונה שלהם
 export interface AttendeesResponse {
   success: boolean;
@@ -586,12 +583,12 @@ export interface EventsResponse extends BaseResponse {
 
 
 export interface BaseResponse {
-      success: boolean;
-      error?: string;
-      message?: string; // **הוסף/י את זה אם חסר**
-    }
+  success: boolean;
+  error?: string;
+  message?: string; // **הוסף/י את זה אם חסר**
+}
 
-    
+
 export interface UserEventResponse extends BaseResponse {
   data: UserEvent;
 }
@@ -615,9 +612,9 @@ export interface MenuActionResponse extends BaseResponse {
 }
 // מייצג משתתף בארוע עם העדפת התזונה שלו
 export interface Attendee {
+  id: string;
   name: string;
   dietaryRestrictions?: string[];
-  id: string;
 }
 // תגובה מהשרת שמכיל דטה של כל המשתתפים בארוע עם העדפות התזונה שלהם
 export interface AttendeesResponse {
@@ -661,15 +658,15 @@ export interface ShabbatDataForFrontend {
   locations: LocationDataForFrontend[];
 }
 export interface LocationDataForFrontend {
-    id: string;
-    type: string;
-    name: string;
-    subtitle: string;
-    myStatus: string;
-    confirmedCount: number;
-    pendingCount: number;
-    confirmedNames: string[];
-    pendingNames: string[];
+  id: string;
+  type: string;
+  name: string;
+  subtitle: string;
+  myStatus: string;
+  confirmedCount: number;
+  pendingCount: number;
+  confirmedNames: string[];
+  pendingNames: string[];
 }
 export interface MealTrains {
   id: string,

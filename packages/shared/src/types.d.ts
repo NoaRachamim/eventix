@@ -184,7 +184,8 @@ export type ShareLinkNotAuthenticatedSuccess = {
 };
 export interface AssignedMenuResponse {
     success: boolean;
-    eventName?: string;}
+    eventName?: string;
+}
 export interface AssignedMenuItem {
     assignedUser?: User;
     item: MenuItem;
@@ -237,9 +238,9 @@ export interface MenuActionResponse extends BaseResponse {
     data: MenuAction;
 }
 export interface Attendee {
+    id: string;
     name: string;
     dietaryRestrictions?: string[];
-    id: string;
 }
 export interface AttendeesResponse {
     success: boolean;
