@@ -1,5 +1,5 @@
-import { AssignedMenuItem,MenuAction,MenuActionData} from '@eventix/shared'; 
-import { getRequest ,postRequest} from './apiServices';
+import { AssignedMenuItem, MenuAction } from '@eventix/shared';
+import { getRequest, postRequest } from './apiServices';
 interface MenuActionResponse {
   success: boolean;
   data: any[];
