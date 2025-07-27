@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { getShabbatList } from '../../services/shabbatService'; // נניח שזו פונקציה שיכולה לקבל offset ו-limit
 import { ShabbatDataForFrontend } from '@eventix/shared';
+import { useTranslation } from "react-i18next";
 import { useNavigate } from 'react-router-dom';
 import { Tooltip } from 'react-tooltip';
 import ReactTooltip from 'react-tooltip'; 

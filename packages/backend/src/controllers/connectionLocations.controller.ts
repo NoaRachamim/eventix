@@ -1,4 +1,3 @@
-import { error } from "console";
 import { Response ,Request} from "express";
 import { connectionLocationsService } from "../services/connectionLocations.service";
 import { columnMappings, mapKeys } from "../services/column.mapper";

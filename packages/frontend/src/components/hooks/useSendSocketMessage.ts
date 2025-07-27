@@ -6,8 +6,9 @@ export type WebSocketAction =
   | 'delete'
   | 'assign'
   | 'unassign'
-  | 'move'
-  | 'undo';
+  | 'move' 
+  | 'undo'; 
+
 export interface SocketMessage {
   type: string;
   action: WebSocketAction;

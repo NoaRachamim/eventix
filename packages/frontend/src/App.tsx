@@ -1,9 +1,10 @@
-/* import { CssBaseline } from '@mui/material';
+import './App.css';
+import { CssBaseline } from '@mui/material';
 import { enUS, heIL } from '@mui/material/locale';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { createContext, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
+import { Route, BrowserRouter as Router, Routes } from 'react-router-dom'; // ניתן להשאיר את זה כאן או להסיר את הכפילות
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import './App.css';
@@ -11,37 +12,31 @@ import Analytics from './components/Analytics';
 import EventDetails from './components/EventDetails';
 import EventShareRouter from './components/EventShare/EventShareRouter';
 import EventsList from './components/EventsList';
-import Login from './components/Login';
-import LoginPage from './components/LoginPage';
-// 🧩 Context לשיתוף WebSocket
-
-import Decision from './components/Decision';
-
-
-import ProfileSettings from './components/Shabatix/ProfileSetting';
-// :jigsaw: Context לשיתוף WebSocket
-import AppHome from './components/HomePage';
-import MenuDisplay from './components/MenuDisplay';
-import NavBar from './components/NavBar';
-import SignupForm from './components/Signup/SignupForm';
-import ShareRemindersScreen from './components/ShareRemindersScreen';
-import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
-import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
-import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
-
-// Context
 import EventStatisticsCard from './components/EventsStatistics';
 import GeneralStatisticsCard from './components/GeneralStatistics';
 import MealsStatisticsCard from './components/MealsStatistics';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
- 
 import ShabbatStatisticsCard from './components/ShabbatStatistics';
+import ShareRemindersScreen from './components/ShareRemindersScreen';
+import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
+import ProfileSettings from './components/Shabatix/ProfileSetting';
+import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
+import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
+import MenuDisplay from './components/MenuDisplay';
+import AppHome from './components/HomePage';
+import SignupForm from './components/Signup/SignupForm';
+import LoginPage from './components/LoginPage';
+import Login from './components/Login';
+import NavBar from './components/NavBar';
+import AcquisitionChart from './components/AcquisitionChart';
+import OnboardingFlow from './components/CreateAccount/OnboadingFlow';
 // i18n Configuration
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
 function App() {
+  const { t } = useTranslation();
   const { i18n } = useTranslation();
-  const [socket, setSocket] = useState<WebSocket | null>(null);  // יצירת theme לפי שפה
+  const [socket, setSocket] = useState<WebSocket | null>(null);
   // יוצרים את ה-theme דינמית לפי השפה הנוכחית
   const theme = useMemo(() => {
     const direction = i18n.language === 'he' ? 'rtl' : 'ltr';
@@ -56,7 +51,6 @@ function App() {
     document.documentElement.dir = dir;
     document.documentElement.lang = i18n.language;
   }, [i18n.language]);
-  // יצירת חיבור ל־WebSocket
   useEffect(() => {
     const ws = new WebSocket('ws://localhost:8080');
     ws.onopen = () => {
@@ -93,20 +87,16 @@ function App() {
               <Route path="/share/:token" element={<EventShareRouter />} />
               <Route path="/event/:id" element={<EventDetails />} />
               <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
-              <Route path="/menu/:eventId" element={<MenuDisplay />} />
-              <Route path="/events" element={<EventsList />} />
-              <Route path="/menu/:eventId/" element={<MenuDisplay />} />
+              <Route path="/menu/:eventId" element={<MenuDisplay />} /> {/* כפילות, ניתן להסיר אחד */}
+              {/* <Route path="/menu/:eventId/" element={<MenuDisplay />} /> */} {/* כפילות נוספת, ניתן להסיר */}
+              {/* ראוטים של שבתון / מיקומים */}
               <Route path="/ShareLocationFriends" element={<ShareLocationSecond />} />
-              <Route path="shabbat-profile/shareLocation" element={<ShareLocationFirst />} />
+              <Route path="/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
-
-              <Route path="/desicion" element={<Decision />} />
-              
-
-
               <Route path="/shabbat-profile" element={<ProfileSettings />} />
               <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
-              <Route path="*" element={<div>404 Not Found</div>} />
+              <Route path="/shabbat-signUp" element={<OnboardingFlow />} />
+	       <Route path="*" element={<div>404 Not Found</div>} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/events" element={
                 <ThemeProvider theme={theme}>
@@ -121,147 +111,12 @@ function App() {
               <Route path="/events-statistics" element={<EventStatisticsCard />} />
               <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />
               <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
-            </Routes>
-          </Router>
-          <ToastContainer position="top-center" autoClose={3000} aria-label="Toast notifications container" />
-        </ThemeProvider>
-      </div>
-    </SocketContext.Provider>
-  );
-}
-export default App; */
-
-
-
-import { CssBaseline } from '@mui/material';
-import { enUS, heIL } from '@mui/material/locale';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
-import { createContext, useEffect, useMemo, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Route, BrowserRouter as Router, Routes } from 'react-router-dom'; // ניתן להשאיר את זה כאן או להסיר את הכפילות
-import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import './App.css';
-
-// ייבוא קומפוננטות - מסודר לפי אלפביתי
-import AcquisitionChart from './components/AcquisitionChart';
-import Analytics from './components/Analytics';
-import AppHome from './components/HomePage'; // שם הקובץ: HomePage.tsx
-import EventDetails from './components/EventDetails';
-import EventShareRouter from './components/EventShare/EventShareRouter';
-import EventStatisticsCard from './components/EventsStatistics';
-import EventsList from './components/EventsList';
-import GeneralStatisticsCard from './components/GeneralStatistics';
-import Login from './components/Login';
-import LoginPage from './components/LoginPage';
-import MealsStatisticsCard from './components/MealsStatistics';
-import MenuDisplay from './components/MenuDisplay';
-import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp'; // ייבוא זה נחוץ
-import NavBar from './components/NavBar';
-import ProfileSettings from './components/Shabatix/ProfileSetting';
-import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
-import ShabbatStatisticsCard from './components/ShabbatStatistics';
-import ShabbatSyncAnalytics from './components/ShabbatSyncAnalytics';
-import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
-import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
-import ShareRemindersScreen from './components/ShareRemindersScreen';
-import SignupForm from './components/Signup/SignupForm';
-import OnboardingFlow from './components/CreateAccount/OnboadingFlow';
-
-
-// Context לשיתוף WebSocket
-export const SocketContext = createContext<WebSocket | null>(null);
-
-function App() {
-  const { i18n } = useTranslation();
-  const [socket, setSocket] = useState<WebSocket | null>(null);
-
-  // יצירת theme לפי שפה
-  const theme = useMemo(() => {
-    const direction = i18n.language === 'he' ? 'rtl' : 'ltr';
-    const locale = i18n.language === 'he' ? heIL : enUS;
-    return createTheme(
-      {
-        direction,
-      }, locale);
-  }, [i18n.language]);
-
-  useEffect(() => {
-    const dir = i18n.language === 'he' ? 'rtl' : 'ltr';
-    document.documentElement.dir = dir;
-    document.documentElement.lang = i18n.language;
-  }, [i18n.language]);
-
-  // **חיבור ל־WebSocket - הסר/י את בלוק הקוד הזה אם אינך משתמש/ת ב-WebSockets**
-  // **זה הקוד שגורם לשגיאת "WebSocket connection to 'ws://localhost:8080/' failed"**
-  useEffect(() => {
-    const ws = new WebSocket('ws://localhost:8080');
-    ws.onopen = () => {
-      console.log(':white_check_mark: התחברנו ל־WebSocket');
-      ws.send('שלום מהקליינט :tada:');
-      setSocket(ws);
-    };
-    ws.onmessage = (event) => {
-      console.log(':incoming_envelope: הודעה מהשרת:', event.data);
-    };
-    ws.onclose = () => {
-      console.log(':lock: נותק מהשרת');
-      setSocket(null);
-    };
-    ws.onerror = (error) => {
-      console.error(':exclamation: שגיאת WebSocket:', error);
-      setSocket(null);
-    };
-    return () => ws.close();
-  }, []);
-
-  return (
-    <SocketContext.Provider value={socket}>
-      <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
-        <ThemeProvider theme={theme}>
-          <CssBaseline />
-          <Router>
-            <NavBar />
-            <Routes>
-              {/* ראוטים ראשיים */}
-              <Route path="/" element={<Login />} />
-              <Route path="/login" element={<Login />} /> {/* כפילות עם "/" אם רוצים דף נפרד ללוגין */}
-              <Route path="/login_page" element={<LoginPage />} />
-              <Route path="/register" element={<SignupForm />} />
-              <Route path="/AppHome" element={<AppHome />} /> {/* דף הבית הראשי */}
-
-              {/* ראוטים של אירועים */}
-              <Route path="/share/:token" element={<EventShareRouter />} />
-              <Route path="/event/:id" element={<EventDetails />} />
-              <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
-              <Route path="/menu/:eventId" element={<MenuDisplay />} /> {/* כפילות, ניתן להסיר אחד */}
-              {/* <Route path="/menu/:eventId/" element={<MenuDisplay />} /> */} {/* כפילות נוספת, ניתן להסיר */}
-
-
-              {/* ראוטים של שבתון / מיקומים */}
-              <Route path="/ShareLocationFriends" element={<ShareLocationSecond />} />
-              <Route path="/shareLocation" element={<ShareLocationFirst />} />
-              <Route path="/shabbat" element={<ShabbatMainScreen />} />
-              <Route path="/shabbat-profile" element={<ProfileSettings />} />
-              <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
-              <Route path="/shabbat-signUp" element={<OnboardingFlow />} />
-
-              {/* ראוטים של אנליטיקס וסטטיסטיקות */}
-              <Route path="/Analytics" element={<Analytics />} /> {/* דף אנליטיקס כללי */}
-              <Route path='/bar' element={<MonthlyActiveUsersByApp />} /> {/* נתיב בדיקה ל-MAU By App */}
-              <Route path="/general-statistics" element={<GeneralStatisticsCard />} />
-              <Route path="/events-statistics" element={<EventStatisticsCard />} />
-              <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />
-              <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
-              <Route path="/graph" element={<AcquisitionChart />} /> {/* נתיב לגרף רכישה */}
-
-              {/* **הוספה: ראוט עבור MonthlyActiveUsersCard אם הוא דף נפרד** */}
+ <Route path="/graph" element={<AcquisitionChart />} /> {/* נתיב לגרף רכישה */}
+{/* **הוספה: ראוט עבור MonthlyActiveUsersCard אם הוא דף נפרד** */}
               {/* <Route path="/monthly-active-users-card" element={<MonthlyActiveUsersCard />} /> */}
 
               {/* ראוטים נוספים */}
               <Route path="/events" element={<EventsList />} />
-
-
               {/* **חובה: ראוט 404 - חייב להיות האחרון ברשימה** */}
               <Route path="*" element={<div>404 Not Found</div>} />
             </Routes>
@@ -272,5 +127,4 @@ function App() {
     </SocketContext.Provider>
   );
 }
-
 export default App;

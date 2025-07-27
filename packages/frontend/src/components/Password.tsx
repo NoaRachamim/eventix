@@ -1,13 +1,15 @@
 import React, { useState } from "react";
 import { toast } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
-import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
+import { EyeIcon as EyeRaw, EyeSlashIcon as EyeSlashRaw } from "@heroicons/react/24/outline";
 
 import styles from "../css/Login.module.css";
 import { fetchAuthenticatedUser } from '../services/usersService';
 import { useTranslation } from 'react-i18next';
 import { changePassword } from "../services/usersService";
 
+const EyeIcon = EyeRaw as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+const EyeSlashIcon = EyeSlashRaw as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 
 function ChangePasswordPrompt({ onClose }: { onClose: () => void }) {
     const { i18n } = useTranslation();

@@ -1,19 +1,20 @@
-import { AssignedMenuItem, MenuAction, MenuActionData, User } from "@eventix/shared";
 import { useEffect, useState } from "react";
+import { AssignedMenuItem, MenuAction, MenuActionData, User } from "@eventix/shared";
+import { addMenuAction } from "../services/menuActionService";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
-import { toast } from 'react-toastify';
 import i18n from "../i18n/i18n";
-import { addMenuAction } from "../services/menuActionService";
 import { fetchAuthenticatedUser } from "../services/usersService";
+import { toast } from 'react-toastify';
 import { useSendSocketMessage } from "./hooks/useSendSocketMessage";
 import styles from "../css/AddCategoryButton.module.css";
 
 interface AddCategoryButtonProps {
     assignedMenuItemsProps: AssignedMenuItem[] | null;
-    refresh: (assignedMenuItem: AssignedMenuItem) => void;
+    onCategoryAdded: (dish: any) => void;
 }
-const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItemsProps }) => {
+const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItemsProps, onCategoryAdded }) => {
+    const [name, setName] = useState('');
     const [isClicked, setIsClicked] = useState(false);
     const [inputValue, setInputValue] = useState<string | null>(null);
     const [incorrectInput, setIncorrectInput] = useState<string | null>(null);
@@ -81,18 +82,30 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
                 actionData: menuActionData,
                 timestamp: new Date()
             }
-            await addMenuAction(menuAction);
+            const menuActionResponse: any = await addMenuAction(menuAction);
             toast.success(t('addCategory.alert.success'));
             // שידור WebSocket לצד ה־Client!
             sendSocket({
                 type: 'category',
                 action: 'add',
                 payload: {
-                    itemId: "",
                     name: nameCategory,
                     position: menuActionData.position
                 }
             });
+            const x: AssignedMenuItem = {
+                item: {
+                    id: menuActionResponse.id,
+                    name: menuActionResponse.name,
+                    position: menuActionResponse.position,
+                    isCategory: menuActionResponse.iscategory,
+                    tags: menuActionResponse.tags,
+                    createdAt: new Date(),
+                    updatedAt: new Date()
+                }
+            }
+                  onCategoryAdded(name);
+
         }
         catch (err) {
             toast.error(`${t('addCategory.alert.error')} ${err instanceof Error && err.message}`);
@@ -104,6 +117,7 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
             setSending(false);
         }
     }
+
     return (
         <>
             {isClicked ? (send ? (<div className="fixed inset-0 flex items-center justify-center">
@@ -131,17 +145,19 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
                             <button onClick={checkAndSendInputValue} className={styles.addButton}>
                                 {t('addCategory.addButton')}
                             </button>
-                            <button onClick={() => { setIncorrectInput(null); setInputValue(null); setIsClicked(false); }} className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-r">
+                            <button onClick={() => { setIncorrectInput(null); setInputValue(null); setIsClicked(false); }} className="bg-gray-300 hover:bg-gray-400 text-white font-bold py-2 px-4 rounded m-1">
                                 {t("addCategory.cancelButton")}
                             </button>
                         </div>
                     </div>
                 </div>) :
-                (<button onClick={() => { setIsClicked(true); }} className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded m-4">
+                (<button onClick={() => { setIsClicked(true); }} className="bg-[#28A745] hover:bg-[#218838] text-white font-bold py-2 px-4 rounded m-4">
                     {t('addCategory.mainButtonName')}
                 </button>)}
 
+
         </>
     );
-}
+};
+
 export default AddCategoryButton;

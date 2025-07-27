@@ -33,4 +33,3 @@ export const getShabbatList = async (
 ): Promise<ShabbatDataForFrontend[]> => {
     return await getRequest<ShabbatDataForFrontend[]>(`/shabbat?limit=${limit}&offset=${offset}&userId=${userId}`);
 };
-

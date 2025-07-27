@@ -3,23 +3,20 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getLocationsByUserId } from '../../services/accountService';
 import { getCurrentUserAccountId } from '../../services/usersService';
-import { Location } from '@eventix/shared/src';
-
+import { Location } from '@eventix/shared';
 const ShareLocationFirst: React.FC = () => {
-    const { t }: { t: (key: string) => string } = useTranslation();
-    const [step, setStep] = useState(0);
+const { t }: { t: (key: string) => string } = useTranslation();    const [step, setStep] = useState(0);
     const [locations, setLocations] = useState<Location[]>([]);
     const [selectedLocation, setSelectedLocation] = useState<string>('');
     const [accountId, setAccountId] = useState<string>('');
     const navigate = useNavigate();
-
     useEffect(() => {
         const fetchData = async () => {
             try {
                 const locs = await getLocationsByUserId();
                 setLocations(Array.isArray(locs) ? locs : []);
                 if (locs.length > 0) setSelectedLocation(locs[0].id);
-
+                // type AccountIdResponse = { accountId: string };
                 const response = await getCurrentUserAccountId();
                 if (response.data?.accountId) {
                     setAccountId(response.data.accountId);
@@ -30,10 +27,8 @@ const ShareLocationFirst: React.FC = () => {
                 console.error(t('ShareLocationFirst.load_error'), error);
             }
         };
-
         fetchData();
     }, []);
-
     const next = () => {
         if (!selectedLocation) {
             alert(t('ShareLocationFirst.no_location_alert'));
@@ -41,30 +36,25 @@ const ShareLocationFirst: React.FC = () => {
         }
         setStep((s) => s + 1);
     };
-
     const back = () => setStep((s) => Math.max(0, s - 1));
-
     const locationName = locations.find((loc) => loc.id === selectedLocation)?.name || '';
-
+    const shareUrl =
+        accountId && selectedLocation
+            ? `http://localhost:3000/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`
+            : '';
     const copyToClipboard = () => {
-        if (accountId && selectedLocation) {
-            const url = `${window.location.origin}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`;
-            navigator.clipboard.writeText(url);
+        if (shareUrl) {
+            navigator.clipboard.writeText(shareUrl);
             alert(t('ShareLocationFirst.copy_success'));
         }
     };
-
     const shareWhatsapp = () => {
-        if (accountId && selectedLocation) {
-            const url = `${window.location.origin}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`;
-            const text = `היי התחבר למיקום המשותף שלנו!!\n\n${url}`;
-            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
-            window.open(whatsappUrl, '_blank');
-        } else {
-            alert('Missing data for share URL');
-        }
-    };
-
+    if (shareUrl) {
+        const text = `${t('ShareLocationFirst.whatsapp_text')} ${shareUrl}`;
+        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+        window.open(whatsappUrl, '_blank');
+    }
+};
     return (
         <div className="min-h-screen bg-gray-50 flex flex-col w-full">
             <header className="bg-white px-5 py-4 border-b sticky top-0 z-10">
@@ -79,11 +69,9 @@ const ShareLocationFirst: React.FC = () => {
                     </h1>
                 </div>
             </header>
-
             <div className="text-xs text-gray-500 text-center mt-1 mb-1 w-full">
                 {`${t('ShareLocationFirst.step_indicator')} ${step + 1}/2`}
             </div>
-
             <main className="flex-grow px-5 w-full overflow-auto space-y-6">
                 {step === 0 && (
                     <div className="bg-white rounded-xl shadow-md overflow-hidden">
@@ -91,7 +79,6 @@ const ShareLocationFirst: React.FC = () => {
                             <div className="text-lg font-semibold">{t('ShareLocationFirst.choose_location_title')}</div>
                             <div className="text-sm text-gray-600">{t('ShareLocationFirst.choose_location_subtitle')}</div>
                         </div>
-
                         <div className="px-5 py-3 space-y-3">
                             {locations.map((loc) => {
                                 const locKey = loc.id;
@@ -119,28 +106,24 @@ const ShareLocationFirst: React.FC = () => {
                                 );
                             })}
                         </div>
-
                         <button onClick={next} className="w-full mt-5 bg-blue-600 text-white py-3 rounded-lg font-semibold">
                             {t('ShareLocationFirst.continue_button')}
                         </button>
                     </div>
                 )}
-
                 {step === 1 && (
                     <div className="bg-white rounded-xl shadow-md overflow-hidden space-y-4">
                         <div className="border-b px-5 py-4">
                             <div className="text-lg font-semibold">{t('ShareLocationFirst.share_created_title')}</div>
                             <div className="text-sm text-gray-600">{t('ShareLocationFirst.share_created_subtitle')}</div>
                         </div>
-
                         <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
                             <div className="font-semibold mb-2">
                                 {`${t('ShareLocationFirst.sharing_label')} ${locationName}`}
                             </div>
                             <div className="font-mono text-xs text-gray-600 bg-white p-2 rounded break-words cursor-pointer mb-4" onClick={copyToClipboard}>
-                                {accountId && selectedLocation ? `http://localhost:3000/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}` : ''}
+                                {shareUrl}
                             </div>
-
                             <div className="flex justify-center gap-4">
                                 <button onClick={shareWhatsapp} className="bg-green-500 text-white px-5 py-2 rounded-lg font-semibold hover:bg-green-600 transition">
                                     {t('ShareLocationFirst.whatsapp_button')}
@@ -150,7 +133,6 @@ const ShareLocationFirst: React.FC = () => {
                                 </button>
                             </div>
                         </div>
-
                         <button onClick={() => navigate('/')} className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold">
                             {t('ShareLocationFirst.back_home_button')}
                         </button>
@@ -160,17 +142,15 @@ const ShareLocationFirst: React.FC = () => {
         </div>
     );
 };
-
 const getIcon = (location_type: string) => {
     switch (location_type) {
-        case 'home': return '🏠';
-        case 'parents': return '👨‍👩‍👧‍👦';
-        case 'inlaws': return '👰';
-        case 'friends': return '👥';
-        default: return '📍';
+        case 'home': return ':house:';
+        case 'parents': return ':man-woman-girl-boy:';
+        case 'inlaws': return ':bride_with_veil:';
+        case 'friends': return ':busts_in_silhouette:';
+        default: return ':round_pushpin:';
     }
 };
-
 const getIconBg = (location_type: string) => {
     switch (location_type) {
         case 'home': return 'bg-blue-100';
@@ -180,7 +160,6 @@ const getIconBg = (location_type: string) => {
         default: return 'bg-gray-100';
     }
 };
-
 const getIconColor = (location_type: string) => {
     switch (location_type) {
         case 'home': return 'text-blue-700';
@@ -190,5 +169,4 @@ const getIconColor = (location_type: string) => {
         default: return 'text-gray-500';
     }
 };
-
 export default ShareLocationFirst;
