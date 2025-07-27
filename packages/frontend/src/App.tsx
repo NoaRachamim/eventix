@@ -30,7 +30,7 @@ import Login from './components/Login';
 import NavBar from './components/NavBar';
 import AcquisitionChart from './components/AcquisitionChart';
 import OnboardingFlow from './components/CreateAccount/OnboadingFlow';
- import JoinAccountPage from './components/Shabatix/JoinAccount';
+import JoinAccountPage from './components/Shabatix/JoinAccount';
 // i18n Configuration
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
