@@ -57,6 +57,8 @@ function App() {
       process.env.NODE_ENV === 'production'
         ? 'wss://eventix-backend-hiii.onrender.com:10000'
         : 'ws://localhost:8080';
+        console.log("host: ", host);
+        
     const ws = new WebSocket(host);
     ws.onopen = () => {
       console.log(':white_check_mark: התחברנו ל־WebSocket');
