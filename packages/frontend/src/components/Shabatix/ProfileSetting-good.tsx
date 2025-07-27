@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AccountUser, AccountLocation } from '@eventix/shared';
 import { getUsersInMyAccount, getLocationsInMyAccount, addLocation, updateLocation } from '../../services/accountService';
-import LocationModal from '../Shabatix/LocationModal';
+import LocationModal from './LocationModal';
 import { toast } from 'react-toastify';
 import { useTranslation } from "react-i18next";
 import i18n from 'i18next';

@@ -19,19 +19,19 @@ import EventStatisticsCard from './components/EventsStatistics';
 import GeneralStatisticsCard from './components/GeneralStatistics';
 import AppHome from './components/HomePage'; // שם הקובץ: HomePage.tsx
 import Login from './components/Login';
-import LoginPage from './components/LoginPage';
+import LoginPage from './components/Shabatix/ProfileSetting-good'
 import MealsStatisticsCard from './components/MealsStatistics';
 import MenuDisplay from './components/MenuDisplay';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp'; // ייבוא זה נחוץ
 import NavBar from './components/NavBar';
-import ProfileSettings from './components/Shabatix/ProfileSetting';
+import ProfileSettings from './components/Shabatix/ProfileSetting-good';
 import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
 import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
 import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
 import ShabbatStatisticsCard from './components/ShabbatStatistics';
 import ShareRemindersScreen from './components/ShareRemindersScreen';
 import SignupForm from './components/Signup/SignupForm';
-import JoinAccountPage from './components/Shabatix/JoinAccount';
+import JoinAccountPage from './components/Shabatix/JoinAccount-good';
 
 // Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
