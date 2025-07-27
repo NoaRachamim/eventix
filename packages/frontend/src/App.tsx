@@ -61,7 +61,8 @@ function App() {
         
     // const ws = new WebSocket(host);
     const ws = new WebSocket('ws://localhost:8080');
-
+    console.log("ws: ", ws);
+    
     ws.onopen = () => {
       console.log(':white_check_mark: התחברנו ל־WebSocket');
       ws.send('שלום מהקליינט :tada:');
