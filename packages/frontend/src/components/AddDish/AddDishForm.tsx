@@ -141,7 +141,7 @@ const AddDishForm: React.FC<AddDishFormProps> = ({ onClose, onDishAdded, categor
                   alignItems: 'center',
                   gap: '5px',
                   minWidth: '120px',
-                  border: '1px solid #ccc',
+                  border: '1px solid #28A745',
                   padding: '5px 10px',
                   borderRadius: '6px',
                   backgroundColor: '#F9F9F9'
@@ -157,9 +157,9 @@ const AddDishForm: React.FC<AddDishFormProps> = ({ onClose, onDishAdded, categor
             </div>
           </div>
 
-          <button type="submit">{t('addDishForm.submitButton')}</button>
         </form>
-        <button onClick={onClose} style={{ marginTop: '10px' }}>{t('addDishForm.cancelButton')}</button>
+        <button type="submit" className="bg-[#28A745] hover:bg-[#218838] text-white font-bold py-2 px-4 rounded m-1" > Submit </button>
+        <button type="button" onClick={onClose} className="bg-gray-400 hover:bg-gray-500 text-white font-bold py-2 px-4 rounded m-1"> Cancel </button>
       </div>
     </div>
   );
