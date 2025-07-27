@@ -58,7 +58,7 @@ apiService.interceptors.response.use(
 );
 // Basic GET request wrapper
 export const getRequest = async <T>(endpoint: string): Promise<T> => {
-  const response = await apiService.get<T>(endpoint);
+  const response = await apiService.get<T>(endpoint, { withCredentials: true });
   return response.data;
 };
 // Basic POST request wrapper
