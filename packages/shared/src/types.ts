@@ -1,8 +1,5 @@
-<<<<<<< HEAD
 //types.ts
 // Core TypeScript Types for Meals Together
-=======
->>>>>>> e6e6b9daf5c0dac38e4bf1d52628c8017d30a53a
 // Core TypeScript Types for Meals Together
 // User and Authentication Types
 export interface User {
@@ -219,7 +216,6 @@ export interface EventsResponse extends BaseResponse {
     currentPage?: number;    // העמוד הנוכחי
     error?: string;
 }
-<<<<<<< HEAD
 
 
 export interface BaseResponse {
@@ -229,8 +225,6 @@ export interface BaseResponse {
 }
 
 
-=======
->>>>>>> e6e6b9daf5c0dac38e4bf1d52628c8017d30a53a
 export interface UserEventResponse extends BaseResponse {
     data: UserEvent;
 }
@@ -254,14 +248,9 @@ export interface MenuActionResponse extends BaseResponse {
 }
 // מייצג משתתף בארוע עם העדפת התזונה שלו
 export interface Attendee {
-<<<<<<< HEAD
   id: string;
   name: string;
   dietaryRestrictions?: string[];
-=======
-    name: string;
-    dietaryRestrictions?: string[];
->>>>>>> e6e6b9daf5c0dac38e4bf1d52628c8017d30a53a
 }
 // תגובה מהשרת שמכיל דטה של כל המשתתפים בארוע עם העדפות התזונה שלהם
 export interface AttendeesResponse {
