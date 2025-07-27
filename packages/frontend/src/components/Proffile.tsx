@@ -1,20 +1,20 @@
-//Proffile
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import axios from "axios";
 import { AnimatePresence, motion } from "framer-motion";
 import { Loader2, Pencil, RefreshCw, Save, X } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { FcGoogle } from "react-icons/fc";
 import { FaCamera, FaLock, FaTrash, FaUserCircle } from "react-icons/fa";
 import { FiLogOut } from 'react-icons/fi';
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Swal from 'sweetalert2';
 import NotificationPreferencesModal from "../components/NotificationPreferences";
 import { useAuth } from '../context/AuthContext';
 import { fetchDietaryRestrictions } from "../services/apiServices";
-import { deleteAccount, fetchAuthenticatedUser, getUserDietaryRestrictions, removeProfileImage, sendAccountDeletedEmail, unlinkGoogleAccount, updateUser } from "../services/usersService";
+import { deleteAccount, fetchAuthenticatedUser, getUserDietaryRestrictions, removeProfileImage, sendEmail, unlinkGoogleAccount, updateUser } from "../services/usersService";
 import DietaryRestrictionsList from "./DietaryRestrictionsList";
 import LinkGoogleAccount from "./LinkGoogleAccount";
 import ChangePassword from "./Password";
@@ -28,7 +28,6 @@ const XIcon = X as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const SaveIcon = Save as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const LoaderIcon = Loader2 as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 function EditableField({
-
   label,
   value,
   onChange,
@@ -37,6 +36,8 @@ function EditableField({
   isSelect = false,
   options = [],
   error = "",
+  showValidationButton = false,
+  isEmailField = false,
 }: {
   label: string;
   value: string;
@@ -46,105 +47,114 @@ function EditableField({
   isSelect?: boolean;
   options?: { value: string; label: string }[];
   error?: string;
+  showValidationButton?: boolean;
+  isEmailField?: boolean;
 }) {
   const [isEditing, setIsEditing] = useState(false);
   const [tempValue, setTempValue] = useState(value);
   const { t }: { t: (key: string) => string } = useTranslation();
-
   useEffect(() => {
-    setTempValue(value); // אם הערך הראשי משתנה – נעדכן גם את הזמני
+    setTempValue(value);
   }, [value]);
-
   const handleInputChange = (val: string) => {
     setTempValue(val);
-    onValidate(val);
+    onChange(val);
+    // רק עבור שדה אימייל נקרא onValidate
+    if (label === t('Profile.email')) {
+      onValidate(val);
+      localStorage.setItem("userEmail", val);
+    }
   };
-
+  const navigate = useNavigate();
+  const handleVerifyEmail = () => {
+    onValidate(tempValue); // שמירה על הלוגיקה הקודמת
+    navigate('/verify-profile'); // ניווט לדף החדש
+  };
   return (
     <div className="bg-gray-100 rounded-xl p-4 mb-4 shadow-sm w-full">
       <label className="block font-semibold mb-2 text-gray-800">{label}</label>
-
       <AnimatePresence mode="wait" initial={false}>
-        {isEditing !== null && (
-          !isEditing ? (
-            <motion.div
-              key="view"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              transition={{ duration: 0.3 }}
-              className="flex justify-between items-center"
-            >
-              <span className="text-gray-700">
-                {isSelect
-                  ? options.find((opt) => opt.value === value)?.label || value
-                  : value || t('profile.Not entered yet')}          </span>
-              <PencilIcon
-                className="text-green-700 hover:text-green-800 cursor-pointer"
-                onClick={() => setIsEditing(true)}
-                width={18}
-                height={18}
+        {!isEditing ? (
+          <motion.div
+            key="view"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{ duration: 0.3 }}
+            className="flex justify-between items-center"
+          >
+            <span className="text-gray-700">
+              {isSelect
+                ? options.find((opt) => opt.value === value)?.label || value
+                : value || t('profile.Not entered yet')}
+            </span>
+            <Pencil
+              className="text-green-700 hover:text-green-800 cursor-pointer"
+              onClick={() => setIsEditing(true)}
+              size={18}
+            />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="edit"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.3 }}
+          >
+            {isTextarea ? (
+              <textarea
+                value={tempValue}
+                onChange={(e) => handleInputChange(e.target.value)}
+                rows={3}
+                className="w-full p-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500"
               />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="edit"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3 }}
-            >
-              {isTextarea ? (
-                <textarea
-                  value={tempValue}
-                  onChange={(e) => handleInputChange(e.target.value)}
-                  rows={3}
-                  className="w-full p-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500"
-                />
-              ) : isSelect ? (
-                <select
-                  value={tempValue}
-                  onChange={(e) => handleInputChange(e.target.value)}
-                  className="w-full p-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500"
+            ) : isSelect ? (
+              <select
+                value={tempValue}
+                onChange={(e) => handleInputChange(e.target.value)}
+                className="w-full p-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500"
+              >
+                {options.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input
+                type="text"
+                value={tempValue}
+                onChange={(e) => handleInputChange(e.target.value)}
+                className="w-full p-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500"
+              />
+            )}
+            {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
+            <div className="flex items-center justify-between space-x-2">
+              <XIcon
+                onClick={() => {
+                  setTempValue(value);
+                  setIsEditing(false);
+                }}
+                className="ml-0 text-red-500 hover:text-red-700 cursor-pointer"
+              />
+              {label === t('Profile.email') && (
+                <button
+                  onClick={handleVerifyEmail}
+                  className="p-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition mr-0"
                 >
-                  {options.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-              ) : (
-                <input
-                  type="text"
-                  value={tempValue}
-                  onChange={(e) => handleInputChange(e.target.value)}
-                  className="w-full p-2 border border-gray-300 rounded-md mb-3 focus:outline-none focus:ring-2 focus:ring-green-500"
-                />
+                  {t('Profile.verify_email')}
+                </button>
               )}
-
-              {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
-
-              <div className="flex justify-end">
-                <XIcon
-                  onClick={() => {
-                    setTempValue(value); // מחזיר לערך המקורי
-                    setIsEditing(false); // סוגר עריכה
-                  }}
-                  className="text-red-500 hover:text-red-700 cursor-pointer"
-                />
-              </div>
-            </motion.div>
-          ))}
+            </div>
+          </motion.div>
+        )}
       </AnimatePresence>
     </div>
   );
 }
-
-
-
 function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onImageChange?: (img: string) => void; }) {
   const { t }: { t: (key: string) => string } = useTranslation();
-
   const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -156,15 +166,58 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   const [showNotificationModal, setShowNotificationModal] = useState(false);
   const [image, setImage] = useState<string>("https://i.imgur.com/abc123.jpg");
   const [isSaving, setIsSaving] = useState(false);
-
-  const { logout } = useAuth();
+  const [isDeleteDisabled, setIsDeleteDisabled] = useState(false);
+  const [newEmail, setNewEmail] = useState("");
+  const [changeEmail, setChangeEmail] = useState(localStorage.getItem("changEmail") || "");
+  const [isEmailVerified, setIsEmailVerified] = useState(false);
+  const [isEmailEditing, setIsEmailEditing] = useState(false);
+  const [isSaveButtonDisabled, setIsSaveButtonDisabled] = useState(true);
+  const { logout, isAuthenticated } = useAuth();
+  interface DietaryOption {
+    id: string;
+    name: string;
+  }
   const [showChangePassword, setShowChangePassword] = useState(false);
   const [googleId, setGoogleId] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
   const [dietaryRestrictions, setDietaryRestrictions] = useState<string[]>([]);
   const [password, setPassword] = useState<string | null>(null);
+  const [isSaveDisabled, setIsSaveDisabled] = useState(false);
+  useEffect(() => {
+    const savedEmail = localStorage.getItem("userEmail");
+    if (savedEmail) {
+      setNewEmail(savedEmail);
+    }
+  }, []);
+  useEffect(() => {
+    const emailChanged = isEmailChanged();
+    console.log("isSaveButtonDisabled", isSaveButtonDisabled)
+    setIsSaveButtonDisabled(!emailChanged);
+    console.log("isSaveButtonDisabled", isSaveButtonDisabled)
+  }, [newEmail, email]);
+  useEffect(() => {
+    if (newEmail) {
+      localStorage.setItem("userEmail", newEmail);
+    }
+  }, [newEmail]);
+  useEffect(() => {
+    console.log("changeEmail effect triggered", changeEmail);
+    setIsSaveButtonDisabled(false)
+  }, [changeEmail]);
+  const isEmailChanged = () => {
+    return newEmail === email || newEmail === changeEmail;
+  };
+  // הימנע משימוש ישיר ב-setChangeEmail מחוץ לפונקציה
+  useEffect(() => {
+    const intervalId = setInterval(() => {
+      const email = localStorage.getItem("changEmail");
+      if (email !== changeEmail) {
+        setChangeEmail(email || "");
+      }
+    }, 1000); // בדוק כל שנייה
+    return () => clearInterval(intervalId); // ניקוי ה-interval כשקומפוננטה מתפרקת
+  }, [changeEmail]);
   const backendUrl = process.env.REACT_APP_BACKEND_URL;
-
   function hexToString(hex: string): string {
     if (hex.startsWith('\\x')) {
       hex = hex.slice(2);
@@ -175,14 +228,13 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     }
     return str;
   }
-
   useEffect(() => {
     async function loadUser() {
       try {
         const userData = await fetchAuthenticatedUser();
-        console.log("userData טועןטיהעחבה", userData);
         setUserId(userData.id || null);
         setName(userData.name || "");
+        setNewEmail(userData.email || "");
         setEmail(userData.email || "");
         setLanguage(userData.language || "he");
         let imageUrl = userData.imageUrl || "";
@@ -190,33 +242,17 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
           imageUrl = hexToString(imageUrl);
         }
         setImage(imageUrl);
-
         // שליפת כל האפשרויות מהשרת (כולל ID)
         const allOptions = await fetchDietaryRestrictions(); // מחזיר [{id, name}]
         // setAllDietaryOptions(allOptions);
-
         // שליפת ההעדפות של המשתמש לפי שם
         const userRestrictions = await getUserDietaryRestrictions(userData.id);
-        // ✅ גישה נכונה למערך בתוך האובייקט // [{ name: "kosher" }, ...]
-        console.log("userRestrictions", userRestrictions);
-
-        // הפקת IDs שמתאימים לשמות
         const matchedIds = allOptions
           .filter(opt => userRestrictions.some(ur => ur.name === opt.name))
           .map(opt => opt.id);
-        console.log("matchedIds", matchedIds);
-
-
-        setDietaryRestrictions(matchedIds); // ← שמירה של IDs
-        setGoogleId(userData.googleId || null);
-
-        // const allOptions = await fetchDietaryRestrictions();
-        // const namesOnly = allOptions.map((opt: any) => opt.name);
-        // setAllDietaryOptions(namesOnly);
+        setDietaryRestrictions(matchedIds);
         setGoogleId(userData.googleId || null);
         setPassword(userData.passwordHash || null);
-        console.log("googleId: ", userData.googleId, "password: ", userData.passwordHash);
-
       } catch (error) {
         toast.error(t('Profile.Error loading profile'));
         console.error(error);
@@ -226,9 +262,6 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     }
     loadUser();
   }, [t]);
-
-
-
   const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
     if (!selectedFile) return;
@@ -251,18 +284,15 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     }
   };
 
-
-  const handleRemoveImage = async () => {
+const handleRemoveImage = async () => {
     if (!userId) {
       toast.error(t('Profile.User ID not found'));
       return;
     }
-
     try {
       const response = await removeProfileImage(userId);
-
       if (response.success) {
-        setImage(""); // מנקה את התמונה בפרונט
+        setImage("");
         toast.success(t('Profile.delete_image_success'));
       } else {
         toast.error(t('Profile.delete_image_error'));
@@ -272,85 +302,89 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
       toast.error(t('Profile.delete_image_error'));
     }
   };
-
-  const validateEmail = (email: string): boolean => {
-    return /\S+@\S+\.\S+/.test(email);
-  };
-
-  const validateName = (name: string): boolean => {
-    return /^[\u0590-\u05FFa-zA-Z\s]+$/.test(name.trim()) && name.trim().length > 1;
-  };
-
   if (loading) {
     return <div className="text-center mt-20">{t('Profile.loading')}</div>;
   }
-
   const handleUnlinkGoogle = async () => {
     try {
       await unlinkGoogleAccount();
       setGoogleId(null);
       toast.success("Google account unlinked successfully!");
-    }
-    catch (error) {
+    } catch (error) {
       console.error("Unlink failed", error);
       toast.error("Failed to unlink Google account");
     }
   }
   const handleDeleteAccount = async () => {
+    if (isDeleteDisabled) return;
+    setIsDeleteDisabled(true);
+    setTimeout(() => setIsDeleteDisabled(false), 10000);
+    const confirmed = window.confirm("Deleting your account will remove all your data permanently. Are you sure you want to proceed?");
+    if (!confirmed) {
+      setIsDeleteDisabled(false);
+      return;
+    }
     try {
       const user = await fetchAuthenticatedUser();
       const id = user.id;
       const email = user.email;
       const result = await deleteAccount(id);
       if (result) {
-        await sendAccountDeletedEmail(
-          email,
-          "Delete Account",
-          "החשבון שלך נמחק בהצלחה"
-        );
+        await sendEmail(email, "Delete Account", "החשבון שלך נמחק בהצלחה");
         toast.success("!Account deleted successfully");
         setTimeout(() => {
           navigate("/login");
         }, 5000);
-
       }
     } catch (error: any) {
       console.error('Error deleting account: ', error);
       toast.error(error.message || "Something went wrong. Please try again.");
     }
-
   };
   const handleSaveAll = async () => {
     setIsSaving(true);
-    console.log("Saving user data:", name, email, language, dietaryRestrictions);
-
-    if (!validateName(name)) {
-      setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
-      setIsSaving(false);
-      return;
-    }
-    if (!validateEmail(email)) {
-      setEmailError("אימייל לא תקין");
-      setIsSaving(false);
-      return;
-    }
-
     try {
-      const dietaryRestrictionsIds = dietaryRestrictions.map((r) => r.toString());
+      const isNameValid = validateName(name);
+      const isEmailValid = validateEmail(email);
+      if (!isNameValid) {
+        setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
+      }
+      if (!isEmailValid) {
+        setEmailError("אימייל לא תקין");
+      }
+      if (!isNameValid || !isEmailValid) {
+        setIsSaveDisabled(true);
+        return;
+      }
+      let temp = language;
+      if (language === "עברית") {
+        temp = "he";
+      }
+      if (language === "English") {
+        temp = "en";
+      }
+      const dietaryRestrictionsIds = dietaryRestrictions.map((restriction) => restriction.toString());
       const user = await fetchAuthenticatedUser();
       const id = user.id;
-      const result = await updateUser(id, name, email, language, dietaryRestrictionsIds);
+      const result = await updateUser(id, name, newEmail, temp, dietaryRestrictionsIds);
       if (result) {
         toast.success("All changes saved successfully!");
+        const user = await fetchAuthenticatedUser();
+        setEmail(user.email || "")
       }
     } catch (error) {
-      console.error("Error updating user: ", error);
+      console.error('Error updating user: ', error);
       toast.error("Something went wrong. Please try again.");
     } finally {
       setIsSaving(false);
     }
   };
-
+  const validateEmail = (email: string): boolean => {
+    return /\S+@\S+\.\S+/.test(email);
+  };
+  const validateName = (name: string): boolean => {
+    return /^[\u0590-\u05FFa-zA-Z\s]+$/.test(name.trim()) && name.trim().length > 1;
+  };
   return (
     <motion.div
       initial={{ x: "100vw", opacity: 0 }}
@@ -380,17 +414,16 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
               <span className="text-white text-sm font-semibold">
                 {React.createElement(FaCamera as unknown as React.FC)}
               </span>
-
             </div>
             <button
               onClick={() => {
                 Swal.fire({
                   title: "Are you sure you want to remove the picture?",
-                  text: "You will reomve the picture from your account.",
+                  text: "You will remove the picture from your account.",
                   icon: "warning",
                   showCancelButton: true,
                   confirmButtonColor: "#d33",
-                  cancelButtonColor: "#3085d6",
+                  cancelButtonColor: "#3085D6",
                   confirmButtonText: "Yes, remove it",
                   cancelButtonText: "Cancel",
                   background: "#fff",
@@ -399,15 +432,14 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
                 }).then((result) => {
                   if (result.isConfirmed) {
                     handleRemoveImage();
-
                   }
                 });
               }}
-              className="text-sm text-red-600 hover:underline absolute top-15 right-4"            >
+              className="text-sm text-red-600 hover:underline absolute top-15 right-4"
+            >
               <TrashIcon className="inline-block mr-1" />
               {t('Profile.delete_image')}
             </button>
-
             <input
               type="file"
               accept="image/*"
@@ -415,7 +447,6 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
               className="absolute inset-0 opacity-0 cursor-pointer"
             />
           </label>
-
         </div>
         <EditableField
           label={t('Profile.full_name')}
@@ -426,27 +457,23 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
             else setNameError("");
           }}
           error={nameError}
+          showValidationButton={false} // לא להציג את כפתור האימות כאן
         />
-
         <EditableField
           label={t('Profile.email')}
           value={email}
-          onChange={(val) => setEmail(val)}
+          onChange={(val) => setNewEmail(val)}
           onValidate={(val) => {
             if (!validateEmail(val)) setEmailError(t('Profile.email_error'));
             else setEmailError("");
           }}
           error={emailError}
+          showValidationButton={!isSaveButtonDisabled} // להציג את כפתור האימות רק אם isSaveButtonDisabled שווה ל-false
         />
-
-
         <DietaryRestrictionsList
           selected={dietaryRestrictions}
           onChange={setDietaryRestrictions}
         />
-
-
-
         <EditableField
           label={t('Profile.preferred_language')}
           value={language}
@@ -457,6 +484,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
             { value: "he", label: t('Profile.language_options.he') },
             { value: "en", label: t('Profile.language_options.en') },
           ]}
+          showValidationButton={false} // לא להציג את כפתור האימות כאן
         />
         <div className="bg-gray-100 rounded-xl p-4 mb-4 shadow-sm w-full flex justify-between items-center">
           <span className="text-gray-800 font-semibold">{t('Profile.notification_preferences')}</span>
@@ -467,16 +495,12 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
             height={18}
           />
         </div>
-
         {showNotificationModal && (
           <NotificationPreferencesModal
             userId={userId!}
             onClose={() => setShowNotificationModal(false)}
           />
         )}
-
-
-        {/* שינוי סיסמה */}
         {password && password.trim() !== "" ? (
           <button
             className="w-full sm:w-auto flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto"
@@ -485,15 +509,11 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
             <LockIcon />
             {t('Profile.change_password')}
           </button>
-        ) : (
-
-          <></>
-        )}
+        ) : null}
         {showChangePassword && (
           <ChangePassword onClose={() => setShowChangePassword(false)} />
         )}
         <br />
-
         <div>
           {googleId === null ? (
             <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID!}>
@@ -524,7 +544,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
                 icon: "warning",
                 showCancelButton: true,
                 confirmButtonColor: "#d33",
-                cancelButtonColor: "#3085d6",
+                cancelButtonColor: "#3085D6",
                 confirmButtonText: t('Profile.logout_confirm.confirm'),
                 cancelButtonText: t('Profile.logout_confirm.cancel'),
                 background: "#fff",
@@ -547,7 +567,8 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         <div className="text-center mt-10">
           <button
             onClick={handleSaveAll}
-            className="w-full sm:w-auto flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto"
+            disabled={isSaveButtonDisabled}
+            className={`${isSaveButtonDisabled ? 'bg-gray-400 cursor-not-allowed' : 'bg-green-700'} text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto`}
           >
             {isSaving ? <LoaderIcon className="animate-spin" /> : <SaveIcon width={20} height={20} />}
           </button>
@@ -571,5 +592,8 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     </motion.div>
   );
 }
-
 export default Profile;
+
+
+
+
