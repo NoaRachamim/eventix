@@ -125,17 +125,19 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
 
     return (
         <Box>
-            <Button
+            <button
                 onClick={() => navigate(`/menu/${eventId}`)}
-                variant="contained"
-                className="m-2 normal-case"
+                className="m-2 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
             >
                 {t('menu')}
-            </Button>
+            </button>
 
-            <Button onClick={handleOpen} variant="contained" className="m-2 normal-case">
+            <button
+                onClick={handleOpen}
+                className="m-2 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
+            >
                 {t('participants')}
-            </Button>
+            </button>
 
 
             <Dialog open={participantsOpen} onClose={handleClose}>

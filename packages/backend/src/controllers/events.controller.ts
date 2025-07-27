@@ -1,11 +1,15 @@
 import { Request, Response } from 'express';
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent, createEventShareLink } from '../services/events.service';
-import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared';
+import { getAllEventsForUser } from '../services/events.service';
+import { EventsUserResponse } from '@eventix/shared';
 import { getEventPreviewHtml } from '../services/events.service';
+import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent, createEventShareLink } from '../services/events.service';
+// import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
+// import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
+import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared';
 import fs from 'fs';
 import { JwtPayload } from 'jsonwebtoken';
 import { UserEventService } from '../services/event_user.service';
-import {supabase} from '../services/database.service';
+import { supabase } from '../services/database.service';
 
 const userEventService = new UserEventService();
 export const eventsController = {
@@ -25,6 +29,36 @@ export const eventsController = {
       res.json(response);
     } catch (error: any) {
       res.json({ success: false, error: error.message, data: [] } as EventsResponse);
+    }
+  },
+  getAllEventsForUser: async (req: Request, res: Response) => {
+    debugger
+    try {
+      // קבלת page ו-limit מה-query עם ערכים ברירת מחדל
+      const page = parseInt(req.query.page as string) || 1;
+      const limit = parseInt(req.query.limit as string) || 5;
+
+      // הנחה ש-userId נמצא ב-req.user.id
+      // const userId = req.user?.userId;
+      const userId = '46bb2c19-0c5f-4972-85da-b5269cdd0671';
+      console.log("userId", userId)
+      if (!userId) {
+        return res.status(401).json({ success: false, error: 'Unauthorized: userId missing', data: [] });
+      }
+
+      // קריאה לפונקציה עם userId
+      const { data, totalItems, totalPages } = await getAllEventsForUser(userId, page, limit);
+
+      const response: EventsUserResponse = {
+        success: true,
+        data,
+        totalItems,
+        totalPages,
+        currentPage: page
+      };
+      res.json(response);
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message, data: [] } as EventsUserResponse);
     }
   },
 
@@ -68,6 +102,7 @@ export const eventsController = {
     }
   },
 
+
   //פעולה להוספת אירוע
   createEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
     console.log("📸 File received:", req.file);
@@ -80,9 +115,6 @@ export const eventsController = {
       mealType,
       expectedCount,
     } = req.body;
-    // if (!title || !datetime) {
-    //   return res.status(400).json({ success: false, error: 'Missing required fields' });
-    // }
 
     try {
       let imagePath = null;
@@ -132,11 +164,11 @@ export const eventsController = {
         const response = {
           success: true,
           data: newEvent
-        } 
-      const newShareLink=   await createEventShareLink(newEvent.id, req.user?.userId, 'join_and_edit');
-console.log(newShareLink)
+        }
+        const newShareLink = await createEventShareLink(newEvent.id, req.user?.userId, 'join_and_edit');
+        console.log(newShareLink)
         return res.status(200).json(response)
-      
+
 
       }
       //אחרת מחזירה שגיאה
@@ -172,41 +204,24 @@ console.log(newShareLink)
       return res.status(500).json({ success: false, error: 'אירעה שגיאה' })
     }
   },
-
-
   updateEvent: async (req: Request, res: Response) => {
     const eventId = req.params.id;
     const updates = req.body;
-    // const userId = (req as any).user.userId;
-    // const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba';
+    const userId = (req as any).user.userId;
     try {
-      const updatedEvent = await updateEvent(eventId, updates);
+      const updatedEvent = await updateEvent(eventId, updates, userId);
       const response: EventResponse = { success: true, data: updatedEvent };
       res.json(response);
     } catch (error: any) {
-      console.error('Update error:', error);
-      return res.status(500).json({ success: false, error: 'Failed to update event' });
+      if (error.message === 'Event not found') {
+        return res.status(404).json({ success: false, error: 'Event not found' });
+      }
+      if (error.message.startsWith('Permission denied')) {
+        return res.status(403).json({ success: false, error: error.message });
+      }
+      res.status(500).json({ success: false, error: error.message });
     }
   },
-  // updateEvent: async (req: Request, res: Response) => {
-  //   const eventId = req.params.id;
-  //   const updates = req.body;
-  //   const userId = (req as any).user.userId;
-  //   //  const userId='1ca62447-e5e3-4188-b18d-1a3373bd9100';
-  //   try {
-  //     const updatedEvent = await updateEvent(eventId, updates, userId);
-  //     const response: EventResponse = { success: true, data: updatedEvent };
-  //     res.json(response);
-  //   } catch (error: any) {
-  //     if (error.message === 'Event not found') {
-  //       return res.status(404).json({ success: false, error: 'Event not found' });
-  //     }
-  //     if (error.message.startsWith('Permission denied')) {
-  //       return res.status(403).json({ success: false, error: error.message });
-  //     }
-  //     res.status(500).json({ success: false, error: error.message });
-  //   }
-  // },
   deleteEvent: async (req: Request, res: Response) => {
     const eventId = req.params.id;
     const userId = (req as any).user.userId;
@@ -237,12 +252,12 @@ console.log(newShareLink)
     }
   },
   //אפרת עזאני
-  joinEvent: async (req: Request &{user?:JwtPayload}, res: Response) => {
+  joinEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
     try {
-      const token  = req.body;
+      const token = req.body;
       const userId = req.user?.userId;
-      console.log("userId",userId);
-      
+      console.log("userId", userId);
+
 
       if (!userId || !token) {
         return res.status(400).json({ success: false, error: 'Missing token or user' });
@@ -253,9 +268,5 @@ console.log(newShareLink)
       console.error('Join error:', err);
       return res.status(500).json({ success: false, error: 'Internal server error' });
     }
-  },
-
-
- 
-
+  }
 };
