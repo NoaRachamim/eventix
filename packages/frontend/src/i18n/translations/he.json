@@ -181,7 +181,10 @@
     "no changes made": "לא נעשו שינויים באירוע",
     "duplicate success": "האירוע הועתק בהצלחה!",
     "duplicate error": "שגיאה בהעתקת האירוע",
-    "duplicate event": "שכפל אירוע"
+    "duplicate event": "שכפל אירוע",
+    "copy link": "העתק קישור",
+    "participants": "משתתפים",
+    "no participants": "אין משתתפים לאירוע זה"
   },
   "EventList": {
     "event details": "פרטי אירוע",
