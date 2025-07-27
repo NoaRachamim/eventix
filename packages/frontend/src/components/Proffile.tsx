@@ -27,6 +27,8 @@ const PencilIcon = Pencil as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const XIcon = X as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const SaveIcon = Save as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const LoaderIcon = Loader2 as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+const backendUrl = process.env.REACT_APP_BACKEND_URL;
+
 function EditableField({
 
   label,
@@ -244,7 +246,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     try {
       const formData = new FormData();
       formData.append("image", selectedFile);
-      const uploadUrl = `http://localhost:3001/api/users/${userId}/uploadImage`;
+      const uploadUrl = `${backendUrl}/api/users/${userId}/uploadImage`;
       await axios.post(uploadUrl, formData, {
         withCredentials: true,
         headers: { 'Content-Type': 'multipart/form-data' },

@@ -9,6 +9,8 @@ const { t }: { t: (key: string) => string } = useTranslation();    const [step, 
     const [locations, setLocations] = useState<Location[]>([]);
     const [selectedLocation, setSelectedLocation] = useState<string>('');
     const [accountId, setAccountId] = useState<string>('');
+    const frontendUrl = process.env.REACT_APP_FRONTEND_URL;
+
     const navigate = useNavigate();
     useEffect(() => {
         const fetchData = async () => {
@@ -40,7 +42,7 @@ const { t }: { t: (key: string) => string } = useTranslation();    const [step, 
     const locationName = locations.find((loc) => loc.id === selectedLocation)?.name || '';
     const shareUrl =
         accountId && selectedLocation
-            ? `http://localhost:3000/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`
+            ? `${frontendUrl}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`
             : '';
     const copyToClipboard = () => {
         if (shareUrl) {
