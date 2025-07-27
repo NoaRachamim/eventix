@@ -252,13 +252,13 @@
     "note_couscous_with_vegetables": "A classic Moroccan dish that no one dislikes",
     "note_meat_borax": "Puff pastry stuffed with meat",
     "note_spring_chicken": "Chicken in sweet and sour sauce",
-    "note_Spaghetti_Carbonara": "Classic Italian pasta with eggs, cheese, pancetta, and pepper",
-    "note_Beef_Stroganoff": "Romaine lettuce with croutons, Parmesan cheese, and Caesar dressing",
-    "note_Caesar_Salad": "Romaine lettuce with croutons, Parmesan cheese, and Caesar dressing",
-    "note_Miso_Soup": "Traditional Japanese soup with tofu, seaweed, and miso paste",
-    "note_Falafel_Wrap": "Fried chickpea balls wrapped in pita with salad and tahini sauce",
-    "note_Chocolate_Lava_Cake": "Warm chocolate cake with a gooey melted center",
-    "note_Margherita_Pizza": "Pizza topped with tomato, mozzarella, and fresh basil"
+    "note_Spaghetti Carbonara": "Classic Italian pasta with eggs, cheese, pancetta, and pepper",
+    "note_Beef Stroganoff": "Romaine lettuce with croutons, Parmesan cheese, and Caesar dressing",
+    "note_Caesar Salad": "Romaine lettuce with croutons, Parmesan cheese, and Caesar dressing",
+    "note_Miso Soup": "Traditional Japanese soup with tofu, seaweed, and miso paste",
+    "note_Falafel Wrap": "Fried chickpea balls wrapped in pita with salad and tahini sauce",
+    "note_Chocolate Lava Cake": "Warm chocolate cake with a gooey melted center",
+    "note_Margherita Pizza": "Pizza topped with tomato, mozzarella, and fresh basil"
   },
   "messages": {
     "categoryUpdated": " Category updated successfully",
