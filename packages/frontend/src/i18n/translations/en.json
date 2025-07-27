@@ -633,20 +633,20 @@
       "title": "Average Attendees",
       "description": "Average number of attendees per event",
       "no_data": "No data available for this event"
-    },
-    "undoAction": {
-      "undoMainButton": "undo last action",
-      "alerts": {
-        "noAction": "No recent actions",
-        "error": "Error occurred while undoing the action",
-        "success": "Action undone successfully"
-      },
-      "ShabbatSyncAnalytics": {
-        "title": "Plans This Week",
-        "description": "Number of synced plans for this week"
-      }
     }
   },
+  "undoAction": {
+    "undoMainButton": "Undo Last Action",
+    "alerts": {
+      "noAction": "No recent actions",
+      "error": "Error occurred while undoing the action",
+      "success": "Action undone successfully"
+    }
+  },
+  "backToEvent": {
+    "buttonText": "Back to Event"
+  },
+
   "ShabbatSyncAnalytics": {
     "title": "Plans This Week",
     "description": "Number of synced plans for this week"
@@ -692,7 +692,8 @@
     "friends": "👥 Friends",
     "other": "📍 Other",
     "save": "Save",
-    "update": "Update",
+    "update": "Update"
+  },
   "Errors": {
     "unauthorized": "Access is denied for unauthenticated users. Please log in to continue.",
     "users": "An error occurred while loading users. Please try again later.",
@@ -707,8 +708,7 @@
     "required": "Please fill in all fields",
     "house_number_numeric": "House number must be numeric only",
     "address_must_contain_number": "Address must contain a house number"
-  }
-},
+  },
   "addDishForm": {
     "title": "Add New Dish",
     "namePlaceholder": "Dish Name",
@@ -755,21 +755,7 @@
     "starters": "Starters",
     "main_course": "Main Course"
   },
-  "Errors": {
-    "unauthorized": "Access is denied for unauthenticated users. Please log in to continue.",
-    "users": "An error occurred while loading users. Please try again later.",
-    "locations": "An error occurred while loading locations. Please try again.",
-    "general": "An unexpected error occurred. Please try again or contact support."
-  },
-  "Success": {
-    "locationSaved": "📍 Location saved successfully!",
-    "locationUpdated": "📍 Location updated successfully!"
-  },
-  "Validation": {
-    "required": "Please fill in all fields",
-    "house_number_numeric": "House number must be numeric only",
-    "address_must_contain_number": "Address must contain a house number"
-  },
+
   "ShareLocationSecond": {
     "headerTitle": "Share Location Plans",
     "step": "Step",

@@ -5,7 +5,10 @@ import Cookies from 'js-cookie';
 import { MenuAction } from '@eventix/shared';
 import { promises } from 'dns';
 
-const BASE_URL = 'http://localhost:3001/api/';
+// const BASE_URL = 'http://localhost:3001/api/';
+const apiUrl = process.env.REACT_APP_API_URL
+const BASE_URL = `${apiUrl}/`;
+
 interface CheckPermissionResponse {
   success: boolean;
   canEdit: boolean;
