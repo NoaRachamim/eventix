@@ -29,16 +29,16 @@
     "title_meals": "Meal Statistics",
     "description_meals": "View data and statistics of meals"
   },
-   "AnalyticsCard": {
-  "CompletedEventsCard": {
-    "title": "Completed Events",
-    "description": "Number of events completed successfully"
+  "AnalyticsCard": {
+    "CompletedEventsCard": {
+      "title": "Completed Events",
+      "description": "Number of events completed successfully"
+    },
+    "CreatedManyEventsCard": {
+      "title": "event management users",
+      "description": "number of users created more than two events"
+    }
   },
-  "CreatedManyEventsCard":{
-    "title":"event management users",
-    "description":"number of users created more than two events"
-  }
- }, 
   "Login": {
     "email": "Email",
     "password": "Password",
@@ -217,6 +217,13 @@
     "couscous_with_vegetables": "Couscous with Vegetables",
     "meat_borax": "Meat Bourekas",
     "spring_chicken": "Spring Chicken",
+    "Spaghetti_Carbonara": "Spaghetti Carbonara",
+    "Beef_Stroganoff": "Beef Stroganoff",
+    "Caesar_Salad": "Caesar Salad",
+    "Miso_Soup": "Miso Soup",
+    "Falafel_Wrap": "Falafel Wrap",
+    "Chocolate_Lava_Cake": "Chocolate Lava Cake",
+    "Margherita_Pizza": "Margherita Pizza",
     "tags_label": "Tags:",
     "note_label": "Note:",
     "tag_milk": "Milk",
@@ -236,7 +243,14 @@
     "note_pancake": "Soft fried pancakes with maple or chocolate sauce",
     "note_couscous_with_vegetables": "A classic Moroccan dish that no one dislikes",
     "note_meat_borax": "Puff pastry stuffed with meat",
-    "note_spring_chicken": "Chicken in sweet and sour sauce"
+    "note_spring_chicken": "Chicken in sweet and sour sauce",
+    "note_Spaghetti_Carbonara": "Classic Italian pasta with eggs, cheese, pancetta, and pepper",
+    "note_Beef_Stroganoff": "Romaine lettuce with croutons, Parmesan cheese, and Caesar dressing",
+    "note_Caesar_Salad": "Romaine lettuce with croutons, Parmesan cheese, and Caesar dressing",
+    "note_Miso_Soup": "Traditional Japanese soup with tofu, seaweed, and miso paste",
+    "note_Falafel_Wrap": "Fried chickpea balls wrapped in pita with salad and tahini sauce",
+    "note_Chocolate_Lava_Cake": "Warm chocolate cake with a gooey melted center",
+    "note_Margherita_Pizza": "Pizza topped with tomato, mozzarella, and fresh basil"
   },
   "messages": {
     "categoryUpdated": " Category updated successfully",
@@ -612,11 +626,11 @@
       "error": "Error occurred while undoing the action",
       "success": "Action undone successfully"
     },
-  "ShabbatSyncAnalytics": {
-    "title": "Plans This Week",
-    "description": "Number of synced plans for this week"
-  }
-},
+    "ShabbatSyncAnalytics": {
+      "title": "Plans This Week",
+      "description": "Number of synced plans for this week"
+    }
+  },
   "ExportMenuButton": {
     "export_options": "Export Options",
     "choose_how": "Choose how to export your menu",
