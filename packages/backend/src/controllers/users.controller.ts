@@ -7,8 +7,18 @@ import { Request, Response } from 'express';
 import { OAuth2Client } from 'google-auth-library';
 import { supabase } from '../services/database.service';
 import { UserEventService } from '../services/event_user.service';
-import { getAccount, getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, getUserDietaryRestrictions, isStrongPassword, linkGoogleAccount, removeProfileImage, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById, verifyGoogleToken,calculateEventDistribution,getNewUsersCount } from '../services/users.service';
+import { getAccount, getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, getUserDietaryRestrictions, isStrongPassword, linkGoogleAccount, removeProfileImage, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById, verifyGoogleToken,calculateEventDistribution,getNewUsersCount, updateAccountIdForUser } from '../services/users.service';
 import { getAccountIdByUserId } from '../services/users.service';
+
+
+interface AuthenticatedRequest extends Request {
+  user?: {
+    userId: string;
+    email?: string;
+  };
+}
+
+
 const userEventService = new UserEventService();
 const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 if (!CLIENT_ID) {
@@ -493,8 +503,25 @@ getEventDistribution: async (req: Request, res: Response): Promise<void> => {
       console.error('[getAccountIdForAuthenticatedUser] Error:', error.message);
       return res.status(500).json({ message: 'Internal server error', error: error.message });
     }
-  }
+  },
 
+ updateAccountIdForUser :async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const userId = req.user?.userId;
+    const { accountId } = req.body;
+    console.log("from controller :", accountId)
+    if (!userId || !accountId) {
+      return res.status(400).json({ message: 'Missing userId (from auth) or accountId (from body)' });
+    }
+
+    await  updateAccountIdForUser(userId, accountId);
+
+    res.status(200).json({ message: 'Account ID updated successfully' });
+  } catch (error: any) {
+    console.error('Error updating account ID:', error.message);
+    res.status(500).json({ message: 'Failed to update account ID' });
+  }
+}
 };
 
 

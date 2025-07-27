@@ -1,11 +1,7 @@
-import { AccountLocation, LocationsInAccountResponse, UsersInAccountResponse } from '@eventix/shared';
-import { Location } from '@eventix/shared/src'; // או הנתיב המתאים אצלך
-import { getRequest, postRequest, putRequest } from './apiServices';
+import e from 'express';
+import { deleteRequest, getRequest, putRequest, postRequest } from './apiServices';
+import { UsersInAccountResponse, LocationsInAccountResponse, AccountLocation, GetAccountNameResponse, Location,BaseResponse } from '@eventix/shared'
 
-interface AddLocationResponse {
-  success: boolean;
-  error?: string;
-}
 
 
 const accountService = {
@@ -26,9 +22,19 @@ const accountService = {
     }
     throw new Error(response.error || 'Failed to fetch my accounts users');
   },
+  getAccountName: async (): Promise<string> => {
+    const response = await getRequest<GetAccountNameResponse>('/accounts/name');
 
-  addLocation: async (location: AccountLocation): Promise<AddLocationResponse> => {
-    const response = await postRequest<AddLocationResponse>('/accounts/my-account/locations', location);
+    if (response.success && typeof response.data === 'string') {
+      console.log("from get account name in service: ", response.data);
+      return response.data;
+    }
+
+    throw new Error(response.error || 'Failed to fetch account name');
+  },
+
+  addLocation: async (location: AccountLocation): Promise<BaseResponse> => {
+    const response = await postRequest<BaseResponse>('/accounts/my-account/locations', location);
 
     if (response.success) {
       return { success: true };
@@ -36,15 +42,27 @@ const accountService = {
     throw new Error(response.error || 'Failed to add location');
   },
 
-  updateLocation: async (location: AccountLocation): Promise<AddLocationResponse> => {
-    const response = await putRequest<AddLocationResponse>(`/accounts/my-account/locations/${location.id}`, location);
+  updateUserAccount: async (accountId: string): Promise<{ success: true }> => {
+    const response = await putRequest<any>('/users/update-account', { accountId });
+  
+    if (response?.message === 'Account ID updated successfully') {
+      return { success: true };
+    }
+  
+    throw new Error(response?.error || 'Failed to update user account');
+  },
+  
+  
+
+  updateLocation: async (location: AccountLocation): Promise<BaseResponse> => {
+    const response = await putRequest<BaseResponse>(`/accounts/my-account/locations/${location.id}`, location);
 
     if (response.success) {
       return { success: true };
     }
     throw new Error(response.error || 'Failed to update location');
   },
- 
+
 
 }
 
@@ -53,7 +71,7 @@ export const {
   getLocationsInMyAccount,
   addLocation,
   updateLocation,
-  
+
 } = accountService;
 
 export default accountService;

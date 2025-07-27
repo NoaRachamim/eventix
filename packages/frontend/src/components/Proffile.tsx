@@ -574,7 +574,6 @@ const handleRemoveImage = async () => {
           </button>
         </div>
       </div>
-      <ToastContainer />
       {showImageSavedModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-xl shadow-xl p-8 max-w-sm text-center">

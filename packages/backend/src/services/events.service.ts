@@ -238,7 +238,7 @@ const emails = participants
     }
   }
 }
-export async function  updateEvent(id: string, updates: Partial<Event>, userId: string): Promise<Event> {
+export async function updateEvent(id: string, updates: Partial<Event>, userId: string): Promise<Event> {
   // שלב 1: שליפת האירוע
   const event = await getEventById(id);
   if (!event) {
@@ -249,7 +249,7 @@ export async function  updateEvent(id: string, updates: Partial<Event>, userId: 
     .from('user_events').select('*')
     .eq('event_id', id).eq('user_id', userId).eq('role', 'admin');
   if (userError) throw new Error(userError.message);
-  if (!user|| user.length === 0) {
+  if (!user) {
     throw new Error('Permission denied: User is not registered for this event');
   }
   // if (event.createdBy.toString() !== userId) {
@@ -270,6 +270,17 @@ export async function  updateEvent(id: string, updates: Partial<Event>, userId: 
   if (!data) throw new Error('Failed to update event');
   return mapKeys<Event>(data, toCamel);
 }
+// export async function updateEvent(id: string, updatedFields: Partial<Event>): Promise<Event> {
+//   const snakeFields = mapKeys(updatedFields, toSnake);
+//   const { data, error } = await supabase
+//     .from(tableName)
+//     .update(snakeFields)
+//     .eq('id', id)
+//     .select()
+//     .single();
+//   if (error || !data) throw new Error(error?.message || 'Failed to update event');
+//   return mapKeys<Event>(data, toCamel);
+// }
 export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
   const { data, error } = await supabase
     .from('user_events')
@@ -771,3 +782,25 @@ export async function getEventsCreatedThisMonth(): Promise<any> {
   }
   return data.length; // מחזירים את מספר האירועים
 };
+
+export async function countUsersWithMoreThanTwoEvents(): Promise<number> {
+  const { data, error } = await supabase
+    .from('events')
+    .select('*');
+
+  if (error) throw new Error(error.message);
+  if (!data) return 0;
+
+  // סופרים כמה אירועים יש לכל משתמש
+  const userEventCounts: Record<string, number> = {};
+  data.forEach(event => {
+    userEventCounts[event.created_by] = (userEventCounts[event.created_by] || 0) + 1;
+  });
+console.log("userEventCounts:", userEventCounts);
+  // סופרים כמה משתמשים יש להם יותר מ-2 אירועים
+  const count = Object.values(userEventCounts).filter(c => c >= 2).length;
+  console.log("count:", count);
+  return count;
+}
+
+
