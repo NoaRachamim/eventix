@@ -9,6 +9,8 @@ const { t }: { t: (key: string) => string } = useTranslation();    const [step, 
     const [locations, setLocations] = useState<Location[]>([]);
     const [selectedLocation, setSelectedLocation] = useState<string>('');
     const [accountId, setAccountId] = useState<string>('');
+    const frontendUrl = process.env.REACT_APP_FRONTEND_URL;
+
     const navigate = useNavigate();
     useEffect(() => {
         const fetchData = async () => {
@@ -40,7 +42,7 @@ const { t }: { t: (key: string) => string } = useTranslation();    const [step, 
     const locationName = locations.find((loc) => loc.id === selectedLocation)?.name || '';
     const shareUrl =
         accountId && selectedLocation
-            ? `http://localhost:3000/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`
+            ? `${frontendUrl}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`
             : '';
     const copyToClipboard = () => {
         if (shareUrl) {
@@ -144,29 +146,32 @@ const { t }: { t: (key: string) => string } = useTranslation();    const [step, 
 };
 const getIcon = (location_type: string) => {
     switch (location_type) {
-        case 'home': return ':house:';
-        case 'parents': return ':man-woman-girl-boy:';
-        case 'inlaws': return ':bride_with_veil:';
-        case 'friends': return ':busts_in_silhouette:';
-        default: return ':round_pushpin:';
+        case 'home': return '🏠';
+        case 'parents': return '👨‍👩‍👧‍👦';
+        case 'inlaws': return '👰';
+        case 'friends': return '👥';
+        default: return '📍';
     }
 };
+
 const getIconBg = (location_type: string) => {
     switch (location_type) {
         case 'home': return 'bg-blue-100';
         case 'parents': return 'bg-orange-100';
         case 'inlaws': return 'bg-purple-100';
         case 'friends': return 'bg-green-100';
-        default: return 'bg-gray-100';
+        default: return 'bg-gray-200';
     }
 };
+
 const getIconColor = (location_type: string) => {
     switch (location_type) {
         case 'home': return 'text-blue-700';
         case 'parents': return 'text-orange-700';
         case 'inlaws': return 'text-purple-700';
         case 'friends': return 'text-green-700';
-        default: return 'text-gray-500';
+        default: return 'text-gray-700';
     }
 };
+
 export default ShareLocationFirst;

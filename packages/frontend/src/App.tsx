@@ -89,17 +89,17 @@ function App() {
               <Route path="/event/:id" element={<EventDetails />} />
               <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
               <Route path="/menu/:eventId" element={<MenuDisplay />} /> {/* כפילות, ניתן להסיר אחד */}
-              
+
               {/* ראוטים של שבתון / מיקומים */}
               <Route path="/ShareLocationFriends" element={<ShareLocationSecond />} />
               <Route path="/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/shabbat-profile" element={<ProfileSettings />} />
+              <Route path="/shabbat-profile/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/invite/:accountId" element={<JoinAccountPage />} />
               <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
               <Route path="/shabbat-signUp" element={<OnboardingFlow />} />
               <Route path="*" element={<div>404 Not Found</div>} />
-              <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/events" element={
                 <ThemeProvider theme={theme}>
                   <CssBaseline />

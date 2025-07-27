@@ -307,6 +307,7 @@ export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
     .from('user_events')
     .select(`
       users!inner(
+        id,
         name,
         user_dietary_restriction(
           dietary_restriction(name)
@@ -314,16 +315,20 @@ export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
       )
     `)
     .eq('event_id', eventId);
+
   if (error) {
     throw new Error(`Failed to fetch user names for event ${eventId}: ${error.message}`);
   }
+
   return (data || []).map((row: any) => ({
+    id: row.users.id,
     name: row.users.name,
     dietaryRestrictions: row.users.user_dietary_restriction?.map(
       (r: any) => r.dietary_restriction.name
     ) || []
   }));
 }
+
 // const JWT_SECRET = process.env.JWT_SECRET!;
 
 //פונקציה להצטרפות לאירוע מסויים
@@ -687,5 +692,3 @@ console.log("userEventCounts:", userEventCounts);
   console.log("count:", count);
   return count;
 }
-
-

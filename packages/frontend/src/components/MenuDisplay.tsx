@@ -15,7 +15,7 @@ import {
 import AddCategoryButton from './AddCategoryButton';
 import ExportMenuButton from './ExportMenuButton';
 import { fetchAuthenticatedUser } from '../services/usersService';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useSendSocketMessage } from '../components/hooks/useSendSocketMessage';
 import { useSocketListener } from '../components/hooks/useSocketListener';
 import { useCategoryActions } from "./CategoryAction";
@@ -30,6 +30,7 @@ import {
 } from '@hello-pangea/dnd';
 import i18n from '../i18n/i18n';
 import UndoButton from './UndoButton';
+import BackToEventButton from './BackToEventButton';
 import { FaPen, FaTrash, FaPlus } from 'react-icons/fa';
 import { GiChickenOven } from 'react-icons/gi';
 import { FiChevronDown } from 'react-icons/fi';
@@ -51,6 +52,7 @@ const Tooltip: React.FC<{ text: string }> = ({ text }) => (
 const MenuDisplay: React.FC = () => {
   const { t, i18n }: any = useTranslation();
   const { eventId } = useParams();
+  const navigate = useNavigate();
   const [createdBy, setCreatedBy] = useState<string | null>(null);
   const [assignedMenuItems, setAssignedMenuItems] = useState<AssignedMenuItem[] | null>(null);
   const [eventName, setEventName] = useState<string | null>(null);
@@ -370,8 +372,8 @@ const MenuDisplay: React.FC = () => {
       tags: item.tags,
       assignedTo: item.assignedTo ?? undefined,
       categoryId: item.categoryId,
-      position: item.position,
-      newPosition: 0,
+      position: oldPosition,
+      newPosition: newPosition,
       isCategory: item.isCategory,
     },
   });
@@ -409,7 +411,7 @@ const MenuDisplay: React.FC = () => {
         assignedTo: user.id,
         categoryId,
         position: meal.position,
-        newPosition: 0,
+        newPosition: meal.position,
         isCategory: false
       }
     };
@@ -444,39 +446,50 @@ const MenuDisplay: React.FC = () => {
       return;
     const updated = [...assignedMenuItems];
     if (type === 'dish') {
-      // מוודא שהמנה נגררת רק בתוך אותה קטגוריה
-      if (destination.droppableId !== source.droppableId) {
-        toast.error(t('MenuDisplay.error_drag_dish'));
-        return;
-      }
-      const categoryId = source.droppableId;
-      const dishesInCategory = updated
-        .filter((i) => !i.item.isCategory && i.item.categoryId === categoryId)
-        .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
+      const sourceCategoryId = source.droppableId;
+      const destinationCategoryId = destination.droppableId;
       const draggedIndex = source.index;
       const targetIndex = destination.index;
-      const originalPositions = dishesInCategory.map((d) => d.item.position ?? 0);
-      // סידור מחדש במערך
-      const [movedItem] = dishesInCategory.splice(draggedIndex, 1);
-      dishesInCategory.splice(targetIndex, 0, movedItem);
-      // מחזיר את המיקומים המקוריים על מנת לא לשנות אותם (לשלוח רק לשרת)
-      dishesInCategory.forEach((dish, index) => {
-        dish.item.position = originalPositions[index];
-      });
-      // עדכון הסטייט עם המיקומים החדשים
-      const newAssigned = updated.map((i) => {
-        const found = dishesInCategory.find((d) => d.item.id === i.item.id);
-        return found ? { ...i, item: { ...i.item, position: found.item.position } } : i;
-      });
-      setAssignedMenuItems(newAssigned);
-      // יצירת ושליחת הפעולה לשרת
-      const oldPosition = originalPositions[draggedIndex];
-      const newPosition = originalPositions[targetIndex];
-      const action = buildMenuAction(movedItem.item, oldPosition, newPosition);
-      try {
-        await sendMenuAction(action);
-      } catch (err) {
-        console.error('שגיאה בשליחת עדכון גרירה:', err);
+      
+      // מציאת המנה שנגררה
+      const movedItem = updated.find(i => i.item.id === draggableId);
+      if (!movedItem) return;
+      
+      if (sourceCategoryId === destinationCategoryId) {
+        // הזזה בתוך אותה קטגוריה
+        const dishesInCategory = updated
+          .filter((i) => !i.item.isCategory && i.item.categoryId === sourceCategoryId)
+          .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
+        
+        // סידור מחדש במערך
+        const [movedDish] = dishesInCategory.splice(draggedIndex, 1);
+        dishesInCategory.splice(targetIndex, 0, movedDish);
+        
+        // עדכון מיקומים חדשים לכל המנות בקטגוריה
+        dishesInCategory.forEach((dish, index) => {
+          dish.item.position = index;
+        });
+        
+        // עדכון הסטייט עם המיקומים החדשים
+        const newAssigned = updated.map((i) => {
+          const found = dishesInCategory.find((d) => d.item.id === i.item.id);
+          return found ? { ...i, item: { ...i.item, position: found.item.position } } : i;
+        });
+        setAssignedMenuItems(newAssigned);
+        
+        // יצירת ושליחת הפעולה לשרת
+        const oldPosition = movedDish.item.position ?? 0;
+        const newPosition = targetIndex;
+        const action = buildMenuAction(movedDish.item, oldPosition, newPosition);
+        try {
+          await sendMenuAction(action);
+        } catch (err) {
+          console.error('שגיאה בשליחת עדכון גרירה:', err);
+        }
+      } else {
+        // הזזה בין קטגוריות - לא מותרת
+        toast.error(t('MenuDisplay.error_drag_dish'));
+        return;
       }
     }
     if (type === 'category') {
@@ -488,27 +501,22 @@ const MenuDisplay: React.FC = () => {
       if (draggedIndex === -1) return;
       const [movedCategory] = categories.splice(draggedIndex, 1);
       categories.splice(destination.index, 0, movedCategory);
-      const originalPositions = categories
-        .map((cat) => cat.item.position ?? 0)
-        .sort((a, b) => a - b);
-      // מעדכן מיקומים בסטייט בלי קפיצות
-      const categoriesWithNewPositions = categories.map((cat, index) => ({
-        ...cat,
-        item: {
-          ...cat.item,
-          position: originalPositions[index],
-        },
-      }));
+      
+      // עדכון מיקומים חדשים לכל הקטגוריות
+      categories.forEach((cat, index) => {
+        cat.item.position = index;
+      });
+      
+      // עדכון הסטייט עם המיקומים החדשים
       const newAssigned = updated.map((i) => {
         if (!i.item.isCategory) return i;
-        const updatedCat = categoriesWithNewPositions.find((c) => c.item.id === i.item.id);
+        const updatedCat = categories.find((c) => c.item.id === i.item.id);
         return updatedCat ?? i;
       });
       setAssignedMenuItems(newAssigned);
+      
       const oldPosition = movedCategory.item.position ?? 0;
-      const newPosition =
-        categoriesWithNewPositions.find((c) => c.item.id === movedCategory.item.id)
-          ?.item.position ?? oldPosition;
+      const newPosition = destination.index;
       const action = buildMenuAction(movedCategory.item, oldPosition, newPosition);
       try {
         await sendMenuAction(action);
@@ -783,6 +791,11 @@ const MenuDisplay: React.FC = () => {
         <>
           {/* כפתור הוספת קטגוריה */}
           <div className={`flex ${t('language') === 'he' ? 'justify-end mr-0' : 'justify-start ml-0'} mb-4 mt-4`}>
+            <BackToEventButton
+              onClick={() => {
+                navigate(`/event/${eventId}`);
+              }}
+            />
             {loggedInUserId === createdBy && (
               <AddCategoryButton
                 onCategoryAdded={() => {

@@ -541,6 +541,9 @@
       "success": "הפעולה בוטלה בהצלחה"
     }
   },
+  "backToEvent": {
+    "buttonText": "חזרה לאירוע"
+  },
   "ShabbatSyncAnalytics": {
     "title": "תכנונים לשבוע זה",
     "description": "מספר התכנונים שסונכרנו לשבוע הנוכחי"
@@ -566,24 +569,8 @@
     "joining_loading": "מצטרף...",
     "waitlist_message": "⏳ האירוע מלא כרגע. נרשמת לרשימת ההמתנה, ונשלח אליך מייל. נחזיר אותך לדף האירוע בעוד 10 שניות...",
     "dietary_restrictions": "מגבלות תזונתיות",
-    "event_details": "פרטי האירוע",
-    "ShareLocationFirst": {
-      "step_1_title": "שיתוף מיקום",
-      "step_2_title": "שיתוף התכניות שלך",
-      "step_indicator": "שלב",
-      "choose_location_title": "איזה מיקום ברצונך לשתף?",
-      "choose_location_subtitle": "תן לאחרים לדעת מתי אתה במקום הזה",
-      "continue_button": "המשך",
-      "share_created_title": "קישור לשיתוף נוצר! 🎉",
-      "share_created_subtitle": "שלח את זה למשפחה וחברים",
-      "sharing_label": "משתף:",
-      "whatsapp_button": "📱 וואטסאפ",
-      "copy_button": "📋 העתק קישור",
-      "back_home_button": "חזרה לדף הבית",
-      "copy_success": "הקישור הועתק!",
-      "no_location_alert": "אנא בחר מיקום",
-      "load_error": "טעינת המיקומים נכשלה. נסה שוב מאוחר יותר."
-    }
+    "event_details": "פרטי האירוע"
+   
   },
   "ShareLocationFirst": {
     "step_1_title": "שיתוף מיקום",
@@ -882,5 +869,11 @@
     "checklist_additional_locations": "נוספו {{count}} מיקומים נוספים",
     "checklist_ready_to_share": "מוכנים לשיתוף עם חברים",
     "start_planning_button": "התחילו לתכנן את השבת הזו"
+  },
+  "ShowMenu":{
+    "removeU":"האם אתה בטוח שברצונך לעזוב את האירוע?",
+    "removeAttendee":" האם אתה בטוח שברצונך להסיר את {{name}}?",
+    "removeSuccess":"המחיקה בוצעה בהצלחה",
+    "removeError":"אירעה שגיאה במחיקה"
   }
 }
