@@ -1,7 +1,6 @@
 import { getWeeklyActiveAccounts } from "../services/analytics.service";
 import { Request, Response } from 'express';
 
-
 export const analyticsController = {
     // GET /api/analytics/weekly-active
     getWeeklyActiveAccounts: async (req: Request, res: Response) => {
