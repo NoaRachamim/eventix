@@ -81,18 +81,18 @@ export async function getUserById(id: string): Promise<User | null> {
    }
 }
 //Function to create tokens and save them in a cookie
-export function setAuthCookies(res: Response, user: { id: string, email: string }) {
+export function setAuthCookies(res: Response, user: { id: string, email: string , role?: string}) {
    // Create an Access Token: Sign an access token (JWT)
    //containing the user ID and email, with a short validity.
    const accessToken = jwt.sign(
-      { userId: user.id, email: user.email },
+      { userId: user.id, email: user.email, role: user.role },
       process.env.JWT_SECRET!,
       { expiresIn: ACCESS_TOKEN_EXPIRES_IN }
    );
    // Create Refresh Token: Signs a refresh token (JWT)
    // containing only the user ID, with a longer validity.
    const refreshToken = jwt.sign(
-      { userId: user.id },
+      { userId: user.id , role: user.role},
       process.env.JWT_SECRET!,
       { expiresIn: REFRESH_TOKEN_EXPIRES_IN }
    );
