@@ -593,7 +593,9 @@
     "meal_description":"תיאור הארוחה",
     "notes":"הערות",
     "address":"כתובת",
-    "loading":"טוען פרטי ארוחה..."
+    "loading":"טוען פרטי ארוחה...",
+    "no_notes":"לא הוזנו הערות",
+    "you_provide": "אתם מספקים ב"
   },
   "MealTrainDetails": {
     "mealTrain_details": "פרטי הארוחה",

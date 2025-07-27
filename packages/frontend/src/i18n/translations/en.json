@@ -118,7 +118,8 @@
     "no changes made": "No changes were made to the event",
     "duplicate success": "New event duplicated successfully!",
     "duplicate error": "Error duplicating new event",
-    "thumbnail removed": "Thumbnail removed successfully"
+    "thumbnail removed": "Thumbnail removed successfully",
+    "duplicate event": "Duplicate Event"
   },
   "EventList": {
     "event details": "Event Details",
@@ -562,7 +563,9 @@
     "meal_description":"Meal Description",
     "notes":"Notes",
     "address":"Address",
-    "loading":"Loading meal details..."
+    "loading":"Loading meal details...",
+    "no_notes":"No notes provided",
+    "you_provide": "You provide at"
   },
   "MealTrainDetails": {
     "mealTrain_details": "Meal Train Details",
