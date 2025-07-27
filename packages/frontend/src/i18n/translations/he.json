@@ -3,6 +3,7 @@
   "participants": "משתתפים עם הגבלות תזונה",
   "not_found": "404 - הדף לא נמצא",
   "chart_title": "משתמשים פעילים לפי אפליקציה בחלוקה לחודשים",
+
   "Events": {
     "title": "כל האירועים"
   },
@@ -370,11 +371,6 @@
     "copyLink": "העתק קישור",
     "linkCopied": "הקישור הועתק"
   },
-  "NewUsersCard": {
-    "title": "משתמשים חדשים החודש",
-    "description": "משתמשים חדשים שנרשמו החודש",
-    "no_users": "אין משתמשים חדשים ב-30 הימים האחרונים"
-  },
   "CreateMealTrain": {
     "next": "המשך",
     "address example": "רחוב בן יהודה 15, תל אביב",
@@ -675,8 +671,7 @@
     "account_members": "חברי החשבון",
     "invite_family": "הזמן בן משפחה",
     "invite_description": " שלחו קישור כדי להוסיף מישהו לחשבון הזה",
-    "share_invite_link": "📱 שתף קישור דרך ווצאפ",
-    "copy_link": " 📋 העתק קישור",
+    "share_invite_link": "📱 שתף קישור הזמנה",
     "my_locations": "המיקומים שלי",
     "sharing_privacy": "שיתוף ופרטיות",
     "add": "+ הוספה",
@@ -725,13 +720,13 @@
     "Location": "מיקום",
     "Connect to My Locations": "חבר למיקומים שלי",
     "locations matches": " איזה מהמיקומים שלי מתאים למיקום זה?",
-    "The": "ה",
+    "The":"ה",
     "Loading locations": "טוען מיקומים...",
     "Your Locations": "המיקומים שלי",
     "Choose below": "בחר למטה",
     "Connect Locations": "חבר מיקומים",
     "Connected": "חובר!",
-    "Youll see when The": " אתה תראה מתי ש",
+    "Youll see when The":" אתה תראה מתי ש",
     "are in": "נמצאים",
     "Share your plans back": "שתף את התכניות שלך בחזרה?",
     "yes": "כן",
@@ -739,7 +734,7 @@
     "home": "🏠 בית",
     "Yes share my": "כן, שתף את",
     "plans": "תכניות שלי",
-    "Theyll see when Im": " הם יראו מתי אני ב",
+    "Theyll see when Im": " הם יראו מתי אני ב" ,
     "No keep my plans private": "לא, שמור את התכניות שלי פרטיות",
     "They wont see my plans": " הם לא יראו את התכניות שלי",
     "Mutual sharing with": "שיתוף הדדי עם",

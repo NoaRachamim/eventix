@@ -115,6 +115,15 @@ const MonthlyActiveUsersByApp = () => {
         horizontal: isMobile ? 5 : 10,
       },
     },
+    // title: {
+    //   text: 'מספר המשתמשים הפעילים החודש לכל אפליקציה', // כותרת בעברית
+    //   align: 'center',
+    //   style: {
+    //     fontSize: '18px',
+    //     fontWeight: 'bold',
+    //     color: '#333',
+    //   },
+    // },
   };
   const series = [
     {
