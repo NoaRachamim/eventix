@@ -13,20 +13,32 @@
     "User_Management_Button": "ניהול משתמשים",
     "Events_Button": "אירועים",
     "Shabbat_Button": "שבתות",
-    "Meals_Button": "ארוחות"
+    "Meals_Button": "ארוחות",
+    "Back_To_Analytics": "חזרה לאנליטיקות"
+  },
+  "WeeklyActiveAccounts": {
+    "title": "חשבונות פעילים השבוע",
+    "description": "מספר חשבונות שקבעו תוכנית בשבוע האחרון"
+  },
+  "LoginPage": {
+    "success": "ההרשמה הצליחה! אתה מועבר לדף האירועים שלך",
+    "notRegistered": "אינך רשום דרך גוגל. כדי להתחבר, אנא שנה את הגדרות הפרופיל שלך.",
+    "userNotFound": "המשתמש אינו קיים. ממשיך להרשמה...",
+    "verifyError": "שגיאה באימות אסימון גוגל",
+    "unexpectedError": "שגיאה בלתי צפויה"
   },
   "Decision": {
-  "parasha": "{{parasha}}",
-  "title": "איפה להיות בשבת הזו?",
-  "count_people": "{{count}} אנשים מתכננים להיות כאן",
-  "priority_people": "⭐ אנשים בעדיפות",
-  "other_people": "חברים נוספים",
-  "confirm_button": "אשרו: נהיה ב{{location}}",
-  "maybe_button": "אולי: אולי ב{{location}}",
-  "no_data": "אין נתוני שבת להצגה.",
-  "error_saving": "שגיאה בעדכון התכנון",
-  "save_failed": "שגיאה בשמירת התוכנית: {{message}}"
-},
+    "parasha": "{{parasha}}",
+    "title": "איפה להיות בשבת הזו?",
+    "count_people": "{{count}} אנשים מתכננים להיות כאן",
+    "priority_people": "⭐ אנשים בעדיפות",
+    "other_people": "חברים נוספים",
+    "confirm_button": "אשרו: נהיה ב{{location}}",
+    "maybe_button": "אולי: אולי ב{{location}}",
+    "no_data": "אין נתוני שבת להצגה.",
+    "error_saving": "שגיאה בעדכון התכנון",
+    "save_failed": "שגיאה בשמירת התוכנית: {{message}}"
+  },
   "Analytics": {
     "title_general": "סטטיסטיקות כלליות",
     "description_general": "צפה בנתונים ובסטטיסטיקות של הפעילות במערכת",
@@ -41,6 +53,10 @@
   "CompletedEventsCard": {
     "title": "אירועים שהושלמו",
     "description": "מספר אירועים שהסתיימו בהצלחה"
+  },
+   "CreatedManyEventsCard":{
+    "title":"משתמשים מנהלי אירועים",
+    "description":"מספר המשתמשים שיצרו יותר מ-2 אירועים"
   }
  }, 
   "Login": {
@@ -227,7 +243,7 @@
     "cancel": "ביטול",
     "image": "תמונה"
   },
-  "MenuDisplay": {
+"MenuDisplay": {
     "loading": "טוען תפריט...",
     "title": "תפריט",
     "no_items": "אין קטגוריות או מנות להצגה.",
@@ -239,8 +255,105 @@
     "unassign": "הסר שיוך",
     "assign_to_user": "שייך",
     "no_dishes_in_category": "אין מנות לקטגוריה זו.",
-    "no_event_id": "לא סופק מזהה אירוע."
+    "no_event_id": "לא סופק מזהה אירוע.",
+    "editdish": " ✏️ עריכת מנה",
+    "removedish": " 🗑️ מחיקת מנה",
+    "error_drag_dish": "אי אפשר להעביר מנה לקטגוריה אחרת",
+    "add_dish": "הוסף מנה"
   },
+  "addDish": {
+    "alert": {
+      "error": "שגיאה בהוספת מנה:",
+      "success": "המנה נוספה בהצלחה!",
+      "unknownEvent": "אירוע לא ידוע",
+      "unknownUser": "משתמש לא ידוע"
+    },
+    "inCorrectInput": {
+      "nothing": "יש להזין שם למנה",
+      "short": "השם קצר מדי",
+      "startDigit": "השם אינו יכול להתחיל בספרה"
+    },
+    "insertNewDish": "הזן מנה חדשה",
+    "newDishPlaceholder": "לדוגמה: מוקפץ טבעוני",
+    "mainButtonName": "הוסף מנה",
+    "addButton": "הוספה",
+    "cancelButton": "ביטול"
+  },
+  "messages": {
+    "categoryUpdated": " הקטגוריה עודכנה בהצלחה",
+    "categoryDeleted": " הקטגוריה נמחקה בהצלחה",
+    "updateFailed": " העדכון נכשל",
+    "deleteFailed": " המחיקה נכשלה"
+  },
+  "confirm": {
+    "deleteCategory": "האם אתה בטוח שברצונך למחוק את הקטגוריה וכל המנות שבה?",
+    "deleteWarning": "פעולה זו אינה ניתנת לביטול.",
+    "deleteEvent": "האם אתה בטוח שברצונך למחוק את האירוע?"
+  },
+  "swal": {
+    "edit_title": "ערוך שם קטגוריה",
+    "edit_input": "הכנס שם חדש לקטגוריה",
+    "edit_confirm": "עדכן",
+    "edit_cancel": "בטל",
+    "edit_empty": " שם קטגוריה לא יכול להיות ריק"
+  },
+  "button": {
+    "cancel": "בטל",
+    "delete": "מחק"
+  },
+  "category": {
+    "edit": "ערוך קטגוריה",
+    "delete": "מחק קטגוריה"
+  },
+  "RemoveDish": {
+    "title": "מחיקת מנה",
+    "text": "האם את/ה בטוח שברצונך למחוק את המנה ",
+    "delete": "מחק",
+    "cancel": "ביטול",
+    "succeed": "נמחק",
+    "succeedmassage": "המנה נמחקה בהצלחה",
+    "error": "שגיאה",
+    "errormassage": "אירעה שגיאה בעת מחיקת המנה"
+  },
+  "EditDish": {
+    "title": "עריכת מנה",
+    "name": "שם",
+    "notes": "הערות:",
+    "tags": "תגיות",
+    "save": "שמור",
+    "cancel": "ביטול",
+    "emptyname": "שם מנה לא יכול להיות ריק",
+    "succeed": "הצלחה",
+    "succeedmassage": "המנה עודכנה בהצלחה",
+    "error": "שגיאה",
+    "errormassage": "נכשל בעדכון המנה"
+  },
+  "Menu suggestions": {
+    "title": "🍽️ מנות מומלצות:",
+    "icecream": "גלידה",
+    "icenote": "גלידת וניל עם בוטנים",
+    "mafrum": "מפרום",
+    "manote": "אוכל של אמא,מושלם לכבוד שבת",
+    "ravyoly": "רביולי",
+    "ravnote": "רביולים ממולאים בבטטה מתוקה",
+    "ban": "באן",
+    "bannote": "לחם מאודה מומלא בשר מפורק ברוטב חמוץ מתוק",
+    "pizza": "פיצה",
+    "pizzanote": "בצק קריספי ומעליו רוטב עגבניות וגבינה צהובה עם מגוון של תוספות",
+    "nodels": "נודלס",
+    "nodnote": "נודלס מוקפץ עם יקרות ברוטב חמוץ מתוק",
+    "fishandchips": "דגים וציפס",
+    "fishnote": "דגים מתוגנים עם ציפס קריספי",
+    "pancake": "פנקייק",
+    "pancnote": "פנקייקים רכים ברוטב מיפל ושוקולד",
+    "cuscus": "קוקס עם ירקות",
+    "cuscusnote": "מנה מרוקאית שאין מי שלא אוהב",
+    "borecas": "בורקס בשר",
+    "borenote": "בצק עלים ממולא בבשר",
+    "chiken": "פרגית",
+    "chiknote": "פרגית מוקפצת ברוטב חמוץ מתוק"
+  },
+
   "EventPreview": {
     "menu": "תפריט",
     "singin": "התחבר",
@@ -257,11 +370,6 @@
     "participants": "מספר המשתתפים",
     "copyLink": "העתק קישור",
     "linkCopied": "הקישור הועתק"
-  },
-  "NewUsersCard": {
-    "title": "משתמשים חדשים החודש",
-    "description": "משתמשים חדשים שנרשמו החודש",
-    "no_users": "אין משתמשים חדשים ב-30 הימים האחרונים"
   },
   "CreateMealTrain": {
     "next": "המשך",
@@ -436,11 +544,6 @@
     "title": "משתמשים פעילים החודש",
     "description": "מספר המשתמשים שהיו פעילים במהלך החודש הנוכחי"
   },
-  "common": {
-    "loading": "טוען",
-    "error": "שגיאה",
-    "noData": "אין נתונים"
-  },
   "MealEventView": {
     "titleMealInvitation": "עבור למסך ההצטרפות לארוחה",
     "join_meal": "הצטרף לארוחה זו",
@@ -504,6 +607,40 @@
     "export_sheets": "📊 ייצוא ל-Google Sheets",
     "export_sheets_desc": "צור גיליון בדרייב"
   },
+  "MenuSuggestions": {
+    "title": "מנות מומלצות",
+    "ice_cream": "גלידת וניל",
+    "mafrum": "מפרום",
+    "ravyoly": "רביולי",
+    "ban": "לחמניית באן מאודה",
+    "pizza": "פיצה",
+    "nudels": "אטריות מוקפצות",
+    "fish_and_chips": "פיש אנד צ'יפס",
+    "pancake": "פנקייק",
+    "couscous_with_vegetables": "קוסקוס עם ירקות",
+    "meat_borax": "בורקס בשר",
+    "spring_chicken": "פרגית מוקפצת ברוטב חמוץ מתוק",
+    "tags_label": "תגיות:",
+    "note_label": "הערה:",
+    "tag_milk": "חלבי",
+    "tag_kosher": "כשר",
+    "tag_peanuts": "בוטנים",
+    "tag_gluten": "גלוטן",
+    "tag_soya": "סויה",
+    "tag_eggs": "ביצים",
+    "tag_vegan": "טבעוני",
+    "note_ice_cream": "גלידת וניל עם בוטנים",
+    "note_mafrum": "בדיוק לשבת",
+    "note_ravyoly": "רביולי במילוי בטטה מתוקה",
+    "note_ban": "לחם מאודה ממולא בבשר",
+    "note_pizza": "לחם פריך עם רוטב עגבניות, גבינה צהובה ותוספות לבחירה.",
+    "note_nudels": "אטריות מוקפצות עם ירקות ובשר ברוטב מתקתק",
+    "note_fish_and_chips": "נתחי דג מטוגנים עם צ'יפס",
+    "note_pancake": "פנקייקים רכים עם סירופ מייפל או שוקולד",
+    "note_couscous_with_vegetables": "מאכל מרוקאי קלאסי שכולם אוהבים",
+    "note_meat_borax": "מאפה עלים ממולא בבשר",
+    "note_spring_chicken": "עוף ברוטב חמוץ מתוק"
+  },
   "AppHome": {
     "shabat_title": "סינכרון שבתות",
     "shabat_second_title": "תיאום שבועי",
@@ -525,7 +662,8 @@
     "sharing_privacy": "שיתוף ופרטיות",
     "add": "+ הוספה",
     "edit": "עריכה",
-    "sharing_location":"קישור מיקום משותף עם אחרים"
+    "sharing_location": "קישור מיקום משותף עם אחרים",
+    "profile": "פרופיל שבת"
   },
   "LocationModal": {
     "editTitle": "עריכת מיקום",
@@ -560,9 +698,78 @@
     "house_number_numeric": "מספר הבית צריך להיות מספר בלבד",
     "address_must_contain_number": "הכתובת חייבת להכיל מספר בית"
   },
-  "MonthlyActiveUsersCard": {
-    "title": "משתמשים פעילים החודש",
-    "description": "מספר המשתמשים הפעילים החודש"
+  "ShareLocationSecond": {
+    "step_1_title": "שיתוף מיקום",
+    "step_2_title": "שיתוף התכניות שלך",
+    "step": "שלב",
+    "Friend’s View": "תצוגת חבר",
+    "Location": "מיקום",
+    "Connect to My Locations": "חבר למיקומים שלי",
+    "locations matches": " איזה מהמיקומים שלי מתאים למיקום זה?",
+    "The":"ה",
+    "Loading locations": "טוען מיקומים...",
+    "Your Locations": "המיקומים שלי",
+    "Choose below": "בחר למטה",
+    "Connect Locations": "חבר מיקומים",
+    "Connected": "חובר!",
+    "Youll see when The":" אתה תראה מתי ש",
+    "are in": "נמצאים",
+    "Share your plans back": "שתף את התכניות שלך בחזרה?",
+    "yes": "כן",
+    "no": "לא",
+    "home": "🏠 בית",
+    "Yes share my": "כן, שתף את",
+    "plans": "תכניות שלי",
+    "Theyll see when Im": " הם יראו מתי אני ב" ,
+    "No keep my plans private": "לא, שמור את התכניות שלי פרטיות",
+    "They wont see my plans": " הם לא יראו את התכניות שלי",
+    "Mutual sharing with": "שיתוף הדדי עם",
+    "You are now sharing your plans with": "אתה משתף כעת את התכניות שלך עם",
+    "Sharing plans with you but you still arent sharing back": "משתף את התכניות שלו איתך, אך עדיין לא משתף בחזרה.",
+    "OK": "אישור",
+    "Cancel": "ביטול",
+    "want to share with you": "רוצה לשתף איתך",
+    "Loading invitation": "...טוען הזמנה",
+    "Complete Connection": "השלמת החיבור",
+    "Invitation Received": "הזמנה התקבלה"
+  },
+  "addDishForm": {
+    "title": "הוספת מנה חדשה",
+    "namePlaceholder": "שם המנה",
+    "descriptionPlaceholder": "תיאור",
+    "selectCategory": "בחר קטגוריה",
+    "tagsLabel": "תגיות",
+    "submitButton": "אישור",
+    "cancelButton": "ביטול",
+    "errors": {
+      "nameAndCategoryRequired": "שם המנה והקטגוריה הם שדות חובה",
+      "eventIdRequired": "eventId הוא שדה חובה",
+      "userIdRequired": "userid הוא שדה חובה",
+      "serverError": "שגיאה בשליחה לשרת"
+    }
+  },
+  "tags": {
+    "Gluten": "גלוטן",
+    "peanuts": "בוטנים",
+    "soya": "סויה",
+    "milk": "חלב",
+    "eggs": "ביצים",
+    "kosher": "כשר",
+    "vegan": "טבעוני"
+  },
+  "JoinAccount": {
+    "title": "הוזמנת להצטרף לחשבון ✨",
+    "account_name": "שם החשבון:",
+    "description": "מישהו הזמין אותך להצטרף לחשבון שיתוף שבת. אם תלחצ/י על הכפתור למטה, תצטרפ/י לחשבון באופן מיידי.",
+    "confirm_button": "אשר/י הצטרפות לחשבון",
+    "confirmation_note": "הצטרפת בהצלחה לחשבון ",
+    "errors": {
+      "unauthorized": "עליך להתחבר כדי להצטרף לחשבון",
+      "general": "אירעה שגיאה בעת ההצטרפות לחשבון",
+      "missingAccountId": "לא נמצא מזהה חשבון",
+      "missingAccountName": "לא ניתן לאשר חשבון ללא שם",
+      "loadingAccountName": "אירעה שגיאה בטעינת שם החשבון"
+    }
   },
   "common": {
     "loading": "טוען",
@@ -571,21 +778,20 @@
     "unexpectedError": "אירעה שגיאה לא צפויה",
     "noData": "אין נתונים"
   },
-  "shabbatMainAcreen":{
-  
-  "going": "מגיע",
-  "maybe": "אולי",
-  "noSignal": "לא סימנת הגעה או התלבטות",
-  "noSignalGeneral":"אין אנשים שסימנו הגעה או התלבטות",
-  "noGoing":"אין אנשים שסימנו הגעה",
-  "noMaybe":"אין אנשים שסימנו התלבטות",
-  "tapDecide":"הקש כדי לראות פרטים ולהחליט",
-  "load":"טען עוד שבתות",
-  "endList":"הגעת לסוף הרשימה",
-  "loading":"טוען",
-  "status":"הסטטוס שלי"
-},
-"AddHomeLocationShabbat": {
+  "shabbatMainAcreen": {
+    "going": "מגיע",
+    "maybe": "אולי",
+    "noSignal": "לא סימנת הגעה או התלבטות",
+    "noSignalGeneral": "אין אנשים שסימנו הגעה או התלבטות",
+    "noGoing": "אין אנשים שסימנו הגעה",
+    "noMaybe": "אין אנשים שסימנו התלבטות",
+    "tapDecide": "הקש כדי לראות פרטים ולהחליט",
+    "load": "טען עוד שבתות",
+    "endList": "הגעת לסוף הרשימה",
+    "loading": "טוען",
+    "status": "הסטטוס שלי"
+  },
+  "AddHomeLocationShabbat": {
     "add_first_location": "הוסף את המיקום הראשון שלך",
     "where_is_home": "איפה \"הבית\" שלך?",
     "main_location_subtitle": "זה יהיה המיקום הראשי שלך לתכנון שבת",

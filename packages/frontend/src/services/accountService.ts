@@ -1,11 +1,7 @@
+import e from 'express';
 import { deleteRequest, getRequest, putRequest, postRequest } from './apiServices';
-import { UsersInAccountResponse, LocationsInAccountResponse, AccountLocation } from '@eventix/shared'
-import { Location } from '@eventix/shared/src'; // או הנתיב המתאים אצלך
+import { UsersInAccountResponse, LocationsInAccountResponse, AccountLocation, GetAccountNameResponse, Location,BaseResponse } from '@eventix/shared'
 
-interface AddLocationResponse {
-  success: boolean;
-  error?: string;
-}
 
 
 const accountService = {
@@ -26,9 +22,19 @@ const accountService = {
     }
     throw new Error(response.error || 'Failed to fetch my accounts users');
   },
+  getAccountName: async (): Promise<string> => {
+    const response = await getRequest<GetAccountNameResponse>('/accounts/name');
 
-  addLocation: async (location: AccountLocation): Promise<AddLocationResponse> => {
-    const response = await postRequest<AddLocationResponse>('/accounts/my-account/locations', location);
+    if (response.success && typeof response.data === 'string') {
+      console.log("from get account name in service: ", response.data);
+      return response.data;
+    }
+
+    throw new Error(response.error || 'Failed to fetch account name');
+  },
+
+  addLocation: async (location: AccountLocation): Promise<BaseResponse> => {
+    const response = await postRequest<BaseResponse>('/accounts/my-account/locations', location);
 
     if (response.success) {
       return { success: true };
@@ -36,15 +42,27 @@ const accountService = {
     throw new Error(response.error || 'Failed to add location');
   },
 
-  updateLocation: async (location: AccountLocation): Promise<AddLocationResponse> => {
-    const response = await putRequest<AddLocationResponse>(`/accounts/my-account/locations/${location.id}`, location);
+  updateUserAccount: async (accountId: string): Promise<{ success: true }> => {
+    const response = await putRequest<any>('/users/update-account', { accountId });
+  
+    if (response?.message === 'Account ID updated successfully') {
+      return { success: true };
+    }
+  
+    throw new Error(response?.error || 'Failed to update user account');
+  },
+  
+  
+
+  updateLocation: async (location: AccountLocation): Promise<BaseResponse> => {
+    const response = await putRequest<BaseResponse>(`/accounts/my-account/locations/${location.id}`, location);
 
     if (response.success) {
       return { success: true };
     }
     throw new Error(response.error || 'Failed to update location');
   },
- 
+
 
 }
 
@@ -53,7 +71,7 @@ export const {
   getLocationsInMyAccount,
   addLocation,
   updateLocation,
-  
+
 } = accountService;
 
 export default accountService;
@@ -62,3 +80,43 @@ export default accountService;
 export const getLocationsByUserId = async (): Promise<Location[]> => {
   return await getRequest<Location[]>(`/locations`);
 };
+export const getCurrentUserAccountId = async (userId: string): Promise<string | null> => {
+  try {
+    const response = await getRequest<{ accountName: string }>(`/locations/${userId}`);
+    console.log("first:", response);
+
+    return response ? response.accountName : null;
+  } catch (error) {
+    console.error('Error fetching account ID:', error);
+    return null;
+  }
+};
+export const getLocationByLocationId = async (locationId: string): Promise<Location | null> => {
+  try {
+    const response = await getRequest<{ locationName: Location }>(`/Locations/Location/${locationId}`);
+    console.log("second", response);
+
+    return response?.locationName ?? null;
+  } catch (error) {
+    console.error('Error fetching location by ID:', error);
+    return null;
+  }
+};
+export const putLocation = async (
+  accountAId: string,
+  locationAId: string,
+  accountBId: string,
+  locationBId: string
+): Promise<void> => {
+  try {
+    await putRequest(`/locations/putLocation`, {
+      account_a_id: accountAId,
+      locationAId: locationAId,
+      account_b_id: accountBId,
+      locationBId: locationBId
+    });
+  } catch (error) {
+    console.error('Error putting location:', error);
+    throw error;
+  }
+}

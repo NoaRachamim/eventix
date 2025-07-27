@@ -1,3 +1,5 @@
+ // Core TypeScript Types for Meals Together
+// User and Authentication Types
 
 // // Core TypeScript Types for Meals Together
 // // User and Authentication Types
@@ -375,14 +377,12 @@ export interface User {
   imageUrl?: string;
   profile_image?: string;
 }
-
 export type UserRole = 'administrator' | 'user';
 export interface NotificationPreferences {
   id: number;
   created_at: Date;
   updated_at: Date;
   user_id: string; // UUID
-
   notify_event_created: boolean;
   notify_event_updated: boolean;
   notify_reminder: boolean;
@@ -391,7 +391,6 @@ export interface NotificationPreferences {
 export interface NotificationPreferencesResponse extends BaseResponse {
   data: NotificationPreferences;
 }
-
 export interface UpdateNotificationPreferencesDto {
   notify_event_created?: boolean;
   notify_event_updated?: boolean;
@@ -427,9 +426,7 @@ export interface UserEvent {
   role: UserEventRole;
   joinedAt: Date;
 }
-
 export type UserEventRole = 'admin' | 'participant';
-
 // Menu and Dish Types
 export interface MenuAction {
   id: string;
@@ -467,7 +464,6 @@ export interface JwtPayload {
   userId: string;
   email?: string;
 }
-
 // Share Link Types
 export interface ShareLink {
   id: string;
@@ -540,7 +536,6 @@ export interface EventDetailsView {
   DietaryRestriction: string[];
   joinedCount: number;
 }
-
 //מחזיר פרטי ארוע מלאים + העדפות תזונה + רמת גישה והאים מחובר
 export type ShareLinkFullEvent = {
   event: Event & {
@@ -549,7 +544,6 @@ export type ShareLinkFullEvent = {
   accessLevel: string;
   isAuthenticated: true;
 };
-
 //מחזיר שגיאה כאשר אין קישור שיתוף תקין
 export type ShareLinkErrorResult = {
   error: string;
@@ -566,7 +560,6 @@ export interface AssignedMenuItem {
   assignedUser?: User;
   item: MenuItem;
 }
-
 export interface AssignedMenuResponse {
   success: boolean;
   eventName?: string;
@@ -574,16 +567,12 @@ export interface AssignedMenuResponse {
   assignedMenuItems: AssignedMenuItem[];
   error?: string;
 }
-
 export interface MenuActionsResponse extends BaseResponse {
   data: MenuAction[];
 }
-
-
 export interface EventResponse extends BaseResponse {
   data: Event;
 }
-
 export interface EventsResponse extends BaseResponse {
   success: boolean;
   data: Event[];
@@ -592,6 +581,15 @@ export interface EventsResponse extends BaseResponse {
   currentPage?: number;    // העמוד הנוכחי
   error?: string;
 }
+
+
+export interface BaseResponse {
+      success: boolean;
+      error?: string;
+      message?: string; // **הוסף/י את זה אם חסר**
+    }
+
+    
 export interface UserEventResponse extends BaseResponse {
   data: UserEvent;
 }
@@ -661,6 +659,7 @@ export interface AccountUser {
 export interface UsersInAccountResponse {
   success: boolean;
   accountName: string;
+  accountId: string;
   data: AccountUser[];
   error?: string;
 }
@@ -684,17 +683,16 @@ export interface ShabbatDataForFrontend {
   parasha: string;
   locations: LocationDataForFrontend[];
 }
-
 export interface LocationDataForFrontend {
-    id: string;
-    type: string;
-    name: string;
-    subtitle: string;
-    myStatus: string;
-    confirmedCount: number;
-    pendingCount: number;
-    confirmedNames: string[];
-    pendingNames: string[];
+  id: string;
+  type: string;
+  name: string;
+  subtitle: string;
+  myStatus: string;
+  confirmedCount: number;
+  pendingCount: number;
+  confirmedNames: string[];
+  pendingNames: string[];
 }
 export interface MealTrains {
   id: string,
@@ -739,6 +737,12 @@ export interface Location {
   name: string;
   address: string;
   location_type: LocationType;
+}
+
+ export interface GetAccountNameResponse {
+  success: boolean;
+  data: string | [];
+  error?: string;
 }
 
 

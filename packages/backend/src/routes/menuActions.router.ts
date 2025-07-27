@@ -12,7 +12,8 @@ router.get('/', menuActionsController.getAllMenuActions);
 router.get('/:id', menuActionsController.getMenuActionById);
 router.get('/event-menu/:eventId',authMiddleware, menuActionsController.getMenuByEventId);
 router.get('/export-menu/JSON/:eventId',authMiddleware, menuActionsController.exportJSONmenu);
-router.get('/createEditAndRemoveDishRoute/:eventId/:userId',menuActionsController.getAccessToEditOrRemove)
+router.get('/createEditAndRemoveDishRoute/:eventId/:userId',menuActionsController.getAccessToEditOrRemove);
+router.get('/getMenuActionsByUserId/:eventId/:userId',authMiddleware, menuActionsController.getMenuActionsByUserId);
 
 router.post('/',authMiddleware ,postMenuAction);
 
