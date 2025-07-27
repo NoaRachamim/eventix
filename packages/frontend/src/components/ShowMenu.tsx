@@ -15,6 +15,7 @@ import { deleteRequest, getRequest } from '../services/apiServices';
 
 import 'tailwindcss/tailwind.css';
 
+
 type Props = {
     eventId: string;
 };
@@ -23,7 +24,9 @@ type ShowMenuProps = {
     eventId: string;
 };
 
-const API_URL = 'http://localhost:3001';
+// const API_URL = 'http://localhost:3001';
+const backendUrl = process.env.REACT_APP_BACKEND_URL;
+const API_URL = `${backendUrl}`;
 
 const ShowMenu = ({ eventId }: ShowMenuProps) => {
     const { t }: { t: (key: string) => string } = useTranslation();
@@ -31,9 +34,9 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
 
 
     console.log("eventId שהתקבל:", eventId)
-    const [menuOpen, setMenuOpen] = useState(false);
+    // const [menuOpen, setMenuOpen] = useState(false);
     const [participantsOpen, setParticipantsOpen] = useState(false);
-    const [menu, setMenu] = useState<any>(null);
+    // const [menu, setMenu] = useState<any>(null);
     const [participants, setParticipants] = useState<Attendee[] | null>(null);
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate()
@@ -77,9 +80,9 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
     const isOrganizer = event && currentUserId === event.createdBy;
 
     const handleClose = () => {
-        setMenuOpen(false);
+        // setMenuOpen(false);
         setParticipantsOpen(false);
-        setMenu(null);
+        // setMenu(null);
         setParticipants(null);
     };
 

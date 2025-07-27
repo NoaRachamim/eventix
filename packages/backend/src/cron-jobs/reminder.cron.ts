@@ -14,7 +14,7 @@ export function setupReminderCronJob() {
     } catch (error) {
       console.error('[❌] שגיאה בשליחת תזכורות:', error);
     }
-  });
+  })
 }
 
 // פונקציה שמריצה תזכורות למנהלים ולמשתתפים ברכבות הארוחות
