@@ -100,21 +100,21 @@ export function setAuthCookies(res: Response, user: { id: string, email: string 
    res.cookie('accessToken', accessToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       maxAge: 15 * 60 * 1000,
    });
    //Defines the Refresh Token as a client-side cookie with security settings and a longer validity.
    res.cookie('refreshToken', refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       maxAge: 7 * 24 * 60 * 60 * 1000,
    });
    //Saving last activity time:
    res.cookie('lastActivity', Date.now().toString(), {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
    });
 }
 /**
@@ -494,40 +494,102 @@ export const removeProfileImage = async (userId: string): Promise<boolean> => {
    console.log(`[removeProfileImage] ✅ Image removed for user ${userId}`);
    return true;
 };
+export async function getNewUsersCount() {
+   console.log('[getNewUsersCount] :mag: Fetching new users count for the current month');
+   const startOfMonth = new Date();
+   startOfMonth.setDate(1); // מתחיל מהיום הראשון של החודש
 
-export const getAccount=async (userId:string | null)=>{
+   const { data, error } = await supabase
+      .from('users') // החלף בשם הטבלה שלך
+      .select('id', { count: 'exact' })
+      .gte('created_at', startOfMonth.toISOString());
+   console.log('[getNewUsersCount] :mag: Query executed:', { startOfMonth: startOfMonth.toISOString() });
+   if (error) {
+      throw error;
+   }
 
+   return data.length;
+};
 
-     const { data, error } = await supabase
-    .from(tableName)
-    .select('account_id')
-    .eq('id', userId);
+export async function calculateEventDistribution() {
+    // קבלת כל הנתונים מהטבלה user_events
+    const { data: userEvents, error: userEventsError } = await supabase
+        .from('user_events')
+        .select('event_id');
 
-  if (error) {
-    throw new Error(`Error fetching account IDs: ${error.message}`);
-  }
+    if (userEventsError) {
+        throw new Error(userEventsError.message);
+    }
 
-  return data.map((row) => row.account_id);
+    // חישוב מספר המשתתפים לכל אירוע
+    const eventCountMap = new Map<string, number>();
+    userEvents.forEach(({ event_id }) => {
+        eventCountMap.set(event_id, (eventCountMap.get(event_id) || 0) + 1);
+    });
 
- };
- //פונקציה להחזרת מזהה חשבון לפי מזהה משתמש
-export async function getAccountIdByUserId(userId: string): Promise<string | null> {
-    try {
-        const { data, error } = await supabase
-            .from('users')
-            .select('account_id')
-            .eq('id', userId)
-            .single(); // שימוש ב-single() כי אנו מצפים לתוצאה אחת בלבד
+    // קבלת האירועים
+    const { data: events, error: eventsError } = await supabase
+        .from('events')
+        .select('*');
 
-        if (error) {
-            // אם השגיאה היא "לא נמצא", נחזיר null במקום לזרוק שגיאה
-            if (error.code === 'PGRST116') { // PGRST116 הוא קוד שגיאה של Supabase ל"לא נמצא"
-                console.warn(`[getAccountIdByUserId] No user found with ID: ${userId}`);
-                return null;
-            }
-            console.error(`[getAccountIdByUserId] Error fetching account_id for user ${userId}:`, error.message);
-            throw new Error(`Failed to retrieve account ID for user ${userId}: ${error.message}`);
+    if (eventsError) {
+        throw new Error(eventsError.message);
+    }
+
+    const distribution = {
+        '1-10': 0,
+        '11-20': 0,
+        '21-50': 0,
+        '50+': 0
+    };
+
+    // עדכון התפלגות האירועים
+    events.forEach(event => {
+        const count = eventCountMap.get(event.id) || 0;
+        if (count >= 0 && count <= 10) {
+            distribution['1-10']++;
+        } else if (count >= 11 && count <= 20) {
+            distribution['11-20']++;
+        } else if (count >= 21 && count <= 50) {
+            distribution['21-50']++;
+        } else if (count > 50) {
+            distribution['50+']++;
         }
+    });
+
+    return distribution;
+}
+
+export const getAccount = async (userId: string | null) => {
+
+   const { data, error } = await supabase
+      .from(tableName)
+      .select('account_id')
+      .eq('id', userId);
+
+   if (error) {
+      throw new Error(`Error fetching account IDs: ${error.message}`);
+   }
+   return { accountId: data[0]?.account_id };
+};
+//פונקציה להחזרת מזהה חשבון לפי מזהה משתמש
+export async function getAccountIdByUserId(userId: string): Promise<string | null> {
+   try {
+      const { data, error } = await supabase
+         .from('users')
+         .select('account_id')
+         .eq('id', userId)
+         .single(); // שימוש ב-single() כי אנו מצפים לתוצאה אחת בלבד
+
+      if (error) {
+         // אם השגיאה היא "לא נמצא", נחזיר null במקום לזרוק שגיאה
+         if (error.code === 'PGRST116') { // PGRST116 הוא קוד שגיאה של Supabase ל"לא נמצא"
+            console.warn(`[getAccountIdByUserId] No user found with ID: ${userId}`);
+            return null;
+         }
+         console.error(`[getAccountIdByUserId] Error fetching account_id for user ${userId}:`, error.message);
+         throw new Error(`Failed to retrieve account ID for user ${userId}: ${error.message}`);
+      }
 
         // וודא ש-data קיים וש-account_id אינו null או undefined
         if (data && data.account_id) {
@@ -540,4 +602,16 @@ export async function getAccountIdByUserId(userId: string): Promise<string | nul
         console.error('[getAccountIdByUserId] Unexpected error:', error.message || error);
         throw error;
     }
+    
 }
+export async function updateAccountIdForUser (userId: string, accountId: string): Promise<void>  {
+   const { error } = await supabase
+     .from('users')
+     .update({ account_id: accountId })
+     .eq('id', userId);
+ 
+   if (error) {
+     throw new Error(error.message);
+   }
+ }
+ 

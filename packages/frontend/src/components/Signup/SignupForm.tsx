@@ -5,7 +5,6 @@ import { PasswordStrengthMeter } from "./PasswordStrengthMeter";
 import { EyeSlashIcon, EyeIcon } from '@heroicons/react/24/outline';
 import DietaryRestrictionsList from "../Signup/DietaryRestrictionsLis";
 import { GoogleAuthButton } from './GoogleAuthButton';
-import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import styles from '../../css/Login.module.css';
 
@@ -172,8 +171,6 @@ export default function SignupForm() {
             {loading ? t('signupForm.sending') : t('signupForm.submit')}
           </button>
         </form>
-
-        <ToastContainer position="top-center" autoClose={3000} />
       </div>
     </div>
   );

@@ -1,44 +1,77 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
+import AverageAttendeesCard from './AverageAttendees';
+import CompletedEventsCard from './CompletedEventsSummary';
+import MonthlyEventChart from './MonthlyEventChart';
+import EventsCreatedThisMonth from './EventsCreatedThisMonth';
+import UserCreateEventCard from './UserCreateEventCard';
 
-const EventStatisticsCard = () => (
-    <div>
-        {/* כפתור לינק */}
-        <div style={{
-            marginTop: '15px',
-        }}>
-            <Link
-                to="/Analytics"
+import { useTranslation } from 'react-i18next';
+import EventDistributionChart from './EventDistributionChart';
+
+const EventStatisticsCard = () => {
+    const { t }: { t: (key: string) => string } = useTranslation();
+    return (
+        <div className="p-4">
+            {/* כפתור לינק */}
+            <div style={{ marginTop: '15px', padding: '20px' }}>
+                <Link
+                    to="/Analytics"
+                    style={{
+                        display: 'inline-block',
+                        padding: '8px 20px',
+                        backgroundColor: 'transparent',
+                        color: '#2B6A2C',
+                        borderRadius: '20px',
+                        border: '2px solid #2B6A2C',
+                        textDecoration: 'none',
+                        fontWeight: 'bold',
+                        fontSize: '1em',
+                        transition: 'background-color 0.3s, color 0.3s',
+                    }}
+                    onMouseOver={(e) => {
+                        e.currentTarget.style.backgroundColor = '#2B6A2C';
+                        e.currentTarget.style.color = '#fff';
+                    }}
+                    onMouseOut={(e) => {
+                        e.currentTarget.style.backgroundColor = 'transparent';
+                        e.currentTarget.style.color = '#2B6A2C';
+                    }}
+                    onClick={(e) => {
+                        e.currentTarget.style.backgroundColor = '#fff';
+                        e.currentTarget.style.color = '#2B6A2C';
+                    }}
+                >
+                    {t("NavBar.Back_To_Analytics")}
+                </Link>
+            </div>
+            {/* אזור הכרטיסים */}
+            <div
                 style={{
-                    display: 'inline-block',
-                    padding: '8px 20px',
-                    backgroundColor: 'transparent',
-                    color: '#2b6a2c',
-                    borderRadius: '20px',
-                    border: '2px solid #2b6a2c',  // גבול ירוק
-                    textDecoration: 'none',
-                    fontWeight: 'bold',
-                    fontSize: '1em',
-                    transition: 'background-color 0.3s, color 0.3s',
-                }}
-                onMouseOver={(e) => {
-                    e.currentTarget.style.backgroundColor = '#2b6a2c';  // ירוק
-                    e.currentTarget.style.color = '#fff';  // לבן
-                }}
-                onMouseOut={(e) => {
-                    e.currentTarget.style.backgroundColor = 'transparent';  // שקוף
-                    e.currentTarget.style.color = '#2b6a2c';  // ירוק
-                }}
-                onClick={(e) => {
-                    e.currentTarget.style.backgroundColor = '#fff';  // לבן בעת לחיצה
-                    e.currentTarget.style.color = '#2b6a2c';  // ירוק
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    justifyContent: 'center',
+                    gap: '20px',
+                    marginTop: '20', // עדכון ל-marginTop חיובי
                 }}
             >
-                Go to Analytics
-            </Link>
+                <CompletedEventsCard />
+                <AverageAttendeesCard />
+                <EventsCreatedThisMonth />
+                <UserCreateEventCard />
+            </div>
+            {/* אזור הגרפים */}
+            <div
+                style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                    gap: '30px',
+                    justifyItems: 'center',
+                    marginTop: '100px', // עדכון ל-marginTop חיובי
+                }}
+            >
+                <EventDistributionChart />
+            </div>
         </div>
-    </div>
-
-);
-
+    );
+}
 export default EventStatisticsCard;
