@@ -215,70 +215,70 @@ const MenuDisplay: React.FC = () => {
       createdAt: new Date(),
       updatedAt: new Date()
     }
-    // , {
-    //   id: '',
-    //   name: 'Spaghetti Carbonara',
-    //   notes: 'Classic Italian pasta with eggs, cheese, pancetta, and pepper',
-    //   tags: ['kosher,eggs'],
-    //   position: 9,
-    //   isCategory: false,
-    //   createdAt: new Date(),
-    //   updatedAt: new Date()
-    // }, {
-    //   id: '',
-    //   name: 'Beef Stroganoff',
-    //   notes: 'Sautéed pieces of beef in a sour cream mushroom sauce, served over noodles.',
-    //   tags: ['kosher,soya'],
-    //   position: 10,
-    //   isCategory: false,
-    //   createdAt: new Date(),
-    //   updatedAt: new Date()
-    // }, {
-    //   id: '',
-    //   name: 'Caesar Salad ',
-    //   notes: 'Romaine lettuce with croutons, Parmesan cheese, and Caesar dressing',
-    //   tags: ['kosher,'],
-    //   position: 11,
-    //   isCategory: false,
-    //   createdAt: new Date(),
-    //   updatedAt: new Date()
-    // }, {
-    //   id: '',
-    //   name: 'Miso Soup',
-    //   notes: ' Traditional Japanese soup with tofu, seaweed, and miso paste',
-    //   tags: ['eggs'],
-    //   position: 12,
-    //   isCategory: false,
-    //   createdAt: new Date(),
-    //   updatedAt: new Date()
-    // }, {
-    //   id: '',
-    //   name: 'Falafel Wrap',
-    //   notes: 'Fried chickpea balls wrapped in pita with salad and tahini sauce',
-    //   tags: ['Gluten,kosher'],
-    //   position: 13,
-    //   isCategory: false,
-    //   createdAt: new Date(),
-    //   updatedAt: new Date()
-    // }, {
-    //   id: '',
-    //   name: 'Chocolate Lava Cake',
-    //   notes: ' Warm chocolate cake with a gooey melted center',
-    //   tags: ['Gluten'],
-    //   position: 14,
-    //   isCategory: false,
-    //   createdAt: new Date(),
-    //   updatedAt: new Date()
-    // }, {
-    //   id: '',
-    //   name: 'Margherita Pizza',
-    //   notes: 'Pizza topped with tomato, mozzarella, and fresh basil',
-    //   tags: ['Gluten,kosher'],
-    //   position: 15,
-    //   isCategory: false,
-    //   createdAt: new Date(),
-    //   updatedAt: new Date()
-    // }
+    , {
+      id: '',
+      name: 'Spaghetti Carbonara',
+      notes: 'Classic Italian pasta with eggs, cheese, pancetta, and pepper',
+      tags: ['kosher,eggs'],
+      position: 9,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }, {
+      id: '',
+      name: 'Beef Stroganoff',
+      notes: 'Sautéed pieces of beef in a sour cream mushroom sauce, served over noodles.',
+      tags: ['kosher,soya'],
+      position: 10,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }, {
+      id: '',
+      name: 'Caesar Salad',
+      notes: 'Romaine lettuce with croutons, Parmesan cheese, and Caesar dressing',
+      tags: ['kosher,'],
+      position: 11,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }, {
+      id: '',
+      name: 'Miso Soup',
+      notes: ' Traditional Japanese soup with tofu, seaweed, and miso paste',
+      tags: ['eggs'],
+      position: 12,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }, {
+      id: '',
+      name: 'Falafel Wrap',
+      notes: 'Fried chickpea balls wrapped in pita with salad and tahini sauce',
+      tags: ['Gluten,kosher'],
+      position: 13,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }, {
+      id: '',
+      name: 'Chocolate Lava Cake',
+      notes: ' Warm chocolate cake with a gooey melted center',
+      tags: ['Gluten'],
+      position: 14,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }, {
+      id: '',
+      name: 'Margherita Pizza',
+      notes: 'Pizza topped with tomato, mozzarella, and fresh basil',
+      tags: ['Gluten,kosher'],
+      position: 15,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }
     
   ];
 
