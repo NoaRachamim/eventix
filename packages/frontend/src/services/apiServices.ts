@@ -1,67 +1,3 @@
-// import axios, { AxiosInstance } from 'axios';
-// import Cookies from 'js-cookie';
-
-
-
-
-// apiService.interceptors.request.use(
-//   (config) => {
-//     const token = Cookies.get('token'); // לקרוא מה-cookie
-//     if (token) {
-//       config.headers['Authorization'] = `Bearer ${token}`;
-//     }
-//     return config;
-//   },
-//   (error) => Promise.reject(error)
-// );
-
-
-// apiService.interceptors.response.use(
-//   (response) => response,
-//   (error) => {
-//     if (error.response) {
-//       console.error('Server Error:', error.response.data.message || error.response.statusText);
-//     } else if (error.request) {
-//       console.error('No response received:', error.request);
-//     } else {
-//       console.error('Error setting up request:', error.message);
-//     }
-//     return Promise.reject(error);
-//   }
-// );
-
-
-
-
-// export const getRequest = async <T>(endpoint: string): Promise<T> => {
-//   const response = await apiService.get<T>(endpoint);
-//   return response.data;
-// };
-
-
-// export const postRequest = async <T>(endpoint: string, data: any): Promise<T> => {
-//   const response = await apiService.post<T>(endpoint, data);
-//   return response.data;
-// };
-
-
-
-// export const putRequest = async <T>(endpoint: string, data: any): Promise<T> => {
-//   const response = await apiService.put<T>(endpoint, data);
-//   return response.data;
-// };
-
-
-// export const deleteRequest = async <T>(endpoint: string): Promise<T> => {
-//   const response = await apiService.delete<T>(endpoint);
-//   return response.data;
-// };
-
-
-// export const checkHealth = async () => {
-//   const response = await apiService.get('/health');
-//   return response.data;
-// };
 import axios from 'axios';
 // import AxiosInstance } from 'axios';
 
@@ -92,7 +28,7 @@ export const apiService  = axios.create({
   },
 });
 
-//בקשת טוקן מה־cookie והוספה לכותרת
+// בקשת טוקן מה־cookie והוספה לכותרת
 // apiService.interceptors.request.use(
 //   (config:any) => {
 //     const token = Cookies.get('token');
@@ -103,8 +39,8 @@ export const apiService  = axios.create({
 //   },
 //   (error:any) => Promise.reject(error)
 // );
-//טיפו בתשובות שגיאה
-//Handle global response errors
+// טיפול בתשובות שגיאה
+// Handle global response errors
 apiService.interceptors.response.use(
   (response:any) => response,
   (error:any) => {

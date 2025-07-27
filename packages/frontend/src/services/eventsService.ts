@@ -10,6 +10,7 @@ import { Event } from '@eventix/shared/src/types';
 import { AccessLevel } from '@eventix/shared';
 import { EventDetailsView } from '@eventix/shared/src';
 import { deleteRequest, putRequest, getRequest, postRequest } from './apiServices';
+import { get } from 'axios';
 
 // interface EventsResponse {
 //   success: boolean;
@@ -283,7 +284,21 @@ getCompletedEvents: async (): Promise<Event[]> => {
       return { eventsCreatedThisMonth: -1 };  // ערך ברירת מחדל אם יש בעיה
     }
   },
-  
+  getUsersWithManyEvents: async (): Promise<number> => {
+    try {
+      const response = await getRequest<{ success: boolean; data: number; error?: string }>(
+        'events/users-with-many-events'
+      );
+      if (response.success) {
+        return response.data;
+      } else {
+        throw new Error(response.error || 'Failed to fetch users count');
+      }
+    } catch (error) {
+      console.error('Error fetching users count:', error);
+      throw error;
+    }
+  }
 };
 
 
@@ -297,7 +312,8 @@ export const {
   handleJoinEvent,
   getParticipantsWithDiets,
   getUserEventsWithFilter,
-  getEventsCreatedThisMonth
+  getEventsCreatedThisMonth,
+  getUsersWithManyEvents
 } = eventService;
 
 export default eventService;

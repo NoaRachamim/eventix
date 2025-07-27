@@ -1,31 +1,36 @@
-import { WebSocketServer } from 'ws';
+
+import { WebSocketServer, WebSocket } from 'ws';
 
 // יצירת WebSocket Server
 export const wss = new WebSocketServer({ port: 8080 });
 
-wss.on('connection', (ws) => {
-  console.log('🟢 Client connected');
+wss.on('connection', (ws: WebSocket) => {
+  console.log('🟢 לקוח התחבר ל־WebSocket');
 
-  ws.on('message', (message) => {
-    console.log('📨 Received from client:', message.toString());
-    ws.send('✅ Message received!');
+  ws.on('message', (message: Buffer) => {
+    const msgString = message.toString();
+    console.log('📨 התקבלה הודעה מהלקוח:', msgString);
+    ws.send(JSON.stringify({ message: 'get message' }));
   });
 
   ws.on('close', () => {
-    console.log('🔒 Client disconnected');
+    console.log('🔒 לקוח ניתק את החיבור');
   });
 });
 
-// פונקציה לשליחת הודעה לכל המשתמשים
-export const broadcastMessage = (message: any) => {
+// שידור הודעה לכל הלקוחות שמחוברים
+export const broadcastMessage = (message: {
+  type: string;
+  action: string;
+  payload: any;
+}) => {
+  console.log("------------------------webSocket-----------------------------");
   const msg = JSON.stringify(message);
+  console.log(`📡 משדר הודעה ל־${wss.clients.size} לקוחות:`, message);
 
   wss.clients.forEach((client) => {
-    if (client.readyState === client.OPEN) {
+    if (client.readyState === WebSocket.OPEN) {
       client.send(msg);
     }
   });
 };
-if (require.main === module) {
-  console.log('WebSocket server running on port 8080');
-}
