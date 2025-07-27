@@ -4,6 +4,8 @@ import { v4 as uuidv4 } from 'uuid';
 import { columnMappings, mapKeys } from './column.mapper';
 import { createMealTrainDate } from '../services/mealTrainDates.service';
 const { toCamel, toSnake } = columnMappings.meal_train;
+const { toCamel:meal_train_dates, toSnake:meal_train_dates_snake } = columnMappings.meal_trains_date;
+
 
 export async function getMealTrainsForUser(userId: string, userRole: string) {
   // שליפת כל ה-meal_train_id שבהם המשתמש מתנדב
@@ -183,6 +185,6 @@ export async function getMealTrainDate(volunteerUserId: string, mealTrainDateId:
     return null;
   }
 
-  return data;
+  return mapKeys<MealTrainDates>(data, meal_train_dates as unknown as Record<string, keyof MealTrainDates>);
 }
 

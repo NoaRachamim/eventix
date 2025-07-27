@@ -1,42 +1,3 @@
-// import React, { useEffect, useState } from 'react';
-// import { useParams } from 'react-router-dom';
-// import { MealTrainService } from '../../services/mealTrainService';
-// import { useTranslation } from 'react-i18next';
-
-// function MyMealInfo() {
-//   const { t }: { t: (key: string) => string } = useTranslation();
-//   const { mealTrainId } = useParams<{ mealTrainId: string }>();
-//   const [myMeal, setMyMeal] = useState<any>(null);
-//   const [loading, setLoading] = useState(true);
-//   const [error, setError] = useState('');
-
-//   useEffect(() => {
-//     if (!mealTrainId) return;
-
-//     MealTrainService.getMyMealForTrain(mealTrainId)
-//       .then((data) => setMyMeal(data))
-//       .catch((err) => setError(t('MealTrainCard.error_loading_meal')))
-//       .finally(() => setLoading(false));
-//   }, [mealTrainId]);
-
-//   console.log('MyMealInfo myMeal:', myMeal);
-
-//   if (loading) return <p>{t('MealTrainCard.loading')}</p>;
-//   if (error) return <p>{error}</p>;
-// //   if (!myMeal) return <p>{t('MealTrainCard.no_meal_found')}</p>;
-
-//   return (
-//     <div className="p-4 bg-white rounded shadow">
-//       <h2 className="text-xl font-bold mb-2">{t('MealTrainCard.my_meal')}</h2>
-//       <p><strong>{t('MealTrainCard.date')}:</strong> {myMeal.date}</p>
-//       <p><strong>{t('MealTrainCard.menu')}:</strong> {myMeal.mealDescription}</p>
-//       <p><strong>{t('MealTrainCard.notes')}:</strong> {myMeal.notes}</p>
-//       {/* תוכל להוסיף כאן עוד שדות לפי מה שה-back מחזיר */}
-//     </div>
-//   );
-// }
-
-// export default MyMealInfo;
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { MealTrainService } from '../../services/mealTrainService';
@@ -59,7 +20,8 @@ function MyMealInfo() {
             .then((data) => setMyMeal(data))
             .catch(() => setError(t('MealTrainCard.error_loading_meal')))
             .finally(() => setLoading(false));
-    }, [mealTrainId]);
+    }, [mealTrainId, t]); // הוספת t כתלות
+
 
     if (loading) return <p>{t('MealTrainCard.loading')}</p>;
     if (error) return <p>{error}</p>;
@@ -73,7 +35,7 @@ function MyMealInfo() {
             <div className="bg-white rounded-xl shadow mb-4 overflow-hidden w-full max-w-xl px-6 py-4">
                 <div className="p-4 border-b">
                     <h2 className="text-lg font-bold text-gray-800">{t('MealTrainCard.my_meal')}</h2>
-                    <div className="text-sm font-bold text-right text-green-600">
+                    <div className="text-sm font-bold text-center text-green-600">
                         {myMeal.volunteerName}
                     </div>
                 </div>
