@@ -22,8 +22,8 @@ export const useCategoryActions = ({ eventId, userId, assignedMenuItems, setAssi
       text: t('confirm.deleteWarning'),
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33',
-      cancelButtonColor: '#3085D6',
+      confirmButtonColor: '#28A745',
+      cancelButtonColor: '',
       confirmButtonText: t('button.delete'),
       cancelButtonText: t('button.cancel'),
     });
@@ -84,6 +84,7 @@ export const useCategoryActions = ({ eventId, userId, assignedMenuItems, setAssi
       inputLabel: t('swal.edit_input'),
       inputValue: currentName,
       showCancelButton: true,
+      confirmButtonColor: '#28A745',
       confirmButtonText: t('swal.edit_confirm'),
       cancelButtonText: t('swal.edit_cancel'),
       inputValidator: (value) => {

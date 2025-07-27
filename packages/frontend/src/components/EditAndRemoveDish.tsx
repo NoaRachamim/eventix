@@ -1,154 +1,6 @@
-// import Swal from "sweetalert2";
-// import withReactContent from "sweetalert2-react-content";
-// import { checkPermission, UseHandleMenuActionFunction } from "../services/apiServices";
-// import { MenuActionType } from "@eventix/shared";
-// import { useTranslation } from 'react-i18next';
-// import { addMenuAction } from "../services/menuActionService";
-// import { useSendSocketMessage } from "./hooks/useSendSocketMessage";
-// const MySwal = withReactContent(Swal);
-// const myAction: MenuActionType = 'update_dish';
-// const myActionr: MenuActionType = 'remove_dish';
-// // const { send: sendSocketMessage } = useSendSocketMessage(); //  הפעלת השידור
-
-// export const handleEditDish = async (dish: any, userId: string, eventId: string, t: (key: string) => string) => {
-//     const translatedHtml = `
-//   <input id="dish-name" class="swal2-input" placeholder="${t('EditDish.name')}" value="${dish.name}" />
-//   <input id="dish-notes" class="swal2-input" placeholder="${t('EditDish.notes')}" value="${dish.notes || ''}" />
-//   <label style="display:block; margin-top:10px; font-weight:bold;">${t('EditDish.tags')}:</label>
-//   <div id="tags-container" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:5px;">
-//     ${["Gluten", "peanuts", "soya", "milk", "eggs", "kosher", "vegan"]
-//             .map(tag =>
-//                 `<label style="display:flex;align-items:center;gap:5px;">
-//           <input type="checkbox" name="tag" value="${tag}" ${dish.tags?.includes(tag) ? 'checked' : ''} />
-//           ${t(`tags.${tag}`)}
-//         </label>`
-//             ).join('')}
-//   </div>
-// `;
-
-//     const { value: formValues, isConfirmed } = await Swal.fire({
-//         title: t('EditDish.title'),
-//         html: translatedHtml,
-//         confirmButtonText: t('EditDish.save'),
-//         cancelButtonText: t('EditDish.cancel'),
-//         showCancelButton: true,
-//         focusConfirm: false,
-//         preConfirm: () => {
-//             const name = (document.getElementById('dish-name') as HTMLInputElement).value;
-//             const notes = (document.getElementById('dish-notes') as HTMLInputElement).value;
-//             const tagInputs = document.querySelectorAll<HTMLInputElement>('input[name="tag"]:checked');
-//             const tags = Array.from(tagInputs).map((el) => el.value);
-//             if (!name) {
-//                 Swal.showValidationMessage(t('EditDish.emptyname'));
-//                 return;
-//             }
-//             return { name, notes, tags };
-//         }
-//     });
-//     if (!isConfirmed || !formValues) return;
-//     const updatedRow = {
-//         id: dish.id,
-//         eventId: eventId,
-//         userId: userId,
-//         actionType: myAction,
-//         actionData: {
-//             itemId: dish.id,
-//             name: formValues.name,
-//             notes: formValues.notes,
-//             tags: formValues.tags,
-//             assignedTo: userId,
-//             categoryId: dish.categoryId,
-//             position: dish.position,
-//             newPosition: dish.newPosition,
-//             isCategory: false,
-//         },
-//         timestamp: new Date()
-//     };
-//     try {
-//         const result = await UseHandleMenuActionFunction(updatedRow, userId);
-//         if (result) {
-//             Swal.fire(t('EditDish.succeed'), t('EditDish.succeedmassage'), 'success');
-//             //  שידור WebSocket לצד ה־Client
-//             // sendSocketMessage({
-//             //     type: 'dish',
-//             //     action: 'update',
-//             //     payload: {
-//             //         itemId: dish.id,
-//             //         name: formValues.name,
-//             //         notes: formValues.notes,
-//             //         tags: formValues.tags,
-//             //         categoryId: dish.categoryId,
-//             //         position: dish.position
-//             //     }
-//             // });
-//         }
-//     } catch (error) {
-//         console.error("שגיאה בשמירה:", error);
-//         Swal.fire(t('EditDish.error'), t('EditDish.errormassage'), 'error');
-//     }
-// };
-// export const handleDeleteDish = async (
-//     dish: any,
-//     userId: string,
-//     eventId: string,
-//     t: (key: string) => string
-// ) => {
-//     const { isConfirmed } = await Swal.fire({
-//         title: t('RemoveDish.title'),
-//         text: t('RemoveDish.text'),
-//         icon: "warning",
-//         showCancelButton: true,
-//         confirmButtonColor: "#d33",
-//         cancelButtonColor: "#3085D6",
-//         confirmButtonText: t('RemoveDish.delete'),
-//         cancelButtonText: t('RemoveDish.cancel'),
-//     });
-//     if (!isConfirmed) return;
-//     const deleteAction = {
-//         id: dish.id,
-//         eventId,
-//         userId,
-//         actionType: myActionr,
-//         actionData: {
-//             itemId: dish.id,
-//             name: dish.name,
-//             notes: dish.notes,
-//             tags: dish.tags,
-//             assignedTo: userId,
-//             categoryId: dish.categoryId,
-//             position: dish.position,
-//             newPosition: dish.newPosition,
-//             isCategory: false,
-//         },
-//         timestamp: new Date(),
-//     };
-//     try {
-//         const result = await addMenuAction(deleteAction);
-//         if (result) {
-//             Swal.fire(t('RemoveDish.succeed'), t('RemoveDish.succeedmassage'), "success");
-//             //  שידור WebSocket למחיקה
-//             // sendSocketMessage({
-//             //     type: 'dish',
-//             //     action: 'delete',
-//             //     payload: {
-//             //         itemId: dish.id,
-//             //         name: dish.name,
-//             //         notes: dish.notes,
-//             //         tags: dish.tags,
-//             //         categoryId: dish.categoryId,
-//             //         position: dish.position
-//             //     }
-//             // });
-//         }
-//     } catch (error) {
-//         console.error("שגיאה במחיקת מנה:", error);
-//         Swal.fire(t('RemoveDish.error'), t('RemoveDish.errormassage'), "error");
-//     }
-// };
-
-
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
+import { addMenuAction } from "../services/menuActionService";
 import { MenuActionType } from "@eventix/shared";
 import { useSendSocketMessage } from "./hooks/useSendSocketMessage";
 import { UseHandleMenuActionFunction } from "../services/apiServices";
@@ -189,6 +41,7 @@ export const useDishActions = ({ eventId, userId, t }: Props) => {
             cancelButtonText: t("EditDish.cancel"),
             showCancelButton: true,
             focusConfirm: false,
+            confirmButtonColor: "#4CAF50",
             preConfirm: () => {
                 const name = (document.getElementById("dish-name") as HTMLInputElement).value;
                 const notes = (document.getElementById("dish-notes") as HTMLInputElement).value;
@@ -249,8 +102,8 @@ export const useDishActions = ({ eventId, userId, t }: Props) => {
             text: t("RemoveDish.text"),
             icon: "warning",
             showCancelButton: true,
-            confirmButtonColor: "#d33",
-            cancelButtonColor: "#3085D6",
+            confirmButtonColor: "#28A745",
+            cancelButtonColor: "",
             confirmButtonText: t("RemoveDish.delete"),
             cancelButtonText: t("RemoveDish.cancel"),
         });

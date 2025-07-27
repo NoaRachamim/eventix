@@ -15,6 +15,22 @@
     "Shabbat_Button": "שבתות",
     "Meals_Button": "ארוחות"
   },
+  "WeeklyActiveAccounts": {
+    "title": "חשבונות פעילים השבוע",
+    "description": "מספר חשבונות שקבעו תוכנית בשבוע האחרון"
+  },
+  "Decision": {
+    "parasha": "{{parasha}}",
+    "title": "איפה להיות בשבת הזו?",
+    "count_people": "{{count}} אנשים מתכננים להיות כאן",
+    "priority_people": "⭐ אנשים בעדיפות",
+    "other_people": "חברים נוספים",
+    "confirm_button": "אשרו: נהיה ב{{location}}",
+    "maybe_button": "אולי: אולי ב{{location}}",
+    "no_data": "אין נתוני שבת להצגה.",
+    "error_saving": "שגיאה בעדכון התכנון",
+    "save_failed": "שגיאה בשמירת התוכנית: {{message}}"
+  },
   "Analytics": {
     "title_general": "סטטיסטיקות כלליות",
     "description_general": "צפה בנתונים ובסטטיסטיקות של הפעילות במערכת",
@@ -520,11 +536,6 @@
     "title": "משתמשים פעילים החודש",
     "description": "מספר המשתמשים שהיו פעילים במהלך החודש הנוכחי"
   },
-  "common": {
-    "loading": "טוען",
-    "error": "שגיאה",
-    "noData": "אין נתונים"
-  },
   "MealEventView": {
     "titleMealInvitation": "עבור למסך ההצטרפות לארוחה",
     "join_meal": "הצטרף לארוחה זו",
@@ -600,7 +611,7 @@
     "pancake": "פנקייק",
     "couscous_with_vegetables": "קוסקוס עם ירקות",
     "meat_borax": "בורקס בשר",
-    "spring_chicken": "עוף ברוטב חמוץ מתוק",
+    "spring_chicken": "פרגית מוקפצת ברוטב חמוץ מתוק",
     "tags_label": "תגיות:",
     "note_label": "הערה:",
     "tag_milk": "חלבי",
@@ -642,7 +653,9 @@
     "my_locations": "המיקומים שלי",
     "sharing_privacy": "שיתוף ופרטיות",
     "add": "+ הוספה",
-    "edit": "עריכה"
+    "edit": "עריכה",
+    "sharing_location": "קישור מיקום משותף עם אחרים",
+    "profile": "פרופיל שבת"
   },
   "LocationModal": {
     "editTitle": "עריכת מיקום",
@@ -711,12 +724,7 @@
     "Loading invitation": "...טוען הזמנה",
     "Complete Connection": "השלמת החיבור",
     "Invitation Received": "הזמנה התקבלה"
-   
-    
-
-    
   },
-  
   "addDishForm": {
     "title": "הוספת מנה חדשה",
     "namePlaceholder": "שם המנה",
@@ -740,7 +748,39 @@
     "eggs": "ביצים",
     "kosher": "כשר",
     "vegan": "טבעוני"
+  },
+  "JoinAccount": {
+    "title": "הוזמנת להצטרף לחשבון ✨",
+    "account_name": "שם החשבון:",
+    "description": "מישהו הזמין אותך להצטרף לחשבון שיתוף שבת. אם תלחצ/י על הכפתור למטה, תצטרפ/י לחשבון באופן מיידי.",
+    "confirm_button": "אשר/י הצטרפות לחשבון",
+    "confirmation_note": "הצטרפת בהצלחה לחשבון ",
+    "errors": {
+      "unauthorized": "עליך להתחבר כדי להצטרף לחשבון",
+      "general": "אירעה שגיאה בעת ההצטרפות לחשבון",
+      "missingAccountId": "לא נמצא מזהה חשבון",
+      "missingAccountName": "לא ניתן לאשר חשבון ללא שם",
+      "loadingAccountName": "אירעה שגיאה בטעינת שם החשבון"
+    }
+  },
+  "common": {
+    "loading": "טוען",
+    "error": "שגיאה",
+    "failedToFetchData": "אירעה שגיאה בעת בקשת הנתונים",
+    "unexpectedError": "אירעה שגיאה לא צפויה",
+    "noData": "אין נתונים"
+  },
+  "shabbatMainAcreen": {
+    "going": "מגיע",
+    "maybe": "אולי",
+    "noSignal": "לא סימנת הגעה או התלבטות",
+    "noSignalGeneral": "אין אנשים שסימנו הגעה או התלבטות",
+    "noGoing": "אין אנשים שסימנו הגעה",
+    "noMaybe": "אין אנשים שסימנו התלבטות",
+    "tapDecide": "הקש כדי לראות פרטים ולהחליט",
+    "load": "טען עוד שבתות",
+    "endList": "הגעת לסוף הרשימה",
+    "loading": "טוען",
+    "status": "הסטטוס שלי"
   }
-
-
 }

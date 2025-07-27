@@ -15,6 +15,10 @@
     "Shabbat_Button": "Shabbat",
     "Meals_Button": "Meals"
   },
+  "WeeklyActiveAccounts": {
+    "title": "Weekly Active Accounts",
+    "description": "Number of accounts that have set a plan in the last week"
+  },
   "Analytics": {
     "title_general": "General Statistics",
     "description_general": "View data and statistics of activity in the system",
@@ -272,6 +276,8 @@
     "delete": "Delete Category"
   },
   "EditEvent": {
+    "create event": "create event",
+    "create new event": "create new event",
     "edit event": "Edit Event",
     "title": "Title",
     "description": "Description",
@@ -292,10 +298,13 @@
       "other": "Other"
     },
     "expected count": "Expected Count",
-    "is limited": "Is Limited",
+    "is limited": "Is count of people limited?",
+    "yes": "yes",
+    "no": "no",
     "duplicate event": "Duplicate Event",
     "save": "Save Changes",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "image": "image"
   },
   "EventExpired": {
     "error_title": "Error",
@@ -584,7 +593,6 @@
 
     "no_location_alert": "Please select a location",
     "load_error": "Failed to load locations. Please try again later."
-  }
   },
   "undoAction": {
     "undoMainButton": "undo last action",
@@ -596,16 +604,8 @@
   "ShabbatSyncAnalytics": {
     "title": "Plans This Week",
     "description": "Number of synced plans for this week"
-  },
-  "MonthlyActiveUsersCard": {
-    "title": "Monthly Active Users",
-    "description": "Number of users active during the current month"
-  },
-  "common": {
-    "loading": "Loading",
-    "error": "Error",
-    "noData": "No data"
-  },
+  }
+},
   "ExportMenuButton": {
     "export_options": "Export Options",
     "choose_how": "Choose how to export your menu",
@@ -657,7 +657,10 @@
     "my_locations": "My Locations",
     "sharing_privacy": "Sharing & Privacy",
     "add": " +add",
-    "edit": "edit"
+    "edit": "edit",
+    "sharing_location": "share location with others",
+    "link_copied": "Link copied to clipboard!",
+    "profile": "Shabbat profile"
   },
   "LocationModal": {
     "editTitle": "Edit Location",
@@ -715,46 +718,84 @@
     "eggs": "Eggs",
     "kosher": "Kosher",
     "vegan": "Vegan"
+  },
+  "ShareLocationSecond": {
+    "headerTitle": "Share Location Plans",
+    "step": "Step",
+    "Friend’s View": "Friend’s View",
+    "Location": "Location:",
+    "back": "Back",
+    "Connect to My Locations": "Connect to My Locations",
+    "continue": "Continue",
+    "locations matches": "Which of your locations matches theirs?",
+    "The": "The",
+    "Loading locations": "Loading locations...",
+    "Your Locations": "Your Locations",
+    "Choose below": "Choose below",
+    "Connect Locations": "Connect Locations",
+    "Connected": "Connected!",
+    "Youll see when The": "You'll see when The",
+    "are in": " are in",
+    "Share your plans back": "?Share your plans back",
+    "yes": "Yes",
+    "no": "No",
+    "home": "Home",
+    "Yes share my": "Yes, share my",
+    "plans": "plans",
+    "Theyll see when Im": "They'll see when I'm",
+    "No keep my plans private": "No, keep my plans private",
+    "They wont see my plans": "They won't see my plans",
+    "Mutual sharing with": "Mutual sharing with",
+    "You are now sharing your plans with": "You are now sharing your plans with",
+    "Sharing plans with you but you still arent sharing back": "Sharing plans with you, but you still aren't sharing back.",
+    "OK": "OK",
+    "Cancel": "Cancel",
+    "want to share with you": "wants to share with you",
+    "Loading invitations": "...Loading invitations",
+    "Complete Connection": "Complete Connection",
+    "locationShared": "Location shared successfully!",
+    "errorSharingLocation": "Error sharing location. Please try again.",
+    "noLocationSelected": "Please select a location to share.",
+    "shareLinkCopied": "Share link copied to clipboard!",
+    "Invitation Received": "Invitation Received"
+  },
+  "JoinAccount": {
+    "title": "You've been invited to join an account ✨",
+    "account_name": "Account name:",
+    "description": "Someone invited you to join a Shabbat Sharing account. By clicking the button below, you will join the account immediately.",
+    "confirm_button": "Confirm joining the account",
+    "confirmation_note": "You have successfully joined the account:  ",
+    "errors": {
+      "unauthorized": "You must log in to join the account",
+      "general": "An error occurred while joining the account",
+      "missingAccountId": "Account ID not found",
+      "missingAccountName": "Cannot confirm joining without account name",
+      "loadingAccountName": "An error occurred while loading the account name"
+    }
+  },
+  "MonthlyActiveUsersCard": {
+    "title": "Monthly Active Users",
+    "description": "Number of users active this month"
+  },
+  "common": {
+    "loading": "Loading",
+    "error": "Error",
+    "failedToFetchData": "Failed to fetch data",
+    "unexpectedError": "An unexpected error occurred",
+    "noData": "No data available"
+  },
+  "shabbatMainAcreen": {
+    "going": "going",
+    "maybe": "maybe",
+    "noSignal": "You didn't signal arrival or hesitation",
+    "noSignalGeneral": "No people have marked arrival or hesitation",
+    "noGoing": "No people have marked arrival",
+    "noMaybe": "No people have marked hesitation",
+    "tapDecide": "Tap to see details and decide",
+    "load": "load more shabatts",
+    "endList": "You have reached the end of the list",
+    "loading": "loading",
+    "status": "MY STATUS"
   }
-},
-"ShareLocationSecond": {
-  "headerTitle": "Share Location Plans",
-  "step":"Step",
-  "Friend’s View": "Friend’s View",
-  "Location": "Location:",
-  "back": "Back",
-  "Connect to My Locations": "Connect to My Locations",
-  "continue": "Continue",
-  "locations matches": "Which of your locations matches theirs?",
-  "The":"The",
-  "Loading locations": "Loading locations...",
-  "Your Locations": "Your Locations",
-  "Choose below": "Choose below",
-  "Connect Locations": "Connect Locations",
-  "Connected": "Connected!",
-  "Youll see when The":"You'll see when The",
-  "are in":" are in",
-  "Share your plans back":"?Share your plans back",
-  "yes": "Yes",
-  "no": "No",
-  "home": "Home",
-  "Yes share my": "Yes, share my",
-  "plans": "plans",
-  "Theyll see when Im": "They'll see when I'm",
-  "No keep my plans private": "No, keep my plans private",
-  "They wont see my plans": "They won't see my plans",
-  "Mutual sharing with": "Mutual sharing with",
-  "You are now sharing your plans with": "You are now sharing your plans with",
-  "Sharing plans with you but you still arent sharing back": "Sharing plans with you, but you still aren't sharing back.",
-  "OK": "OK",
-  "Cancel": "Cancel",
-  "want to share with you": "wants to share with you",
-  "Loading invitations": "...Loading invitations",
-  "Complete Connection": "Complete Connection",
-  "locationShared": "Location shared successfully!",
-  "errorSharingLocation": "Error sharing location. Please try again.",
-  "noLocationSelected": "Please select a location to share.",
-  "shareLinkCopied": "Share link copied to clipboard!",
-  "Invitation Received": "Invitation Received"
-}
+  }
 }

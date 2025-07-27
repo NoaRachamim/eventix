@@ -1,10 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import EventsCreatedThisMonth from './EventsCreatedThisMonth';
-
-// 👉 אם יש לך כרטיס לדוגמה
 import CompletedEventsCard from './CompletedEventsSummary';
 import UserCreateEventCard from './UserCreateEventCard';
+import AverageAttendeesCard from './AverageAttendees';
+
+// 👉 אם יש לך כרטיס לדוגמה
 
 
 

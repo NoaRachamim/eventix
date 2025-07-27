@@ -19,9 +19,8 @@ import { useParams } from 'react-router-dom';
 import { useSendSocketMessage } from '../components/hooks/useSendSocketMessage';
 import { useSocketListener } from '../components/hooks/useSocketListener';
 import { useCategoryActions } from "./CategoryAction";
-import { useDishActions } from './EditAndRemoveDish';
 import { toast } from 'react-toastify';
-import AddDishForm from './AddDish/AddDishForm';
+import { useDishActions } from './EditAndRemoveDish';
 
 import {
   DragDropContext,
@@ -34,8 +33,7 @@ import UndoButton from './UndoButton';
 import { FaPen, FaTrash, FaPlus } from 'react-icons/fa';
 import { GiChickenOven } from 'react-icons/gi';
 import { FiChevronDown } from 'react-icons/fi';
-import FrontEditDishForm from './FrontEditDish';
-import FronRemovebutton from './FrontRemoveDish';
+import AddDishForm from './AddDish/AddDishForm';
 
 const PenIcon = FaPen as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const TrashIcon = FaTrash as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
@@ -216,70 +214,72 @@ const MenuDisplay: React.FC = () => {
       isCategory: false,
       createdAt: new Date(),
       updatedAt: new Date()
-    }, {
-      id: '',
-      name: 'Spaghetti Carbonara',
-      notes: 'Classic Italian pasta with eggs, cheese, pancetta, and pepper',
-      tags: ['kosher,eggs'],
-      position: 9,
-      isCategory: false,
-      createdAt: new Date(),
-      updatedAt: new Date()
-    }, {
-      id: '',
-      name: 'Beef Stroganoff',
-      notes: 'Sautéed pieces of beef in a sour cream mushroom sauce, served over noodles.',
-      tags: ['kosher,soya'],
-      position: 10,
-      isCategory: false,
-      createdAt: new Date(),
-      updatedAt: new Date()
-    }, {
-      id: '',
-      name: 'Caesar Salad ',
-      notes: 'Romaine lettuce with croutons, Parmesan cheese, and Caesar dressing',
-      tags: ['kosher,'],
-      position: 11,
-      isCategory: false,
-      createdAt: new Date(),
-      updatedAt: new Date()
-    }, {
-      id: '',
-      name: 'Miso Soup',
-      notes: ' Traditional Japanese soup with tofu, seaweed, and miso paste',
-      tags: ['eggs'],
-      position: 12,
-      isCategory: false,
-      createdAt: new Date(),
-      updatedAt: new Date()
-    }, {
-      id: '',
-      name: 'Falafel Wrap',
-      notes: 'Fried chickpea balls wrapped in pita with salad and tahini sauce',
-      tags: ['Gluten,kosher'],
-      position: 13,
-      isCategory: false,
-      createdAt: new Date(),
-      updatedAt: new Date()
-    }, {
-      id: '',
-      name: 'Chocolate Lava Cake',
-      notes: ' Warm chocolate cake with a gooey melted center',
-      tags: ['Gluten'],
-      position: 14,
-      isCategory: false,
-      createdAt: new Date(),
-      updatedAt: new Date()
-    }, {
-      id: '',
-      name: 'Margherita Pizza',
-      notes: 'Pizza topped with tomato, mozzarella, and fresh basil',
-      tags: ['Gluten,kosher'],
-      position: 15,
-      isCategory: false,
-      createdAt: new Date(),
-      updatedAt: new Date()
     }
+    // , {
+    //   id: '',
+    //   name: 'Spaghetti Carbonara',
+    //   notes: 'Classic Italian pasta with eggs, cheese, pancetta, and pepper',
+    //   tags: ['kosher,eggs'],
+    //   position: 9,
+    //   isCategory: false,
+    //   createdAt: new Date(),
+    //   updatedAt: new Date()
+    // }, {
+    //   id: '',
+    //   name: 'Beef Stroganoff',
+    //   notes: 'Sautéed pieces of beef in a sour cream mushroom sauce, served over noodles.',
+    //   tags: ['kosher,soya'],
+    //   position: 10,
+    //   isCategory: false,
+    //   createdAt: new Date(),
+    //   updatedAt: new Date()
+    // }, {
+    //   id: '',
+    //   name: 'Caesar Salad ',
+    //   notes: 'Romaine lettuce with croutons, Parmesan cheese, and Caesar dressing',
+    //   tags: ['kosher,'],
+    //   position: 11,
+    //   isCategory: false,
+    //   createdAt: new Date(),
+    //   updatedAt: new Date()
+    // }, {
+    //   id: '',
+    //   name: 'Miso Soup',
+    //   notes: ' Traditional Japanese soup with tofu, seaweed, and miso paste',
+    //   tags: ['eggs'],
+    //   position: 12,
+    //   isCategory: false,
+    //   createdAt: new Date(),
+    //   updatedAt: new Date()
+    // }, {
+    //   id: '',
+    //   name: 'Falafel Wrap',
+    //   notes: 'Fried chickpea balls wrapped in pita with salad and tahini sauce',
+    //   tags: ['Gluten,kosher'],
+    //   position: 13,
+    //   isCategory: false,
+    //   createdAt: new Date(),
+    //   updatedAt: new Date()
+    // }, {
+    //   id: '',
+    //   name: 'Chocolate Lava Cake',
+    //   notes: ' Warm chocolate cake with a gooey melted center',
+    //   tags: ['Gluten'],
+    //   position: 14,
+    //   isCategory: false,
+    //   createdAt: new Date(),
+    //   updatedAt: new Date()
+    // }, {
+    //   id: '',
+    //   name: 'Margherita Pizza',
+    //   notes: 'Pizza topped with tomato, mozzarella, and fresh basil',
+    //   tags: ['Gluten,kosher'],
+    //   position: 15,
+    //   isCategory: false,
+    //   createdAt: new Date(),
+    //   updatedAt: new Date()
+    // }
+    
   ];
 
   useEffect(() => {
@@ -951,10 +951,7 @@ const MenuDisplay: React.FC = () => {
                                                       <span
                                                         className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center transition-colors duration-200 hover:bg-[#28A745]/20 relative group cursor-pointer"
                                                         title={i18n.language === 'he' ? 'ערוך מנה' : 'Edit Dish'}
-                                                        onClick={() => {
-                                                          setDrawerDishId(item.id);
-                                                          setDrawerAction('edit');
-                                                        }}
+                                                        onClick={() => handleEditDish(item)}
                                                       >
                                                         <PenIcon className="w-4 h-4 text-black" />
                                                         <span className="hidden group-hover:block">
@@ -964,10 +961,7 @@ const MenuDisplay: React.FC = () => {
                                                       <span
                                                         className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center transition-colors duration-200 hover:bg-[#28A745]/20 relative group cursor-pointer"
                                                         title={i18n.language === 'he' ? 'מחק מנה' : 'Delete Dish'}
-                                                        onClick={() => {
-                                                          setDrawerDishId(item.id);
-                                                          setDrawerAction('delete');
-                                                        }}
+                                                        onClick={() => handleDeleteDish(item)}
                                                       >
                                                         <TrashIcon className="w-4 h-4 text-black" />
                                                         <span className="hidden group-hover:block">
@@ -1063,25 +1057,25 @@ const MenuDisplay: React.FC = () => {
                                                 {drawerDishId === item.id && drawerAction === 'edit' && (
                                                   <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
                                                     <div className="bg-white rounded-xl shadow-lg p-6 w-full max-w-lg">
-                                                      <FrontEditDishForm
-                                                        dish={item}
-                                                        eventId={eventId!}
-                                                        userId={loggedInUserId}
-                                                        onClose={() => { setDrawerAction(null); setDrawerDishId(null); }}
-                                                      />
+                                                    {/* <button
+                                                          onClick={() => handleEditDish(item)}
+                                                          className="text-xs px-2 py-1 bg-blue-100 text-blue-700 rounded hover:bg-blue-200"
+                                                        >
+                                                          {t('MenuDisplay.editdish')}
+                                                        </button> */}
+      
                                                     </div>
                                                   </div>
+                                                  
                                                 )}
                                                 {drawerDishId === item.id && drawerAction === 'delete' && (
                                                   <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
-                                                    <div className="bg-white rounded-xl shadow-lg p-6 w-full max-w-lg">
-                                                      <FronRemovebutton
-                                                        dish={item}
-                                                        eventId={eventId!}
-                                                        userId={loggedInUserId}
-                                                        onClose={() => { setDrawerAction(null); setDrawerDishId(null); }}
-                                                      />
-                                                    </div>
+                                                    <button
+                                                    onClick={() => handleDeleteDish(item)}
+                                                    className="text-xs px-2 py-1 bg-red-100 text-red-700 rounded hover:bg-red-200"
+                                                  >
+                                                    {t('MenuDisplay.removedish')}
+                                                  </button>
                                                   </div>
                                                 )}
                                               </div>
