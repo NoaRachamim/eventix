@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import AverageAttendeesCard from './AverageAttendees';
 import CompletedEventsCard from './CompletedEventsSummary';
+import MonthlyEventChart from './MonthlyEventChart';
 import EventsCreatedThisMonth from './EventsCreatedThisMonth';
 import UserCreateEventCard from './UserCreateEventCard';
 

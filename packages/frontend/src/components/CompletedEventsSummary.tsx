@@ -12,7 +12,6 @@ const CompletedEventsCard: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const { t }: { t: (key: string) => string } = useTranslation();
-
   useEffect(() => {
     async function fetchCompletedEvents() {
       try {
@@ -24,10 +23,8 @@ const CompletedEventsCard: React.FC = () => {
         setLoading(false);
       }
     }
-
     fetchCompletedEvents();
   }, [t]);
-
   return (
     <CardWrapper
       title={t('AnalyticsCard.CompletedEventsCard.title')}
@@ -51,5 +48,4 @@ const CompletedEventsCard: React.FC = () => {
     />
   );
 };
-
 export default CompletedEventsCard;

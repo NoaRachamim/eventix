@@ -371,6 +371,11 @@
     "copyLink": "העתק קישור",
     "linkCopied": "הקישור הועתק"
   },
+  "NewUsersCard": {
+    "title": "משתמשים חדשים החודש",
+    "description": "משתמשים חדשים שנרשמו החודש",
+    "no_users": "אין משתמשים חדשים ב-30 הימים האחרונים"
+  },
   "CreateMealTrain": {
     "next": "המשך",
     "address example": "רחוב בן יהודה 15, תל אביב",
@@ -619,7 +624,14 @@
     "pancake": "פנקייק",
     "couscous_with_vegetables": "קוסקוס עם ירקות",
     "meat_borax": "בורקס בשר",
-    "spring_chicken": "פרגית מוקפצת ברוטב חמוץ מתוק",
+    "spring_chicken": "עוף ברוטב חמוץ מתוק",
+    "Spaghetti Carbonara": "ספגטי קרבונרה",
+    "Beef Stroganoff": "בקר סטרוגנוף",
+    "Caesar Salad": "סלט קיסר",
+    "Miso Soup": "מרק מיסו",
+    "Falafel Wrap": "כדורי פלאפל",
+    "Chocolate Lava Cake": "עוגת שוקולד לבה",
+    "Margherita Pizza": "פיצה מרגריטה",
     "tags_label": "תגיות:",
     "note_label": "הערה:",
     "tag_milk": "חלבי",
@@ -639,7 +651,14 @@
     "note_pancake": "פנקייקים רכים עם סירופ מייפל או שוקולד",
     "note_couscous_with_vegetables": "מאכל מרוקאי קלאסי שכולם אוהבים",
     "note_meat_borax": "מאפה עלים ממולא בבשר",
-    "note_spring_chicken": "עוף ברוטב חמוץ מתוק"
+    "note_spring_chicken": "עוף ברוטב חמוץ מתוק",
+    "note_Spaghetti Carbonara": "פסטה איטלקית קלאסית עם ביצים, גבינה, פנצ'טה ופלפל",
+    "note_Beef Stroganoff": "חסה רומית עם קרוטונים, גבינת פרמזן ורוטב קיסר",
+    "note_Caesar Salad": "חסה רומית עם קרוטונים, גבינת פרמזן ורוטב קיסר",
+    "note_Miso Soup": "מרק יפני מסורתי עם טופו, אצות ים וממרח מיסו",
+    "note_Falafel Wrap": "כדורי חומוס מטוגנים עטופים בפיתה עם סלט ורוטב טחינה",
+    "note_Chocolate Lava Cake": "עוגת שוקולד חמה עם מרכז מומס דביק",
+    "note_Margherita Pizza": "פיצה עם עגבנייה, מוצרלה ובזיליקום טרי"
   },
   "AppHome": {
     "shabat_title": "סינכרון שבתות",
@@ -778,20 +797,21 @@
     "unexpectedError": "אירעה שגיאה לא צפויה",
     "noData": "אין נתונים"
   },
-  "shabbatMainAcreen": {
-    "going": "מגיע",
-    "maybe": "אולי",
-    "noSignal": "לא סימנת הגעה או התלבטות",
-    "noSignalGeneral": "אין אנשים שסימנו הגעה או התלבטות",
-    "noGoing": "אין אנשים שסימנו הגעה",
-    "noMaybe": "אין אנשים שסימנו התלבטות",
-    "tapDecide": "הקש כדי לראות פרטים ולהחליט",
-    "load": "טען עוד שבתות",
-    "endList": "הגעת לסוף הרשימה",
-    "loading": "טוען",
-    "status": "הסטטוס שלי"
-  },
-  "AddHomeLocationShabbat": {
+  "shabbatMainAcreen":{
+  
+  "going": "מגיע",
+  "maybe": "אולי",
+  "noSignal": "לא סימנת הגעה או התלבטות",
+  "noSignalGeneral":"אין אנשים שסימנו הגעה או התלבטות",
+  "noGoing":"אין אנשים שסימנו הגעה",
+  "noMaybe":"אין אנשים שסימנו התלבטות",
+  "tapDecide":"הקש כדי לראות פרטים ולהחליט",
+  "load":"טען עוד שבתות",
+  "endList":"הגעת לסוף הרשימה",
+  "loading":"טוען",
+  "status":"הסטטוס שלי"
+},
+"AddHomeLocationShabbat": {
     "add_first_location": "הוסף את המיקום הראשון שלך",
     "where_is_home": "איפה \"הבית\" שלך?",
     "main_location_subtitle": "זה יהיה המיקום הראשי שלך לתכנון שבת",
