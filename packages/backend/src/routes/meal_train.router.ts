@@ -7,5 +7,5 @@ const router = express.Router();
 router.get('/',authMiddleware, MealTrainController.getMealTrains);
 router.get('/my/:mealTrainId', authMiddleware, MealTrainController.getMyMealTrainById);
 router.get('/:mealTrainId', authMiddleware, MealTrainController.getMealTrainById);
-
+router.get('/with-volunteers', authMiddleware, MealTrainController.getWithVolunteers);
 export default router;

@@ -44,7 +44,9 @@ export const MealTrainController = {
     },
     getWithVolunteers: async (req: Request, res: Response) => {
         try {
+            console.log('-----------------------------------!!!!!!!!!!!!!!!!!!!!!-------------------');
             const token = req.cookies.accessToken;
+
             if (!token) {
                 return res.status(401).json({ error: 'Missing token' });
             }

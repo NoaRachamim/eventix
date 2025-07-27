@@ -9,9 +9,12 @@ const TotalMonthlyVolunteers = () => {
     useEffect(() => {
         async function fetchData() {
             try {
+                console.log("----------------------------");
                 const result = await getRequest<{ count: number }>('/meal-train/with-volunteers');
+                console.log(':::::::::::::::::::!!!!!!!!!!!!!!!!!!!!!!:', result.count);
                 setCount(result.count);
             } catch (err) {
+                console.error('', err);
                 console.error('Error fetching volunteers', err);
                 setCount(0);
             } finally {
