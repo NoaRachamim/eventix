@@ -111,7 +111,7 @@ export async function createEvent(event: Omit<Event, 'id'>): Promise<Event> {
   return createdEvent;
 
 }
-// מחזירה את כל האירועים שהסתיימו (תאריך קטן מהיום הנוכחי)
+
 export async function getCompletedEvents(): Promise<Event[]> {
   const now = new Date().toISOString();
   console.log('NOW:', now);

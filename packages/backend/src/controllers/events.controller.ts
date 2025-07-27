@@ -32,7 +32,6 @@ export const eventsController = {
       res.json({ success: false, error: error.message, data: [] } as EventsResponse);
     }
   },
-  //  מחזיר אירועים שהסתיימו – מיועד לתצוגה בממשק הניהול
   getCompletedEvents: async (req: Request, res: Response) => {
     try {
       const events = await getCompletedEvents();
