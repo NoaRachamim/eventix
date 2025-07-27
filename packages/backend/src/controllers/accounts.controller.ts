@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { accountsService } from "../services/accounts.service";
 import { JwtPayload } from '../middlewares/authMiddleware';
+import { put } from "axios";
 
 interface AuthenticatedRequest extends Request {
   user?: {
@@ -27,7 +28,7 @@ export const accountsController = {
         success: true,
         data: users,
         accountName: accountName,
-        accountId: accountId
+        accountId: accountId,
       });
     }
     catch (error: any) {
@@ -54,30 +55,6 @@ export const accountsController = {
       res.json({
         success: true,
         data: locations,
-      });
-    }
-    catch (error: any) {
-      res.json({
-        success: false,
-        error: error.message,
-        data: []
-      });
-    }
-
-  },
-  getAccountNameByAccountId: async (req: AuthenticatedRequest, res: Response) => {
-    try {
-      const userId = req.user?.userId;
-      console.log("from controller userId", userId)
-
-      if (!userId) throw new Error('No user detected');
-
-      const accountId = await accountsService.getAccountIdByUserId(userId);
-      const accountName = await accountsService.getAccountNameByAccountId(accountId);
-
-      res.json({
-        success: true,
-        data: accountName,
       });
     }
     catch (error: any) {
@@ -235,8 +212,27 @@ export const accountsController = {
       console.error('error in controller', error);
       return res.status(500).json({ message: 'Internal server error', error: (error as Error).message });
     }
-  }
-
+  },
+  getAccountNameByAccountId: async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const userId = req.user?.userId;
+      console.log("from controller userId", userId)
+      if (!userId) throw new Error('No user detected');
+      const accountId = await accountsService.getAccountIdByUserId(userId);
+      const accountName = await accountsService.getAccountNameByAccountId(accountId);
+      res.json({
+        success: true,
+        data: accountName,
+      });
+    }
+    catch (error: any) {
+      res.json({
+        success: false,
+        error: error.message,
+        data: []
+      });
+    }
+  },
 }
 
 

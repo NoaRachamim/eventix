@@ -81,18 +81,18 @@ export async function getUserById(id: string): Promise<User | null> {
    }
 }
 //Function to create tokens and save them in a cookie
-export function setAuthCookies(res: Response, user: { id: string, email: string }) {
+export function setAuthCookies(res: Response, user: { id: string, email: string , role?: string}) {
    // Create an Access Token: Sign an access token (JWT)
    //containing the user ID and email, with a short validity.
    const accessToken = jwt.sign(
-      { userId: user.id, email: user.email },
+      { userId: user.id, email: user.email, role: user.role },
       process.env.JWT_SECRET!,
       { expiresIn: ACCESS_TOKEN_EXPIRES_IN }
    );
    // Create Refresh Token: Signs a refresh token (JWT)
    // containing only the user ID, with a longer validity.
    const refreshToken = jwt.sign(
-      { userId: user.id },
+      { userId: user.id , role: user.role},
       process.env.JWT_SECRET!,
       { expiresIn: REFRESH_TOKEN_EXPIRES_IN }
    );
@@ -100,21 +100,21 @@ export function setAuthCookies(res: Response, user: { id: string, email: string 
    res.cookie('accessToken', accessToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       maxAge: 15 * 60 * 1000,
    });
    //Defines the Refresh Token as a client-side cookie with security settings and a longer validity.
    res.cookie('refreshToken', refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       maxAge: 7 * 24 * 60 * 60 * 1000,
    });
    //Saving last activity time:
    res.cookie('lastActivity', Date.now().toString(), {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
    });
 }
 /**

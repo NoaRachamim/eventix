@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Event } from '@eventix/shared';
+import { Event } from '@eventix/shared/src/types';
 import { fetchAuthenticatedUser } from '../services/usersService';
 
 interface EventCardProps {
@@ -87,9 +87,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrgan
         </button>
       )}
 
-      <p className="mt-2 text-xs text-gray-400">
-        {t('EventCard.id')}: {event.id}
-      </p>
+
     </div>
   );
 };

@@ -1,6 +1,6 @@
 
 import { useTranslation } from "react-i18next";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom"
 
 function EventPreview() {
   const { t }: { t: (key: string) => string } = useTranslation();

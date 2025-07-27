@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AccountUser, AccountLocation } from '@eventix/shared';
 import { getUsersInMyAccount, getLocationsInMyAccount, addLocation, updateLocation } from '../../services/accountService';
-import LocationModal from '../Shabatix/LocationModal';
+import LocationModal from './LocationModal';
 import { toast } from 'react-toastify';
 import { useTranslation } from "react-i18next";
 import i18n from 'i18next';
@@ -61,6 +61,7 @@ const ProfileSettings: React.FC = () => {
       .catch((err) => handleError(err, 'locations'));
   };
   const handleCopyLink = () => {
+    console.log(accountId)
     if (accountId) {
       const inviteUrl = `${window.location.origin}/invite/${accountId}`;
       navigator.clipboard.writeText(inviteUrl);
@@ -70,10 +71,15 @@ const ProfileSettings: React.FC = () => {
 
   const handleShareWhatsApp = () => {
     const inviteUrl = `${window.location.origin}/invite/${accountId}`;
-    const message = `היי! יצרתי חשבון שיתוף שבת עבורנו 😊\n\nהצטרפ/י אליי כאן: ${inviteUrl}`;
+    const message =
+      `היי! יצרתי חשבון שיתוף שבת עבורנו \n\n` +
+      `הצטרפ/י אליי כאן:\n` +
+      `${inviteUrl}`; 
     const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
     window.open(whatsappLink, '_blank');
   };
+  
+  
 
   function hexToString(hex: string): string {
     if (hex.startsWith('\\x')) {
