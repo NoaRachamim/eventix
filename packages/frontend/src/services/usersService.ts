@@ -200,4 +200,3 @@ export const getCurrentUserAccountId = async (): Promise<{ data: { accountId: st
   const accountId = await getRequest<{ accountId: string }>('users/account-id');
   return { data: accountId };
 };
-  

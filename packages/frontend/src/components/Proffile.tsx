@@ -218,6 +218,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     return () => clearInterval(intervalId); // ניקוי ה-interval כשקומפוננטה מתפרקת
   }, [changeEmail]);
   const backendUrl = process.env.REACT_APP_BACKEND_URL;
+
   function hexToString(hex: string): string {
     if (hex.startsWith('\\x')) {
       hex = hex.slice(2);
@@ -261,7 +262,10 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
       }
     }
     loadUser();
-  }, [t]);
+  }, []);
+
+
+
   const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
     if (!selectedFile) return;
@@ -272,7 +276,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     try {
       const formData = new FormData();
       formData.append("image", selectedFile);
-      const uploadUrl = `${backendUrl}/api/users/${userId}/uploadImage`;
+      const uploadUrl = `http://localhost:3001/api/users/${userId}/uploadImage`;
       await axios.post(uploadUrl, formData, {
         withCredentials: true,
         headers: { 'Content-Type': 'multipart/form-data' },

@@ -15,13 +15,10 @@ const ProfileSettings: React.FC = () => {
   const [accountName, setAccountName] = useState<string | null>(null);
   const [locations, setLocations] = useState<AccountLocation[] | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [accountId, setAccountId] = useState<string>('');
   const [locationToEdit, setLocationToEdit] = useState<AccountLocation | null>(null);
-  const [notAuthorized, setNotAuthorized] = useState(false);
   const { t }: { t: (key: string) => string } = useTranslation();
   const isRTL = i18n.dir() === 'rtl';
   const navigate = useNavigate()
-
 
 
 
@@ -32,8 +29,6 @@ const ProfileSettings: React.FC = () => {
     const toastId = 'auth-error';
 
     if ((status === 401 || message.includes('401')) && !toast.isActive(toastId)) {
-      localStorage.setItem('eventSharedUrl', window.location.pathname + window.location.search);
-      setNotAuthorized(true);
       toast.error(t('Errors.unauthorized'), { toastId });
       return;
     }
@@ -60,20 +55,7 @@ const ProfileSettings: React.FC = () => {
       })
       .catch((err) => handleError(err, 'locations'));
   };
-  const handleCopyLink = () => {
-    if (accountId) {
-      const inviteUrl = `${window.location.origin}/invite/${accountId}`;
-      navigator.clipboard.writeText(inviteUrl);
-      toast.success(t('ShareLocationFirst.copy_success'));
-    }
-  };
 
-  const handleShareWhatsApp = () => {
-    const inviteUrl = `${window.location.origin}/invite/${accountId}`;
-    const message = `היי! יצרתי חשבון שיתוף שבת עבורנו 😊\n\nהצטרפ/י אליי כאן: ${inviteUrl}`;
-    const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
-    window.open(whatsappLink, '_blank');
-  };
 
   function hexToString(hex: string): string {
     if (hex.startsWith('\\x')) {
@@ -119,11 +101,9 @@ const ProfileSettings: React.FC = () => {
   useEffect(() => {
     getUsersInMyAccount()
       .then((res) => {
-        console.log(res);
-        setNotAuthorized(false);
+        console.log(res.data);
         setMembers(res.data);
         setAccountName(res.accountName);
-        setAccountId(res.accountId);
       })
       .catch((err) => handleError(err, 'users'));
 
@@ -141,22 +121,6 @@ const ProfileSettings: React.FC = () => {
   //   { icon: '🔗', className: 'bg-blue-100 text-blue-700', name: 'Family Link', details: 'All locations • 5 people have access' },
   //   { icon: '🔗', className: 'bg-gray-100 text-gray-600', name: 'Friends Link', details: 'Tel Aviv only • 8 people have access' },
   // ];
-  if (notAuthorized) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 px-4">
-        <div className="max-w-md w-full bg-white shadow-md rounded-2xl p-8 text-center">
-          <h2 className="text-xl font-bold mb-4">עליך להתחבר</h2>
-          <p className="mb-6">כדי להצטרף לחשבון, אנא התחבר/י קודם.</p>
-          <button
-            onClick={() => navigate('/login', { state: { from: window.location.pathname } })}
-            className="bg-blue-600 hover:bg-blue-700 text-white py-2 px-6 rounded-lg font-semibold"
-          >
-            להתחברות
-          </button>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-gray-100 font-sans">
@@ -202,55 +166,21 @@ const ProfileSettings: React.FC = () => {
             ))}
           </div>
           <div className="bg-gray-100 border-t border-gray-200 px-5 py-4">
-            <div className="text-sm font-semibold text-gray-800 mb-1">
-              {t('ProfileSetting.invite_family')}
-            </div>
-            <div className="text-xs text-gray-500 mb-3">
-              {t('ProfileSetting.invite_description')}
-            </div>
-
-            <div className="flex gap-3">
-              <button
-                onClick={handleShareWhatsApp}
-                className="flex-1 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold py-2 rounded-md"
-              >
-                {t('ProfileSetting.share_invite_link')}
-              </button>
-
-              <button
-                onClick={handleCopyLink}
-                className="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 text-sm font-semibold py-2 rounded-md"
-              >
-                {t('ProfileSetting.copy_link')}
-              </button>
-            </div>
+            <div className="text-sm font-semibold text-gray-800 mb-1">{t('ProfileSetting.invite_family')}</div>
+            <div className="text-xs text-gray-500 mb-3">{t('ProfileSetting.invite_description')}</div>
+            <button className="w-full bg-green-600 hover:bg-green-700 text-white text-sm font-semibold py-2 rounded-md">{t('ProfileSetting.share_invite_link')}</button>
           </div>
-
         </div>
 
         {/* Locations */}
         <div className="bg-white rounded-xl shadow mb-5 overflow-hidden">
           <div className="flex justify-between items-center border-b border-gray-100 px-5 py-4">
             <div className="text-base font-semibold text-gray-800">{t('ProfileSetting.my_locations')}</div>
-            <div className="flex gap-2">
-              <button
-                onClick={() => {
-                  setLocationToEdit(null);
-                  setIsModalOpen(true);
-                }}
-                className="bg-blue-600 hover:bg-blue-800 text-white text-sm font-semibold py-1.5 px-4 rounded-full"
-              >
-                {t('ProfileSetting.add')}
-              </button>
-              <button
-                onClick={() => navigate('shareLocation')}
-                className="bg-blue-600 hover:bg-blue-800 text-white text-sm font-semibold py-1.5 px-4 rounded-full"
-              >
-                {t('ProfileSetting.sharing_location')}
-              </button>
-            </div>
+            <button onClick={() => {
+              setLocationToEdit(null);
+              setIsModalOpen(true);
+            }} className="bg-blue-600 hover:bg-blue-800 text-white text-sm font-semibold py-1.5 px-4 rounded-full">{t('ProfileSetting.add')}</button>
           </div>
-
           <div className="px-5 pb-4">
             {locations?.map((loc, i) => {
               let icon = '📍';

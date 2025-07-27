@@ -3,19 +3,16 @@ import ReactApexChart from 'react-apexcharts';
 import { userevent } from '../services/usersService';
 import { ApexOptions } from 'apexcharts';
 import { useMediaQuery } from 'react-responsive';
-
 interface EventData {
     range: string;
     count: number;
 }
-
 const EventDistributionChart = () => {
     const isMobile = useMediaQuery({ maxWidth: 767 });
     const [data, setData] = useState<EventData[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const ApexChart = ReactApexChart as any;
-
     useEffect(() => {
         const fetchData = async () => {
             setLoading(true);
@@ -41,10 +38,8 @@ const EventDistributionChart = () => {
                 setLoading(false);
             }
         };
-
         fetchData();
     }, []);
-
     const colors = ['#008FFB', '#00E396', '#FEB019', '#FF4560'];
     const series = [
         {
@@ -56,7 +51,6 @@ const EventDistributionChart = () => {
             })),
         },
     ];
-
     const options: ApexOptions = {
         chart: {
             type: 'bar',
@@ -103,10 +97,8 @@ const EventDistributionChart = () => {
             intersect: false,
         },
     };
-
     if (loading) return <div>Loading...</div>;
     if (error) return <div>Error: {error}</div>;
-
     return (
         <div className="bg-white rounded-2xl shadow-md p-6 max-w-5xl mx-auto">
             <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
@@ -118,5 +110,13 @@ const EventDistributionChart = () => {
         </div>
     );
 };
-
 export default EventDistributionChart;
+
+
+
+
+
+
+
+
+

@@ -19,13 +19,16 @@ type Props = {
 
 const API_URL = 'http://localhost:3001';
 
+type Props = {
+    eventId: string;
+};
 
 type ShowMenuProps = {
     eventId: string;
 
 };
 
-const backendUrl = process.env.REACT_APP_BACKEND_URL;
+const API_URL = 'http://localhost:3001';
 
 const ShowMenu = ({ eventId }: ShowMenuProps) => {
     const { t }: { t: (key: string) => string } = useTranslation();
@@ -88,7 +91,7 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
         }
     };
     const fetchEventAttendees = async (eventId: string): Promise<Attendee[]> => {
-        const response = await axios.get(`${backendUrl}/api/events/${eventId}/attendees`);
+        const response = await axios.get(`${API_URL}/api/events/${eventId}/attendees`);
         return (response.data as { data: Attendee[] }).data;
     };
     const handleRemove = async (attendeeId: string, attendeeName: string, isSelf: boolean) => {
