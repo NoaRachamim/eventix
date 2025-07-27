@@ -15,7 +15,7 @@ import {
 import AddCategoryButton from './AddCategoryButton';
 import ExportMenuButton from './ExportMenuButton';
 import { fetchAuthenticatedUser } from '../services/usersService';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useSendSocketMessage } from '../components/hooks/useSendSocketMessage';
 import { useSocketListener } from '../components/hooks/useSocketListener';
 import { useCategoryActions } from "./CategoryAction";
@@ -30,6 +30,7 @@ import {
 } from '@hello-pangea/dnd';
 import i18n from '../i18n/i18n';
 import UndoButton from './UndoButton';
+import BackToEventButton from './BackToEventButton';
 import { FaPen, FaTrash, FaPlus } from 'react-icons/fa';
 import { GiChickenOven } from 'react-icons/gi';
 import { FiChevronDown } from 'react-icons/fi';
@@ -51,6 +52,7 @@ const Tooltip: React.FC<{ text: string }> = ({ text }) => (
 const MenuDisplay: React.FC = () => {
   const { t, i18n }: any = useTranslation();
   const { eventId } = useParams();
+  const navigate = useNavigate();
   const [createdBy, setCreatedBy] = useState<string | null>(null);
   const [assignedMenuItems, setAssignedMenuItems] = useState<AssignedMenuItem[] | null>(null);
   const [eventName, setEventName] = useState<string | null>(null);
@@ -485,56 +487,9 @@ const MenuDisplay: React.FC = () => {
           console.error('שגיאה בשליחת עדכון גרירה:', err);
         }
       } else {
-        // הזזה בין קטגוריות
-        const sourceDishes = updated
-          .filter((i) => !i.item.isCategory && i.item.categoryId === sourceCategoryId)
-          .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
-        
-        const destinationDishes = updated
-          .filter((i) => !i.item.isCategory && i.item.categoryId === destinationCategoryId)
-          .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
-        
-        // הסרת המנה מהקטגוריה המקורית
-        const [movedDish] = sourceDishes.splice(draggedIndex, 1);
-        
-        // הוספת המנה לקטגוריה החדשה
-        movedDish.item.categoryId = destinationCategoryId;
-        destinationDishes.splice(targetIndex, 0, movedDish);
-        
-        // עדכון מיקומים חדשים
-        sourceDishes.forEach((dish, index) => {
-          dish.item.position = index;
-        });
-        destinationDishes.forEach((dish, index) => {
-          dish.item.position = index;
-        });
-        
-        // עדכון הסטייט
-        const newAssigned = updated.map((i) => {
-          if (i.item.id === movedDish.item.id) {
-            return { ...i, item: { ...i.item, categoryId: destinationCategoryId, position: targetIndex } };
-          }
-          const foundInSource = sourceDishes.find((d) => d.item.id === i.item.id);
-          if (foundInSource) {
-            return { ...i, item: { ...i.item, position: foundInSource.item.position } };
-          }
-          const foundInDest = destinationDishes.find((d) => d.item.id === i.item.id);
-          if (foundInDest) {
-            return { ...i, item: { ...i.item, position: foundInDest.item.position } };
-          }
-          return i;
-        });
-        setAssignedMenuItems(newAssigned);
-        
-        // יצירת ושליחת הפעולה לשרת
-        const oldPosition = movedDish.item.position ?? 0;
-        const newPosition = targetIndex;
-        const action = buildMenuAction(movedDish.item, oldPosition, newPosition);
-        try {
-          await sendMenuAction(action);
-        } catch (err) {
-          console.error('שגיאה בשליחת עדכון גרירה:', err);
-        }
+        // הזזה בין קטגוריות - לא מותרת
+        toast.error(t('MenuDisplay.error_drag_dish'));
+        return;
       }
     }
     if (type === 'category') {
@@ -836,6 +791,11 @@ const MenuDisplay: React.FC = () => {
         <>
           {/* כפתור הוספת קטגוריה */}
           <div className={`flex ${t('language') === 'he' ? 'justify-end mr-0' : 'justify-start ml-0'} mb-4 mt-4`}>
+            <BackToEventButton
+              onClick={() => {
+                navigate(`/event/${eventId}`);
+              }}
+            />
             {loggedInUserId === createdBy && (
               <AddCategoryButton
                 onCategoryAdded={() => {

@@ -541,6 +541,9 @@
       "success": "הפעולה בוטלה בהצלחה"
     }
   },
+  "backToEvent": {
+    "buttonText": "חזרה לאירוע"
+  },
   "ShabbatSyncAnalytics": {
     "title": "תכנונים לשבוע זה",
     "description": "מספר התכנונים שסונכרנו לשבוע הנוכחי"

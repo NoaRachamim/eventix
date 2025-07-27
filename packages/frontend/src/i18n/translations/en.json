@@ -633,15 +633,18 @@
       "title": "Average Attendees",
       "description": "Average number of attendees per event",
       "no_data": "No data available for this event"
-    },
-    "undoAction": {
-      "undoMainButton": "Undo Last Action",
-      "alerts": {
-        "noAction": "No recent actions",
-        "error": "Error occurred while undoing the action",
-        "success": "Action undone successfully"
-      }
     }
+  },
+  "undoAction": {
+    "undoMainButton": "Undo Last Action",
+    "alerts": {
+      "noAction": "No recent actions",
+      "error": "Error occurred while undoing the action",
+      "success": "Action undone successfully"
+    }
+  },
+  "backToEvent": {
+    "buttonText": "Back to Event"
   },
 
   "ShabbatSyncAnalytics": {
