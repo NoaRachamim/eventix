@@ -698,3 +698,16 @@ export const getAccountIdByUserId = async (userId: string): Promise<string | ''>
 //         throw error;
 //     }
 // }
+    
+
+export async function updateAccountIdForUser (userId: string, accountId: string): Promise<void>  {
+   const { error } = await supabase
+     .from('users')
+     .update({ account_id: accountId })
+     .eq('id', userId);
+ 
+   if (error) {
+     throw new Error(error.message);
+   }
+ }
+ 

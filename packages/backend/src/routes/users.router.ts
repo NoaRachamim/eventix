@@ -61,6 +61,8 @@ router.get('/accountNum/:id', usersController.getUserAccountNumber);
 router.put('/update/:id', usersController.updateUser);
 router.get('/getUserDietaryRestrictions/:id', usersController.getUserDietaryRestrictions);
 router.get('/:email', usersController.getUserByEmail);
+router.put('/update-account', authMiddleware, usersController.updateAccountIdForUser);
+
 
 // ---------- Image Upload / Remove ----------
 router.post('/:userId/uploadImage', upload.single('image'), usersController.uploadImage);

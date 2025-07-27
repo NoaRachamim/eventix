@@ -325,4 +325,10 @@ export interface Location {
     address: string;
     location_type: 'home' | 'parents' | 'inlaws' | 'other';
 }
+  
+   export interface GetAccountNameResponse {
+    success: boolean;
+    data: string | [];
+    error?: string;
+  }
 //# sourceMappingURL=types.d.ts.map

@@ -1,6 +1,6 @@
 import { Event } from '@eventix/shared';
 import TablePagination from '@mui/material/TablePagination';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
@@ -34,28 +34,26 @@ function EventsList() {
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   const pageFromUrl = parseInt(queryParams.get('page') || '1', 10);
-  const loadEvents = async (page: number = currentPage, perPage: number = itemsPerPage) => {
+  const loadEvents = useCallback(async (page: number = currentPage, perPage: number = itemsPerPage) => {
     try {
       setLoading(true);
       setError(null);
       const response = await eventService.getEvents(page, perPage);
-          // const response = await eventService.getUserEventsWithFilter(page, perPage);
       if (response.success) {
         const fetchedEvents = response.data;
-        setEvents(response.data);
+        setEvents(fetchedEvents);
         setTotalPages(response.totalPages || 1);
         setCurrentPage(page);
         setTotalItem(response.totalItems);
         // console.log(" current page", page, "total pages", totalPages, "events", events)
         const upcoming: Event[] = [];
         const past: Event[] = [];
-        const now = new Date()
-        for (let i = 0; i < fetchedEvents.length; i++) {
-          const element = fetchedEvents[i];
-          if (new Date(element.datetime) > now) {
-            upcoming.push(element);
+        const now = new Date();
+        for (const event of fetchedEvents) {
+          if (new Date(event.datetime) > now) {
+            upcoming.push(event);
           } else {
-            past.push(element);
+            past.push(event);
           }
         }
         setUpcomingEvents(upcoming);
@@ -66,20 +64,20 @@ function EventsList() {
       else {
         setError('Failed to fetch events');
       }
-    }
-    catch (err) {
+    } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load events');
     } finally {
       setLoading(false);
     }
-  };
+  }, [itemsPerPage]); // שימי לב לתלויות
+
   // בתוך הקומפוננטה שלך
-const getPaginationBtnClass = () => {
-  if (itemsPerPage <= 5) return 'px-2 py-0.5 text-xs';       // קטן מאוד
-  if (itemsPerPage <= 10) return 'px-3 py-1 text-sm';       // קטן-בינוני
-  if (itemsPerPage <= 20) return 'px-4 py-1.5 text-base';   // בינוני-גדול
-  return 'px-5 py-2 text-lg';                               // גדול מאוד
-};
+  const getPaginationBtnClass = () => {
+    if (itemsPerPage <= 5) return 'px-2 py-0.5 text-xs';       // קטן מאוד
+    if (itemsPerPage <= 10) return 'px-3 py-1 text-sm';       // קטן-בינוני
+    if (itemsPerPage <= 20) return 'px-4 py-1.5 text-base';   // בינוני-גדול
+    return 'px-5 py-2 text-lg';                               // גדול מאוד
+  };
   // בטעינה ראשונית
   useEffect(() => {
     loadEvents(pageFromUrl, itemsPerPage); // טעינה לפי הפרמטר מה-URL
@@ -92,7 +90,7 @@ const getPaginationBtnClass = () => {
   const handleEventClick = (event: Event) => {
     navigate(`/event/${event.id}?page=${currentPage}`);
   };
-  
+
   const handleDelete = async (id: string) => {
     const result = await Swal.fire({
       title: t('EventList.confirm delete'),
@@ -145,9 +143,9 @@ const getPaginationBtnClass = () => {
       </header>
       <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
 
-        
 
-     
+
+
 
         {/*כפתור להוספת אירוע*/}
         <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
@@ -214,13 +212,13 @@ const getPaginationBtnClass = () => {
               borderRadius: '4px',
               border: 'none',
               cursor: 'pointer',
-              margin:'7px'
+              margin: '7px'
             }}
           >
             {t('EventList.card display')}
           </button>
           {/*הצגת  שורות*/}
-          
+
           <button
             onClick={() => setViewMode('rows')}
             style={{
@@ -366,7 +364,7 @@ const getPaginationBtnClass = () => {
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{new Date(event.datetime).toLocaleString()}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.location}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>participant</td>
-                  
+
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>
                         <button
                           style={{
@@ -405,81 +403,78 @@ const getPaginationBtnClass = () => {
         )}
         {/*כל מה שקשור לPaging*/}
 
-    {/* רווח מתחתית הדף כדי למנוע חפיפה עם הפאג'ינציה */}
-<div className="fixed bottom-0 left-0 w-full bg-white shadow-md z-50 px-4 py-4 border-t border-gray-200 rtl:text-right">
-<div className="flex flex-col md:flex-row md:items-center md:justify-between gap-0">
+        {/* רווח מתחתית הדף כדי למנוע חפיפה עם הפאג'ינציה */}
+        <div className="fixed bottom-0 left-0 w-full bg-white shadow-md z-50 px-4 py-4 border-t border-gray-200 rtl:text-right">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-0">
 
 
-    {/* TablePagination */}
-    <div className="overflow-x-auto">
-      <TablePagination
-        component="div"
-        count={totalItem ?? 0}
-        page={currentPage - 1}
-        onPageChange={(event, newPage) => {
-          setCurrentPage(newPage + 1);
-          loadEvents(newPage + 1, itemsPerPage);
-        }}
-        rowsPerPage={itemsPerPage}
-        onRowsPerPageChange={(event: any) => {
-          const newSize = parseInt(event.target.value, 10);
-          setItemsPerPage(newSize);
-          setCurrentPage(1);
-          loadEvents(1, newSize);
-        }}
-        rowsPerPageOptions={[5, 10, 20, 50]}
-        labelRowsPerPage={t('EventList.Number of events per page')}
-      />
-    </div>
+            {/* TablePagination */}
+            <div className="overflow-x-auto">
+              <TablePagination
+                component="div"
+                count={totalItem ?? 0}
+                page={currentPage - 1}
+                onPageChange={(event, newPage) => {
+                  setCurrentPage(newPage + 1);
+                  loadEvents(newPage + 1, itemsPerPage);
+                }}
+                rowsPerPage={itemsPerPage}
+                onRowsPerPageChange={(event: any) => {
+                  const newSize = parseInt(event.target.value, 10);
+                  setItemsPerPage(newSize);
+                  setCurrentPage(1);
+                  loadEvents(1, newSize);
+                }}
+                rowsPerPageOptions={[5, 10, 20, 50]}
+                labelRowsPerPage={t('EventList.Number of events per page')}
+              />
+            </div>
 
-    {/* כפתורי עמודים */}
-    {totalPages > 1 && (
-      <div className="flex flex-wrap justify-center items-center gap-2">
-        <button
-          onClick={() => loadEvents(currentPage - 1)}
-          disabled={currentPage === 1}
-          className={`px-4 py-1 rounded ${
-            currentPage === 1
-              ? 'text-gray-400 cursor-not-allowed'
-              : 'hover:bg-gray-100'
-          }`}
-        >
-          {t('EventList.previous')}
-        </button>
+            {/* כפתורי עמודים */}
+            {totalPages > 1 && (
+              <div className="flex flex-wrap justify-center items-center gap-2">
+                <button
+                  onClick={() => loadEvents(currentPage - 1)}
+                  disabled={currentPage === 1}
+                  className={`px-4 py-1 rounded ${currentPage === 1
+                      ? 'text-gray-400 cursor-not-allowed'
+                      : 'hover:bg-gray-100'
+                    }`}
+                >
+                  {t('EventList.previous')}
+                </button>
 
-        {[...Array(totalPages)].map((_, index) => {
-          const pageNum = index + 1;
-          return (
-            <button
-              key={pageNum}
-              onClick={() => loadEvents(pageNum)}
-              className={`${getPaginationBtnClass()} rounded ${
-                currentPage === pageNum
-                  ? 'font-bold underline text-blue-600'
-                  : 'text-gray-700 hover:bg-gray-100'
-              }`}
-            >
-              {pageNum}
-            </button>
-          );
-        })}
+                {[...Array(totalPages)].map((_, index) => {
+                  const pageNum = index + 1;
+                  return (
+                    <button
+                      key={pageNum}
+                      onClick={() => loadEvents(pageNum)}
+                      className={`${getPaginationBtnClass()} rounded ${currentPage === pageNum
+                          ? 'font-bold underline text-blue-600'
+                          : 'text-gray-700 hover:bg-gray-100'
+                        }`}
+                    >
+                      {pageNum}
+                    </button>
+                  );
+                })}
 
-        <button
-          onClick={() => loadEvents(currentPage + 1)}
-          disabled={currentPage === totalPages}
-          className={`px-4 py-1 rounded ${
-            currentPage === totalPages
-              ? 'text-gray-400 cursor-not-allowed'
-              : 'hover:bg-gray-100'
-          }`}
-        >
-          {t('EventList.next')}
-        </button>
-      </div>
-    )}
+                <button
+                  onClick={() => loadEvents(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                  className={`px-4 py-1 rounded ${currentPage === totalPages
+                      ? 'text-gray-400 cursor-not-allowed'
+                      : 'hover:bg-gray-100'
+                    }`}
+                >
+                  {t('EventList.next')}
+                </button>
+              </div>
+            )}
 
-  </div>
-</div>
+          </div>
+        </div>
 
 
 

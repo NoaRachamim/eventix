@@ -1,3 +1,4 @@
+import './App.css';
 import { CssBaseline } from '@mui/material';
 import { enUS, heIL } from '@mui/material/locale';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
@@ -35,11 +36,13 @@ import AccountVerification from './components/Signup/emailVerification';
 import AccountVerificationPofile from './components/emailVerification';
 import UserEventsList from './components/EventUserList'
 import AnalyticsCards  from './components/AnalyticsCards'
+import JoinAccountPage from './components/Shabatix/JoinAccount';
 
 // Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
 
 function App() {
+  const { t } = useTranslation();
   const { i18n } = useTranslation();
   const [socket, setSocket] = useState<WebSocket | null>(null);
 
@@ -80,25 +83,26 @@ function App() {
     //   : "eventix-backend-hiii.onrender.com"; // כתובת השרת ב־Render
     // const ws = new WebSocket(`${wsProtocol}${wsHost}`);
 
-    const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-    const wsHost = `${wsProtocol}${process.env.REACT_APP_BACKEND_WS_URL}` || `${wsProtocol}${window.location.host}`;
-    console.log("wsHost: ", wsHost);
-    const ws = new WebSocket(wsHost);
+    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+    // const wsHost = `${wsProtocol}${process.env.REACT_APP_BACKEND_WS_URL}` || `${wsProtocol}${window.location.host}`;
+    // console.log("wsHost: ", wsHost);
+    // const ws = new WebSocket(wsHost);
+    const ws = new WebSocket('ws://localhost:8080');
 
     ws.onopen = () => {
-      console.log(':white_check_mark: התחברנו ל־WebSocket');
-      ws.send('שלום מהקליינט :tada:');
+      console.log('✅ התחברנו ל־WebSocket');
+      ws.send('שלום מהקליינט 🎉');
       setSocket(ws);
     };
     ws.onmessage = (event) => {
       console.log(':incoming_envelope: הודעה מהשרת:', event.data);
     };
     ws.onclose = () => {
-      console.log(':lock: נותק מהשרת');
+      console.log('🔒 נותק מהשרת');
       setSocket(null);
     };
     ws.onerror = (error) => {
-      console.error(':exclamation: שגיאת WebSocket:', error);
+      console.error('❗ שגיאת WebSocket:', error);
       setSocket(null);
     };
     return () => ws.close();
@@ -126,6 +130,8 @@ function App() {
               <Route path="/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/shabbat-profile" element={<ProfileSettings />} />
+              <Route path="shabbat-profile/shareLocation" element={<ShareLocationFirst />} />
+              <Route path="/invite/:accountId" element={<JoinAccountPage />} />
               <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
               <Route path='/verify' element={<AccountVerification />} />
               <Route path='/verify-profile' element={<AccountVerificationPofile />} />
@@ -147,5 +153,4 @@ function App() {
     </SocketContext.Provider>
   );
 }
-
 export default App;
