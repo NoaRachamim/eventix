@@ -1,3 +1,4 @@
+
 import { Router } from 'express';
 import { eventsController } from '../controllers/events.controller';
 import fs from 'fs';

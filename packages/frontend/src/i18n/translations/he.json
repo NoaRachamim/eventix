@@ -887,5 +887,11 @@
     "checklist_additional_locations": "נוספו {{count}} מיקומים נוספים",
     "checklist_ready_to_share": "מוכנים לשיתוף עם חברים",
     "start_planning_button": "התחילו לתכנן את השבת הזו"
+  },
+  "ShowMenu":{
+    "removeU":"האם אתה בטוח שברצונך לעזוב את האירוע?",
+    "removeAttendee":" האם אתה בטוח שברצונך להסיר את {{name}}?",
+    "removeSuccess":"המחיקה בוצעה בהצלחה",
+    "removeError":"אירעה שגיאה במחיקה"
   }
 }

@@ -908,5 +908,11 @@
     "checklist_additional_locations": "Added {{count}} additional location{{count > 1 ? 's' : ''}}",
     "checklist_ready_to_share": "Ready to share with friends",
     "start_planning_button": "Start Planning This Shabbat"
+  },
+  "ShowMenu":{
+    "removeU":"Are you sure you want to leave the event?",
+    "removeAttendee":"Are you sure you want to remove {{name}}?",
+    "removeSuccess":"The deletion was successful",
+    "removeError":"An error occurred while deleting"
   }
 }
