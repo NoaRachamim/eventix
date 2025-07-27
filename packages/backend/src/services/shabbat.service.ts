@@ -1,8 +1,9 @@
 import { getUpcomingShabbatsFromCalendar } from './calendar.service';
 import { supabase } from './database.service';
 import moment from 'moment-timezone';
-import { ShabbatDataForFrontend, LocationDataForFrontend } from '@eventix/shared/types';
+//import { ShabbatDataForFrontend, LocationDataForFrontend } from '@eventix/shared/types';
 import { getAccountIdByUserId } from '../services/users.service';
+import { LocationDataForFrontend, ShabbatDataForFrontend } from '@eventix/shared';
 
 export const shabbatService = {
     getAllUpcomingShabbats: async (
@@ -13,19 +14,15 @@ export const shabbatService = {
         try {
             //שליפת מזהה החשבון מהפונקציה בuser.service
             const accountId = await getAccountIdByUserId(userId);
-
             if (!accountId) {
                 console.warn(`User ${userId} not found or has no account_id.`);
                 return []; // אם אין accountId, אין טעם להמשיך
             }
             // קבלת שבתות מהלוח
-            const allCalendarShabbats = getUpcomingShabbatsFromCalendar(new Date(), offset + limit + 2);
-            const selectedShabbats = allCalendarShabbats.slice(offset, offset + limit);
-
+            const selectedShabbats = getUpcomingShabbatsFromCalendar(new Date(), limit, offset);
             if (selectedShabbats.length === 0) {
                 return [];
             }
-
             // שליפת מיקומי המשתמש
             const { data: locationsData, error: locationsError } = await supabase
                 .from('locations')
@@ -46,7 +43,6 @@ export const shabbatService = {
                     locations: []
                 }));
             }
-
             const userLocationIds = allUserLocations.map(loc => loc.id);
             const shabbatDatesStrings = selectedShabbats.map(s => moment(s.date).format('YYYY-MM-DD'));
 
@@ -58,7 +54,6 @@ export const shabbatService = {
                     locations: []
                 }));
             }
-
             // שליפת תוכניות (plans) לכל התאריכים הנבחרים, בלי לסנן לפי location_id
             const { data: plansData, error: plansError } = await supabase
                 .from('plans')
@@ -148,7 +143,7 @@ export const shabbatService = {
                         if (plan.status === 'going') {
                             confirmedCount++;
                             confirmedNames.push(accountName);
-                        } else if (plan.status === 'maybe') {
+                        } else if (plan.status === 'tentative') {
                             pendingCount++;
                             pendingNames.push(accountName);
                         }

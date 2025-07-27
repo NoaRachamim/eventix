@@ -238,6 +238,21 @@ export interface MenuActionsResponse extends BaseResponse {
 export interface MenuActionResponse extends BaseResponse {
   data: MenuAction;
 }
+export interface OnboardingInput {
+  name: string;
+  email: string;
+  accountName: string;
+  accountType: 'family' | 'individual';
+  mainLocation: {
+    name: string;
+    address: string;
+  };
+  additionalLocations?: {
+    name: string;
+    address: string;
+    location_type?: LocationType; // :white_check_mark: הוספת location_type
+  }[];
+}
 // מייצג משתתף בארוע עם העדפת התזונה שלו
 export interface Attendee {
     name: string;

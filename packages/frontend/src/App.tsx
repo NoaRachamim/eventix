@@ -28,17 +28,15 @@ import SignupForm from './components/Signup/SignupForm';
 import LoginPage from './components/LoginPage';
 import Login from './components/Login';
 import NavBar from './components/NavBar';
+import AcquisitionChart from './components/AcquisitionChart';
+import OnboardingFlow from './components/CreateAccount/OnboadingFlow';
 // i18n Configuration
-
-
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
-
 function App() {
   const { t } = useTranslation();
   const { i18n } = useTranslation();
   const [socket, setSocket] = useState<WebSocket | null>(null);
-
   // יוצרים את ה-theme דינמית לפי השפה הנוכחית
   const theme = useMemo(() => {
     const direction = i18n.language === 'he' ? 'rtl' : 'ltr';
@@ -48,63 +46,31 @@ function App() {
         direction,
       }, locale);
   }, [i18n.language]);
-
   useEffect(() => {
     const dir = i18n.language === 'he' ? 'rtl' : 'ltr';
     document.documentElement.dir = dir;
     document.documentElement.lang = i18n.language;
   }, [i18n.language]);
-
-  // **חיבור ל־WebSocket - הסר/י את בלוק הקוד הזה אם אינך משתמש/ת ב-WebSockets**
-  // **זה הקוד שגורם לשגיאת "WebSocket connection to 'ws://localhost:8080/' failed"**
   useEffect(() => {
-    // const ws = new WebSocket('ws://localhost:8080');
-    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-    // const wsPort = window.location.host === "localhost" ? "8080" : "10000";
-    // const ws = new WebSocket(`${wsProtocol}${window.location.host}:${wsPort}`);
-
-    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-    // const wsHost = window.location.hostname === "localhost"
-    //   ? "localhost"
-    //   : "eventix-backend-hiii.onrender.com"; // כתובת השרת ב־Render
-    // const wsPort = window.location.hostname === "localhost" ? "8080" : "10000"; // הפורט הוא 10000 בפרודקשן
-    // const ws = new WebSocket(`${wsProtocol}${wsHost}:${wsPort}`);
-
-    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-    // const wsHost = window.location.host;  // זה כבר מכסה את הדומיין והפורט
-    // const ws = new WebSocket(`${wsProtocol}${wsHost}`);
-
-    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-    // const wsHost = window.location.host === "localhost"
-    //   ? "localhost"
-    //   : "eventix-backend-hiii.onrender.com"; // כתובת השרת ב־Render
-    // const ws = new WebSocket(`${wsProtocol}${wsHost}`);
-
-    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-    // const wsHost = `${wsProtocol}${process.env.REACT_APP_BACKEND_WS_URL}` || `${wsProtocol}${window.location.host}`;
-    // console.log("wsHost: ", wsHost);
-    // const ws = new WebSocket(wsHost);
     const ws = new WebSocket('ws://localhost:8080');
-
     ws.onopen = () => {
-      console.log('✅ התחברנו ל־WebSocket');
-      ws.send('שלום מהקליינט 🎉');
+      console.log(':white_check_mark: התחברנו ל־WebSocket');
+      ws.send('שלום מהקליינט :tada:');
       setSocket(ws);
     };
     ws.onmessage = (event) => {
       console.log(':incoming_envelope: הודעה מהשרת:', event.data);
     };
     ws.onclose = () => {
-      console.log('🔒 נותק מהשרת');
+      console.log(':lock: נותק מהשרת');
       setSocket(null);
     };
     ws.onerror = (error) => {
-      console.error('❗ שגיאת WebSocket:', error);
+      console.error(':exclamation: שגיאת WebSocket:', error);
       setSocket(null);
     };
     return () => ws.close();
   }, []);
-
   return (
     <SocketContext.Provider value={socket}>
       <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
@@ -123,15 +89,14 @@ function App() {
               <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
               <Route path="/menu/:eventId" element={<MenuDisplay />} /> {/* כפילות, ניתן להסיר אחד */}
               {/* <Route path="/menu/:eventId/" element={<MenuDisplay />} /> */} {/* כפילות נוספת, ניתן להסיר */}
-
               {/* ראוטים של שבתון / מיקומים */}
               <Route path="/ShareLocationFriends" element={<ShareLocationSecond />} />
               <Route path="/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/shabbat-profile" element={<ProfileSettings />} />
-
               <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
-              <Route path="*" element={<div>404 Not Found</div>} />
+              <Route path="/shabbat-signUp" element={<OnboardingFlow />} />
+	       <Route path="*" element={<div>404 Not Found</div>} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/events" element={
                 <ThemeProvider theme={theme}>
@@ -146,6 +111,14 @@ function App() {
               <Route path="/events-statistics" element={<EventStatisticsCard />} />
               <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />
               <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
+ <Route path="/graph" element={<AcquisitionChart />} /> {/* נתיב לגרף רכישה */}
+{/* **הוספה: ראוט עבור MonthlyActiveUsersCard אם הוא דף נפרד** */}
+              {/* <Route path="/monthly-active-users-card" element={<MonthlyActiveUsersCard />} /> */}
+
+              {/* ראוטים נוספים */}
+              <Route path="/events" element={<EventsList />} />
+              {/* **חובה: ראוט 404 - חייב להיות האחרון ברשימה** */}
+              <Route path="*" element={<div>404 Not Found</div>} />
             </Routes>
           </Router>
           <ToastContainer position="top-center" autoClose={3000} aria-label="Toast notifications container" />
