@@ -238,6 +238,21 @@ export interface MenuActionsResponse extends BaseResponse {
 export interface MenuActionResponse extends BaseResponse {
   data: MenuAction;
 }
+export interface OnboardingInput {
+  name: string;
+  email: string;
+  accountName: string;
+  accountType: 'family' | 'individual';
+  mainLocation: {
+    name: string;
+    address: string;
+  };
+  additionalLocations?: {
+    name: string;
+    address: string;
+    location_type?: LocationType; // :white_check_mark: הוספת location_type
+  }[];
+}
 // מייצג משתתף בארוע עם העדפת התזונה שלו
 export interface Attendee {
     name: string;
@@ -260,6 +275,7 @@ export interface AccountUser {
   export interface UsersInAccountResponse {
     success: boolean;
     accountName: string;
+    accountId: string;
     data: AccountUser[];
     error?: string;
   }
@@ -338,4 +354,9 @@ export interface Location {
   address: string;
   location_type: 'home' | 'parents' | 'inlaws' | 'other';  // שים לב: location_type
 }
-//# sourceMappingURL=types.d.ts.map
+
+export interface GetAccountNameResponse {
+  success: boolean;
+  data: string | [];
+  error?: string;
+}

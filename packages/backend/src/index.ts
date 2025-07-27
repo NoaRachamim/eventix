@@ -22,6 +22,7 @@ import accountsRouter from './routes/accounts.router';
 import connecctionLocationsRouter from './routes/connectionLocations.router';
 import userActivityRoutes from './routes/user_activity.router';
 import usersRoutes from './routes/users.router';
+import onboardingRoutes from './routes/onboarding.routes';
 import './services/socket.service';
 import statisticsRoutes from './routes/plans.routes';
 import mealTrainRouter from './routes/meal_train.router';
@@ -47,6 +48,7 @@ app.use(cookieParser());
 
 
 // Routes
+app.use('/api/onboarding', onboardingRoutes);
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
 app.use('/api/auth', authRoutes); 
@@ -92,16 +94,6 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use('/api/locations',accountsRouter);
 
 app.use('/api/connectionLocations',connecctionLocationsRouter);
-
-
-// עבור כל בקשה שלא תואמת ל-API routes, החזר את קובץ index.html של ה-React
-// app.get('*', (req, res) => {
-//   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups'); // ודאי שהכותרת מוגדרת גם כאן
-//   res.sendFile(path.join(__dirname, '../../frontend/build', 'index.html'));
-// });
-// Routes
-
-
 
 
 // Start server
