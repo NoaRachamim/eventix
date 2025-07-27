@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { getShabbatList } from '../../services/shabbatService'; // נניח שזו פונקציה שיכולה לקבל offset ו-limit
 import { ShabbatDataForFrontend } from '@eventix/shared';
