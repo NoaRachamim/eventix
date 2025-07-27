@@ -21,7 +21,7 @@ export function setupReminderCronJob() {
 export function setupMealTrainReminderCronJob() {
   console.log('[🕒] הגדרת משימת קרון לשליחת תזכורות רכבת הארוחות...');
 
-  cron.schedule('0 16 * * *', async () => { // כל יום בשעה 8:00
+  cron.schedule('0 8 * * *', async () => { // כל יום בשעה 8:00
     console.log('[📧] בדיקת תזכורות רכבת הארוחות...');
 
     try {

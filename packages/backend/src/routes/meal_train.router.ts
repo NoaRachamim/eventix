@@ -5,8 +5,8 @@ import { authMiddleware } from '../middlewares/authMiddleware';
 const router = express.Router();
 
 router.get('/',authMiddleware, MealTrainController.getMealTrains);
-router.post('/send-admin-reminder',MealTrainController.sendAdminReminder);
-router.post('/send-participant-reminder', MealTrainController.sendParticipantReminder);
+// router.post('/send-admin-reminder',MealTrainController.sendAdminReminder);
+// router.post('/send-participant-reminder', MealTrainController.sendParticipantReminder);
 router.get('/:mealTrainId/dates', MealTrainController.getMealTrainDates);
 router.post('/', MealTrainController.createMealTrainController);
 router.get('/my/:mealTrainId', authMiddleware, MealTrainController.getMyMealTrainById);

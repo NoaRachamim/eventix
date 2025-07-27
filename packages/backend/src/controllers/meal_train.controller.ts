@@ -97,27 +97,27 @@ export const MealTrainController = {
       console.error(error); res.status(500).json({ message: 'Server error' });
     }
   },
-  // תזכורת למנהל
-  async sendAdminReminder(req: Request, res: Response) {
-    try {
+  // // תזכורת למנהל
+  // async sendAdminReminder(req: Request, res: Response) {
+  //   try {
       
-      await sendAdminReminder();
-      res.json({ success: true });
-    } catch (error: any) {
-      res.status(500).json({ success: false, error: error.message });
-    }
-  },
+  //     await sendAdminReminder();
+  //     res.json({ success: true });
+  //   } catch (error: any) {
+  //     res.status(500).json({ success: false, error: error.message });
+  //   }
+  // },
 
-  // תזכורת למשתתף
-  async sendParticipantReminder(req: Request, res: Response) {
-    try {
+  // // תזכורת למשתתף
+  // async sendParticipantReminder(req: Request, res: Response) {
+  //   try {
     
-      await sendParticipantsRemindersByPreference();
-      res.json({ success: true });
-    } catch (error: any) {
-      res.status(500).json({ success: false, error: error.message });
-    }
-  },
+  //     await sendParticipantsRemindersByPreference();
+  //     res.json({ success: true });
+  //   } catch (error: any) {
+  //     res.status(500).json({ success: false, error: error.message });
+  //   }
+  // },
 
   async getMealTrainDates(req: Request, res: Response) {
   try {
