@@ -53,13 +53,15 @@ function App() {
     document.documentElement.lang = i18n.language;
   }, [i18n.language]);
   useEffect(() => {
-    const host =
-      process.env.NODE_ENV === 'production'
-        ? 'wss://eventix-backend-hiii.onrender.com:10000'
-        : 'ws://localhost:8080';
-        console.log("host: ", host);
+    // const host =
+    //   process.env.NODE_ENV === 'production'
+    //     ? 'wss://eventix-backend-hiii.onrender.com:10000'
+    //     : 'ws://localhost:8080';
+    //     console.log("host: ", host);
         
-    const ws = new WebSocket(host);
+    // const ws = new WebSocket(host);
+    const ws = new WebSocket('ws://localhost:8080');
+
     ws.onopen = () => {
       console.log(':white_check_mark: התחברנו ל־WebSocket');
       ws.send('שלום מהקליינט :tada:');
