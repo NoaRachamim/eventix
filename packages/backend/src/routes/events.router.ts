@@ -1,3 +1,4 @@
+
 import { Router } from 'express';
 import { eventsController } from '../controllers/events.controller';
 import fs from 'fs';
@@ -36,7 +37,9 @@ router.get('/:id',authMiddleware, eventsController.getEventById);
 
 router.get('/:eventId/attendees', eventsController.getEventAttendees);
 
-router.get('/getAllEventsForUser',eventsController.getAllEventsForUser);
+// router.get("/dashboard", authMiddleware, (req, res) => {
+//   res.json({ message: `Hello ${req.params?.email}` });
+// });
 
 //יצירת אירוע חדש
 router.post(
