@@ -1,12 +1,9 @@
 import { Request, Response } from 'express';
-<<<<<<< HEAD
-import { countUsersWithMoreThanTwoEvents, getAllEventsForUser, getCompletedEvents, getEventsCreatedThisMonth, getMonthlyEventCreationStats, getUserEventsWithFilter } from '../services/events.service';
+import {  getAllEventsForUser, getUserEventsWithFilter } from '../services/events.service';
 import {EventsUserResponse, MealType } from '@eventix/shared';
-import { getEventPreviewHtml } from '../services/events.service';
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent ,createEventShareLink} from '../services/events.service';
-=======
+
+
 import { countUsersWithMoreThanTwoEvents, createEvent, createEventShareLink, deleteEvent, getAllEvents, getCompletedEvents, getEventAttendees, getEventById, getEventPreviewHtml, getEventsCreatedThisMonth, getMonthlyEventCreationStats, getParticipantOfEvent, handleJoinEvent, updateEvent } from '../services/events.service';
->>>>>>> 1cbd8060f7b2ca518b404de1c9ca9a2b327fd920
 // import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 // import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
 import { AttendeesResponse, EventResponse, EventsResponse, UserEvent } from '@eventix/shared';
@@ -340,7 +337,7 @@ createEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
     const pageSize = parseInt(req.query.pageSize as string) || 150;
     const { page: _p, pageSize: _ps, ...eventFilters } = req.query;
 
-    const result = await getUserEventsWithFilter(req, res, eventFilters);
+    const result = await getUserEventsWithFilter(req, eventFilters);
 
     if (!result.success) {
       return res.status(401).json(result);

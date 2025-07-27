@@ -1,5 +1,4 @@
 import { Event } from '@eventix/shared';
-import TablePagination from '@mui/material/TablePagination';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -14,11 +13,8 @@ import Swal from 'sweetalert2';
 import EventCreateModeDialog from './templatesDialog'; // ton dialog de choix
 import { EventTemplate } from './eventTemplates'; // adapte le chemin si besoin
 import Form from './Form'; // <-- c'est ton vrai composant de formulaire
-<<<<<<< HEAD
 import TablePagination from '@mui/material/TablePagination';
 import { FaUserCircle } from 'react-icons/fa';
-=======
->>>>>>> 1cbd8060f7b2ca518b404de1c9ca9a2b327fd920
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const UserIcon = FaUserCircle as React.FC;
@@ -46,20 +42,15 @@ function EventsList() {
 
       setLoading(true);
       setError(null);
-<<<<<<< HEAD
       // const response = await eventService.getEvents(page, perPage);
-          const response = await eventService.getUserEventsWithFilter({
+      const response = await eventService.getUserEventsWithFilter({
              page: page,
   pageSize: perPage,
     });
     debugger
-=======
-      const response = await eventService.getEvents(page, perPage);
->>>>>>> 1cbd8060f7b2ca518b404de1c9ca9a2b327fd920
       if (response.success) {
         console.log("response data",response.data)
         const fetchedEvents = response.data;
-<<<<<<< HEAD
         
         setEvents(response.data);
         setTotalPages(response.totalPages || 1);
@@ -68,26 +59,6 @@ function EventsList() {
        
       }
       else {
-=======
-        setEvents(fetchedEvents);
-        setTotalPages(response.totalPages || 1);
-        setCurrentPage(page);
-        setTotalItem(response.totalItems);
-
-        const upcoming: Event[] = [];
-        const past: Event[] = [];
-        const now = new Date();
-        for (const event of fetchedEvents) {
-          if (new Date(event.datetime) > now) {
-            upcoming.push(event);
-          } else {
-            past.push(event);
-          }
-        }
-        setUpcomingEvents(upcoming);
-        setPastEvents(past);
-      } else {
->>>>>>> 1cbd8060f7b2ca518b404de1c9ca9a2b327fd920
         setError('Failed to fetch events');
       }
     } catch (err) {

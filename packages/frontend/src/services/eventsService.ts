@@ -36,16 +36,12 @@ export interface SharedEventResponse {
     accessLevel: AccessLevel;
   };
 }
-<<<<<<< HEAD
 export interface EventWithUserInfo extends Event, UserEventInfo { }
 interface JoinEventResponse {
   success: boolean;
   data: Event;
   error?: string;
 }
-=======
-
->>>>>>> 1cbd8060f7b2ca518b404de1c9ca9a2b327fd920
 interface UserEventsResponse {
   success: boolean;
   data: (Event & { role: string })[];
@@ -280,49 +276,6 @@ getCompletedEvents: async (): Promise<Event[]> => {
   },
 
 
-  getUserEventsWithFilter: async (
-    page: number = 1,
-    limit: number = PAGE_SIZE_DEFAULT,
-    filters: Record<string, any> = {}
-  ): Promise<{
-    success: boolean;
-    data: (Event & { role: string })[];
-    totalPages: number;
-    currentPage: number;
-    totalItems: number;
-  }> => {
-    // בניית query string עם page, limit ושאר המסננים
-    const params = new URLSearchParams({
-      page: page.toString(),
-      pageSize: limit.toString(),
-      ...filters,
-    });
-
-    const response = await fetch(`/api/user/events?${params.toString()}`, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-
-      },
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to fetch user events');
-    }
-
-    const json: UserEventsResponse = await response.json();
-
-    const totalItems = json.total ?? 0;
-    const totalPages = Math.max(1, Math.ceil(totalItems / limit));
-
-    return {
-      success: json.success,
-      data: json.data,
-      totalPages,
-      currentPage: page,
-      totalItems,
-    };
-  },
 
   //אנליטיקות
   getEventsCreatedThisMonth: async (): Promise<any> => {
