@@ -105,19 +105,19 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
 
     const handleRemove = async (attendeeId: string, attendeeName: string, isSelf: boolean) => {
         const confirmMessage = isSelf
-            ? 'האם אתה בטוח שברצונך לעזוב את האירוע?'
-            : `האם אתה בטוח שברצונך להסיר את ${attendeeName}?`;
+            ? t('ShowMenu.removeU')
+            : t('ShowMenu.removeAttendee').replace('{{name}}', attendeeName);
 
         const confirmed = window.confirm(confirmMessage);
         if (!confirmed) return;
 
         try {
             await deleteRequest(`/user_events/remove-user?userIdToDelete=${attendeeId}&eventId=${eventId}`);
-            toast.success('המחיקה בוצעה בהצלחה');
+            toast.success(t('ShowMenu.removeSuccess'));
             setParticipants((prev) => prev ? prev.filter((p) => p.id !== attendeeId) : null);
         } catch (error) {
             console.error(error);
-            toast.error('אירעה שגיאה במחיקה');
+            toast.error(t('ShowMenu.removeError'));
         }
     };
 
