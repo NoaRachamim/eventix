@@ -300,15 +300,10 @@ function EventsList() {
               </table>
             )}
           </div>
-        ) : (
-          <div style={{ textAlign: 'center', padding: '20px', color: '#666' }}>
-            {t('EventList.there are no upcoming events')}
-          </div>
-        )}
+        ) : null}
         {/* אירועים קודמים */}
         {PastEvents.length > 0 ? (
           <div>
-            <h2 style={{ marginBottom: '16px' }}>{t('EventList.past events')}</h2>
             {viewMode === 'cards' ? (
               <div
                 style={{
@@ -382,11 +377,7 @@ function EventsList() {
               </table>
             )}
           </div>
-        ) : (
-          <div style={{ textAlign: 'center', padding: '20px', color: '#666' }}>
-            {t('EventList.there are no previous events')}
-          </div>
-        )}
+        ) : null}
         {error && (
           <div style={{
             padding: '12px',
