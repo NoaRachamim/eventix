@@ -113,7 +113,7 @@ const ProfileSettings: React.FC = () => {
         setLocations(res.data);
       })
       .catch((err) => handleError(err, 'locations'));
-  }, []);
+  }, [handleError]);
 
 
 
@@ -176,11 +176,25 @@ const ProfileSettings: React.FC = () => {
         <div className="bg-white rounded-xl shadow mb-5 overflow-hidden">
           <div className="flex justify-between items-center border-b border-gray-100 px-5 py-4">
             <div className="text-base font-semibold text-gray-800">{t('ProfileSetting.my_locations')}</div>
-            <button onClick={() => {
-              setLocationToEdit(null);
-              setIsModalOpen(true);
-            }} className="bg-blue-600 hover:bg-blue-800 text-white text-sm font-semibold py-1.5 px-4 rounded-full">{t('ProfileSetting.add')}</button>
+            <div className="flex gap-2">
+              <button
+                onClick={() => {
+                  setLocationToEdit(null);
+                  setIsModalOpen(true);
+                }}
+                className="bg-blue-600 hover:bg-blue-800 text-white text-sm font-semibold py-1.5 px-4 rounded-full"
+              >
+                {t('ProfileSetting.add')}
+              </button>
+              <button
+                onClick={() => navigate('shareLocation')}
+                className="bg-blue-600 hover:bg-blue-800 text-white text-sm font-semibold py-1.5 px-4 rounded-full"
+              >
+                {t('ProfileSetting.sharing_location')}
+              </button>
+            </div>
           </div>
+
           <div className="px-5 pb-4">
             {locations?.map((loc, i) => {
               let icon = '📍';

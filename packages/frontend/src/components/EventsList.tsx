@@ -1,19 +1,18 @@
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import eventService from '../services/eventsService';
 import { Event } from '@eventix/shared';
-import EventCard from './EventCard';
+import TablePagination from '@mui/material/TablePagination';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import 'react-tooltip/dist/react-tooltip.css';
-import eventsService from '../services/eventsService';
-import { fetchAuthenticatedUser } from '../services/usersService';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import 'react-tooltip/dist/react-tooltip.css';
 import Swal from 'sweetalert2';
-import EventCreateModeDialog from './templatesDialog'; // ton dialog de choix
+import { default as eventService, default as eventsService } from '../services/eventsService';
+import { fetchAuthenticatedUser } from '../services/usersService';
+import EventCard from './EventCard';
 import { EventTemplate } from './eventTemplates'; // adapte le chemin si besoin
 import Form from './Form'; // <-- c'est ton vrai composant de formulaire
-import TablePagination from '@mui/material/TablePagination';
+import EventCreateModeDialog from './templatesDialog'; // ton dialog de choix
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [events, setEvents] = useState<Event[]>([]);
@@ -47,7 +46,7 @@ function EventsList() {
         setTotalPages(response.totalPages || 1);
         setCurrentPage(page);
         setTotalItem(response.totalItems);
-        console.log(" current page", page, "total pages", totalPages, "events", events)
+        // console.log(" current page", page, "total pages", totalPages, "events", events)
         const upcoming: Event[] = [];
         const past: Event[] = [];
         const now = new Date()
@@ -61,8 +60,8 @@ function EventsList() {
         }
         setUpcomingEvents(upcoming);
         setPastEvents(past);
-        console.log("upcoming events", Upcomingevents)
-        console.log("past events", PastEvents)
+        // console.log("upcoming events", Upcomingevents)
+        // console.log("past events", PastEvents)
       }
       else {
         setError('Failed to fetch events');

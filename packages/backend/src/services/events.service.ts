@@ -1,8 +1,6 @@
-import { Attendee, Event } from '@eventix/shared/src/types';
+import { Event , Attendee , MealType ,UserEventRole  } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
-import { UserEventRole } from '@eventix/shared';
-import { MealType } from '@eventix/shared';
 // import { log } from 'console';
 import { sendMail } from '../services/email.Service';
 // טבלת האירועים
@@ -622,9 +620,34 @@ export async function createEventShareLink(
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(link)}`;
   return whatsappUrl;
 }
+export async function getMonthlyEventCreationStats(year?: number): Promise<{ month: number; count: number }[]> {
+  const targetYear = year || new Date().getFullYear();
+
+  const { data, error } = await supabase
+    .from('events')
+    .select(`created_at`, { count: 'exact' })   
+    .gte('created_at', `${targetYear}-01-01`)
+    .lt('created_at', `${targetYear + 1}-01-01`);
+
+  if (error) {
+    throw new Error(error.message);
+  }
 
 
+  const monthlyCounts: { [key: number]: number } = {};
 
+  data?.forEach(event => {
+    const month = new Date(event.created_at).getMonth() + 1; // החודש (1-12)
+    monthlyCounts[month] = (monthlyCounts[month] || 0) + 1;
+  });
+
+  const result = Array.from({ length: 12 }, (_, i) => ({
+    month: i + 1,
+    count: monthlyCounts[i + 1] || 0,
+  }));
+
+  return result;
+}
 //אנליטיקות
 export async function getEventsCreatedThisMonth(): Promise<any> {
   const currentDate = new Date();

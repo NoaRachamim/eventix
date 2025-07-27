@@ -77,7 +77,7 @@ export default function AccountVerificationPofile() {
                 const response = await verifyCode(userId, email, code);
                 if (response) {
                     localStorage.setItem("changEmail", email);
-                    toast.success(t('account_verification.verify_code.success'));
+                    toast.success(t('account_verification.verify_code.success2'));
                     setTimeout(() => navigate('/events'), 5000);
                 } else {
                     toast.error(t('account_verification.verify_code.error'));

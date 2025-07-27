@@ -3,7 +3,7 @@ import { enUS, heIL } from '@mui/material/locale';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { createContext, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
+import { Route, BrowserRouter as Router, Routes } from 'react-router-dom'; // ניתן להשאיר את זה כאן או להסיר את הכפילות
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import './App.css';
@@ -11,23 +11,24 @@ import './App.css';
 // ייבוא קומפוננטות - מסודר לפי אלפביתי
 import AcquisitionChart from './components/AcquisitionChart';
 import Analytics from './components/Analytics';
-import AppHome from './components/HomePage';
+
 import EventDetails from './components/EventDetails';
 import EventShareRouter from './components/EventShare/EventShareRouter';
-import EventStatisticsCard from './components/EventsStatistics';
 import EventsList from './components/EventsList';
+import EventStatisticsCard from './components/EventsStatistics';
 import GeneralStatisticsCard from './components/GeneralStatistics';
+import AppHome from './components/HomePage'; // שם הקובץ: HomePage.tsx
 import Login from './components/Login';
 import LoginPage from './components/LoginPage';
 import MealsStatisticsCard from './components/MealsStatistics';
 import MenuDisplay from './components/MenuDisplay';
-import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
+import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp'; // ייבוא זה נחוץ
 import NavBar from './components/NavBar';
 import ProfileSettings from './components/Shabatix/ProfileSetting';
 import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
-import ShabbatStatisticsCard from './components/ShabbatStatistics';
 import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
 import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
+import ShabbatStatisticsCard from './components/ShabbatStatistics';
 import ShareRemindersScreen from './components/ShareRemindersScreen';
 import SignupForm from './components/Signup/SignupForm';
 import AccountVerification from './components/Signup/emailVerification';
@@ -57,7 +58,33 @@ function App() {
 
   // חיבור ל־WebSocket
   useEffect(() => {
-    const ws = new WebSocket('ws://localhost:8080');
+    // const ws = new WebSocket('ws://localhost:8080');
+    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+    // const wsPort = window.location.host === "localhost" ? "8080" : "10000";
+    // const ws = new WebSocket(`${wsProtocol}${window.location.host}:${wsPort}`);
+
+    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+    // const wsHost = window.location.hostname === "localhost"
+    //   ? "localhost"
+    //   : "eventix-backend-hiii.onrender.com"; // כתובת השרת ב־Render
+    // const wsPort = window.location.hostname === "localhost" ? "8080" : "10000"; // הפורט הוא 10000 בפרודקשן
+    // const ws = new WebSocket(`${wsProtocol}${wsHost}:${wsPort}`);
+
+    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+    // const wsHost = window.location.host;  // זה כבר מכסה את הדומיין והפורט
+    // const ws = new WebSocket(`${wsProtocol}${wsHost}`);
+
+    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+    // const wsHost = window.location.host === "localhost"
+    //   ? "localhost"
+    //   : "eventix-backend-hiii.onrender.com"; // כתובת השרת ב־Render
+    // const ws = new WebSocket(`${wsProtocol}${wsHost}`);
+
+    const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+    const wsHost = `${wsProtocol}${process.env.REACT_APP_BACKEND_WS_URL}` || `${wsProtocol}${window.location.host}`;
+    console.log("wsHost: ", wsHost);
+    const ws = new WebSocket(wsHost);
+
     ws.onopen = () => {
       console.log(':white_check_mark: התחברנו ל־WebSocket');
       ws.send('שלום מהקליינט :tada:');

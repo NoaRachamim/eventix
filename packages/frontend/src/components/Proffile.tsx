@@ -70,7 +70,7 @@ function EditableField({
       localStorage.setItem("userEmail", val);
     }
   };
-  
+
   const navigate = useNavigate();
   const handleVerifyEmail = () => {
     onValidate(tempValue); // שמירה על הלוגיקה הקודמת
@@ -139,7 +139,7 @@ function EditableField({
             )}
 
             {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
-            
+
             <div className="flex items-center justify-between space-x-2">
               <XIcon
                 onClick={() => {
@@ -195,9 +195,9 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   const [password, setPassword] = useState<string | null>(null);
   const [isSaveDisabled, setIsSaveDisabled] = useState(false);
 
- 
 
-   useEffect(() => {
+
+  useEffect(() => {
     const savedEmail = localStorage.getItem("userEmail");
     if (savedEmail) {
       setNewEmail(savedEmail);
@@ -206,9 +206,9 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
 
   useEffect(() => {
     const emailChanged = isEmailChanged();
-
+    console.log("isSaveButtonDisabled", isSaveButtonDisabled)
     setIsSaveButtonDisabled(!emailChanged);
-
+    console.log("isSaveButtonDisabled", isSaveButtonDisabled)
   }, [newEmail, email]);
 
   useEffect(() => {
@@ -239,6 +239,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     return () => clearInterval(intervalId); // ניקוי ה-interval כשקומפוננטה מתפרקת
   }, [changeEmail]);
 
+  const backendUrl = process.env.REACT_APP_BACKEND_URL;
 
   function hexToString(hex: string): string {
     if (hex.startsWith('\\x')) {
@@ -286,7 +287,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
       }
     }
     loadUser();
-  }, []);
+  }, [t]);
 
   const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
@@ -298,7 +299,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     try {
       const formData = new FormData();
       formData.append("image", selectedFile);
-      const uploadUrl = `http://localhost:3001/api/users/${userId}/uploadImage`;
+      const uploadUrl = `${backendUrl}/api/users/${userId}/uploadImage`;
       await axios.post(uploadUrl, formData, {
         withCredentials: true,
         headers: { 'Content-Type': 'multipart/form-data' },
@@ -368,7 +369,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
 
         setTimeout(() => {
 
-          navigate("/login");
+          navigate("/");
         }, 5000);
       }
     } catch (error: any) {
@@ -436,7 +437,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
       className="p-6 bg-white min-h-screen text-right font-sans w-full px-4"
       dir="rtl"
     >
-      
+
       {!embedded && (
         <h2 className="text-2xl text-green-700 font-bold text-center mb-8">
           {t('Profile.profile settings')}
@@ -612,7 +613,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
           <button
             onClick={handleSaveAll}
             disabled={isSaveButtonDisabled}
-            className={`w-full sm:w-auto flex items-center justify-center gap-2 ${isSaveDisabled ? 'bg-gray-400' : 'bg-green-700'} text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto`}
+            className={`${isSaveButtonDisabled ? 'bg-gray-400 cursor-not-allowed' : 'bg-green-700'} text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto`}
           >
             {isSaving ? <LoaderIcon className="animate-spin" /> : <SaveIcon width={20} height={20} />}
           </button>

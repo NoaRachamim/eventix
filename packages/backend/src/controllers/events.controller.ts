@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { createEvent, createEventShareLink, deleteEvent, getAllEvents, getCompletedEvents, getEventAttendees, getEventById, getEventPreviewHtml, getEventsCreatedThisMonth, getParticipantOfEvent, handleJoinEvent, updateEvent } from '../services/events.service';
+import { createEvent, createEventShareLink, deleteEvent, getAllEvents, getCompletedEvents, getEventAttendees, getEventById, getEventPreviewHtml, getEventsCreatedThisMonth, getMonthlyEventCreationStats, getParticipantOfEvent, handleJoinEvent, updateEvent } from '../services/events.service';
 // import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 // import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
 import { AttendeesResponse, EventResponse, EventsResponse, MealType, UserEvent } from '@eventix/shared';
@@ -352,7 +352,7 @@ export const eventsController = {
       console.error("Controller error:", err);
       res.status(500).json({ error: "Internal server error" });
     }
-  }
+  },
   //,
 //   getUserEventsWithFilter: async (req: Request & { user?: any }, res: Response) => {
 //   try {
@@ -451,8 +451,19 @@ export const eventsController = {
 //     res.status(500).json({ success: false, error: error.message, data: [] });
 //   }
 // }
+ getMonthlyEventStats: async (req: Request, res: Response) => {
+    try {
+      // אפשר לקבל פרמטר שנה מה-query, ברירת מחדל לשנה הנוכחית
+      const year = parseInt(req.query.year as string) || new Date().getFullYear();
+      const stats = await getMonthlyEventCreationStats(year);
+      res.json({ success: true, year, data: stats });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
 
+  
+
+ 
 };
-
-
 

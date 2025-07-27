@@ -12,7 +12,7 @@ function NavBar() {
     const [profileImage, setProfileImage] = useState<string | null>(null);
     const { user } = useAuth();
     const location = useLocation();
-    const seeProfile = !["/", "/register"].includes(location.pathname);
+    const seeProfile = !["/", "/register","/verify"].includes(location.pathname);
 
     const handleAddActivity = async (appName: string) => {
         try {
@@ -25,11 +25,14 @@ function NavBar() {
         }
     };
 
-    useEffect(() => {
+  useEffect(() => {
         const appName = getAppNameFromPath(location.pathname); // פונקציה שתמצא את השם המתאים
         if(appName === 'Events' || appName === 'Shabbat' || appName === 'MealTrain' ){
             handleAddActivity(appName);  // כאן תוכל לשים את שם האפליקציה או הערך המתאים
         }
+        if(location.pathname !== "/verify-profile"){
+            setIsProfileOpen(false);
+        }    
     }, [location.pathname]);
 
     // פונקציה שמחזירה את שם האפליקציה לפי ה-pathname

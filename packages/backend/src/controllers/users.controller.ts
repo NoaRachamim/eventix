@@ -8,7 +8,7 @@ import { OAuth2Client } from 'google-auth-library';
 import { supabase } from '../services/database.service';
 import { UserEventService } from '../services/event_user.service';
 import crypto from "crypto";
-import { checkUserIdExists, insertUserToEmailV, updateUserEmail } from "../services/users.service";
+import { calculateEventDistribution, checkUserIdExists, getNewUsersCount, insertUserToEmailV, updateUserEmail } from "../services/users.service";
 import { sendMail } from "../services/email.Service";
 import {
   getUserIdByEmail,
@@ -553,7 +553,32 @@ export const usersController = {
       return res.status(500).json({ success: false, message: 'Failed to remove image' });
     }
   },
-  getUserAccountNumber: async (req: Request, res: Response) => {
+
+  getNewUsersCount: async (req: Request, res: Response) => {
+    try {
+      const count = await getNewUsersCount();
+      console.log(`Number of new users this month: ${count}`);
+      return res.status(200).json({ success: true, count });
+    } catch (error) {
+      console.error('Error retrieving user count:', error);
+        return res.status(500).json({ success: false, error: 'Error retrieving user count' });
+    }
+  },
+getEventDistribution: async (req: Request, res: Response): Promise<void> => {
+  console.log("Fetching event distribution data...");
+    try {
+        const distribution = await calculateEventDistribution();
+        res.json(distribution);
+    } catch (error) {
+        // נניח שהשגיאה היא מסוג Error
+        if (error instanceof Error) {
+            res.status(500).json({ error: error.message });
+        } else {
+            res.status(500).json({ error: 'An unknown error occurred' });
+        }
+    }
+},
+  getUserAccountNumber:async(req: Request, res: Response)=>{
     try {
       const userId = req.params.id;
       const accountIds = await getAccount(userId);

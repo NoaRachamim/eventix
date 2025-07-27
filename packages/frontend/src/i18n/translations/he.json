@@ -14,6 +14,18 @@
     "Shabbat_Button": "שבתות",
     "Meals_Button": "ארוחות"
   },
+  "Decision": {
+  "parasha": "{{parasha}}",
+  "title": "איפה להיות בשבת הזו?",
+  "count_people": "{{count}} אנשים מתכננים להיות כאן",
+  "priority_people": "⭐ אנשים בעדיפות",
+  "other_people": "חברים נוספים",
+  "confirm_button": "אשרו: נהיה ב{{location}}",
+  "maybe_button": "אולי: אולי ב{{location}}",
+  "no_data": "אין נתוני שבת להצגה.",
+  "error_saving": "שגיאה בעדכון התכנון",
+  "save_failed": "שגיאה בשמירת התוכנית: {{message}}"
+},
   "Analytics": {
     "title_general": "סטטיסטיקות כלליות",
     "description_general": "צפה בנתונים ובסטטיסטיקות של הפעילות במערכת",
@@ -244,6 +256,11 @@
     "participants": "מספר המשתתפים",
     "copyLink": "העתק קישור",
     "linkCopied": "הקישור הועתק"
+  },
+  "NewUsersCard": {
+    "title": "משתמשים חדשים החודש",
+    "description": "משתמשים חדשים שנרשמו החודש",
+    "no_users": "אין משתמשים חדשים ב-30 הימים האחרונים"
   },
   "CreateMealTrain": {
     "next": "המשך",
@@ -504,21 +521,33 @@
       "subject": "קוד האימות לאתר",
       "text": "קוד האימות שלך:",
       "success": "קוד האימות נשלח בהצלחה!",
-      "error": "שגיאה בשליחת המייל, בדוק בפרטים האם המייל תקין"
+      "error": "שגיאה בשליחת האימייל, בדוק בפרטים האם האימייל תקין"
     },
     "verify_code": {
       "existing_code": "יש להזין קוד אימות",
       "success": "הקוד אומת בהצלחה, החשבון נשמר!",
+      "success2":"הקוד אומת בהצלחה!",
       "error": "אימות הקוד נכשל, נסה שנית"
     },
     "title": "אימות חשבון",
-    "sent_Email": "קוד אימות נשלח לאימייל שלך",
+    "sent_Email": "שליחת קוד אימות לאימייל שלך",
     "verification_code": "קוד אימות",
-    "enter_code": "הכנס/י קוד שקיבלת במייל",
+    "enter_code": "הכנס/י קוד שקיבלת באימייל",
     "is_verifying": {
       "click": "אימות הקוד",
       "on_click": "מאמת..."
     },
+    "changeEmail":{
+      "to":" לשינוי האימייל",
+      "new_email":" אימייל חדש",
+      "enter_email":"הכנס אימייל חדש",
+      "change":"שינוי האימייל",
+      "back":"חזרה",
+       "success":"האיימיל עודכן בהצלחה!",
+      "error":"שינוי המייל נכשל."
+
+    }
+  },
     "ProfileSetting": {
       "title": "פרופיל והגדרות",
       "account_members": "חברי החשבון",
@@ -573,6 +602,29 @@
       "failedToFetchData": "אירעה שגיאה בעת בקשת הנתונים",
       "unexpectedError": "אירעה שגיאה לא צפויה",
       "noData": "אין נתונים"
-    }
+      
+    },
+  
+  "PlatformAdoptionRateCard":{
+    "title":"אחוז משתמשים מרובי אפליקציות",
+    "description":"אחוז המשתמשים הפעילים בשתי אפליקציות או יותר מתוך כלל המשתמשים"
+  },
+  
+  "deleting_account": {
+    "confirm": "מחיקת החשבון שלך תמחק את כל הנתונים שלך לצמיתות. האם אתה בטוח שברצונך להמשיך?",
+    "email_subject": "מחיקת חשבון",
+    "email_body": "החשבון שלך נמחק בהצלחה.",
+    "success_message": "!החשבון נמחק בהצלחה",
+    "error_message": "משהו השתבש. אנא נסה שוב."
+  },
+  
+  "update_details": {
+    "name_error": "השם חייב להכיל רק אותיות בעברית או אנגלית.",
+    "email_error": "אימייל לא תקין.",
+    "success_message": "!כל השינויים נשמרו בהצלחה",
+    "error_message": "משהו השתבש. אנא נסה שוב."
   }
 }
+
+
+

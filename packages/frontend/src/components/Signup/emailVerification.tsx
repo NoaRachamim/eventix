@@ -38,8 +38,6 @@ export default function AccountVerification() {
                 setUserId(user.id); // שמירת מזהה המשתמש
                 await insertUserToEmailVerify(user.id, from);
             } catch (error) {
-                console.error("Error initializing user verification:", error);
-                toast.error(t('account_verification.user_fetch_error'));
                 navigate("/login");
             }
         };
@@ -114,17 +112,17 @@ export default function AccountVerification() {
            
             if (success) {
                // הודעת הצלחה
-                toast.success(t('account_verification.email_update.success')); 
+                toast.success(t('account_verification.changeEmail.success')); 
                 setTimeout(() => {
                     setIsEditingEmail(false);
                 }, 5000);// הודעת הצלחה
                 // חזרה לכרטיס הקודם
                 setNewEmail(""); // ניקוי השדה
             } else {
-                toast.error(t('account_verification.email_update.error')); // הודעת שגיאה
+                toast.error(t('account_verification.changeEmail.error')); // הודעת שגיאה
             }
         } catch (error) {
-            toast.error(t('account_verification.email_update.error')); // הודעת שגיאה במקרה של חריגה
+            toast.error(t('account_verification.changeEmail.error')); // הודעת שגיאה במקרה של חריגה
         }
     };
 
@@ -177,7 +175,7 @@ export default function AccountVerification() {
                         className="text-blue-500 underline mt-4"
                     >
                         <br></br>
-                        לשינוי המייל
+                            {t("account_verification.changeEmail.to")}
                     </a>
                 </div>
             )}
@@ -185,27 +183,27 @@ export default function AccountVerification() {
             {isEditingEmail && (
                 <div className="absolute bg-white shadow-lg rounded-xl p-4 w-[90%] max-w-md z-20 mt-4">
                     <label className="block font-semibold mb-2 text-gray-800">
-                        אימייל חדש
+                       {t("account_verification.changeEmail.new_email")}
                     </label>
                     <input
                         type="email"
                         value={newEmail}
                         onChange={e => setNewEmail(e.target.value)}
                         className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
-                        placeholder="הכנס אימייל חדש"
+                        placeholder={t("account_verification.changeEmail.enter_email")}
                     />
                     <button
                         onClick={handleSaveEmail}
                         className="w-full flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mt-4"
                     >
-                        לשינוי
+                        {t("account_verification.changeEmail.change")}
                     </button>
                     <a
                         href="#"
                         onClick={() => setIsEditingEmail(false)}
                         className="text-red-500 underline mt-2 block text-center"
                     >
-                        חזרה
+                        {t("account_verification.changeEmail.back")}
                     </a>
                 </div>
             )}

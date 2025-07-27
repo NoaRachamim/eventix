@@ -67,7 +67,7 @@ const eventService = {
   }> => {
 
     const response = await getRequest<EventsResponse>(`/events?page=${page}&limit=${limit}`);
-    console.log("aaa", response.data)
+    // console.log("aaa", response.data)
     return {
       success: response.success,
       data: response.data,
