@@ -205,13 +205,13 @@
 
 // export default ShabbatMainScreen;
 
-import { useEffect, useState } from 'react';
-import { getShabbatList } from '../../services/shabbatService'; // נניח שזו פונקציה שיכולה לקבל offset ו-limit
 import { ShabbatDataForFrontend } from '@eventix/shared';
+import { useEffect, useState } from 'react';
+import { useTranslation } from "react-i18next";
 import { useNavigate } from 'react-router-dom';
 import { Tooltip } from 'react-tooltip';
+import { getShabbatList } from '../../services/shabbatService'; // נניח שזו פונקציה שיכולה לקבל offset ו-limit
 import { fetchAuthenticatedUser } from '../../services/usersService';
-import { useTranslation } from "react-i18next";
 
 const SHABBATS_PER_LOAD = 4; // כמה שבתות לטעון בכל לחיצה
 // const MAX_LOAD_CLICKS = 6; // הגבלת מקסימום לחיצות
