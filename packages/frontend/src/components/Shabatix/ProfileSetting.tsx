@@ -70,10 +70,15 @@ const ProfileSettings: React.FC = () => {
 
   const handleShareWhatsApp = () => {
     const inviteUrl = `${window.location.origin}/invite/${accountId}`;
-    const message = `היי! יצרתי חשבון שיתוף שבת עבורנו 😊\n\nהצטרפ/י אליי כאן: ${inviteUrl}`;
+    const message =
+      `היי! יצרתי חשבון שיתוף שבת עבורנו \n\n` +
+      `הצטרפ/י אליי כאן:\n` +
+      `${inviteUrl}`; 
     const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
     window.open(whatsappLink, '_blank');
   };
+  
+  
 
   function hexToString(hex: string): string {
     if (hex.startsWith('\\x')) {

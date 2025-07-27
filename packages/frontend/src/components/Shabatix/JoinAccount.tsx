@@ -37,7 +37,8 @@ const JoinAccountPage: React.FC = () => {
     try {
       console.log(`מאשר הצטרפות ל: ${accountName}`);
       await accountService.updateUserAccount(accountId);
-      toast.success(`${t('JoinAccount.confirmation_note')}"${accountName}"!`);
+      toast.success(`${t('JoinAccount.confirmation_message')}"${accountName}"!`);
+      navigate("/shabbat")
     } catch (error) {
       handleError(error);
     }
@@ -66,6 +67,24 @@ const JoinAccountPage: React.FC = () => {
   
     fetchAccountName();
   }, [accountId]);
+
+
+  if (notAuthorized) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 px-4">
+        <div className="max-w-md w-full bg-white shadow-md rounded-2xl p-8 text-center">
+          <h2 className="text-xl font-bold mb-4">עליך להתחבר</h2>
+          <p className="mb-6">כדי להצטרף לחשבון, אנא התחבר/י קודם.</p>
+          <button
+            onClick={() => navigate('/login', { state: { from: window.location.pathname } })}
+            className="bg-blue-600 hover:bg-blue-700 text-white py-2 px-6 rounded-lg font-semibold"
+          >
+            להתחברות
+          </button>
+        </div>
+      </div>
+    );
+  }
   
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">

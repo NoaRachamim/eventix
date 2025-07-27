@@ -752,7 +752,9 @@
     "account_name": "Account name:",
     "description": "Someone invited you to join a Shabbat Sharing account. By clicking the button below, you will join the account immediately.",
     "confirm_button": "Confirm joining the account",
-    "confirmation_note": "You have successfully joined the account:  ",
+    "confirmation_message": "You have successfully joined the account:  ",
+    "confirmation_note": "By clicking 'Confirm', you will automatically join the shared account.",
+
     "errors": {
       "unauthorized": "You must log in to join the account",
       "general": "An error occurred while joining the account",
