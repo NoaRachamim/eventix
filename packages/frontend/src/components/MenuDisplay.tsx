@@ -814,7 +814,7 @@ const MenuDisplay: React.FC = () => {
                         ?.filter((d) => d.item.categoryId === category.id)
                         .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
                       return (
-                        <Draggable draggableId={category.id} index={idx} key={category.id}>
+                        <Draggable draggableId={category.id} index={idx} key={category.id} isDragDisabled={!isCreator && !isAdmin}>
                           {(catProvided) => (
                             <div
                               ref={catProvided.innerRef}
@@ -880,7 +880,7 @@ const MenuDisplay: React.FC = () => {
                                         const isAssigned = !!assignedUser;
                                         const isMine = assignedUser?.id === loggedInUserId;
                                         return (
-                                          <Draggable draggableId={item.id} index={dishIdx} key={item.id}>
+                                          <Draggable draggableId={item.id} index={dishIdx } key={item.id} isDragDisabled={!isCreator && !isAdmin}>
                                             {(dishProvided) => (
                                               <div
                                                 ref={dishProvided.innerRef}
