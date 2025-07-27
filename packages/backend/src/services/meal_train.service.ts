@@ -131,4 +131,20 @@ export async function getMealTrainDate(volunteerUserId: string, mealTrainDateId:
 
   return data;
 }
+//my
+export const getActiveMealTrainsCount = async () => {
+  const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+
+  const { count, error } = await supabase
+    .from('meal_trains')
+    .select('*', { count: 'exact', head: true })
+    .gte('end_date', today);
+
+  if (error) {
+    throw new Error(`Error fetching active meal trains: ${error.message}`);
+  }
+
+  return count ?? 0;
+};
+
 

@@ -18,7 +18,7 @@ function AppHome() {
         if(appName==="Shabbat"){
            const result = await userAccount(userId);
            const r=JSON.stringify(result.accountId)
-           if(r==="" || r===undefined)
+           if(r==="" || r===undefined || r==null)
              alert("כאן צריך לנתב לרישום")
             else{
               navigate("/shabbat");

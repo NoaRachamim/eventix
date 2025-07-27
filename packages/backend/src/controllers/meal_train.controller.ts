@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { getMealTrainById, getMealTrainDate, getMealTrainsForUser } from '../services/meal_train.service';
+import { getActiveMealTrainsCount, getMealTrainById, getMealTrainDate, getMealTrainsForUser } from '../services/meal_train.service';
 export const MealTrainController = {
  getMealTrains:async(req: Request, res: Response)=> {
   try {
@@ -41,7 +41,18 @@ if (! mealTrain) {
 catch
  (error) {
       console.error(error); res.status(500).json({ message: 'Server error' });}
+},
+// my
+getActiveMealTrains: async (req: Request, res: Response) => {
+  try {
+    const count = await getActiveMealTrainsCount();
+    res.status(200).json({ activeMealTrains: count });
+  } catch (error) {
+    res.status(500).json("בעיה")
+    // ({ error: (error as Error).message });
+  }
 }
+
 }
 
 
