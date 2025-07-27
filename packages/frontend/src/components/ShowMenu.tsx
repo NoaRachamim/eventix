@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 import { Attendee } from '@eventix/shared/src/types';
 import 'tailwindcss/tailwind.css';
 
+
 type Props = {
     eventId: string;
 };
@@ -15,7 +16,9 @@ type ShowMenuProps = {
     eventId: string;
 };
 
-const API_URL = 'http://localhost:3001';
+// const API_URL = 'http://localhost:3001';
+const backendUrl = process.env.REACT_APP_BACKEND_URL;
+const API_URL = `${backendUrl}`;
 
 const ShowMenu = ({ eventId }: ShowMenuProps) => {
     const { t }: { t: (key: string) => string } = useTranslation();

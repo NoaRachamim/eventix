@@ -17,6 +17,7 @@ import { deleteAccount, fetchAuthenticatedUser, getUserDietaryRestrictions, remo
 import DietaryRestrictionsList from "./DietaryRestrictionsList";
 import LinkGoogleAccount from "./LinkGoogleAccount";
 import ChangePassword from "./Password";
+import { log } from "console";
 const LockIcon = FaLock as unknown as React.FC;
 const TrashIcon = FaTrash as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const LogoutIcon = FiLogOut as unknown as React.FC;
@@ -26,6 +27,8 @@ const PencilIcon = Pencil as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const XIcon = X as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const SaveIcon = Save as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const LoaderIcon = Loader2 as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+const backendUrl = process.env.REACT_APP_BACKEND_URL;
+
 function EditableField({
 
   label,
@@ -183,11 +186,17 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         setName(userData.name || "");
         setEmail(userData.email || "");
         setLanguage(userData.language || "he");
+        const formData = new FormData();
+        
         let imageUrl = userData.imageUrl || "";
+        console.log(imageUrl);
+
         if (imageUrl && (imageUrl.startsWith('\\x') || /^[0-9a-f]+$/i.test(imageUrl.replace(/\\x/g, '')))) {
           imageUrl = hexToString(imageUrl);
         }
         setImage(imageUrl);
+        console.log("imageUrl after conversion: ", imageUrl);
+
 
         // שליפת כל האפשרויות מהשרת (כולל ID)
         const allOptions = await fetchDietaryRestrictions(); // מחזיר [{id, name}]
@@ -237,7 +246,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     try {
       const formData = new FormData();
       formData.append("image", selectedFile);
-      const uploadUrl = `http://localhost:3001/api/users/${userId}/uploadImage`;
+      const uploadUrl = `${backendUrl}/api/users/${userId}/uploadImage`;
       await axios.post(uploadUrl, formData, {
         withCredentials: true,
         headers: { 'Content-Type': 'multipart/form-data' },
