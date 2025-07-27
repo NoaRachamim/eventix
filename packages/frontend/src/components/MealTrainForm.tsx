@@ -3,6 +3,7 @@ import styles from '../css/MealTrainFlow.module.css';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
 import i18n from '../i18n/i18n';
+import { MealTrainService } from '../services/mealTrainService';
 
 
 
@@ -367,9 +368,11 @@ const ReviewScreen = ({
   dietaryPreferences,
   extraDetails,
   photo,
+  func
 }: {
   onBack: () => void;
   onNext: () => void;
+  func:()=>void;
   basicInfo: {
     mealTrainName: string;
     address: string;
@@ -447,8 +450,9 @@ const ReviewScreen = ({
         )}
       </div>
 
-      <button className={styles.primary_btn} onClick={onNext}>{t('CreateMealTrain.Create a meal train')}</button>
-      <button className={styles.back_btn} onClick={onBack}>← {t('CreateMealTrain.next')}</button>
+      <button className={styles.primary_btn} onClick={()=>{func();onNext()}}>{t('CreateMealTrain.Create a meal train')}</button>
+      <button className={styles.back_btn} onClick={()=>{
+      onBack();}}>← {t('CreateMealTrain.next')}</button>
     </div>
   );
 };
@@ -578,6 +582,7 @@ export const MealTrainForm = () => {
 
 //פעולה שיוצרת את הmealTrain
 const submit=async()=>{
+  debugger
   const dates = selectedDates
   .map(dateStr => new Date(dateStr))
   .sort((a, b) => a.getTime() - b.getTime());
@@ -586,45 +591,38 @@ const submit=async()=>{
   address:address,
   startDate:dates[0],
   endDate:dates[dates.length-1],
-  peopleCount:kidCount+adultCount,
+  childrens:kidCount,
+  adults:adultCount,
   dietaryInfo:allergies+" "+extraDetails+" "+preferredFoods,
   deliveryTime:selectedTime,
-  adminUserId:'1111',
+  adminUserId:'04cd1f19-8800-494e-914a-e5256b876fab',
   shareToken:shareLink,
   createdAt: new Date,
-  photo:photo
+  // photo:photo
+}
+const newItem=await MealTrainService.createMealTrain(obj);
+if(newItem)
+  alert("שרשרת הארוחות התווספה בהצלחה")
+else
+  console.log()
 }
 
-// const newMealTrain = await createMealTrain(obj);
-dates.map(x=>{
-const MealTrainDate= {
 
-  // mealTrainId:newMealTrain.id,
-  date:x,
-  // volunteerUserId:req.user?.userId,
-  volunteerName:"",
-  mealDescription:"",
-  notes:"",
-  reminderDays:1,
-  createdAt:Date
-}}
-// const newMealTrainDate = await createMealTrainDate(MealTrainDate);
-);
 
-}
+
 
 
   return (
     
     <div className="meal-train-form rtl">
-      <div className={styles.header}>
+      {/* <div className={styles.header}>
         {currentScreen > 0 && currentScreen < 6 && (
           <button className={styles.back_btn} onClick={() => setCurrentScreen((prev) => prev - 1)}>←</button>
-        )}
-        <div className={styles.header_title}>
+        )}</div>
+        {/* <div className={styles.header_title}>
           {currentScreen === 6 ? 'רכבת ארוחות נוצרה' : 'רכבת ארוחות חדשה'}
-        </div>
-      </div>
+        </div> */} 
+      
 
       {currentScreen === 0 && (
         <BasicInfoScreen
@@ -680,6 +678,7 @@ const MealTrainDate= {
         <ReviewScreen
           onNext={() => setCurrentScreen(6)}
           onBack={() => setCurrentScreen(4)}
+          func={()=>submit()}
           basicInfo={{ mealTrainName, address }}
           logistics={{ selectedTime, adultCount, kidCount }}
           selectedDates={selectedDates}
@@ -697,6 +696,6 @@ const MealTrainDate= {
       )}
     </div>
   );
-};
 
+}
 export default MealTrainForm;

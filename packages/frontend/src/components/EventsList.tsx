@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import eventService from '../services/eventsService';
-import { Event } from '@eventix/shared';
+import { Event } from '@eventix/shared/src/types';
 import EventCard from './EventCard';
 import { useTranslation } from 'react-i18next';
 import 'react-tooltip/dist/react-tooltip.css';
@@ -13,9 +13,14 @@ import Swal from 'sweetalert2';
 import EventCreateModeDialog from './templatesDialog'; // ton dialog de choix
 import { EventTemplate } from './eventTemplates'; // adapte le chemin si besoin
 import Form from './Form'; // <-- c'est ton vrai composant de formulaire
+// import styles from "../css/Login.module.css";
+import FormTailwind from './Form'; // ייבוא הטופס
 import TablePagination from '@mui/material/TablePagination';
+import { FaUserCircle } from 'react-icons/fa';
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
+  const UserIcon = FaUserCircle as React.FC;
+
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -37,10 +42,11 @@ function EventsList() {
   const pageFromUrl = parseInt(queryParams.get('page') || '1', 10);
   const loadEvents = async (page: number = currentPage, perPage: number = itemsPerPage) => {
     try {
+      console.log("!!!!!!!!!!!!!!!!!!1")
       setLoading(true);
       setError(null);
       const response = await eventService.getEvents(page, perPage);
-          // const response = await eventService.getUserEventsWithFilter(page, perPage);
+      //     const response = await eventService.getEventsForUser(page, perPage);
       if (response.success) {
         const fetchedEvents = response.data;
         setEvents(response.data);

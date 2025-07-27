@@ -29,9 +29,7 @@ router.get('/:id',authMiddleware, eventsController.getEventById);
 
 router.get('/:eventId/attendees', eventsController.getEventAttendees);
 
-// router.get("/dashboard", authMiddleware, (req, res) => {
-//   res.json({ message: `Hello ${req.params?.email}` });
-// });
+router.get('/getAllEventsForUser',eventsController.getAllEventsForUser);
 
 //יצירת אירוע חדש
 router.post(
