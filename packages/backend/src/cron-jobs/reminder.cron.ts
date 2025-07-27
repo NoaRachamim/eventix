@@ -1,6 +1,6 @@
 import cron from 'node-cron';
 import { sendReminderEmails } from '../services/reminderService';
-import { sendAdminReminder, sendParticipantsRemindersByPreference } from 'src/services/meal_trains.service';
+import { sendAdminReminder, sendParticipantsRemindersByPreference } from '../services/meal_trains.service';
 
 export function setupReminderCronJob() {
     console.log('[🕒] הגדרת משימת קרון לשליחת תזכורות...');
