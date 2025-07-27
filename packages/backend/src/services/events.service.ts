@@ -1,7 +1,7 @@
-import { Event } from '@eventix/shared';
-import { Attendee } from '@eventix/shared';
+import { Event , Attendee , MealType ,UserEventRole  } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
-import { supabase } from './database.service'
+import { supabase } from './database.service';
+// import { log } from 'console';
 import { sendMail } from '../services/email.Service';
 // טבלת האירועים
 
@@ -31,6 +31,16 @@ export async function getAllEvents(page = 1, limit = 5): Promise<{
   const from = (page - 1) * limit;
   const to = from + limit - 1;
 
+  // // שליפת האירועים של הדף הנוכחי
+  // const { data, error, count } = await supabase
+  //   .from(tableName)
+  //   .select('*', { count: 'exact' }) // נדרש לקבל גם את הספירה הכוללת
+  //   .order('datetime', { ascending: true })
+  //   .range(from, to);
+
+  // if (error) {
+  //   throw new Error(error.message);
+  // }
 
   const { data, error, count } = await supabase
     .from(tableName)
@@ -47,39 +57,17 @@ export async function getAllEvents(page = 1, limit = 5): Promise<{
     totalPages,
   };
 }
-export async function getAllEventsForUser(userId: string, page = 1, limit = 5): Promise<{
-  data: { event: Event; role: string }[];
-  totalItems: number;
-  totalPages: number;
-}> {
-  const from = (page - 1) * limit;
-  const to = from + limit - 1;
-
-  // שליפת כל האירועים של המשתמש כולל role
-  const { data, error, count } = await supabase
-    .from('user_events')
-    .select('role, event:events(*)', { count: 'exact' }) // קשר לטבלת Event
-    .eq('user_id', userId)
-    .range(from, to);
-
-  if (error) throw new Error(error.message);
-
-  const mapped = (data || []).map(item => ({
-    role: item.role,
-    event: mapKeys<Event>(item.event, toCamel as unknown as Record<string, keyof Event>),
-  }));
-
-  const totalItems = count || 0;
-  const totalPages = Math.ceil(totalItems / limit);
-
-  return {
-    data: mapped,
-    totalItems,
-    totalPages,
-  };
-}
-
-
+// public async getAllEvents( page = 1, limit = 10): Promise<Event[]> {
+//   const { data, error } = await supabase
+//     .from(tableName)
+//     .select('*')
+//     .order('datetime', { ascending: true });
+//   if (error) {
+//     throw new Error(error.message);
+//   }
+//   if (!data) return [];
+//   return data.map(row => mapKeys<Event>(row, toCamel));
+// }
 export async function getEventById(id: string): Promise<Event | null> {
   const { data, error } = await supabase
     .from(tableName)
@@ -166,19 +154,26 @@ export async function getParticipantOfEvent(id: string): Promise<Object[] | unde
   });
   return result;
 }
-export async function updateEvent(id: string, updates: Partial<Event>, userId: string): Promise<Event> {
+export async function  updateEvent(id: string, updates: Partial<Event>, userId: string): Promise<Event> {
   // שלב 1: שליפת האירוע
   const event = await getEventById(id);
   if (!event) {
     throw new Error('Event not found');
   }
-  // // שלב 2: בדיקת הרשאה
+  // שלב 2: בדיקת הרשאה
   const { data: user, error: userError } = await supabase
     .from('user_events').select('*')
     .eq('event_id', id).eq('user_id', userId).eq('role', 'admin');
   if (userError) throw new Error(userError.message);
-  if (!user || user.length === 0) {
+  if (!user) {
     throw new Error('Permission denied: User is not registered for this event');
+  }
+  // if (event.createdBy.toString() !== userId) {
+  //   throw new Error('Permission denied: Only the organizer can update this event');
+  // }
+   if (updates.thumbnail === null) {
+    // אם רוצים להסיר תמונה - יש למחוק את השדה או לעדכן ל-null
+    updates.thumbnail = null;
   }
   // שלב 3: עדכון האירוע
   const snakeCaseUpdates = mapKeys(updates, toSnake);
@@ -190,36 +185,40 @@ export async function updateEvent(id: string, updates: Partial<Event>, userId: s
     .single();
   if (error) {
     console.log(error);
+    
     throw new Error(error.message);
   }
   if (!data) throw new Error('Failed to update event');
   return mapKeys<Event>(data, toCamel);
 }
-
 export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
   const { data, error } = await supabase
     .from('user_events')
     .select(`
       users!inner(
-        name,id,
+        id,
+        name,
         user_dietary_restriction(
           dietary_restriction(name)
         )
       )
     `)
     .eq('event_id', eventId);
+
   if (error) {
     throw new Error(`Failed to fetch user names for event ${eventId}: ${error.message}`);
   }
+
   return (data || []).map((row: any) => ({
-    name: row.users.name,
     id: row.users.id,
+    name: row.users.name,
     dietaryRestrictions: row.users.user_dietary_restriction?.map(
       (r: any) => r.dietary_restriction.name
     ) || []
   }));
 }
 
+// const JWT_SECRET = process.env.JWT_SECRET!;
 
 //פונקציה להצטרפות לאירוע מסויים
 export async function handleJoinEvent(userId: string, token: string): Promise<{
@@ -435,6 +434,8 @@ export async function getEventPreviewHtml(id: string): Promise<string> {
     .replace(/{{URL}}/g, event.linkevent)
     .replace(/{{ID}}/g, event.id);
 }
+
+
 
 export async function createEventShareLink(
   eventId: string,
@@ -681,4 +682,35 @@ console.log("userEventCounts:", userEventCounts);
   const count = Object.values(userEventCounts).filter(c => c >= 2).length;
   console.log("count:", count);
   return count;
+};
+export async function getAllEventsForUser(userId: string, page = 1, limit = 5): Promise<{
+  data: { event: Event; role: string }[];
+  totalItems: number;
+  totalPages: number;
+}> {
+  const from = (page - 1) * limit;
+  const to = from + limit - 1;
+
+  // שליפת כל האירועים של המשתמש כולל role
+  const { data, error, count } = await supabase
+    .from('user_events')
+    .select('role, event:events(*)', { count: 'exact' }) // קשר לטבלת Event
+    .eq('user_id', userId)
+    .range(from, to);
+
+  if (error) throw new Error(error.message);
+
+  const mapped = (data || []).map(item => ({
+    role: item.role,
+    event: mapKeys<Event>(item.event, toCamel as unknown as Record<string, keyof Event>),
+  }));
+
+  const totalItems = count || 0;
+  const totalPages = Math.ceil(totalItems / limit);
+
+  return {
+    data: mapped,
+    totalItems,
+    totalPages,
+  };
 }

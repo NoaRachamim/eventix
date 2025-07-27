@@ -3,6 +3,7 @@
   "participants": "משתתפים עם הגבלות תזונה",
   "not_found": "404 - הדף לא נמצא",
   "chart_title": "משתמשים פעילים לפי אפליקציה בחלוקה לחודשים",
+
   "Events": {
     "title": "כל האירועים"
   },
@@ -540,6 +541,9 @@
       "success": "הפעולה בוטלה בהצלחה"
     }
   },
+  "backToEvent": {
+    "buttonText": "חזרה לאירוע"
+  },
   "ShabbatSyncAnalytics": {
     "title": "תכנונים לשבוע זה",
     "description": "מספר התכנונים שסונכרנו לשבוע הנוכחי"
@@ -623,7 +627,14 @@
     "pancake": "פנקייק",
     "couscous_with_vegetables": "קוסקוס עם ירקות",
     "meat_borax": "בורקס בשר",
-    "spring_chicken": "פרגית מוקפצת ברוטב חמוץ מתוק",
+    "spring_chicken": "עוף ברוטב חמוץ מתוק",
+    "Spaghetti Carbonara": "ספגטי קרבונרה",
+    "Beef Stroganoff": "בקר סטרוגנוף",
+    "Caesar Salad": "סלט קיסר",
+    "Miso Soup": "מרק מיסו",
+    "Falafel Wrap": "כדורי פלאפל",
+    "Chocolate Lava Cake": "עוגת שוקולד לבה",
+    "Margherita Pizza": "פיצה מרגריטה",
     "tags_label": "תגיות:",
     "note_label": "הערה:",
     "tag_milk": "חלבי",
@@ -643,7 +654,14 @@
     "note_pancake": "פנקייקים רכים עם סירופ מייפל או שוקולד",
     "note_couscous_with_vegetables": "מאכל מרוקאי קלאסי שכולם אוהבים",
     "note_meat_borax": "מאפה עלים ממולא בבשר",
-    "note_spring_chicken": "עוף ברוטב חמוץ מתוק"
+    "note_spring_chicken": "עוף ברוטב חמוץ מתוק",
+    "note_Spaghetti Carbonara": "פסטה איטלקית קלאסית עם ביצים, גבינה, פנצ'טה ופלפל",
+    "note_Beef Stroganoff": "חסה רומית עם קרוטונים, גבינת פרמזן ורוטב קיסר",
+    "note_Caesar Salad": "חסה רומית עם קרוטונים, גבינת פרמזן ורוטב קיסר",
+    "note_Miso Soup": "מרק יפני מסורתי עם טופו, אצות ים וממרח מיסו",
+    "note_Falafel Wrap": "כדורי חומוס מטוגנים עטופים בפיתה עם סלט ורוטב טחינה",
+    "note_Chocolate Lava Cake": "עוגת שוקולד חמה עם מרכז מומס דביק",
+    "note_Margherita Pizza": "פיצה עם עגבנייה, מוצרלה ובזיליקום טרי"
   },
   "AppHome": {
     "shabat_title": "סינכרון שבתות",
@@ -661,8 +679,7 @@
     "account_members": "חברי החשבון",
     "invite_family": "הזמן בן משפחה",
     "invite_description": " שלחו קישור כדי להוסיף מישהו לחשבון הזה",
-    "share_invite_link": "📱 שתף קישור דרך ווצאפ",
-    "copy_link": " 📋 העתק קישור",
+    "share_invite_link": "📱 שתף קישור הזמנה",
     "my_locations": "המיקומים שלי",
     "sharing_privacy": "שיתוף ופרטיות",
     "add": "+ הוספה",
@@ -711,13 +728,13 @@
     "Location": "מיקום",
     "Connect to My Locations": "חבר למיקומים שלי",
     "locations matches": " איזה מהמיקומים שלי מתאים למיקום זה?",
-    "The": "ה",
+    "The":"ה",
     "Loading locations": "טוען מיקומים...",
     "Your Locations": "המיקומים שלי",
     "Choose below": "בחר למטה",
     "Connect Locations": "חבר מיקומים",
     "Connected": "חובר!",
-    "Youll see when The": " אתה תראה מתי ש",
+    "Youll see when The":" אתה תראה מתי ש",
     "are in": "נמצאים",
     "Share your plans back": "שתף את התכניות שלך בחזרה?",
     "yes": "כן",
@@ -725,7 +742,7 @@
     "home": "🏠 בית",
     "Yes share my": "כן, שתף את",
     "plans": "תכניות שלי",
-    "Theyll see when Im": " הם יראו מתי אני ב",
+    "Theyll see when Im": " הם יראו מתי אני ב" ,
     "No keep my plans private": "לא, שמור את התכניות שלי פרטיות",
     "They wont see my plans": " הם לא יראו את התכניות שלי",
     "Mutual sharing with": "שיתוף הדדי עם",
@@ -783,17 +800,95 @@
     "unexpectedError": "אירעה שגיאה לא צפויה",
     "noData": "אין נתונים"
   },
-  "shabbatMainAcreen": {
-    "going": "מגיע",
-    "maybe": "אולי",
-    "noSignal": "לא סימנת הגעה או התלבטות",
-    "noSignalGeneral": "אין אנשים שסימנו הגעה או התלבטות",
-    "noGoing": "אין אנשים שסימנו הגעה",
-    "noMaybe": "אין אנשים שסימנו התלבטות",
-    "tapDecide": "הקש כדי לראות פרטים ולהחליט",
-    "load": "טען עוד שבתות",
-    "endList": "הגעת לסוף הרשימה",
-    "loading": "טוען",
-    "status": "הסטטוס שלי"
+  "shabbatMainAcreen":{
+  
+  "going": "מגיע",
+  "maybe": "אולי",
+  "noSignal": "לא סימנת הגעה או התלבטות",
+  "noSignalGeneral":"אין אנשים שסימנו הגעה או התלבטות",
+  "noGoing":"אין אנשים שסימנו הגעה",
+  "noMaybe":"אין אנשים שסימנו התלבטות",
+  "tapDecide":"הקש כדי לראות פרטים ולהחליט",
+  "load":"טען עוד שבתות",
+  "endList":"הגעת לסוף הרשימה",
+  "loading":"טוען",
+  "status":"הסטטוס שלי"
+},
+"AddHomeLocationShabbat": {
+    "add_first_location": "הוסף את המיקום הראשון שלך",
+    "where_is_home": "איפה \"הבית\" שלך?",
+    "main_location_subtitle": "זה יהיה המיקום הראשי שלך לתכנון שבת",
+    "location_name": "שם המיקום",
+    "address": "כתובת",
+    "add_more_locations tip": "תוכל להוסיף מיקומים נוספים (הורים, חמים וכו') מאוחר יותר",
+    "add_location": "הוסף מיקום"
+  },
+  "AddLocationsShabbat": {
+    "add_more_locations_title": "הוסף מיקומים נוספים",
+    "where_else_for_shabbat": "איפה עוד אתה שוהה בשבת?",
+    "common_places_subtitle": "הוסף את המקומות הנפוצים שלך",
+    "parents_label": "הורים",
+    "parents_placeholder": "רח' קינג ג'ורג' 456, ירושלים",
+    "inlaws_label": "חמים",
+    "inlaws_placeholder": "רח' הרצל 789, נתניה",
+    "save_locations": "שמור מיקומים",
+    "skip_for_now": "דלג בשלב זה"
+  },
+  "CreateAccountShabbat": {
+    "onboarding_tagline": "נתכנן שבת יחד",
+    "create_account_title": "צור את החשבון שלך",
+    "create_account_subtitle": "בוא נתחיל",
+    "account_name": "שם החשבון",
+    "account_name_required": "נדרש להזין שם לחשבון",
+    "account_type_required": "נדרש לבחור סוג חשבון",
+    "account_family": "משפחה",
+    "account_family_desc": "שיתוף עם בן/בת זוג",
+    "account_individual": "אישי",
+    "account_individual_desc": "עבורי בלבד",
+    "next": "הבא →"
+  },
+  "InvitePartnersShabbat": {
+    "invite_family_member": "הזמן בן משפחה",
+    "invite_sarah_to_join": "הזמן את שרה להצטרף",
+    "share_account_access": "שתפו גישה לחשבון כדי לתכנן יחד",
+    "send_invite_whatsapp": "שלח הזמנה דרך וואטסאפ",
+    "send_invite_email": "שלח הזמנה דרך אימייל",
+    "both_can_set_plans": "שניכם תוכלו להגדיר תוכניות עבור \"דוד ושרה\"",
+    "continue": "המשך",
+    "skip_for_now": "דלג בשלב זה"
+  },
+  "SharingHomeShabbat": {
+    "share_with_friends": "שתף עם חברים",
+    "start_coordinating": "התחילו לתאם!",
+    "share_tel_aviv_with_friends": "שתף את תוכניות השבת שלך בתל אביב עם חברים ובני משפחה",
+    "share_home_location": "שתף את מיקום הבית שלך",
+    "share_tel_aviv_tip": "תן לחברים לדעת מתי אתה מתכנן להיות בתל אביב",
+    "youll_be_sharing": "אתה עומד לשתף:",
+    "share_via_whatsapp": "שתף דרך וואטסאפ",
+    "copy_share_link": "העתק קישור שיתוף",
+    "copied_to_clipboard": "📋 הקישור הועתק ללוח!",
+    "copy_failed": "העתקת הקישור נכשלה. נסה שוב.",
+    "share_link_tip": "💡 מי שיקבל את הקישור יוכל לראות מתי אתה מתכנן להיות בבית בתל אביב",
+    "continue": "המשך",
+    "skip_for_now": "דלג בשלב זה",
+    "step_5_of_6": "שלב 5 מתוך 6",
+    "whatsapp_message": "היי! אני משתף אותך בתוכניות השבת שלי בתל אביב. תוכל לראות מתי אני מתכנן להיות בבית: https://yachad.app/share/xyz789"
+  },
+    "OnboardingCompleteShabbat": {
+    "screen_title": "השלמת ההרשמה!",
+    "congrats_icon": "🎉",
+    "header": "סיימת בהצלחה!",
+    "subtitle": "מוכנים להתחיל לתכנן את השבת הראשונה שלכם",
+    "checklist_account_created": "נוצר חשבון עבור \"{{accountName}}\"",
+    "checklist_home_location": "מיקום בית נוסף: {{homeLocationName}} – {{homeLocationAddress}}",
+    "checklist_additional_locations": "נוספו {{count}} מיקומים נוספים",
+    "checklist_ready_to_share": "מוכנים לשיתוף עם חברים",
+    "start_planning_button": "התחילו לתכנן את השבת הזו"
+  },
+  "ShowMenu":{
+    "removeU":"האם אתה בטוח שברצונך לעזוב את האירוע?",
+    "removeAttendee":" האם אתה בטוח שברצונך להסיר את {{name}}?",
+    "removeSuccess":"המחיקה בוצעה בהצלחה",
+    "removeError":"אירעה שגיאה במחיקה"
   }
 }

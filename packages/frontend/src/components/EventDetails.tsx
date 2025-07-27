@@ -164,8 +164,8 @@ const EventDetails = () => {
       console.error("שגיאה בהעתקה", err);
     }
   };
-const message = `היי! ראיתי אירוע שיכול לעניין אותך 🎉\n\n${fullUrl}`;
-const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
+  const message = `היי! ראיתי אירוע שיכול לעניין אותך 🎉\n\n${fullUrl}`;
+  const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
   return (
     <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
       <div>
@@ -233,13 +233,13 @@ const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
               <Square2StackIcon className="h-6 w-6 text-gray-600 hover:text-gray-800 transition-colors" />
             </button>
             <a
-            href={whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="שתף בוואטסאפ"
-          >
-            <FaWhatsappIcon className="h-5 w-5 text-green-500 hover:text-green-700 transition" />
-          </a>
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="שתף בוואטסאפ"
+            >
+              <FaWhatsappIcon className="h-5 w-5 text-green-500 hover:text-green-700 transition" />
+            </a>
           </div>
         </div>
         {copied && (
@@ -254,7 +254,7 @@ const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
           >
             {t('EventDetails.edit event')}
           </button>
-        )}  
+        )}
       </div>
       {selectedEvent && (
         <EditEvent

@@ -87,9 +87,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrgan
         </button>
       )}
 
-      <p className="mt-2 text-xs text-gray-400">
-        {t('EventCard.id')}: {event.id}
-      </p>
+
     </div>
   );
 };

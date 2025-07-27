@@ -125,15 +125,12 @@ import { FaUser } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import eventService from '../services/eventsService';
 import CardWrapper from './CardWrapper';
-
 const PrimaryUserIcon = FaUser as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
-
 const UserCreateEventCard: React.FC = () => {
   const [usersCount, setUsersCount] = useState<number | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const { t }: { t: (key: string) => string } = useTranslation();
-
   useEffect(() => {
     async function fetchUsersCreateEvents() {
       try {
@@ -145,10 +142,8 @@ const UserCreateEventCard: React.FC = () => {
         setLoading(false);
       }
     }
-
     fetchUsersCreateEvents();
   }, [t]);
-
   return (
     <CardWrapper
       title={t('AnalyticsCard.CreatedManyEventsCard.title')}
@@ -172,5 +167,13 @@ const UserCreateEventCard: React.FC = () => {
     />
   );
 };
-
 export default UserCreateEventCard;
+
+
+
+
+
+
+
+
+

@@ -7,58 +7,58 @@ import CardWrapper from './CardWrapper';
 const PlansIcon = FaChartBar as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 
 interface EventsResponse {
-  count: number;
+    count: number;
 }
 
 const ShabbatSyncAnalytics = () => {
-  const [eventCount, setEventCount] = useState<number | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
-  const { t }: { t: (key: string) => string } = useTranslation();
+    const [eventCount, setEventCount] = useState<number | null>(null);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
+    const { t }: { t: (key: string) => string } = useTranslation();
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get<EventsResponse>(
-          '/api/statistics/plans-this-week',
-          { withCredentials: true }
-        );
-        setEventCount(response.data.count);
-      } catch (err: any) {
-        console.error('Error fetching plans:', err);
-        setError(err.response?.data?.error || err.message || t('common.unexpectedError'));
-      } finally {
-        setLoading(false);
-      }
-    };
+    useEffect(() => {
+        const fetchData = async () => {
+            setLoading(true);
+            setError(null);
+            try {
+                const response = await axios.get<EventsResponse>('/api/statistics/plans-this-week', {
+                    withCredentials: true,
+                });
+                setEventCount(response.data.count);
+            } catch (err: any) {
+                console.error('Error fetching plans:', err);
+                setError(err.response?.data?.error || err.message || 'An unexpected error occurred.');
+            } finally {
+                setLoading(false);
+            }
+        };
 
-    fetchData();
-  }, [t]);
+        fetchData();
+    }, []);
 
-  return (
-    <div className="grid place-items-center space-y-8">
-      <CardWrapper
-        title={t('ShabbatSyncAnalytics.title')}
-        icon={<PlansIcon className="text-4xl text-green-600" />}
-        value={
-          loading ? (
-            <span className="text-3xl font-bold text-gray-700">
-              {t('common.loading')}...
-            </span>
-          ) : error ? (
-            <span className="text-xl font-bold text-red-600">
-              {t('common.error')}: {error}
-            </span>
-          ) : (
-            <span className="text-4xl font-bold text-gray-800">
-              {eventCount ?? t('common.noData')}
-            </span>
-          )
-        }
-        description={t('ShabbatSyncAnalytics.description')}
-      />
-    </div>
-  );
+    return (
+        <div className="grid place-items-center space-y-8">
+            <CardWrapper
+                title={t('ShabbatSyncAnalytics.title')}
+                icon={<PlansIcon className="text-4xl text-green-600" />}
+                value={
+                    loading ? (
+                        <span className="inline-block w-4 h-4 border-2 border-[#045937] 
+                        border-t-transparent rounded-full animate-spin" />
+                    ) : error ? (
+                        <span className="text-xl font-bold text-red-600">
+                            {t('common.error')}: {error}
+                        </span>
+                    ) : (
+                        <span className="text-4xl font-bold text-gray-800">
+                            {eventCount !== null ? eventCount : t('common.noData')}
+                        </span>
+                    )
+                }
+                description={t('ShabbatSyncAnalytics.description')}
+            />
+        </div>
+    );
 };
 
 export default ShabbatSyncAnalytics;

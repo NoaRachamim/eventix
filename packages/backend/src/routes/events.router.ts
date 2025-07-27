@@ -1,3 +1,4 @@
+
 import { Router } from 'express';
 import { eventsController } from '../controllers/events.controller';
 import fs from 'fs';
@@ -34,12 +35,11 @@ router.get('/preview/:id', eventsController.previewEventHtml);
 // router.get('/:id', eventsController.getEventById);
 router.get('/:id',authMiddleware, eventsController.getEventById);
 
-router.get('/stats/monthly-event-creation', eventsController.getMonthlyEventStats);
-
-
 router.get('/:eventId/attendees', eventsController.getEventAttendees);
 
-router.get('/getAllEventsForUser',eventsController.getAllEventsForUser);
+// router.get("/dashboard", authMiddleware, (req, res) => {
+//   res.json({ message: `Hello ${req.params?.email}` });
+// });
 
 //יצירת אירוע חדש
 router.post(
@@ -52,10 +52,14 @@ router.post(
 router.put('/:id', authMiddleware, eventsController.updateEvent);
 // מחיקת אירוע (רק למשתמש מחובר)
 router.delete('/:id', authMiddleware, eventsController.deleteEvent);
+router.post('/', eventsController.createEvent);
 // router.get('/user-events', authMiddleware, eventsController.getUserEventsWithFilter)
 
 //מקבל את כמות המשתתפים לאירוע והדרישות שלהם
 router.get('/getParticipantOfEvent/:id', eventsController.getParticipantOfEvent);
+
+
+router.put('/:id', eventsController.updateEvent);
 router.get("/dashboard", authMiddleware, (req, res) => {
   res.json({ message: `Hello ${req.params?.email}` });
 });
