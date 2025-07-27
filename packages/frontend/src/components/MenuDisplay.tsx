@@ -189,7 +189,7 @@ const MenuDisplay: React.FC = () => {
       id: '',
       name: 'Couscous with vegetables',
       notes: 'A classic Moroccan dish that no one dislikes',
-      tags: ['Gluten', 'vegan'],
+      tags: ['gluten', 'vegan'],
       position: 6,
       isCategory: false,
       createdAt: new Date(),
@@ -199,7 +199,7 @@ const MenuDisplay: React.FC = () => {
       id: '',
       name: 'Meat borax',
       notes: 'Puff pastry stuffed with meat',
-      tags: ['Gluten', 'vegan', 'kosher'],
+      tags: ['gluten', 'vegan', 'kosher'],
       position: 7,
       isCategory: false,
       createdAt: new Date(),
@@ -215,70 +215,70 @@ const MenuDisplay: React.FC = () => {
       createdAt: new Date(),
       updatedAt: new Date()
     }
-    // , {
-    //   id: '',
-    //   name: 'Spaghetti Carbonara',
-    //   notes: 'Classic Italian pasta with eggs, cheese, pancetta, and pepper',
-    //   tags: ['kosher,eggs'],
-    //   position: 9,
-    //   isCategory: false,
-    //   createdAt: new Date(),
-    //   updatedAt: new Date()
-    // }, {
-    //   id: '',
-    //   name: 'Beef Stroganoff',
-    //   notes: 'Sautéed pieces of beef in a sour cream mushroom sauce, served over noodles.',
-    //   tags: ['kosher,soya'],
-    //   position: 10,
-    //   isCategory: false,
-    //   createdAt: new Date(),
-    //   updatedAt: new Date()
-    // }, {
-    //   id: '',
-    //   name: 'Caesar Salad ',
-    //   notes: 'Romaine lettuce with croutons, Parmesan cheese, and Caesar dressing',
-    //   tags: ['kosher,'],
-    //   position: 11,
-    //   isCategory: false,
-    //   createdAt: new Date(),
-    //   updatedAt: new Date()
-    // }, {
-    //   id: '',
-    //   name: 'Miso Soup',
-    //   notes: ' Traditional Japanese soup with tofu, seaweed, and miso paste',
-    //   tags: ['eggs'],
-    //   position: 12,
-    //   isCategory: false,
-    //   createdAt: new Date(),
-    //   updatedAt: new Date()
-    // }, {
-    //   id: '',
-    //   name: 'Falafel Wrap',
-    //   notes: 'Fried chickpea balls wrapped in pita with salad and tahini sauce',
-    //   tags: ['Gluten,kosher'],
-    //   position: 13,
-    //   isCategory: false,
-    //   createdAt: new Date(),
-    //   updatedAt: new Date()
-    // }, {
-    //   id: '',
-    //   name: 'Chocolate Lava Cake',
-    //   notes: ' Warm chocolate cake with a gooey melted center',
-    //   tags: ['Gluten'],
-    //   position: 14,
-    //   isCategory: false,
-    //   createdAt: new Date(),
-    //   updatedAt: new Date()
-    // }, {
-    //   id: '',
-    //   name: 'Margherita Pizza',
-    //   notes: 'Pizza topped with tomato, mozzarella, and fresh basil',
-    //   tags: ['Gluten,kosher'],
-    //   position: 15,
-    //   isCategory: false,
-    //   createdAt: new Date(),
-    //   updatedAt: new Date()
-    // }
+    , {
+      id: '',
+      name: 'Spaghetti Carbonara',
+      notes: 'Classic Italian pasta with eggs, cheese, pancetta, and pepper',
+      tags: ['kosher','eggs'],
+      position: 9,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }, {
+      id: '',
+      name: 'Beef Stroganoff',
+      notes: 'Sautéed pieces of beef in a sour cream mushroom sauce, served over noodles.',
+      tags: ['kosher','soya'],
+      position: 10,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }, {
+      id: '',
+      name: 'Caesar Salad',
+      notes: 'Romaine lettuce with croutons, Parmesan cheese, and Caesar dressing',
+      tags: ['kosher'],
+      position: 11,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }, {
+      id: '',
+      name: 'Miso Soup',
+      notes: ' Traditional Japanese soup with tofu, seaweed, and miso paste',
+      tags: ['eggs'],
+      position: 12,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }, {
+      id: '',
+      name: 'Falafel Wrap',
+      notes: 'Fried chickpea balls wrapped in pita with salad and tahini sauce',
+      tags: ['gluten','kosher'],
+      position: 13,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }, {
+      id: '',
+      name: 'Chocolate Lava Cake',
+      notes: ' Warm chocolate cake with a gooey melted center',
+      tags: ['gluten'],
+      position: 14,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }, {
+      id: '',
+      name: 'Margherita Pizza',
+      notes: 'Pizza topped with tomato, mozzarella, and fresh basil',
+      tags: ['gluten','kosher'],
+      position: 15,
+      isCategory: false,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    }
     
   ];
 

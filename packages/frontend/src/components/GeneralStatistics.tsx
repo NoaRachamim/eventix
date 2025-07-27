@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import AcquisitionChart from './AcquisitionChart';
-import AnalyticsCards from './AnalyticsCards';
 import MonthlyActiveUsersByApp from './MonthlyActiveUsersByApp';
 import MonthlyActiveUsersCard from './MonthlyActiveUsersCard';
 import { useTranslation } from 'react-i18next';
+import AcquisitionChart from './AcquisitionChart';
+import AnalyticsCards from './AnalyticsCards';
 
 const GeneralStatisticsCard = () => {
   const { t }: { t: (key: string) => string } = useTranslation();
