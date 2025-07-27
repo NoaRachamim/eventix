@@ -1,6 +1,11 @@
 import { FC, useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Event } from '@eventix/shared';
+import { Event} from '@eventix/shared';
+import EventCard from './EventCard';
+import EditEvent from './EditEvent';
+import { fetchAuthenticatedUser } from '../services/usersService';
+import ShowMenu from './ShowMenu';
+// import 'react-toastify/dist/ReactToastify.css';
 import { Square2StackIcon } from '@heroicons/react/24/outline';
 import { useTranslation } from 'react-i18next';
 
@@ -9,10 +14,8 @@ import { toast } from 'react-toastify';
 import eventsService from '../services/eventsService';
 import { FaWhatsapp } from "react-icons/fa";
 import { getTokenForEvent } from '../services/shareLinkService';
-import { fetchAuthenticatedUser } from '../services/usersService';
-import EditEvent from './EditEvent';
-import EventCard from './EventCard';
-import ShowMenu from './ShowMenu';
+
+
 const EventDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();

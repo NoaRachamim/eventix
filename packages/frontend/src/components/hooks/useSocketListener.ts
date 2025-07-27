@@ -1,3 +1,4 @@
+// useSocketListener.ts
 import { useEffect, useContext } from 'react';
 import { SocketContext } from '../../App';
 import { AssignedMenuItem } from '@eventix/shared/src';
@@ -9,7 +10,8 @@ export type WebSocketAction =
   | 'delete'
   | 'undo'
   | 'moveItem'
-  | 'move';
+  | 'move'; 
+
 export type WebSocketType = 'dish' | 'category';
 export type WebSocketPayload = {
   itemId?: string;
@@ -40,8 +42,10 @@ export function useSocketListener(
       try {
         const message: WebSocketMessage = JSON.parse(event.data);
         const { type, action, payload } = message;
+
         //  תנאי מורחב: לא יוצאים אם itemId חסר אבל יש name/category
         // if (!payload?.itemId && !payload?.name) return;
+
         const updateItem = (updater: (item: AssignedMenuItem) => AssignedMenuItem) => {
           setAssignedMenuItems(prev =>
             prev?.map(i =>
@@ -105,16 +109,20 @@ export function useSocketListener(
                   item: { ...i.item, ...payload }
                 }));
                 break;
+
               case 'delete':
                 removeItem();
                 break;
+
               case 'undo':
                 restorePrevious();
                 break;
+
               case 'moveItem':
-              case 'move':
+              case 'move': 
                 moveItem();
                 break;
+
               case 'assign':
                 updateItem(i => ({
                   ...i,
