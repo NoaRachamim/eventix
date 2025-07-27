@@ -22,6 +22,7 @@ router.get('/', eventsController.getAllEvents);
 
 //אנליטיקות
 router.get('/events-created-this-month', eventsController.getEventsCreatedThisMonthController);
+router.get("/users-with-many-events",eventsController.getUsersWithMoreThanTwoEventsCount);
 
 
 //  מחזיר את רשימת האירועים שהסתיימו
@@ -37,7 +38,6 @@ router.get('/stats/monthly-event-creation', eventsController.getMonthlyEventStat
 
 
 router.get('/:eventId/attendees', eventsController.getEventAttendees);
-
 
 // router.get("/dashboard", authMiddleware, (req, res) => {
 //   res.json({ message: `Hello ${req.params?.email}` });

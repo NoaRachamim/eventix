@@ -1,6 +1,6 @@
 // controllers/menuActions.controller.ts
 import { Request, Response } from 'express';
-import { getAllMenuActions, getMenuActionById, getProcessedMenuByEventId, groupAndSortDishesByCategory} from '../services/menuActions.service';
+import { getAllMenuActions, getMenuActionById, getMenuActionsByUserId, getProcessedMenuByEventId, groupAndSortDishesByCategory } from '../services/menuActions.service';
 import { AssignedMenuItem, MenuAction, MenuActionResponse, MenuActionsResponse, MenuItem, User } from '@eventix/shared';
 import { get } from 'http';
 import { getAllUsers } from '../services/users.service';
@@ -111,7 +111,7 @@ export async function handleMenuAction(req: JwtPayload, res: Response) {
           return res.status(500).send("שגיאה פנימית בעת שינוי מיקום המנה/הקטגוריה");
         return res.status(result.status).send(result.body);
       case 'undo_action':
-        result = await undoAction(menuAction, user);
+        result = await undoAction(menuAction,user);
         if (!result)
           return res.status(500).send("שגיאה פנימית בעת ביטול פעולה");
         return res.status(result.status).send(result.body);
@@ -151,7 +151,7 @@ export const menuActionsController = {
   getMenuByEventId: async (req: Request, res: Response) => {
     const { eventId } = req.params;
     try {
-      const { eventName,eventCreatorID, assignedMenuItems } = await getProcessedMenuByEventId(eventId);
+      const { eventName, eventCreatorID, assignedMenuItems } = await getProcessedMenuByEventId(eventId);
       return res.status(200).json({
         success: true,
         eventName,
@@ -167,7 +167,18 @@ export const menuActionsController = {
       });
     }
   },
-
+  getMenuActionsByUserId: async (req: Request, res: Response) => {
+    const { eventId, userId } = req.params;
+    try {
+      const menuActions = await getMenuActionsByUserId(eventId, userId);
+      return res.status(200).json({
+        success: true,
+        data: menuActions,
+      });
+    } catch (error: any) {
+      return res.status(500).json({ success: false, error: error.message });
+    }
+  },
   exportJSONmenu: async (req: Request, res: Response) => {
     const { eventId } = req.params;
 

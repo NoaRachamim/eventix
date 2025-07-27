@@ -65,6 +65,7 @@ app.use('/api/meal_train', mealTrainRouter);
 
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
+app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
 app.use(authRoutes);
 app.use('/api/accounts', accountRouter);
 
