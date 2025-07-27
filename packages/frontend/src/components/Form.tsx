@@ -1,11 +1,9 @@
-import React, { useState, ChangeEvent, FormEvent } from 'react';
+import axios from 'axios';
+import React, { ChangeEvent, FormEvent, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import eventsService from '../services/eventsService';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { EventTemplate } from './eventTemplates';
-import { useEffect } from 'react';
-import axios  from 'axios';
 
 // אפשרות חלופית - שימוש בטקסט במקום אייקונים אם יש בעיה עם החבילה
 const CalendarIcon = () => <span className="inline-block mr-1 text-green-600">📅</span>;
@@ -36,20 +34,20 @@ interface FormData {
   thumbnail?: string | File | null;
 }
 
-// Interface for the Event type that matches the expected structure
-interface EventData {
-  title: string;
-  description: string;
-  location: string;
-  datetime: Date;
-  language: 'en' | 'he';
-  mealType: MealType;
-  expectedCount: number;
-  isLimited: boolean;
-  thumbnail?: string | File | null;
-  // createdBy?: string;
-  updatedAt?: Date;
-}
+// // Interface for the Event type that matches the expected structure
+// interface EventData {
+//   title: string;
+//   description: string;
+//   location: string;
+//   datetime: Date;
+//   language: 'en' | 'he';
+//   mealType: MealType;
+//   expectedCount: number;
+//   isLimited: boolean;
+//   thumbnail?: string | File | null;
+//   // createdBy?: string;
+//   updatedAt?: Date;
+// }
 
 const getNowForInput = () => {
   const now = new Date();
@@ -166,7 +164,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess, templateData }) => {
       }
    
 
-      const response = await axios.post('/api/events', formDataToSend, {
+      await axios.post('/api/events', formDataToSend, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },

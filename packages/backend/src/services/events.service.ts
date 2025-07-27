@@ -574,3 +574,111 @@ const emails = participants
     }
   }
 }
+export async function getCompletedEvents(): Promise<Event[]> {
+  const now = new Date().toISOString();
+  console.log('NOW:', now);
+  console.log('Querying events with datetime < now…');
+
+  const { data, error } = await supabase
+    .from('events')
+    .select('*')
+    .lt('datetime', now)
+    .order('datetime', { ascending: false });
+  console.log('Error:', error);
+  console.log('Data returned:', data);
+  if (error) throw new Error(error.message);
+  return (data || []).map(row => mapKeys<Event>(row, toCamel));
+}
+export const getAverageActualAttendees = async (): Promise<number | null> => {
+  // 1. שליפת כל האירועים שהיו בפועל
+  const { data, error } = await supabase
+    .from("user_events")
+    .select("event_id");
+
+  if (error) {
+    console.error("Error fetching user_event:", error);
+    return null;
+  }
+  if (!data || data.length === 0) {
+    return 0;
+  }
+
+  // 2. ספירת משתתפים לכל event_id
+  const countsByEvent: Record<string, number> = {};
+  data.forEach((row) => {
+    const id = row.event_id;
+    countsByEvent[id] = (countsByEvent[id] || 0) + 1;
+  });
+
+  // 3. חישוב הממוצע
+  const totalEvents = Object.keys(countsByEvent).length;
+  const totalAttendees = Object.values(countsByEvent).reduce((a, b) => a + b, 0);
+  const average = totalAttendees / totalEvents;
+
+  return Math.round(average * 100) / 100; // לדוגמא, עם שתי ספרות אחרי הנקודה
+};
+export async function getMonthlyEventCreationStats(year?: number): Promise<{ month: number; count: number }[]> {
+  const targetYear = year || new Date().getFullYear();
+
+  const { data, error } = await supabase
+    .from('events')
+    .select(`created_at`, { count: 'exact' })   
+    .gte('created_at', `${targetYear}-01-01`)
+    .lt('created_at', `${targetYear + 1}-01-01`);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+
+  const monthlyCounts: { [key: number]: number } = {};
+
+  data?.forEach(event => {
+    const month = new Date(event.created_at).getMonth() + 1; // החודש (1-12)
+    monthlyCounts[month] = (monthlyCounts[month] || 0) + 1;
+  });
+
+  const result = Array.from({ length: 12 }, (_, i) => ({
+    month: i + 1,
+    count: monthlyCounts[i + 1] || 0,
+  }));
+
+  return result;
+}
+export async function getEventsCreatedThisMonth(): Promise<any> {
+  const currentDate = new Date();
+  const startOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).toISOString();
+  const endOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).toISOString();
+
+  const { data, error } = await supabase
+    .from('events')  // טבלה שבה נשמרים האירועים
+    .select('id')  // בוחרים רק את ה-id של כל אירוע
+    .gte('created_at', startOfMonth)
+    .lte('created_at', endOfMonth);
+    // .gte('created_at', new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString()); // בודקים את האירועים שנוצרו מהתחלת החודש
+
+  if (error) {
+    console.error('Error fetching data', error);
+    throw error;
+  }
+  return data.length; // מחזירים את מספר האירועים
+};
+export async function countUsersWithMoreThanTwoEvents(): Promise<number> {
+  const { data, error } = await supabase
+    .from('events')
+    .select('*');
+
+  if (error) throw new Error(error.message);
+  if (!data) return 0;
+
+  // סופרים כמה אירועים יש לכל משתמש
+  const userEventCounts: Record<string, number> = {};
+  data.forEach(event => {
+    userEventCounts[event.created_by] = (userEventCounts[event.created_by] || 0) + 1;
+  });
+console.log("userEventCounts:", userEventCounts);
+  // סופרים כמה משתמשים יש להם יותר מ-2 אירועים
+  const count = Object.values(userEventCounts).filter(c => c >= 2).length;
+  console.log("count:", count);
+  return count;
+}

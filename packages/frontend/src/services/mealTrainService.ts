@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { getRequest, postRequest } from './apiServices';
-import { MealTrainResponse, MealTrains } from '@eventix/shared';
+import { MealTrainResponse, MealTrains } from '@eventix/shared/src';
 
 
 

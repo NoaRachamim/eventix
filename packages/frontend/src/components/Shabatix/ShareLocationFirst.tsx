@@ -1,16 +1,18 @@
+import { Location } from '@eventix/shared';
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 import { getLocationsByUserId } from '../../services/accountService';
 import { getCurrentUserAccountId } from '../../services/usersService';
-import { Location } from '@eventix/shared/src';
 
 const ShareLocationFirst: React.FC = () => {
-const { t }: { t: (key: string) => string } = useTranslation();    const [step, setStep] = useState(0);
+    const { t }: { t: (key: string) => string } = useTranslation();
+    const [step, setStep] = useState(0);
     const [locations, setLocations] = useState<Location[]>([]);
     const [selectedLocation, setSelectedLocation] = useState<string>('');
     const [accountId, setAccountId] = useState<string>('');
     const navigate = useNavigate();
+    const frontendUrl = process.env.REACT_APP_FRONTEND_URL;
 
     useEffect(() => {
         const fetchData = async () => {
@@ -19,7 +21,6 @@ const { t }: { t: (key: string) => string } = useTranslation();    const [step, 
                 setLocations(Array.isArray(locs) ? locs : []);
                 if (locs.length > 0) setSelectedLocation(locs[0].id);
 
-                type AccountIdResponse = { accountId: string };
                 const response = await getCurrentUserAccountId();
                 if (response.data?.accountId) {
                     setAccountId(response.data.accountId);
@@ -32,7 +33,7 @@ const { t }: { t: (key: string) => string } = useTranslation();    const [step, 
         };
 
         fetchData();
-    }, []);
+    }, [t]);
 
     const next = () => {
         if (!selectedLocation) {
@@ -46,23 +47,26 @@ const { t }: { t: (key: string) => string } = useTranslation();    const [step, 
 
     const locationName = locations.find((loc) => loc.id === selectedLocation)?.name || '';
 
-    const shareUrl =
-        accountId && selectedLocation
-            ? `http://localhost:3000/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`
-            : '';
     const copyToClipboard = () => {
-        if (shareUrl) {
-            navigator.clipboard.writeText(shareUrl);
+        if (accountId && selectedLocation) {
+            const url = `${frontendUrl}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`;
+            navigator.clipboard.writeText(url);
             alert(t('ShareLocationFirst.copy_success'));
         }
     };
+
+
+
     const shareWhatsapp = () => {
-    if (shareUrl) {
-        const text = `${t('ShareLocationFirst.whatsapp_text')} ${shareUrl}`;
-        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
-        window.open(whatsappUrl, '_blank');
-    }
-};
+        if (accountId && selectedLocation) {
+            const url = `${frontendUrl}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`;
+            const text = `היי התחבר למיקום המשותף שלנו!!\n\n${url}`;
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(whatsappUrl, '_blank');
+        } else {
+            alert('Missing data for share URL');
+        }
+    };
 
     return (
         <div className="min-h-screen bg-gray-50 flex flex-col w-full">
@@ -137,7 +141,7 @@ const { t }: { t: (key: string) => string } = useTranslation();    const [step, 
                                 {`${t('ShareLocationFirst.sharing_label')} ${locationName}`}
                             </div>
                             <div className="font-mono text-xs text-gray-600 bg-white p-2 rounded break-words cursor-pointer mb-4" onClick={copyToClipboard}>
-                                {shareUrl}
+                                {accountId && selectedLocation ? `${frontendUrl}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}` : ''}
                             </div>
 
                             <div className="flex justify-center gap-4">

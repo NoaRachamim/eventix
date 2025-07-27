@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { createMealTrain,  } from '../services/meal_trains.service';
-import { MealTrainResponse } from '@eventix/shared';
+import { MealTrainResponse } from '@eventix/shared/src';
 import { getMealTrainById, getMealTrainDate, getMealTrainsForUser, sendMailToVolunteers } from '../services/meal_trains.service';
 
 export const MealTrainController = {

@@ -107,7 +107,7 @@ meal_trains_date:{
       updated_at: 'updatedAt',
       is_limited:'isLimited'
 
-
+      
     } as const,
   },
   

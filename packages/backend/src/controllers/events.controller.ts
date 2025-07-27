@@ -1,15 +1,18 @@
 import { Request, Response } from 'express';
 import { getAllEventsForUser } from '../services/events.service';
-import { EventsUserResponse } from '@eventix/shared';
-import { getEventPreviewHtml } from '../services/events.service';
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent, createEventShareLink } from '../services/events.service';
+import { EventsUserResponse } from '@eventix/shared/src';
+import { countUsersWithMoreThanTwoEvents, createEvent, createEventShareLink, deleteEvent, getAllEvents, getCompletedEvents, getEventAttendees, getEventById, getEventPreviewHtml, getEventsCreatedThisMonth, getMonthlyEventCreationStats, getParticipantOfEvent, handleJoinEvent, updateEvent } from '../services/events.service';
 // import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 // import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
-import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared';
+import { AttendeesResponse, EventResponse, EventsResponse, UserEvent } from '@eventix/shared';
+
 import fs from 'fs';
 import { JwtPayload } from 'jsonwebtoken';
-import { UserEventService } from '../services/event_user.service';
 import { supabase } from '../services/database.service';
+import { UserEventService } from '../services/event_user.service';
+//import { getAllUsers } from '../services/users.service';
+import { getAverageActualAttendees } from "../services/events.service";
+
 
 const userEventService = new UserEventService();
 export const eventsController = {
@@ -59,6 +62,15 @@ export const eventsController = {
       res.json(response);
     } catch (error: any) {
       res.status(500).json({ success: false, error: error.message, data: [] } as EventsUserResponse);
+    }
+  },
+  //  מחזיר אירועים שהסתיימו – מיועד לתצוגה בממשק הניהול
+  getCompletedEvents: async (req: Request, res: Response) => {
+    try {
+      const events = await getCompletedEvents();
+      res.json({ success: true, data: events });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
     }
   },
 
@@ -211,7 +223,6 @@ export const eventsController = {
     try {
       const updatedEvent = await updateEvent(eventId, updates, userId);
       const response: EventResponse = { success: true, data: updatedEvent };
-      res.json(response);
     } catch (error: any) {
       if (error.message === 'Event not found') {
         return res.status(404).json({ success: false, error: 'Event not found' });
@@ -269,5 +280,53 @@ export const eventsController = {
       console.error('Join error:', err);
       return res.status(500).json({ success: false, error: 'Internal server error' });
     }
+  },
+
+  //אנליטיקות
+  getEventsCreatedThisMonthController: async (req: Request, res: Response) => {
+    try {
+      console.log("getEventsCreatedThisMonthController");
+
+      const eventCount = await getEventsCreatedThisMonth();
+      console.log("Event count:", eventCount);
+
+      res.json({ eventsCreatedThisMonth: eventCount });
+    } catch (error) {
+      res.status(500).json({ error: 'An error occurred while fetching the event count' });
+    }
+  },
+
+  averageActualAttendeesController: async (req: Request, res: Response) => {
+    try {
+      const avg = await getAverageActualAttendees();
+      if (avg === null) {
+        return res.status(500).json({ error: "Failed to fetch actual attendees" });
+      }
+      res.json({ average_actual_attendees_per_event: avg });
+    } catch (err) {
+      console.error("Controller error:", err);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  },
+  getUsersWithMoreThanTwoEventsCount:async(req: Request, res: Response) =>{
+  try {
+    const count = await countUsersWithMoreThanTwoEvents();
+    console.log("Users with more than two events:", count);
+    res.status(200).json({ success:true,data:count });
+  } catch (error: any) {
+    res.status(500).json({ error: error.message || "Failed to get users count" });
   }
+},
+
+  getMonthlyEventStats: async (req: Request, res: Response) => {
+    try {
+      // אפשר לקבל פרמטר שנה מה-query, ברירת מחדל לשנה הנוכחית
+      const year = parseInt(req.query.year as string) || new Date().getFullYear();
+      const stats = await getMonthlyEventCreationStats(year);
+      res.json({ success: true, year, data: stats });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
 };
+
