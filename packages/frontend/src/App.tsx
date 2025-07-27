@@ -32,6 +32,8 @@ import MealsStatisticsCard from './components/MealsStatistics';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
 import ShabbatStatisticsCard from './components/ShabbatStatistics';
 import MealTrainScreen from './components/MealTrain/MealTrainScreen';
+import MealTrainDetails from './components/MealTrain/MealTrainDetails';
+import MyMealInfo from './components/MealTrain/MyMealInfo';
 // i18n Configuration
 
 
@@ -100,6 +102,8 @@ function App() {
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/shabbat-profile" element={<ProfileSettings />} />
               <Route path="/mealTrain" element={<MealTrainScreen />} />
+              <Route path="/meal-trains/:mealTrainId" element={<MealTrainDetails />} />
+              <Route path="/meal-trains/:mealTrainId/my-hosting" element={<MyMealInfo />} />
 
               <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
               <Route path="*" element={<div>404 Not Found</div>} />

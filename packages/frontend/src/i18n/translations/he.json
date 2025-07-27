@@ -585,6 +585,17 @@
       "admin": "מנהל",
       "volunteer": "מתנדב",
       "viewer": "צופה"
-    }
+    },
+    "date":"תאריך",
+    "meal_description":"תיאור הארוחה",
+    "notes":"הערות",
+    "address":"כתובת",
+    "loading":"טוען פרטי ארוחה..."
+  },
+  "MealTrainDetails": {
+    "mealTrain_details": "פרטי הארוחה",
+    "loading": "טוען...",
+    "error_loading": "שגיאה בטעינת פרטי הארוחה",
+    "not_found": "הארוחה לא נמצאה"
   }
 }

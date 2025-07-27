@@ -376,5 +376,10 @@ export interface Location {
   location_type: 'home' | 'parents' | 'inlaws' | 'other';  // שים לב: location_type
 }
 
+export interface MealTrainWithDates extends MealTrains {
+  meal_train_dates: MealTrainDates[];
+}
+
+
 
 //# sourceMappingURL=types.d.ts.map

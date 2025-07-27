@@ -88,7 +88,7 @@ function MealTrainScreen() {
           </div>
         ) : (
           filteredTrains.map((train) => (
-            <MealTrainCard key={train.id} train={train} />
+            <MealTrainCard key={train.id} train={train} showActions={true} />
           ))
         )}
       </div>

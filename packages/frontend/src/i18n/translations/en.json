@@ -554,6 +554,17 @@
       "admin": "Admin",
       "volunteer": "Volunteer",
       "viewer": "Viewer"
-    }
+    },
+    "date":"Date",
+    "meal_description":"Meal Description",
+    "notes":"Notes",
+    "address":"Address",
+    "loading":"Loading meal details..."
+  },
+  "MealTrainDetails": {
+    "mealTrain_details": "Meal Train Details",
+    "loading": "Loading...",
+    "error_loading": "Error loading meal train details",
+    "not_found": "Meal train not found"
   }
 }
