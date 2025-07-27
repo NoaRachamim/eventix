@@ -1,11 +1,12 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import EventsCreatedThisMonth from './EventsCreatedThisMonth';
-import CompletedEventsCard from './CompletedEventsSummary';
-import UserCreateEventCard from './UserCreateEventCard';
 import AverageAttendeesCard from './AverageAttendees';
-import EventDistributionChart from './EventDistributionChart';
+import CompletedEventsCard from './CompletedEventsSummary';
+import EventsCreatedThisMonth from './EventsCreatedThisMonth';
+import UserCreateEventCard from './UserCreateEventCard';
+
 import { useTranslation } from 'react-i18next';
+import EventDistributionChart from './EventDistributionChart';
+
 const EventStatisticsCard = () => {
     const { t }: { t: (key: string) => string } = useTranslation();
     return (

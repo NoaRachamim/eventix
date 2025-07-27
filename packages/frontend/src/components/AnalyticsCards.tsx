@@ -1,7 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { FaUserPlus } from 'react-icons/fa';
 import { NumCard } from '../services/usersService';
 import CardWrapper from './CardWrapper';
+
+
+const UserPlusIcon = FaUserPlus as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 
 const AnalyticsCards: React.FC = () => {
   const [newUsers, setNewUsers] = useState<number | null>(null);
@@ -29,7 +33,7 @@ const AnalyticsCards: React.FC = () => {
   return (
     <CardWrapper
       title={t('NewUsersCard.title')}
-      icon={<span className="text-4xl text-purple-600">➕</span>}
+      icon={<UserPlusIcon className="text-4xl text-green-600" />}
       value={
         loading ? (
           <span className="text-3xl font-bold text-gray-700">
@@ -51,3 +55,4 @@ const AnalyticsCards: React.FC = () => {
 };
 
 export default AnalyticsCards;
+

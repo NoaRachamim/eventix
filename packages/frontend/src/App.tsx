@@ -121,9 +121,10 @@ function App() {
               <Route path="/share/:token" element={<EventShareRouter />} />
               <Route path="/event/:id" element={<EventDetails />} />
               <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
-              <Route path="/menu/:eventId" element={<MenuDisplay />} />
-              <Route path="/events" element={<EventsList />} />
-              <Route path="/menu/:eventId/" element={<MenuDisplay />} />
+              <Route path="/menu/:eventId" element={<MenuDisplay />} /> {/* כפילות, ניתן להסיר אחד */}
+              {/* <Route path="/menu/:eventId/" element={<MenuDisplay />} /> */} {/* כפילות נוספת, ניתן להסיר */}
+
+              {/* ראוטים של שבתון / מיקומים */}
               <Route path="/ShareLocationFriends" element={<ShareLocationSecond />} />
               <Route path="/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
