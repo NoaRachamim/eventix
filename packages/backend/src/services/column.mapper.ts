@@ -14,6 +14,7 @@ meal_train:{
     admin_user_id: 'adminUserId',
     share_token:'shareToken',
     created_at:'createdAt' ,
+    Image:'Image'
    
   },
   toSnake:{
@@ -27,7 +28,8 @@ meal_train:{
     deliveryTime: 'delivery_time',
     adminUserId: 'admin_user_id',
      createdAt:'created_at',
-       shareToken:'share_token'
+       shareToken:'share_token',
+       Image:'Image'
     
   }
 },

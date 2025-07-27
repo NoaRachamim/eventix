@@ -28,7 +28,7 @@ function AppHome() {
             navigate("/events")
         }
         if(appName==="MealTrain"){
-            alert("לנתב לרכבת אירועים")
+             navigate("/meal-train")
         }
         await handleAddActivity(appName);
     }

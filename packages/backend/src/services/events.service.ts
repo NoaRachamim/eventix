@@ -607,14 +607,18 @@ export async function getUserEventsWithFilter(
       ...event,
       role: eventRoleMap[event.id] ?? null,
     }));
+    console.log('eventsWithRole:', eventsWithRole);
 
-    return {
-      success: true,
-      data: eventsWithRole,
-      totalItems: eventsWithRole.length,
-      totalPages: 1,
-      currentPage: 1,
-    };
+    // מיפוי למפתחות camelCase
+    const eventsCamel = eventsWithRole.map(event => mapKeys<Event>(event, toCamel));
+ return {
+  success: true,
+  data: eventsCamel,   // מחזיר כאן את המיפוי הנכון!
+  totalItems: eventsCamel.length,
+  totalPages: 1,
+  currentPage: 1,
+};
+
   } catch (e: any) {
     return {
       success: false,

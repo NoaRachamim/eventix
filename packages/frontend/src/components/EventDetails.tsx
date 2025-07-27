@@ -22,7 +22,7 @@ const EventDetails = () => {
   const [error, setError] = useState<string | null>(null);
   const [isEditDialogOpen, setEditDialogOpen] = useState(false);
   const [editedEvent, setEditedEvent] = useState<Partial<Event>>({});
-  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const [currentUserId, setCurrentUserId] = useState<string >("");
   const [isDuplicateMode, setIsDuplicateMode] = useState(false); // מצב שכפו
 
 
@@ -215,7 +215,7 @@ const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
         <h2>{t('EventDetails.event details')} </h2>
         {loading && <p>{t('EventDetails.loading details')}...</p>}
         {error && <p style={{ color: 'red' }}>{error}</p>}
-        {selectedEvent && <EventCard event={selectedEvent} />}
+        {selectedEvent && <EventCard event={selectedEvent}  currentUserId={currentUserId}/>}
         {selectedEvent?.thumbnail && (
           <img
             src={getImageUrl(selectedEvent.thumbnail)}

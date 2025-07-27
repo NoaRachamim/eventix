@@ -95,6 +95,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess, templateData }) => {
   const isMealType = (value: any): value is MealType => mealTypes.includes(value);
 
   const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+    debugger
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -146,6 +147,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess, templateData }) => {
     }
   };
   const handleSubmit = async (e: FormEvent) => {
+    debugger
     e.preventDefault();
     setIsLoading(true);
 

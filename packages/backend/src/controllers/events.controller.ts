@@ -66,8 +66,8 @@ getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
 
     try {
       //ברגד שיהיה middleWare מסודר
-      // const userId = req.user?.userId;
-      const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba'
+      const userId = req.user?.userId;
+   console.log("req.user",req.user)
       const eventId = req.params.id
       // const userFlag=req.params?.flag? req.params.flag : false
       const checkAuth = req.query.checkAuth !== 'false';
@@ -103,8 +103,8 @@ getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
   },
 
 
-  //פעולה להוספת אירוע
-  createEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
+//פעולה להוספת אירוע
+createEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
     console.log("📸 File received:", req.file);
     const {
       title,
@@ -154,8 +154,7 @@ getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
       if (newEvent) {
         //לקחת את הuserId cookies
         const u: Omit<UserEvent, 'id'> = {
-          // userId: req.user?.userId,
-          userId: '04fc1787-e65f-43fc-bed9-4c6902d760ba',
+          userId: req.user?.userId,
           eventId: newEvent.id,
           role: 'admin',
           joinedAt: new Date()

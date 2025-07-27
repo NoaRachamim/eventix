@@ -33,6 +33,8 @@ import MealsStatisticsCard from './components/MealsStatistics';
 import ShabbatSyncAnalytics from './components/ShabbatSyncAnalytics';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
 import ShabbatStatisticsCard from './components/ShabbatStatistics';
+import UserEventsList from './components/EventUserList';
+import MealTrainForm from './components/MealTrainForm';
 // i18n Configuration
 
 
@@ -101,7 +103,7 @@ function App() {
               <Route path="/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/shabbat-profile" element={<ProfileSettings />} />
-
+              <Route path="/meal-train" element={<MealTrainForm />} />
               <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
               <Route path="*" element={<div>404 Not Found</div>} />
               <Route path="/Analytics" element={<Analytics />} />
@@ -111,6 +113,7 @@ function App() {
               <Route path="/events-statistics" element={<EventStatisticsCard />} />
               <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />
               <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
+              <Route path="/my-events" element={<UserEventsList />} />
             </Routes>
           </Router>
           <ToastContainer position="top-center" autoClose={3000} aria-label="Toast notifications container" />

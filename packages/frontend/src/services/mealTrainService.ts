@@ -9,7 +9,7 @@ import { MealTrainResponse, MealTrains } from '@eventix/shared';
     createMealTrain:async (mealTrainData: any): Promise<MealTrains> => {
         debugger
     const response = await postRequest<MealTrainResponse>(`http://localhost:3001/api/meal_train/`, mealTrainData);
-
+  
   if (response.success && response.data) {
     return response.data;
   }

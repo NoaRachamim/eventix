@@ -28,7 +28,7 @@ function EventsList() {
   const [totalPages, setTotalPages] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState<number>(5); // ברירת מחדל 5
   const [totalItem, setTotalItem] = useState<number>();
-  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const [currentUserId, setCurrentUserId] = useState<string|null >(null);
   const [isFormOpen, setIsFormOpen] = useState(false); // מצב חדש לניהול פתיחת הטופס
   const [showCreateModeDialog, setShowCreateModeDialog] = useState(false);
   const [templateToUse, setTemplateToUse] = useState<Partial<EventTemplate> | null>(null);
@@ -39,7 +39,7 @@ function EventsList() {
   const pageFromUrl = parseInt(queryParams.get('page') || '1', 10);
   const loadEvents = async (page: number = currentPage, perPage: number = itemsPerPage) => {
     try {
-debugger
+
       setLoading(true);
       setError(null);
       // const response = await eventService.getEvents(page, perPage);
@@ -47,8 +47,11 @@ debugger
              page: page,
   pageSize: perPage,
     });
+    debugger
       if (response.success) {
+        console.log("response data",response.data)
         const fetchedEvents = response.data;
+        
         setEvents(response.data);
         setTotalPages(response.totalPages || 1);
         setCurrentPage(page);
@@ -119,6 +122,7 @@ const getPaginationBtnClass = () => {
   //כדי לדעת מי מחובר... דרך ה API
   useEffect(() => {
     const loadUser = async () => {
+      
       try {
         const user = await fetchAuthenticatedUser();
         setCurrentUserId(user?.id);
@@ -143,6 +147,7 @@ const getPaginationBtnClass = () => {
       }}>
         <h2>{t('EventList.events')} ({totalItem})</h2>
       </header>
+      
       <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
 
         
@@ -241,24 +246,30 @@ const getPaginationBtnClass = () => {
           <div>
           
             {viewMode === 'cards' ? (
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-                  gap: '16px',
-                }}
-              >
-                {events.map((event) => (
-                  <EventCard
-                    key={event.id}
-                    event={event}
-                    onClick={handleEventClick}
-                    onDelete={handleDelete}
-                    isOrganizer={currentUserId === event.createdBy}
-                  // isOrganizer={true}
-                  />
-                ))}
-              </div>
+             <div
+  style={{
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+    gap: '16px',
+  }}
+>
+  {!currentUserId ? (
+  <p>טוען משתמש...</p>
+) : ( 
+  events.map((event) =>
+   
+      <EventCard
+        key={event.id}
+        event={event}
+        onClick={handleEventClick}
+        onDelete={handleDelete}
+        isOrganizer={currentUserId === event.createdBy}
+        currentUserId={currentUserId}
+      />
+
+  ))}
+</div>
+
             ) : (
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>

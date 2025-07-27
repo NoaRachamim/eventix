@@ -40,9 +40,12 @@ app.use(cors({
   origin: CORS_ORIGIN,
   credentials: true,
 }));
-app.use(express.json());
 app.use(cookieParser());
 
+app.use(express.json());
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+app.use('/api/meal_train', mealTrainRouter);
 
 // Routes
 app.use('/api/health', healthRoutes);
@@ -56,7 +59,7 @@ app.use('/api/notification', notificationroutes);
 
 app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
 app.use('/api/statistics',authMiddleware, statisticsRoutes);
-app.use('/api/meal_train', mealTrainRouter);
+
 
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
@@ -82,8 +85,7 @@ app.use('/api/share-link', shareLinkRoutes);
 app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
 app.use('/api/shabbat', shabbatRoutes);
 app.use(cookieParser());
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
 
 app.use('/api/locations',accountsRouter);
 app.use('/api/connectionLocations',connecctionLocationsRouter);

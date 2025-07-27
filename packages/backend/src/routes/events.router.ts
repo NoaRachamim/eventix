@@ -17,7 +17,7 @@ const supabase = createClient(
   process.env.SUPABASE_URL!,
   process.env.SUPABASE_ANON_KEY!
 );
-router.get('/user-events',  authMiddleware,eventsController.getUserEventsWithFilter);
+router.get('/user-events',authMiddleware,eventsController.getUserEventsWithFilter);
 router.get('/', eventsController.getAllEvents);
 
 router.get('/preview/:id', eventsController.previewEventHtml);

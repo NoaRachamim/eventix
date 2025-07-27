@@ -331,7 +331,7 @@ export interface MealTrains {
   adminUserId:string
   shareToken:string
   createdAt:Date,
-
+   Image:string|null
 }
 export interface MealTrainDates {
   id:string
