@@ -319,7 +319,7 @@ const handleRemoveImage = async () => {
     if (isDeleteDisabled) return;
     setIsDeleteDisabled(true);
     setTimeout(() => setIsDeleteDisabled(false), 10000);
-    const confirmed = window.confirm("Deleting your account will remove all your data permanently. Are you sure you want to proceed?");
+    const confirmed = window.confirm(t("deleting_account.confirm"));
     if (!confirmed) {
       setIsDeleteDisabled(false);
       return;
@@ -330,27 +330,28 @@ const handleRemoveImage = async () => {
       const email = user.email;
       const result = await deleteAccount(id);
       if (result) {
-        await sendEmail(email, "Delete Account", "החשבון שלך נמחק בהצלחה");
-        toast.success("!Account deleted successfully");
+        await sendEmail(email, t("deleting_account.email_subject"), t("deleting_account.email_body"));
+        toast.success(t("deleting_account.success_message"));
         setTimeout(() => {
-          navigate("/login");
+          navigate("/");
         }, 5000);
       }
     } catch (error: any) {
       console.error('Error deleting account: ', error);
-      toast.error(error.message || "Something went wrong. Please try again.");
+      toast.error(error.message || t("deleting_account.error_message"));
     }
-  };
-  const handleSaveAll = async () => {
+};
+
+ const handleSaveAll = async () => {
     setIsSaving(true);
     try {
       const isNameValid = validateName(name);
       const isEmailValid = validateEmail(email);
       if (!isNameValid) {
-        setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
+        setNameError(t("update_details.name_error"));
       }
       if (!isEmailValid) {
-        setEmailError("אימייל לא תקין");
+        setEmailError(t("update_details.email_error"));
       }
       if (!isNameValid || !isEmailValid) {
         setIsSaveDisabled(true);
@@ -368,17 +369,17 @@ const handleRemoveImage = async () => {
       const id = user.id;
       const result = await updateUser(id, name, newEmail, temp, dietaryRestrictionsIds);
       if (result) {
-        toast.success("All changes saved successfully!");
+        toast.success(t("update_details.success_message"));
         const user = await fetchAuthenticatedUser();
         setEmail(user.email || "")
       }
     } catch (error) {
       console.error('Error updating user: ', error);
-      toast.error("Something went wrong. Please try again.");
+      toast.error(t("update_details.error_message"));
     } finally {
       setIsSaving(false);
     }
-  };
+};
   const validateEmail = (email: string): boolean => {
     return /\S+@\S+\.\S+/.test(email);
   };

@@ -22,6 +22,7 @@ const API_URL = 'http://localhost:3001';
 
 type ShowMenuProps = {
     eventId: string;
+
 };
 
 const backendUrl = process.env.REACT_APP_BACKEND_URL;
@@ -105,7 +106,9 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
         const confirmed = window.confirm(confirmMessage);
         if (!confirmed) return;
         try {
-            await deleteRequest(`/user_events/remove-user?userIdToDelete=${attendeeId}&eventId=${eventId}`);
+            await deleteRequest(`/user_events/remove-user?userIdToDelete=${attendeeId}&eventId=${eventId}&userId=${currentUser?.id}&role=${currentUser?.role}`);
+            console.log("currentUser", currentUser);
+            
             toast.success('המחיקה בוצעה בהצלחה');
             setParticipants((prev) => prev ? prev.filter((p) => p.id !== attendeeId) : null);
         } catch (error) {

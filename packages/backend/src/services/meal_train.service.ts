@@ -1,5 +1,4 @@
-// ✅ meal_train.service.ts - כולל את הפונקציות החדשות
-
+// ✅ meal_train.service.ts 
 import { supabase } from './database.service';
 import { MealTrains, MealTrainDates } from '@eventix/shared';
 

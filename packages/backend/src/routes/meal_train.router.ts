@@ -1,4 +1,4 @@
-// ✅ meal_train.router.ts - כולל הכל עם הנתיבים החדשים
+// ✅ meal_train.router.ts 
 
 import { Router } from 'express';
 import { MealTrainController } from '../controllers/meal_train.controller';

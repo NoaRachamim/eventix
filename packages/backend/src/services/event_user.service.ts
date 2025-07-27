@@ -93,24 +93,22 @@ public async  createUserEvent(user_event: Omit<UserEvent, 'id'>): Promise<UserEv
   return data ? mapKeys<UserEvent>(data, toCamel) : null;
 }
 
-public async checkIfUserIsAdmin(userId: string,eventId:string): Promise<boolean> {
+public async checkIfUserIsAdmin(userId: string, eventId: string): Promise<boolean> {
   const { data, error } = await supabase
     .from('user_events')
     .select('*')
     .eq('user_id', userId)
-    .eq('event_id', eventId) // או כל ערך אחר שמייצג מנהל
-   .single();
-console.log(data,"--------------------------------");
+    .eq('event_id', eventId)
+      .maybeSingle(); // ✅ לא יפיל אם אין או יש יותר מדי
 
   if (error) {
-    console.log(error);
-    
-    throw new Error(error.message);
+    console.log('checkIfUserIsAdmin error:', error.message);
+    return false; // או: throw error – תלוי במדיניות שלך
   }
 
-  
-  return data ? data.role === 'admin' : false; // או כל ערך אחר שמייצג מנהל
-  }
+  console.log('checkIfUserIsAdmin role:', data?.role ?? 'no role');
+  return data?.role === 'admin';
+}
 
 
 }
