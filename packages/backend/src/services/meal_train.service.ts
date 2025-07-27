@@ -1,4 +1,5 @@
 import { supabase } from './database.service';
+import dayjs from 'dayjs';
 
 export async function getMealTrainsForUser(userId: string) {
     // שליפת כל ה-meal_train_id שבהם המשתמש מתנדב
@@ -132,3 +133,22 @@ export async function getMealTrainDate(volunteerUserId: string, mealTrainDateId:
   return data;
 }
 
+
+
+
+//////////////
+
+export const getMealTrainWithVolunteers = async (): Promise<number> => {
+  const startOfMonth = dayjs().startOf('month').toISOString();
+  const endOfMonth = dayjs().endOf('month').toISOString();
+
+  const { count, error } = await supabase
+    .from('meal_train_dates')
+    .select('id', { count: 'exact' })
+    .not('volunteer_user_id', 'is', null)
+    .gte('created_at', startOfMonth)
+    .lte('created_at', endOfMonth);
+
+  if (error) throw new Error(error.message);
+  return count || 0;
+};
