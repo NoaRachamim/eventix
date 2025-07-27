@@ -61,6 +61,7 @@ const ProfileSettings: React.FC = () => {
       .catch((err) => handleError(err, 'locations'));
   };
   const handleCopyLink = () => {
+    console.log(accountId)
     if (accountId) {
       const inviteUrl = `${window.location.origin}/invite/${accountId}`;
       navigator.clipboard.writeText(inviteUrl);

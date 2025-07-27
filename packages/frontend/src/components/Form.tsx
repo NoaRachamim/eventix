@@ -1,9 +1,10 @@
-import axios from 'axios';
-import React, { ChangeEvent, FormEvent, useEffect, useState } from 'react';
+import React, { useState, ChangeEvent, FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { EventTemplate } from './eventTemplates';
+import { useEffect } from 'react';
+import axios  from 'axios';
 
 // אפשרות חלופית - שימוש בטקסט במקום אייקונים אם יש בעיה עם החבילה
 const CalendarIcon = () => <span className="inline-block mr-1 text-green-600">📅</span>;
@@ -125,7 +126,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess, templateData }) => {
     } else {
       setFormData(initFormData());
     }
-  }, [templateData, isMealType]);
+  }, [templateData]);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;

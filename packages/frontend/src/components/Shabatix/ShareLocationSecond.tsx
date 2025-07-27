@@ -118,9 +118,10 @@ const ShareLocationSecond: React.FC = () => {
     };
 
     fetchData();
-  }, [searchParams, navigate, location]);
+  }, [searchParams]);
 
   const [step, setStep] = useState(2);
+  const [linkedLocation, setLinkedLocation] = useState<string>('myhome');
   const [shareBack, setShareBack] = useState<boolean>(true);
   const locationName = locations.find((loc) => loc.id === selectedLocation)?.name || '';
 
