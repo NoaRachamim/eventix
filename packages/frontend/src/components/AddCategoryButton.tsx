@@ -145,7 +145,7 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
                             <button onClick={checkAndSendInputValue} className={styles.addButton}>
                                 {t('addCategory.addButton')}
                             </button>
-                            <button onClick={() => { setIncorrectInput(null); setInputValue(null); setIsClicked(false); }} className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-r">
+                            <button onClick={() => { setIncorrectInput(null); setInputValue(null); setIsClicked(false); }} className="bg-gray-300 hover:bg-gray-400 text-white font-bold py-2 px-4 rounded m-1">
                                 {t("addCategory.cancelButton")}
                             </button>
                         </div>

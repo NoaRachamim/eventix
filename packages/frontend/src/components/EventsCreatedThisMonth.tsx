@@ -3,13 +3,11 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getEventsCreatedThisMonth } from '../services/eventsService';
 import CardWrapper from './CardWrapper';
-
 const EventsCreatedThisMonthAnalytics = () => {
   const [eventCount, setEventCount] = useState<number | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const { t }: { t: (key: string) => string } = useTranslation();
-
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -26,7 +24,6 @@ const EventsCreatedThisMonthAnalytics = () => {
     };
     fetchData();
   }, [t]);
-
   return (
     <CardWrapper
       title={t('AnalyticsCard.CreatedEvents.title') || 'אירועים שנוצרו'}
@@ -53,5 +50,4 @@ const EventsCreatedThisMonthAnalytics = () => {
     />
   );
 };
-
 export default EventsCreatedThisMonthAnalytics;
