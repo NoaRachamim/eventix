@@ -637,15 +637,6 @@ export interface OnboardingInput {
   }[];
 }
 
-
-
-
-
-
-
-
-
-
 //# sourceMappingURL=types.d.ts.map
 
 // מייצג משתתף בארוע עם העדפת התזונה שלו
@@ -674,7 +665,6 @@ export interface UsersInAccountResponse {
   error?: string;
 }
 
-export type LocationType = 'home' | 'inlaws' | 'parents' | 'friends' | 'other';
 
 export interface AccountLocation {
   id: string;
@@ -748,7 +738,7 @@ export interface Location {
   id: string;
   name: string;
   address: string;
-  location_type: 'home' | 'parents' | 'inlaws' | 'other';  // שים לב: location_type
+  location_type: LocationType;
 }
 
 
