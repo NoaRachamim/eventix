@@ -126,7 +126,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess, templateData }) => {
     } else {
       setFormData(initFormData());
     }
-  }, [templateData]);
+  }, [templateData, isMealType]);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
