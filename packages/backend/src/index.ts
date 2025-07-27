@@ -137,7 +137,7 @@ import userActivityRoutes from './routes/user_activity.router';
 import usersRoutes from './routes/users.router';
 import './services/socket.service';
 import statisticsRoutes from './routes/plans.routes';
-import mealTrainRouter from './routes/meal_train.router';
+import mealTrainRouter from './routes/meal_train.route';/////////////
 import analyticsRoutes from './routes/analytics.router';
 dotenv.config();
 setupReminderCronJob();
