@@ -152,7 +152,8 @@
     "no changes made": "לא נעשו שינויים באירוע",
     "duplicate success": "האירוע הועתק בהצלחה!",
     "duplicate error": "שגיאה בהעתקת האירוע",
-    "duplicate event": "שכפל אירוע"
+    "duplicate event": "שכפל אירוע",
+    "thumbnail removed": "התמונה הוסרה בהצלחה"
   },
   "EventList": {
     "event details": "פרטי אירוע",
@@ -212,7 +213,9 @@
     "duplicate event": "שיכפול אירוע",
     "save": "שמור שינויים",
     "cancel": "ביטול",
-    "image": "תמונה"
+    "image": "תמונה",
+    "remove image": "מחק תמונה",
+    "thumbnail": "תמונה ממוזערת"
   },
   "MenuDisplay": {
     "loading": "טוען תפריט...",

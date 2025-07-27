@@ -2,6 +2,11 @@ import { Event, MealType } from '@eventix/shared';
 import { useTranslation } from 'react-i18next';
 
 const mealTypes: MealType[] = ['meat', 'dairy', 'vegetarian', 'vegan', 'kosher', 'bbq', 'other'];
+const SUPABASE_URL = 'https://tvqfvpqfdjqreivzhmcm.supabase.co';
+const BUCKET_NAME = 'event-thumbnails';
+const getImageUrl = (path: string) => {
+  return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET_NAME}/${path}`;
+};
 
 interface EditEventProps {
   open: boolean;
@@ -13,6 +18,7 @@ interface EditEventProps {
   onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
   isDuplicate?: boolean; // Optional prop to indicate if this is a duplicate event 
   onThumbnailChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onRemoveThumbnail: () => void;
 }
 
 const EditEvent = ({
@@ -24,12 +30,16 @@ const EditEvent = ({
   originalEvent,
   onChange,
   isDuplicate = false, // Default to false if not provided
-  onThumbnailChange
+  onThumbnailChange,
+  onRemoveThumbnail
 }: EditEventProps) => {
   const { t }: { t: (key: string) => string } = useTranslation();
+
   if (!open) return null;
 
+
   const handleCreateClick = () => {
+    
     const combinedEvent = { ...originalEvent, ...editedEvent };
     if (!combinedEvent.title || !combinedEvent.datetime) {
       alert('Please fill in a title and date');
@@ -171,6 +181,24 @@ const EditEvent = ({
                 onChange={onThumbnailChange}
               />
             </div>
+            {editedEvent.thumbnail != null && (
+              <div className="mb-4">
+                <img
+
+                    src={getImageUrl(editedEvent.thumbnail)}
+                    alt="Thumbnail"
+                    className="w-32 h-32 object-cover rounded-lg"
+                  />
+                  <button
+                    onClick={() => onRemoveThumbnail()} // עוטף את הפונקציה ללא פרמטר
+                    className="ml-4 text-red-500 hover:text-red-700"
+                  >
+                    {t("EditEvent.remove image")}
+                  </button>
+
+                </div>
+              )
+            }
 
           </div>
         </div>

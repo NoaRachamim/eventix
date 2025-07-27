@@ -215,61 +215,28 @@ console.log(newShareLink)
       return res.status(500).json({ success: false, error: 'אירעה שגיאה' })
     }
   },
-  // updateEvent: async (req: Request, res: Response) => {
-  //   // try {
-  //   //   const eventId = req.params.id;
-  //   //   const {
-  //   //     title,
-  //   //     description,
-  //   //     location,
-  //   //     datetime,
-  //   //     language,
-  //   //     mealType,
-  //   //     expectedCount,
-  //   //     isLimited
-  //   //   } = req.body;
-  //   //   if (!title || !datetime) {
-  //   //     return res.status(400).json({
-  //   //       success: false,
-  //   //       error: 'Missing required fields: title or datetime',
-  //   //     });
-  //   //   }
-  //   //   const updatedData = {
-  //   //     title,
-  //   //     description,
-  //   //     location,
-  //   //     datetime,
-  //   //     language,
-  //   //     mealType,
-  //   //     expectedCount,
-  //   //     isLimited,
-  //   //     updatedAt: new Date(),
-  //   //   };
-  //   //   const updatedEvent = await updateEvent(eventId, updatedData);
-  //   //   if (!updatedEvent) {
-  //   //     return res.status(404).json({ success: false, error: 'Event not found or not updated' });
-  //   //   }
-  //   //   return res.status(200).json({ success: true, data: updatedEvent });
-  //   const eventId = req.params.id;
-  //   const updates = req.body;
-  //   // const userId = (req as any).user.userId;
-  //   // const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba';
-  //   try {
-  //     const updatedEvent = await updateEvent(eventId, updates);
-  //     const response: EventResponse = { success: true, data: updatedEvent };
-  //     res.json(response);
-  //   } catch (error: any) {
-  //     console.error('Update error:', error);
-  //     return res.status(500).json({ success: false, error: 'Failed to update event' });
-  //   }
-  // },
+  
   updateEvent: async (req: Request, res: Response) => {
-    const eventId = req.params.id;
-    const updates = req.body;
-    const userId = (req as any).user.userId;
-    //  const userId='1ca62447-e5e3-4188-b18d-1a3373bd9100';
-    try {
-        if (req.file) {
+  const eventId = req.params.id;
+  const updates = req.body;
+  const userId = (req as any).user.userId;
+  try {
+    const event = await getEventById(eventId);
+    
+    if (event && event.thumbnail && updates.thumbnail === null) {
+      // אם יש תמונה ישנה וה־thumbnail מעודכן ל־null, נמחק את התמונה מהמאגר
+      const { error: deleteError } = await supabase.storage
+        .from('event-thumbnails')
+        .remove([event.thumbnail]);
+
+      if (deleteError) {
+        console.error('Failed to delete old thumbnail:', deleteError);
+        return res.status(500).json({ success: false, error: 'Failed to delete old thumbnail' });
+      }
+    }
+
+    if (req.file) {
+      // אם העלו תמונה חדשה
       const file = req.file;
       const buffer = fs.readFileSync(file.path);
       const sanitizedFileName = file.originalname
@@ -287,22 +254,25 @@ console.log(newShareLink)
         console.error('Upload error:', error);
         return res.status(500).json({ success: false, error: 'Failed to upload image' });
       }
-            updates.thumbnail = fileName;
+
+      updates.thumbnail = fileName; // עדכון שם הקובץ החדש
     }
 
-      const updatedEvent = await updateEvent(eventId, updates, userId);
-      const response: EventResponse = { success: true, data: updatedEvent };
-      res.json(response);
-    } catch (error: any) {
-      if (error.message === 'Event not found') {
-        return res.status(404).json({ success: false, error: 'Event not found' });
-      }
-      if (error.message.startsWith('Permission denied')) {
-        return res.status(403).json({ success: false, error: error.message });
-      }
-      res.status(500).json({ success: false, error: error.message });
+    // שלב עדכון האירוע
+    const updatedEvent = await updateEvent(eventId, updates, userId);
+    const response: EventResponse = { success: true, data: updatedEvent };
+    res.json(response);
+  } catch (error: any) {
+    if (error.message === 'Event not found') {
+      return res.status(404).json({ success: false, error: 'Event not found' });
     }
-  },
+    if (error.message.startsWith('Permission denied')) {
+      return res.status(403).json({ success: false, error: error.message });
+    }
+    res.status(500).json({ success: false, error: error.message });
+  }
+},
+
   deleteEvent: async (req: Request, res: Response) => {
     const eventId = req.params.id;
     const userId = (req as any).user.userId;

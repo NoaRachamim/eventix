@@ -105,7 +105,7 @@ export async function  updateEvent(id: string, updates: Partial<Event>, userId: 
   // }
    if (updates.thumbnail === null) {
     // אם רוצים להסיר תמונה - יש למחוק את השדה או לעדכן ל-null
-    updates.thumbnail = undefined;
+    updates.thumbnail = null;
   }
   // שלב 3: עדכון האירוע
   const snakeCaseUpdates = mapKeys(updates, toSnake);

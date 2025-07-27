@@ -94,6 +94,22 @@ const EventDetails = () => {
     }
   };
 
+    // בקומפוננטת EventDetails.tsx
+const handleRemoveThumbnail = async () => {
+  if (!id) return;
+
+  try {
+    const updatedEvent = { ...editedEvent, thumbnail: null }; // הסרת התמונה
+    await eventsService.updateEvent(id, updatedEvent); // שליחה לעדכון הנתונים
+    setEditedEvent(updatedEvent); // עדכון הקומפוננטה עם התמונה החדשה (ללא תמונה)
+    toast.success(t('EventDetails.thumbnail removed'), { position: 'top-center', autoClose: 2500 });
+  } catch (error) {
+    console.error(error);
+    toast.error(t('EventDetails.update error'), { position: 'top-center', autoClose: 2500 });
+  }
+};
+
+
   // עריכה רגילה
   const handleEditEvent = () => {
     if (selectedEvent) {
@@ -283,6 +299,7 @@ const EventDetails = () => {
           onChange={handleInputChange}
 
           isDuplicate={isDuplicateMode} // ← זה מה שמסתיר את כפתור השמירה במצב שכפול
+          onRemoveThumbnail={handleRemoveThumbnail}
         />
       )}
     </main>

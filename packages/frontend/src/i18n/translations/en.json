@@ -117,7 +117,8 @@
     "update error": "Error updating event",
     "no changes made": "No changes were made to the event",
     "duplicate success": "New event duplicated successfully!",
-    "duplicate error": "Error duplicating new event"
+    "duplicate error": "Error duplicating new event",
+    "thumbnail removed": "Thumbnail removed successfully"
   },
   "EventList": {
     "event details": "Event Details",
@@ -191,7 +192,9 @@
     "duplicate event": "Duplicate Event",
     "save": "Save Changes",
     "cancel": "Cancel",
-    "image": "image"
+    "image": "image",
+    "remove image": "Remove Image",
+    "thumbnail": "Thumbnail"
   },
   "EventExpired": {
     "error_title": "Error",

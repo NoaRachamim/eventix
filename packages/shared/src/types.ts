@@ -58,7 +58,7 @@ export interface Event {
     createdAt: Date;
     updatedAt: Date;
     isLimited: boolean
-    thumbnail:string;
+    thumbnail:string| null; // תמונה מקוצרת של הארוע
 }
 export type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 export interface UserEvent {
