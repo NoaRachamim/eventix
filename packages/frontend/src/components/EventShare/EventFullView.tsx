@@ -5,32 +5,28 @@ import { getMenuActionsByEventId } from '../../services/menuActionService';
 import i18n from '../../i18n/i18n';
 import { AssignedMenuItem } from '@eventix/shared';
 import { useNavigate, useParams } from 'react-router-dom';
-import  {jwtDecode}  from 'jwt-decode';
+import  { jwtDecode }  from 'jwt-decode';
 
 const tdStyle: React.CSSProperties = {
   padding: '10px',
   borderBottom: '1px solid #eee',
   textAlign: 'right',
 };
-
 const thStyle: React.CSSProperties = {
   padding: '10px',
   borderBottom: '1px solid #ccc',
   textAlign: 'right',
 };
-
 const sectionTitleStyle: React.CSSProperties = {
   fontSize: 26,
   marginTop: 40,
   paddingBottom: 8,
-  borderBottom: '4px solid #28a745',
+  borderBottom: '4px solid #28A745',
   fontWeight: 'bold',
 };
-
 interface TokenPayload {
   eventId: string;
 }
-
 interface Participant {
   userId: string;
   name: string;
@@ -41,12 +37,10 @@ interface RawParticipant {
   userName: string;
   requirements?: { requirementName: string }[];
 }
-
 function MealEventView() {
   const { t }: { t: (key: string) => string } = useTranslation();
   const rtlLanguages = ['he', 'ar', 'fa', 'ur'];
   const direction: 'rtl' | 'ltr' = rtlLanguages.includes(i18n.language) ? 'rtl' : 'ltr';
-
   const { token = '' } = useParams();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -55,13 +49,12 @@ function MealEventView() {
   const [eventId, setEventId] = useState<string | null>(null);
   const [participants, setParticipants] = useState<Participant[]>([]);
   const navigate = useNavigate();
-
   useEffect(() => {
     if (token) {
       try {
         const decoded = jwtDecode<TokenPayload>(token);
         setEventId(decoded.eventId);
-        console.log("🎉 eventId מהטוקן:", decoded.eventId);
+        console.log(":tada: eventId מהטוקן:", decoded.eventId);
       } catch (err) {
         console.error("שגיאה בפענוח הטוקן:", err);
         setError(t('MealEventView.error_prefix') + ': ' + t('MealEventView.Unknown error'));
@@ -69,7 +62,7 @@ function MealEventView() {
     } else {
       setError(t('MealEventView.error_prefix') + ': ' + t('MealEventView.Unknown error'));
     }
-  }, [token]);
+  }, [token, t]);
 
   useEffect(() => {
     const fetchMenu = async () => {
@@ -87,7 +80,7 @@ function MealEventView() {
       }
     };
     fetchMenu();
-  }, [eventId]);
+  }, [eventId, t]);
 
   useEffect(() => {
     const fetchParticipants = async () => {
@@ -111,7 +104,7 @@ function MealEventView() {
       }
     };
     fetchParticipants();
-  }, [eventId]);
+  }, [eventId, t]);
 
   // const handleJoin = async () => {
   //   setLoading(true);
@@ -127,29 +120,22 @@ function MealEventView() {
   //     setLoading(false);
   //   }
   // };
-
 const handleJoin = async () => {
   setLoading(true);
   setError(null);
   setSuccessMessage(null);
-
   try {
     const response = await handleJoinEvent(token);
-
     if (response?.status === 201) {
-      setSuccessMessage('🎉 הצטרפת בהצלחה! נשלח אליך מייל אישור...');
-
+      setSuccessMessage(':tada: הצטרפת בהצלחה! נשלח אליך מייל אישור...');
       setTimeout(() => {
         navigate(`/event/${eventId}`);
       }, 10000);
-
     } else if (response?.status === 202) {
-      setSuccessMessage('⏳ האירוע מלא כרגע. נרשמת לרשימת ההמתנה, ונשלח אליך מייל. נחזיר אותך לדף האירוע בעוד 10 שניות...');
-
+      setSuccessMessage(':hourglass_flowing_sand: האירוע מלא כרגע. נרשמת לרשימת ההמתנה, ונשלח אליך מייל. נחזיר אותך לדף האירוע בעוד 10 שניות...');
       setTimeout(() => {
         navigate(`/event/${eventId}`);
       }, 10000);
-
     } else {
       setSuccessMessage('הצטרפות בוצעה בהצלחה!');
     }
@@ -159,25 +145,21 @@ const handleJoin = async () => {
     setLoading(false);
   }
 };
-
  const handleDecline = () => {
   setError(null);
   setSuccessMessage('החלטת לא להצטרף. נחזיר אותך למסך הראשי בעוד 5 שניות...');
-  
   setTimeout(() => {
     navigate('/events');
   }, 5000); // 5 שניות
 };
-
   return (
     <div style={{ direction }}>
       <div style={{ maxWidth: 800, margin: '0 auto', padding: 30 }}>
         <h2 style={{ textAlign: 'center' }}>{t('MealEventView.event_details')}</h2>
-
         {error && (
           <div style={{
-            backgroundColor: '#f8d7da',
-            color: '#721c24',
+            backgroundColor: '#F8D7DA',
+            color: '#721C24',
             padding: 20,
             marginBottom: 20,
             borderRadius: 8,
@@ -188,10 +170,9 @@ const handleJoin = async () => {
             {error}
           </div>
         )}
-
         {successMessage && (
           <div style={{
-            backgroundColor: '#d4edda',
+            backgroundColor: '#D4EDDA',
             color: '#155724',
             padding: 20,
             marginBottom: 20,
@@ -203,9 +184,7 @@ const handleJoin = async () => {
             {successMessage}
           </div>
         )}
-
         <h3 style={sectionTitleStyle}>{t('MealEventView.meal_menu')}</h3>
-
         {menuItems.length > 0 && (
           <>
             {Array.from(
@@ -221,7 +200,6 @@ const handleJoin = async () => {
             ).map(([categoryId, items]) => {
               const category = items.find(i => i.item.isCategory);
               const dishes = items.filter(i => !i.item.isCategory);
-
               return (
                 <div key={categoryId}
                   style={{
@@ -232,7 +210,7 @@ const handleJoin = async () => {
                     flexDirection: direction === 'rtl' ? 'row-reverse' : 'row',
                   }}>
                   <div style={{
-                    backgroundColor: '#f0f0f0',
+                    backgroundColor: '#F0F0F0',
                     padding: '10px 16px',
                     borderRadius: 8,
                     fontWeight: 'bold',
@@ -263,9 +241,7 @@ const handleJoin = async () => {
             })}
           </>
         )}
-
         <h3 style={sectionTitleStyle}>{t('MealEventView.dietary_restrictions')}</h3>
-
         {participants.length > 0 ? (
           <>
             {participants.map((participant) => (
@@ -280,7 +256,7 @@ const handleJoin = async () => {
                 }}>
                 <div
                   style={{
-                    backgroundColor: '#f0f0f0',
+                    backgroundColor: '#F0F0F0',
                     padding: '10px 16px',
                     borderRadius: 8,
                     fontWeight: 'bold',
@@ -305,7 +281,7 @@ const handleJoin = async () => {
                       <div
                         key={i}
                         style={{
-                          backgroundColor: '#e9ecef',
+                          backgroundColor: '#E9ECEF',
                           padding: '6px 12px',
                           borderRadius: 6,
                         }}>
@@ -315,7 +291,7 @@ const handleJoin = async () => {
                   ) : (
                     <div
                       style={{
-                        backgroundColor: '#e9ecef',
+                        backgroundColor: '#E9ECEF',
                         padding: '6px 12px',
                         borderRadius: 6,
                       }}>
@@ -331,13 +307,12 @@ const handleJoin = async () => {
             {t('MealEventView.none')}
           </p>
         )}
-
         <div style={{ textAlign: 'center', marginTop: 40 }}>
           <button
             onClick={handleJoin}
             disabled={loading}
             style={{
-              backgroundColor: loading ? '#6c757d' : '#28a745',
+              backgroundColor: loading ? '#6C757D' : '#28A745',
               color: 'white',
               fontSize: 20,
               padding: '14px 28px',
@@ -371,5 +346,4 @@ const handleJoin = async () => {
     </div>
   );
 }
-
 export default MealEventView;

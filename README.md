@@ -193,11 +193,11 @@ In the Render dashboard, go to **Environment** tab and add:
 
 ---
 
-## 🌐 Frontend Deployment (Netlify)
+## 🌐 Frontend Deployment (cloudflare)
 
-### Step 1: Deploy to Netlify
+### Step 1: Deploy to cloudflare
 
-1. **Sign up/Login** to [Netlify](https://netlify.com)
+1. **Sign up/Login** to [cloudflare](https://cloudflare.com)
 2. **Import Project**
    - Click "Add New..." → "Project"
    - Import from GitHub
@@ -216,7 +216,7 @@ In the Render dashboard, go to **Environment** tab and add:
 
 ### Step 2: Set Environment Variables
 
-In Netlify dashboard, go to **Settings** → **Environment Variables**:
+In cloudflare dashboard, go to **Settings** → **Environment Variables**:
 
 | Key | Value | Environment |
 |-----|-------|-------------|
@@ -227,7 +227,7 @@ In Netlify dashboard, go to **Settings** → **Environment Variables**:
 
 1. Click **"Deploy"**
 2. Wait for deployment (3-5 minutes)
-3. **Test your frontend**: Visit your Netlify URL
+3. **Test your frontend**: Visit your cloudflare URL
 
 ---
 
@@ -237,7 +237,7 @@ In Netlify dashboard, go to **Settings** → **Environment Variables**:
 
 1. **Go back to Render** (backend)
 2. **Update Environment Variables**:
-   - Set `CORS_ORIGIN` to your actual Netlify URL: `https://your-app.netlify.app`
+   - Set `CORS_ORIGIN` to your actual cloudflare URL: `https://your-app.cloudflare.app`
 3. **Redeploy** the backend service
 
 ### Enable Auto-Deploy (Optional)
@@ -246,7 +246,7 @@ In Netlify dashboard, go to **Settings** → **Environment Variables**:
 1. Go to **Settings** → **Build & Deploy**
 2. Enable **Auto-Deploy**: `Yes`
 
-**For Netlify:**
+**For cloudflare:**
 - Auto-deploy is enabled by default
 
 ---
@@ -270,7 +270,7 @@ Visit: `https://your-backend.onrender.com/api/health`
 ```
 
 ### 3. Frontend Application
-Visit: `https://your-app.netlify.app`
+Visit: `https://your-app.cloudflare.app`
 
 **Should show:**
 - ✅ Events list loads successfully
@@ -289,7 +289,7 @@ Visit: `https://your-app.netlify.app`
 
 Your full-stack application is now running in production with:
 
-- ✅ **Frontend** on Netlify with global CDN
+- ✅ **Frontend** on cloudflare with global CDN
 - ✅ **Backend** on Render with auto-scaling
 - ✅ **Database** on Supabase with backups
 - ✅ **HTTPS** enabled everywhere

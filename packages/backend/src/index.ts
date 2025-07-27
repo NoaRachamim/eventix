@@ -10,6 +10,9 @@ import dietaryRestrictionRoutes from './routes/dietaryRestriction.routes';
 import emailRoutes from './routes/email.router';
 import eventsRoutes from './routes/events.router';
 import healthRoutes from './routes/health';
+import user_eventsRoutes from './routes/user_event.router';
+import shareLinkRoutes from './routes/share-link.routes';
+import analystRoter from './routes/analyst.router';
 import menuActionRoutes from './routes/menuActions.router';
 import notificationroutes from './routes/notification.routes';
 import accountRouter from './routes/accounts.router'
@@ -17,13 +20,13 @@ import shabbatRoutes from './routes/shabbat.router';
 import { menuActionsController } from './controllers/menuActions.controller';
 import accountsRouter from './routes/accounts.router';
 import connecctionLocationsRouter from './routes/connectionLocations.router';
-import shareLinkRoutes from './routes/share-link.routes';
 import userActivityRoutes from './routes/user_activity.router';
-import user_eventsRoutes from './routes/user_event.router';
 import usersRoutes from './routes/users.router';
+import onboardingRoutes from './routes/onboarding.routes';
 import './services/socket.service';
 import statisticsRoutes from './routes/plans.routes';
 import mealTrainRouter from './routes/meal_train.router';
+import analyticsRoutes from './routes/analytics.router';
 
 dotenv.config();
 setupReminderCronJob();
@@ -48,6 +51,7 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use('/api/meal_train', mealTrainRouter);
 
 // Routes
+app.use('/api/onboarding', onboardingRoutes);
 app.use('/api/health', healthRoutes);
 app.use('/api/events', eventsRoutes);
 app.use('/api/auth', authRoutes); 
@@ -55,6 +59,8 @@ app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
 app.use('/api/users', usersRoutes);
 app.use('/api/user-activity', userActivityRoutes);
 app.use('/api/notification', notificationroutes);
+app.use('/api', analystRoter);
+app.use('/api/analytics',analyticsRoutes);
 
 
 app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
@@ -63,6 +69,7 @@ app.use('/api/statistics',authMiddleware, statisticsRoutes);
 
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
+app.use('/api/dietary-restrictions', dietaryRestrictionRoutes);
 app.use(authRoutes);
 app.use('/api/accounts', accountRouter);
 
@@ -88,12 +95,8 @@ app.use(cookieParser());
 
 
 app.use('/api/locations',accountsRouter);
+
 app.use('/api/connectionLocations',connecctionLocationsRouter);
-
-
-
-
-
 
 
 // Start server

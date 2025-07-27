@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { IconType } from 'react-icons';
 import { FaCalendarAlt, FaChartBar, FaHome, FaUtensils } from 'react-icons/fa';
@@ -6,6 +6,19 @@ import { Link } from 'react-router-dom';
 
 function Analytics() {
   const { t }: { t: (key: string) => string } = useTranslation();
+  const [isMobile, setIsMobile] = useState(false);
+
+  // בדיקה אם המסך הוא מובייל
+  useEffect(() => {
+    const checkIsMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkIsMobile();
+    window.addEventListener('resize', checkIsMobile);
+
+    return () => window.removeEventListener('resize', checkIsMobile);
+  }, []);
 
   const statisticsCards = [
     {
@@ -16,40 +29,40 @@ function Analytics() {
       description: t('Analytics.description_general')
     },
     {
-      title: t('Analytics.title_events') ,
+      title: t('Analytics.title_events'),
       icon: FaCalendarAlt,
       link: "/events-statistics",
       gradient: "linear-gradient(135deg, #2b6a2c 0%, #4ca64a 50%, #78c27b 100%)",
       description: t('Analytics.description_events')
     },
     {
-      title: t('Analytics.title_shabbat') ,
+      title: t('Analytics.title_shabbat'),
       icon: FaHome,
       link: "/shabbat-statistics",
       gradient: "linear-gradient(135deg, #2b6a2c 0%, #4ca64a 50%, #78c27b 100%)",
-      description: t('Analytics.description_shabbat') 
+      description: t('Analytics.description_shabbat')
     },
     {
       title: t('Analytics.title_meals'),
       icon: FaUtensils,
       link: "/meals-statistics",
       gradient: "linear-gradient(135deg, #2b6a2c 0%, #4ca64a 50%, #78c27b 100%)",
-      description: t('Analytics.description_meals') 
+      description: t('Analytics.description_meals')
     }
   ];
 
   return (
     <div>
       <main style={{
-        padding: '40px',
+        padding: isMobile ? '20px' : '40px',
         maxWidth: '1200px',
         margin: '0 auto',
         textAlign: 'center'
       }}>
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(2, 1fr)',
-          gap: '30px',
+          gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
+          gap: isMobile ? '20px' : '30px',
           marginBottom: '40px'
         }}>
           {statisticsCards.map((card, index) => (
@@ -160,24 +173,5 @@ const StatisticsCard = ({ title, icon: Icon, link, gradient, description }: {
     </Link>
   );
 };
-
-const StyledLink = ({ to, children }: { to: string; children: React.ReactNode }) => (
-  <Link
-    to={to}
-    style={{
-      color: 'white',
-      textDecoration: 'none',
-      fontWeight: 'bold',
-      fontSize: '16px',
-      padding: '6px 12px',
-      borderRadius: '4px',
-      transition: 'background-color 0.2s',
-    }}
-    onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#3c4049')}
-    onMouseOut={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
-  >
-    {children}
-  </Link>
-);
 
 export default Analytics;

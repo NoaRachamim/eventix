@@ -12,6 +12,7 @@ import { Event } from '@eventix/shared/src/types';
 import { AccessLevel } from '@eventix/shared';
 import { EventDetailsView } from '@eventix/shared/src';
 import { deleteRequest, putRequest, getRequest, postRequest } from './apiServices';
+import { get } from 'axios';
 
 // interface EventsResponse {
 //   success: boolean;
@@ -35,12 +36,16 @@ export interface SharedEventResponse {
     accessLevel: AccessLevel;
   };
 }
+<<<<<<< HEAD
 export interface EventWithUserInfo extends Event, UserEventInfo { }
 interface JoinEventResponse {
   success: boolean;
   data: Event;
   error?: string;
 }
+=======
+
+>>>>>>> 1cbd8060f7b2ca518b404de1c9ca9a2b327fd920
 interface UserEventsResponse {
   success: boolean;
   data: (Event & { role: string })[];
@@ -126,10 +131,19 @@ const eventService = {
     const url = `/events/${eventId}?checkAuth=${checkAuth}`;
     const response = await getRequest<EventResponse>(url);
 
-    if (response.success && response.data) {
-      return response.data;
-    }
-    throw new Error(response.error || 'Failed to fetch event');
+  if (response.success && response.data) {
+    return response.data;
+  }
+  throw new Error(response.error || 'Failed to fetch event');
+},
+getCompletedEvents: async (): Promise<Event[]> => {
+  const response = await getRequest<EventsResponse>(`/events/completed`);
+  if (response.success && response.data) {
+    return response.data;
+  }
+  throw new Error(response.error || 'Failed to fetch completed events');
+
+   
   },
 
   // Update event function
@@ -208,11 +222,16 @@ const eventService = {
             ? 'הצטרפת בהצלחה'
             : 'הצטרפת לרשימת הממתינים להשתתפות באירוע';
         return { status: 200, message: msg };
-      } else {
-        throw {
-          response: { status: 400, data: { error: response.error } },
-        };
-      }
+      // } else {
+      //   throw {
+      //     response: { status: 400, data: { error: response.error } },
+      //   };
+      // }
+    } else {
+      const error = new Error(response.error);
+      (error as any).response = { status: 400, data: { error: response.error } };
+      throw error;
+    }    
     } catch (error: any) {
       let errorMessage = 'שגיאה בלתי צפויה בהצטרפות לאירוע.';
 
@@ -260,7 +279,78 @@ const eventService = {
     throw new Error(response.error || 'Failed to fetch participants');
   },
 
-}
+
+  getUserEventsWithFilter: async (
+    page: number = 1,
+    limit: number = PAGE_SIZE_DEFAULT,
+    filters: Record<string, any> = {}
+  ): Promise<{
+    success: boolean;
+    data: (Event & { role: string })[];
+    totalPages: number;
+    currentPage: number;
+    totalItems: number;
+  }> => {
+    // בניית query string עם page, limit ושאר המסננים
+    const params = new URLSearchParams({
+      page: page.toString(),
+      pageSize: limit.toString(),
+      ...filters,
+    });
+
+    const response = await fetch(`/api/user/events?${params.toString()}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error('Failed to fetch user events');
+    }
+
+    const json: UserEventsResponse = await response.json();
+
+    const totalItems = json.total ?? 0;
+    const totalPages = Math.max(1, Math.ceil(totalItems / limit));
+
+    return {
+      success: json.success,
+      data: json.data,
+      totalPages,
+      currentPage: page,
+      totalItems,
+    };
+  },
+
+  //אנליטיקות
+  getEventsCreatedThisMonth: async (): Promise<any> => {
+    try {
+      const response = await getRequest<any>('events/events-created-this-month');      
+      return response;  // מחזיר את התגובה המלאה, כך שבצד הלקוח תוכל לשלוף את המפתח הנכון
+    } catch (error) {
+      console.error('Error fetching event count:', error);
+      return { eventsCreatedThisMonth: -1 };  // ערך ברירת מחדל אם יש בעיה
+    }
+  },
+  getUsersWithManyEvents: async (): Promise<number> => {
+    try {
+      const response = await getRequest<{ success: boolean; data: number; error?: string }>(
+        'events/users-with-many-events'
+      );
+      if (response.success) {
+        return response.data;
+      } else {
+        throw new Error(response.error || 'Failed to fetch users count');
+      }
+    } catch (error) {
+      console.error('Error fetching users count:', error);
+      throw error;
+    }
+  }
+};
+
 
 
 // כאן מייצאים גם את הפונקציות עצמן
@@ -271,7 +361,9 @@ export const {
   fetchEventByToken,
   handleJoinEvent,
   getParticipantsWithDiets,
-  getUserEventsWithFilter
+  getUserEventsWithFilter,
+  getEventsCreatedThisMonth,
+  getUsersWithManyEvents
 } = eventService;
 
 export default eventService;
