@@ -301,6 +301,7 @@ export interface ShabbatDataForFrontend {
     locations: LocationDataForFrontend[];
 }
 export interface LocationDataForFrontend {
+    id: string;
     type: string;
     name: string;
     subtitle: string;
