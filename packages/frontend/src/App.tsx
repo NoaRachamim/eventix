@@ -30,6 +30,7 @@ import Login from './components/Login';
 import NavBar from './components/NavBar';
 import AcquisitionChart from './components/AcquisitionChart';
 import OnboardingFlow from './components/CreateAccount/OnboadingFlow';
+import JoinAccountPage from './components/Shabatix/JoinAccount';
 // i18n Configuration
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
@@ -94,9 +95,10 @@ function App() {
               <Route path="/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/shabbat-profile" element={<ProfileSettings />} />
+              <Route path="/invite/:accountId" element={<JoinAccountPage />} />
               <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
               <Route path="/shabbat-signUp" element={<OnboardingFlow />} />
-	       <Route path="*" element={<div>404 Not Found</div>} />
+	            <Route path="*" element={<div>404 Not Found</div>} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/events" element={
                 <ThemeProvider theme={theme}>

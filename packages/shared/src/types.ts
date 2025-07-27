@@ -275,6 +275,7 @@ export interface AccountUser {
   export interface UsersInAccountResponse {
     success: boolean;
     accountName: string;
+    accountId: string;
     data: AccountUser[];
     error?: string;
   }
@@ -353,4 +354,9 @@ export interface Location {
   address: string;
   location_type: 'home' | 'parents' | 'inlaws' | 'other';  // שים לב: location_type
 }
-//# sourceMappingURL=types.d.ts.map
+
+export interface GetAccountNameResponse {
+  success: boolean;
+  data: string | [];
+  error?: string;
+}
