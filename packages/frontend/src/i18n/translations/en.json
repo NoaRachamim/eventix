@@ -13,11 +13,19 @@
     "User_Management_Button": "User management",
     "Events_Button": "Events",
     "Shabbat_Button": "Shabbat",
-    "Meals_Button": "Meals"
+    "Meals_Button": "Meals",
+    "Back_To_Analytics": "Back to Analytics"
   },
   "WeeklyActiveAccounts": {
     "title": "Weekly Active Accounts",
     "description": "Number of accounts that have set a plan in the last week"
+  },
+  "LoginPage": {
+    "success": "Registration successful! You are being redirected to your events page",
+    "notRegistered": "You are not registered via Google. To log in, please change your profile settings.",
+    "userNotFound": "User does not exist. Proceeding to registration...",
+    "verifyError": "Error verifying Google token",
+    "unexpectedError": "Unexpected error"
   },
   "Analytics": {
     "title_general": "General Statistics",

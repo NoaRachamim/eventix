@@ -1,5 +1,4 @@
 import { supabase } from './database.service';
-
 /**
 Get the number of unique accounts that created ShabbatSync plans
 in the last 7 days (used as a proxy for weekly active accounts).

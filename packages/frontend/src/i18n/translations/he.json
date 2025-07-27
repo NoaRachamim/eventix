@@ -13,11 +13,19 @@
     "User_Management_Button": "ניהול משתמשים",
     "Events_Button": "אירועים",
     "Shabbat_Button": "שבתות",
-    "Meals_Button": "ארוחות"
+    "Meals_Button": "ארוחות",
+    "Back_To_Analytics": "חזרה לאנליטיקות"
   },
   "WeeklyActiveAccounts": {
     "title": "חשבונות פעילים השבוע",
     "description": "מספר חשבונות שקבעו תוכנית בשבוע האחרון"
+  },
+  "LoginPage": {
+    "success": "ההרשמה הצליחה! אתה מועבר לדף האירועים שלך",
+    "notRegistered": "אינך רשום דרך גוגל. כדי להתחבר, אנא שנה את הגדרות הפרופיל שלך.",
+    "userNotFound": "המשתמש אינו קיים. ממשיך להרשמה...",
+    "verifyError": "שגיאה באימות אסימון גוגל",
+    "unexpectedError": "שגיאה בלתי צפויה"
   },
   "Decision": {
     "parasha": "{{parasha}}",
