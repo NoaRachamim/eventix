@@ -38,6 +38,7 @@ function App() {
   const { t } = useTranslation();
   const { i18n } = useTranslation();
   const [socket, setSocket] = useState<WebSocket | null>(null);
+  const wsUrl = process.env.REACT_APP_BACKEND_WS_URL;
   // יוצרים את ה-theme דינמית לפי השפה הנוכחית
   const theme = useMemo(() => {
     const direction = i18n.language === 'he' ? 'rtl' : 'ltr';
@@ -53,7 +54,11 @@ function App() {
     document.documentElement.lang = i18n.language;
   }, [i18n.language]);
   useEffect(() => {
-    const ws = new WebSocket('ws://localhost:8080');
+    const host =
+      process.env.NODE_ENV === 'production'
+        ? 'wss:https://eventix-backend-hiii.onrender.com:10000'
+        : 'ws://localhost:8080';
+    const ws = new WebSocket(host);
     ws.onopen = () => {
       console.log(':white_check_mark: התחברנו ל־WebSocket');
       ws.send('שלום מהקליינט :tada:');
@@ -98,7 +103,7 @@ function App() {
               <Route path="/invite/:accountId" element={<JoinAccountPage />} />
               <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
               <Route path="/shabbat-signUp" element={<OnboardingFlow />} />
-	            <Route path="*" element={<div>404 Not Found</div>} />
+              <Route path="*" element={<div>404 Not Found</div>} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/events" element={
                 <ThemeProvider theme={theme}>
@@ -113,8 +118,8 @@ function App() {
               <Route path="/events-statistics" element={<EventStatisticsCard />} />
               <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />
               <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
- <Route path="/graph" element={<AcquisitionChart />} /> {/* נתיב לגרף רכישה */}
-{/* **הוספה: ראוט עבור MonthlyActiveUsersCard אם הוא דף נפרד** */}
+              <Route path="/graph" element={<AcquisitionChart />} /> {/* נתיב לגרף רכישה */}
+              {/* **הוספה: ראוט עבור MonthlyActiveUsersCard אם הוא דף נפרד** */}
               {/* <Route path="/monthly-active-users-card" element={<MonthlyActiveUsersCard />} /> */}
 
               {/* ראוטים נוספים */}
