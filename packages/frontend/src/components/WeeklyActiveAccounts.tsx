@@ -34,8 +34,8 @@ const WeeklyActiveAccounts = () => {
                 icon={<AccountsIcon className="text-4xl text-green-600" />}
                 value={
                     loading ? (
-                        <span className="inline-block w-4 h-4 border-2 border-[#045937] border-t-transparent rounded-full animate-spin" />
-
+                        <span className="inline-block w-4 h-4 border-2 border-[#045937] 
+                        border-t-transparent rounded-full animate-spin" />
                     ) : error ? (
                         <span className="text-xl font-bold text-red-600">
                             {t('common.error')}: {error}
