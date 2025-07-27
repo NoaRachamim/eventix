@@ -311,10 +311,10 @@ export const eventsController = {
   //אפרת עזאני
   joinEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
     try {
-      const token = req.body;
+      const token = req.body.token;
       const userId = req.user?.userId;
-      console.log("userId", userId);
-
+      console.log('🔐 token:', token);
+      console.log('🧑 userId:', userId);
 
       if (!userId || !token) {
         return res.status(400).json({ success: false, error: 'Missing token or user' });

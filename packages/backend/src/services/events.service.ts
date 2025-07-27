@@ -1,4 +1,4 @@
-import { Event , Attendee , MealType ,UserEventRole  } from '@eventix/shared';
+import { Event, Attendee, MealType, UserEventRole } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 // import { log } from 'console';
@@ -171,53 +171,53 @@ export async function getParticipantOfEvent(id: string): Promise<Object[] | unde
   });
   return result;
 }
- export async function deleteEvent(id: string, userId: string): Promise<void> {
+export async function deleteEvent(id: string, userId: string): Promise<void> {
   // שלב 1: שליפת האירוע
   const event = await getEventById(id);
   if (!event) {
     throw new Error('Event not found');
   }
   // שלב 2: בדיקת הרשאה
-    const { data: user, error: userError } = await supabase
+  const { data: user, error: userError } = await supabase
     .from('user_events').select('user_id')
     .eq('event_id', id).eq('user_id', userId).eq('role', 'admin')
-    
+
   if (userError) {
     throw new Error(userError.message);
   }
   if (!user || user.length === 0) {
     throw new Error('Permission denied: Only the organizer can delete this event');
   }
-  
+
 
   // שלב 3: שליפת כל המשתתפים שרוצים לקבל עדכון לפני מחיקה
-const { data: participants, error: participantsError } = await supabase
-  .from('user_events')
-  .select('user_id, users(email)')
-  .eq('event_id', id);
+  const { data: participants, error: participantsError } = await supabase
+    .from('user_events')
+    .select('user_id, users(email)')
+    .eq('event_id', id);
 
-if (participantsError) throw new Error(participantsError.message);
+  if (participantsError) throw new Error(participantsError.message);
 
-const userIds = participants.map((p: any) => p.user_id);
-console.log('User IDs to notify:', userIds);
+  const userIds = participants.map((p: any) => p.user_id);
+  console.log('User IDs to notify:', userIds);
 
-// שלב 3.1: שליפת משתמשים שמעדיפים לקבל עדכון על מחיקה
-const { data: notifyUsers, error: notifyError } = await supabase
-  .from('notification_preferences')
-  .select('user_id')
-  .in('user_id', userIds)
-  .eq('notify_delete_event',1);
+  // שלב 3.1: שליפת משתמשים שמעדיפים לקבל עדכון על מחיקה
+  const { data: notifyUsers, error: notifyError } = await supabase
+    .from('notification_preferences')
+    .select('user_id')
+    .in('user_id', userIds)
+    .eq('notify_delete_event', 1);
 
-if (notifyError) throw new Error(notifyError.message);
-console.log('notifyUsers:', notifyUsers);
-const notifyUserIds = notifyUsers.map((n: any) => n.user_id);
+  if (notifyError) throw new Error(notifyError.message);
+  console.log('notifyUsers:', notifyUsers);
+  const notifyUserIds = notifyUsers.map((n: any) => n.user_id);
 
-// שלב 3.2: סינון המיילים של המשתמשים שרוצים לקבל עדכון
-const emails = participants
-  .filter((p: any) => notifyUserIds.includes(p.user_id))
-  .map((p: any) => p.users?.email)
-  .filter((email: string | undefined) => !!email);
- 
+  // שלב 3.2: סינון המיילים של המשתמשים שרוצים לקבל עדכון
+  const emails = participants
+    .filter((p: any) => notifyUserIds.includes(p.user_id))
+    .map((p: any) => p.users?.email)
+    .filter((email: string | undefined) => !!email);
+
   // שלב 4: מחיקת user_events
   const { error: userEventsError } = await supabase
     .from('user_events')
@@ -237,7 +237,7 @@ const emails = participants
     .from('share_link')
     .delete()
     .eq('event_id', id);
-  if (sharedLinkError) throw new Error(sharedLinkError.message+'shared_link'+id);
+  if (sharedLinkError) throw new Error(sharedLinkError.message + 'shared_link' + id);
 
   // שלב 7: מחיקת האירוע עצמו
   const { error } = await supabase
@@ -249,7 +249,7 @@ const emails = participants
   }
 
   // שלב 8: שליחת עדכון במייל לכל המשתתפים
- 
+
   console.log(emails);
   if (emails && emails.length > 0) {
     for (const email of emails) {
@@ -324,7 +324,6 @@ export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
     ) || []
   }));
 }
-// const JWT_SECRET = process.env.JWT_SECRET!;
 
 //פונקציה להצטרפות לאירוע מסויים
 export async function handleJoinEvent(userId: string, token: string): Promise<{
@@ -335,13 +334,20 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
 
   // שלב 1: פענוח הטוקן
   try {
+    console.log("טוקן בבאק לפני:", token);
+    console.log("🧪 JWT_SECRET בשימוש לפיענוח:", JWT_SECRET);
     decodedToken = jwt.verify(token, JWT_SECRET);
+    console.log("אורך JWT_SECRET:", JWT_SECRET.length);
+    console.log("ה־SECRET עצמו:", JSON.stringify(JWT_SECRET));
+    console.log("✅ טוקן בבאק אחרי", decodedToken);
   } catch (error: any) {
+    console.error("❌ שגיאה בפיענוח הטוקן:", error.message);
     if (error.name === 'TokenExpiredError') {
       return { status: 410, body: { success: false, error: 'Link has expired' } };
     }
     return { status: 401, body: { success: false, error: 'Invalid or malformed token' } };
   }
+
   const { eventId, accessLevel } = decodedToken;
 
   if (accessLevel === 'view_only') {
@@ -571,12 +577,61 @@ export async function getEventPreviewHtml(id: string): Promise<string> {
 
 
 
+// export async function createEventShareLink(
+//   eventId: string,
+//   createdBy: string,
+//   accessLevel: string
+// ): Promise<string> {
+//   // שלב 1: שולף את תאריך האירוע ממסד הנתונים
+//   const { data: event, error: eventError } = await supabase
+//     .from('events')
+//     .select('datetime')
+//     .eq('id', eventId)
+//     .single();
+
+//   if (eventError || !event) {
+//     throw new Error('Failed to fetch event datetime');
+//   }
+
+//   const expiresAt = new Date(event.datetime);
+
+//   // ש  מייצר טוקן JWT עם פקיעת תוקף
+//   const token = jwt.sign(
+//     {
+//       eventId,
+//       createdBy,
+//       accessLevel,
+//     },
+//     JWT_SECRET,
+//     { expiresIn: Math.floor((expiresAt.getTime() - Date.now()) / 1000) } // שניות
+//   );
+//   //  שומר במסד הנתונים
+//   const { error: insertError } = await supabase
+//     .from('share_link')
+//     .insert([
+//       {
+//         event_id: eventId,
+//         token: token,
+//         expiration_date: expiresAt.toISOString(),
+//         access_level: accessLevel,
+//         usage_count: 0,
+//         created_by: createdBy,
+//       },
+//     ]);
+//   if (insertError) {
+//     console.error('Insert error full details:', insertError);
+//     throw new Error(`Failed to save share link: ${insertError.message || JSON.stringify(insertError)}`);
+//   }
+//   const link = `https://eventix.app/join?token=${token}`;
+//   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(link)}`;
+//   return whatsappUrl;
+// }
 export async function createEventShareLink(
   eventId: string,
   createdBy: string,
   accessLevel: string
 ): Promise<string> {
-  // שלב 1: שולף את תאריך האירוע ממסד הנתונים
+  // שלב 1: שליפת תאריך האירוע
   const { data: event, error: eventError } = await supabase
     .from('events')
     .select('datetime')
@@ -584,12 +639,29 @@ export async function createEventShareLink(
     .single();
 
   if (eventError || !event) {
+    console.error("❌ שגיאה בשליפת האירוע:", eventError);
     throw new Error('Failed to fetch event datetime');
   }
 
   const expiresAt = new Date(event.datetime);
+  const now = new Date();
+  const expiresInSeconds = Math.floor((expiresAt.getTime() - now.getTime()) / 1000);
 
-  // ש  מייצר טוקן JWT עם פקיעת תוקף
+  console.log('📅 תאריך האירוע:', event.datetime);
+  console.log('🕒 תוקף שניות עד פקיעה:', expiresInSeconds);
+  console.log('🔐 JWT_SECRET קיים:', !!JWT_SECRET);
+
+  if (isNaN(expiresAt.getTime())) {
+    throw new Error('Invalid event datetime – תאריך האירוע לא תקין');
+  }
+
+  if (expiresInSeconds <= 0) {
+    console.warn("⚠️ תוקף הטוקן שלילי או אפס – ניתן ערך ברירת מחדל של שעה");
+  }
+
+  const safeExpiresIn = expiresInSeconds > 60 ? expiresInSeconds : 3600;
+
+  // יצירת הטוקן
   const token = jwt.sign(
     {
       eventId,
@@ -597,41 +669,47 @@ export async function createEventShareLink(
       accessLevel,
     },
     JWT_SECRET,
-    { expiresIn: Math.floor((expiresAt.getTime() - Date.now()) / 1000) } // שניות
+    { expiresIn: safeExpiresIn }
   );
-  //  שומר במסד הנתונים
+
+  console.log("📦 טוקן שנוצר:", token);
+
+  // שמירת הטוקן במסד
   const { error: insertError } = await supabase
     .from('share_link')
-    .insert([
-      {
-        event_id: eventId,
-        token: token,
-        expiration_date: expiresAt.toISOString(),
-        access_level: accessLevel,
-        usage_count: 0,
-        created_by: createdBy,
-      },
-    ]);
+    .insert([{
+      event_id: eventId,
+      token,
+      expiration_date: expiresAt.toISOString(),
+      access_level: accessLevel,
+      usage_count: 0,
+      created_by: createdBy,
+    }]);
+
   if (insertError) {
-    console.error('Insert error full details:', insertError);
+    console.error('❌ שגיאה בהכנסת קישור למסד:', insertError);
     throw new Error(`Failed to save share link: ${insertError.message || JSON.stringify(insertError)}`);
   }
+
   const link = `https://eventix.app/join?token=${token}`;
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(link)}`;
   return whatsappUrl;
 }
+
 export async function getMonthlyEventCreationStats(year?: number): Promise<{ month: number; count: number }[]> {
   const targetYear = year || new Date().getFullYear();
 
   const { data, error } = await supabase
     .from('events')
-    .select(`created_at`, { count: 'exact' })   
+    .select(`created_at`, { count: 'exact' })
     .gte('created_at', `${targetYear}-01-01`)
     .lt('created_at', `${targetYear + 1}-01-01`);
 
   if (error) {
     throw new Error(error.message);
   }
+  console.log("✍️ Signing token with JWT_SECRET:", JWT_SECRET);
+
 
 
   const monthlyCounts: { [key: number]: number } = {};
@@ -659,7 +737,7 @@ export async function getEventsCreatedThisMonth(): Promise<any> {
     .select('id')  // בוחרים רק את ה-id של כל אירוע
     .gte('created_at', startOfMonth)
     .lte('created_at', endOfMonth);
-    // .gte('created_at', new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString()); // בודקים את האירועים שנוצרו מהתחלת החודש
+  // .gte('created_at', new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString()); // בודקים את האירועים שנוצרו מהתחלת החודש
 
   if (error) {
     console.error('Error fetching data', error);

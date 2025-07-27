@@ -1,7 +1,7 @@
 import { getUpcomingShabbatsFromCalendar } from './calendar.service';
 import { supabase } from './database.service';
 import moment from 'moment-timezone';
-import { ShabbatDataForFrontend, LocationDataForFrontend } from '@eventix/shared';
+import { ShabbatDataForFrontend, LocationDataForFrontend, SharedLocationConnection } from '@eventix/shared';
 import { getAccountIdByUserId } from '../services/users.service';
 type SharedLocation = {
     id: string;
@@ -17,6 +17,19 @@ type SharedLocation = {
         name: string;
     }[];
 };
+ type ConnectionFull = {
+        id: string;
+        created_at: string;
+        location_b: {
+            id: string;
+            name: string;
+            address: string;
+        } | null;
+        account_b: {
+            id: string;
+            name: string;
+        } | null;
+    };
 
 export const shabbatService = {
     getAllUpcomingShabbats: async (
@@ -198,7 +211,34 @@ export const shabbatService = {
             throw new Error('Failed to fetch upcoming shabbats due to a service error. Please try again later.');
         }
     },
-    getSharedLocationsByUser: async (userId: string) => {
+    // getSharedLocationsByUser: async (userId: string): Promise<SharedLocationConnectionn[]> => {
+    //     const { data, error } = await supabase
+    //         .from('location_connections')
+    //         .select(`
+    //   id,
+    //   created_at,
+    //   location_b:location_b_id (
+    //     id,
+    //     name,
+    //     address
+    //   ),
+    //   account_b:account_b_id (
+    //     id,
+    //     name
+    //   )
+    // `)
+    //         .eq('account_a_id', userId);
+
+    //     if (error) throw new Error(error.message);
+
+    //     console.log('data', data);
+
+    //     return data ?? [];
+    // },
+   
+
+getSharedLocationsByUser: async (userId: string) => {
+         console.log(':mag: getSharedLocationsByUser called with userId:', userId);
         const { data, error } = await supabase
             .from('location_connections')
             .select(`
@@ -215,10 +255,13 @@ export const shabbatService = {
       )
     `)
             .eq('account_a_id', userId);
-
-        if (error) throw new Error(error.message);
+        if (error)
+             throw new Error(error.message);
+        console.log(':white_check_mark: getSharedLocationsByUser result data:', data);
         return data;
     },
+
+
 
     deleteLocationShare: async (accountAId: string, accountBId: string) => {
         const { error } = await supabase

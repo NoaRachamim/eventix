@@ -104,7 +104,7 @@ function App() {
       setSocket(null);
     };
     return () => ws.close();
-  }, []);
+  },[]);
 
   return (
     <SocketContext.Provider value={socket}>

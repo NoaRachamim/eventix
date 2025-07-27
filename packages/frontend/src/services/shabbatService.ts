@@ -11,7 +11,9 @@ export const getShabbatList = async (
 };
 
 export const getLocationShares = async (): Promise<SharedLocationConnection[]> => {
-  return await getRequest<SharedLocationConnection[]>('/location-shares');
+  const response = await getRequest<{ success: boolean; data: SharedLocationConnection[] }>('/shabbat/location-shares');
+  console.log(':satellite_antenna: API raw response (in getLocationShares):', response);
+  return response.data;
 };
 
 // מוחק חיבור מסויים לפי account_b_id

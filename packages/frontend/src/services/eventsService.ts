@@ -10,6 +10,7 @@ import { Event } from '@eventix/shared/src/types';
 import { AccessLevel } from '@eventix/shared';
 import { EventDetailsView } from '@eventix/shared/src';
 import { deleteRequest, putRequest, getRequest, postRequest } from './apiServices';
+import { log } from 'node:console';
 
 // interface EventsResponse {
 //   success: boolean;
@@ -151,6 +152,8 @@ getCompletedEvents: async (): Promise<Event[]> => {
     token: string
   ): Promise<{ status: number; message: string }> => {
     try {
+      console.log("טוקן קריאת שרת",token);
+      
       const response = await postRequest<{ success: boolean; data?: EventWithUserInfo; error?: string, status?: number; }>(
         '/events/JoiningTheEvent',
         { token }
@@ -172,11 +175,6 @@ getCompletedEvents: async (): Promise<Event[]> => {
             ? 'הצטרפת בהצלחה'
             : 'הצטרפת לרשימת הממתינים להשתתפות באירוע';
         return { status: 200, message: msg };
-      // } else {
-      //   throw {
-      //     response: { status: 400, data: { error: response.error } },
-      //   };
-      // }
     } else {
       const error = new Error(response.error);
       (error as any).response = { status: 400, data: { error: response.error } };

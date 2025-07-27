@@ -6,6 +6,7 @@ import i18n from '../../i18n/i18n';
 import { AssignedMenuItem } from '@eventix/shared';
 import { useNavigate, useParams } from 'react-router-dom';
 import  { jwtDecode }  from 'jwt-decode';
+import { log } from 'node:console';
 
 const tdStyle: React.CSSProperties = {
   padding: '10px',
@@ -51,6 +52,8 @@ function MealEventView() {
   const navigate = useNavigate();
   useEffect(() => {
     if (token) {
+      console.log("טוקן בפרונט לפני",token);
+      
       try {
         const decoded = jwtDecode<TokenPayload>(token);
         setEventId(decoded.eventId);
@@ -126,6 +129,8 @@ const handleJoin = async () => {
   setSuccessMessage(null);
   try {
     const response = await handleJoinEvent(token);
+    console.log("response.status",response?.status);
+    
     if (response?.status === 201) {
       setSuccessMessage(':tada: הצטרפת בהצלחה! נשלח אליך מייל אישור...');
       setTimeout(() => {
@@ -136,9 +141,10 @@ const handleJoin = async () => {
       setTimeout(() => {
         navigate(`/event/${eventId}`);
       }, 10000);
-    } else {
-      setSuccessMessage('הצטרפות בוצעה בהצלחה!');
-    }
+    } 
+    // else {
+    //   setSuccessMessage('הצטרפות בוצעה בהצלחה!');
+    // }
   } catch (err: any) {
     setError(err.message || 'שגיאה בעת ההצטרפות');
   } finally {
