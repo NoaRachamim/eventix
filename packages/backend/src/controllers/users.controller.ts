@@ -9,7 +9,7 @@ import { supabase } from '../services/database.service';
 import { UserEventService } from '../services/event_user.service';
 import { getAccount, getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, getUserDietaryRestrictions, isStrongPassword, linkGoogleAccount, removeProfileImage, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById, verifyGoogleToken,calculateEventDistribution,getNewUsersCount, updateAccountIdForUser } from '../services/users.service';
 import { getAccountIdByUserId } from '../services/users.service';
-
+import path from 'path';
 
 interface AuthenticatedRequest extends Request {
   user?: {
@@ -295,53 +295,48 @@ export const usersController = {
     }
   },
 
-  // uploadImage: async (req: Request, res: Response) => {
-  //   try {
-  //     const file = req.file;
-  //     const userId = req.params.userId;
-
-  //     console.log('uploadImage called with userId:', userId);
-  //     console.log('File received:', file);
-
-  //     if (!file) {
-  //       console.log('No file uploaded');
-  //        res.status(400).json({ success: false, message: 'No file uploaded' });
-  //     }
-
-  //     const imageUrl = `/uploads/${file.filename}`;
-  //     console.log('Saving imageUrl:', imageUrl);
-
-  //           res.json({ success: true });
-  //       } catch (error) {
-  //           console.error('Error during password change:', error);
-  //         res.status(500).json({ success: false, error: 'Server error' });
-  //       }
-  //   },
   uploadImage: async (req: Request, res: Response) => {
-    try {
-      const file = req.file;
-      const userId = req.params.userId;
+  try {
+    const file = req.file;
+    const userId = req.params.userId;
 
-      console.log('uploadImage called with userId:', userId);
-      console.log('File received:', file);
-
-      if (!file) {
-        console.log('No file uploaded');
-        return res.status(400).json({ success: false, message: 'No file uploaded' });
-      }
-
-      const imageUrl = `/uploads/${file.filename}`;
-      console.log('Saving imageUrl:', imageUrl);
-
-      await saveImageUrl(userId, imageUrl);
-      console.log('Image URL saved to DB');
-
-      return res.status(200).json({ success: true, imageUrl });
-    } catch (err: any) {
-      console.error('uploadImage error:', err);
-      return res.status(500).json({ success: false, message: err.message });
+    if (!file) {
+      return res.status(400).json({ success: false, message: 'No file uploaded' });
     }
-  },
+
+    // יצירת שם לקובץ
+    const fileExt = path.extname(file.originalname);
+    const fileName = `${userId}-${Date.now()}${fileExt}`;
+    const filePath = `users/${fileName}`; // נשמור תחת images/users/...
+    console.log('Uploading file:', filePath);
+
+    // העלאה ל-Supabase Storage
+    const { error: uploadError } = await supabase.storage
+      .from('images') // ← זה שם הבקט
+      .upload(filePath, file.buffer, {
+        contentType: file.mimetype,
+        upsert: true,
+      });
+
+    if (uploadError) {
+      console.error('Upload error:', uploadError);
+      return res.status(500).json({ success: false, message: 'Failed to upload to storage' });
+    }
+
+    // קבלת URL ציבורי
+    const { data: publicData } = supabase.storage.from('images').getPublicUrl(filePath);
+    const imageUrl = publicData?.publicUrl;
+    console.log('Image uploaded successfully:', imageUrl);
+    
+    // שמירת URL במסד הנתונים
+    await saveImageUrl(userId, imageUrl);
+
+    return res.status(200).json({ success: true, imageUrl });
+  } catch (err: any) {
+    console.error('uploadImage error:', err);
+    return res.status(500).json({ success: false, message: err.message });
+  }
+},
 
   deleteAccount: async (req: Request, res: Response) => {
     const userId = req.params.id;
@@ -440,18 +435,45 @@ export const usersController = {
 
   },
 
-  removeImage: async (req: Request, res: Response) => {
-    try {
-      const userId = req.params.userId;
-      console.log(`[removeImage] Removing image for user: ${userId}`);
+ removeImage: async (req: Request, res: Response) => {
+  try {
+    const userId = req.params.userId;
 
-      await removeProfileImage(userId);
-      return res.status(200).json({ success: true, message: 'Image removed successfully' });
-    } catch (err: any) {
-      console.error('[removeImage] ❌ Error:', err.message || err);
-      return res.status(500).json({ success: false, message: 'Failed to remove image' });
+    // שלב א – שליפת הנתיב מה-DB (אם את שומרת אותו)
+    const { data, error } = await supabase
+      .from('users')
+      .select('profile_image')
+      .eq('id', userId)
+      .single();
+
+    if (error) {
+      console.error('Error fetching image:', error.message);
     }
-  },
+
+    const imageUrl = data?.profile_image;
+    const pathMatch = imageUrl?.match(/images\/(.+)$/);
+    const storagePath = pathMatch?.[1]; // הנתיב בתוך ה-bucket
+
+    if (storagePath) {
+      const { error: deleteError } = await supabase.storage
+        .from('images')
+        .remove([`users/${storagePath}`]);
+
+      if (deleteError) {
+        console.warn('[removeImage] Storage remove error:', deleteError.message);
+      }
+    }
+
+    // שלב ב – הסרת URL מה־DB
+    await removeProfileImage(userId);
+
+    return res.status(200).json({ success: true, message: 'Image removed successfully' });
+  } catch (err: any) {
+    console.error('[removeImage] ❌ Error:', err.message || err);
+    return res.status(500).json({ success: false, message: 'Failed to remove image' });
+  }
+}
+,
 
   getNewUsersCount: async (req: Request, res: Response) => {
     try {
