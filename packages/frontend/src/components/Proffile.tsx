@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { FaCamera, FaLock, FaTrash, FaUserCircle } from "react-icons/fa";
 import { FiLogOut } from 'react-icons/fi';
 import { useNavigate } from "react-router-dom";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Swal from 'sweetalert2';
 import NotificationPreferencesModal from "../components/NotificationPreferences";
@@ -157,15 +157,12 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   const [isSaving, setIsSaving] = useState(false);
 
   const { logout } = useAuth();
-  interface DietaryOption {
-    id: string;
-    name: string;
-  }
   const [showChangePassword, setShowChangePassword] = useState(false);
   const [googleId, setGoogleId] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
   const [dietaryRestrictions, setDietaryRestrictions] = useState<string[]>([]);
   const [password, setPassword] = useState<string | null>(null);
+  const backendUrl = process.env.REACT_APP_BACKEND_URL;
 
   function hexToString(hex: string): string {
     if (hex.startsWith('\\x')) {
@@ -227,7 +224,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
       }
     }
     loadUser();
-  }, []);
+  }, [t]);
 
 
 
@@ -241,7 +238,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     try {
       const formData = new FormData();
       formData.append("image", selectedFile);
-      const uploadUrl = `http://localhost:3001/api/users/${userId}/uploadImage`;
+      const uploadUrl = `${backendUrl}/api/users/${userId}/uploadImage`;
       await axios.post(uploadUrl, formData, {
         withCredentials: true,
         headers: { 'Content-Type': 'multipart/form-data' },
@@ -555,7 +552,6 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
           </button>
         </div>
       </div>
-      <ToastContainer />
       {showImageSavedModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-xl shadow-xl p-8 max-w-sm text-center">

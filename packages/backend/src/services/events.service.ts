@@ -2,21 +2,17 @@ import { Event , Attendee , MealType ,UserEventRole  } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 // import { log } from 'console';
-import { subDays, addDays } from 'date-fns';
-import { Request, Response, NextFunction } from "express";
-import { send } from 'process';
 import { sendMail } from '../services/email.Service';
 // טבלת האירועים
 const tableName2 = 'user_events'
 
-import fs from 'fs';
-import path from 'path';
-import jwt from 'jsonwebtoken';
 import dotenv from 'dotenv';
+import fs from 'fs';
+import jwt from 'jsonwebtoken';
+import path from 'path';
 dotenv.config();
 console.log('JWT_SECRET =', process.env.JWT_SECRET);
 // import { sendMail } from './email.Service';
-import { createClient } from '@supabase/supabase-js';
 
 
 // טבלת האירועים
@@ -263,49 +259,49 @@ const emails = participants
     }
   }
 }
-// public async  updateEvent(id: string, updates: Partial<Event>, userId: string): Promise<Event> {
-//   // שלב 1: שליפת האירוע
-//   const event = await this.getEventById(id);
-//   if (!event) {
-//     throw new Error('Event not found');
-//   }
-//   // // שלב 2: בדיקת הרשאה
-//   const { data: user, error: userError } = await supabase
-//     .from('user_events').select('*')
-//     .eq('event_id', id).eq('user_id', userId).eq('role', 'admin');
-//   if (userError) throw new Error(userError.message);
-//   if (!user) {
-//     throw new Error('Permission denied: User is not registered for this event');
-//   }
-//   // if (event.createdBy.toString() !== userId) {
-//   //   throw new Error('Permission denied: Only the organizer can update this event');
-//   // }
-//   // שלב 3: עדכון האירוע
-//   const snakeCaseUpdates = mapKeys(updates, toSnake);
-//   const { data, error } = await supabase
-//     .from(tableName)
-//     .update(snakeCaseUpdates)
-//     .eq('id', id)
-//     .select()
-//     .single();
-//   if (error) {
-//     console.log(error);
-//     throw new Error(error.message);
-//   }
-//   if (!data) throw new Error('Failed to update event');
-//   return mapKeys<Event>(data, toCamel);
-// }
-export async function updateEvent(id: string, updatedFields: Partial<Event>): Promise<Event> {
-  const snakeFields = mapKeys(updatedFields, toSnake);
+export async function updateEvent(id: string, updates: Partial<Event>, userId: string): Promise<Event> {
+  // שלב 1: שליפת האירוע
+  const event = await getEventById(id);
+  if (!event) {
+    throw new Error('Event not found');
+  }
+  // // שלב 2: בדיקת הרשאה
+  const { data: user, error: userError } = await supabase
+    .from('user_events').select('*')
+    .eq('event_id', id).eq('user_id', userId).eq('role', 'admin');
+  if (userError) throw new Error(userError.message);
+  if (!user) {
+    throw new Error('Permission denied: User is not registered for this event');
+  }
+  // if (event.createdBy.toString() !== userId) {
+  //   throw new Error('Permission denied: Only the organizer can update this event');
+  // }
+  // שלב 3: עדכון האירוע
+  const snakeCaseUpdates = mapKeys(updates, toSnake);
   const { data, error } = await supabase
     .from(tableName)
-    .update(snakeFields)
+    .update(snakeCaseUpdates)
     .eq('id', id)
     .select()
     .single();
-  if (error || !data) throw new Error(error?.message || 'Failed to update event');
+  if (error) {
+    console.log(error);
+    throw new Error(error.message);
+  }
+  if (!data) throw new Error('Failed to update event');
   return mapKeys<Event>(data, toCamel);
 }
+// export async function updateEvent(id: string, updatedFields: Partial<Event>): Promise<Event> {
+//   const snakeFields = mapKeys(updatedFields, toSnake);
+//   const { data, error } = await supabase
+//     .from(tableName)
+//     .update(snakeFields)
+//     .eq('id', id)
+//     .select()
+//     .single();
+//   if (error || !data) throw new Error(error?.message || 'Failed to update event');
+//   return mapKeys<Event>(data, toCamel);
+// }
 export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
   const { data, error } = await supabase
     .from('user_events')
@@ -517,6 +513,34 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
     };
   }
 }
+export const getAverageActualAttendees = async (): Promise<number | null> => {
+  // 1. שליפת כל האירועים שהיו בפועל
+  const { data, error } = await supabase
+    .from("user_events")
+    .select("event_id");
+
+  if (error) {
+    console.error("Error fetching user_event:", error);
+    return null;
+  }
+  if (!data || data.length === 0) {
+    return 0;
+  }
+
+  // 2. ספירת משתתפים לכל event_id
+  const countsByEvent: Record<string, number> = {};
+  data.forEach((row) => {
+    const id = row.event_id;
+    countsByEvent[id] = (countsByEvent[id] || 0) + 1;
+  });
+
+  // 3. חישוב הממוצע
+  const totalEvents = Object.keys(countsByEvent).length;
+  const totalAttendees = Object.values(countsByEvent).reduce((a, b) => a + b, 0);
+  const average = totalAttendees / totalEvents;
+
+  return Math.round(average * 100) / 100; // לדוגמא, עם שתי ספרות אחרי הנקודה
+};
 
 export async function getEventPreviewHtml(id: string): Promise<string> {
   const { data: event, error } = await supabase
@@ -609,6 +633,7 @@ export async function getMonthlyEventCreationStats(year?: number): Promise<{ mon
     throw new Error(error.message);
   }
 
+
   const monthlyCounts: { [key: number]: number } = {};
 
   data?.forEach(event => {
@@ -623,3 +648,44 @@ export async function getMonthlyEventCreationStats(year?: number): Promise<{ mon
 
   return result;
 }
+//אנליטיקות
+export async function getEventsCreatedThisMonth(): Promise<any> {
+  const currentDate = new Date();
+  const startOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).toISOString();
+  const endOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).toISOString();
+
+  const { data, error } = await supabase
+    .from('events')  // טבלה שבה נשמרים האירועים
+    .select('id')  // בוחרים רק את ה-id של כל אירוע
+    .gte('created_at', startOfMonth)
+    .lte('created_at', endOfMonth);
+    // .gte('created_at', new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString()); // בודקים את האירועים שנוצרו מהתחלת החודש
+
+  if (error) {
+    console.error('Error fetching data', error);
+    throw error;
+  }
+  return data.length; // מחזירים את מספר האירועים
+};
+
+export async function countUsersWithMoreThanTwoEvents(): Promise<number> {
+  const { data, error } = await supabase
+    .from('events')
+    .select('*');
+
+  if (error) throw new Error(error.message);
+  if (!data) return 0;
+
+  // סופרים כמה אירועים יש לכל משתמש
+  const userEventCounts: Record<string, number> = {};
+  data.forEach(event => {
+    userEventCounts[event.created_by] = (userEventCounts[event.created_by] || 0) + 1;
+  });
+console.log("userEventCounts:", userEventCounts);
+  // סופרים כמה משתמשים יש להם יותר מ-2 אירועים
+  const count = Object.values(userEventCounts).filter(c => c >= 2).length;
+  console.log("count:", count);
+  return count;
+}
+
+

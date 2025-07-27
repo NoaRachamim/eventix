@@ -44,7 +44,7 @@ const LocationModal: React.FC<LocationModalProps> = ({
     } else {
       setShow(false);
     }
-  }, [isOpen, initialData]);
+  }, [isOpen, initialData, initialLocation]);
 
 
   const validate = () => {

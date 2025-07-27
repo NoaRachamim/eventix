@@ -2,15 +2,16 @@ import React, { useEffect, useState } from 'react';
 import { FaCheckCircle } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import eventService from '../services/eventsService';
+import CardWrapper from './CardWrapper';
 
-
+// ⚠️ תיקון חשוב לטיפוס של האייקון:
 const CheckIcon = FaCheckCircle as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 
 const CompletedEventsCard: React.FC = () => {
   const [completedCount, setCompletedCount] = useState<number | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-   const { t }: { t: (key: string) => string } = useTranslation();
+  const { t }: { t: (key: string) => string } = useTranslation();
 
   useEffect(() => {
     async function fetchCompletedEvents() {
@@ -28,32 +29,26 @@ const CompletedEventsCard: React.FC = () => {
   }, [t]);
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg shadow-lg transition-transform duration-300 ease-in-out max-w-xs w-full hover:scale-105">
-      <div className="bg-gray-50 border-b border-gray-200 rounded-t-lg p-4">
-        <h5 className="m-0 text-xl font-semibold text-gray-600">
-          {t('AnalyticsCard.CompletedEventsCard.title')}
-        </h5>
-      </div>
-      <div className="p-6">
-        <div className="flex items-center justify-center">
-          <CheckIcon className="text-4xl text-green-600 mr-4" />
-          {loading ? (
-            <h4 className="m-0 text-3xl font-bold text-gray-700">
-              {t('common.loading')}...
-            </h4>
-          ) : error ? (
-            <h4 className="m-0 text-xl font-bold text-red-600">{error}</h4>
-          ) : (
-            <h4 className="m-0 text-3xl font-bold text-gray-800">
-              {completedCount ?? 0}
-            </h4>
-          )}
-        </div>
-        <p className="m-0 text-base text-gray-700 mt-0">
-          {t('AnalyticsCard.CompletedEventsCard.description')}
-        </p>
-      </div>
-    </div>
+    <CardWrapper
+      title={t('AnalyticsCard.CompletedEventsCard.title')}
+      icon={<CheckIcon className="text-4xl text-green-600" />}
+      value={
+        loading ? (
+          <span className="text-3xl font-bold text-gray-700">
+            {t('common.loading')}...
+          </span>
+        ) : error ? (
+          <span className="text-xl font-bold text-red-600">
+            {error}
+          </span>
+        ) : (
+          <span className="text-4xl font-bold text-gray-800">
+            {completedCount ?? 0}
+          </span>
+        )
+      }
+      description={t('AnalyticsCard.CompletedEventsCard.description')}
+    />
   );
 };
 
