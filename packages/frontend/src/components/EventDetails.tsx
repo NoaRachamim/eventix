@@ -166,7 +166,8 @@ const EventDetails = () => {
     }
   };
 
-  const BASE_URL = 'http://localhost:3000/share';
+  // const BASE_URL = 'http://localhost:3000/share';
+  const BASE_URL = `${window.location.origin}/share`;
   const fullUrl = `${BASE_URL}/${token}`;
   const [copied, setCopied] = useState(false);
   const handleShare = async () => {

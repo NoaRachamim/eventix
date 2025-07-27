@@ -291,6 +291,8 @@ export interface MealTrains {
   startDate:Date
   endDate:Date
   peopleCount:number,
+  adults:number,
+  childrens:number,
   dietaryInfo:string
   deliveryTime:string
   adminUserId:string

@@ -23,7 +23,8 @@ function Login() {
   const { t }: { t: (key: string) => string } = useTranslation();
   const navigate = useNavigate();
   const { login } = useAuth();
-
+  const params = new URLSearchParams(window.location.search);
+  const redirectPath = params.get("redirect");
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
@@ -32,20 +33,23 @@ function Login() {
         toast.success(t('Login.login_successful'));
         setTimeout(() => {
           const s = localStorage.getItem('eventSharedUrl');
-          if (s != null) {
-            localStorage.removeItem('eventSharedUrl');
-            navigate(s);
-          } else {
-            (async () => {
-              try {
-                const fetchedUser = await fetchAuthenticatedUser();
-                login(fetchedUser);
-                navigate('/AppHome');
-              } catch (err) {
-                console.error('Failed to fetch user:', err);
-              }
-            })();
-          }
+          if (redirectPath) {
+            navigate(redirectPath);
+          } else
+            if (s != null) {
+              localStorage.removeItem('eventSharedUrl');
+              navigate(s);
+            } else {
+              (async () => {
+                try {
+                  const fetchedUser = await fetchAuthenticatedUser();
+                  login(fetchedUser);
+                  navigate('/AppHome');
+                } catch (err) {
+                  console.error('Failed to fetch user:', err);
+                }
+              })();
+            }
         }, 1000);
       }
     } catch (error: any) {
@@ -125,7 +129,7 @@ function Login() {
             {t('Login.login')}
           </button>
           {/* <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID!}> */}
-            <LoginPage />
+          <LoginPage />
           {/* </GoogleOAuthProvider> */}
 
         </form>
