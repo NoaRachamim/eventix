@@ -4,7 +4,6 @@ import ReactApexChart from 'react-apexcharts';
 import { useTranslation } from 'react-i18next';
 import { useMediaQuery } from 'react-responsive';
 import { apiService } from '../services/apiServices';
-import TotalMonthlyVolunteers from './TotalMonthlyVolunteers';
 
 const ApexChart = ReactApexChart as any;
 
@@ -148,7 +147,6 @@ export default function AcquisitionChart() {
       <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
         {t('chart_title') || 'Acquisition Chart'}
       </h2>
-      <TotalMonthlyVolunteers />
       {loading ? (
         <div className="flex justify-center py-10">
           <span className="loading loading-spinner loading-lg" />
