@@ -3,6 +3,7 @@ import { apiService } from '../services/apiServices';
 import { FaChartBar } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import CardWrapper from './CardWrapper';
+import { useAuth } from '../context/AuthContext';
 
 const PlansIcon = FaChartBar as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 
@@ -15,9 +16,16 @@ const ShabbatSyncAnalytics = () => {
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const { t }: { t: (key: string) => string } = useTranslation();
+    const { isAuthenticated } = useAuth();
 
     useEffect(() => {
         const fetchData = async () => {
+            if (!isAuthenticated) {
+                setLoading(false);
+                setError('User not authenticated');
+                return;
+            }
+
             setLoading(true);
             setError(null);
             try {
@@ -32,7 +40,7 @@ const ShabbatSyncAnalytics = () => {
         };
 
         fetchData();
-    }, []);
+    }, [isAuthenticated]);
 
     return (
         <div className="grid place-items-center space-y-8">
