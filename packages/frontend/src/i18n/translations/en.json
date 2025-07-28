@@ -195,7 +195,10 @@
     "cancel": "Cancel",
     "image": "image",
     "remove image": "Remove Image",
-    "thumbnail": "Thumbnail"
+    "thumbnail": "Thumbnail",
+    "remove image question": "Are you sure you want to remove the image?",
+    "remove image information": "You will remove the thumbnail image from your event.",
+    "remove image confirm": "Yes, remove it"
   },
   "EventExpired": {
     "error_title": "Error",

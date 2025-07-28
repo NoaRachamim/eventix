@@ -94,7 +94,6 @@ const EventDetails = () => {
     }
   };
 
-    // בקומפוננטת EventDetails.tsx
 const handleRemoveThumbnail = async () => {
   if (!id) return;
 
@@ -107,6 +106,7 @@ const handleRemoveThumbnail = async () => {
     console.error(error);
     toast.error(t('EventDetails.update error'), { position: 'top-center', autoClose: 2500 });
   }
+  window.location.reload();
 };
 
 
@@ -161,15 +161,13 @@ const handleRemoveThumbnail = async () => {
       }
 
       await eventsService.updateEventWithImage(id, formData);
-      // אם רוצים, ניתן לעדכן את selectedEvent כאן מחדש או לטעון מחדש
-
-      // סגירת הדיאלוג והצגת הודעה
       setEditDialogOpen(false);
       toast.success(t('EventDetails.update success'), { position: 'top-center', autoClose: 2500 });
     } catch (error) {
       console.error(error);
       toast.error(t('EventDetails.update error'), { position: 'top-center', autoClose: 2500 });
     }
+    window.location.reload();
   };
 
   // Handle creating a new event in the edit dialog

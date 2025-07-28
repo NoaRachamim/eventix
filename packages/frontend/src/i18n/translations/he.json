@@ -215,7 +215,10 @@
     "cancel": "ביטול",
     "image": "תמונה",
     "remove image": "מחק תמונה",
-    "thumbnail": "תמונה ממוזערת"
+    "thumbnail": "תמונה ממוזערת",
+    "remove image question": "האם אתה בטוח שברצונך למחוק את התמונה?",
+    "remove image information": "אתה תסיר את התמונה הממוזערת מהאירוע שלך.",
+    "remove image confirm": "כן, מחק את זה"
   },
   "MenuDisplay": {
     "loading": "טוען תפריט...",

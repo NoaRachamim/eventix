@@ -1,6 +1,9 @@
 import { Event, MealType } from '@eventix/shared';
 import { useTranslation } from 'react-i18next';
+import { FaCamera, FaTrash } from 'react-icons/fa';
+import Swal from 'sweetalert2';
 
+const TrashIcon = FaTrash as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const mealTypes: MealType[] = ['meat', 'dairy', 'vegetarian', 'vegan', 'kosher', 'bbq', 'other'];
 const SUPABASE_URL = 'https://tvqfvpqfdjqreivzhmcm.supabase.co';
 const BUCKET_NAME = 'event-thumbnails';
@@ -39,7 +42,7 @@ const EditEvent = ({
 
 
   const handleCreateClick = () => {
-    
+
     const combinedEvent = { ...originalEvent, ...editedEvent };
     if (!combinedEvent.title || !combinedEvent.datetime) {
       alert('Please fill in a title and date');
@@ -155,50 +158,81 @@ const EditEvent = ({
             </div>
 
             <div className="flex items-center gap-2">
-              <input
-                name="isLimited"
-                type="checkbox"
-                // checked={editedEvent.isLimited ?? originalEvent.isLimited ?? false}
-                onChange={(e) =>
-                  onChange({
-                    ...e,
-                    target: {
-                      ...e.target,
-                      name: 'isLimited',
-                      value: e.target.checked ? 'true' : 'false',
-                    },
-                  } as React.ChangeEvent<HTMLInputElement>)
-                }
-              />
-              <label className="text-sm">{t("EditEvent.is limited")}</label>
-            </div>
+  <input
+    name="isLimited"
+    type="checkbox"
+    checked={editedEvent.isLimited ?? originalEvent.isLimited ?? false}
+    onChange={(e) =>
+      onChange({
+        ...e,
+        target: {
+          ...e.target,
+          name: 'isLimited',
+          value: e.target.checked,
+        },
+      } as unknown as React.ChangeEvent<HTMLInputElement>)
+    }
+  />
+  <label className="text-sm">{t("EditEvent.is limited")}</label>
+  <input
+    name="description"
+    type="text"
+    placeholder={editedEvent.isLimited ? t("EditEvent.yes") : t("EditEvent.no")}
+  />
+</div>
 
-            <div>
-              <label className="block text-sm font-medium mb-1">{t("EditEvent.thumbnail")}</label>
-              <input
-                type="file"
-                accept="image/*"
-                onChange={onThumbnailChange}
-              />
-            </div>
-            {editedEvent.thumbnail != null && (
-              <div className="mb-4">
-                <img
 
+            <div className="flex justify-center mt-4 mb-8">
+              <label className="relative cursor-pointer w-32 h-32">
+                {editedEvent.thumbnail ? (
+                  <img
                     src={getImageUrl(editedEvent.thumbnail)}
                     alt="Thumbnail"
-                    className="w-32 h-32 object-cover rounded-lg"
+                    className="rounded-lg object-cover w-full h-full border-4 border-blue-500 shadow-md"
                   />
-                  <button
-                    onClick={() => onRemoveThumbnail()} // עוטף את הפונקציה ללא פרמטר
-                    className="ml-4 text-red-500 hover:text-red-700"
-                  >
-                    {t("EditEvent.remove image")}
-                  </button>
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-gray-200 rounded-lg">
+                    <span className="text-gray-400 text-3xl">+</span>
+                  </div>
+                )}
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={onThumbnailChange}
+                  className="absolute inset-0 opacity-0 cursor-pointer"
+                />
+              </label>
+            </div>
 
-                </div>
-              )
-            }
+            {editedEvent.thumbnail && (
+              <div className="flex justify-center">
+                <button
+                  onClick={() => {
+                    Swal.fire({
+                      title: t("EditEvent.remove image question"),
+                      text: t("EditEvent.remove image information"),
+                      icon: "warning",
+                      showCancelButton: true,
+                      confirmButtonColor: "#d33",
+                      cancelButtonColor: "#3085d6",
+                      confirmButtonText: t('EditEvent.remove image confirm'),
+                      cancelButtonText: t('EditEvent.cancel'),
+                      background: "#fff",
+                      color: "#333",
+                      backdrop: `rgba(0,0,0,0.6)`,
+                    }).then((result) => {
+                      if (result.isConfirmed) {
+                        onRemoveThumbnail(); // replace with your remove function
+                      }
+                    });
+                  }}
+                  className="text-sm text-red-600 hover:underline mt-2"
+                >
+                  <TrashIcon className="inline-block mr-1" />
+                  {t('EditEvent.remove image')}
+                </button>
+              </div>
+            )}
 
           </div>
         </div>
