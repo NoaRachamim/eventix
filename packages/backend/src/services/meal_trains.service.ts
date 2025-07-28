@@ -2,7 +2,7 @@ import { supabase } from './database.service';
 import { sendMail } from './email.Service';
 
 import { BaseResponse, MealTrainDates, MealTrainResponse, MealTrains } from '@eventix/shared';
-import { v4 as uuidv4 } from 'uuid';
+// import { v4 as uuidv4 } from 'uuid';
 import { columnMappings, mapKeys } from './column.mapper';
 import { createMealTrainDate } from '../services/mealTrainDates.service';
 const { toCamel, toSnake } = columnMappings.meal_train;
