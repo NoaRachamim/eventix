@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { getMealTrainDatesByTrainId, getMealTrainsForUser, sendAdminReminder, sendParticipantsRemindersByPreference,getMealTrainById, getMealTrainDate, createMealTrain} from '../services/meal_trains.service';
+import { getMealTrainDatesByTrainId,getMealTrainWithVolunteers, getMealTrainsForUser, sendAdminReminder, sendParticipantsRemindersByPreference,getMealTrainById, getMealTrainDate, createMealTrain} from '../services/meal_trains.service';
 import { MealTrainResponse } from '@eventix/shared';
 export const MealTrainController = {
   getMealTrains: async (req: Request, res: Response) => {
@@ -146,8 +146,5 @@ console.log('Token from cookies:', token);
     res.status(500).json({ error: (err as Error).message });
   }
 }
-}
-function getMealTrainWithVolunteers() {
-  throw new Error('Function not implemented.');
 }
 
