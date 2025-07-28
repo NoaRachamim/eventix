@@ -1,5 +1,6 @@
 import { supabase } from './database.service';
 import { sendMail } from './email.Service';
+import dayjs from 'dayjs';
 
 import { BaseResponse, MealTrainDates, MealTrainResponse, MealTrains } from '@eventix/shared';
 // import { v4 as uuidv4 } from 'uuid';
@@ -240,5 +241,24 @@ export async function getMealTrainDate(volunteerUserId: string, mealTrainDateId:
     return null;
   }
   return data;
-}
+}/////////////////
+export const getMealTrainWithVolunteers = async (): Promise<number> => {
+  const startOfMonth = dayjs().startOf('month').toISOString();
+  const endOfMonth = dayjs().endOf('month').toISOString();
+try{
+  const { data,count, error } = await supabase
+    .from('meal_train_dates')
+    .select('id', { count: 'exact' })
+    .not('volunteer_user_id', 'is', null)
+    .gte('created_at', startOfMonth)
+    .lte('created_at', endOfMonth);
+
+  if (error) throw new Error(error.message);
+  return count || 0;
+}catch (error) {
+    console.error('Error fetching meal train with volunteers:', error);
+    throw error;
+  }
+};
+
 

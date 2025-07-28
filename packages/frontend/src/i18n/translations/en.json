@@ -133,7 +133,11 @@
     "update error": "Error updating event",
     "no changes made": "No changes were made to the event",
     "duplicate success": "New event duplicated successfully!",
-    "duplicate error": "Error duplicating new event"
+    "duplicate error": "Error duplicating new event",
+    "duplicate event": "Duplicate Event",
+    "copy link": "Copy Link",
+    "participants": "Participants",
+    "no participants": "No participants for this event"
   },
   "EventList": {
     "event details": "Event Details",

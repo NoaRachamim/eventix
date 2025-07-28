@@ -117,7 +117,6 @@ function App() {
               } />
               <Route path="/Analytics" element={<Analytics />} />
               <Route path='/bar' element={<MonthlyActiveUsersByApp />} />
-              <Route path="*" element={<div>404 Not Found</div>} />
               <Route path="/general-statistics" element={<GeneralStatisticsCard />} />
               <Route path="/events-statistics" element={<EventStatisticsCard />} />
               <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />

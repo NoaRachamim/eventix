@@ -50,21 +50,15 @@ app.use('/api/user-activity', userActivityRoutes);
 app.use('/api/notification', notificationroutes);
 app.use('/api', analystRoter);
 app.use('/api/analytics',analyticsRoutes);
-
-
 app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
 app.use('/api/statistics',authMiddleware, statisticsRoutes);
-app.use('/api/meal_train', mealTrainRouter);
+app.use('/api/meal_train', mealTrainRouter);////////////
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
 app.use(authRoutes);
 app.use('/api/accounts', accountRouter);
-
-
 app.use('/api/user-activity', userActivityRoutes);
 app.use('/api/notification', notificationroutes);
-
-
 app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // הצגת קבצים סטטיים
 console.log(":jigsaw: Users route loaded");
 // Routes
@@ -76,7 +70,6 @@ app.use('/api/shabbat', shabbatRoutes);
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use('/api/locations',accountsRouter);
-
 app.use('/api/connectionLocations',connecctionLocationsRouter);
 
 
