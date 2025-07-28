@@ -1,8 +1,5 @@
 import { Request, Response } from 'express';
-import { createMealTrain, } from '../services/meal_trains.service';
-import { getMealTrainById, getMealTrainDate, getMealTrainsForUser, sendMailToVolunteers } from '../services/meal_trains.service';
-
-import { getMealTrainDatesByTrainId, sendAdminReminder, sendParticipantsRemindersByPreference } from '../services/meal_trains.service';
+import { getMealTrainDatesByTrainId,getMealTrainWithVolunteers, getMealTrainsForUser, sendAdminReminder, sendParticipantsRemindersByPreference,getMealTrainById, getMealTrainDate, createMealTrain, sendMailToVolunteers} from '../services/meal_trains.service';
 import { MealTrainResponse } from '@eventix/shared';
 export const MealTrainController = {
   getMealTrains: async (req: Request, res: Response) => {
@@ -15,6 +12,78 @@ export const MealTrainController = {
       res.status(500).json({ error: (err as Error).message });
     }
   },
+  createMealTrainController: async (req: Request, res: Response<MealTrainResponse>) => {
+    try {
+      const {
+        name,
+        address,
+        startDate,
+        endDate,
+        adults,
+        childrens,
+        dietaryInfo,
+        deliveryTime,
+        adminUserId,
+        shareToken,
+        createdAt,
+
+      } = req.body;
+
+      // בדיקה בסיסית של קלט
+      if (!name || !address || !startDate || !endDate || !adminUserId) {
+        return res.status(400).json({
+          success: false,
+          error: 'Missing required fields',
+          data: null as any,
+        });;
+      }
+
+
+      const mealTrain = await createMealTrain({
+        name,
+        address,
+        startDate,
+        endDate,
+        adults,
+        childrens,
+        dietaryInfo,
+        deliveryTime,
+        adminUserId,
+        shareToken,
+        createdAt,
+      });
+
+      return res.status(201).json({
+        success: true,
+        data: mealTrain,
+      });
+    } catch (error: any) {
+      console.error('Error creating meal train:', error);
+      return res.status(500).json({
+        success: false,
+        error: error.message || 'Internal server error',
+        data: null as any,
+      });
+    }
+  },
+getWithVolunteers: async (req: Request, res: Response) => {
+        try {
+            console.log('-----------------------------------!!!!!!!!!!!!!!!!!!!!!-------------------');
+            const token = req.cookies.accessToken;
+console.log('Token from cookies:', token);
+            if (!token) {
+                return res.status(401).json({ error: 'Missing token' });
+            }
+
+            const count = await getMealTrainWithVolunteers();
+            res.status(200).json({ count });
+
+        } catch (error: any) {
+            console.error('Error fetching meal train data:', error);
+            res.status(500).json({ error: 'Failed to fetch meal train data' });
+        }
+    },
+
   getMealTrainById: async (req: Request, res: Response) => {
     try {
       // מהאימות      
@@ -59,61 +128,6 @@ export const MealTrainController = {
       res.status(500).json({ message: 'Server error' });
     }
   },
-
-  createMealTrainController: async (req: Request, res: Response<MealTrainResponse>) => {
-    try {
-      const {
-        name,
-        address,
-        startDate,
-        endDate,
-        adults,
-        childrens,
-        dietaryInfo,
-        deliveryTime,
-        adminUserId,
-        shareToken,
-        createdAt,
-
-      } = req.body;
-
-      // בדיקה בסיסית של קלט
-      if (!name || !address || !startDate || !endDate || !adminUserId) {
-        return res.status(400).json({
-          success: false,
-          error: 'Missing required fields',
-          data: null as any,
-        });;
-      }
-
-      const mealTrain = await createMealTrain({
-        name,
-        address,
-        startDate,
-        endDate,
-        adults,
-        childrens,
-        dietaryInfo,
-        deliveryTime,
-        adminUserId,
-        shareToken,
-        createdAt,
-      });
-
-      return res.status(201).json({
-        success: true,
-        data: mealTrain,
-      });
-    } catch (error: any) {
-      console.error('Error creating meal train:', error);
-      return res.status(500).json({
-        success: false,
-        error: error.message || 'Internal server error',
-        data: null as any,
-      });
-    }
-  }
-  ,
   // // תזכורת למנהל
   // async sendAdminReminder(req: Request, res: Response) {
   //   try {

@@ -5,12 +5,12 @@ import { MealTrainWithDates, MealTrainWithRole } from '@eventix/shared/src';
 import { c } from 'framer-motion/dist/types.d-Bq-Qm38R';
 
 
+const backendUrl = process.env.REACT_APP_BACKEND_URL;
 
-
-export const MealTrainService = {
-  createMealTrain: async (mealTrainData: any): Promise<MealTrains> => {
-    debugger
-    const response = await postRequest<MealTrainResponse>(`http://localhost:3001/api/meal_train/`, mealTrainData);
+ export const MealTrainService ={
+    createMealTrain:async (mealTrainData: any): Promise<MealTrains> => {
+        debugger
+    const response = await postRequest<MealTrainResponse>(`${backendUrl}/api/meal_train/`, mealTrainData);
 
     if (response.success && response.data) {
       return response.data;

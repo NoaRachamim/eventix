@@ -4,6 +4,7 @@ import { authMiddleware } from '../middlewares/authMiddleware';
 
 const router = express.Router();
 
+router.get('/with-volunteers', authMiddleware, MealTrainController.getWithVolunteers);//////////////////
 router.get('/',authMiddleware, MealTrainController.getMealTrains);
 // router.post('/send-admin-reminder',MealTrainController.sendAdminReminder);
 // router.post('/send-participant-reminder', MealTrainController.sendParticipantReminder);

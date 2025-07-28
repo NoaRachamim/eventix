@@ -73,7 +73,7 @@ export interface MenuAction {
   actionData: MenuActionData;
   timestamp: Date;
 }
-export type MenuActionType = 'add_category' | 'remove_category' | 'update_category' | 'add_dish' | 'remove_dish' | 'update_dish' | 'update_category' | 'move_item' | 'assign_dish' | 'unassign_dish'|'undo_action';
+export type MenuActionType = 'add_category' | 'remove_category' | 'update_category' | 'add_dish' | 'remove_dish' | 'update_dish' | 'update_category' | 'move_item' | 'assign_dish' | 'unassign_dish' | 'undo_action';
 export interface MenuActionData {
   itemId?: string;
   name?: string;
@@ -193,16 +193,16 @@ export type ShareLinkNotAuthenticatedSuccess = {
   accessLevel: string;
   isAuthenticated: false;
 };
-export interface AssignedMenuItem{
+export interface AssignedMenuItem {
   assignedUser?: User;
   item: MenuItem;
 }
 export interface AssignedMenuResponse {
-    success: boolean;
-    eventName?: string;
-    eventCreatorID?: string;
-    assignedMenuItems: AssignedMenuItem[];
-    error?: string;
+  success: boolean;
+  eventName?: string;
+  eventCreatorID?: string;
+  assignedMenuItems: AssignedMenuItem[];
+  error?: string;
 }
 export interface MenuActionsResponse extends BaseResponse {
   data: MenuAction[];
@@ -270,22 +270,22 @@ export interface AttendeesResponse {
 
 
 export interface AccountUser {
-    name: string;
-    profile_image: string;
-  }
+  name: string;
+  profile_image: string;
+}
 
-  export interface UsersInAccountResponse {
-    success: boolean;
-    accountName: string;
-    accountId: string;
-    data: AccountUser[];
-    error?: string;
-  }
+export interface UsersInAccountResponse {
+  success: boolean;
+  accountName: string;
+  accountId: string;
+  data: AccountUser[];
+  error?: string;
+}
 
-export type LocationType = 'home' | 'inlaws' | 'parents'|'friends' | 'other';
+export type LocationType = 'home' | 'inlaws' | 'parents' | 'friends' | 'other';
 
 export interface AccountLocation {
-  id:string;
+  id: string;
   name: string;
   address: string;
   locationType: LocationType;

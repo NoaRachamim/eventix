@@ -181,7 +181,10 @@
     "duplicate success": "האירוע הועתק בהצלחה!",
     "duplicate error": "שגיאה בהעתקת האירוע",
     "duplicate event": "שכפל אירוע",
-    "thumbnail removed": "התמונה הוסרה בהצלחה"
+    "thumbnail removed": "התמונה הוסרה בהצלחה",
+    "copy link": "העתק קישור",
+    "participants": "משתתפים",
+    "no participants": "אין משתתפים לאירוע זה"
   },
   "EventList": {
     "event details": "פרטי אירוע",
@@ -574,24 +577,8 @@
     "joining_loading": "מצטרף...",
     "waitlist_message": "⏳ האירוע מלא כרגע. נרשמת לרשימת ההמתנה, ונשלח אליך מייל. נחזיר אותך לדף האירוע בעוד 10 שניות...",
     "dietary_restrictions": "מגבלות תזונתיות",
-    "event_details": "פרטי האירוע",
-    "ShareLocationFirst": {
-      "step_1_title": "שיתוף מיקום",
-      "step_2_title": "שיתוף התכניות שלך",
-      "step_indicator": "שלב",
-      "choose_location_title": "איזה מיקום ברצונך לשתף?",
-      "choose_location_subtitle": "תן לאחרים לדעת מתי אתה במקום הזה",
-      "continue_button": "המשך",
-      "share_created_title": "קישור לשיתוף נוצר! 🎉",
-      "share_created_subtitle": "שלח את זה למשפחה וחברים",
-      "sharing_label": "משתף:",
-      "whatsapp_button": "📱 וואטסאפ",
-      "copy_button": "📋 העתק קישור",
-      "back_home_button": "חזרה לדף הבית",
-      "copy_success": "הקישור הועתק!",
-      "no_location_alert": "אנא בחר מיקום",
-      "load_error": "טעינת המיקומים נכשלה. נסה שוב מאוחר יותר."
-    }
+    "event_details": "פרטי האירוע"
+   
   },
   "ShareLocationFirst": {
     "step_1_title": "שיתוף מיקום",
@@ -848,7 +835,8 @@
     "account_name": "שם החשבון:",
     "description": "מישהו הזמין אותך להצטרף לחשבון שיתוף שבת. אם תלחצ/י על הכפתור למטה, תצטרפ/י לחשבון באופן מיידי.",
     "confirm_button": "אשר/י הצטרפות לחשבון",
-    "confirmation_note": "הצטרפת בהצלחה לחשבון ",
+    "confirmation_message": "הצטרפת בהצלחה לחשבון ",
+    "confirmation_note": " :בלחיצה על 'אישור', תצטרף אוטומטית לחשבון ",
     "errors": {
       "unauthorized": "עליך להתחבר כדי להצטרף לחשבון",
       "general": "אירעה שגיאה בעת ההצטרפות לחשבון",

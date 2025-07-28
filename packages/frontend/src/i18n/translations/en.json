@@ -135,7 +135,10 @@
     "duplicate success": "New event duplicated successfully!",
     "duplicate error": "Error duplicating new event",
     "thumbnail removed": "Thumbnail removed successfully",
-    "duplicate event": "Duplicate Event"
+    "duplicate event": "Duplicate Event",
+    "copy link": "Copy Link",
+    "participants": "Participants",
+    "no participants": "No participants for this event"
   },
   "EventList": {
     "event details": "Event Details",
@@ -573,10 +576,6 @@
     "description": "Average number of attendees per event",
     "no_data": "No data available for this event"
   },
-  "ShareLocationFirst": {
-    "step_1_title": "Share Location Plans",
-    "step_2_title": "Share Your Plans",
-    "step_indicator": "Step {{step}}/2",
     "ShareLocationFirst": {
       "step_1_title": "Share Location Plans",
       "step_2_title": "Share Your Plans",
@@ -594,54 +593,7 @@
       "no_location_alert": "Please select a location",
       "load_error": "Failed to load locations. Please try again later."
     },
-    "ExportMenuButton": {
-      "export_options": "Export Options",
-      "choose_how": "Choose how to export your menu",
-      "copy_json": "📋 Copy as JSON",
-      "copy_json_desc": "Structured data to clipboard",
-      "download_json": "📄 Download as JSON",
-      "download_json_desc": "Full data for developers",
-      "export_sheets": "📊 Export to Google Sheets",
-      "export_sheets_desc": "Create spreadsheet in Drive"
-    },
-    "MealEventView": {
-      "titleMealInvitation": "Go to the meal invitation screen",
-      "join_meal": "Join this meal",
-      "decline_meal": "No thanks",
-      "meal_menu": "Meal Menu",
-      "participants_list": "Participants List",
-      "dish_name": "Dish Name",
-      "dish_brought_by": "Brought By",
-      "participant_name": "Participant Name",
-      "participant_diet": "Dietary Restriction",
-      "none": "—",
-      "error_prefix": "Error",
-      "Unknown error": "An error occurred",
-      "join_success_message": "🎉 You've joined successfully! A confirmation email has been sent...",
-      "joining_loading": "Joining...",
-      "waitlist_message": "⏳ This event is currently full. You've been added to the waitlist, and we'll email you when there's room. Redirecting to the event page in 10 seconds...",
-      "event_details": "Event Details",
-      "dietary_restrictions": "Dietary Restrictions",
-      "starters": "Starters",
-      "main_course": "Main Course"
-    },
-    "AppHome": {
-      "shabat_title": "Shabbat Synchronization",
-      "shabat_second_title": "Weekly Coordination",
-      "shabat_description": "Coordinate with family and friends where to spend Shabbat and holidays",
-      "event_title": "Event Planning",
-      "event_second_title": "Potluck Coordination",
-      "event_description": "Organize potluck events with smart food coordination and avoid duplication",
-      "meal_train_title": "Meal Train",
-      "meal_train_second_title": "Care Coordination",
-      "meal_train_description": "Support families during challenging times with coordinated meal delivery"
-    },
-    "AverageAttendeesCard": {
-      "title": "Average Attendees",
-      "description": "Average number of attendees per event",
-      "no_data": "No data available for this event"
-    }
-  },
+   
   "undoAction": {
     "undoMainButton": "Undo Last Action",
     "alerts": {
@@ -868,7 +820,9 @@
     "account_name": "Account name:",
     "description": "Someone invited you to join a Shabbat Sharing account. By clicking the button below, you will join the account immediately.",
     "confirm_button": "Confirm joining the account",
-    "confirmation_note": "You have successfully joined the account:  ",
+    "confirmation_message": "You have successfully joined the account:  ",
+    "confirmation_note": "By clicking 'Confirm', you will automatically join the shared account",
+
     "errors": {
       "unauthorized": "You must log in to join the account",
       "general": "An error occurred while joining the account",
