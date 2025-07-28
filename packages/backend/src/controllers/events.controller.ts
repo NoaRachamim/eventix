@@ -1,17 +1,18 @@
 import { Request, Response } from 'express';
-import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent, deleteEvent, createEventShareLink, getCompletedEvents } from '../services/events.service';
-import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared';
 import { getAllEventsForUser } from '../services/events.service';
-import {EventsUserResponse } from '@eventix/shared';
-import { getEventPreviewHtml } from '../services/events.service';
-
+import { EventsUserResponse } from '@eventix/shared';
+import { countUsersWithMoreThanTwoEvents, createEvent, createEventShareLink, deleteEvent, getAllEvents, getCompletedEvents, getEventAttendees, getEventById, getEventPreviewHtml, getEventsCreatedThisMonth, getMonthlyEventCreationStats, getParticipantOfEvent, handleJoinEvent, updateEvent } from '../services/events.service';
 // import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 // import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
+import { AttendeesResponse, EventResponse, EventsResponse, UserEvent } from '@eventix/shared';
 
 import fs from 'fs';
 import { JwtPayload } from 'jsonwebtoken';
+import { supabase } from '../services/database.service';
 import { UserEventService } from '../services/event_user.service';
-import {supabase} from '../services/database.service';
+//import { getAllUsers } from '../services/users.service';
+import { getAverageActualAttendees } from "../services/events.service";
+
 
 const userEventService = new UserEventService();
 export const eventsController = {
@@ -49,31 +50,31 @@ getAllEventsForUser: async (req: Request , res: Response) => {
     const page = parseInt(req.query.page as string) || 1;
     const limit = parseInt(req.query.limit as string) || 5;
 
-    // הנחה ש-userId נמצא ב-req.user.id
-    // const userId = req.user?.userId;
+      // הנחה ש-userId נמצא ב-req.user.id
+      // const userId = req.user?.userId;
       const userId = '46bb2c19-0c5f-4972-85da-b5269cdd0671';
-    console.log("userId",userId)
-    if (!userId) {
-      return res.status(401).json({ success: false, error: 'Unauthorized: userId missing', data: [] });
+      console.log("userId", userId)
+      if (!userId) {
+        return res.status(401).json({ success: false, error: 'Unauthorized: userId missing', data: [] });
+      }
+
+      // קריאה לפונקציה עם userId
+      const { data, totalItems, totalPages } = await getAllEventsForUser(userId, page, limit);
+
+      const response: EventsUserResponse = {
+        success: true,
+        data,
+        totalItems,
+        totalPages,
+        currentPage: page
+      };
+      res.json(response);
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message, data: [] } as EventsUserResponse);
     }
+  },
 
-    // קריאה לפונקציה עם userId
-    const { data, totalItems, totalPages } = await getAllEventsForUser(userId, page, limit);
-
-    const response: EventsUserResponse = {
-      success: true,
-      data,
-      totalItems,
-      totalPages,
-      currentPage: page
-    };
-    res.json(response);
-  } catch (error: any) {
-    res.status(500).json({ success: false, error: error.message, data: [] } as EventsUserResponse);
-  }
-},
-
-getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
+  getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
 
     try {
       //ברגד שיהיה middleWare מסודר
@@ -126,7 +127,36 @@ getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
       mealType,
       expectedCount,
     } = req.body;
-  
+    // // ולידציה דינמית לשדות חובה
+    // if (!title || !datetime) {
+    //   return res.status(400).json({
+    //     success: false,
+    //     error: 'Missing required fields: title, datetime, or createdBy'
+    //   });
+    // }
+
+    // // בדיקת ערך לערך מספרי
+    // if (typeof expectedCount != 'number') {
+    //   return res.status(400).json({
+    //     success: false,
+    //     error: 'The type of expectedCount and actualCount must be a number'
+    //   });
+    // }
+    // // בדיקת ערך לערך מספרי
+    // if (typeof expectedCount != 'number') {
+    //   return res.status(400).json({
+    //     success: false,
+    //     error: 'Expected count must be a number',
+    //   });
+    // }
+    // try {
+    //   //שולפת את האירוע מהבודי
+    //   // createdBy req.user?.userId,
+    //   const event = { ...req.body, createdBy: '04fc1787-e65f-43fc-bed9-4c6902d760ba' }
+    // if (!title || !datetime) {
+    //   return res.status(400).json({ success: false, error: 'Missing required fields' });
+    // }
+
     try {
       let imagePath = null;
 
@@ -175,11 +205,11 @@ getEventById: async (req: Request & { user?: JwtPayload }, res: Response) => {
         const response = {
           success: true,
           data: newEvent
-        } 
-      const newShareLink=   await createEventShareLink(newEvent.id, req.user?.userId, 'join_and_edit');
-console.log(newShareLink)
+        }
+        const newShareLink = await createEventShareLink(newEvent.id, req.user?.userId, 'join_and_edit');
+        console.log(newShareLink)
         return res.status(200).json(response)
-      
+
 
       }
       //אחרת מחזירה שגיאה
@@ -272,13 +302,13 @@ console.log(newShareLink)
     res.status(500).json({ success: false, error: error.message });
   }
 },
-
+  
   deleteEvent: async (req: Request, res: Response) => {
     const eventId = req.params.id;
     const userId = (req as any).user.userId;
-    // const userId='1ca62447-e5e3-4188-b18d-1a3373bd9100'
+    const userRole= (req as any).user.role;
     try {
-      await deleteEvent(eventId, userId);
+      await deleteEvent(eventId, userId,userRole);
       res.status(204).send();
     } catch (error: any) {
       if (error.message === 'Event not found') {
@@ -303,12 +333,12 @@ console.log(newShareLink)
     }
   },
   //אפרת עזאני
-  joinEvent: async (req: Request &{user?:JwtPayload}, res: Response) => {
+  joinEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
     try {
-      const token  = req.body;
+      const token = req.body;
       const userId = req.user?.userId;
-      console.log("userId",userId);
-      
+      console.log("userId", userId);
+
 
       if (!userId || !token) {
         return res.status(400).json({ success: false, error: 'Missing token or user' });
@@ -319,5 +349,52 @@ console.log(newShareLink)
       console.error('Join error:', err);
       return res.status(500).json({ success: false, error: 'Internal server error' });
     }
+  },
+
+  //אנליטיקות
+  getEventsCreatedThisMonthController: async (req: Request, res: Response) => {
+    try {
+      console.log("getEventsCreatedThisMonthController");
+
+      const eventCount = await getEventsCreatedThisMonth();
+      console.log("Event count:", eventCount);
+
+      res.json({ eventsCreatedThisMonth: eventCount });
+    } catch (error) {
+      res.status(500).json({ error: 'An error occurred while fetching the event count' });
+    }
+  },
+
+  averageActualAttendeesController: async (req: Request, res: Response) => {
+    try {
+      const avg = await getAverageActualAttendees();
+      if (avg === null) {
+        return res.status(500).json({ error: "Failed to fetch actual attendees" });
+      }
+      res.json({ average_actual_attendees_per_event: avg });
+    } catch (err) {
+      console.error("Controller error:", err);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  },
+  getUsersWithMoreThanTwoEventsCount:async(req: Request, res: Response) =>{
+  try {
+    const count = await countUsersWithMoreThanTwoEvents();
+    console.log("Users with more than two events:", count);
+    res.status(200).json({ success:true,data:count });
+  } catch (error: any) {
+    res.status(500).json({ error: error.message || "Failed to get users count" });
   }
+},
+
+  getMonthlyEventStats: async (req: Request, res: Response) => {
+    try {
+      // אפשר לקבל פרמטר שנה מה-query, ברירת מחדל לשנה הנוכחית
+      const year = parseInt(req.query.year as string) || new Date().getFullYear();
+      const stats = await getMonthlyEventCreationStats(year);
+      res.json({ success: true, year, data: stats });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
 };

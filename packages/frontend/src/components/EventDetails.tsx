@@ -1,6 +1,11 @@
 import { FC, useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Event } from '@eventix/shared';
+import { Event } from '@eventix/shared/src';
+import EventCard from './EventCard';
+import EditEvent from './EditEvent';
+import { fetchAuthenticatedUser } from '../services/usersService';
+import ShowMenu from './ShowMenu';
+// import 'react-toastify/dist/ReactToastify.css';
 import { Square2StackIcon } from '@heroicons/react/24/outline';
 import { useTranslation } from 'react-i18next';
 
@@ -9,10 +14,8 @@ import { toast } from 'react-toastify';
 import eventsService from '../services/eventsService';
 import { FaWhatsapp } from "react-icons/fa";
 import { getTokenForEvent } from '../services/shareLinkService';
-import { fetchAuthenticatedUser } from '../services/usersService';
-import EditEvent from './EditEvent';
-import EventCard from './EventCard';
-import ShowMenu from './ShowMenu';
+
+
 const EventDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -34,6 +37,7 @@ const EventDetails = () => {
   const queryParams = new URLSearchParams(location.search);
   const page = queryParams.get('page') || '1';
   const FaWhatsappIcon = FaWhatsapp as unknown as FC<{ className?: string }>;
+  const frontendUrl = process.env.REACT_APP_FRONTEND_URL;
 
   // Fetch the current user ID to check if the user is the organizer of the event
   useEffect(() => {
@@ -174,7 +178,7 @@ const handleRemoveThumbnail = async () => {
   // This function is called when the user clicks "Create New Event" in the edit dialog
   const handleCreateNewEvent = async (eventData: Partial<Event>) => {
     try {
-      const res = await fetch('http://localhost:3000/api/events', {
+      const res = await fetch(`${frontendUrl}/api/events`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(eventData),
@@ -191,7 +195,7 @@ const handleRemoveThumbnail = async () => {
       toast.error(t('EventDetails.duplicate error'), { position: 'top-center', autoClose: 2500 });
     }
   };
-  const BASE_URL = 'http://localhost:3000/share';
+  const BASE_URL = `${frontendUrl}/share`;
   const fullUrl = `${BASE_URL}/${token}`;
   const [copied, setCopied] = useState(false);
   const handleShare = async () => {
@@ -240,13 +244,23 @@ const handleRemoveThumbnail = async () => {
         <h2>{t('EventDetails.event details')} </h2>
         {loading && <p>{t('EventDetails.loading details')}...</p>}
         {error && <p style={{ color: 'red' }}>{error}</p>}
-        {selectedEvent && <EventCard event={selectedEvent} />}
-        {selectedEvent?.thumbnail && (
-          <img
-            src={getImageUrl(selectedEvent.thumbnail)}
-            alt={selectedEvent.title}
-            style={{ maxWidth: '100%', borderRadius: '8px', marginTop: '10px' }}
-          />
+        {selectedEvent && (
+          <div className="max-w-md mx-auto bg-gray-50 p-4 rounded-xl shadow-lg border border-gray-200 mb-6">
+            {selectedEvent.thumbnail ? (
+              <div className="flex justify-center mb-4">
+                <img
+                  src={getImageUrl(selectedEvent.thumbnail)}
+                  alt={selectedEvent.title}
+                  className="max-w-md w-full rounded-xl shadow-md object-cover"
+                />
+              </div>
+            ) : (
+              <div className="flex justify-center mb-4 text-gray-400">
+                <span>אין תמונה לאירוע זה</span>
+              </div>
+            )}
+            <EventCard event={selectedEvent} />
+          </div>
         )}
         <ShowMenu eventId={id !== undefined ? id : "123"} />
         <div className="max-w-md mx-auto bg-gray-50 p-4 rounded-xl shadow-lg border border-gray-200">

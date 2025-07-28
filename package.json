@@ -25,6 +25,9 @@
     "@types/mocha": "^10.0.10",
     "@types/multer": "^2.0.0",
     "@types/nodemailer": "^6.4.17",
+    "@types/react": "^18.3.23",
+    "@types/react-dom": "^18.3.7",
+    "@types/react-router-dom": "^5.3.3",
     "@types/react-tooltip": "^3.11.0",
     "autoprefixer": "^10.4.21",
     "concurrently": "^8.2.2",
@@ -33,16 +36,22 @@
     "typescript": "^5.8.3"
   },
   "dependencies": {
+    "@hello-pangea/dnd": "^18.0.1",
+    "@trysound/sax": "^0.2.0",
     "apexcharts": "^5.3.0",
     "autoprefixer": "^10.4.21",
     "body-parser": "^2.2.0",
     "concurrently": "^8.2.2",
     "google-auth-library": "^10.1.0",
     "http-errors": "^2.0.0",
+    "i18next-browser-languagedetector": "^8.2.0",
+    "i18next-http-backend": "^3.0.2",
     "js-cookie": "^3.0.5",
     "postcss": "^8.5.6",
-    "react-router": "^7.7.0",
     "react-apexcharts": "^1.7.0",
-    "uuid": "^11.1.0"
+    "react-icons": "^4.12.0",
+    "uuid": "^11.1.0",
+    "ws": "^8.18.3",
+    "react-router": "^7.7.0"
   }
 }

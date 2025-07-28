@@ -1,11 +1,14 @@
 
-import { Box, Button, Dialog, DialogTitle, DialogContent, Typography } from '@mui/material';
+import { Box, Button, Dialog, DialogTitle, DialogContent, Typography, IconButton } from '@mui/material';
 import axios from 'axios';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Attendee } from '@eventix/shared/src/types';
 import 'tailwindcss/tailwind.css';
+import { deleteRequest, getRequest } from '../services/apiServices';
+import { toast } from 'react-toastify';
+
 
 type Props = {
     eventId: string;
@@ -15,7 +18,9 @@ type ShowMenuProps = {
     eventId: string;
 };
 
-const API_URL = 'http://localhost:3001';
+// const API_URL = 'http://localhost:3001';
+const backendUrl = process.env.REACT_APP_BACKEND_URL;
+const API_URL = `${backendUrl}`;
 
 const ShowMenu = ({ eventId }: ShowMenuProps) => {
     const { t }: { t: (key: string) => string } = useTranslation();
@@ -53,9 +58,29 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
 
 
     const fetchEventAttendees = async (eventId: string): Promise<Attendee[]> => {
-        const response = await axios.get(`${API_URL}/api/events/${eventId}/attendees`);
-        return (response.data as { data: Attendee[] }).data;
+        const response:any =await getRequest(`/events/${eventId}/attendees`);
+        return response.data as Attendee[];
     };
+
+    const handleRemove = async (attendeeId: string, attendeeName: string, isSelf: boolean) => {
+        const confirmMessage = isSelf
+            ? t('ShowMenu.removeU')
+            : t('ShowMenu.removeAttendee').replace('{{name}}', attendeeName);
+
+        const confirmed = window.confirm(confirmMessage);
+        if (!confirmed) return;
+
+        try {
+            await deleteRequest(`/user_events/remove-user?userIdToDelete=${attendeeId}&eventId=${eventId}`);
+            toast.success(t('ShowMenu.removeSuccess'));
+            setParticipants((prev) => prev ? prev.filter((p) => p.id !== attendeeId) : null);
+        } catch (error) {
+            console.error(error);
+            toast.error(t('ShowMenu.removeError'));
+        }
+    };
+
+
 
     return (
         <Box>

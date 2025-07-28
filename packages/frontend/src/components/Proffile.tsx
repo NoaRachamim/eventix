@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { FaCamera, FaLock, FaTrash, FaUserCircle } from "react-icons/fa";
 import { FiLogOut } from 'react-icons/fi';
 import { useNavigate } from "react-router-dom";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Swal from 'sweetalert2';
 import NotificationPreferencesModal from "../components/NotificationPreferences";
@@ -17,6 +17,7 @@ import { deleteAccount, fetchAuthenticatedUser, getUserDietaryRestrictions, remo
 import DietaryRestrictionsList from "./DietaryRestrictionsList";
 import LinkGoogleAccount from "./LinkGoogleAccount";
 import ChangePassword from "./Password";
+import { log } from "console";
 const LockIcon = FaLock as unknown as React.FC;
 const TrashIcon = FaTrash as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const LogoutIcon = FiLogOut as unknown as React.FC;
@@ -26,6 +27,8 @@ const PencilIcon = Pencil as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const XIcon = X as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const SaveIcon = Save as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const LoaderIcon = Loader2 as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+const backendUrl = process.env.REACT_APP_BACKEND_URL;
+
 function EditableField({
 
   label,
@@ -157,10 +160,6 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
   const [isSaving, setIsSaving] = useState(false);
 
   const { logout } = useAuth();
-  interface DietaryOption {
-    id: string;
-    name: string;
-  }
   const [showChangePassword, setShowChangePassword] = useState(false);
   const [googleId, setGoogleId] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
@@ -187,11 +186,17 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         setName(userData.name || "");
         setEmail(userData.email || "");
         setLanguage(userData.language || "he");
+        const formData = new FormData();
+        
         let imageUrl = userData.imageUrl || "";
+        console.log(imageUrl);
+
         if (imageUrl && (imageUrl.startsWith('\\x') || /^[0-9a-f]+$/i.test(imageUrl.replace(/\\x/g, '')))) {
           imageUrl = hexToString(imageUrl);
         }
         setImage(imageUrl);
+        console.log("imageUrl after conversion: ", imageUrl);
+
 
         // שליפת כל האפשרויות מהשרת (כולל ID)
         const allOptions = await fetchDietaryRestrictions(); // מחזיר [{id, name}]
@@ -241,7 +246,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     try {
       const formData = new FormData();
       formData.append("image", selectedFile);
-      const uploadUrl = `http://localhost:3001/api/users/${userId}/uploadImage`;
+      const uploadUrl = `${backendUrl}/api/users/${userId}/uploadImage`;
       await axios.post(uploadUrl, formData, {
         withCredentials: true,
         headers: { 'Content-Type': 'multipart/form-data' },
@@ -555,7 +560,6 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
           </button>
         </div>
       </div>
-      <ToastContainer />
       {showImageSavedModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-xl shadow-xl p-8 max-w-sm text-center">

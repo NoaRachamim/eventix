@@ -1,3 +1,4 @@
+
 import { Router } from 'express';
 import { eventsController } from '../controllers/events.controller';
 import fs from 'fs';
@@ -19,6 +20,12 @@ const supabase = createClient(
 );
 
 router.get('/', eventsController.getAllEvents);
+
+//אנליטיקות
+router.get('/events-created-this-month', eventsController.getEventsCreatedThisMonthController);
+router.get("/users-with-many-events",eventsController.getUsersWithMoreThanTwoEventsCount);
+
+
 //  מחזיר את רשימת האירועים שהסתיימו
 router.get('/completed', eventsController.getCompletedEvents);
 router.get('/preview/:id', eventsController.previewEventHtml);
@@ -30,7 +37,9 @@ router.get('/:id',authMiddleware, eventsController.getEventById);
 
 router.get('/:eventId/attendees', eventsController.getEventAttendees);
 
-router.get('/getAllEventsForUser',eventsController.getAllEventsForUser);
+// router.get("/dashboard", authMiddleware, (req, res) => {
+//   res.json({ message: `Hello ${req.params?.email}` });
+// });
 
 //יצירת אירוע חדש
 router.post(
@@ -55,4 +64,7 @@ router.get("/dashboard", authMiddleware, (req, res) => {
   res.json({ message: `Hello ${req.params?.email}` });
 });
 router.post('/JoiningTheEvent', authMiddleware , eventsController.joinEvent);
+
+
+
 export default router;

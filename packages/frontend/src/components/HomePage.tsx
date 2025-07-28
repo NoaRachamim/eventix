@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { fetchAddUserActivity } from "../services/userActivityService";
-
 import { fetchAuthenticatedUser, userAccount } from "../services/usersService";
 
 function AppHome() {
@@ -18,8 +17,8 @@ function AppHome() {
         if(appName==="Shabbat"){
            const result = await userAccount(userId);
            const r=JSON.stringify(result.accountId)
-           if(r==="" || r===undefined)
-             alert("כאן צריך לנתב לרישום")
+           if(r==="" || r===undefined || r==="null")
+             navigate("/shabbat-signUp");
             else{
               navigate("/shabbat");
             }

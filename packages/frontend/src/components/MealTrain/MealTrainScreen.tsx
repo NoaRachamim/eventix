@@ -3,6 +3,7 @@ import MealTrainCard from './MealTrainCard';
 import { useTranslation } from 'react-i18next';
 import { MealTrainService } from '../../services/mealTrainService';
 import { MealTrainWithRole } from '@eventix/shared';
+import { useNavigate } from 'react-router-dom';
 
 function MealTrainScreen() {
   const { t }: { t: (key: string) => string } = useTranslation();
@@ -11,6 +12,7 @@ function MealTrainScreen() {
   const [mealTrains, setMealTrains] = useState<MealTrainWithRole[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const loadMealTrains = async () => {
@@ -40,7 +42,9 @@ function MealTrainScreen() {
     <div dir="rtl" className="bg-[#f8f9fa] min-h-screen">
       <div className="bg-white p-4 border-b border-gray-200 flex justify-between items-center z-50">
         <h1 className="text-xl font-semibold text-gray-800">{t('MyMealTrain.my_meal_trains')}</h1>
-        <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-1 rounded-full text-sm font-semibold">
+        <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-1 rounded-full text-sm font-semibold"
+        onClick={() => navigate(`/meal-trains/createMealtrain`)}
+        >
           {t('MyMealTrain.create_meal_train')}
         </button>
       </div>
