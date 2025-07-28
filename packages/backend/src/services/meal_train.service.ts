@@ -1,5 +1,8 @@
 import { supabase } from './database.service';
 import dayjs from 'dayjs';
+import { columnMappings, mapKeys } from './column.mapper'
+import { MealTrains } from '@eventix/shared';
+const { toCamel } = columnMappings.events;
 
 export async function getMealTrainsForUser(userId: string) {
     // שליפת כל ה-meal_train_id שבהם המשתמש מתנדב
@@ -79,9 +82,6 @@ const availableDates = totalDates - bookedDates;
 
 
 
-import { columnMappings, mapKeys } from './column.mapper'
-import { MealTrains } from '@eventix/shared';
-const { toCamel } = columnMappings.events;
 
 export async function getMealTrainById(id: string): Promise<MealTrains | null> {
    console. log("getMealTrainById", id);
@@ -102,6 +102,7 @@ export async function getMealTrainById(id: string): Promise<MealTrains | null> {
 
     return mapKeys<MealTrains>(mealtain, toCamel as unknown as Record<string, keyof MealTrains>);
 }
+
 export async function getMealTrainDate(volunteerUserId: string, mealTrainDateId: string) {
   
   const { data, error } = await supabase

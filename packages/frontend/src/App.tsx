@@ -28,6 +28,10 @@ import SignupForm from './components/Signup/SignupForm';
 import LoginPage from './components/LoginPage';
 import Login from './components/Login';
 import NavBar from './components/NavBar';
+import AcquisitionChart from './components/AcquisitionChart';
+<Route path="/graph" element={<AcquisitionChart />} />
+// import TotalMonthlyVolunteers from './components/TotalMonthlyVolunteers';///////////////אני
+// import { fetchAuthenticatedUser } from './services/usersService';////////////////////אני
 // i18n Configuration
 
 

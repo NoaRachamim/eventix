@@ -8,6 +8,8 @@ router.get('/:mealTrainId', authMiddleware, MealTrainController.getMealTrainById
 router.get('/with-volunteers', authMiddleware, MealTrainController.getWithVolunteers);
 export default router;
 
+
+
 // import express from 'express';
 // import {  MealTrainController } from '../controllers/meal_train.controller';
 // import { authMiddleware } from '../middlewares/authMiddleware';
