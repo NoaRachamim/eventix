@@ -131,26 +131,4 @@ export const UseHandleMenuActionFunction = async (menuAction: MenuAction,userId:
       error: "שגיאה בפעולה",
       data: error
     } };
-<<<<<<< HEAD
 }};
-
-
-// טיפול בתשובות שגיאה
-// Handle global response errors
-
-apiService.interceptors.response.use(
-  (response:any) => response,
-  (error:any) => {
-    if (error.response) {
-      console.error('Server Error:', error.response.data.message || error.response.statusText);
-    } else if (error.request) {
-      console.error('No response received:', error.request);
-    } else {
-      console.error('Error setting up request:', error.message);
-    }
-    return Promise.reject(error);
-  }
-);
-=======
-}};
->>>>>>> main
