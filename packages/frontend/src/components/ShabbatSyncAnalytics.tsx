@@ -1,31 +1,46 @@
 import React, { useEffect, useState } from 'react';
+import { getRequest } from '../services/apiServices';
 import { FaChartBar } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import CardWrapper from './CardWrapper';
-import { fetchPlansThisWeek } from '../services/analyticsService';
+import { useAuth } from '../context/AuthContext';
 
 const PlansIcon = FaChartBar as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+
+interface EventsResponse {
+    count: number;
+}
 
 const ShabbatSyncAnalytics = () => {
     const [eventCount, setEventCount] = useState<number | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const { t }: { t: (key: string) => string } = useTranslation();
+    const { isAuthenticated } = useAuth();
 
     useEffect(() => {
         const fetchData = async () => {
+            if (!isAuthenticated) {
+                setLoading(false);
+                setError('User not authenticated');
+                return;
+            }
+
+            setLoading(true);
+            setError(null);
             try {
-                const response = await fetchPlansThisWeek();
+                const response = await getRequest<EventsResponse>('statistics/plans-this-week');
                 setEventCount(response.count);
             } catch (err: any) {
                 console.error('Error fetching plans:', err);
-                setError(err.response?.data?.error || err.message || t('common.unexpectedError'));
+                setError(err.response?.data?.error || err.message || 'An unexpected error occurred.');
             } finally {
                 setLoading(false);
             }
         };
+
         fetchData();
-    }, [t]);
+    }, [isAuthenticated]);
 
     return (
         <div className="grid place-items-center space-y-8">
@@ -42,7 +57,7 @@ const ShabbatSyncAnalytics = () => {
                         </span>
                     ) : (
                         <span className="text-4xl font-bold text-gray-800">
-                            {eventCount ?? t('common.noData')}
+                            {eventCount !== null ? eventCount : t('common.noData')}
                         </span>
                     )
                 }
