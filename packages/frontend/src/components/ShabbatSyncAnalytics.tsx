@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import { apiService } from '../services/apiServices';
 import { FaChartBar } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import CardWrapper from './CardWrapper';
@@ -21,9 +21,7 @@ const ShabbatSyncAnalytics = () => {
             setLoading(true);
             setError(null);
             try {
-                const response = await axios.get<EventsResponse>('/api/statistics/plans-this-week', {
-                    withCredentials: true,
-                });
+                const response = await apiService.get<EventsResponse>('statistics/plans-this-week');
                 setEventCount(response.data.count);
             } catch (err: any) {
                 console.error('Error fetching plans:', err);
