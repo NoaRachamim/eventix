@@ -45,6 +45,11 @@
     "CreatedManyEventsCard": {
       "title": "event management users",
       "description": "number of users created more than two events"
+    },
+    "EventsCreatedThisMonth": {
+      "fetch_error": "Error fetching events",
+      "title": "events created",
+      "description": "number of events created this month"
     }
   },
   "Login": {
@@ -504,13 +509,15 @@
       "cancel": "Cancel"
     },
     "delete_image_success": "Image removed successfully",
-    "delete_image_error": "Error removing image :x:",
-    "upload_error": "Error uploading image :x:",
+    "delete_image_error": "Error removing image ❌",
+    "upload_error": "Error uploading image ❌",
     "upload_tooltip": "Click to upload image",
     "profile_image_alt": "Profile Image",
     "change_password": "Change Password",
     "notification_preferences": "Notification Preferences",
-    "unlink_google": ":x: Unlink Google Account",
+    "unlink_google": "❌ Unlink Google Account",
+    "unlink_google_success": "Google account unlinked successfully!",
+    "unlink_google_error": "❌ Failed to unlink Google account",
     "logout": "Logout",
     "logout_confirm": {
       "title": "Are you sure you want to log out?",
@@ -523,6 +530,10 @@
     "delete_account_success": "Account deleted successfully!",
     "delete_account_error": "Something went wrong. Please try again.",
     "loading": "Loading profile..."
+  },
+  "LinkGoogleAccount":{
+    "link_google_success": "The account is linked successfully!",
+    "link_google_error": "❌ Account linking failed"
   },
   "EditableField": {
     "cancel_edit": "Cancel edit"
@@ -599,7 +610,13 @@
   "backToEvent": {
     "buttonText": "Back to Event"
   },
-
+  "MonthlyActiveUsersByApp":{
+    "title": "number of monthly active users per app",
+    "fetch_error": "Failed to fetch data"
+  },
+  "EventsCreatedThisMonth": {
+    "fetch_error": "Error fetching events"
+  },
   "ShabbatSyncAnalytics": {
     "title": "Plans This Week",
     "description": "Number of synced plans for this week"

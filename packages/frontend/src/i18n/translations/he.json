@@ -3,7 +3,6 @@
   "participants": "משתתפים עם הגבלות תזונה",
   "not_found": "404 - הדף לא נמצא",
   "chart_title": "משתמשים פעילים לפי אפליקציה בחלוקה לחודשים",
-
   "Events": {
     "title": "כל האירועים"
   },
@@ -49,16 +48,21 @@
     "title_meals": "סטטיסטיקות ארוחות",
     "description_meals": "צפה בנתונים ובסטטיסטיקות של הארוחות"
   },
- "AnalyticsCard": {
-  "CompletedEventsCard": {
-    "title": "אירועים שהושלמו",
-    "description": "מספר אירועים שהסתיימו בהצלחה"
+  "AnalyticsCard": {
+    "CompletedEventsCard": {
+      "title": "אירועים שהושלמו",
+      "description": "מספר אירועים שהסתיימו בהצלחה"
+    },
+    "CreatedManyEventsCard": {
+      "title": "משתמשים מנהלי אירועים",
+      "description": "מספר המשתמשים שיצרו יותר מ-2 אירועים"
+    },
+    "EventsCreatedThisMonth": {
+      "fetch_error": "שגיאה באחזור אירועים",
+      "title": "אירועים שנוצרו",
+      "description": "מספר האירועים שנוצרו החודש"
+    }
   },
-   "CreatedManyEventsCard":{
-    "title":"משתמשים מנהלי אירועים",
-    "description":"מספר המשתמשים שיצרו יותר מ-2 אירועים"
-  }
- }, 
   "Login": {
     "email": "מייל",
     "password": "סיסמה",
@@ -246,7 +250,7 @@
     "cancel": "ביטול",
     "image": "תמונה"
   },
-"MenuDisplay": {
+  "MenuDisplay": {
     "loading": "טוען תפריט...",
     "title": "תפריט",
     "no_items": "אין קטגוריות או מנות להצגה.",
@@ -356,7 +360,6 @@
     "chiken": "פרגית",
     "chiknote": "פרגית מוקפצת ברוטב חמוץ מתוק"
   },
-
   "EventPreview": {
     "menu": "תפריט",
     "singin": "התחבר",
@@ -489,6 +492,8 @@
     "change_password": "שינוי סיסמה",
     "notification_preferences": "העדפות קבלת מיילים",
     "unlink_google": "❌ נתק חשבון גוגל",
+    "unlink_google_success": "חשבון גוגל נותק בהצלחה",
+    "unlink_google_error": "❌ שגיאה בניתוק חשבון גוגל",
     "logout": "התנתקות",
     "logout_confirm": {
       "title": "האם אתה בטוח שברצונך להתנתק?",
@@ -501,6 +506,10 @@
     "delete_account_success": "!החשבון נמחק בהצלחה",
     "delete_account_error": "אירעה שגיאה. נסה שוב.",
     "loading": "...טוען פרופיל"
+  },
+  "LinkGoogleAccount": {
+    "link_google_success": "חשבון גוגל קושר בהצלחה",
+    "link_google_error": "❌ שגיאה בקישור חשבון גוגל"
   },
   "EditableField": {
     "cancel_edit": "בטל עריכה"
@@ -546,6 +555,10 @@
   },
   "backToEvent": {
     "buttonText": "חזרה לאירוע"
+  },
+  "MonthlyActiveUsersByApp": {
+    "title": "מספר המשתמשים הפעילים החודש לכל אפליקציה",
+    "fetch_error": "אחזור הנתונים נכשל"
   },
   "ShabbatSyncAnalytics": {
     "title": "תכנונים לשבוע זה",
@@ -715,13 +728,13 @@
     "Location": "מיקום",
     "Connect to My Locations": "חבר למיקומים שלי",
     "locations matches": " איזה מהמיקומים שלי מתאים למיקום זה?",
-    "The":"ה",
+    "The": "ה",
     "Loading locations": "טוען מיקומים...",
     "Your Locations": "המיקומים שלי",
     "Choose below": "בחר למטה",
     "Connect Locations": "חבר מיקומים",
     "Connected": "חובר!",
-    "Youll see when The":" אתה תראה מתי ש",
+    "Youll see when The": " אתה תראה מתי ש",
     "are in": "נמצאים",
     "Share your plans back": "שתף את התכניות שלך בחזרה?",
     "yes": "כן",
@@ -729,7 +742,7 @@
     "home": "🏠 בית",
     "Yes share my": "כן, שתף את",
     "plans": "תכניות שלי",
-    "Theyll see when Im": " הם יראו מתי אני ב" ,
+    "Theyll see when Im": " הם יראו מתי אני ב",
     "No keep my plans private": "לא, שמור את התכניות שלי פרטיות",
     "They wont see my plans": " הם לא יראו את התכניות שלי",
     "Mutual sharing with": "שיתוף הדדי עם",
@@ -788,21 +801,20 @@
     "unexpectedError": "אירעה שגיאה לא צפויה",
     "noData": "אין נתונים"
   },
-  "shabbatMainAcreen":{
-  
-  "going": "מגיע",
-  "maybe": "אולי",
-  "noSignal": "לא סימנת הגעה או התלבטות",
-  "noSignalGeneral":"אין אנשים שסימנו הגעה או התלבטות",
-  "noGoing":"אין אנשים שסימנו הגעה",
-  "noMaybe":"אין אנשים שסימנו התלבטות",
-  "tapDecide":"הקש כדי לראות פרטים ולהחליט",
-  "load":"טען עוד שבתות",
-  "endList":"הגעת לסוף הרשימה",
-  "loading":"טוען",
-  "status":"הסטטוס שלי"
-},
-"AddHomeLocationShabbat": {
+  "shabbatMainAcreen": {
+    "going": "מגיע",
+    "maybe": "אולי",
+    "noSignal": "לא סימנת הגעה או התלבטות",
+    "noSignalGeneral": "אין אנשים שסימנו הגעה או התלבטות",
+    "noGoing": "אין אנשים שסימנו הגעה",
+    "noMaybe": "אין אנשים שסימנו התלבטות",
+    "tapDecide": "הקש כדי לראות פרטים ולהחליט",
+    "load": "טען עוד שבתות",
+    "endList": "הגעת לסוף הרשימה",
+    "loading": "טוען",
+    "status": "הסטטוס שלי"
+  },
+  "AddHomeLocationShabbat": {
     "add_first_location": "הוסף את המיקום הראשון שלך",
     "where_is_home": "איפה \"הבית\" שלך?",
     "main_location_subtitle": "זה יהיה המיקום הראשי שלך לתכנון שבת",
@@ -862,7 +874,7 @@
     "step_5_of_6": "שלב 5 מתוך 6",
     "whatsapp_message": "היי! אני משתף אותך בתוכניות השבת שלי בתל אביב. תוכל לראות מתי אני מתכנן להיות בבית: https://yachad.app/share/xyz789"
   },
-    "OnboardingCompleteShabbat": {
+  "OnboardingCompleteShabbat": {
     "screen_title": "השלמת ההרשמה!",
     "congrats_icon": "🎉",
     "header": "סיימת בהצלחה!",
@@ -873,10 +885,10 @@
     "checklist_ready_to_share": "מוכנים לשיתוף עם חברים",
     "start_planning_button": "התחילו לתכנן את השבת הזו"
   },
-  "ShowMenu":{
-    "removeU":"האם אתה בטוח שברצונך לעזוב את האירוע?",
-    "removeAttendee":" האם אתה בטוח שברצונך להסיר את {{name}}?",
-    "removeSuccess":"המחיקה בוצעה בהצלחה",
-    "removeError":"אירעה שגיאה במחיקה"
+  "ShowMenu": {
+    "removeU": "האם אתה בטוח שברצונך לעזוב את האירוע?",
+    "removeAttendee": " האם אתה בטוח שברצונך להסיר את {{name}}?",
+    "removeSuccess": "המחיקה בוצעה בהצלחה",
+    "removeError": "אירעה שגיאה במחיקה"
   }
 }
