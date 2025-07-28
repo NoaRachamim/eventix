@@ -10,7 +10,7 @@ const TotalMonthlyVolunteers = () => {
         async function fetchData() {
             try {
                 console.log("----------------------------");
-                const result = await getRequest<{ count: number }>('/meal-train/with-volunteers');
+                const result = await getRequest<{ count: number }>('/meal_train/with-volunteers');
                 console.log(':::::::::::::::::::!!!!!!!!!!!!!!!!!!!!!!:', result.count);
                 setCount(result.count);
             } catch (err) {

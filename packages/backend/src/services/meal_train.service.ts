@@ -79,9 +79,29 @@ const availableDates = totalDates - bookedDates;
 }
 
 
+//////////////
+
+export const getMealTrainWithVolunteers = async (): Promise<number> => {
+  const startOfMonth = dayjs().startOf('month').toISOString();
+  const endOfMonth = dayjs().endOf('month').toISOString();
+try{
+  const { data,count, error } = await supabase
+    .from('meal_train_dates')
+    .select('id', { count: 'exact' })
+    .not('volunteer_user_id', 'is', null)
+    .gte('created_at', startOfMonth)
+    .lte('created_at', endOfMonth);
+
+  if (error) throw new Error(error.message);
+  return count || 0;
+}catch (error) {
+    console.error('Error fetching meal train with volunteers:', error);
+    throw error;
+  }
+};
 
 
-
+///////////////
 
 export async function getMealTrainById(id: string): Promise<MealTrains | null> {
    console. log("getMealTrainById", id);
@@ -137,19 +157,19 @@ export async function getMealTrainDate(volunteerUserId: string, mealTrainDateId:
 
 
 
-//////////////
+// //////////////
 
-export const getMealTrainWithVolunteers = async (): Promise<number> => {
-  const startOfMonth = dayjs().startOf('month').toISOString();
-  const endOfMonth = dayjs().endOf('month').toISOString();
+// export const getMealTrainWithVolunteers = async (): Promise<number> => {
+//   const startOfMonth = dayjs().startOf('month').toISOString();
+//   const endOfMonth = dayjs().endOf('month').toISOString();
 
-  const { count, error } = await supabase
-    .from('meal_train_dates')
-    .select('id', { count: 'exact' })
-    .not('volunteer_user_id', 'is', null)
-    .gte('created_at', startOfMonth)
-    .lte('created_at', endOfMonth);
+//   const { count, error } = await supabase
+//     .from('meal_train_dates')
+//     .select('id', { count: 'exact' })
+//     .not('volunteer_user_id', 'is', null)
+//     .gte('created_at', startOfMonth)
+//     .lte('created_at', endOfMonth);
 
-  if (error) throw new Error(error.message);
-  return count || 0;
-};
+//   if (error) throw new Error(error.message);
+//   return count || 0;
+// };

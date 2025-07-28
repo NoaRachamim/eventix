@@ -137,7 +137,8 @@ import userActivityRoutes from './routes/user_activity.router';
 import usersRoutes from './routes/users.router';
 import './services/socket.service';
 import statisticsRoutes from './routes/plans.routes';
-import MealTrainRouter from './routes/meal_train.route';/////////////
+// import MealTrainRouter from './routes/meal_train.route';/////////////
+import mealTrainRoutes from './routes/meal_train.route';/////////////////////now new
 import analyticsRoutes from './routes/analytics.router';
 dotenv.config();
 setupReminderCronJob();
@@ -163,7 +164,7 @@ app.use('/api', analystRoter);
 app.use('/api/analytics',analyticsRoutes);
 app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
 app.use('/api/statistics',authMiddleware, statisticsRoutes);
-app.use('/api/meal_train', authMiddleware,MealTrainRouter);
+app.use('/api/meal_train', authMiddleware,mealTrainRoutes);
 // app.use('/api/meal-train',authMiddleware, mealTrainRouter);
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
