@@ -1,4 +1,3 @@
-import './App.css';
 import { CssBaseline } from '@mui/material';
 import { enUS, heIL } from '@mui/material/locale';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
@@ -8,29 +7,29 @@ import { Route, BrowserRouter as Router, Routes } from 'react-router-dom'; // נ
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import './App.css';
+import AcquisitionChart from './components/AcquisitionChart';
 import Analytics from './components/Analytics';
+import OnboardingFlow from './components/CreateAccount/OnboadingFlow';
 import EventDetails from './components/EventDetails';
 import EventShareRouter from './components/EventShare/EventShareRouter';
 import EventsList from './components/EventsList';
 import EventStatisticsCard from './components/EventsStatistics';
 import GeneralStatisticsCard from './components/GeneralStatistics';
+import AppHome from './components/HomePage';
+import Login from './components/Login';
+import LoginPage from './components/LoginPage';
 import MealsStatisticsCard from './components/MealsStatistics';
+import MenuDisplay from './components/MenuDisplay';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
-import ShabbatStatisticsCard from './components/ShabbatStatistics';
-import ShareRemindersScreen from './components/ShareRemindersScreen';
-import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
+import NavBar from './components/NavBar';
+import JoinAccountPage from './components/Shabatix/JoinAccount';
 import ProfileSettings from './components/Shabatix/ProfileSetting';
+import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
 import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
 import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
-import MenuDisplay from './components/MenuDisplay';
-import AppHome from './components/HomePage';
+import ShabbatStatisticsCard from './components/ShabbatStatistics';
+import ShareRemindersScreen from './components/ShareRemindersScreen';
 import SignupForm from './components/Signup/SignupForm';
-import LoginPage from './components/LoginPage';
-import Login from './components/Login';
-import NavBar from './components/NavBar';
-import AcquisitionChart from './components/AcquisitionChart';
-import OnboardingFlow from './components/CreateAccount/OnboadingFlow';
-import JoinAccountPage from './components/Shabatix/JoinAccount';
 // i18n Configuration
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
@@ -38,6 +37,7 @@ function App() {
   const { t } = useTranslation();
   const { i18n } = useTranslation();
   const [socket, setSocket] = useState<WebSocket | null>(null);
+  const wsUrl = process.env.REACT_APP_BACKEND_WS_URL;
   // יוצרים את ה-theme דינמית לפי השפה הנוכחית
   const theme = useMemo(() => {
     const direction = i18n.language === 'he' ? 'rtl' : 'ltr';
@@ -53,7 +53,16 @@ function App() {
     document.documentElement.lang = i18n.language;
   }, [i18n.language]);
   useEffect(() => {
+    // const host =
+    //   process.env.NODE_ENV === 'production'
+    //     ? 'wss://eventix-backend-hiii.onrender.com:10000'
+    //     : 'ws://localhost:8080';
+    //     console.log("host: ", host);
+        
+    // const ws = new WebSocket(host);
     const ws = new WebSocket('ws://localhost:8080');
+    console.log("ws: ", ws);
+    
     ws.onopen = () => {
       console.log(':white_check_mark: התחברנו ל־WebSocket');
       ws.send('שלום מהקליינט :tada:');
@@ -99,16 +108,14 @@ function App() {
               <Route path="/invite/:accountId" element={<JoinAccountPage />} />
               <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
               <Route path="/shabbat-signUp" element={<OnboardingFlow />} />
-              <Route path="*" element={<div>404 Not Found</div>} />
-              <Route path="/events" element={
+              {/* <Route path="/events" element={
                 <ThemeProvider theme={theme}>
                   <CssBaseline />
                   <EventsList />
                 </ThemeProvider>
-              } />
+              } /> */}
               <Route path="/Analytics" element={<Analytics />} />
               <Route path='/bar' element={<MonthlyActiveUsersByApp />} />
-              <Route path="*" element={<div>404 Not Found</div>} />
               <Route path="/general-statistics" element={<GeneralStatisticsCard />} />
               <Route path="/events-statistics" element={<EventStatisticsCard />} />
               <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />

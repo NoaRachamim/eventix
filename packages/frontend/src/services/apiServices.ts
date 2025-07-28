@@ -1,14 +1,8 @@
 import axios from 'axios';
-// import AxiosInstance } from 'axios';
-
-import Cookies from 'js-cookie';
 import { MenuAction } from '@eventix/shared';
-import { promises } from 'dns';
 
-// const BASE_URL = 'http://localhost:3001/api/';
-const apiUrl = process.env.REACT_APP_API_URL
-const BASE_URL = `${apiUrl}/`;
-
+const backendUrl = process.env.REACT_APP_BACKEND_URL;
+const BASE_URL =  `${backendUrl}/api/`;
 interface CheckPermissionResponse {
   success: boolean;
   canEdit: boolean;
@@ -21,7 +15,6 @@ interface menuActresponse{
       data?: any;
     }
 }
-
 // Create a pre-configured Axios instance for API communication
 export const apiService  = axios.create({
   baseURL: BASE_URL,
@@ -30,8 +23,7 @@ export const apiService  = axios.create({
     'Content-Type': 'application/json',
   },
 });
-
-// בקשת טוקן מה־cookie והוספה לכותרת
+//בקשת טוקן מה־cookie והוספה לכותרת
 // apiService.interceptors.request.use(
 //   (config:any) => {
 //     const token = Cookies.get('token');
@@ -42,8 +34,8 @@ export const apiService  = axios.create({
 //   },
 //   (error:any) => Promise.reject(error)
 // );
-// טיפול בתשובות שגיאה
-// Handle global response errors
+//טיפו בתשובות שגיאה
+//Handle global response errors
 apiService.interceptors.response.use(
   (response:any) => response,
   (error:any) => {
@@ -57,11 +49,20 @@ apiService.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
+// // Basic GET request wrapper
+// export const getRequest = async <T>(endpoint: string): Promise<T> => {
+//   const response = await apiService.get<T>(endpoint, { withCredentials: true });
+//   return response.data;
+// };
+//////////////////////////
+
 // Basic GET request wrapper
 export const getRequest = async <T>(endpoint: string): Promise<T> => {
-  const response = await apiService.get<T>(endpoint);
+  const response = await apiService.get<T>(endpoint, { withCredentials: true });
   return response.data;
 };
+/////////////////////////
 // Basic POST request wrapper
 export const postRequest = async <T>(endpoint: string, data: any): Promise<T> => {
   console.log("POST request to:", endpoint, "with data:", data);
@@ -88,15 +89,13 @@ export const CheckHealth = async () => {
   const response = await apiService.get('/health');
   return response.data;
 };
-
-// ✅ NEW: Fetch all dietary restriction names from the server
+// :white_check_mark: NEW: Fetch all dietary restriction names from the server
 export type DietaryOption = {
   id: string;
   name: string;
 };
-
 export const fetchDietaryRestrictions = async (): Promise<DietaryOption[]> => {
-// ✅ NEW: Fetch all dietary restriction names from the server
+// :white_check_mark: NEW: Fetch all dietary restriction names from the server
 // :white_check_mark: NEW: Fetch all dietary restriction names from the server
 // export const fetchDietaryRestrictions = async (): Promise<string[]> => {
   try {
@@ -125,7 +124,7 @@ export const UseHandleMenuActionFunction = async (menuAction: MenuAction,userId:
     return result;
   } catch (error) {
     console.log("שגיאה בפעולה", error);
-    return { 
+    return {
     status: 500,
     body: {
       success: false,

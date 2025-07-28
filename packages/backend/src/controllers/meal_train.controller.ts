@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { getMealTrainDatesByTrainId, getMealTrainsForUser, sendAdminReminder, sendParticipantsRemindersByPreference,getMealTrainById, getMealTrainDate, createMealTrain} from '../services/meal_trains.service';
+import { getMealTrainDatesByTrainId,getMealTrainWithVolunteers, getMealTrainsForUser, sendAdminReminder, sendParticipantsRemindersByPreference,getMealTrainById, getMealTrainDate, createMealTrain} from '../services/meal_trains.service';
 import { MealTrainResponse } from '@eventix/shared';
 export const MealTrainController = {
   getMealTrains: async (req: Request, res: Response) => {
@@ -66,6 +66,24 @@ export const MealTrainController = {
     }
   }
   ,
+getWithVolunteers: async (req: Request, res: Response) => {
+        try {
+            console.log('-----------------------------------!!!!!!!!!!!!!!!!!!!!!-------------------');
+            const token = req.cookies.accessToken;
+console.log('Token from cookies:', token);
+            if (!token) {
+                return res.status(401).json({ error: 'Missing token' });
+            }
+
+            const count = await getMealTrainWithVolunteers();
+            res.status(200).json({ count });
+
+        } catch (error: any) {
+            console.error('Error fetching meal train data:', error);
+            res.status(500).json({ error: 'Failed to fetch meal train data' });
+        }
+    },
+
   getMealTrainById: async (req: Request, res: Response) => {
     try {
       // מהאימות      
@@ -129,3 +147,4 @@ export const MealTrainController = {
   }
 }
 }
+

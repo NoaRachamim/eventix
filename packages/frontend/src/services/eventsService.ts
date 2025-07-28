@@ -1,14 +1,6 @@
 import {  EventsUserResponse } from '@eventix/shared';
-
-// import { Event } from '@eventix/shared';
-// import { apiService, postRequest } from './apiServices';
-// import { getRequest } from './apiServices';
-// import { useTranslation } from 'react-i18next';
-// import { EventsResponse } from '@eventix/shared';
-// import { EventResponse } from '@eventix/shared';
 import { EventsResponse } from '@eventix/shared';
 import { Event } from '@eventix/shared/src/types';
-// import { EventResponse } from '@eventix/shared';
 import { AccessLevel } from '@eventix/shared';
 import { EventDetailsView } from '@eventix/shared/src';
 import { deleteRequest, putRequest, getRequest, postRequest } from './apiServices';
