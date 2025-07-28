@@ -30,16 +30,6 @@ import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
 import ShabbatStatisticsCard from './components/ShabbatStatistics';
 import ShareRemindersScreen from './components/ShareRemindersScreen';
 import SignupForm from './components/Signup/SignupForm';
-<<<<<<< HEAD
-import LoginPage from './components/LoginPage';
-import Login from './components/Login';
-import NavBar from './components/NavBar';
-import AcquisitionChart from './components/AcquisitionChart';
-<Route path="/graph" element={<AcquisitionChart />} />
-// import TotalMonthlyVolunteers from './components/TotalMonthlyVolunteers';///////////////אני
-// import { fetchAuthenticatedUser } from './services/usersService';////////////////////אני
-=======
->>>>>>> main
 // i18n Configuration
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
@@ -131,8 +121,6 @@ function App() {
               <Route path="/events-statistics" element={<EventStatisticsCard />} />
               <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />
               <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
-<<<<<<< HEAD
-=======
               <Route path="/graph" element={<AcquisitionChart />} /> {/* נתיב לגרף רכישה */}
               {/* **הוספה: ראוט עבור MonthlyActiveUsersCard אם הוא דף נפרד** */}
               {/* <Route path="/monthly-active-users-card" element={<MonthlyActiveUsersCard />} /> */}
@@ -140,7 +128,6 @@ function App() {
               {/* ראוטים נוספים */}
               <Route path="/events" element={<EventsList />} />
               {/* **חובה: ראוט 404 - חייב להיות האחרון ברשימה** */}
->>>>>>> main
               <Route path="*" element={<div>404 Not Found</div>} />
             </Routes>
           </Router>
