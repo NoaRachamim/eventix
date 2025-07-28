@@ -1,4 +1,3 @@
-import './App.css';
 import { CssBaseline } from '@mui/material';
 import { enUS, heIL } from '@mui/material/locale';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
@@ -8,23 +7,30 @@ import { Route, BrowserRouter as Router, Routes } from 'react-router-dom'; // נ
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import './App.css';
+import AcquisitionChart from './components/AcquisitionChart';
 import Analytics from './components/Analytics';
+import OnboardingFlow from './components/CreateAccount/OnboadingFlow';
 import EventDetails from './components/EventDetails';
 import EventShareRouter from './components/EventShare/EventShareRouter';
 import EventsList from './components/EventsList';
 import EventStatisticsCard from './components/EventsStatistics';
 import GeneralStatisticsCard from './components/GeneralStatistics';
+import AppHome from './components/HomePage';
+import Login from './components/Login';
+import LoginPage from './components/LoginPage';
 import MealsStatisticsCard from './components/MealsStatistics';
+import MenuDisplay from './components/MenuDisplay';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
-import ShabbatStatisticsCard from './components/ShabbatStatistics';
-import ShareRemindersScreen from './components/ShareRemindersScreen';
-import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
+import NavBar from './components/NavBar';
+import JoinAccountPage from './components/Shabatix/JoinAccount';
 import ProfileSettings from './components/Shabatix/ProfileSetting';
+import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
 import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
 import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
-import MenuDisplay from './components/MenuDisplay';
-import AppHome from './components/HomePage';
+import ShabbatStatisticsCard from './components/ShabbatStatistics';
+import ShareRemindersScreen from './components/ShareRemindersScreen';
 import SignupForm from './components/Signup/SignupForm';
+<<<<<<< HEAD
 import LoginPage from './components/LoginPage';
 import Login from './components/Login';
 import NavBar from './components/NavBar';
@@ -32,17 +38,16 @@ import AcquisitionChart from './components/AcquisitionChart';
 <Route path="/graph" element={<AcquisitionChart />} />
 // import TotalMonthlyVolunteers from './components/TotalMonthlyVolunteers';///////////////אני
 // import { fetchAuthenticatedUser } from './services/usersService';////////////////////אני
+=======
+>>>>>>> main
 // i18n Configuration
-
-
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
-
 function App() {
   const { t } = useTranslation();
   const { i18n } = useTranslation();
   const [socket, setSocket] = useState<WebSocket | null>(null);
-
+  const wsUrl = process.env.REACT_APP_BACKEND_WS_URL;
   // יוצרים את ה-theme דינמית לפי השפה הנוכחית
   const theme = useMemo(() => {
     const direction = i18n.language === 'he' ? 'rtl' : 'ltr';
@@ -52,63 +57,40 @@ function App() {
         direction,
       }, locale);
   }, [i18n.language]);
-
   useEffect(() => {
     const dir = i18n.language === 'he' ? 'rtl' : 'ltr';
     document.documentElement.dir = dir;
     document.documentElement.lang = i18n.language;
   }, [i18n.language]);
-
-  // **חיבור ל־WebSocket - הסר/י את בלוק הקוד הזה אם אינך משתמש/ת ב-WebSockets**
-  // **זה הקוד שגורם לשגיאת "WebSocket connection to 'ws://localhost:8080/' failed"**
   useEffect(() => {
-    // const ws = new WebSocket('ws://localhost:8080');
-    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-    // const wsPort = window.location.host === "localhost" ? "8080" : "10000";
-    // const ws = new WebSocket(`${wsProtocol}${window.location.host}:${wsPort}`);
-
-    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-    // const wsHost = window.location.hostname === "localhost"
-    //   ? "localhost"
-    //   : "eventix-backend-hiii.onrender.com"; // כתובת השרת ב־Render
-    // const wsPort = window.location.hostname === "localhost" ? "8080" : "10000"; // הפורט הוא 10000 בפרודקשן
-    // const ws = new WebSocket(`${wsProtocol}${wsHost}:${wsPort}`);
-
-    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-    // const wsHost = window.location.host;  // זה כבר מכסה את הדומיין והפורט
-    // const ws = new WebSocket(`${wsProtocol}${wsHost}`);
-
-    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-    // const wsHost = window.location.host === "localhost"
-    //   ? "localhost"
-    //   : "eventix-backend-hiii.onrender.com"; // כתובת השרת ב־Render
-    // const ws = new WebSocket(`${wsProtocol}${wsHost}`);
-
-    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-    // const wsHost = `${wsProtocol}${process.env.REACT_APP_BACKEND_WS_URL}` || `${wsProtocol}${window.location.host}`;
-    // console.log("wsHost: ", wsHost);
-    // const ws = new WebSocket(wsHost);
+    // const host =
+    //   process.env.NODE_ENV === 'production'
+    //     ? 'wss://eventix-backend-hiii.onrender.com:10000'
+    //     : 'ws://localhost:8080';
+    //     console.log("host: ", host);
+        
+    // const ws = new WebSocket(host);
     const ws = new WebSocket('ws://localhost:8080');
-
+    console.log("ws: ", ws);
+    
     ws.onopen = () => {
-      console.log('✅ התחברנו ל־WebSocket');
-      ws.send('שלום מהקליינט 🎉');
+      console.log(':white_check_mark: התחברנו ל־WebSocket');
+      ws.send('שלום מהקליינט :tada:');
       setSocket(ws);
     };
     ws.onmessage = (event) => {
       console.log(':incoming_envelope: הודעה מהשרת:', event.data);
     };
     ws.onclose = () => {
-      console.log('🔒 נותק מהשרת');
+      console.log(':lock: נותק מהשרת');
       setSocket(null);
     };
     ws.onerror = (error) => {
-      console.error('❗ שגיאת WebSocket:', error);
+      console.error(':exclamation: שגיאת WebSocket:', error);
       setSocket(null);
     };
     return () => ws.close();
   }, []);
-
   return (
     <SocketContext.Provider value={socket}>
       <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
@@ -127,14 +109,14 @@ function App() {
               <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
               <Route path="/menu/:eventId" element={<MenuDisplay />} /> {/* כפילות, ניתן להסיר אחד */}
               {/* <Route path="/menu/:eventId/" element={<MenuDisplay />} /> */} {/* כפילות נוספת, ניתן להסיר */}
-
               {/* ראוטים של שבתון / מיקומים */}
               <Route path="/ShareLocationFriends" element={<ShareLocationSecond />} />
               <Route path="/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/shabbat-profile" element={<ProfileSettings />} />
-
+              <Route path="/invite/:accountId" element={<JoinAccountPage />} />
               <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
+              <Route path="/shabbat-signUp" element={<OnboardingFlow />} />
               <Route path="*" element={<div>404 Not Found</div>} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/events" element={
@@ -149,6 +131,16 @@ function App() {
               <Route path="/events-statistics" element={<EventStatisticsCard />} />
               <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />
               <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
+<<<<<<< HEAD
+=======
+              <Route path="/graph" element={<AcquisitionChart />} /> {/* נתיב לגרף רכישה */}
+              {/* **הוספה: ראוט עבור MonthlyActiveUsersCard אם הוא דף נפרד** */}
+              {/* <Route path="/monthly-active-users-card" element={<MonthlyActiveUsersCard />} /> */}
+
+              {/* ראוטים נוספים */}
+              <Route path="/events" element={<EventsList />} />
+              {/* **חובה: ראוט 404 - חייב להיות האחרון ברשימה** */}
+>>>>>>> main
               <Route path="*" element={<div>404 Not Found</div>} />
             </Routes>
           </Router>

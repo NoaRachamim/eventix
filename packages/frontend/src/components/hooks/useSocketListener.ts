@@ -24,6 +24,7 @@ export type WebSocketPayload = {
   tags?: string[];
   categoryId?: string;
   position?: number;
+  newPosition?: number;
   previousState?: any;
 };
 export type WebSocketMessage = {
@@ -92,7 +93,7 @@ export function useSocketListener(
             item: {
               ...i.item,
               categoryId: payload.categoryId,
-              position: payload.position ?? i.item.position
+              position: payload.newPosition ?? payload.position ?? i.item.position
             }
           }));
         };
