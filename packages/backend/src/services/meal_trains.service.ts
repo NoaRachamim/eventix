@@ -141,7 +141,7 @@ export async function getMealTrainDatesByTrainId(mealTrainId: string): Promise<a
 }
 
 export async function createMealTrain(mealtrain: Omit<MealTrains, 'id'>): Promise<MealTrains> {
-  const shareToken = uuidv4();
+  // const shareToken = uuidv4();
 
   const snakeCaseMeal = mapKeys(mealtrain, toSnake);
   const { data, error } = await supabase
