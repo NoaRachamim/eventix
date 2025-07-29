@@ -753,7 +753,8 @@
     "mealTrain_details": "Meal Train Details",
     "loading": "Loading...",
     "error_loading": "Error loading meal train details",
-    "not_found": "Meal train not found"
+    "not_found": "Meal train not found",
+    "back_to_meal_trains": "Back to Meal Trains"
   },
   "addDishForm": {
     "title": "Add New Dish",

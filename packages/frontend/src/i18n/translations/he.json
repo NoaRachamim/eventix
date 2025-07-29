@@ -793,7 +793,8 @@
     "mealTrain_details": "פרטי הארוחה",
     "loading": "טוען...",
     "error_loading": "שגיאה בטעינת פרטי הארוחה",
-    "not_found": "הארוחה לא נמצאה"
+    "not_found": "הארוחה לא נמצאה",
+    "back_to_meal_trains": "חזרה לרכבות הארוחות"
   },
   "ShareLocationSecond": {
     "step_1_title": "שיתוף מיקום",
