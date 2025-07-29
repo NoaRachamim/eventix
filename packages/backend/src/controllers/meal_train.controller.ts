@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { getActiveMealTrainsCount, getMealTrainById, getMealTrainDate, getMealTrainsForUser } from '../services/meal_train.service';
+import { getMealTrainById, getMealTrainDate, getMealTrainsForUser } from '../services/meal_train.service';
 import { getMealTrainDatesByTrainId, sendAdminReminder, sendParticipantsRemindersByPreference, createMealTrain} from '../services/meal_trains.service';
 import { MealTrainResponse } from '@eventix/shared';
 export const MealTrainController = {
@@ -129,18 +129,6 @@ export const MealTrainController = {
     res.status(500).json({ error: (err as Error).message });
   }
 }
-,
-// my
-getActiveMealTrains: async (req: Request, res: Response) => {
-  try {
-    const count = await getActiveMealTrainsCount();
-    res.status(200).json({ activeMealTrains: count });
-  } catch (error) {
-    res.status(500).json("בעיה")
-    // ({ error: (error as Error).message });
-  }
-}
-
 }
 
 

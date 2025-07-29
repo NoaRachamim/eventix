@@ -17,3 +17,4 @@ import { MealTrainResponse, MealTrains } from '@eventix/shared';
   throw new Error(response.error || 'Failed to create meal train');
 }
 }
+

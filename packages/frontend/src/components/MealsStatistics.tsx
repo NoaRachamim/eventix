@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import AnalyticsActiveMealTRain from './AnalyticsActuveMealTrain';
 
 const MealsStatisticsCard = () => {
   const { t }: { t: (key: string) => string } = useTranslation();
@@ -50,7 +51,7 @@ const MealsStatisticsCard = () => {
         }}
       >
         {/* כאן להוסיף את הקומפוננטות של הכרטיסים */}
-
+        <AnalyticsActiveMealTRain></AnalyticsActiveMealTRain>
       </div>
 
       {/* גרפים - אנליטיקות */}

@@ -910,5 +910,9 @@
     "removeAttendee":"Are you sure you want to remove {{name}}?",
     "removeSuccess":"The deletion was successful",
     "removeError":"An error occurred while deleting"
+  },
+  "AnalyticsActiveMealTRain":{
+    "title": "Number of Active Meal Trains",
+    "description": "The number of meal trains that are still ongoing and open for participation"
   }
 }

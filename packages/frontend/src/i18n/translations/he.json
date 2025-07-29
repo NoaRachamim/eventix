@@ -890,5 +890,9 @@
     "removeAttendee":" האם אתה בטוח שברצונך להסיר את {{name}}?",
     "removeSuccess":"המחיקה בוצעה בהצלחה",
     "removeError":"אירעה שגיאה במחיקה"
+  },
+  "AnalyticsActiveMealTRain":{
+    "title":"מספר הארוחות הפעילות",
+    "description":"מספר הארוחות שעדין לא נמסרו וניתן לקחת בהן חלק"
   }
 }
