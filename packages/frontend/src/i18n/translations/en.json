@@ -611,8 +611,6 @@
   "ShareLocationFirst": {
     "step_1_title": "Share Location Plans",
     "step_2_title": "Share Your Plans",
-<<<<<<< HEAD
-=======
     "step_indicator": "Step {{step}}/2",
     "ShareLocationFirst": {
       "step_1_title": "Share Location Plans",
@@ -757,7 +755,6 @@
       "unexpectedError": "An unexpected error occurred",
       "noData": "No data available"
     },
->>>>>>> main
     "step_indicator": "Step",
     "choose_location_title": "Which location do you want to share?",
     "choose_location_subtitle": "Let others know when you'll be at this place",
@@ -772,10 +769,7 @@
     "no_location_alert": "Please select a location",
     "load_error": "Failed to load locations. Please try again later."
   },
-<<<<<<< HEAD
-=======
    
->>>>>>> main
   "undoAction": {
     "undoMainButton": "Undo Last Action",
     "alerts": {

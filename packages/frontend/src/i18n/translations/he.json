@@ -946,7 +946,6 @@
     "checklist_ready_to_share": "מוכנים לשיתוף עם חברים",
     "start_planning_button": "התחילו לתכנן את השבת הזו"
   },
-<<<<<<< HEAD
   "MealTrainJoin": {
     "invit": "הוזמנתם לרכבת ארוחות",
     "join__message": "חבר שלכם הזמין אתכם להצטרף לרכבת ארוחות ולעזור למשפחה הזקוקה לתמיכה",
@@ -962,18 +961,11 @@
     "available": "זמין",
     "occupied": "תפוס"
   },
-  "ShowMenu":{
-    "removeU":"האם אתה בטוח שברצונך לעזוב את האירוע?",
-    "removeAttendee":" האם אתה בטוח שברצונך להסיר את {{name}}?",
-    "removeSuccess":"המחיקה בוצעה בהצלחה",
-    "removeError":"אירעה שגיאה במחיקה"
-=======
   "ShowMenu": {
     "removeU": "האם אתה בטוח שברצונך לעזוב את האירוע?",
     "removeAttendee": " האם אתה בטוח שברצונך להסיר את {{name}}?",
     "removeSuccess": "המחיקה בוצעה בהצלחה",
     "removeError": "אירעה שגיאה במחיקה"
->>>>>>> main
   },
   "AnalyticsActiveMealTRain": {
     "title": "מספר הארוחות הפעילות",
