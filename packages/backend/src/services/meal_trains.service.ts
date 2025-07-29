@@ -10,54 +10,130 @@ const { toCamel, toSnake } = columnMappings.meal_train;
 const { toCamel: meal_train_dates } = columnMappings.meal_trains_date;
 const { toCamel: toCamelMealDates, toSnake: toSnakeDates } = columnMappings.meal_trains_date;
 
-export async function getMealTrainsForUser(userId: string) {
-    // שליפת כל ה-meal_train_id שבהם המשתמש מתנדב
-    const { data: volunteerDates } = await supabase
-        .from('meal_train_dates')
-        .select('meal_train_id')
-        .eq('volunteer_user_id', userId);
-    const volunteerTrainIds = volunteerDates?.map((row: any) => row.meal_train_id) || [];
-    // שליפת כל ה-meal trains שהמשתמש אדמין בהם
-    const { data: adminTrains, error: adminError } = await supabase
-        .from('meal_trains')
-        .select(`  * `)
-        .eq('admin_user_id', userId);
-    if (adminError) throw adminError;
-    // שליפת כל ה-meal trains שהמשתמש מתנדב בהם
-    let volunteerTrains: any[] = [];
-    if (volunteerTrainIds.length) {
-        const { data: vData, error: vError } = await supabase
-            .from('meal_trains')
-            .select(`* `)
-            .in('id', volunteerTrainIds);
-        if (vError) throw vError;
-        volunteerTrains = vData || [];
-    }
-    // איחוד ומיון (הסרת כפילויות)
-    const allTrains = [...(adminTrains || []), ...volunteerTrains]
-        .filter((v, i, a) => a.findIndex(t => t.id === v.id) === i)
-        .sort((a, b) => new Date(b.start_date).getTime() - new Date(a.start_date).getTime());
-    // שליפת שמות אדמינים
-    const adminIds = [...new Set(allTrains.map((m: any) => m.admin_user_id))];
-    const { data: admins } = await supabase
-        .from('users')
-        .select('id, name')
-        .in('id', adminIds);
-    // מיפוי סופי עם role
-    const result = allTrains.map((m: any) => {
-        let role = 'viewer';
-        if (m.admin_user_id === userId) role = 'admin';
-        else if (volunteerTrainIds.includes(m.id)) role = 'volunteer';
-        return {
-            ...m,
-            admin_name: admins?.find((a: any) => a.id === m.admin_user_id)?.name || '',
-            role,
-        };
-    });
-    return result;
-}
+// export async function getMealTrainsForUser(userId: string) {
+//     // שליפת כל ה-meal_train_id שבהם המשתמש מתנדב
+//     const { data: volunteerDates } = await supabase
+//         .from('meal_train_dates')
+//         .select('meal_train_id')
+//         .eq('volunteer_user_id', userId);
+//     const volunteerTrainIds = volunteerDates?.map((row: any) => row.meal_train_id) || [];
+//     // שליפת כל ה-meal trains שהמשתמש אדמין בהם
+//     const { data: adminTrains, error: adminError } = await supabase
+//         .from('meal_trains')
+//         .select(`  * `)
+//         .eq('admin_user_id', userId);
+//     if (adminError) throw adminError;
+//     // שליפת כל ה-meal trains שהמשתמש מתנדב בהם
+//     let volunteerTrains: any[] = [];
+//     if (volunteerTrainIds.length) {
+//         const { data: vData, error: vError } = await supabase
+//             .from('meal_trains')
+//             .select(`* `)
+//             .in('id', volunteerTrainIds);
+//         if (vError) throw vError;
+//         volunteerTrains = vData || [];
+//     }
+//     // איחוד ומיון (הסרת כפילויות)
+//     const allTrains = [...(adminTrains || []), ...volunteerTrains]
+//         .filter((v, i, a) => a.findIndex(t => t.id === v.id) === i)
+//         .sort((a, b) => new Date(b.start_date).getTime() - new Date(a.start_date).getTime());
+//     // שליפת שמות אדמינים
+//     const adminIds = [...new Set(allTrains.map((m: any) => m.admin_user_id))];
+//     const { data: admins } = await supabase
+//         .from('users')
+//         .select('id, name')
+//         .in('id', adminIds);
+//     // מיפוי סופי עם role
+//     const result = allTrains.map((m: any) => {
+//         let role = 'viewer';
+//         if (m.admin_user_id === userId) role = 'admin';
+//         else if (volunteerTrainIds.includes(m.id)) role = 'volunteer';
+//         return {
+//             ...m,
+//             admin_name: admins?.find((a: any) => a.id === m.admin_user_id)?.name || '',
+//             role,
+//         };
+//     });
+//     return result;
+// }
 
 // שליחת תזכורת למנהל 3 ימים לפני
+export async function getMealTrainsForUser(userId: string, userRole: string) {
+  // שליפת כל ה-meal_train_id שבהם המשתמש מתנדב
+  const { data: volunteerDates } = await supabase
+    .from('meal_train_dates')
+    .select('meal_train_id')
+    .eq('volunteer_user_id', userId);
+  const volunteerTrainIds = volunteerDates?.map((row: any) => row.meal_train_id) || [];
+  // שליפת כל ה-meal trains שהמשתמש אדמין בהם
+  const { data: adminTrains, error: adminError } = await supabase
+    .from('meal_trains')
+    .select(`  * `)
+    .eq('admin_user_id', userId);
+  if (adminError) throw adminError;
+  // שליפת כל ה-meal trains שהמשתמש מתנדב בהם
+  let volunteerTrains: any[] = [];
+  if (volunteerTrainIds.length) {
+    const { data: vData, error: vError } = await supabase
+      .from('meal_trains')
+      .select(`* `)
+      .in('id', volunteerTrainIds);
+    if (vError) throw vError;
+    volunteerTrains = vData || [];
+  }
+  // איחוד ומיון (הסרת כפילויות)
+  let allTrains = [...(adminTrains || []), ...volunteerTrains]
+    .filter((v, i, a) => a.findIndex(t => t.id === v.id) === i)
+    .sort((a, b) => new Date(b.start_date).getTime() - new Date(a.start_date).getTime());
+  if (userRole === 'administator') {
+    const { data: data, error: Error } = await supabase
+      .from('meal_trains')
+      .select(`* `)
+      .order('start_date', { ascending: false });
+    if (Error) throw Error;
+    allTrains = data;
+  }
+  for (const train of allTrains) {
+    const { data: mealTrainDates, error: datesError } = await supabase
+      .from('meal_train_dates')
+      .select('*')
+      .eq('meal_train_id', train.id);
+    if (datesError) {
+      throw datesError;
+    }
+    const startDate = new Date((train as any).start_date);
+    const endDate = new Date((train as any).end_date);
+    const timeDifference = endDate.getTime() - startDate.getTime();
+    const totalDates = Math.ceil(timeDifference / (1000 * 3600 * 24)) + 1; // הוסף 1 כדי לכלול את היום הראשון
+    const bookedDates = mealTrainDates.filter(date => date.volunteer_user_id !== null).length;
+    const availableDates = totalDates - bookedDates;
+    train.progress = {
+      total_dates: totalDates,
+      booked_dates: bookedDates,
+      available_dates: availableDates
+    }
+  }
+  // שליפת שמות אדמינים
+  const adminIds = [...new Set(allTrains.map((m: any) => m.admin_user_id))];
+  const { data: admins } = await supabase
+    .from('users')
+    .select('id, name')
+    .in('id', adminIds);
+  // מיפוי סופי עם role
+  const result = allTrains.map((m: any) => {
+    let role = 'viewer';
+    if (m.admin_user_id === userId) role = 'admin';
+    else if (volunteerTrainIds.includes(m.id)) role = 'volunteer';
+    return {
+      ...m,
+      admin_name: admins?.find((a: any) => a.id === m.admin_user_id)?.name || '',
+      role,
+    };
+  });
+  const mapped = (result || []).map(x => mapKeys(x, toCamel as unknown as Record<string, keyof MealTrains>));
+  return mapped;
+}
+
 export async function sendAdminReminder(): Promise<void> {
   console.log("---------------------------");// שליפת כל הרכבות
   const { data: mealTrains } = await supabase
