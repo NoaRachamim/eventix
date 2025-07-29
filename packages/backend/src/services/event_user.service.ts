@@ -1,3 +1,4 @@
+//event_user.service.ts
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 import { UserEvent } from '@eventix/shared';
