@@ -351,7 +351,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     if (isDeleteDisabled) return;
     setIsDeleteDisabled(true);
     setTimeout(() => setIsDeleteDisabled(false), 10000);
-    const confirmed = window.confirm("Deleting your account will remove all your data permanently. Are you sure you want to proceed?");
+    const confirmed = window.confirm(t("deleting_account.confirm"));
     if (!confirmed) {
       setIsDeleteDisabled(false);
       return;
@@ -363,20 +363,24 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
       const email = user.email;
       const result = await deleteAccount(id);
       if (result) {
-        await sendEmail(email, "Delete Account", "החשבון שלך נמחק בהצלחה");
+        await sendEmail(email, t("deleting_account.email_subject"), t("deleting_account.email_body"));
 
-        toast.success("!Account deleted successfully");
+        toast.success(t("deleting_account.success_message"));
 
         setTimeout(() => {
-
-          navigate("/");
+          navigate("/login");
         }, 5000);
       }
     } catch (error: any) {
       console.error('Error deleting account: ', error);
-      toast.error(error.message || "Something went wrong. Please try again.");
+      if (error && error.message && error.message.includes("The user is in the events table")) {
+        toast.error(t("deleting_account.in_event"))
+        
+      } else
+        toast.error(error.message || t("deleting_account.error_message"));
     }
   };
+
 
   const handleSaveAll = async () => {
 
@@ -386,10 +390,10 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
       const isEmailValid = validateEmail(email);
 
       if (!isNameValid) {
-        setNameError("השם חייב להכיל רק אותיות בעברית או אנגלית");
+        setNameError(t("update_details.name_error"));
       }
       if (!isEmailValid) {
-        setEmailError("אימייל לא תקין");
+        setEmailError(t("update_details.email_error"));
       }
 
       if (!isNameValid || !isEmailValid) {
@@ -409,17 +413,21 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
       const id = user.id;
       const result = await updateUser(id, name, newEmail, temp, dietaryRestrictionsIds);
       if (result) {
-        toast.success("All changes saved successfully!");
+        toast.success(t("update_details.success_message"));
         const user = await fetchAuthenticatedUser();
         setEmail(user.email || "")
       }
     } catch (error) {
-      console.error('Error updating user: ', error);
-      toast.error("Something went wrong. Please try again.");
+      if (error && error && error.toString().includes("duplicate key value violates unique constraint \"User_email_key\"")) {
+        toast.error(t("update_details.already_email"))
+      } else {
+        toast.error(t("update_details.error_message"));
+      }
     } finally {
       setIsSaving(false);
     }
   };
+
 
   const validateEmail = (email: string): boolean => {
     return /\S+@\S+\.\S+/.test(email);

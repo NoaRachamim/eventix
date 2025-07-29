@@ -161,8 +161,8 @@ export const usersController = {
 
     if (updateError) {
       console.log("Error updating user:", updateError);
-      return res.status(500).json({ message: 'Error updating user in the database' });
-    }
+     return res.status(500).json({ message: updateError.message || 'Error updating user', details: updateError });
+}
 
     // עדכון טבלת user_dietary_restriction
     const { data: currentRestrictions, error: fetchError } = await supabase
@@ -327,7 +327,7 @@ export const usersController = {
       if (userEvents && userEvents.length > 0) {
         return res.status(400).json({
           success: false,
-          message: 'A user associated with events cannot be deleted. Remove them from the events before deleting.'
+          message: 'The user is in the events table.'
         });
       }
 

@@ -81,16 +81,17 @@ export const updateUser = async (id: string, name: string, email: string,
     if (response.success) {
       return true;
     } else {
-      throw new Error(response.error || 'Update failed');
+      throw new Error(response.message || 'Update failed');
     }
   } catch (error: any) {
     console.error("Update error:", error);
-    if (error.response && error.response.data && error.response.data.error) {
-      throw new Error(error.response.data.error);
+    if (error.response && error.response.data && error.response.data.message) {
+      throw new Error(error.response.data.message);
     }
     throw new Error('Something went wrong');
   }
 };
+
 export const updateUserEmail = async (id: string, email: string): Promise<boolean> => {
   try {
     console.log("Updating user email:", id, email);

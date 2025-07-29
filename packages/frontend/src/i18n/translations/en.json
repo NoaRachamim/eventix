@@ -37,16 +37,16 @@
     "title_meals": "Meal Statistics",
     "description_meals": "View data and statistics of meals"
   },
-   "AnalyticsCard": {
-  "CompletedEventsCard": {
-    "title": "Completed Events",
-    "description": "Number of events completed successfully"
+  "AnalyticsCard": {
+    "CompletedEventsCard": {
+      "title": "Completed Events",
+      "description": "Number of events completed successfully"
+    },
+    "CreatedManyEventsCard": {
+      "title": "event management users",
+      "description": "number of users created more than two events"
+    }
   },
-  "CreatedManyEventsCard":{
-    "title":"event management users",
-    "description":"number of users created more than two events"
-  }
- }, 
   "Login": {
     "email": "Email",
     "password": "Password",
@@ -471,7 +471,6 @@
   "EditableField": {
     "cancel_edit": "Cancel edit"
   },
-  
   "CreateMealTrain": {
     "next": "Next",
     "address example": "Street Ben Yeuda 15 Tel Aviv",
@@ -707,41 +706,38 @@
     "meal_train_second_title": "Care Coordination",
     "meal_train_description": "Support families during challenging times with coordinated meal delivery"
   },
-
-"account_verification": {
-  "sent_token": {
-    "missimng_email": "Verification code cannot be sent without email.",
-    "subject": "Website verification code",
-    "text": "Your verification code:",
-    "success": "Verification code was sent successfully!",
-    "error": "Error sending email, check the details to see if the email is correct."
-  },
-  "verify_code": {
-    "existing_code": "You must enter a verification code.",
-    "success": "The code was successfully verified, the account has been saved!",
-    "success2":"The code was successfully verified!",
-    "error": "Code verification failed, try again"
-  },
-  "title": "Account verification",
-  "sent_Email": "Sending a verification code to email",
-  "verification_code": "Verification code",
-  "enter_code": "Enter the code you received in the email",
-  "is_verifying": {
-    "click": "Code Verification",
-    "on_click": "Verify..."
-  },
-  "changeEmail":{
-      "to":"To change email",
-      "new_email":"New email",
-      "enter_email":"Enter a new email",
-      "change":"Email change",
-      "back":"Back",
-      "success":"Email updated successfully!",
-      "error":"Email change failed."
-
+  "account_verification": {
+    "sent_token": {
+      "missimng_email": "Verification code cannot be sent without email.",
+      "subject": "Website verification code",
+      "text": "Your verification code:",
+      "success": "Verification code was sent successfully!",
+      "error": "Error sending email, check the details to see if the email is correct."
+    },
+    "verify_code": {
+      "existing_code": "You must enter a verification code.",
+      "success": "The code was successfully verified, the account has been saved!",
+      "success2": "The code was successfully verified!",
+      "error": "Code verification failed, try again"
+    },
+    "title": "Account verification",
+    "sent_Email": "Sending a verification code to email",
+    "verification_code": "Verification code",
+    "enter_code": "Enter the code you received in the email",
+    "is_verifying": {
+      "click": "Code Verification",
+      "on_click": "Verify..."
+    },
+    "changeEmail": {
+      "to": "To change email",
+      "new_email": "New email",
+      "enter_email": "Enter a new email",
+      "change": "Email change",
+      "back": "Back",
+      "success": "Email updated successfully!",
+      "error": "Email change failed."
     }
-},
-
+  },
   "AverageAttendeesCard": {
     "title": "Average Attendees",
     "description": "Average number of attendees per event",
@@ -771,11 +767,11 @@
       "error": "Error occurred while undoing the action",
       "success": "Action undone successfully"
     },
-  "ShabbatSyncAnalytics": {
-    "title": "Plans This Week",
-    "description": "Number of synced plans for this week"
-  }
-},
+    "ShabbatSyncAnalytics": {
+      "title": "Plans This Week",
+      "description": "Number of synced plans for this week"
+    }
+  },
   "ExportMenuButton": {
     "export_options": "Export Options",
     "choose_how": "Choose how to export your menu",
@@ -923,37 +919,38 @@
     "unexpectedError": "An unexpected error occurred",
     "noData": "No data available"
   },
-  "shabbatMainAcreen":{
-  "going": "going",
-  "maybe": "maybe",
-  "noSignal": "You didn't signal arrival or hesitation",
-  "noSignalGeneral":"No people have marked arrival or hesitation",
-  "noGoing":"No people have marked arrival",
-  "noMaybe":"No people have marked hesitation",
-  "tapDecide":"Tap to see details and decide",
-  "load":"load more shabatts",
-  "endList":"You have reached the end of the list",
-  "loading":"loading",
-  "status":"MY STATUS"
-},
-  "PlatformAdoptionRateCard":{
-    "title":"Percentage of multi-app users",
-    "description":"Percentage of active users in two or more apps out of all users"
+  "shabbatMainAcreen": {
+    "going": "going",
+    "maybe": "maybe",
+    "noSignal": "You didn't signal arrival or hesitation",
+    "noSignalGeneral": "No people have marked arrival or hesitation",
+    "noGoing": "No people have marked arrival",
+    "noMaybe": "No people have marked hesitation",
+    "tapDecide": "Tap to see details and decide",
+    "load": "load more shabatts",
+    "endList": "You have reached the end of the list",
+    "loading": "loading",
+    "status": "MY STATUS"
   },
-  
+  "PlatformAdoptionRateCard": {
+    "title": "Percentage of multi-app users",
+    "description": "Percentage of active users in two or more apps out of all users"
+  },
   "deleting_account": {
     "confirm": "Deleting your account will remove all your data permanently. Are you sure you want to proceed?",
     "email_subject": "Delete Account",
     "email_body": "Your account has been successfully deleted.",
     "success_message": "Account deleted successfully!",
-    "error_message": "Something went wrong. Please try again."
+    "error_message": "Something went wrong. Please try again.",
+    "in_event":"A user associated with events cannot be deleted. Remove them from the events before deleting."
+       
   },
-  
   "update_details": {
-    "name_error": "השם חייב להכיל רק אותיות בעברית או אנגלית.",
-    "email_error": "אימייל לא תקין.",
-    "success_message": "!כל השינויים נשמרו בהצלחה",
-    "error_message": "משהו השתבש. אנא נסה שוב."
+    "name_error": "The name must contain only letters in Hebrew or English.",
+    "email_error": "Invalid email.",
+    "success_message": "All changes saved successfully!",
+    "error_message": "Something went wrong. Please try again.",
+    "already_email":"The email already exists. Change email."
   },
   "shabbatMainAcreen": {
     "going": "going",
