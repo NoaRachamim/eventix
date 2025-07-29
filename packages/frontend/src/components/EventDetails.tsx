@@ -1,3 +1,4 @@
+//EventDetails.tsx
 import { FC, useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Event} from '@eventix/shared';
@@ -133,24 +134,38 @@ const EventDetails = () => {
   // Handle creating a new event in the edit dialog
   // This function is called when the user clicks "Create New Event" in the edit dialog
   const handleCreateNewEvent = async (eventData: Partial<Event>) => {
-    try {
-      const res = await fetch('http://localhost:3000/api/events', {
+  try {
+    const res = await fetch('http://localhost:3000/api/events', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(eventData),
+    });
+    if (!res.ok) throw new Error('Failed to create event');
+    const newEvent = await res.json();
+    const eventId = newEvent.data?.id || newEvent.id;
+
+    // 🟢 הוספה חדשה: הוספת הרשומה ל־user_events
+    if (currentUserId) {
+      await fetch(`http://localhost:3000/api/user_events`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(eventData),
+        body: JSON.stringify({
+          user_id: currentUserId,
+          event_id: eventId,
+          role: 'admin'
+        }),
       });
-      if (!res.ok) throw new Error('Failed to create event');
-      const newEvent = await res.json();
-      const eventId = newEvent.data?.id || newEvent.id;
-      console.log('New event created:', newEvent);
-      toast.success(t('EventDetails.duplicate success'), { position: 'top-center', autoClose: 2500 });
-      setEditDialogOpen(false);
-      navigate(`/event/${eventId}`);
-    } catch (error) {
-      console.error(error);
-      toast.error(t('EventDetails.duplicate error'), { position: 'top-center', autoClose: 2500 });
     }
-  };
+
+    console.log('New event created:', newEvent);
+    toast.success(t('EventDetails.duplicate success'), { position: 'top-center', autoClose: 2500 });
+    setEditDialogOpen(false);
+    navigate(`/event/${eventId}`);
+  } catch (error) {
+    console.error(error);
+    toast.error(t('EventDetails.duplicate error'), { position: 'top-center', autoClose: 2500 });
+  }
+};
   const BASE_URL = 'http://localhost:3000/share';
   const fullUrl = `${BASE_URL}/${token}`;
   const [copied, setCopied] = useState(false);

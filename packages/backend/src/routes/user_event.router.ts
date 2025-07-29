@@ -1,3 +1,4 @@
+//user_event.router.ts
 import { Router } from 'express';
 import { UserEventsController } from '../controllers/user_events.controller';
 import { authMiddleware } from '../middlewares/authMiddleware';

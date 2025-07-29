@@ -1,4 +1,4 @@
-
+//events.service.ts
 import { log } from 'console';
 import { Event , Attendee , MealType ,UserEventRole  } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';

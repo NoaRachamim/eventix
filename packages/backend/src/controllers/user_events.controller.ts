@@ -1,3 +1,4 @@
+//user_events.controller.ts
 import { Request, Response } from 'express';
 import { UserEventService } from '../services/event_user.service';
 import { UserEventResponse, UserEventsResponse } from '@eventix/shared';
@@ -39,8 +40,8 @@ export const UserEventsController = {
 
   createUserEvent: async (req: Request, res: Response) => {
     try {
-      const { userId, eventId, role, joinedAt } = req.body;
-      if (!userId || !eventId || !role || !joinedAt)
+      const { user_id, event_id, role } = req.body;
+      if (!user_id || !event_id || !role)
         return res.status(404).json({ success: false, error: 'one of params was wrong' });
       const userEvent = await userEventService.createUserEvent(req.body);
       if (!userEvent)
@@ -52,88 +53,37 @@ export const UserEventsController = {
     }
   },
 
-//   removeUserFromEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
-//   try {
-//     const userIdToDelete = req.query.userIdToDelete as string;
-//     const eventId = req.query.eventId as string;
-//     const UserId = req.user?.id;
-//     const currentUserRole = req.user?.role;
 
-//     const role = await userEventService.checkIfUserIsAdmin(UserId, eventId);
-
-//     let isAllowedToDelete = false;
-
-//     if (currentUserRole === 'administrator' && !role) {
-//       isAllowedToDelete = true;
-//     } else if (UserId === userIdToDelete && !role) {
-//       isAllowedToDelete = true;
-//     } else if (role && UserId !== userIdToDelete) {
-//       isAllowedToDelete = true;
-//     }
-
-//     if (!isAllowedToDelete) {
-//       return res.json({ success: false });
-//     }
-
-//     // מחיקת המשתמש
-//     await userEventService.removeUserFromEvents(userIdToDelete, eventId);
-
-//     // טיפול ברשימת ההמתנה
-//     try {
-//       const waitingUser = await getFirstFromWaitingList(eventId);
-//       if (waitingUser) {
-//         await removeFromWaitingList(waitingUser.id);
-//         await addUserToEvent(eventId, waitingUser.user_id);
-
-//         const user = await getUserById(waitingUser.user_id);
-//         await sendMail(
-//           user.email,
-//           'נוספת לאירוע',
-//           `שלום ${user.name}, נוספת כעת לאירוע מרשימת ההמתנה.`
-//         );
-//       }
-//     } catch (err) {
-//       console.error('שגיאה בטיפול ברשימת המתנה או שליחת מייל:', err);
-//     }
-
-//     // ✔️ הצלחה
-//     return res.json({ success: true });
-
-//   } catch (error: any) {
-//     console.log(error);
-//     return res.status(500).json({ success: false, error: error.message });
-//   }
-// }
-removeUserFromEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
+  removeUserFromEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
     try {
-     
-      
-      
-      
+
+
+
+
       const userIdToDelete = req.query.userIdToDelete as string;
       const eventId = req.query.eventId as string;
-      const UserId = req.query.userId as string;     
+      const UserId = req.query.userId as string;
       const currentUserRole = req.query.role as string;
       console.log('UserId:', UserId);
       console.log('currentUserRole:', currentUserRole);
       console.log('userIdToDelete:', userIdToDelete);
       console.log('eventId:', eventId);
-      
-      const role = await userEventService.checkIfUserIsAdmin(UserId, eventId) ?? null;
+
+      const role = await userEventService.checkIfUserIsAdmin(UserId, eventId);
       console.log('role--', role);
-      
+
       let isAllowedToDelete = false;
       if (currentUserRole === 'administrator' && !role) {
         console.log('Admin user allowed to delete');
-        
+
         isAllowedToDelete = true;
       } else if (UserId === userIdToDelete && !role) {
         console.log('User is deleting themselves');
-        
+
         isAllowedToDelete = true;
       } else if (role && UserId !== userIdToDelete) {
         console.log('Admin user deleting another user');
-        
+
         isAllowedToDelete = true;
       }
       if (!isAllowedToDelete) {

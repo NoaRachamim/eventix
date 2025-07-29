@@ -1,3 +1,4 @@
+//event_user.service.ts
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 import { UserEvent } from '@eventix/shared';
@@ -41,27 +42,7 @@ public async  createUserEvent(user_event: Omit<UserEvent, 'id'>): Promise<UserEv
   if (!data) throw new Error('Failed to create event');
   return mapKeys<UserEvent>(data, toCamel);
 }
-// async removeUserFromEvents(userId: string, eventId: string): Promise<void> {
-//   console.log(`Removing user ${userId} from event ${eventId}`);
 
-//   const { data, error } = await supabase
-//     .from('user_events')
-//     .delete()
-//     .eq('user_id', userId)
-//     .eq('event_id', eventId)
-//     .select(); // ← מחזיר את השורות שנמחקו
-
-//   if (error) {
-//     throw new Error(error.message);
-//   }
-//   console.log('Deleted data:', JSON.stringify(data));
-
-//   if (!data || data.length === 0) {
-//     throw new Error("No matching user or event found to delete.");
-//   }
-
-//   console.log('Deleted:', data);
-// }
  async removeUserFromEvents(userId: string, eventId: string): Promise<void> {
   console.log(`Removing user ${userId} from event ${eventId}`);
   const { data, error } = await supabase
@@ -94,9 +75,11 @@ public async  createUserEvent(user_event: Omit<UserEvent, 'id'>): Promise<UserEv
 }
 
 public async checkIfUserIsAdmin(userId: string, eventId: string): Promise<boolean> {
+  console.log('checkIfUserIsAdmin called with:', { userId, eventId });
+  
   const { data, error } = await supabase
     .from('user_events')
-    .select('*')
+    .select('*')   
     .eq('user_id', userId)
     .eq('event_id', eventId)
       .maybeSingle(); // ✅ לא יפיל אם אין או יש יותר מדי
@@ -107,6 +90,10 @@ public async checkIfUserIsAdmin(userId: string, eventId: string): Promise<boolea
   }
 
   console.log('checkIfUserIsAdmin role:', data?.role ?? 'no role');
+  console.log("data:", data);
+  
+  console.log(data?.role );
+  
   return data?.role === 'admin';
 }
 

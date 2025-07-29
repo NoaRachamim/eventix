@@ -1,3 +1,4 @@
+//events.controller.ts
 import { Request, Response } from 'express';
 import { countUsersWithMoreThanTwoEvents, createEvent, createEventShareLink, deleteEvent, getAllEvents, getCompletedEvents, getEventAttendees, getEventById, getEventPreviewHtml, getEventsCreatedThisMonth, getMonthlyEventCreationStats, getParticipantOfEvent, handleJoinEvent, updateEvent } from '../services/events.service';
 // import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
@@ -161,7 +162,12 @@ export const eventsController = {
         ...req.body,
         createdBy: req.user?.userId,
         thumbnail: imagePath, // שים את הנתיב של Supabase
+           
+
       };
+         console.log("createdBy.",event.createdBy);
+      console.log("✅ Event being created:", event);
+
       //שןלחת לפעולה שכתובה בדתה
       const newEvent = await createEvent(event)
       console.log(newEvent)
@@ -169,12 +175,15 @@ export const eventsController = {
       if (newEvent) {
         //לקחת את הuserId cookies
         const u: Omit<UserEvent, 'id'> = {
-          // userId: req.user?.userId,
-          userId: '04fc1787-e65f-43fc-bed9-4c6902d760ba',
+        userId: req.user?.userId,
+       
+        
+          // userId: '04fc1787-e65f-43fc-bed9-4c6902d760ba',
           eventId: newEvent.id,
           role: 'admin',
           joinedAt: new Date()
-        }
+        
+        } 
         await userEventService.createUserEvent(u)
         const response = {
           success: true,
@@ -182,7 +191,8 @@ export const eventsController = {
         }
         const newShareLink = await createEventShareLink(newEvent.id, req.user?.userId, 'join_and_edit');
         console.log(newShareLink)
-        return res.status(200).json(response)
+        return res.status(200).json(response),
+          console.log("userId--------", req.user?.userId);
 
 
       }
