@@ -264,7 +264,7 @@ const ShareRemindersScreen = () => {
           </div>
         )}
       </div>
-      <button className="w-full bg-blue-600 text-white p-3 rounded mt-4">צפה ברכבת הארוחות</button>
+      <button className="w-full bg-blue-600 text-white p-3 rounded mt-4" onClick={() => navigate(`/mealTrain`)}>צפה ברכבת הארוחות</button>
     </div>
   ];
 
