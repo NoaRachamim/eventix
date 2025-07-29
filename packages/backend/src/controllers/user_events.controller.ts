@@ -57,17 +57,23 @@ export const UserEventsController = {
     try {
       const userIdToDelete = req.query.userIdToDelete as string;
       const eventId = req.query.eventId as string;
-      const UserId = req.user?.id;
-      const currentUserRole = req.user?.role;
+      const UserId = req.query.userId as string;
+      const currentUserRole = req.query.role as string;
+      console.log('UserId:', UserId);
+      console.log('currentUserRole:', currentUserRole);
       console.log('userIdToDelete:', userIdToDelete);
       console.log('eventId:', eventId);
-      const role = await userEventService.checkIfUserIsAdmin(userIdToDelete, eventId);
+      const role = await userEventService.checkIfUserIsAdmin(UserId, eventId);
+      console.log('role--', role);
       let isAllowedToDelete = false;
       if (currentUserRole === 'administrator' && !role) {
+        console.log('Admin user allowed to delete');
         isAllowedToDelete = true;
       } else if (UserId === userIdToDelete && !role) {
+        console.log('User is deleting themselves');
         isAllowedToDelete = true;
       } else if (role && UserId !== userIdToDelete) {
+        console.log('Admin user deleting another user');
         isAllowedToDelete = true;
       }
       if (!isAllowedToDelete) {
