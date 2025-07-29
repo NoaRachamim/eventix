@@ -445,56 +445,6 @@ export function flattenMenuAction3ForCategory(action: MenuAction) {
     iscategory: data.isCategory
   };
 }
-// --- פונקציה שמסננת פעולות שבוטלו ע"י undo_action ---
-export function filterUndoneActions(actions: MenuAction[]): MenuAction[] {
-  if (!actions || actions.length === 0) {
-    return [];
-  }
-
-  // יצירת מפה של פעולות לביטול לפי משתמש
-  const undoActionsByUser = new Map<string, number[]>();
-  
-  // איסוף כל פעולות ה-undo_action
-  for (let i = 0; i < actions.length; i++) {
-    const action = actions[i];
-    if (action.actionType === 'undo_action') {
-      if (!undoActionsByUser.has(action.userId)) {
-        undoActionsByUser.set(action.userId, []);
-      }
-      undoActionsByUser.get(action.userId)!.push(i);
-    }
-  }
-
-  // אם אין פעולות undo, החזר את המערך המקורי
-  if (undoActionsByUser.size === 0) {
-    return actions;
-  }
-
-  // יצירת Set של אינדקסים לביטול
-  const indicesToRemove = new Set<number>();
-  
-  // עבור כל משתמש עם פעולות undo
-  for (const [userId, undoIndices] of undoActionsByUser) {
-    // מיון האינדקסים בסדר יורד כדי לא לפגוע באינדקסים
-    undoIndices.sort((a, b) => b - a);
-    
-    for (const undoIndex of undoIndices) {
-      // חיפוש הפעולה האחרונה של אותו משתמש לפני ה-undo_action
-      for (let i = undoIndex - 1; i >= 0; i--) {
-        const action = actions[i];
-        if (action.userId === userId && action.actionType !== 'undo_action') {
-          indicesToRemove.add(i);
-          break;
-        }
-      }
-      // הוספת פעולת ה-undo עצמה לביטול
-      indicesToRemove.add(undoIndex);
-    }
-  }
-
-  // יצירת המערך הסופי ללא הפעולות שבוטלו
-  return actions.filter((_, index) => !indicesToRemove.has(index));
-}
 
 
 export async function getMenuActionsById(id: string): Promise<MenuAction[] | null> {
@@ -540,6 +490,7 @@ export async function getMenuActionsById(id: string): Promise<MenuAction[] | nul
 const tableName = 'menuaction';
 const { toCamel, toSnake } = columnMappings.menuActions;
 const { toCamel: toCamelData, toSnake: toSnakeData } = columnMappings.menuActionsData;
+
 export async function getAllMenuActions(): Promise<MenuAction[]> {
   const { data, error } = await supabase
     .from(tableName)
@@ -581,6 +532,7 @@ export async function getAllMenuActions(): Promise<MenuAction[]> {
     };
   });
 }
+
 export async function getMenuActionById(id: string): Promise<MenuAction | null> {
   const { data, error } = await supabase
     .from('menuaction')
@@ -668,6 +620,7 @@ export async function getMenuActionsByEventID(eventId: string): Promise<MenuActi
     };
   });
 }
+
 export async function createMenuAction(menuAction: Omit<MenuAction, 'id'>): Promise<MenuAction> {
   const flatMenuAction = {
     eventId: menuAction.eventId,
@@ -700,6 +653,57 @@ export async function createMenuAction(menuAction: Omit<MenuAction, 'id'>): Prom
       position: data.position,
     },
   };
+}
+
+// --- פונקציה שמסננת פעולות שבוטלו ע"י undo_action ---
+export function filterUndoneActions(actions: MenuAction[]): MenuAction[] {
+  if (!actions || actions.length === 0) {
+    return [];
+  }
+
+  // יצירת מפה של פעולות לביטול לפי משתמש
+  const undoActionsByUser = new Map<string, number[]>();
+  
+  // איסוף כל פעולות ה-undo_action
+  for (let i = 0; i < actions.length; i++) {
+    const action = actions[i];
+    if (action.actionType === 'undo_action') {
+      if (!undoActionsByUser.has(action.userId)) {
+        undoActionsByUser.set(action.userId, []);
+      }
+      undoActionsByUser.get(action.userId)!.push(i);
+    }
+  }
+
+  // אם אין פעולות undo, החזר את המערך המקורי
+  if (undoActionsByUser.size === 0) {
+    return actions;
+  }
+
+  // יצירת Set של אינדקסים לביטול
+  const indicesToRemove = new Set<number>();
+  
+  // עבור כל משתמש עם פעולות undo
+  for (const [userId, undoIndices] of undoActionsByUser) {
+    // מיון האינדקסים בסדר יורד כדי לא לפגוע באינדקסים
+    undoIndices.sort((a, b) => b - a);
+    
+    for (const undoIndex of undoIndices) {
+      // חיפוש הפעולה האחרונה של אותו משתמש לפני ה-undo_action
+      for (let i = undoIndex - 1; i >= 0; i--) {
+        const action = actions[i];
+        if (action.userId === userId && action.actionType !== 'undo_action') {
+          indicesToRemove.add(i);
+          break;
+        }
+      }
+      // הוספת פעולת ה-undo עצמה לביטול
+      indicesToRemove.add(undoIndex);
+    }
+  }
+
+  // יצירת המערך הסופי ללא הפעולות שבוטלו
+  return actions.filter((_, index) => !indicesToRemove.has(index));
 }
 
 
