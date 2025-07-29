@@ -150,6 +150,7 @@ export const shabbatService = {
                     }
 
                     locationsForThisShabbat.push({
+                        id: userLocation.id,
                         type: userLocation.location_type || 'home',
                         name: userLocation.name,
                         subtitle: userLocation.address,

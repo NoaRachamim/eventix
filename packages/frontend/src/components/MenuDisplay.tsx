@@ -15,7 +15,7 @@ import {
 import AddCategoryButton from './AddCategoryButton';
 import ExportMenuButton from './ExportMenuButton';
 import { fetchAuthenticatedUser } from '../services/usersService';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useSendSocketMessage } from '../components/hooks/useSendSocketMessage';
 import { useSocketListener } from '../components/hooks/useSocketListener';
 import { useCategoryActions } from "./CategoryAction";
@@ -30,6 +30,7 @@ import {
 } from '@hello-pangea/dnd';
 import i18n from '../i18n/i18n';
 import UndoButton from './UndoButton';
+import BackToEventButton from './BackToEventButton';
 import { FaPen, FaTrash, FaPlus } from 'react-icons/fa';
 import { GiChickenOven } from 'react-icons/gi';
 import { FiChevronDown } from 'react-icons/fi';
@@ -51,6 +52,7 @@ const Tooltip: React.FC<{ text: string }> = ({ text }) => (
 const MenuDisplay: React.FC = () => {
   const { t, i18n }: any = useTranslation();
   const { eventId } = useParams();
+  const navigate = useNavigate();
   const [createdBy, setCreatedBy] = useState<string | null>(null);
   const [assignedMenuItems, setAssignedMenuItems] = useState<AssignedMenuItem[] | null>(null);
   const [eventName, setEventName] = useState<string | null>(null);
@@ -370,8 +372,8 @@ const MenuDisplay: React.FC = () => {
       tags: item.tags,
       assignedTo: item.assignedTo ?? undefined,
       categoryId: item.categoryId,
-      position: item.position,
-      newPosition: 0,
+      position: oldPosition,
+      newPosition: newPosition,
       isCategory: item.isCategory,
     },
   });
@@ -409,7 +411,7 @@ const MenuDisplay: React.FC = () => {
         assignedTo: user.id,
         categoryId,
         position: meal.position,
-        newPosition: 0,
+        newPosition: meal.position,
         isCategory: false
       }
     };
@@ -444,39 +446,50 @@ const MenuDisplay: React.FC = () => {
       return;
     const updated = [...assignedMenuItems];
     if (type === 'dish') {
-      // מוודא שהמנה נגררת רק בתוך אותה קטגוריה
-      if (destination.droppableId !== source.droppableId) {
-        toast.error(t('MenuDisplay.error_drag_dish'));
-        return;
-      }
-      const categoryId = source.droppableId;
-      const dishesInCategory = updated
-        .filter((i) => !i.item.isCategory && i.item.categoryId === categoryId)
-        .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
+      const sourceCategoryId = source.droppableId;
+      const destinationCategoryId = destination.droppableId;
       const draggedIndex = source.index;
       const targetIndex = destination.index;
-      const originalPositions = dishesInCategory.map((d) => d.item.position ?? 0);
-      // סידור מחדש במערך
-      const [movedItem] = dishesInCategory.splice(draggedIndex, 1);
-      dishesInCategory.splice(targetIndex, 0, movedItem);
-      // מחזיר את המיקומים המקוריים על מנת לא לשנות אותם (לשלוח רק לשרת)
-      dishesInCategory.forEach((dish, index) => {
-        dish.item.position = originalPositions[index];
-      });
-      // עדכון הסטייט עם המיקומים החדשים
-      const newAssigned = updated.map((i) => {
-        const found = dishesInCategory.find((d) => d.item.id === i.item.id);
-        return found ? { ...i, item: { ...i.item, position: found.item.position } } : i;
-      });
-      setAssignedMenuItems(newAssigned);
-      // יצירת ושליחת הפעולה לשרת
-      const oldPosition = originalPositions[draggedIndex];
-      const newPosition = originalPositions[targetIndex];
-      const action = buildMenuAction(movedItem.item, oldPosition, newPosition);
-      try {
-        await sendMenuAction(action);
-      } catch (err) {
-        console.error('שגיאה בשליחת עדכון גרירה:', err);
+      
+      // מציאת המנה שנגררה
+      const movedItem = updated.find(i => i.item.id === draggableId);
+      if (!movedItem) return;
+      
+      if (sourceCategoryId === destinationCategoryId) {
+        // הזזה בתוך אותה קטגוריה
+        const dishesInCategory = updated
+          .filter((i) => !i.item.isCategory && i.item.categoryId === sourceCategoryId)
+          .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
+        
+        // סידור מחדש במערך
+        const [movedDish] = dishesInCategory.splice(draggedIndex, 1);
+        dishesInCategory.splice(targetIndex, 0, movedDish);
+        
+        // עדכון מיקומים חדשים לכל המנות בקטגוריה
+        dishesInCategory.forEach((dish, index) => {
+          dish.item.position = index;
+        });
+        
+        // עדכון הסטייט עם המיקומים החדשים
+        const newAssigned = updated.map((i) => {
+          const found = dishesInCategory.find((d) => d.item.id === i.item.id);
+          return found ? { ...i, item: { ...i.item, position: found.item.position } } : i;
+        });
+        setAssignedMenuItems(newAssigned);
+        
+        // יצירת ושליחת הפעולה לשרת
+        const oldPosition = movedDish.item.position ?? 0;
+        const newPosition = targetIndex;
+        const action = buildMenuAction(movedDish.item, oldPosition, newPosition);
+        try {
+          await sendMenuAction(action);
+        } catch (err) {
+          console.error('שגיאה בשליחת עדכון גרירה:', err);
+        }
+      } else {
+        // הזזה בין קטגוריות - לא מותרת
+        toast.error(t('MenuDisplay.error_drag_dish'));
+        return;
       }
     }
     if (type === 'category') {
@@ -488,27 +501,22 @@ const MenuDisplay: React.FC = () => {
       if (draggedIndex === -1) return;
       const [movedCategory] = categories.splice(draggedIndex, 1);
       categories.splice(destination.index, 0, movedCategory);
-      const originalPositions = categories
-        .map((cat) => cat.item.position ?? 0)
-        .sort((a, b) => a - b);
-      // מעדכן מיקומים בסטייט בלי קפיצות
-      const categoriesWithNewPositions = categories.map((cat, index) => ({
-        ...cat,
-        item: {
-          ...cat.item,
-          position: originalPositions[index],
-        },
-      }));
+      
+      // עדכון מיקומים חדשים לכל הקטגוריות
+      categories.forEach((cat, index) => {
+        cat.item.position = index;
+      });
+      
+      // עדכון הסטייט עם המיקומים החדשים
       const newAssigned = updated.map((i) => {
         if (!i.item.isCategory) return i;
-        const updatedCat = categoriesWithNewPositions.find((c) => c.item.id === i.item.id);
+        const updatedCat = categories.find((c) => c.item.id === i.item.id);
         return updatedCat ?? i;
       });
       setAssignedMenuItems(newAssigned);
+      
       const oldPosition = movedCategory.item.position ?? 0;
-      const newPosition =
-        categoriesWithNewPositions.find((c) => c.item.id === movedCategory.item.id)
-          ?.item.position ?? oldPosition;
+      const newPosition = destination.index;
       const action = buildMenuAction(movedCategory.item, oldPosition, newPosition);
       try {
         await sendMenuAction(action);
@@ -612,6 +620,9 @@ const MenuDisplay: React.FC = () => {
     .filter((e) => !e.item.isCategory)
     .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
 
+  // בדיקה אם יש קטגוריות
+  const hasCategories = categories.length > 0;
+
   return (
     <main className="relative max-w-6xl mx-auto px-4 py-10 text-gray-900">
       {/* כפתור ייצוא וראשית */}
@@ -621,25 +632,29 @@ const MenuDisplay: React.FC = () => {
         </div>
         <div className={`${windowWidth < 1024 ? (i18n.language === 'he' ? 'order-1 mr-2' : 'order-2 ml-2') : ''}`}>
           {/* מחליף את StarIcon ב-ChickenIcon */}
-          <button
-            onClick={() => setisPush(v => !v)}
-            onMouseEnter={() => setHovered(true)}
-            onMouseLeave={() => setHovered(false)}
-            className="w-12 h-12 flex items-center justify-center rounded-lg transition lg:hidden hover:bg-[#28A745]/20"
-            aria-label={t('MenuSuggestions.title')}
-          >
-            <ChickenIcon className="w-8 h-8 text-black" />
-          </button>
-          {hovered && (
-            <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-gray-800 text-white text-sm rounded shadow-lg whitespace-nowrap">
-              {t('MenuSuggestions.title')}
-            </div>
+          {hasCategories && (
+            <>
+              <button
+                onClick={() => setisPush(v => !v)}
+                onMouseEnter={() => setHovered(true)}
+                onMouseLeave={() => setHovered(false)}
+                className="w-12 h-12 flex items-center justify-center rounded-lg transition lg:hidden hover:bg-[#28A745]/20"
+                aria-label={t('MenuSuggestions.title')}
+              >
+                <ChickenIcon className="w-8 h-8 text-black" />
+              </button>
+              {hovered && (
+                <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-gray-800 text-white text-sm rounded shadow-lg whitespace-nowrap">
+                  {t('MenuSuggestions.title')}
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>
 
       <h1
-        className={`font-extrabold text-center text-gray-800 max-w-[80vw] mx-auto break-words text-xl sm:text-2xl md:text-4xl leading-tight line-clamp-2 ${windowWidth < 600 ? 'mt-0' : 'mt-40 md:mt-0'} ${windowWidth < 1024 ? 'ml-[80px] mr-[30px]' : ''} ${i18n.language === 'he' ? 'lg:ml-[20%]' : 'lg:mr-[20%]'}`}
+        className={`font-extrabold text-center text-gray-800 max-w-[80vw] mx-auto break-words text-xl sm:text-2xl md:text-4xl leading-tight line-clamp-2 ${windowWidth < 600 ? 'mt-0' : 'mt-40 md:mt-0'} ${windowWidth < 1024 ? 'ml-[80px] mr-[30px]' : ''} ${hasCategories ? (i18n.language === 'he' ? 'lg:ml-[20%]' : 'lg:mr-[20%]') : ''}`}
         style={{ lineHeight: 1.2, paddingRight: 56 }}
       >
         {t('MenuDisplay.title')}
@@ -650,7 +665,7 @@ const MenuDisplay: React.FC = () => {
 
       {/* --- SUGGESTIONS PANEL --- */}
       {/* Mobile/Tablet: toggled panel */}
-      {isPush && (
+      {isPush && hasCategories && (
         <div ref={suggestionsRef} className="flex flex-col lg:hidden gap-6">
           <div
             className={`
@@ -719,46 +734,48 @@ const MenuDisplay: React.FC = () => {
       )}
 
       {/* Desktop: always visible panel on the side */}
-      <div className={`hidden lg:block lg:fixed lg:top-32 ${i18n.language === 'he' ? 'lg:left-4' : 'lg:right-4'} lg:w-[20%] lg:p-4 lg:z-40`}>
-        <div
-          className={`
-            shadow-md
-            rounded-2xl
-            border border-gray-200
-            p-4
-            sticky top-4 max-h-[80vh] overflow-y-auto
-          `}
-        >
-          <label className="block font-bold text-base text-green-600 mb-3 bg-[#F8FAFC] sticky top-0 z-10 px-3 py-2 border-2 border-green-400 rounded-md shadow-sm">
-            {t('MenuSuggestions.title')}
-          </label>
-          <ul className={`
-            ${windowWidth < 1024 ? 'flex flex-row gap-2 overflow-x-auto whitespace-nowrap max-w-full' : 'flex flex-col text-sm gap-2'}
-          `}>
-            {meals.map((meal) => (
-              <li
-                key={meal.name}
-                draggable
-                onDragStart={(e) => e.dataTransfer.setData('text/plain', meal.name)}
-                onMouseEnter={() => handleHover(meal.name)}
-                onMouseLeave={handleLeave}
-                className={`
-                  relative bg-[#F8FAFC] px-3 py-2 rounded-lg text-black font-medium shadow-sm cursor-grab text-sm hover:bg-[#28A745]/20 transition-colors duration-200
-                  ${windowWidth < 1024 ? 'min-w-[140px]' : ''}
-                `}
-              >
-                {t(`MenuSuggestions.${getMealKey(meal.name)}`)}
-                {hoveredMeal?.name === meal.name && (
-                  <div className="absolute top-full left-0 mt-2 bg-white border p-2 rounded-md text-xs text-gray-800 shadow-lg min-w-[150px] z-50">
-                    <strong>{t('MenuSuggestions.tags_label')}</strong> {hoveredMeal.tags.map(tag => t(`MenuSuggestions.tag_${getTagKey(tag)}`)).join(', ')}<br />
-                    <strong>{t('MenuSuggestions.note_label')}</strong> {t(`MenuSuggestions.note_${getMealKey(hoveredMeal.name)}`)}
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
+      {hasCategories && (
+        <div className={`hidden lg:block lg:fixed lg:top-32 ${i18n.language === 'he' ? 'lg:left-4' : 'lg:right-4'} lg:w-[20%] lg:p-4 lg:z-40`}>
+          <div
+            className={`
+              shadow-md
+              rounded-2xl
+              border border-gray-200
+              p-4
+              sticky top-4 max-h-[80vh] overflow-y-auto
+            `}
+          >
+            <label className="block font-bold text-base text-green-600 mb-3 bg-[#F8FAFC] sticky top-0 z-10 px-3 py-2 border-2 border-green-400 rounded-md shadow-sm">
+              {t('MenuSuggestions.title')}
+            </label>
+            <ul className={`
+              ${windowWidth < 1024 ? 'flex flex-row gap-2 overflow-x-auto whitespace-nowrap max-w-full' : 'flex flex-col text-sm gap-2'}
+            `}>
+              {meals.map((meal) => (
+                <li
+                  key={meal.name}
+                  draggable
+                  onDragStart={(e) => e.dataTransfer.setData('text/plain', meal.name)}
+                  onMouseEnter={() => handleHover(meal.name)}
+                  onMouseLeave={handleLeave}
+                  className={`
+                    relative bg-[#F8FAFC] px-3 py-2 rounded-lg text-black font-medium shadow-sm cursor-grab text-sm hover:bg-[#28A745]/20 transition-colors duration-200
+                    ${windowWidth < 1024 ? 'min-w-[140px]' : ''}
+                  `}
+                >
+                  {t(`MenuSuggestions.${getMealKey(meal.name)}`)}
+                  {hoveredMeal?.name === meal.name && (
+                    <div className="absolute top-full left-0 mt-2 bg-white border p-2 rounded-md text-xs text-gray-800 shadow-lg min-w-[150px] z-50">
+                      <strong>{t('MenuSuggestions.tags_label')}</strong> {hoveredMeal.tags.map(tag => t(`MenuSuggestions.tag_${getTagKey(tag)}`)).join(', ')}<br />
+                      <strong>{t('MenuSuggestions.note_label')}</strong> {t(`MenuSuggestions.note_${getMealKey(hoveredMeal.name)}`)}
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
+      )}
 
 
 
@@ -778,11 +795,16 @@ const MenuDisplay: React.FC = () => {
       {/* MAIN CONTENT: categories and dishes, with margin on desktop */}
       <div
         style={{ paddingBottom: isPush && windowWidth < 1024 ? suggestionsHeight : undefined }}
-        className={`${i18n.language === 'he' ? 'lg:ml-[22%]' : 'lg:mr-[22%]'}`}
+        className={`${hasCategories ? (i18n.language === 'he' ? 'lg:ml-[22%]' : 'lg:mr-[22%]') : ''}`}
       >
         <>
           {/* כפתור הוספת קטגוריה */}
           <div className={`flex ${t('language') === 'he' ? 'justify-end mr-0' : 'justify-start ml-0'} mb-4 mt-4`}>
+            <BackToEventButton
+              onClick={() => {
+                navigate(`/event/${eventId}`);
+              }}
+            />
             {loggedInUserId === createdBy && (
               <AddCategoryButton
                 onCategoryAdded={() => {

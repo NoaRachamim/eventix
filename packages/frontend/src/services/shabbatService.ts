@@ -1,6 +1,5 @@
 import {  getRequest, postRequest } from './apiServices';
 import { ShabbatDataForFrontend } from '@eventix/shared';
-
 export const savePlan = async (
   date: string,
   locationId: string | null,

@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 const ShabbatStatisticsCard = () => {
   const { t }: { t: (key: string) => string } = useTranslation();
+
   return (
     <div className="p-4">
       {/* כפתור לינק */}
