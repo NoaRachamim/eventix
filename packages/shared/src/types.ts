@@ -246,6 +246,14 @@ export interface MenuActionsResponse extends BaseResponse {
 export interface MenuActionResponse extends BaseResponse {
   data: MenuAction;
 }
+
+// export interface Location {
+//   id: string;
+//   accountId: string;
+//   name: string;
+//   address: string;
+//   location_type: LocationType;
+// }
 export interface OnboardingInput {
   name: string;
   email: string;
@@ -261,6 +269,8 @@ export interface OnboardingInput {
     location_type?: LocationType; // :white_check_mark: הוספת location_type
   }[];
 }
+//# sourceMappingURL=types.d.ts.map
+
 // מייצג משתתף בארוע עם העדפת התזונה שלו
 export interface Attendee {
   id: string;
@@ -310,22 +320,23 @@ export interface ShabbatDataForFrontend {
   locations: LocationDataForFrontend[];
 }
 export interface LocationDataForFrontend {
-    id: string;
-    type: string;
-    name: string;
-    subtitle: string;
-    myStatus: string;
-    confirmedCount: number;
-    pendingCount: number;
-    confirmedNames: string[];
-    pendingNames: string[];
+  id: string;
+  type: string;
+  name: string;
+  subtitle: string;
+  myStatus: string;
+  confirmedCount: number;
+  pendingCount: number;
+  confirmedNames: string[];
+  pendingNames: string[];
 }
 export interface MealTrains {
   id:string,
   name:string,
   address:string
   startDate:Date
-  endDate:Date
+  endDate:Date,
+  peopleCount: number,
   adults:number,
   childrens:number,
   dietaryInfo:string
@@ -336,15 +347,15 @@ export interface MealTrains {
    Image:string|null
 }
 export interface MealTrainDates {
-  id:string
-  mealTrainId:string,
-  date:Date,
-  volunteerUserId:string|null,
-  volunteerName:string,
-  mealDescription:string,
-  notes:string,
-  reminderDays:1|2|3,
-  createdAt:Date
+  id: string
+  mealTrainId: string,
+  date: Date,
+  volunteerUserId: string | null,
+  volunteerName: string,
+  mealDescription: string,
+  notes: string,
+  reminderDays: 1 | 2 | 3,
+  createdAt: Date
 }
 export interface ShabbatDataForFrontend {
   dateEnglish: string;
@@ -352,25 +363,25 @@ export interface ShabbatDataForFrontend {
   parasha: string;
   locations: LocationDataForFrontend[];
 }
-export interface connectionLocations{
-  createdAt?:Date,
-  accountIdA:string,
-  locationIdA:string,
-  accountIdB:string,
-  locationIdB:string,
+export interface connectionLocations {
+  createdAt?: Date,
+  accountIdA: string,
+  locationIdA: string,
+  accountIdB: string,
+  locationIdB: string,
 }
 export interface MealTrainWithRole extends MealTrains {
   role: 'admin' | 'volunteer' | 'viewer';
-   progress?: {
+  progress?: {
     total_dates: number;
     booked_dates: number;
   };
 }
 
-export interface MealTrainResponse extends BaseResponse{
-    success: boolean;
-    data: MealTrains;
-    error?: string;
+export interface MealTrainResponse extends BaseResponse {
+  success: boolean;
+  data: MealTrains;
+  error?: string;
 }
 export interface Location {
   id: string;
@@ -378,6 +389,21 @@ export interface Location {
   address: string;
   location_type: 'home' | 'parents' | 'inlaws' | 'other';  // שים לב: location_type
 }
+export type SharedLocationConnection = {
+  id: string;
+  created_at: string;
+
+  location_b: {
+    id: string;
+    name: string;
+    address: string;
+  };
+
+  account_b: {
+    id: string;
+    name: string;
+  };
+};
 
 export interface MealTrainWithDates extends MealTrains {
   meal_train_dates: MealTrainDates[];
@@ -390,15 +416,15 @@ export interface GetAccountNameResponse {
 }
 
 export interface EventsUserResponse extends BaseResponse {
-    success: boolean;
-         data: { 
-       event: Event;
-       role: string;
-     }[];
-    totalItems?: number;
-    totalPages?: number;
-    currentPage?: number;
-    error?: string;
+  success: boolean;
+  data: {
+    event: Event;
+    role: string;
+  }[];
+  totalItems?: number;
+  totalPages?: number;
+  currentPage?: number;
+  error?: string;
 }
 
 export interface SharedMealTrainResponse {

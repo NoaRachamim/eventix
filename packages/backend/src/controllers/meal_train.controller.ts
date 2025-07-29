@@ -1,3 +1,4 @@
+
 import { Request, Response } from 'express';
 import { getMealTrainDatesByTrainId, getMealTrainWithVolunteers, getMealTrainsForUser, sendAdminReminder, sendParticipantsRemindersByPreference, loadMealTrainById, getMealTrainDate, createMealTrain, sendMailToVolunteers, getMealTrainDatesByMealTrainId, updateMealTrain, getVolunteerCountByMealTrainId, volunteerForDate, getVolunteerUserIds, mailByIdVolunteer, updateReminderDays, volunteerForMeal, getVolunteerEmails, getMealTrainById } from '../services/meal_trains.service';
 import { MealTrainResponse } from '@eventix/shared';
@@ -5,22 +6,62 @@ import fs from 'fs'
 import { supabase } from '../services/database.service';
 import { JwtPayload } from '@supabase/supabase-js';
 import { sendMail } from '../services/email.Service';
+import { addMealTrainDateServiceOne, getMealTrainByIdOne, getMealTrainDatesByTrainIdOne } from '../services/meal_train.service';
 
 export const MealTrainController = {
-  getMealTrains: async (req: Request, res: Response) => {
+
+getMealTrainByIdOne: async (req: Request, res: Response) => {
     try {
-      const userId = (req as any).user.userId;
-      const mealTrains = await getMealTrainsForUser(userId);
-      res.json(mealTrains);
+      const { id } = req.params;
+      const mealTrain = await getMealTrainByIdOne(id);
+      res.json(mealTrain);
     } catch (err) {
       res.status(500).json({ error: (err as Error).message });
     }
-  },
+  }
+  , getMealTrainDatesOne: async (req: Request, res: Response) => {
+    try {
+      const { mealTrainId } = req.params;
+      const dates = await getMealTrainDatesByTrainIdOne(mealTrainId);
+      // מחזירים רק את מערך התאריכים ללקוח
+      console.log('dates:', dates);
+      res.json(dates);
+    } catch (err) {
+      res.status(500).json({ error: (err as Error).message });
+    }
+  }
+  ,
+  addMealTrainDateControllerOne: async (req: Request, res: Response) => {
+    try {
+      console.log('📥 Controller got request');
+      const { id } = req.params;
+      console.log('📥 Meal Train Date ID:', id);
+      const { date, volunteer_name, meal_description, reminder_days, notes, volunteer_user_id, meal_train_id } = req.body;
+
+      await addMealTrainDateServiceOne(id, { date, volunteer_name, meal_description, reminder_days, notes, volunteer_user_id, meal_train_id });
+      res.status(200).json({ success: true });
+    } catch (error) {
+      console.error('Error in controller:', error);
+      res.status(500).json({ error: 'Something went wrong' });
+    }
+  }
+  ,
+
+  getMealTrains:async(req: Request, res: Response)=> {
+  try {
+    const userId = (req as any).user.userId;
+     const userRole= (req as any).user.role;
+    const mealTrains = await getMealTrainsForUser(userId, userRole);
+    res.json(mealTrains);
+  } catch (err) {
+    res.status(500).json({ error: (err as Error).message });
+  }
+},
 
 
   getMealTrainById: async (req: Request, res: Response) => {
     try {
-      // מהאימות      
+      // מהאימות
       const mealTrainId = req.params.mealTrainId;
       const mealTrain = await getMealTrainById(mealTrainId);
       if (!mealTrain) {
@@ -35,7 +76,7 @@ export const MealTrainController = {
   },
   getMyMealTrainById: async (req: Request, res: Response) => {
     try {
-      // מהאימות      
+      // מהאימות
       const mealTrainId = req.params.mealTrainId;
       const userId = (req as any).user.userId;
       const mealTrain = await getMealTrainDate(userId, mealTrainId);
@@ -54,10 +95,7 @@ export const MealTrainController = {
     try {
       const mealTrainId = req.params.mealTrainId;
       await sendMailToVolunteers(mealTrainId);
-
       res.status(200).json({ message: 'Emails sent successfully' });
-
-
     } catch (error) {
       console.error("error", error);
       res.status(500).json({ message: 'Server error' });

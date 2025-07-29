@@ -2,14 +2,13 @@ import { Event, MealType } from '@eventix/shared';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
-import 'react-tooltip/dist/react-tooltip.css';
-import { fetchAuthenticatedUser } from '../services/usersService';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import 'react-tooltip/dist/react-tooltip.css';
 import Swal from 'sweetalert2';
 import { ListItemText } from '@mui/material';
 // import styles from "../css/Login.module.css";
-import EventCreateModeDialog from './templatesDialog'; // ton dialog de choix
+
 import { EventTemplate } from './eventTemplates'; // adapte le chemin si besoin
 import Form from './Form'; // <-- c'est ton vrai composant de formulaire
 import TablePagination from '@mui/material/TablePagination';

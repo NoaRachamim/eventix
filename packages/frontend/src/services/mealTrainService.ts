@@ -38,6 +38,19 @@ export const MealTrainService = {
     return response;
   },
 
+  sendThankYouEmails: async (mealTrainId: string): Promise<void> => {
+    try {
+      const response = await postRequest<{ message: string }>(`/meal_train/send-emails/${mealTrainId}`, {});
+      if (response.message === 'Emails sent successfully') {
+        console.log('Emails sent successfully');
+      } else {
+        throw new Error('Failed to send emails');
+      }
+    } catch (error) {
+      console.error('Error sending thank you emails:', error);
+      throw new Error('Failed to send thank you emails');
+    }
+  },
   getMealTrainById: async (mealTrainId: string): Promise<MealTrains> => {
     const response: MealTrainResponse = await getRequest<MealTrainResponse>(`/meal_train/meal-trains/${mealTrainId}`);
     if (response.success) {
