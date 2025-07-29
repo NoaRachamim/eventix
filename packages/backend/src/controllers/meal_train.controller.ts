@@ -1,15 +1,10 @@
 
-
-
-
-
-
-
 import { Request, Response } from 'express';
-import { getMealTrainDatesByTrainId, getMealTrainWithVolunteers, getMealTrainsForUser, sendAdminReminder, sendParticipantsRemindersByPreference, getMealTrainById, getMealTrainDate, createMealTrain, sendMailToVolunteers } from '../services/meal_trains.service';
+import { getMealTrainDatesByTrainId,getMealTrainWithVolunteers, getMealTrainsForUser, sendAdminReminder, sendParticipantsRemindersByPreference,getMealTrainById, getMealTrainDate, createMealTrain, sendMailToVolunteers} from '../services/meal_trains.service';
 import { MealTrainResponse } from '@eventix/shared';
 import { addMealTrainDateService } from 'src/services/meal_train.service';
 export const MealTrainController = {
+
   getMealTrainById: async (req: Request, res: Response) => {
     try {
       const { id } = req.params;
@@ -46,7 +41,6 @@ export const MealTrainController = {
     }
   }
   ,
-
   getMealTrains: async (req: Request, res: Response) => {
     try {
       const userId = (req as any).user.userId;
@@ -93,7 +87,7 @@ export const MealTrainController = {
         shareToken,
         createdAt,
         photo: '',
-        peopleCount: 0,
+peopleCount: 0,
       });
       return res.status(201).json({
         success: true,
@@ -108,21 +102,21 @@ export const MealTrainController = {
       });
     }
   },
-  getWithVolunteers: async (req: Request, res: Response) => {
-    try {
-      console.log('-----------------------------------!!!!!!!!!!!!!!!!!!!!!-------------------');
-      const token = req.cookies.accessToken;
-      console.log('Token from cookies:', token);
-      if (!token) {
-        return res.status(401).json({ error: 'Missing token' });
-      }
-      const count = await getMealTrainWithVolunteers();
-      res.status(200).json({ count });
-    } catch (error: any) {
-      console.error('Error fetching meal train data:', error);
-      res.status(500).json({ error: 'Failed to fetch meal train data' });
-    }
-  },
+getWithVolunteers: async (req: Request, res: Response) => {
+        try {
+            console.log('-----------------------------------!!!!!!!!!!!!!!!!!!!!!-------------------');
+            const token = req.cookies.accessToken;
+console.log('Token from cookies:', token);
+            if (!token) {
+                return res.status(401).json({ error: 'Missing token' });
+            }
+            const count = await getMealTrainWithVolunteers();
+            res.status(200).json({ count });
+        } catch (error: any) {
+            console.error('Error fetching meal train data:', error);
+            res.status(500).json({ error: 'Failed to fetch meal train data' });
+        }
+    },
   // getMealTrainById: async (req: Request, res: Response) => {
   //   try {
   //     // מהאימות
@@ -192,8 +186,3 @@ export const MealTrainController = {
   //   }
   // }
 }
-
-
-
-
-
