@@ -19,3 +19,13 @@ export const fetchWeeklyActiveAccounts = async (): Promise<any> => {
     throw new Error( 'Failed to fetch weekly active accounts');
   }
 };
+
+  
+export const fetchPlansThisWeek = async (): Promise<any> => {
+  const response = await getRequest<any>('/analytics/plans-this-week');
+  if (response) {
+    return response;
+  } else {
+    throw new Error( 'Failed to fetch plans this week');
+  }
+};
