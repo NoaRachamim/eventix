@@ -373,11 +373,6 @@
     "copyLink": "העתק קישור",
     "linkCopied": "הקישור הועתק"
   },
-  "NewUsersCard": {
-    "title": "משתמשים חדשים החודש",
-    "description": "משתמשים חדשים שנרשמו החודש",
-    "no_users": "אין משתמשים חדשים ב-30 הימים האחרונים"
-  },
   "CreateMealTrain": {
     "next": "המשך",
     "address example": "רחוב בן יהודה 15, תל אביב",

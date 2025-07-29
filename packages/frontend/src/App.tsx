@@ -1,3 +1,4 @@
+import './App.css';
 import { CssBaseline } from '@mui/material';
 import { enUS, heIL } from '@mui/material/locale';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
@@ -21,14 +22,10 @@ import LoginPage from './components/LoginPage';
 import MealsStatisticsCard from './components/MealsStatistics';
 import MenuDisplay from './components/MenuDisplay';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
-
 import UserEventsList from './components/EventUserList';
-
 import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
 import NavBar from './components/NavBar';
-
 import ProfileSettings from './components/Shabatix/ProfileSetting';
-
 import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
 import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
 import ShabbatStatisticsCard from './components/ShabbatStatistics';
@@ -42,7 +39,9 @@ import MyMealInfo from './components/MealTrain/MyMealInfo';
 import MealTrainForm from './components/MealTrainForm';
 import JoinAccountPage from './components/Shabatix/JoinAccount';
 import Manage from './components/MealTrain/Manage';
-// i18n Configuration
+
+
+
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
 function App() {
@@ -80,8 +79,10 @@ function App() {
     console.log("ws: ", ws);
 
     ws.onopen = () => {
-      console.log(':white_check_mark: התחברנו ל־WebSocket');
-      ws.send('שלום מהקליינט :tada:');
+      // console.log(':white_check_mark: התחברנו ל־WebSocket');
+      // ws.send('שלום מהקליינט :tada:');
+      console.log('✅ התחברנו ל־WebSocket');
+      ws.send('שלום מהקליינט 🎉');
       setSocket(ws);
     };
     ws.onmessage = (event) => {
@@ -144,9 +145,10 @@ function App() {
                   <CssBaseline />
                   <EventsList />
                 </ThemeProvider>
-              } /> */}
+              } />
               <Route path="/Analytics" element={<Analytics />} />
               <Route path='/bar' element={<MonthlyActiveUsersByApp />} />
+              <Route path="*" element={<div>404 Not Found</div>} />
               <Route path="/general-statistics" element={<GeneralStatisticsCard />} />
               <Route path="/events-statistics" element={<EventStatisticsCard />} />
               <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />

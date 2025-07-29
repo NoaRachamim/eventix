@@ -45,9 +45,6 @@ const { t }: { t: (key: string) => string } = useTranslation();    const [step, 
             ? `${frontendUrl}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`
             : '';
     const copyToClipboard = () => {
-        // if (accountId && selectedLocation) {
-        //     const url = `${window.location.origin}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`;
-        //     navigator.clipboard.writeText(url);
         if (shareUrl) {
             navigator.clipboard.writeText(shareUrl);
             alert(t('ShareLocationFirst.copy_success'));
