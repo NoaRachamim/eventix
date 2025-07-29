@@ -4,12 +4,16 @@ import axios from 'axios';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { Attendee, User, UserEvent, Event } from '@eventix/shared';
-import 'tailwindcss/tailwind.css';
-import { deleteRequest, getRequest } from '../services/apiServices';
-import { toast } from 'react-toastify';
+import { Attendee, Event, User, UserEvent } from '@eventix/shared/src/types';
+import { MdDeleteForever } from 'react-icons/md';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import { fetchAuthenticatedUser } from '../services/usersService';
+import eventService from '../services/eventsService';
 import { getEventById } from '../services/eventsService';
+import { deleteRequest, getRequest } from '../services/apiServices';
+
+import 'tailwindcss/tailwind.css';
 
 
 type Props = {
@@ -67,8 +71,8 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
     }, [eventId]);
 
     const currentUserId = currentUser?.id;
-    // const isAdmin = currentUser?.role === 'administrator';
-    // const isOrganizer = event && currentUserId === event.createdBy;
+    const isAdmin = currentUser?.role === 'administrator';
+    const isOrganizer = event && currentUserId === event.createdBy;
 
     const handleClose = () => {
         // setMenuOpen(false);
@@ -137,15 +141,42 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
                 <DialogContent>
                     {loading && <Typography>טוען נתונים...</Typography>}
 
-                    {!loading && participants && (
+                                        {!loading && participants && currentUser && event && (
                         <Box>
-                            {participants.map((p, index) => (
-                                <Typography key={index}>
-                                    {p.name} - {p.dietaryRestrictions?.join(', ') || 'ללא הגבלות'}
-                                </Typography>
-                            ))}
+                            {participants.map((p, index) => {
+                                const isSelf = p.id === currentUser.id;
+                                const participantIsOrganizer = p.id === event.createdBy;
+
+                                const canRemove =
+                                    (!isAdmin && !isOrganizer && isSelf) || // רגיל – את עצמו בלבד
+                                    (!isAdmin && isOrganizer && !isSelf) || // מארגן – אחרים בלבד
+                                    (isAdmin && !participantIsOrganizer);   // אדמין – כולם חוץ ממארגן
+
+                                return (
+                                    <Box
+                                        key={p.id}
+                                        display="flex"
+                                        alignItems="center"
+                                        justifyContent="space-between"
+                                        mb={1}
+                                    >
+                                        <Typography>
+                                            {p.name} - {p.dietaryRestrictions?.join(', ') || 'ללא הגבלות'}
+                                        </Typography>
+                                        {canRemove && (
+                                            <IconButton
+                                                color="error"
+                                                onClick={() => handleRemove(p.id, p.name, isSelf)}
+                                            >
+                                                <MdDeleteForever size={20} />
+                                            </IconButton>
+                                        )}
+                                    </Box>
+                                );
+                            })}
                         </Box>
                     )}
+
                 </DialogContent>
             </Dialog>
 

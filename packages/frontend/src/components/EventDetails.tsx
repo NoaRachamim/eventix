@@ -63,9 +63,9 @@ const EventDetails = () => {
         setError(null);
         const data = await eventsService.getEventById(id, false);
         setSelectedEvent(data);
-        // const tokenFromServer = await getTokenForEvent(id);
-        // console.log("Fetched token:", tokenFromServer);
-        // setToken(tokenFromServer);
+        const tokenFromServer = await getTokenForEvent(id);
+        console.log("Fetched token:", tokenFromServer);
+        setToken(tokenFromServer);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Error loading event data');
       } finally {
