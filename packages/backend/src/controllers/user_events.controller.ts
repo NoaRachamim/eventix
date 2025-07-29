@@ -25,10 +25,6 @@ export const UserEventsController = {
     }
   },
 
-<<<<<<< HEAD
-=======
-  //פעולה שמחזירה את כל האירועים שהמשתמש מארגן או משתתף
->>>>>>> 442e3d9783fc038470736b44db7e2045bcdbbd96
   getUserEventByUserId: async (req: Request, res: Response) => {
     try {
       const event = await userEventService.getUserEventByUserId(req.params.id);
