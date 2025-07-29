@@ -213,6 +213,8 @@ import MealTrainForm from './components/MealTrainForm';
 import JoinAccountPage from './components/Shabatix/JoinAccount';
 import Manage from './components/MealTrain/Manage';
 import ManageConnectionsScreen from './components/Shabatix/ManageConnectionsScreen';
+import Decision from './components/Shabatix/Decision'
+
 
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
@@ -288,7 +290,10 @@ function App() {
               <Route path="/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/shabbat-profile" element={<ProfileSettings />} />
+              <Route path="/shabbat-profile/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/connections" element={<ManageConnectionsScreen />} />
+              <Route path="/desicion" element={<Decision />} />
+
 
               <Route path="/meal-train" element={<MealTrainForm />} />
               <Route path="/mealTrain" element={<MealTrainScreen />} />

@@ -1,8 +1,9 @@
 import { getUpcomingShabbatsFromCalendar } from './calendar.service';
 import { supabase } from './database.service';
 import moment from 'moment-timezone';
-import { ShabbatDataForFrontend, LocationDataForFrontend, SharedLocationConnection } from '@eventix/shared';
+import { ShabbatDataForFrontend, LocationDataForFrontend } from '@eventix/shared';
 import { getAccountIdByUserId } from '../services/users.service';
+
 type SharedLocation = {
     id: string;
     created_at: string;
