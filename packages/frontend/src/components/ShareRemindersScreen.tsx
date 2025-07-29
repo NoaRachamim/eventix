@@ -1,4 +1,4 @@
-import { MealTrains } from '@eventix/shared';
+import { MealTrainDates, MealTrains } from '@eventix/shared';
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
@@ -6,11 +6,13 @@ import { Square2StackIcon } from '@heroicons/react/24/outline';
 import { log } from 'console';
 import { fetchAuthenticatedUser } from '../services/usersService';
 import { use } from 'i18next';
+import { useTranslation } from 'react-i18next';
 const API_URL = 'http://localhost:3001'
 // const API_URL = `${window.location.origin}`;
 // למשל: http://localhost:3000/events/123?page=2
 
 const ShareRemindersScreen = () => {
+  const { t }: { t: (key: string) => string } = useTranslation();
   const fullUrl = window.location.href;
   console.log("👌" + fullUrl);
   console.log("❤️" + API_URL);
@@ -22,8 +24,9 @@ const ShareRemindersScreen = () => {
   const [reminderDays, setReminderDays] = useState(2);
   const [family, setFamily] = useState<MealTrains | null>(null);
   const [notes, setNotes] = useState('');
-  const [availableDates, setAvailableDates] = useState<string[]>([]);
+  const [availableDates, setAvailableDates] = useState<MealTrainDates[]>([]);
   const [isCopied, setIsCopied] = useState(false);
+  const [currentObj, setCcurrentObj] = useState<MealTrainDates>()
   const { familyId } = useParams();
   const location = useLocation();
   const handleCopyLink = async () => {
@@ -50,6 +53,7 @@ const ShareRemindersScreen = () => {
     // log("!!!!!!!!!!"+user_id)
     try {
       const payload = {
+        //id: currentObj?.id, // אם יש לך מזהה של התאריך הנבחר
         meal_train_id: familyId,
         date: new Date(selectedDate).toISOString(), // תוודאי שזה בתבנית תקינה
         volunteer_name: volunteerName,
@@ -60,7 +64,7 @@ const ShareRemindersScreen = () => {
       };
 
       console.log('📦 נתונים שנשלחים:', payload);
-      await axios.put(`${API_URL}/api/meal_train/${familyId}/dates`, payload);
+      await axios.put(`${API_URL}/api/meal_train/${currentObj?.id}`, payload);
 
       goToNext(); // עוברים למסך הבא של אישור
     } catch (error) {
@@ -71,7 +75,7 @@ const ShareRemindersScreen = () => {
   const fetchMealDates = async (id: string) => {
     try {
       const response = await axios.get(`${API_URL}/api/meal_train/${id}/dates`);
-      setAvailableDates(response.data as string[]); // מחזיר מערך של מחרוזות תאריך
+      setAvailableDates(response.data as MealTrainDates[]); // מחזיר מערך של מחרוזות תאריך
       console.log('📅 תאריכים זמינים:', response.data);
     } catch (err) {
       console.error('❌ שגיאה בשליפת תאריכים:', err);
@@ -135,10 +139,10 @@ const ShareRemindersScreen = () => {
     // Screen 0 - Invitation
     <div className="p-6 text-center space-y-4">
       <div className="text-6xl">🍲</div>
-      <h2 className="text-2xl font-bold">הוזמנתם לרכבת ארוחות</h2>
-      <p className="text-gray-600">חבר שלכם הזמין אתכם להצטרף לרכבת ארוחות ולעזור למשפחה הזקוקה לתמיכה</p>
+      <h2 className="text-2xl font-bold">{t('MealTrainJoin.invit')}</h2>
+      <p className="text-gray-600">{t('MealTrainJoin.join__message')}</p>
       <div className="bg-white rounded-xl shadow p-4">
-        <h3 className="text-lg font-semibold">משפחת {family?.name}</h3>
+        <h3 className="text-lg font-semibold">{t('MealTrainJoin.family')} {family?.name}</h3>
         <p className="text-sm">📍 {family?.address}</p>
         {(() => {
           const startDateStr = family?.startDate && typeof family.startDate === 'string' ? formatDate(family.startDate) : '—';
@@ -148,15 +152,15 @@ const ShareRemindersScreen = () => {
             : '—';
           return (
             <p className="text-sm">
-              📅 {startDateStr} - {endDateStr} ({daysCount} ימים)
+              📅 {startDateStr} - {endDateStr} ({daysCount} {t('MealTrainJoin.days')})
             </p>
           );
         })()}
-        <p className="text-sm">👥  מבוגרים {family?.adults}+  ילדים {family?.childrens} </p>
+        <p className="text-sm">👥  {t('MealTrainJoin.adults')}{family?.adults}+  {t('MealTrainJoin.childrens')}{family?.childrens} </p>
         {/* <p className="text-sm text-black bg-yellow-200">🕐 משלוח מועדף: {family?.deliveryTime}</p> */}
-        <p className="text-sm">🕐 משלוח מועדף: {family?.deliveryTime || "לא צוין"}</p>
+        <p className="text-sm">🕐{t('MealTrainJoin.preferreddelivery')}: {family?.deliveryTime || t('MealTRainJoin.notDlivery')}</p>
         <div className="bg-yellow-100 text-yellow-800 p-2 mt-2 rounded text-xs">
-          <strong>חשוב לדעת:</strong> כשר, ללא אגוזים, הילדים לא אוהבים חריף
+          <strong>חשוב לדעת:</strong> {family?.dietaryInfo}
         </div>
 
 
@@ -165,27 +169,45 @@ const ShareRemindersScreen = () => {
 
 
 
-      <button className="w-full bg-blue-600 text-white p-3 rounded" onClick={goToNext}>רוצה לעזור! 💪</button>
-      <button className="w-full border border-blue-600 text-blue-600 p-3 rounded mt-2" onClick={goToNext}>רק לראות את הפרטים 👀</button>
+      <button className="w-full bg-blue-600 text-white p-3 rounded" onClick={goToNext}>{t('MealTrainJoin.wantsHelp')}💪</button>
+      <button className="w-full border border-blue-600 text-blue-600 p-3 rounded mt-2" onClick={goToNext}>{t('MealTrainJoin.seeDetails')} 👀</button>
     </div>,
 
     // Screen 1 - Select Date
     <div className="p-4">
-      <h2 className="text-xl font-bold mb-4">בחרו תאריך</h2>
+      <h2 className="text-xl font-bold mb-4">{t('MealTrainJoin.chooseDate')}</h2>
       <div className="space-y-2">
-        {availableDates.map(dateStr => {
-          const formatted = formatDate(dateStr);
+        {availableDates.map((dateObj: MealTrainDates) => {
+          const rawDate = typeof dateObj.date === 'string' ? dateObj.date : dateObj.date.toISOString().split('T')[0];
+
+
+          const formatted = formatDate(rawDate); // פונקציה שלך לעיצוב תאריך
+
+          const isTaken = !!dateObj.volunteerName;
+
           return (
             <button
-              key={dateStr}
-              className="w-full bg-white border p-2 rounded text-right"
+              key={rawDate}
+              className={`w-full border p-2 rounded text-right flex items-center justify-between ${isTaken ? 'bg-gray-200 text-gray-500 cursor-not-allowed' : 'bg-white hover:bg-blue-100'
+                }`}
               onClick={() => {
-                setSelectedDate(dateStr);
-                goToNext();
+                if (!isTaken) {
+                  setSelectedDate(rawDate);
+                  setCcurrentObj(dateObj);
+                  goToNext();
+                }
               }}
+              disabled={isTaken}
             >
-              {formatted}
+              <span className="text-right">{formatted}</span>
+              <span
+                className={`text-sm px-3 py-1 rounded-full font-semibold ${isTaken ? 'bg-gray-100 text-gray-500' : 'bg-green-100 text-green-800'
+                  }`}
+              >
+                {isTaken ? t('MealTrainJoin.available') : t('MealTrainJoin.available')}
+              </span>
             </button>
+
           );
         })}
       </div>
@@ -194,7 +216,7 @@ const ShareRemindersScreen = () => {
     // Screen 2 - Volunteer Form
     <div className="p-4 space-y-4">
       <h2 className="text-xl font-bold text-center">התנדבות לארוחה</h2>
-      <div className="text-center bg-blue-100 text-blue-800 p-2 rounded">📅 {formatDate(selectedDate)}</div>
+      <div className="text-center bg-blue-100 text-blue-800 p-2 rounded">📅 {selectedDate}</div>
       <input className="form-input w-full" placeholder="השם המלא שלכם" value={volunteerName} onChange={e => setVolunteerName(e.target.value)} />
       <input className="form-input w-full" placeholder="מה תביאו?" value={notes} onChange={e => setNotes(e.target.value)} />
       <input className="form-input w-full" placeholder="הערות והודעה למשפחה (רשות)" value={mealDescription} onChange={e => setMealDescription(e.target.value)} />

@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { getMealTrainDate,getMealTrainById, getMealTrainsForUser,addMealTrainDateService, getMealTrainDatesByTrainId } from '../services/meal_train.service';
+import { addMealTrainDateService, getMealTrainById, getMealTrainDatesByTrainId, getMealTrainsForUser } from '../services/meal_train.service';
 export const MealTrainController = {
   getMealTrains: async (req: Request, res: Response) => {
     try {
@@ -35,47 +35,18 @@ export const MealTrainController = {
   try {
     console.log('📥 Controller got request');
     const { id } = req.params;
-    const { date, volunteer_name, meal_description, reminder_days,notes,volunteer_user_id } = req.body;
+    console.log('📥 Meal Train Date ID:', id);
+    const { date, volunteer_name, meal_description, reminder_days,notes,volunteer_user_id,meal_train_id } = req.body;
 
-    await addMealTrainDateService(id, { date, volunteer_name, meal_description, reminder_days , notes, volunteer_user_id });
+    await addMealTrainDateService(id, { date, volunteer_name, meal_description, reminder_days , notes, volunteer_user_id, meal_train_id });
     res.status(200).json({ success: true });
   } catch (error) {
     console.error('Error in controller:', error);
     res.status(500).json({ error: 'Something went wrong' });
   }
 }
-,
-getMealTrainById: async (req: Request, res: Response) => {
-try
- {    
-// מהאימות      
-const mealTrainId= req.params.mealTrainId;
-const mealTrain = await getMealTrainById(mealTrainId);     
-if (! mealTrain) {
-        return res.status(404).json({ message: ' mealTrain not found' });
-      }
-      res.json( mealTrain);
-    } 
-catch
- (error) {
-      console.error(error); res.status(500).json({ message: 'Server error' });}
-},
-getMyMealTrainById: async (req: Request, res: Response) => {
-try
- {    
-// מהאימות      
-const mealTrainId= req.params.mealTrainId;
- const userId = (req as any).user.userId;
-const mealTrain = await getMealTrainDate(userId,mealTrainId);     
-if (! mealTrain) {
-        return res.status(404).json({ message: ' mealTrain not found' });
-      }
-      res.json( mealTrain);
-    } 
-catch
- (error) {
-      console.error(error); res.status(500).json({ message: 'Server error' });}
-}
+
+
 }
 
 
