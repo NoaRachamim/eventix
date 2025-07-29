@@ -244,6 +244,26 @@ export async function getMealTrainById(id: string): Promise<MealTrains | null> {
 
   if (!mealtain) return null;
 
+  const { data: mealTrainDates, error: datesError } = await supabase
+    .from('meal_train_dates')
+    .select('*')
+    .eq('meal_train_id', mealtain.id);
+  if (datesError) {
+    throw datesError;
+  }
+  const startDate = new Date((mealtain as any).start_date);
+  const endDate = new Date((mealtain as any).end_date);
+  const timeDifference = endDate.getTime() - startDate.getTime();
+  const totalDates = Math.ceil(timeDifference / (1000 * 3600 * 24)) + 1; // הוסף 1 כדי לכלול את היום הראשון
+  const bookedDates = mealTrainDates.filter(date => date.volunteer_user_id !== null).length;
+  const availableDates = totalDates - bookedDates;
+  mealtain.progress = {
+    total_dates: totalDates,
+    booked_dates: bookedDates,
+    available_dates: availableDates
+
+  }
+
   return mapKeys<MealTrains>(mealtain, toCamel as unknown as Record<string, keyof MealTrains>);
 }
 
@@ -275,7 +295,7 @@ export async function getMealTrainDate(volunteerUserId: string, mealTrainDateId:
   }
 
   return mapKeys<MealTrainDates>(data, meal_train_dates as unknown as Record<string, keyof MealTrainDates>);
-}/////////////////
+}
 export const getMealTrainWithVolunteers = async (): Promise<number> => {
   const startOfMonth = dayjs().startOf('month').toISOString();
   const endOfMonth = dayjs().endOf('month').toISOString();
@@ -307,28 +327,41 @@ export async function sendMailToVolunteers(mealTrainId: string) {
   }
   if (mealTrain.length !== 0) {
     for (const date of mealTrain) {
+      console.log(date);
+
       const { data: mail, error: mailError } = await supabase
         .from('users')
         .select('email')
         .eq('id', date.volunteer_user_id)
         .single()
       if (mailError) {
-        throw new Error(`Error fetching volunteer email: ${mailError.message}`);
+        console.error(`Error fetching volunteer email: ${mailError.message}`);
+
       }
-      const { data: admin, error: adminError } = await supabase
+      console.log(date);
+
+      const { data: data, error: dataError } = await supabase
         .from('meal_trains')
-        .select('users(name)')
+        .select('users(name) ,name')
         .eq('id', date.meal_train_id)
         .single()
-      if (adminError) {
-        throw new Error(`Error fetching volunteer email: ${adminError.message}`);
+      if (dataError) {
+        throw new Error(`Error fetching volunteer data: ${dataError.message}`);
       }
+      if (mail) {
+        sendMail((mail as any).email, `תודה על ההתנדבות שלך`,
+          `שלום ${date.volunteer_name},
 
-      sendMail(mail.email, `תודה על ההתנדבות ב-${date.meal_description}`,
-        `שלום ${date.volunteer_name},\n\nתודה רבה על ההתנדבות שלך ב-${date.meal_description}
-                 .\n\nבברכה \n${(admin.users as any).name}`,);
+תודה מקרב לב על ההתנדבות המסורה שלך אצל-${data.name}\n. 
+העבודה המסורה והמחויבות שלך עושות הבדל משמעותי עבורנו.\n
+
+ההשקעה והנתינה שלך מהווה דוגמה מעוררת השראה למעורבות קהילתית.\n
+
+ בהערכה רבה,
+${(data.users as any).name}`);
+      }
     }
-  };
+  }
 }
 export async function getMealTrainDatesByMealTrainId(mealTrainId: string): Promise<MealTrainDates[]> {
   const { data, error } = await supabase
@@ -376,6 +409,7 @@ export async function updateMealTrain(
     throw new Error(error.message || 'Unknown error during update');
   }
 }
+
 
 export async function getVolunteerCountByMealTrainId(mealTrainId: string): Promise<{ total: number; count: number }> {
   const { data, error } = await supabase

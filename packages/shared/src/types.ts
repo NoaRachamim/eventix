@@ -412,4 +412,5 @@ export interface JoinMealTrainResponse {
   error?: string;
 }
 
+
 //# sourceMappingURL=types.d.ts.map

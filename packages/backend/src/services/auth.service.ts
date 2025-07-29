@@ -4,6 +4,8 @@ import { saveUserDietaryRestrictions } from './dietaryRestriction.service';
 import { UserRole } from '@eventix/shared';
 import bcrypt from 'bcryptjs';
 import { Response } from 'express';
+import { supabase } from './database.service';
+import path from 'path';
 
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
@@ -82,6 +84,30 @@ class AuthService {
     const hashedPassword = await bcrypt.hash(payload.password, saltRounds);
 
     // Prepare user object to store in database
+    let profileImageUrl = undefined;
+    if (payload.profileImage && payload.profileImage.startsWith('data:image')) {
+      // Handle base64 image upload to Supabase Storage
+      const matches = payload.profileImage.match(/^data:(image\/\w+);base64,(.+)$/);
+      if (matches) {
+        const mimeType = matches[1];
+        const ext = mimeType.split('/')[1];
+        const buffer = Buffer.from(matches[2], 'base64');
+        const fileName = `signup-${Date.now()}-${Math.floor(Math.random()*1e6)}.${ext}`;
+        const filePath = `users/${fileName}`;
+        const { error: uploadError } = await supabase.storage
+          .from('images')
+          .upload(filePath, buffer, {
+            contentType: mimeType,
+            upsert: true,
+          });
+        if (!uploadError) {
+          const { data: publicData } = supabase.storage.from('images').getPublicUrl(filePath);
+          profileImageUrl = publicData?.publicUrl;
+        }
+      }
+    } else if (payload.profileImage) {
+      profileImageUrl = payload.profileImage;
+    }
     const userToSave = {
       name: payload.username,
       email: payload.email,
@@ -90,12 +116,7 @@ class AuthService {
       createdAt: new Date(),
       updatedAt: new Date(),
       role: 'user' as const,
-
-      //אני פתחתי את הסילוש של השדה הזה
-      // dietaryRestrictions: [], // ✅ הוספת שדה חובה
-
-      // Default role, can be changed later // Initialize empty array for dietary restrictions
-      profile_image: payload.profileImage ?? undefined, // ✅ שמירת תמונת פרופיל
+      profile_image: profileImageUrl,
     };
 
     // Save the user to the database
