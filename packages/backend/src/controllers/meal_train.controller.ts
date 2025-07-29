@@ -7,7 +7,7 @@ export const MealTrainController = {
  getMealTrains:async(req: Request, res: Response)=> {
   try {
     const userId = (req as any).user.userId;
-     const userRole= (req as any).user.role;
+     const userRole= (req as any).user.role; 
     const mealTrains = await getMealTrainsForUser(userId, userRole);
     res.json(mealTrains);
   } catch (err) {

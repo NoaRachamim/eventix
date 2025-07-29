@@ -215,16 +215,17 @@ const { data: mealTrain, error: mealTrainError } = await supabase
             }
             const { data:admin, error: adminError } = await supabase
             .from('meal_trains')
-             .select('users(name)')
+             .select('users(name),name')
             .eq('id', date.meal_train_id)
             .single()
             if (adminError) {
                 throw new Error(`Error fetching volunteer email: ${adminError.message}`);
             }
+            console.log("✌️✌️✌️✌️✌️✌️✌️✌️name",admin.name);
             
-            sendMail(mail.email, `תודה על ההתנדבות ב-${date.meal_description}`,
-                 `שלום ${date.volunteer_name},\n\nתודה רבה על ההתנדבות שלך ב-${date.meal_description}
-                 .\n\nבברכה \n${(admin.users as any).name}`,);
+            sendMail(mail.email, `תודה על ההתנדבות ב-${admin.name}`,
+                 `שלום ${date.volunteer_name},\n\nתודה רבה על ההתנדבות שלך!!!! ב-${admin.name}
+                 .\n\nבברכה \n${(admin.users as any).name}`);
 
            
 }

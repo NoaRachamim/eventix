@@ -166,20 +166,54 @@ export async function getParticipantOfEvent(id: string): Promise<Object[] | unde
   });
   return result;
 }
-export async function updateEvent(id: string, updates: Partial<Event>, userId: string): Promise<Event> {
+export async function updateEvent(id: string, updates: Partial<Event>, userId: string,userRole:string): Promise<Event> {
   // שלב 1: שליפת האירוע
   const event = await getEventById(id);
   if (!event) {
     throw new Error('Event not found');
   }
   // // שלב 2: בדיקת הרשאה
+ if(userRole !== ' administrator' ) {
   const { data: user, error: userError } = await supabase
-    .from('user_events').select('*')
-    .eq('event_id', id).eq('user_id', userId).eq('role', 'admin');
-  if (userError) throw new Error(userError.message);
-  if (!user || user.length === 0) {
-    throw new Error('Permission denied: User is not registered for this event');
+    .from('user_events').select('user_id')
+    .eq('event_id', id).eq('user_id', userId).eq('role', 'admin')
+    
+  if (userError) {
+    throw new Error(userError.message);
   }
+  if (!user || user.length === 0) {
+    throw new Error('Permission denied: Only the organizer can delete this event');
+  }
+} 
+ // שלב 3: שליפת כל המשתתפים שרוצים לקבל עדכון לפני מחיקה
+const { data: participants, error: participantsError } = await supabase
+  .from('user_events')
+  .select('user_id, users(email)')
+  .eq('event_id', id);
+
+if (participantsError) throw new Error(participantsError.message);
+
+const userIds = participants.map((p: any) => p.user_id);
+console.log('User IDs to notify:', userIds);
+
+// שלב 3.1: שליפת משתמשים שמעדיפים לקבל עדכון על מחיקה
+const { data: notifyUsers, error: notifyError } = await supabase
+  .from('notification_preferences')
+  .select('user_id')
+  .in('user_id', userIds)
+  .eq('notify_update_event',1);
+
+if (notifyError) throw new Error(notifyError.message);
+console.log('notifyUsers:', notifyUsers);
+const notifyUserIds = notifyUsers.map((n: any) => n.user_id);
+
+// שלב 3.2: סינון המיילים של המשתמשים שרוצים לקבל עדכון
+const emails = participants
+  .filter((p: any) => notifyUserIds.includes(p.user_id))
+  .map((p: any) => p.users?.email)
+  .filter((email: string | undefined) => !!email);
+
+
   // שלב 3: עדכון האירוע
   const snakeCaseUpdates = mapKeys(updates, toSnake);
   const { data, error } = await supabase
@@ -193,6 +227,15 @@ export async function updateEvent(id: string, updates: Partial<Event>, userId: s
     throw new Error(error.message);
   }
   if (!data) throw new Error('Failed to update event');
+   
+  console.log(emails);
+  if (emails && emails.length > 0) {
+    for (const email of emails) {
+      console.log(`Sending email to ${email}: The event with ID ${id} has been updated.`);
+      sendMail(email, 'Event Deleted', `The event ${event.title} has been updated\n.${data}`,'en');
+
+    }
+  }
   return mapKeys<Event>(data, toCamel);
 }
 
@@ -323,7 +366,7 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
     ) {
       const subject = `🎉 הצטרפת לאירוע: ${event.title}`;
       const text = `שלום ${userData.name || ''},\n\nהצטרפת בהצלחה לאירוע "${event.title}".\n\nתאריך האירוע: ${new Date(event.datetime).toLocaleString()}\n\nנתראה שם!`;
-      const result = await sendMail(userData.email, subject, text);
+      const result = await sendMail(userData.email, subject, text,'he');
       emailSent = result.success;
 
       if (emailSent) {
@@ -384,7 +427,7 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
     ) {
       const subject = `📋 נרשמת לרשימת המתנה: ${event.title}`;
       const text = `שלום ${userData.name || ''},\n\nנרשמת לרשימת ההמתנה לאירוע "${event.title}". נעדכן אותך אם יתפנה מקום.\n\nתודה!`;
-      const result = await sendMail(userData.email, subject, text);
+      const result = await sendMail(userData.email, subject, text, 'he');
       emailSent = result.success;
 
       if (emailSent) {
@@ -569,7 +612,7 @@ const emails = participants
   if (emails && emails.length > 0) {
     for (const email of emails) {
       console.log(`Sending email to ${email}: The event with ID ${id} has been deleted.`);
-      sendMail(email, 'Event Deleted', `The event ${event.title} has been deleted. 😕`);
+      sendMail(email, 'Event Deleted', `The event ${event.title} has been deleted. 😕`,'en');
 
     }
   }
