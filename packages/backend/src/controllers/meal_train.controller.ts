@@ -222,7 +222,7 @@ export const MealTrainController = {
   },
   volunteerForMeal: async (req: Request, res: Response) => {
     const { meal_train_id, meal_train_date_id } = req.params;
-    const userId = (req as any).user?.userId; // Auth middleware needed
+    const userId = (req as any).user?.userId; // Auth middleware neededS
     const { name } = req.body;
 
     try {
