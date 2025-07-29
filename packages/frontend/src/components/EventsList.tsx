@@ -3,25 +3,21 @@ import TablePagination from '@mui/material/TablePagination';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
-import eventService from '../services/eventsService';
-import EventCard from './EventCard';
 import 'react-tooltip/dist/react-tooltip.css';
-import eventsService from '../services/eventsService';
 import { fetchAuthenticatedUser } from '../services/usersService';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Swal from 'sweetalert2';
+// import styles from "../css/Login.module.css";
 import EventCreateModeDialog from './templatesDialog'; // ton dialog de choix
 import { EventTemplate } from './eventTemplates'; // adapte le chemin si besoin
 import Form from './Form'; // <-- c'est ton vrai composant de formulaire
-// import styles from "../css/Login.module.css";
-import FormTailwind from './Form'; // ייבוא הטופס
-
-import { FaUserCircle } from 'react-icons/fa';
+import eventService from '../services/eventsService';
+import EventCard from './EventCard';
 import DietaryRestrictionsManager from './DietaryRestrictionsManager';
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
-  const UserIcon = FaUserCircle as React.FC;
+
 
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
