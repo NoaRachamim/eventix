@@ -36,21 +36,16 @@
     "title_meals": "סטטיסטיקות ארוחות",
     "description_meals": "צפה בנתונים ובסטטיסטיקות של הארוחות"
   },
-  "AnalyticsCard": {
-    "CompletedEventsCard": {
-      "title": "אירועים שהושלמו",
-      "description": "מספר אירועים שהסתיימו בהצלחה"
-    },
-    "CreatedManyEventsCard": {
-      "title": "משתמשים מנהלי אירועים",
-      "description": "מספר המשתמשים שיצרו יותר מ-2 אירועים"
-    },
-    "EventsCreatedThisMonth": {
-      "fetch_error": "שגיאה באחזור אירועים",
-      "title": "אירועים שנוצרו",
-      "description": "מספר האירועים שנוצרו החודש"
-    }
+ "AnalyticsCard": {
+  "CompletedEventsCard": {
+    "title": "אירועים שהושלמו",
+    "description": "מספר אירועים שהסתיימו בהצלחה"
   },
+   "CreatedManyEventsCard":{
+    "title":"משתמשים מנהלי אירועים",
+    "description":"מספר המשתמשים שיצרו יותר מ-2 אירועים"
+  }
+ }, 
   "Login": {
     "email": "מייל",
     "password": "סיסמה",
@@ -938,6 +933,21 @@
     "checklist_additional_locations": "נוספו {{count}} מיקומים נוספים",
     "checklist_ready_to_share": "מוכנים לשיתוף עם חברים",
     "start_planning_button": "התחילו לתכנן את השבת הזו"
+  },
+  "MealTrainJoin": {
+    "invit": "הוזמנתם לרכבת ארוחות",
+    "join__message": "חבר שלכם הזמין אתכם להצטרף לרכבת ארוחות ולעזור למשפחה הזקוקה לתמיכה",
+    "family": "משפחת",
+    "days": "ימים",
+    "childrens": "ילדים",
+    "adults": "מבוגרים",
+    "preferreddelivery": "משלוח מועדף",
+    "notDlivery": "No delivery time selected",
+    "wantsHelp": "רוצה לעזור!",
+    "seeDetails": "רק לראות פרטים",
+    "chooseDate": "בחרו תאריך",
+    "available": "זמין",
+    "occupied": "תפוס"
   },
   "ShowMenu": {
     "removeU": "האם אתה בטוח שברצונך לעזוב את האירוע?",

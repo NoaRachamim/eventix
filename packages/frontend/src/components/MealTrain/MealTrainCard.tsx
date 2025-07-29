@@ -11,9 +11,7 @@ import Swal from 'sweetalert2';
 export function formatDateRange(startDate: Date | string, endDate: Date | string, language: string): string {
     const start = typeof startDate === 'string' ? new Date(startDate) : startDate;
     const end = typeof endDate === 'string' ? new Date(endDate) : endDate;
-
     if (!startDate || !endDate) return '---';
-
     if (isNaN(start.getTime()) || isNaN(end.getTime())) return '---';
 
     const locale = language.startsWith('he') ? he : enUS;

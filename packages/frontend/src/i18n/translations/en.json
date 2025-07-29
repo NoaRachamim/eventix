@@ -975,6 +975,22 @@
     "error_removing": "An error occurred while removing the connection.",
     "confirm_remove": "Are you sure you want to remove this connection?"
   },
+  "MealTrainJoin": {
+    "invit": "You have been invited to the meal train",
+    "join__message": "Your friend invited you to join a meal train and help a family in need of support.",
+    "family": "family",
+    "days": "days",
+    "childrens": "childrens",
+    "adults": "adults",
+    "preferreddelivery": "preferred delivery time",
+    "notDlivery": "No delivery time selected",
+    "wantsHelp": "want to help!",
+    "seeDetails": "just to see the details",
+    "chooseDate": "choose a date",
+    "available": "available",
+    "occupied": "occupied"
+  },
+ 
   "Decision": {
     "parasha": "{{parasha}}",
     "title": "Where will you be this Shabbat?",

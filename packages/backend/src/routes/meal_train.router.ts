@@ -9,9 +9,9 @@ router.post('/',authMiddleware,
        MealTrainController.createMealTrainController);
 router.get('/with-volunteers', authMiddleware, MealTrainController.getWithVolunteers);//////////////////
 router.get('/',authMiddleware, MealTrainController.getMealTrains);
-
-
-
+router.get('/:id', MealTrainController.getMealTrainByIdOne);
+router.get('/:mealTrainId/dates', MealTrainController.getMealTrainDatesOne);
+router.put('/:id', MealTrainController.addMealTrainDateControllerOne);
 // router.post('/send-admin-reminder',MealTrainController.sendAdminReminder);
 // router.post('/send-participant-reminder', MealTrainController.sendParticipantReminder);/Q
 router.get('/:mealTrainId/dates', MealTrainController.getMealTrainDates);
