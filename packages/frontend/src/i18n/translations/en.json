@@ -45,6 +45,11 @@
     "CreatedManyEventsCard": {
       "title": "event management users",
       "description": "number of users created more than two events"
+    },
+    "EventsCreatedThisMonth": {
+      "fetch_error": "Error fetching events",
+      "title": "events created",
+      "description": "number of events created this month"
     }
   },
   "Login": {
@@ -80,7 +85,7 @@
     "password_changed": "Password changed successfully!"
   },
   "signupForm": {
-    "title": "Signup Form",
+    "title": "Sign Up",
     "username": "Name",
     "email": "Email",
     "password": "Password",
@@ -99,6 +104,7 @@
       "allergy": "Allergy",
       "supervision": "Supervision"
     },
+    "strength": {
     "passwordStrengthLabel": {
       "label": "Password Strength",
       "weak": "Weak",
@@ -106,12 +112,30 @@
       "strong": "Strong"
     }
   },
+   "errors": {
+    "usernameRequired": "Username is required",
+    "emailRequired": "Email is required",
+    "invalidEmail": "Invalid email address",
+    "passwordRequired": "Password is required",
+    "passwordMin": "Password must be at least 8 characters",
+    "passwordUppercase": "Password must include at least one uppercase letter",
+    "passwordSpecial": "Password must include at least one special character",
+    "confirmPasswordRequired": "Please confirm your password",
+    "passwordsMismatch": "Passwords do not match"
+  },
   "google": {
     "success": "Registration successful!",
     "alreadyExists": "User already exists, redirecting to login",
     "emailExists": "Email already registered. Please login",
     "error": "Google login error"
   },
+    "imageUploader": {
+    "uploadTooltip": "Click to upload image",
+    "altText": "Profile image",
+    "deleteButton": "Delete image"
+  }
+
+ },
   "EventCard": {
     "id": "ID",
     "role": "Role",
@@ -133,7 +157,12 @@
     "update error": "Error updating event",
     "no changes made": "No changes were made to the event",
     "duplicate success": "New event duplicated successfully!",
-    "duplicate error": "Error duplicating new event"
+    "duplicate error": "Error duplicating new event",
+    "thumbnail removed": "Thumbnail removed successfully",
+    "duplicate event": "Duplicate Event",
+    "copy link": "Copy Link",
+    "participants": "Participants",
+    "no participants": "No participants for this event"
   },
   "EventList": {
     "event details": "Event Details",
@@ -326,7 +355,12 @@
     "duplicate event": "Duplicate Event",
     "save": "Save Changes",
     "cancel": "Cancel",
-    "image": "image"
+    "image": "image",
+    "remove image": "Remove Image",
+    "thumbnail": "Thumbnail",
+    "remove image question": "Are you sure you want to remove the image?",
+    "remove image information": "You will remove the thumbnail image from your event.",
+    "remove image confirm": "Yes, remove it"
   },
   "EventExpired": {
     "error_title": "Error",
@@ -435,23 +469,7 @@
     "Go to the meal train": "Go to the meal train",
     "address": "Address"
   },
-  "imageUploader": {
-    "uploadTooltip": "Click to upload image",
-    "altText": "Profile image",
-    "deleteButton": "Delete image"
-  },
-  "errors": {
-    "usernameRequired": "Username is required",
-    "emailRequired": "Email is required",
-    "invalidEmail": "Invalid email address",
-    "passwordRequired": "Password is required",
-    "passwordMin": "Password must be at least 8 characters",
-    "passwordUppercase": "Password must include at least one uppercase letter",
-    "passwordSpecial": "Password must include at least one special character",
-    "confirmPasswordRequired": "Please confirm your password",
-    "passwordsMismatch": "Passwords do not match",
-    "languageRequired": "Please select a language"
-  },
+
     "addCategory": {
       "mainButtonName": "Add Category",
       "insertNewCategory": "Insert New Category",
@@ -500,13 +518,15 @@
       "cancel": "Cancel"
     },
     "delete_image_success": "Image removed successfully",
-    "delete_image_error": "Error removing image :x:",
-    "upload_error": "Error uploading image :x:",
+    "delete_image_error": "Error removing image ❌",
+    "upload_error": "Error uploading image ❌",
     "upload_tooltip": "Click to upload image",
     "profile_image_alt": "Profile Image",
     "change_password": "Change Password",
     "notification_preferences": "Notification Preferences",
-    "unlink_google": ":x: Unlink Google Account",
+    "unlink_google": "❌ Unlink Google Account",
+    "unlink_google_success": "Google account unlinked successfully!",
+    "unlink_google_error": "❌ Failed to unlink Google account",
     "logout": "Logout",
     "logout_confirm": {
       "title": "Are you sure you want to log out?",
@@ -519,6 +539,10 @@
     "delete_account_success": "Account deleted successfully!",
     "delete_account_error": "Something went wrong. Please try again.",
     "loading": "Loading profile..."
+  },
+  "LinkGoogleAccount":{
+    "link_google_success": "The account is linked successfully!",
+    "link_google_error": "❌ Account linking failed"
   },
   "EditableField": {
     "cancel_edit": "Cancel edit"
@@ -566,10 +590,6 @@
     "description": "Average number of attendees per event",
     "no_data": "No data available for this event"
   },
-  "ShareLocationFirst": {
-    "step_1_title": "Share Location Plans",
-    "step_2_title": "Share Your Plans",
-    "step_indicator": "Step {{step}}/2",
     "ShareLocationFirst": {
       "step_1_title": "Share Location Plans",
       "step_2_title": "Share Your Plans",
@@ -587,54 +607,7 @@
       "no_location_alert": "Please select a location",
       "load_error": "Failed to load locations. Please try again later."
     },
-    "ExportMenuButton": {
-      "export_options": "Export Options",
-      "choose_how": "Choose how to export your menu",
-      "copy_json": "📋 Copy as JSON",
-      "copy_json_desc": "Structured data to clipboard",
-      "download_json": "📄 Download as JSON",
-      "download_json_desc": "Full data for developers",
-      "export_sheets": "📊 Export to Google Sheets",
-      "export_sheets_desc": "Create spreadsheet in Drive"
-    },
-    "MealEventView": {
-      "titleMealInvitation": "Go to the meal invitation screen",
-      "join_meal": "Join this meal",
-      "decline_meal": "No thanks",
-      "meal_menu": "Meal Menu",
-      "participants_list": "Participants List",
-      "dish_name": "Dish Name",
-      "dish_brought_by": "Brought By",
-      "participant_name": "Participant Name",
-      "participant_diet": "Dietary Restriction",
-      "none": "—",
-      "error_prefix": "Error",
-      "Unknown error": "An error occurred",
-      "join_success_message": "🎉 You've joined successfully! A confirmation email has been sent...",
-      "joining_loading": "Joining...",
-      "waitlist_message": "⏳ This event is currently full. You've been added to the waitlist, and we'll email you when there's room. Redirecting to the event page in 10 seconds...",
-      "event_details": "Event Details",
-      "dietary_restrictions": "Dietary Restrictions",
-      "starters": "Starters",
-      "main_course": "Main Course"
-    },
-    "AppHome": {
-      "shabat_title": "Shabbat Synchronization",
-      "shabat_second_title": "Weekly Coordination",
-      "shabat_description": "Coordinate with family and friends where to spend Shabbat and holidays",
-      "event_title": "Event Planning",
-      "event_second_title": "Potluck Coordination",
-      "event_description": "Organize potluck events with smart food coordination and avoid duplication",
-      "meal_train_title": "Meal Train",
-      "meal_train_second_title": "Care Coordination",
-      "meal_train_description": "Support families during challenging times with coordinated meal delivery"
-    },
-    "AverageAttendeesCard": {
-      "title": "Average Attendees",
-      "description": "Average number of attendees per event",
-      "no_data": "No data available for this event"
-    }
-  },
+   
   "undoAction": {
     "undoMainButton": "Undo Last Action",
     "alerts": {
@@ -646,7 +619,13 @@
   "backToEvent": {
     "buttonText": "Back to Event"
   },
-
+  "MonthlyActiveUsersByApp":{
+    "title": "number of monthly active users per app",
+    "fetch_error": "Failed to fetch data"
+  },
+  "EventsCreatedThisMonth": {
+    "fetch_error": "Error fetching events"
+  },
   "ShabbatSyncAnalytics": {
     "title": "Plans This Week",
     "description": "Number of synced plans for this week"
@@ -654,11 +633,11 @@
   "ExportMenuButton": {
     "export_options": "Export Options",
     "choose_how": "Choose how to export your menu",
-    "copy_json": ":clipboard: Copy as JSON",
+    "copy_json": "Copy as JSON",
     "copy_json_desc": "Structured data to clipboard",
-    "download_json": ":page_facing_up: Download as JSON",
+    "download_json": "Download as JSON",
     "download_json_desc": "Full data for developers",
-    "export_sheets": ":bar_chart: Export to Google Sheets",
+    "export_sheets": "Export to Google Sheets",
     "export_sheets_desc": "Create spreadsheet in Drive"
   },
   "ProfileSetting": {
@@ -709,6 +688,77 @@
     "house_number_numeric": "House number must be numeric only",
     "address_must_contain_number": "Address must contain a house number"
   },
+  "MyMealTrain": {
+    "my_meal_trains": "My Meal Trains",
+    "create_meal_train": "Create Meal Train",
+    "all": "All",
+    "admin": "Admin",
+    "volunteer": "Volunteer",
+    "viewer": "Viewer",
+    "meal_trains": "Meal Trains",
+    "no_meal_trains": "No meal trains available",
+    "try_filtering": "Try filtering another way or create a new one",
+    "search_placeholder": "Search by last name",
+    "loading": "Loading meal trains...",
+    "error_loading_mealTrain": "Error load MealTrains"
+  },
+  "MealTrainCard": {
+    "status": {
+      "active": "Active",
+      "upcoming": "Upcoming",
+      "completed": "Completed"
+    },
+    "completed_successfully": "Completed successfully",
+    "registration_progress": "Registration Progress",
+    "meals": "Meals",
+    "you_provide_at": "You provide at",
+    "manage": "Manage",
+    "share": "Share",
+    "my_meal_train": "My Meal Train",
+    "view": "View",
+    "volunteer": "Volunteer",
+    "viewer":"Viewer",
+    "view_summary": "View Summary",
+    "thanks": "Thanks",
+    "date_range": "Date Range",
+    "people_count": "People Count",
+    "delivery_time": "Delivery Time",
+    "dietary_info": "Dietary Info",
+    "no_dietary_info": "No dietary info",
+    "adults": "Adults",
+    "children": "Children",
+    "progress": "Progress",
+    "my_meal": "My Meal",
+    "role":{
+      "admin": "Admin",
+      "volunteer": "Volunteer",
+      "viewer": "Viewer"
+    },
+    "date":"Date",
+    "meal_description":"Meal Description",
+    "notes":"Notes",
+    "address":"Address",
+    "loading":"Loading meal details...",
+    "no_notes":"No notes provided",
+    "you_provide": "You provide at",
+    "thank_you": "Thank you",
+    "send_emails_question":"Are you sure you want to send the email to the volunteers?",
+    "send_emails_text":"Sending thank you email to volunteers for this meal.",
+    "send_emails_confirm":"Yes, send the email",
+    "send_emails_cancel":"Cancel",
+    "send_emails_success":"Success!",
+    "send_emails_success_text":"The email was successfully sent to all volunteers.",
+    "send_emails_cancel_text":"The action was canceled.",
+    "send_emails_error":"Error",
+    "send_emails_error_text":"An error occurred while sending the emails."
+  },
+  "MealTrainDetails": {
+    "mealTrain_details": "Meal Train Details",
+    "loading": "Loading...",
+    "error_loading": "Error loading meal train details",
+    "not_found": "Meal train not found",
+    "back_to_meal_trains": "Back to Meal Trains"
+  },
   "addDishForm": {
     "title": "Add New Dish",
     "namePlaceholder": "Dish Name",
@@ -721,17 +771,7 @@
       "nameAndCategoryRequired": "Dish name and category are required fields",
       "eventIdRequired": "eventId is a required field",
       "userIdRequired": "userId is a required field",
-      "serverError": "Error submitting to server",
-      "ExportMenuButton": {
-        "export_options": "Export Options",
-        "choose_how": "Choose how to export your menu",
-        "copy_json": ":clipboard: Copy as JSON",
-        "copy_json_desc": "Structured data to clipboard",
-        "download_json": ":page_facing_up: Download as JSON",
-        "download_json_desc": "Full data for developers",
-        "export_sheets": ":bar_chart: Export to Google Sheets",
-        "export_sheets_desc": "Create spreadsheet in Drive"
-      }
+      "serverError": "Error submitting to server"
     }
   },
   "MealEventView": {
@@ -801,7 +841,9 @@
     "account_name": "Account name:",
     "description": "Someone invited you to join a Shabbat Sharing account. By clicking the button below, you will join the account immediately.",
     "confirm_button": "Confirm joining the account",
-    "confirmation_note": "You have successfully joined the account:  ",
+    "confirmation_message": "You have successfully joined the account:  ",
+    "confirmation_note": "By clicking 'Confirm', you will automatically join the shared account",
+
     "errors": {
       "unauthorized": "You must log in to join the account",
       "general": "An error occurred while joining the account",
@@ -910,5 +952,14 @@
     "removeAttendee":"Are you sure you want to remove {{name}}?",
     "removeSuccess":"The deletion was successful",
     "removeError":"An error occurred while deleting"
+  },
+  "AnalyticsActiveMealTRain":{
+    "title": "Number of Active Meal Trains",
+    "description": "The number of meal trains that are still ongoing and open for participation"
+  },
+  "volunteers": {
+    "title": "Total Volunteers This Month",
+    "description": "Number of volunteers who volunteered this month",
+    "error": "An error occurred while fetching volunteers"
   }
 }

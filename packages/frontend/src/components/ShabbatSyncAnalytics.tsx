@@ -1,40 +1,33 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import { getRequest } from '../services/apiServices';
 import { FaChartBar } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import CardWrapper from './CardWrapper';
-
+import { useAuth } from '../context/AuthContext';
+import { fetchPlansThisWeek } from '../services/analyticsService';
 const PlansIcon = FaChartBar as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 
-interface EventsResponse {
-    count: number;
-}
-
 const ShabbatSyncAnalytics = () => {
-    const [eventCount, setEventCount] = useState<number | null>(null);
+
+    const [count, setCount] = useState<number | null>(null);    
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const { t }: { t: (key: string) => string } = useTranslation();
 
     useEffect(() => {
-        const fetchData = async () => {
-            setLoading(true);
-            setError(null);
+        const ShabbatSyncAnalytics = async () => {
             try {
-                const response = await axios.get<EventsResponse>('/api/statistics/plans-this-week', {
-                    withCredentials: true,
-                });
-                setEventCount(response.data.count);
+                const response = await fetchPlansThisWeek();
+                setCount(response.count);
             } catch (err: any) {
-                console.error('Error fetching plans:', err);
-                setError(err.response?.data?.error || err.message || 'An unexpected error occurred.');
+                console.error('Error fetching weekly active accounts:', err);
+                setError(err.response?.data?.error || err.message || t('common.unexpectedError'));
             } finally {
                 setLoading(false);
             }
         };
-
-        fetchData();
-    }, []);
+        ShabbatSyncAnalytics();
+    }, [t]);
 
     return (
         <div className="grid place-items-center space-y-8">
@@ -51,7 +44,7 @@ const ShabbatSyncAnalytics = () => {
                         </span>
                     ) : (
                         <span className="text-4xl font-bold text-gray-800">
-                            {eventCount !== null ? eventCount : t('common.noData')}
+                           {count ?? 0}
                         </span>
                     )
                 }

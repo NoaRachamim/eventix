@@ -1,14 +1,6 @@
 import {  EventsUserResponse } from '@eventix/shared';
-
-// import { Event } from '@eventix/shared';
-// import { apiService, postRequest } from './apiServices';
-// import { getRequest } from './apiServices';
-// import { useTranslation } from 'react-i18next';
-// import { EventsResponse } from '@eventix/shared';
-// import { EventResponse } from '@eventix/shared';
 import { EventsResponse } from '@eventix/shared';
 import { Event } from '@eventix/shared/src/types';
-// import { EventResponse } from '@eventix/shared';
 import { AccessLevel } from '@eventix/shared';
 import { EventDetailsView } from '@eventix/shared/src';
 import { deleteRequest, putRequest, getRequest, postRequest } from './apiServices';
@@ -36,7 +28,12 @@ export interface SharedEventResponse {
     accessLevel: AccessLevel;
   };
 }
-
+export interface EventWithUserInfo extends Event, UserEventInfo { }
+interface JoinEventResponse {
+  success: boolean;
+  data: Event;
+  error?: string;
+}
 interface UserEventsResponse {
   success: boolean;
   data: (Event & { role: string })[];
@@ -50,7 +47,7 @@ export interface EventParticipant {
   dietaryRestrictions: string[] | string;
 }
 
-interface UserEventInfo {
+export interface UserEventInfo {
   role: string;
   joined_at: string;
   status: string;
@@ -58,8 +55,16 @@ interface UserEventInfo {
 }
 
 // טיפוס שמכיל גם אירוע וגם מידע משתמש
-interface EventWithUserInfo extends Event, UserEventInfo { }
 
+ export  interface EventFilterOptions {
+  page?: number;
+  pageSize?: number;
+  title?: string;
+  fromDate?: string;       // תאריך בפורמט ISO string
+  toDate?: string;
+  mealType?: string | string[];
+  sort?: 'name' | 'nameDescending' | 'date' | 'dateDescending' | 'mealType' | 'mealTypeDescending';
+}
 const eventService = {
   getEvents: async (page: number = 1, limit: number = 5): Promise<{
     success: boolean;
@@ -79,25 +84,36 @@ const eventService = {
       totalItems: response.totalItems ?? 0
     };
   },
-  getEventsForUser: async (page: number = 1, limit: number = 5): Promise<{
-  success: boolean;
-  data: { event: Event; role: string }[];  // ← שינוי כאן
-  totalPages: number;
-  currentPage: number;
-  totalItems: number;
-}> => {
+
+ 
+ getUserEventsWithFilter :async (
+  params:  EventFilterOptions 
+ 
+): Promise<EventsResponse> => {
   debugger
-  const response = await getRequest<EventsUserResponse>(`/events/getAllEventsForUser?page=${page}&limit=${limit}`);
+  const queryParams = new URLSearchParams();
 
-  return {
-    success: response.success,
-    data: response.data, // עכשיו כולל גם role לצד כל event
-    totalPages: response.totalPages ?? 1,
-    currentPage: response.currentPage ?? 1,
-    totalItems: response.totalItems ?? 0,
-  };
+  if (params.page) queryParams.append('page', params.page.toString());
+  if (params.pageSize) queryParams.append('pageSize', params.pageSize.toString());
+  if (params.title) queryParams.append('title', params.title);
+  if (params.fromDate) queryParams.append('fromDate', params.fromDate);
+  if (params.toDate) queryParams.append('toDate', params.toDate);
+  if (params.sort) queryParams.append('sort', params.sort);
+
+  // תמיכה ב־mealType כערך אחד או מערך
+  if (params.mealType) {
+    if (Array.isArray(params.mealType)) {
+      params.mealType.forEach(type => queryParams.append('mealType', type));
+    } else {
+      queryParams.append('mealType', params.mealType);
+    }
+  }
+
+  const queryString = queryParams.toString();
+  const url = `/events/user-events?${queryString}`;
+
+  return await getRequest<EventsResponse>(url);
 },
-
 
   getEventById: async (eventId: string, checkAuth: boolean = true): Promise<Event> => {
     const url = `/events/${eventId}?checkAuth=${checkAuth}`;
@@ -119,13 +135,69 @@ getCompletedEvents: async (): Promise<Event[]> => {
   },
 
   // Update event function
-  updateEvent: async (id: string, updatedData: Partial<Event>): Promise<Event> => {
+  // updateEvent: async (id: string, updatedData: Partial<Event>): Promise<Event> => {
+  //   const response = await putRequest<EventResponse>(`/events/${id}`, updatedData);
+  //   if (response.success && response.data) {
+  //     return response.data;
+  //   }
+  //   throw new Error(response.error || 'Failed to update event');
+  // },
+//   updateEvent: async (id: string, updatedData: Partial<Event>): Promise<Event> => {
+//   if (updatedData.thumbnail === null) {
+//     // אם התמונה נדרשת להסרה (null), נשלח בקשה לעדכון האירוע עם null בתור thumbnail
+//     updatedData.thumbnail = null;
+//     const response = await putRequest<EventResponse>(`/events/${id}`, updatedData);
+//     if (response.success && response.data) {
+//       return response.data;
+//     }
+//     throw new Error(response.error || 'Failed to update event');
+//   }
+
+//   // אם יש תמונה, נשתמש ב- updateEventWithImage לעדכון
+//   const formData = new FormData();
+//   Object.keys(updatedData).forEach((key) => formData.append(key, updatedData[key as keyof typeof updatedData] as string | Blob));
+//   return updateEventWithImage(id, formData); // זו הפונקציה לעדכון עם תמונה
+// },
+updateEvent: async (id: string, updatedData: Partial<Event>): Promise<Event> => {
+  if (updatedData.thumbnail === null) {
+    // אם התמונה נדרשת להסרה (null), נשלח בקשה לעדכון האירוע עם null בתור thumbnail
+    updatedData.thumbnail = null; // אפשר להקצות null כאן
     const response = await putRequest<EventResponse>(`/events/${id}`, updatedData);
     if (response.success && response.data) {
       return response.data;
     }
     throw new Error(response.error || 'Failed to update event');
-  },
+  }
+
+  // אם יש תמונה, נשתמש ב- updateEventWithImage לעדכון
+  const formData = new FormData();
+  Object.keys(updatedData).forEach((key) => formData.append(key, updatedData[key as keyof typeof updatedData] as string | Blob));
+  return updateEventWithImage(id, formData); // זו הפונקציה לעדכון עם תמונה
+},
+
+
+updateEventWithImage: async (id: string, formData: FormData): Promise<Event> => {
+  const response = await fetch(`/api/events/${id}`, {
+    method: 'PUT',
+    body: formData,
+    // שימי לב: אין להוסיף Content-Type, הדפדפן מוסיף אותו לבד עם boundary
+  });
+
+  if (!response.ok) {
+    const text = await response.text();
+    throw new Error(`Failed to update event. Server response: ${text}`);
+  }
+
+  const json = await response.json();
+
+  if (json.success && json.data) {
+    return json.data as Event;
+  } else {
+    throw new Error(json.error || 'Failed to update event');
+  }
+},
+
+
 
   // Delete event function
   delete: async (id: string): Promise<void> => {
@@ -251,49 +323,7 @@ getCompletedEvents: async (): Promise<Event[]> => {
     throw new Error(response.error || 'Failed to fetch participants');
   },
 
-  getUserEventsWithFilter: async (
-    page: number = 1,
-    limit: number = PAGE_SIZE_DEFAULT,
-    filters: Record<string, any> = {}
-  ): Promise<{
-    success: boolean;
-    data: (Event & { role: string })[];
-    totalPages: number;
-    currentPage: number;
-    totalItems: number;
-  }> => {
-    // בניית query string עם page, limit ושאר המסננים
-    const params = new URLSearchParams({
-      page: page.toString(),
-      pageSize: limit.toString(),
-      ...filters,
-    });
 
-    const response = await fetch(`/api/user/events?${params.toString()}`, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-
-      },
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to fetch user events');
-    }
-
-    const json: UserEventsResponse = await response.json();
-
-    const totalItems = json.total ?? 0;
-    const totalPages = Math.max(1, Math.ceil(totalItems / limit));
-
-    return {
-      success: json.success,
-      data: json.data,
-      totalPages,
-      currentPage: page,
-      totalItems,
-    };
-  },
 
   //אנליטיקות
   getEventsCreatedThisMonth: async (): Promise<any> => {
@@ -333,6 +363,7 @@ export const {
   handleJoinEvent,
   getParticipantsWithDiets,
   getUserEventsWithFilter,
+  updateEventWithImage,
   getEventsCreatedThisMonth,
   getUsersWithManyEvents
 } = eventService;
