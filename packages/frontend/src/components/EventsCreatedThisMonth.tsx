@@ -14,7 +14,7 @@ const EventsCreatedThisMonthAnalytics = () => {
         const response = await getEventsCreatedThisMonth();
         setEventCount(response.eventsCreatedThisMonth);
       } catch (err: any) {
-        console.error('Error fetching events:', err);
+        console.error(t('AnalyticsCard.EventsCreatedThisMonth.fetch_error'), err);
         setError(
           err.response?.data?.error || err.message || t('common.unexpectedError')
         );
@@ -26,7 +26,7 @@ const EventsCreatedThisMonthAnalytics = () => {
   }, [t]);
   return (
     <CardWrapper
-      title={t('AnalyticsCard.CreatedEvents.title') || 'אירועים שנוצרו'}
+      title={t('AnalyticsCard.EventsCreatedThisMonth.title') || 'אירועים שנוצרו'}
       icon={
         <CursorArrowRaysIcon
           className="text-4xl text-green-600"
@@ -45,7 +45,7 @@ const EventsCreatedThisMonthAnalytics = () => {
         )
       }
       description={
-        t('AnalyticsCard.CreatedEvents.description') || 'מספר האירועים שנוצרו החודש'
+        t('AnalyticsCard.EventsCreatedThisMonth.description') || 'מספר האירועים שנוצרו החודש'
       }
     />
   );

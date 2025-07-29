@@ -88,6 +88,10 @@ export async function getMealTrainById(id: string) {
     if (error||!data) throw error;
 const fullMappedEvent = mapKeys<MealTrains>(
     data,
+
+
+
+    
     columnMappings.mealTrains.toCamel as Record<string, keyof MealTrains>
   );
     return {

@@ -1,23 +1,25 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { getShabbatList } from '../../services/shabbatService'; // נניח שזו פונקציה שיכולה לקבל offset ו-limit
 import { ShabbatDataForFrontend } from '@eventix/shared';
-import { useTranslation } from "react-i18next";
 import { useNavigate } from 'react-router-dom';
 import { Tooltip } from 'react-tooltip';
-import ReactTooltip from 'react-tooltip'; 
 import { fetchAuthenticatedUser } from '../../services/usersService';
+import { useTranslation } from "react-i18next";
 
 const SHABBATS_PER_LOAD = 4; // כמה שבתות לטעון בכל לחיצה
-const MAX_LOAD_CLICKS = 6; // הגבלת מקסימום לחיצות
+// const MAX_LOAD_CLICKS = 6; // הגבלת מקסימום לחיצות
 
 const ShabbatMainScreen = () => {
   const [shabbatList, setShabbatList] = useState<ShabbatDataForFrontend[]>([]);
   const [loading, setLoading] = useState(true);
-  const [currentOffset, setCurrentOffset] = useState(0); // מתחילים מ-0
+  // const [currentOffset, setCurrentOffset] = useState(0); // מתחילים מ-0
   const [hasMore, setHasMore] = useState(true); // קובע אם יש עוד נתונים לטעון
-  const [loadClicks, setLoadClicks] = useState(0);
+  // const [loadClicks, setLoadClicks] = useState(0);
   const [reachedEnd, setReachedEnd] = useState(false);
+  // setReachedEnd(false)//!!!הוספה של אילה שכרוב - שלא יהיו אזהרות. אם לא צריך את המשתנה - למחוק
   const navigate = useNavigate();
+  const { t }: { t: (key: string) => string } = useTranslation();
+  // const cases=["GOING","MAYBE","You did'nt signal arrival or hesitation."]
 
   // פונקציית טעינת הנתונים המרכזית
   const fetchData = async (offset: number, limit: number, append: boolean = false) => {
@@ -61,13 +63,13 @@ const ShabbatMainScreen = () => {
     if (hasMore) {
       const offset = shabbatList.length;
       fetchData(offset, SHABBATS_PER_LOAD, true);
-      setLoadClicks(prev => {
-        const next = prev + 1;
-        if (next >= 6) {
-          setReachedEnd(true);
-        }
-        return next;
-      });
+      // setLoadClicks(prev => {
+      //   const next = prev + 1;
+      //   if (next >= 6) {
+      //     setReachedEnd(true);
+      //   }
+      //   return next;
+      // });
     }
   };
 
@@ -79,15 +81,22 @@ const ShabbatMainScreen = () => {
     <div className="bg-gray-100 min-h-screen">
       <header className="bg-white px-5 py-4 border-b sticky top-0 z-10">
         <h1 className="text-xl font-semibold text-center text-gray-800">שבת Planning</h1>
+        <button
+          onClick={() => navigate('/shabbat-profile')}
+          className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-100 text-indigo-700 font-medium text-sm shadow hover:bg-indigo-200 transition"
+        >
+          <span role="img" aria-label="profile">👥</span>
+         {t('ProfileSetting.profile')}
+        </button>
       </header>
 
       <div className="p-4 space-y-6">
         {shabbatList.map((shabbat, index) => (
           <div key={shabbat.dateEnglish || index} className="bg-white rounded-xl shadow-md overflow-hidden">
             <div className="px-5 py-4 border-b">
-              <div className="text-base font-semibold text-gray-800">{shabbat.dateEnglish}</div>
-              <div className="text-sm text-gray-600 font-serif">{shabbat.dateHebrew}</div>
-              <div className="text-sm text-blue-600 font-medium">{shabbat.parasha}</div>
+              <div className="text-base font-semibold text-gray-800">{t(shabbat.dateEnglish)}</div>
+              <div className="text-sm text-gray-600 font-serif">{t(shabbat.dateHebrew)}</div>
+              <div className="text-sm text-blue-600 font-medium">{t(shabbat.parasha)}</div>
             </div>
 
             <div className="px-5 py-3 space-y-4">
@@ -113,14 +122,14 @@ const ShabbatMainScreen = () => {
                     <div
                       className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-800 font-semibold cursor-pointer"
                       data-tooltip-id={`tooltip-confirmed-${index}-${idx}`}
-                      data-tooltip-content={loc.confirmedNames?.length > 0 ? "GOING: " + loc.confirmedNames.join(', ') : 'אין אנשים שאישרו הגעה'}
+                      data-tooltip-content={loc.confirmedNames?.length > 0 ?t('shabbatMainAcreen.going')+": " + loc.confirmedNames.join(', ') :t('shabbatMainAcreen.noGoing') }
                     >
                       {loc.confirmedCount ?? 0}
                     </div>
                     <div
                       className="text-xs px-2 py-1 rounded-full bg-yellow-100 text-yellow-800 font-semibold cursor-pointer"
                       data-tooltip-id={`tooltip-pending-${index}-${idx}`}
-                      data-tooltip-content={loc.pendingNames?.length > 0 ? "MAYBE: " + loc.pendingNames.join(', ') : 'אין אנשים שסימנו התלבטות'}
+                      data-tooltip-content={loc.pendingNames?.length > 0 ?t('shabbatMainAcreen.maybe')+": " + loc.pendingNames.join(', ') :t('shabbatMainAcreen.noMaybe') }
                     >
                       {loc.pendingCount ?? 0}
                     </div>
@@ -144,13 +153,13 @@ const ShabbatMainScreen = () => {
                       data-tooltip-id={`tooltip-status-${index}-${idx}`}
                       data-tooltip-content={
                         loc.myStatus === 'going'
-                          ? 'GOING'
+                          ?t('shabbatMainAcreen.going')
                           : loc.myStatus === 'tentative'
-                            ? 'MAYBE'
-                            : 'לא סימנת הגעה או התלבטות'
+                            ? t('shabbatMainAcreen.maybe')
+                            :t('shabbatMainAcreen.noSignal')
                       }
                     >
-                      {"my status"}
+                      {t('shabbatMainAcreen.status')}
                     </div>
 
                   </div>
@@ -159,7 +168,7 @@ const ShabbatMainScreen = () => {
             </div>
 
             <div className="text-center text-xs text-gray-500 py-2 bg-gray-100">
-              Tap to see details and decide
+              {t('shabbatMainAcreen.tapDecide')}
             </div>
           </div>
         ))}
@@ -170,11 +179,11 @@ const ShabbatMainScreen = () => {
             className={`bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-full transition duration-300 ease-in-out
       ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
-            {loading ? 'טוען...' : 'טען עוד שבתות'}
+            {loading ? t('shabbatMainAcreen.loading')+"...": t('shabbatMainAcreen.load')}
           </button>
         ) : (
           <p className="bg-blue-200 text-blue-800 font-bold py-2 px-4 rounded-full text-center mt-4">
-            הגעת לסוף הרשימה
+           {t('shabbatMainAcreen.endList')}
           </p>
         )}
 
@@ -214,11 +223,11 @@ const getIconColor = (type: string) => {
   }
 };
 
-const getPeopleCountStyle = (status: string) => {
-  if (status === 'confirmed') return 'bg-blue-100 text-blue-700';
-  if (status === 'tentative') return 'bg-yellow-100 text-yellow-700';
-  return 'bg-gray-200 text-gray-800';
-};
+// const getPeopleCountStyle = (status: string) => {
+//   if (status === 'confirmed') return 'bg-blue-100 text-blue-700';
+//   if (status === 'tentative') return 'bg-yellow-100 text-yellow-700';
+//   return 'bg-gray-200 text-gray-800';
+// };
 
 const getMyStatusStyle = (status: string) => {
   switch ((status || '').toLowerCase()) {
