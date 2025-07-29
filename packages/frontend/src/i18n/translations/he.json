@@ -96,6 +96,7 @@
     "password_changed": "הסיסמה שונתה בהצלחה!"
   },
   "signupForm": {
+    "title": "הרשמה",
     "username": "שם",
     "email": "אימייל",
     "password": "סיסמה",
@@ -778,7 +779,7 @@
     "step_1_title": "שיתוף מיקום",
     "step_2_title": "שיתוף התכניות שלך",
     "step": "שלב",
-    "Friend’s View": "תצוגת חבר",
+    "Friend's View": "תצוגת חבר",
     "Location": "מיקום",
     "Connect to My Locations": "חבר למיקומים שלי",
     "locations matches": " איזה מהמיקומים שלי מתאים למיקום זה?",

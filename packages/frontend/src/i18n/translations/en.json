@@ -85,7 +85,7 @@
     "password_changed": "Password changed successfully!"
   },
   "signupForm": {
-    "title": "Signup Form",
+    "title": "Sign Up",
     "username": "Name",
     "email": "Email",
     "password": "Password",
