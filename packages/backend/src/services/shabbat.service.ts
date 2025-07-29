@@ -1,7 +1,7 @@
 import { getUpcomingShabbatsFromCalendar } from './calendar.service';
 import { supabase } from './database.service';
 import moment from 'moment-timezone';
-import { ShabbatDataForFrontend, LocationDataForFrontend, SharedLocationConnection } from '@eventix/shared';
+import { ShabbatDataForFrontend, LocationDataForFrontend } from '@eventix/shared';
 import { getAccountIdByUserId } from '../services/users.service';
 type SharedLocation = {
     id: string;
@@ -29,6 +29,21 @@ type ConnectionFull = {
         id: string;
         name: string;
     } | null;
+};
+export type SharedLocationConnection = {
+  id: string;
+  created_at: string;
+
+  location_b: {
+    id: string;
+    name: string;
+    address: string;
+  };
+
+  account_b: {
+    id: string;
+    name: string;
+  };
 };
 export const shabbatService = {
     getAllUpcomingShabbats: async (

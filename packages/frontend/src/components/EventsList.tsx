@@ -17,6 +17,8 @@ import eventService, { EventFilterOptions, SortBy, SortDir } from '../services/e
 import EventCard from './EventCard';
 import DietaryRestrictionsManager from './DietaryRestrictionsManager';
 import { Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, InputLabel, ListItemIcon, MenuItem, Select, TextField } from '@mui/material';
+import { fetchAuthenticatedUser } from '../services/usersService';
+import EventCreateModeDialog from './templatesDialog';
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
 
