@@ -123,7 +123,9 @@ function EventsList() {
       try {
         const user = await fetchAuthenticatedUser();
         setCurrentUserId(user?.id);
-        setIsAdmin((user as any)?.isAdmin); // ודאי שהשרת מחזיר isAdmin
+        setIsAdmin(user?.role === 'administrator');
+        console.log(isAdmin)
+
       } catch (err) {
         console.error('Failed to fetch current user', err);
       }
