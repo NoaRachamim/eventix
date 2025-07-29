@@ -91,6 +91,7 @@
     "password_changed": "הסיסמה שונתה בהצלחה!"
   },
   "signupForm": {
+    "title": "הרשמה",
     "username": "שם",
     "email": "אימייל",
     "password": "סיסמה",
@@ -119,37 +120,26 @@
       "success": "ההרשמה בוצעה בהצלחה!",
       "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
       "emailExists": "האימייל כבר רשום. נא להתחבר",
-      "error": "שגיאה בהתחברות עם גוגל",
-      "strength": {
-        "passwordStrengthLabel": {
-          "label": "חוזק סיסמה",
-          "weak": "חלשה",
-          "medium": "בינונית",
-          "strong": "חזקה"
-        },
-        "dietary": {
-          "label": "מגבלות תזונתיות:",
-          "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
-        },
-        "google": {
-          "success": "ההרשמה בוצעה בהצלחה!",
-          "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
-          "emailExists": "האימייל כבר רשום. נא להתחבר",
-          "error": "שגיאה בהתחברות עם גוגל"
-        }
-      },
-      "errors": {
-        "usernameRequired": "נא להזין שם",
-        "emailRequired": "נא להזין אימייל",
-        "invalidEmail": "אימייל לא תקין",
-        "passwordRequired": "נא להזין סיסמה",
-        "passwordMin": "הסיסמה צריכה לכלול לפחות 8 תווים",
-        "passwordUppercase": "הסיסמה חייבת לכלול לפחות אות גדולה אחת",
-        "passwordSpecial": "הסיסמה חייבת לכלול לפחות תו מיוחד אחד",
-        "confirmPasswordRequired": "נא לאשר את הסיסמה",
-        "passwordsMismatch": "הסיסמאות לא תואמות",
-        "languageRequired": "יש לבחור שפה"
+      "error": "שגיאה בהתחברות עם גוגל"
+    },
+    "strength": {
+      "passwordStrengthLabel": {
+        "label": "חוזק סיסמה",
+        "weak": "חלשה",
+        "medium": "בינונית",
+        "strong": "חזקה"
       }
+    },
+    "errors": {
+      "usernameRequired": "נא להזין שם",
+      "emailRequired": "נא להזין אימייל",
+      "invalidEmail": "אימייל לא תקין",
+      "passwordRequired": "נא להזין סיסמה",
+      "passwordMin": "הסיסמה צריכה לכלול לפחות 8 תווים",
+      "passwordUppercase": "הסיסמה חייבת לכלול לפחות אות גדולה אחת",
+      "passwordSpecial": "הסיסמה חייבת לכלול לפחות תו מיוחד אחד",
+      "confirmPasswordRequired": "נא לאשר את הסיסמה",
+      "passwordsMismatch": "הסיסמאות לא תואמות"
     },
     "imageUploader": {
       "uploadTooltip": "לחץ כדי להעלות תמונה",
@@ -609,11 +599,11 @@
   "ExportMenuButton": {
     "export_options": "אפשרויות ייצוא",
     "choose_how": "בחר כיצד לייצא את התפריט",
-    "copy_json": "📋 העתק כ-JSON",
+    "copy_json": " העתק כ-JSON",
     "copy_json_desc": "העתקת נתונים למחשב",
-    "download_json": "📄 הורד כ-JSON",
+    "download_json": " הורד כ-JSON",
     "download_json_desc": "קובץ מלא למפתחים",
-    "export_sheets": "📊 ייצוא ל-Google Sheets",
+    "export_sheets": " ייצוא ל-Google Sheets",
     "export_sheets_desc": "צור גיליון בדרייב"
   },
   "MenuSuggestions": {
@@ -772,19 +762,30 @@
     "address":"כתובת",
     "loading":"טוען פרטי ארוחה...",
     "no_notes":"לא הוזנו הערות",
-    "you_provide": "אתם מספקים ב"
+    "you_provide": "אתם מספקים ב",
+    "thank_you": "תודות",
+    "send_emails_question":"האם אתה בטוח שברצונך לשלוח את המייל למתנדבים?",
+    "send_emails_text":"שליחת מייל תודה למתנדבים בארוחה זו.",
+    "send_emails_confirm":"כן, שלח את המייל",
+    "send_emails_cancel":"ביטול",
+    "send_emails_success":"הצלחה!",
+    "send_emails_success_text":"המייל נשלח בהצלחה לכל המתנדבים.",
+    "send_emails_cancel_text":"הפעולה בוטלה.",
+    "send_emails_error":"שגיאה",
+    "send_emails_error_text":"נפלה שגיאה בשליחת המיילים."
   },
   "MealTrainDetails": {
     "mealTrain_details": "פרטי הארוחה",
     "loading": "טוען...",
     "error_loading": "שגיאה בטעינת פרטי הארוחה",
-    "not_found": "הארוחה לא נמצאה"
+    "not_found": "הארוחה לא נמצאה",
+    "back_to_meal_trains": "חזרה לרכבות הארוחות"
   },
   "ShareLocationSecond": {
     "step_1_title": "שיתוף מיקום",
     "step_2_title": "שיתוף התכניות שלך",
     "step": "שלב",
-    "Friend’s View": "תצוגת חבר",
+    "Friend's View": "תצוגת חבר",
     "Location": "מיקום",
     "Connect to My Locations": "חבר למיקומים שלי",
     "locations matches": " איזה מהמיקומים שלי מתאים למיקום זה?",
@@ -944,5 +945,35 @@
     "checklist_additional_locations": "נוספו {{count}} מיקומים נוספים",
     "checklist_ready_to_share": "מוכנים לשיתוף עם חברים",
     "start_planning_button": "התחילו לתכנן את השבת הזו"
+  },
+  "MealTrainJoin": {
+    "invit": "הוזמנתם לרכבת ארוחות",
+    "join__message": "חבר שלכם הזמין אתכם להצטרף לרכבת ארוחות ולעזור למשפחה הזקוקה לתמיכה",
+    "family": "משפחת",
+    "days": "ימים",
+    "childrens": "ילדים",
+    "adults": "מבוגרים",
+    "preferreddelivery": "משלוח מועדף",
+    "notDlivery": "No delivery time selected",
+    "wantsHelp": "רוצה לעזור!",
+    "seeDetails": "רק לראות פרטים",
+    "chooseDate": "בחרו תאריך",
+    "available": "זמין",
+    "occupied": "תפוס"
+  },
+  "ShowMenu":{
+    "removeU":"האם אתה בטוח שברצונך לעזוב את האירוע?",
+    "removeAttendee":" האם אתה בטוח שברצונך להסיר את {{name}}?",
+    "removeSuccess":"המחיקה בוצעה בהצלחה",
+    "removeError":"אירעה שגיאה במחיקה"
+  },
+  "AnalyticsActiveMealTRain":{
+    "title":"מספר הארוחות הפעילות",
+    "description":"מספר הארוחות שעדין לא נמסרו וניתן לקחת בהן חלק"
+  },
+   "volunteers": {
+    "title": "סה\"כ מתנדבים החודש",
+    "description": "מספר המתנדבים שהתנדבו החודש",
+    "error": "אירעה שגיאה בעת שליפת מתנדבים"
   }
 }

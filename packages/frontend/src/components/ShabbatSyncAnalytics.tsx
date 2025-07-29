@@ -44,7 +44,7 @@ const ShabbatSyncAnalytics = () => {
                         </span>
                     ) : (
                         <span className="text-4xl font-bold text-gray-800">
-                            {count !== null ? count : t('common.noData')}
+                           {count ?? 0}
                         </span>
                     )
                 }

@@ -1,5 +1,5 @@
 
-import { MenuAction, User } from "@eventix/shared";
+import { MealTrainDates, MenuAction, User } from "@eventix/shared";
 export const columnMappings = {
 meal_train:{
   toCamel:{
@@ -14,6 +14,7 @@ meal_train:{
     admin_user_id: 'adminUserId',
     share_token:'shareToken',
     created_at:'createdAt' ,
+    Image:'Image'
    
   },
   toSnake:{
@@ -27,7 +28,8 @@ meal_train:{
     deliveryTime: 'delivery_time',
     adminUserId: 'admin_user_id',
      createdAt:'created_at',
-       shareToken:'share_token'
+       shareToken:'share_token',
+       Image:'Image'
     
   }
 },
@@ -41,7 +43,7 @@ meal_trains_date:{
   notes: 'notes',
   reminder_days:'reminderDays',
   created_at: 'createdAt'
-  },
+  }as Record<string, keyof MealTrainDates>, 
   toSnake:{
    mealTrainId:'meal_train_id',
   date: 'date',
@@ -51,7 +53,7 @@ meal_trains_date:{
   notes: 'notes',
   reminderDays:'reminder_days',
   createdAt: 'created_at'
-  }
+  } as Record<keyof MealTrainDates, string>,
 },
     user_events:{
  toSnake: {
@@ -229,7 +231,7 @@ mealTrains:{
     adminUserId: 'admin_user_id',
     shareToken: 'share_token',
     createdAt: 'created_at',
-    photo: 'photo',
+    Image: 'Image',
 
     } as const,
     toCamel: {
@@ -246,7 +248,7 @@ mealTrains:{
       admin_user_id: 'adminUserId',
       share_token: 'shareToken',
       created_at: 'createdAt',
-      photo: 'photo',
+      Image: 'Image',
     } as const,
     
 }
