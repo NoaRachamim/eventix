@@ -18,6 +18,7 @@ import Form from './Form'; // <-- c'est ton vrai composant de formulaire
 import FormTailwind from './Form'; // ייבוא הטופס
 
 import { FaUserCircle } from 'react-icons/fa';
+import DietaryRestrictionsManager from './DietaryRestrictionsManager';
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const UserIcon = FaUserCircle as React.FC;
@@ -35,6 +36,7 @@ function EventsList() {
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false); // מצב חדש לניהול פתיחת הטופס
   const [showCreateModeDialog, setShowCreateModeDialog] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [templateToUse, setTemplateToUse] = useState<Partial<EventTemplate> | null>(null);
   const { t }: { t: (key: string) => string } = useTranslation();
   const navigate = useNavigate();
@@ -125,6 +127,7 @@ function EventsList() {
       try {
         const user = await fetchAuthenticatedUser();
         setCurrentUserId(user?.id);
+        setIsAdmin((user as any)?.isAdmin); // ודאי שהשרת מחזיר isAdmin
       } catch (err) {
         console.error('Failed to fetch current user', err);
       }
@@ -188,6 +191,14 @@ function EventsList() {
             }}
           />
         </div>
+        
+        {/*  ניהול מגבלות תזונה */}
+        {isAdmin && (
+          <div className="my-8">
+            <DietaryRestrictionsManager isAdmin={true} />
+          </div>
+        )}
+
         {isFormOpen && (
           <Form
             onClose={() => {
@@ -433,8 +444,8 @@ function EventsList() {
                   onClick={() => loadEvents(currentPage - 1)}
                   disabled={currentPage === 1}
                   className={`px-4 py-1 rounded ${currentPage === 1
-                      ? 'text-gray-400 cursor-not-allowed'
-                      : 'hover:bg-gray-100'
+                    ? 'text-gray-400 cursor-not-allowed'
+                    : 'hover:bg-gray-100'
                     }`}
                 >
                   {t('EventList.previous')}
@@ -443,10 +454,10 @@ function EventsList() {
                 {(() => {
                   const pages: number[] = [];
                   const maxVisiblePages = 5;
-                  
+
                   // תמיד להציג את העמוד הראשון
                   pages.push(1);
-                  
+
                   // אם יש יותר מ-5 עמודים, נציג רק 5 ראשונים + העמוד הנוכחי + העמוד האחרון
                   if (totalPages <= maxVisiblePages) {
                     // אם יש 5 עמודים או פחות, נציג את כולם
@@ -457,34 +468,34 @@ function EventsList() {
                     // אם יש יותר מ-5 עמודים
                     let startPage = Math.max(2, currentPage - 2);
                     let endPage = Math.min(totalPages - 1, currentPage + 2);
-                    
+
                     // וודא שאנחנו מציגים לפחות 5 עמודים ראשונים
                     if (currentPage <= 3) {
                       endPage = Math.min(totalPages - 1, maxVisiblePages);
                     }
-                    
+
                     // וודא שאנחנו מציגים לפחות 5 עמודים אחרונים
                     if (currentPage >= totalPages - 2) {
                       startPage = Math.max(2, totalPages - maxVisiblePages + 1);
                     }
-                    
+
                     // הוסף עמודים בין הראשונים לאחרונים
                     for (let i = startPage; i <= endPage; i++) {
                       if (!pages.includes(i)) {
                         pages.push(i);
                       }
                     }
-                    
+
                     // הוסף את העמוד האחרון אם הוא לא כבר ברשימה
                     if (!pages.includes(totalPages)) {
                       pages.push(totalPages);
                     }
                   }
-                  
+
                   // הוסף "..." אם יש פערים
                   const finalPages: JSX.Element[] = [];
                   for (let i = 0; i < pages.length; i++) {
-                    if (i > 0 && pages[i] - pages[i-1] > 1) {
+                    if (i > 0 && pages[i] - pages[i - 1] > 1) {
                       finalPages.push(
                         <span key={`ellipsis-${i}`} className="px-2 text-gray-500">
                           ...
@@ -496,15 +507,15 @@ function EventsList() {
                         key={pages[i]}
                         onClick={() => loadEvents(pages[i])}
                         className={`${getPaginationBtnClass()} rounded ${currentPage === pages[i]
-                            ? 'font-bold underline text-blue-600'
-                            : 'text-gray-700 hover:bg-gray-100'
+                          ? 'font-bold underline text-blue-600'
+                          : 'text-gray-700 hover:bg-gray-100'
                           }`}
                       >
                         {pages[i]}
                       </button>
                     );
                   }
-                  
+
                   return finalPages;
                 })()}
 
@@ -512,8 +523,8 @@ function EventsList() {
                   onClick={() => loadEvents(currentPage + 1)}
                   disabled={currentPage === totalPages}
                   className={`px-4 py-1 rounded ${currentPage === totalPages
-                      ? 'text-gray-400 cursor-not-allowed'
-                      : 'hover:bg-gray-100'
+                    ? 'text-gray-400 cursor-not-allowed'
+                    : 'hover:bg-gray-100'
                     }`}
                 >
                   {t('EventList.next')}

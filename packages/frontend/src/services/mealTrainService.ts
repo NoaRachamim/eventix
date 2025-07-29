@@ -5,8 +5,6 @@ import { MealTrainWithDates, MealTrainWithRole } from '@eventix/shared/src';
 //סילשתי כי לא היו בשימוש:
 // import { c } from 'framer-motion/dist/types.d-Bq-Qm38R';
 // import axios from 'axios';
-
-
 const backendUrl = process.env.REACT_APP_BACKEND_URL;
 
  export const MealTrainService ={
@@ -38,5 +36,10 @@ const backendUrl = process.env.REACT_APP_BACKEND_URL;
     console.log('MealTrainService getMyMealForTrain response:', response);
     return response;
   },
+
+  getWithVolunteers: async (): Promise<{ count: number }> => {
+  const response = await getRequest<{ count: number }>('/meal_train/with-volunteers');
+  return response;
+},
 
 }

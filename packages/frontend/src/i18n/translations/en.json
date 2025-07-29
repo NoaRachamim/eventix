@@ -633,11 +633,11 @@
   "ExportMenuButton": {
     "export_options": "Export Options",
     "choose_how": "Choose how to export your menu",
-    "copy_json": ":clipboard: Copy as JSON",
+    "copy_json": "Copy as JSON",
     "copy_json_desc": "Structured data to clipboard",
-    "download_json": ":page_facing_up: Download as JSON",
+    "download_json": "Download as JSON",
     "download_json_desc": "Full data for developers",
-    "export_sheets": ":bar_chart: Export to Google Sheets",
+    "export_sheets": "Export to Google Sheets",
     "export_sheets_desc": "Create spreadsheet in Drive"
   },
   "ProfileSetting": {
@@ -760,17 +760,7 @@
       "nameAndCategoryRequired": "Dish name and category are required fields",
       "eventIdRequired": "eventId is a required field",
       "userIdRequired": "userId is a required field",
-      "serverError": "Error submitting to server",
-      "ExportMenuButton": {
-        "export_options": "Export Options",
-        "choose_how": "Choose how to export your menu",
-        "copy_json": ":clipboard: Copy as JSON",
-        "copy_json_desc": "Structured data to clipboard",
-        "download_json": ":page_facing_up: Download as JSON",
-        "download_json_desc": "Full data for developers",
-        "export_sheets": ":bar_chart: Export to Google Sheets",
-        "export_sheets_desc": "Create spreadsheet in Drive"
-      }
+      "serverError": "Error submitting to server"
     }
   },
   "MealEventView": {
@@ -951,5 +941,10 @@
     "removeAttendee":"Are you sure you want to remove {{name}}?",
     "removeSuccess":"The deletion was successful",
     "removeError":"An error occurred while deleting"
+  },
+  "volunteers": {
+    "title": "Total Volunteers This Month",
+    "description": "Number of volunteers who volunteered this month",
+    "error": "An error occurred while fetching volunteers"
   }
 }
