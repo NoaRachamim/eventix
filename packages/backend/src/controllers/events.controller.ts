@@ -294,7 +294,7 @@ createEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
     }
 
     // שלב עדכון האירוע
-    const updatedEvent = await updateEvent(eventId, updates, userId,userRole);
+    const updatedEvent = await updateEvent(eventId, updates, userId);
     const response: EventResponse = { success: true, data: updatedEvent };
     res.json(response);
   } catch (error: any) {

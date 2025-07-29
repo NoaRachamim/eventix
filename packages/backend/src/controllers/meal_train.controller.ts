@@ -7,15 +7,15 @@ import { JwtPayload } from '@supabase/supabase-js';
 import { sendMail } from '../services/email.Service';
 
 export const MealTrainController = {
- getMealTrains:async(req: Request, res: Response)=> {
-  try {
-    const userId = (req as any).user.userId;
-    const mealTrains = await getMealTrainsForUser(userId);
-    res.json(mealTrains);
-  } catch (err) {
-    res.status(500).json({ error: (err as Error).message });
-  }
-},
+  getMealTrains: async (req: Request, res: Response) => {
+    try {
+      const userId = (req as any).user.userId;
+      const mealTrains = await getMealTrainsForUser(userId);
+      res.json(mealTrains);
+    } catch (err) {
+      res.status(500).json({ error: (err as Error).message });
+    }
+  },
 
 
   getMealTrainById: async (req: Request, res: Response) => {
@@ -63,22 +63,8 @@ export const MealTrainController = {
       res.status(500).json({ message: 'Server error' });
     }
   },
-  getMealTrainById: async (req: Request, res: Response) => {
-    try {
-      // מהאימות      
-      const mealTrainId = req.params.mealTrainId;
-      const mealTrain = await getMealTrainById(mealTrainId);
-      if (!mealTrain) {
-        return res.status(404).json({ message: ' mealTrain not found' });
-      }
-      res.json(mealTrain);
-    }
-    catch
-    (error) {
-      console.error(error); res.status(500).json({ message: 'Server error' });
-    }
-  },
-    createMealTrainController: async (req: Request, res: Response<MealTrainResponse>) => {
+ 
+  createMealTrainController: async (req: Request, res: Response<MealTrainResponse>) => {
     try {
       const {
         name,
@@ -92,7 +78,7 @@ export const MealTrainController = {
         adminUserId,
         shareToken,
         createdAt,
-
+        Image
       } = req.body;
 
       // בדיקה בסיסית של קלט
@@ -135,22 +121,22 @@ export const MealTrainController = {
   },
 
 
-getWithVolunteers: async (req: Request, res: Response) => {
-        try {
-            const token = req.cookies.accessToken;
-            if (!token) {
-                return res.status(401).json({ error: 'Missing token' });
-            }
+  getWithVolunteers: async (req: Request, res: Response) => {
+    try {
+      const token = req.cookies.accessToken;
+      if (!token) {
+        return res.status(401).json({ error: 'Missing token' });
+      }
 
-            const count = await getMealTrainWithVolunteers();
-            res.status(200).json({ count });
+      const count = await getMealTrainWithVolunteers();
+      res.status(200).json({ count });
 
-        } catch (error: any) {
-            console.error('Error fetching meal train data:', error);
-            res.status(500).json({ error: 'Failed to fetch meal train data' });
-        }
-    },
-     async getMealTrainDates(req: Request, res: Response) {
+    } catch (error: any) {
+      console.error('Error fetching meal train data:', error);
+      res.status(500).json({ error: 'Failed to fetch meal train data' });
+    }
+  },
+  async getMealTrainDates(req: Request, res: Response) {
     try {
       const { mealTrainId } = req.params;
       const dates = await getMealTrainDatesByTrainId(mealTrainId);

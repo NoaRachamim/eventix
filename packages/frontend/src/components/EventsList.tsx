@@ -102,7 +102,7 @@ function EventsList() {
     });
     if (!result.isConfirmed) return;
     try {
-      await eventsService.delete(id);
+      await eventService.delete(id);
       await loadEvents();
       toast.success(t('EventList.delete success'), { position: 'top-center', autoClose: 2500 });
     } catch (err) {

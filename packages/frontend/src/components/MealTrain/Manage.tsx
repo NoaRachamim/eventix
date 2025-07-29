@@ -184,6 +184,7 @@ const Manage = () => {
                     startDate: new Date(data.startDate),
                     endDate: new Date(data.endDate),
                     createdAt: data.createdAt ? new Date(data.createdAt) : new Date(),
+                      Image: data.Image ?? "", // הוסיפי
                 });
             } catch (error) {
                 console.error("Erreur lors de la récupération du mealTrain:", error);
