@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import CardWrapper from '../CardWrapper';
-import { MealTrainService } from '../../services/mealTrainService';
+import CardWrapper from './CardWrapper';
+import { MealTrainService } from '../services/mealTrainService';
 import { FaUsers } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 
