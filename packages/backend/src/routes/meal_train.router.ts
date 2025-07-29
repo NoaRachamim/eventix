@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import express, { Router } from 'express';
 import { MealTrainController } from '../controllers/meal_train.controller';
 import { authMiddleware } from '../middlewares/authMiddleware';
 
