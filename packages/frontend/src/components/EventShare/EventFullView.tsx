@@ -5,7 +5,8 @@ import { getMenuActionsByEventId } from '../../services/menuActionService';
 import i18n from '../../i18n/i18n';
 import { AssignedMenuItem } from '@eventix/shared';
 import { useNavigate, useParams } from 'react-router-dom';
-import  { jwtDecode }  from 'jwt-decode';
+import { jwtDecode } from 'jwt-decode';
+import { log } from 'node:console';
 
 const tdStyle: React.CSSProperties = {
   padding: '10px',
@@ -51,6 +52,8 @@ function MealEventView() {
   const navigate = useNavigate();
   useEffect(() => {
     if (token) {
+      console.log("טוקן בפרונט לפני", token);
+
       try {
         const decoded = jwtDecode<TokenPayload>(token);
         setEventId(decoded.eventId);
@@ -124,34 +127,66 @@ const handleJoin = async () => {
   setLoading(true);
   setError(null);
   setSuccessMessage(null);
+
   try {
     const response = await handleJoinEvent(token);
-    if (response?.status === 201) {
-      setSuccessMessage(':tada: הצטרפת בהצלחה! נשלח אליך מייל אישור...');
+    const status = response?.status;
+
+    if (status === 409) {
+      setSuccessMessage('אתה רשום כבר. נעביר אותך לאירוע בעוד 5 שניות...');
       setTimeout(() => {
         navigate(`/event/${eventId}`);
-      }, 10000);
-    } else if (response?.status === 202) {
-      setSuccessMessage(':hourglass_flowing_sand: האירוע מלא כרגע. נרשמת לרשימת ההמתנה, ונשלח אליך מייל. נחזיר אותך לדף האירוע בעוד 10 שניות...');
+      }, 5000);
+    } else if (status === 201) {
+      setSuccessMessage('הצטרפת בהצלחה🎉🎉!ונשלך אליך מייל עכשיו אם סימנת אישור קבלת מיילים נעביר אותך לאירוע בעוד 5 שניות...');
       setTimeout(() => {
         navigate(`/event/${eventId}`);
-      }, 10000);
+      }, 5000);
+    } else if (status === 202) {
+      setSuccessMessage('הצטרפת לרשימת ההמתנה. נעביר אותך לרשימת האירועים בעוד 5 שניות...');
+      setTimeout(() => {
+        navigate('/events');
+      }, 5000);
     } else {
-      setSuccessMessage('הצטרפות בוצעה בהצלחה!');
+      const errorText = `שגיאה לא צפויה. סטטוס: ${status}, הודעה: ${response?.message}`;
+      console.error(errorText);
+      setError(`${errorText} נעביר אותך לעמוד האירועים בעוד 5 שניות...`);
+      setTimeout(() => {
+        navigate('/events');
+      }, 5000);
     }
   } catch (err: any) {
-    setError(err.message || 'שגיאה בעת ההצטרפות');
+    console.error('שגיאה ב-catch:', err);
+    let errorMsg = 'שגיאה בעת ההצטרפות';
+    if (err.response) {
+      try {
+        const serverMsg = await err.response.text?.();
+        errorMsg = `שגיאת שרת: ${serverMsg || err.message}`;
+      } catch (e) {
+        errorMsg = `שגיאת שרת: ${err.message}`;
+      }
+    } else {
+      errorMsg = err.message || 'שגיאה בעת ההצטרפות';
+    }
+
+    setError(`${errorMsg} נעביר אותך לעמוד האירועים בעוד 5 שניות...`);
+    setTimeout(() => {
+      navigate('/events');
+    }, 5000);
   } finally {
     setLoading(false);
   }
 };
- const handleDecline = () => {
-  setError(null);
-  setSuccessMessage('החלטת לא להצטרף. נחזיר אותך למסך הראשי בעוד 5 שניות...');
-  setTimeout(() => {
-    navigate('/events');
-  }, 5000); // 5 שניות
-};
+
+
+
+  const handleDecline = () => {
+    setError(null);
+    setSuccessMessage('החלטת לא להצטרף. נחזיר אותך למסך הראשי בעוד 5 שניות...');
+    setTimeout(() => {
+      navigate('/events');
+    }, 5000); // 5 שניות
+  };
   return (
     <div style={{ direction }}>
       <div style={{ maxWidth: 800, margin: '0 auto', padding: 30 }}>

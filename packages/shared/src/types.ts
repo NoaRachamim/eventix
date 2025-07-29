@@ -246,6 +246,14 @@ export interface MenuActionsResponse extends BaseResponse {
 export interface MenuActionResponse extends BaseResponse {
   data: MenuAction;
 }
+
+// export interface Location {
+//   id: string;
+//   accountId: string;
+//   name: string;
+//   address: string;
+//   location_type: LocationType;
+// }
 export interface OnboardingInput {
   name: string;
   email: string;
@@ -261,6 +269,8 @@ export interface OnboardingInput {
     location_type?: LocationType; // :white_check_mark: הוספת location_type
   }[];
 }
+//# sourceMappingURL=types.d.ts.map
+
 // מייצג משתתף בארוע עם העדפת התזונה שלו
 export interface Attendee {
   id: string;
@@ -378,6 +388,21 @@ export interface Location {
   address: string;
   location_type: 'home' | 'parents' | 'inlaws' | 'other';  // שים לב: location_type
 }
+export type SharedLocationConnection = {
+  id: string;
+  created_at: string;
+
+  location_b: {
+    id: string;
+    name: string;
+    address: string;
+  };
+
+  account_b: {
+    id: string;
+    name: string;
+  };
+};
 
 export interface MealTrainWithDates extends MealTrains {
   meal_train_dates: MealTrainDates[];
