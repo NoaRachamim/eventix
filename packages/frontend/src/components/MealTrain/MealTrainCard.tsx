@@ -10,6 +10,8 @@ export function formatDateRange(startDate: Date | string, endDate: Date | string
     const start = typeof startDate === 'string' ? new Date(startDate) : startDate;
     const end = typeof endDate === 'string' ? new Date(endDate) : endDate;
 
+    if (!startDate || !endDate) return '---';
+
     if (isNaN(start.getTime()) || isNaN(end.getTime())) return '---';
 
     const locale = language.startsWith('he') ? he : enUS;
