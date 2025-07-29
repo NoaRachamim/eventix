@@ -21,10 +21,14 @@ import LoginPage from './components/LoginPage';
 import MealsStatisticsCard from './components/MealsStatistics';
 import MenuDisplay from './components/MenuDisplay';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
-import NavBar from './components/NavBar';
-import JoinAccountPage from './components/Shabatix/JoinAccount';
-import ProfileSettings from './components/Shabatix/ProfileSetting';
+
+import UserEventsList from './components/EventUserList';
+
 import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
+import NavBar from './components/NavBar';
+
+import ProfileSettings from './components/Shabatix/ProfileSetting';
+
 import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
 import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
 import ShabbatStatisticsCard from './components/ShabbatStatistics';
@@ -34,6 +38,8 @@ import MealTrainScreen from './components/MealTrain/MealTrainScreen';
 import MealTrainDetails from './components/MealTrain/MealTrainDetails';
 import MyMealInfo from './components/MealTrain/MyMealInfo';
 import MealTrainForm from './components/MealTrainForm';
+import JoinAccountPage from './components/Shabatix/JoinAccount';
+import Manage from './components/MealTrain/Manage';
 // i18n Configuration
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
@@ -108,6 +114,7 @@ function App() {
               <Route path="/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/shabbat-profile" element={<ProfileSettings />} />
+              <Route path="/meal-train" element={<MealTrainForm />} />
               <Route path="/mealTrain" element={<MealTrainScreen />} />
               <Route path="/meal-trains/:mealTrainId" element={<MealTrainDetails />} />
               <Route path="/meal-trains/:mealTrainId/my-hosting" element={<MyMealInfo />} />
@@ -135,10 +142,14 @@ function App() {
               <Route path="/events-statistics" element={<EventStatisticsCard />} />
               <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />
               <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
+              <Route path="/my-events" element={<UserEventsList />} />
+ <Route path="/graph" element={<AcquisitionChart />} />
+  {/* נתיב לגרף רכישה */}
+{/* **הוספה: ראוט עבור MonthlyActiveUsersCard אם הוא דף נפרד** */}
               <Route path="/graph" element={<AcquisitionChart />} /> {/* נתיב לגרף רכישה */}
               {/* **הוספה: ראוט עבור MonthlyActiveUsersCard אם הוא דף נפרד** */}
               {/* <Route path="/monthly-active-users-card" element={<MonthlyActiveUsersCard />} /> */}
-
+              <Route path="/meal-trains/:mealTrainId/manage" element={<Manage />} />
               {/* ראוטים נוספים */}
               <Route path="/events" element={<EventsList />} />
               {/* **חובה: ראוט 404 - חייב להיות האחרון ברשימה** */}

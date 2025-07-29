@@ -34,3 +34,14 @@ export const getAuthenticatedUser = async (): Promise<User> => {
   if (response.success && response.user) return response.user;
   throw new Error("Failed to fetch user");
 };
+export const uploadProfileImage = async (userId: string, file: File) => {
+  const formData = new FormData();
+  formData.append('file', file);
+  const res = await fetch(`/api/users/${userId}/image`, {
+    method: 'POST',
+    body: formData,
+  });
+  const data = await res.json();
+  if (data.success) return data.imageUrl;
+  throw new Error(data.message || 'Failed to upload image');
+};

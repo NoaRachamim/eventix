@@ -20,9 +20,13 @@ export const fetchWeeklyActiveAccounts = async (): Promise<any> => {
   }
 };
 
+
+export const activeMealTRain = async (): Promise<{ activeMealTrains: number }> => {
+  return await getRequest<{ activeMealTrains: number }>('/analytics/numActiveTrains');
+};
   
 export const fetchPlansThisWeek = async (): Promise<any> => {
-  const response = await getRequest<any>('/statistics/plans-this-week');
+  const response = await getRequest<number>('/analytics/plans-this-week');
   if (response) {
     return response;
   } else {
