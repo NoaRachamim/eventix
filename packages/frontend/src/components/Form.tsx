@@ -168,7 +168,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess, templateData }) => {
       }
    
 
-     const response =eventService.createEvent(formDataToSend);
+     const response =await eventService.createEvent(formDataToSend);
       toast.success(t('EditEvent.create event'), {
         position: 'top-center',
         autoClose: 2500,
