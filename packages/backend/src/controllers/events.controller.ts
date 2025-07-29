@@ -46,8 +46,8 @@ export const eventsController = {
 
     try {
       //ברגד שיהיה middleWare מסודר
-      // const userId = req.user?.userId;
-      const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba'
+      const userId = req.user?.userId;
+      //const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba'
       const eventId = req.params.id
       // const userFlag=req.params?.flag? req.params.flag : false
       const checkAuth = req.query.checkAuth !== 'false';

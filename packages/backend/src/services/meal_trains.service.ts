@@ -5,6 +5,7 @@ import { BaseResponse, MealTrainDates, MealTrainResponse, MealTrains } from '@ev
 import { v4 as uuidv4 } from 'uuid';
 import { columnMappings, mapKeys } from './column.mapper';
 import { createMealTrainDate } from '../services/mealTrainDates.service';
+import { log } from 'node:console';
 const { toCamel, toSnake } = columnMappings.meal_train;
 export async function getMealTrainsForUser(userId: string) {
   // שליפת כל ה-meal_train_id שבהם המשתמש מתנדב
@@ -72,7 +73,7 @@ export async function sendAdminReminder(): Promise<void> {
 
   for (const mealTrain of trainsIn3Days) {
     // כאן תשלוף את המנהל ותשלח מייל
-    const { admin_user_id, name, address, start_date, people_count, dietary_info } = mealTrain;
+    const { admin_user_id, name, address, start_date, childrens,adults, dietary_info } = mealTrain;
 
     const { data: admin } = await supabase
       .from('users')
@@ -83,11 +84,31 @@ export async function sendAdminReminder(): Promise<void> {
 
     if (!admin) throw new Error('Admin user not found');
 
-    await sendMail(
-      admin.email,
-      `תזכורת: רכבת הארוחות "${name}" מתחילה בעוד 3 ימים`,
-      `שלום ${admin.name},\n\nרכבת הארוחות "${name}" תתחיל ב-${start_date} בכתובת ${address}.\nמספר משתתפים: ${people_count}\nמידע תזונתי: ${dietary_info}\n\nבהצלחה!`
-    );
+    // await sendMail(
+    //   admin.email,
+    //   `תזכורת: רכבת הארוחות "${name}" מתחילה בעוד 3 ימים`,
+    //   `שלום ${admin.name},\n\nרכבת הארוחות "${name}" תתחיל ב-${start_date} בכתובת ${address}.\nמבוגרים: ${adults} וילדים:${childrens}\nמידע תזונתי: ${dietary_info}\n\nבהצלחה!`
+    // );
+const language = admin.language === 'he' ? 'he' : 'en';
+
+const subject =
+  language === 'he'
+    ? `תזכורת: רכבת הארוחות "${name}" מתחילה בעוד 3 ימים`
+    : `Reminder: The meal train "${name}" starts in 3 days`;
+
+const body =
+  language === 'he'
+    ? `שלום ${admin.name},\n\nרכבת הארוחות "${name}" תתחיל ב-${start_date} בכתובת ${address}.\nמבוגרים: ${adults} וילדים: ${childrens}\nמידע תזונתי: ${dietary_info}\n\nבהצלחה!`
+    : `Hello ${admin.name},\n\nThe meal train "${name}" will start on ${start_date} at ${address}.\nAdults: ${adults}, Children: ${childrens}\nDietary info: ${dietary_info}\n\nGood luck!`;
+console.log("!!!!!!---Sending email to admin:", admin.email, "Subject:", subject, "Body:", body);
+await sendMail(
+  admin.email,
+  subject,
+  body,
+ // language // אם sendMail שלך תומכת בפרמטר שפה – את מעבירה אותו כאן
+);
+
+    
   }
 }
 
@@ -119,11 +140,29 @@ export async function sendParticipantsRemindersByPreference(): Promise<void> {
 
       if (!user) continue;
 
-      await sendMail(
-        user.email,
-        `תזכורת: רכבת הארוחות "${date.meal_description}" בעוד ${date.reminder_days} ימים`,
-        `שלום ${user.name},\n\nהתחייבת ליום ${date.date}.\nהערות: ${date.notes || 'אין'}\n\nבהצלחה!`
-      );
+      // await sendMail(
+      //   user.email,
+      //   `תזכורת: רכבת הארוחות "${date.meal_description}" בעוד ${date.reminder_days} ימים`,
+      //   `שלום ${user.name},\n\nהתחייבת ליום ${date.date}.\nהערות: ${date.notes || 'אין'}\n\nבהצלחה!`
+      // );
+      const language = user.language === 'he' ? 'he' : 'en';
+
+const subject =
+  language === 'he'
+    ? `תזכורת: רכבת הארוחות "${date.meal_description}" בעוד ${date.reminder_days} ימים`
+    : `Reminder: The meal train "${date.meal_description}" is in ${date.reminder_days} days`;
+
+const body =
+  language === 'he'
+    ? `שלום ${user.name},\n\nהתחייבת ליום ${date.date}.\nהערות: ${date.notes || 'אין'}\n\nבהצלחה!`
+    : `Hello ${user.name},\n\nYou committed to ${date.date}.\nNotes: ${date.notes || 'None'}\n\nGood luck!`;
+
+await sendMail(
+  user.email,
+  subject,
+  body,
+  //language // אם sendMail שלך תומכת בפרמטר שפה – זה יעביר RTL או LTR אוטומטית
+);
     }
   }
 }
