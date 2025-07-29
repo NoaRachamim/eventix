@@ -1,7 +1,6 @@
 import { Request, Response } from 'express';
-import { createMealTrain, getMealTrainsForUser } from '../services/meal_trains.service';
+import { getMealTrainDatesByTrainId,getMealTrainWithVolunteers, getMealTrainsForUser, sendAdminReminder, sendParticipantsRemindersByPreference,getMealTrainById, getMealTrainDate, createMealTrain, sendMailToVolunteers} from '../services/meal_trains.service';
 import { MealTrainResponse } from '@eventix/shared';
-import { getMealTrainById, getMealTrainDate } from '../services/meal_trains.service';
 import fs from 'fs'
 import { supabase } from '../services/database.service';
 import { JwtPayload } from '@supabase/supabase-js';
@@ -41,6 +40,7 @@ console.log('req.file:', req.file);
         data: null as any,
       });
     }
+
 
     let imagePath = null;
 
@@ -103,10 +103,21 @@ console.log('req.file:', req.file);
       data: null as any,
     });
   }
+},
+sendMailToVolunteers: async (req: Request, res: Response) => {
+  try {
+    const mealTrainId = req.params.mealTrainId;
+      await sendMailToVolunteers(mealTrainId);
+   
+      res.status(200).json({ message: 'Emails sent successfully' });
+  
+    
+  } catch (error) {
+    console.error("error",error);
+    res.status(500).json({ message: 'Server error' });
+  }
 }
-
-,
-getMealTrainById: async (req: Request, res: Response) => {
+,getMealTrainById: async (req: Request, res: Response) => {
 try
  {    
 // מהאימות      
@@ -121,6 +132,7 @@ catch
  (error) {
       console.error(error); res.status(500).json({ message: 'Server error' });}
 },
+
 getMyMealTrainById: async (req: Request, res: Response) => {
 try
  {    
@@ -136,7 +148,31 @@ if (! mealTrain) {
 catch
  (error) {
       console.error(error); res.status(500).json({ message: 'Server error' });}
-}
+},
+getWithVolunteers: async (req: Request, res: Response) => {
+        try {
+            const token = req.cookies.accessToken;
+            if (!token) {
+                return res.status(401).json({ error: 'Missing token' });
+            }
+
+            const count = await getMealTrainWithVolunteers();
+            res.status(200).json({ count });
+
+        } catch (error: any) {
+            console.error('Error fetching meal train data:', error);
+            res.status(500).json({ error: 'Failed to fetch meal train data' });
+        }
+    },
+     async getMealTrainDates(req: Request, res: Response) {
+    try {
+      const { mealTrainId } = req.params;
+      const dates = await getMealTrainDatesByTrainId(mealTrainId);
+      res.json(dates); // מחזירים את המערך של האובייקטים
+    } catch (err) {
+      res.status(500).json({ error: (err as Error).message });
+    }
+  }
 }
 
 

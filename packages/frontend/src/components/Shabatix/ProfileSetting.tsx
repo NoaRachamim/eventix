@@ -18,10 +18,11 @@ const ProfileSettings: React.FC = () => {
   const [accountId, setAccountId] = useState<string>('');
   const [locationToEdit, setLocationToEdit] = useState<AccountLocation | null>(null);
   const [notAuthorized, setNotAuthorized] = useState(false);
+
   const { t }: { t: (key: string) => string } = useTranslation();
   const isRTL = i18n.dir() === 'rtl';
   const navigate = useNavigate()
-
+  const frontendUrl = process.env.REACT_APP_FRONTEND_URL;
 
 
 
@@ -63,14 +64,14 @@ const ProfileSettings: React.FC = () => {
   const handleCopyLink = () => {
     console.log(accountId)
     if (accountId) {
-      const inviteUrl = `${window.location.origin}/invite/${accountId}`;
+      const inviteUrl = `${frontendUrl}/invite/${accountId}`;
       navigator.clipboard.writeText(inviteUrl);
       toast.success(t('ShareLocationFirst.copy_success'));
     }
   };
 
   const handleShareWhatsApp = () => {
-    const inviteUrl = `${window.location.origin}/invite/${accountId}`;
+    const inviteUrl = `${frontendUrl}/invite/${accountId}`;
     const message =
       `היי! יצרתי חשבון שיתוף שבת עבורנו \n\n` +
       `הצטרפ/י אליי כאן:\n` +
