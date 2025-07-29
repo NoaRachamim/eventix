@@ -25,7 +25,7 @@ export function useSignupForm(profileImageBase64: string) {
       .string()
       .oneOf([yup.ref("password")], t("signupForm.errors.passwordsMismatch"))
       .required(t("signupForm.errors.confirmPasswordRequired")),
-    language: yup.mixed<'he' | 'en'>().oneOf(['he', 'en']).required(t("signupForm.errors.languageRequired")),
+    language: yup.mixed<'he' | 'en'>().optional(),
   });
 
   const [showPassword, setShowPassword] = useState(false);
@@ -69,7 +69,7 @@ export function useSignupForm(profileImageBase64: string) {
         username: data.username,
         email: data.email.toLowerCase(),
         password: data.password,
-        language: data.language,
+        language: data.language || 'he', // ברירת מחדל לעברית אם לא נבחרה שפה
         dietaryRestrictions: selectedDietaryRestrictions,
         profileImage: profileImageBase64 || null,
       };

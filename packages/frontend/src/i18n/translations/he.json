@@ -3,7 +3,6 @@
   "participants": "משתתפים עם הגבלות תזונה",
   "not_found": "404 - הדף לא נמצא",
   "chart_title": "משתמשים פעילים לפי אפליקציה בחלוקה לחודשים",
-
   "Events": {
     "title": "כל האירועים"
   },
@@ -49,16 +48,16 @@
     "title_meals": "סטטיסטיקות ארוחות",
     "description_meals": "צפה בנתונים ובסטטיסטיקות של הארוחות"
   },
- "AnalyticsCard": {
-  "CompletedEventsCard": {
-    "title": "אירועים שהושלמו",
-    "description": "מספר אירועים שהסתיימו בהצלחה"
+  "AnalyticsCard": {
+    "CompletedEventsCard": {
+      "title": "אירועים שהושלמו",
+      "description": "מספר אירועים שהסתיימו בהצלחה"
+    },
+    "CreatedManyEventsCard": {
+      "title": "משתמשים מנהלי אירועים",
+      "description": "מספר המשתמשים שיצרו יותר מ-2 אירועים"
+    }
   },
-   "CreatedManyEventsCard":{
-    "title":"משתמשים מנהלי אירועים",
-    "description":"מספר המשתמשים שיצרו יותר מ-2 אירועים"
-  }
- }, 
   "Login": {
     "email": "מייל",
     "password": "סיסמה",
@@ -120,37 +119,26 @@
       "success": "ההרשמה בוצעה בהצלחה!",
       "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
       "emailExists": "האימייל כבר רשום. נא להתחבר",
-      "error": "שגיאה בהתחברות עם גוגל",
-      "strength": {
-        "passwordStrengthLabel": {
-          "label": "חוזק סיסמה",
-          "weak": "חלשה",
-          "medium": "בינונית",
-          "strong": "חזקה"
-        },
-        "dietary": {
-          "label": "מגבלות תזונתיות:",
-          "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
-        },
-        "google": {
-          "success": "ההרשמה בוצעה בהצלחה!",
-          "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
-          "emailExists": "האימייל כבר רשום. נא להתחבר",
-          "error": "שגיאה בהתחברות עם גוגל"
-        }
-      },
-      "errors": {
-        "usernameRequired": "נא להזין שם",
-        "emailRequired": "נא להזין אימייל",
-        "invalidEmail": "אימייל לא תקין",
-        "passwordRequired": "נא להזין סיסמה",
-        "passwordMin": "הסיסמה צריכה לכלול לפחות 8 תווים",
-        "passwordUppercase": "הסיסמה חייבת לכלול לפחות אות גדולה אחת",
-        "passwordSpecial": "הסיסמה חייבת לכלול לפחות תו מיוחד אחד",
-        "confirmPasswordRequired": "נא לאשר את הסיסמה",
-        "passwordsMismatch": "הסיסמאות לא תואמות",
-        "languageRequired": "יש לבחור שפה"
+      "error": "שגיאה בהתחברות עם גוגל"
+    },
+    "strength": {
+      "passwordStrengthLabel": {
+        "label": "חוזק סיסמה",
+        "weak": "חלשה",
+        "medium": "בינונית",
+        "strong": "חזקה"
       }
+    },
+    "errors": {
+      "usernameRequired": "נא להזין שם",
+      "emailRequired": "נא להזין אימייל",
+      "invalidEmail": "אימייל לא תקין",
+      "passwordRequired": "נא להזין סיסמה",
+      "passwordMin": "הסיסמה צריכה לכלול לפחות 8 תווים",
+      "passwordUppercase": "הסיסמה חייבת לכלול לפחות אות גדולה אחת",
+      "passwordSpecial": "הסיסמה חייבת לכלול לפחות תו מיוחד אחד",
+      "confirmPasswordRequired": "נא לאשר את הסיסמה",
+      "passwordsMismatch": "הסיסמאות לא תואמות"
     },
     "imageUploader": {
       "uploadTooltip": "לחץ כדי להעלות תמונה",
@@ -243,7 +231,7 @@
     "cancel": "ביטול",
     "image": "תמונה"
   },
-"MenuDisplay": {
+  "MenuDisplay": {
     "loading": "טוען תפריט...",
     "title": "תפריט",
     "no_items": "אין קטגוריות או מנות להצגה.",
@@ -353,7 +341,6 @@
     "chiken": "פרגית",
     "chiknote": "פרגית מוקפצת ברוטב חמוץ מתוק"
   },
-
   "EventPreview": {
     "menu": "תפריט",
     "singin": "התחבר",
@@ -720,13 +707,13 @@
     "Location": "מיקום",
     "Connect to My Locations": "חבר למיקומים שלי",
     "locations matches": " איזה מהמיקומים שלי מתאים למיקום זה?",
-    "The":"ה",
+    "The": "ה",
     "Loading locations": "טוען מיקומים...",
     "Your Locations": "המיקומים שלי",
     "Choose below": "בחר למטה",
     "Connect Locations": "חבר מיקומים",
     "Connected": "חובר!",
-    "Youll see when The":" אתה תראה מתי ש",
+    "Youll see when The": " אתה תראה מתי ש",
     "are in": "נמצאים",
     "Share your plans back": "שתף את התכניות שלך בחזרה?",
     "yes": "כן",
@@ -734,7 +721,7 @@
     "home": "🏠 בית",
     "Yes share my": "כן, שתף את",
     "plans": "תכניות שלי",
-    "Theyll see when Im": " הם יראו מתי אני ב" ,
+    "Theyll see when Im": " הם יראו מתי אני ב",
     "No keep my plans private": "לא, שמור את התכניות שלי פרטיות",
     "They wont see my plans": " הם לא יראו את התכניות שלי",
     "Mutual sharing with": "שיתוף הדדי עם",

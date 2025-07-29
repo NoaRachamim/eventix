@@ -99,6 +99,7 @@
       "allergy": "Allergy",
       "supervision": "Supervision"
     },
+    "strength": {
     "passwordStrengthLabel": {
       "label": "Password Strength",
       "weak": "Weak",
@@ -106,12 +107,24 @@
       "strong": "Strong"
     }
   },
+   "errors": {
+    "usernameRequired": "Username is required",
+    "emailRequired": "Email is required",
+    "invalidEmail": "Invalid email address",
+    "passwordRequired": "Password is required",
+    "passwordMin": "Password must be at least 8 characters",
+    "passwordUppercase": "Password must include at least one uppercase letter",
+    "passwordSpecial": "Password must include at least one special character",
+    "confirmPasswordRequired": "Please confirm your password",
+    "passwordsMismatch": "Passwords do not match"
+  },
   "google": {
     "success": "Registration successful!",
     "alreadyExists": "User already exists, redirecting to login",
     "emailExists": "Email already registered. Please login",
     "error": "Google login error"
-  },
+  }
+ },
   "EventCard": {
     "id": "ID",
     "role": "Role",
@@ -440,18 +453,7 @@
     "altText": "Profile image",
     "deleteButton": "Delete image"
   },
-  "errors": {
-    "usernameRequired": "Username is required",
-    "emailRequired": "Email is required",
-    "invalidEmail": "Invalid email address",
-    "passwordRequired": "Password is required",
-    "passwordMin": "Password must be at least 8 characters",
-    "passwordUppercase": "Password must include at least one uppercase letter",
-    "passwordSpecial": "Password must include at least one special character",
-    "confirmPasswordRequired": "Please confirm your password",
-    "passwordsMismatch": "Passwords do not match",
-    "languageRequired": "Please select a language"
-  },
+ 
   "MealEventView": {
     "addCategory": {
       "mainButtonName": "Add Category",

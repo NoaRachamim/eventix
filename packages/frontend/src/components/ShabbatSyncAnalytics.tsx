@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { FaChartBar } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
-import ShabbatStatisticsCard from './ShabbatStatistics';
+// import ShabbatStatisticsCard from './ShabbatStatistics';
 
 const PlansIcon = FaChartBar as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 
@@ -40,7 +40,7 @@ const ShabbatSyncAnalytics = () => {
         <div className="bg-gray-100 h-screen grid place-items-center">
             <div>
                 <div className="flex justify-center mb-8">
-                    <ShabbatStatisticsCard />
+                    {/* <ShabbatStatisticsCard /> */}
                 </div>
                 <div
                     className="
