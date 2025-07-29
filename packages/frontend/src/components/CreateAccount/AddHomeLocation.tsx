@@ -29,7 +29,7 @@ function AddHomeLocation({ onNext, onBack, data, setData }: Props) {
             address: data.homeLocation.address,
           },
           locationType: 'home',
-
+          credentials: 'include',
         })
 
       });
