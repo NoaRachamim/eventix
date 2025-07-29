@@ -614,11 +614,11 @@
   "ExportMenuButton": {
     "export_options": "אפשרויות ייצוא",
     "choose_how": "בחר כיצד לייצא את התפריט",
-    "copy_json": "📋 העתק כ-JSON",
+    "copy_json": " העתק כ-JSON",
     "copy_json_desc": "העתקת נתונים למחשב",
-    "download_json": "📄 הורד כ-JSON",
+    "download_json": " הורד כ-JSON",
     "download_json_desc": "קובץ מלא למפתחים",
-    "export_sheets": "📊 ייצוא ל-Google Sheets",
+    "export_sheets": " ייצוא ל-Google Sheets",
     "export_sheets_desc": "צור גיליון בדרייב"
   },
   "MenuSuggestions": {

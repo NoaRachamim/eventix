@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { toast } from 'react-toastify';
 import { apiService } from '../services/apiServices';
 import { useTranslation } from 'react-i18next';
+import { ClipboardCopy, Download, FileSpreadsheet } from 'lucide-react';
+
 
 
 declare global {
@@ -315,9 +317,7 @@ const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName,
               className="w-full text-left px-4 py-3 hover:bg-[#28A745]/20 transition-colors duration-200 flex items-center gap-3 group"
             >
               <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center group-hover:bg-[#28A745]/20 transition-colors duration-200">
-                <svg className="w-4 h-4 text-gray-800" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
-                </svg>
+                <ClipboardCopy className="w-5 h-5 text-gray-800" />
               </div>
               <div>
                 <div className="font-medium text-gray-900">{t('ExportMenuButton.copy_json')}</div>
@@ -334,9 +334,7 @@ const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName,
               className="w-full text-left px-4 py-3 hover:bg-[#28A745]/20 transition-colors duration-200 flex items-center gap-3 group"
             >
               <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center group-hover:bg-[#28A745]/20 transition-colors duration-200">
-                <svg className="w-4 h-4 text-gray-800" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z" />
-                </svg>
+                <Download className="w-5 h-5 text-gray-800" />
               </div>
               <div>
                 <div className="font-medium text-gray-900">{t('ExportMenuButton.download_json')}</div>
@@ -344,7 +342,7 @@ const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName,
               </div>
             </button>
 
-            {/* Export to Google Sheets (Frontend) */}
+            {/* Export to Google Sheets */}
             <button
               onClick={() => {
                 exportToGoogleSheetsFrontend();
@@ -353,16 +351,17 @@ const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName,
               className="w-full text-left px-4 py-3 hover:bg-[#28A745]/20 transition-colors duration-200 flex items-center gap-3 group"
             >
               <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center group-hover:bg-[#28A745]/20 transition-colors duration-200">
-                <svg className="w-4 h-4 text-gray-800" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" />
-                </svg>
+                <FileSpreadsheet className="w-5 h-5 text-gray-800" />
               </div>
               <div>
                 <div className="font-medium text-gray-900">{t('ExportMenuButton.export_sheets')}</div>
-                <div className="text-xs text-gray-500" style={isRTL ? { direction: 'rtl', textAlign: 'right' } : {}}>{t('ExportMenuButton.export_sheets_desc')}</div>
+                <div className="text-xs text-gray-500" style={isRTL ? { direction: 'rtl', textAlign: 'right' } : {}}>
+                  {t('ExportMenuButton.export_sheets_desc')}
+                </div>
               </div>
             </button>
           </div>
+
         </div>
       )}
 
