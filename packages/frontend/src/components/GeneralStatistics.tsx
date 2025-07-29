@@ -48,7 +48,7 @@ const GeneralStatisticsCard = () => {
           flexWrap: 'wrap',
           justifyContent: 'center',
           gap: '20px',
-          marginTop: '20', // עדכון ל-marginTop חיובי
+          marginTop: '20', 
         }}
       >
         <AnalyticsCards />
@@ -61,7 +61,7 @@ const GeneralStatisticsCard = () => {
           gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
           gap: '30px',
           justifyItems: 'center',
-          marginTop: '100px', // עדכון ל-marginTop חיובי
+          marginTop: '100px', 
         }}
       >
         <MonthlyActiveUsersByApp />

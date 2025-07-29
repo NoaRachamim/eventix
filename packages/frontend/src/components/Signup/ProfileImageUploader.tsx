@@ -1,9 +1,10 @@
 import React, { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { CameraIcon } from '@heroicons/react/24/outline';
 
 interface ProfileImageUploaderProps {
   imageBase64: string | null;
-  onImageChange: (base64: string | null) => void;
+  onImageChange: (base64: string | null, file?: File | null) => void;
 }
 
 const defaultProfileImage =
@@ -20,7 +21,7 @@ export function ProfileImageUploader({
   const handleFile = (file: File) => {
     const reader = new FileReader();
     reader.onload = () => {
-      onImageChange(reader.result as string);
+      onImageChange(reader.result as string, file);
     };
     reader.readAsDataURL(file);
   };
@@ -47,7 +48,7 @@ export function ProfileImageUploader({
   };
 
   const onDeleteImage = () => {
-    onImageChange(null);
+    onImageChange(null, null);
   };
 
   return (
@@ -68,7 +69,8 @@ export function ProfileImageUploader({
         />
         <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
           <div className="bg-white text-blue-600 rounded-full w-8 h-8 flex items-center justify-center text-xl font-bold shadow">
-            +
+            {/* Change plus to camera icon */}
+            <CameraIcon className="w-5 h-5" />
           </div>
         </div>
       </div>

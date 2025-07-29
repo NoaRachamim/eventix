@@ -296,11 +296,11 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
     try {
       await unlinkGoogleAccount();
       setGoogleId(null);
-      toast.success("Google account unlinked successfully!");
+      toast.success(t('Profile.unlink_google_success'));
     }
     catch (error) {
       console.error("Unlink failed", error);
-      toast.error("Failed to unlink Google account");
+      toast.error(t('Profile.unlink_google_error'));
     }
   }
   const handleDeleteAccount = async () => {
@@ -510,7 +510,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
             </GoogleOAuthProvider>
           ) : password && password?.trim() !== "" ? (
             <button onClick={handleUnlinkGoogle}>
-              {t('Profile.unlink_google_account')}
+              {t('Profile.unlink_google')}
             </button>
           ) : null}
         </div>

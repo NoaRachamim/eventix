@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import AnalyticsActiveMealTRain from './AnalyticsActiveMealTrain';
+import TotalMonthlyVolunteers from './TotalMonthlyVolunteers';
 
 const MealsStatisticsCard = () => {
   const { t }: { t: (key: string) => string } = useTranslation();
@@ -51,22 +52,23 @@ const MealsStatisticsCard = () => {
         }}
       >
         {/* כאן להוסיף את הקומפוננטות של הכרטיסים */}
-        <AnalyticsActiveMealTRain></AnalyticsActiveMealTRain>
-      </div>
-
-      {/* גרפים - אנליטיקות */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: '30px',
-          marginTop: '50px',
-        }}
-      >
-        {/* כאן להוסיף את הקומפוננטות של הגרפים */}
-
-      </div>
+      <TotalMonthlyVolunteers/>
+      <AnalyticsActiveMealTRain/>
     </div>
+
+      {/* גרפים - אנליטיקות */ }
+  <div
+    style={{
+      display: 'grid',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+      gap: '30px',
+      marginTop: '50px',
+    }}
+  >
+    {/* כאן להוסיף את הקומפוננטות של הגרפים */}
+
+  </div>
+    </div >
   );
 };
 
