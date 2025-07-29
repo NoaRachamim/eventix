@@ -1,8 +1,10 @@
-import axios from 'axios';
-import { getRequest, postRequest } from './apiServices';
+ import { getRequest, postRequest } from './apiServices';
 import { MealTrainResponse, MealTrains } from '@eventix/shared';
 import { MealTrainWithDates, MealTrainWithRole } from '@eventix/shared/src';
-import { c } from 'framer-motion/dist/types.d-Bq-Qm38R';
+
+//סילשתי כי לא היו בשימוש:
+// import { c } from 'framer-motion/dist/types.d-Bq-Qm38R';
+// import axios from 'axios';
 
 
 const backendUrl = process.env.REACT_APP_BACKEND_URL;

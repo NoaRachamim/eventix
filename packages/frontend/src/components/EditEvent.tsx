@@ -1,6 +1,6 @@
 import { Event, MealType } from '@eventix/shared';
 import { useTranslation } from 'react-i18next';
-import { FaCamera, FaTrash } from 'react-icons/fa';
+import { FaTrash } from 'react-icons/fa';
 import Swal from 'sweetalert2';
 
 const TrashIcon = FaTrash as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
