@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import AnalyticsActiveMealTRain from './AnalyticsActiveMealTrain';
 import TotalMonthlyVolunteers from './TotalMonthlyVolunteers';
 
 const MealsStatisticsCard = () => {
@@ -52,6 +53,7 @@ const MealsStatisticsCard = () => {
       >
         {/* כאן להוסיף את הקומפוננטות של הכרטיסים */}
       <TotalMonthlyVolunteers/>
+      <AnalyticsActiveMealTRain/>
     </div>
 
       {/* גרפים - אנליטיקות */ }

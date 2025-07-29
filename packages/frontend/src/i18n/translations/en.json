@@ -942,6 +942,10 @@
     "removeSuccess":"The deletion was successful",
     "removeError":"An error occurred while deleting"
   },
+  "AnalyticsActiveMealTRain":{
+    "title": "Number of Active Meal Trains",
+    "description": "The number of meal trains that are still ongoing and open for participation"
+  },
   "volunteers": {
     "title": "Total Volunteers This Month",
     "description": "Number of volunteers who volunteered this month",

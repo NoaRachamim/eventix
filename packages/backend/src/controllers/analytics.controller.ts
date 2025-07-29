@@ -1,4 +1,5 @@
-import { getPlansCountForThisWeek, getWeeklyActiveAccounts } from "../services/analytics.service";
+import { getActiveMealTrainsCount, getWeeklyActiveAccounts } from "../services/analytics.service";
+import { getPlansCountForThisWeek } from "../services/analytics.service";
 import { Request, Response } from 'express';
 
 export const analyticsController = {
@@ -12,8 +13,19 @@ export const analyticsController = {
             return res.status(500).json({  message: 'Internal server error' });
         }
     },
-
-    getPlansThisWeek: async (req: Request, res: Response) => {
+    
+// my
+getActiveMealTrains: async (req: Request, res: Response) => {
+  try {
+    const count = await getActiveMealTrainsCount();
+    res.status(200).json({ activeMealTrains: count });
+  } catch (error) {
+    res.status(500).json("בעיה")
+    // ({ error: (error as Error).message });
+  }
+}
+,
+getPlansThisWeek: async (req: Request, res: Response) => {
         try {
           const count = await getPlansCountForThisWeek();
           return res.status(200).json({ count: count });
