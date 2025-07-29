@@ -1,17 +1,21 @@
 import { useEffect, useState } from 'react';
-import { Card, CardContent, Typography, CircularProgress } from '@mui/material';
-import { getRequest } from '../services/apiServices';
-import CardWrapper from './CardWrapper';
-import { UsersIcon } from 'lucide-react';
+import CardWrapper from '../CardWrapper';
+import { MealTrainService } from '../../services/mealTrainService';
+import { FaUsers } from 'react-icons/fa';
+import { useTranslation } from 'react-i18next';
 
+
+const UsersIcon = FaUsers as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const TotalMonthlyVolunteers = () => {
+    // const { t } = useTranslation();
+    const { t, i18n }: any = useTranslation();
     const [count, setCount] = useState<number | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     useEffect(() => {
         async function fetchData() {
             try {
-                const result = await getRequest<{ count: number }>('/meal_train/with-volunteers');
+                const result = await MealTrainService.getWithVolunteers();
                 setCount(result.count);
             } catch (err) {
                 console.error('', err);
@@ -28,25 +32,20 @@ const TotalMonthlyVolunteers = () => {
 
     return (
         <CardWrapper
-            title='סה"כ מתנדבים החודש'
-            icon={
-                <UsersIcon
-                    className="text-4xl text-green-600"
-                    style={{ width: '50px', height: '50px' }}
-                />
-            }
+            title={t('volunteers.title')}
+            icon={<UsersIcon className="text-4xl text-[#066513]" />}
             value={
                 loading ? (
                     <span className="inline-block w-4 h-4 border-2 border-[#045937] border-t-transparent rounded-full animate-spin" />
                 ) : error ? (
-                    <span className="text-xl font-bold text-red-600">{error}</span>
+                    <span className="text-xl font-bold text-red-600">{t('volunteers.error')}</span>
                 ) : (
                     <span className="text-4xl font-bold text-gray-800">
                         {count ?? 0}
                     </span>
                 )
             }
-            description='מספר המתנדבים שהתנדבו החודש'
+            description={t('volunteers.description')}
         />
     );
 };

@@ -948,5 +948,10 @@
     "removeAttendee":"Are you sure you want to remove {{name}}?",
     "removeSuccess":"The deletion was successful",
     "removeError":"An error occurred while deleting"
+  },
+  "volunteers": {
+    "title": "Total Volunteers This Month",
+    "description": "Number of volunteers who volunteered this month",
+    "error": "An error occurred while fetching volunteers"
   }
 }
