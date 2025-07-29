@@ -777,7 +777,17 @@
     "address":"כתובת",
     "loading":"טוען פרטי ארוחה...",
     "no_notes":"לא הוזנו הערות",
-    "you_provide": "אתם מספקים ב"
+    "you_provide": "אתם מספקים ב",
+    "thank_you": "תודות",
+    "send_emails_question":"האם אתה בטוח שברצונך לשלוח את המייל למתנדבים?",
+    "send_emails_text":"שליחת מייל תודה למתנדבים בארוחה זו.",
+    "send_emails_confirm":"כן, שלח את המייל",
+    "send_emails_cancel":"ביטול",
+    "send_emails_success":"הצלחה!",
+    "send_emails_success_text":"המייל נשלח בהצלחה לכל המתנדבים.",
+    "send_emails_cancel_text":"הפעולה בוטלה.",
+    "send_emails_error":"שגיאה",
+    "send_emails_error_text":"נפלה שגיאה בשליחת המיילים."
   },
   "MealTrainDetails": {
     "mealTrain_details": "פרטי הארוחה",

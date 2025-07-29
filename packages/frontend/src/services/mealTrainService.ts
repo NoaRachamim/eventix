@@ -39,4 +39,18 @@ const backendUrl = process.env.REACT_APP_BACKEND_URL;
     return response;
   },
 
+  sendThankYouEmails: async (mealTrainId: string): Promise<void> => {
+    try {
+      const response = await postRequest<{ message: string }>(`/meal_train/send-emails/${mealTrainId}`, {});
+      if (response.message === 'Emails sent successfully') {
+        console.log('Emails sent successfully');
+      } else {
+        throw new Error('Failed to send emails');
+      }
+    } catch (error) {
+      console.error('Error sending thank you emails:', error);
+      throw new Error('Failed to send thank you emails');
+    }
+  },
+
 }

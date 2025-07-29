@@ -737,7 +737,17 @@
     "address":"Address",
     "loading":"Loading meal details...",
     "no_notes":"No notes provided",
-    "you_provide": "You provide at"
+    "you_provide": "You provide at",
+    "thank_you": "Thank you",
+    "send_emails_question":"Are you sure you want to send the email to the volunteers?",
+    "send_emails_text":"Sending thank you email to volunteers for this meal.",
+    "send_emails_confirm":"Yes, send the email",
+    "send_emails_cancel":"Cancel",
+    "send_emails_success":"Success!",
+    "send_emails_success_text":"The email was successfully sent to all volunteers.",
+    "send_emails_cancel_text":"The action was canceled.",
+    "send_emails_error":"Error",
+    "send_emails_error_text":"An error occurred while sending the emails."
   },
   "MealTrainDetails": {
     "mealTrain_details": "Meal Train Details",
