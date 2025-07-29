@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { getAllEventsForUser } from '../services/events.service';
-import { EventsUserResponse } from '@eventix/shared/src';
+import { EventsUserResponse } from '@eventix/shared';
 import { countUsersWithMoreThanTwoEvents, createEvent, createEventShareLink, deleteEvent, getAllEvents, getCompletedEvents, getEventAttendees, getEventById, getEventPreviewHtml, getEventsCreatedThisMonth, getMonthlyEventCreationStats, getParticipantOfEvent, handleJoinEvent, updateEvent } from '../services/events.service';
 // import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 // import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
@@ -35,12 +35,21 @@ export const eventsController = {
       res.json({ success: false, error: error.message, data: [] } as EventsResponse);
     }
   },
-  getAllEventsForUser: async (req: Request, res: Response) => {
-    debugger
-    try {
-      // קבלת page ו-limit מה-query עם ערכים ברירת מחדל
-      const page = parseInt(req.query.page as string) || 1;
-      const limit = parseInt(req.query.limit as string) || 5;
+//  מחזיר אירועים שהסתיימו – מיועד לתצוגה בממשק הניהול
+getCompletedEvents: async (req: Request, res: Response) => {
+  try {
+    const events = await getCompletedEvents();
+    res.json({ success: true, data: events });
+  } catch (error: any) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+},
+getAllEventsForUser: async (req: Request , res: Response) => {
+  debugger
+  try {
+    // קבלת page ו-limit מה-query עם ערכים ברירת מחדל
+    const page = parseInt(req.query.page as string) || 1;
+    const limit = parseInt(req.query.limit as string) || 5;
 
       // הנחה ש-userId נמצא ב-req.user.id
       // const userId = req.user?.userId;
@@ -63,15 +72,6 @@ export const eventsController = {
       res.json(response);
     } catch (error: any) {
       res.status(500).json({ success: false, error: error.message, data: [] } as EventsUserResponse);
-    }
-  },
-  //  מחזיר אירועים שהסתיימו – מיועד לתצוגה בממשק הניהול
-  getCompletedEvents: async (req: Request, res: Response) => {
-    try {
-      const events = await getCompletedEvents();
-      res.json({ success: true, data: events });
-    } catch (error: any) {
-      res.status(500).json({ success: false, error: error.message });
     }
   },
 
@@ -128,6 +128,35 @@ export const eventsController = {
       mealType,
       expectedCount,
     } = req.body;
+    // // ולידציה דינמית לשדות חובה
+    // if (!title || !datetime) {
+    //   return res.status(400).json({
+    //     success: false,
+    //     error: 'Missing required fields: title, datetime, or createdBy'
+    //   });
+    // }
+
+    // // בדיקת ערך לערך מספרי
+    // if (typeof expectedCount != 'number') {
+    //   return res.status(400).json({
+    //     success: false,
+    //     error: 'The type of expectedCount and actualCount must be a number'
+    //   });
+    // }
+    // // בדיקת ערך לערך מספרי
+    // if (typeof expectedCount != 'number') {
+    //   return res.status(400).json({
+    //     success: false,
+    //     error: 'Expected count must be a number',
+    //   });
+    // }
+    // try {
+    //   //שולפת את האירוע מהבודי
+    //   // createdBy req.user?.userId,
+    //   const event = { ...req.body, createdBy: '04fc1787-e65f-43fc-bed9-4c6902d760ba' }
+    // if (!title || !datetime) {
+    //   return res.status(400).json({ success: false, error: 'Missing required fields' });
+    // }
 
     try {
       let imagePath = null;
@@ -217,24 +246,64 @@ export const eventsController = {
       return res.status(500).json({ success: false, error: 'אירעה שגיאה' })
     }
   },
+  
   updateEvent: async (req: Request, res: Response) => {
-    const eventId = req.params.id;
-    const updates = req.body;
-    const userId = (req as any).user.userId;
-    const userRole = (req as any).user.role;
-    try {
-      const updatedEvent = await updateEvent(eventId, updates, userId,userRole);
-      const response: EventResponse = { success: true, data: updatedEvent };
-    } catch (error: any) {
-      if (error.message === 'Event not found') {
-        return res.status(404).json({ success: false, error: 'Event not found' });
+  const eventId = req.params.id;
+  const updates = req.body;
+  const userRole = (req as any).user.role;
+  const userId = (req as any).user.userId;
+  try {
+    const event = await getEventById(eventId);
+    
+    if (event && event.thumbnail && updates.thumbnail === null) {
+      // אם יש תמונה ישנה וה־thumbnail מעודכן ל־null, נמחק את התמונה מהמאגר
+      const { error: deleteError } = await supabase.storage
+        .from('event-thumbnails')
+        .remove([event.thumbnail]);
+
+      if (deleteError) {
+        console.error('Failed to delete old thumbnail:', deleteError);
+        return res.status(500).json({ success: false, error: 'Failed to delete old thumbnail' });
       }
-      if (error.message.startsWith('Permission denied')) {
-        return res.status(403).json({ success: false, error: error.message });
-      }
-      res.status(500).json({ success: false, error: error.message });
     }
-  },
+
+    if (req.file) {
+      // אם העלו תמונה חדשה
+      const file = req.file;
+      const buffer = fs.readFileSync(file.path);
+      const sanitizedFileName = file.originalname
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^\w.-]/g, "_");
+      const fileName = `event-thumbnails/${Date.now()}_${sanitizedFileName}`;
+      const { error } = await supabase.storage
+        .from('event-thumbnails')
+        .upload(fileName, buffer, {
+          contentType: file.mimetype,
+        });
+
+      if (error) {
+        console.error('Upload error:', error);
+        return res.status(500).json({ success: false, error: 'Failed to upload image' });
+      }
+
+      updates.thumbnail = fileName; // עדכון שם הקובץ החדש
+    }
+
+    // שלב עדכון האירוע
+    const updatedEvent = await updateEvent(eventId, updates, userId,userRole);
+    const response: EventResponse = { success: true, data: updatedEvent };
+    res.json(response);
+  } catch (error: any) {
+    if (error.message === 'Event not found') {
+      return res.status(404).json({ success: false, error: 'Event not found' });
+    }
+    if (error.message.startsWith('Permission denied')) {
+      return res.status(403).json({ success: false, error: error.message });
+    }
+    res.status(500).json({ success: false, error: error.message });
+  }
+},
   
   deleteEvent: async (req: Request, res: Response) => {
     const eventId = req.params.id;
@@ -335,4 +404,3 @@ export const eventsController = {
     }
   },
 };
-

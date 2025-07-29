@@ -1,6 +1,5 @@
-import eventService from '../services/eventsService';
-import { Event } from '@eventix/shared/src/types';
-import EventCard from './EventCard';
+import { Event } from '@eventix/shared';
+import TablePagination from '@mui/material/TablePagination';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -10,10 +9,12 @@ import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Swal from 'sweetalert2';
 // import styles from "../css/Login.module.css";
-import TablePagination from '@mui/material/TablePagination';
+import EventCreateModeDialog from './templatesDialog'; // ton dialog de choix
 import { EventTemplate } from './eventTemplates'; // adapte le chemin si besoin
 import Form from './Form'; // <-- c'est ton vrai composant de formulaire
-import EventCreateModeDialog from './templatesDialog';
+import eventService from '../services/eventsService';
+import EventCard from './EventCard';
+// import styles from "../css/Login.module.css";
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
 
@@ -43,7 +44,6 @@ function EventsList() {
       setLoading(true);
       setError(null);
       const response = await eventService.getEvents(page, perPage);
-      //     const response = await eventService.getEventsForUser(page, perPage);
       if (response.success) {
         const fetchedEvents = response.data;
         setEvents(fetchedEvents);
@@ -304,15 +304,10 @@ function EventsList() {
               </table>
             )}
           </div>
-        ) : (
-          <div style={{ textAlign: 'center', padding: '20px', color: '#666' }}>
-            {t('EventList.there are no upcoming events')}
-          </div>
-        )}
+        ) : null}
         {/* אירועים קודמים */}
         {PastEvents.length > 0 ? (
           <div>
-            <h2 style={{ marginBottom: '16px' }}>{t('EventList.past events')}</h2>
             {viewMode === 'cards' ? (
               <div
                 style={{
@@ -386,11 +381,7 @@ function EventsList() {
               </table>
             )}
           </div>
-        ) : (
-          <div style={{ textAlign: 'center', padding: '20px', color: '#666' }}>
-            {t('EventList.there are no previous events')}
-          </div>
-        )}
+        ) : null}
         {error && (
           <div style={{
             padding: '12px',
@@ -405,8 +396,8 @@ function EventsList() {
         )}
         {/*כל מה שקשור לPaging*/}
 
-        {/* רווח מתחתית הדף כדי למנוע חפיפה עם הפאג'ינציה */}
-        <div className="fixed bottom-0 left-0 w-full bg-white shadow-md z-50 px-4 py-4 border-t border-gray-200 rtl:text-right">
+        {/* Pagination - now part of normal document flow */}
+        <div className="w-full bg-transparent px-4 py-4 border-t border-gray-200 rtl:text-right mt-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-0">
 
 
@@ -446,21 +437,73 @@ function EventsList() {
                   {t('EventList.previous')}
                 </button>
 
-                {[...Array(totalPages)].map((_, index) => {
-                  const pageNum = index + 1;
-                  return (
-                    <button
-                      key={pageNum}
-                      onClick={() => loadEvents(pageNum)}
-                      className={`${getPaginationBtnClass()} rounded ${currentPage === pageNum
-                          ? 'font-bold underline text-blue-600'
-                          : 'text-gray-700 hover:bg-gray-100'
-                        }`}
-                    >
-                      {pageNum}
-                    </button>
-                  );
-                })}
+                {(() => {
+                  const pages: number[] = [];
+                  const maxVisiblePages = 5;
+                  
+                  // תמיד להציג את העמוד הראשון
+                  pages.push(1);
+                  
+                  // אם יש יותר מ-5 עמודים, נציג רק 5 ראשונים + העמוד הנוכחי + העמוד האחרון
+                  if (totalPages <= maxVisiblePages) {
+                    // אם יש 5 עמודים או פחות, נציג את כולם
+                    for (let i = 2; i <= totalPages; i++) {
+                      pages.push(i);
+                    }
+                  } else {
+                    // אם יש יותר מ-5 עמודים
+                    let startPage = Math.max(2, currentPage - 2);
+                    let endPage = Math.min(totalPages - 1, currentPage + 2);
+                    
+                    // וודא שאנחנו מציגים לפחות 5 עמודים ראשונים
+                    if (currentPage <= 3) {
+                      endPage = Math.min(totalPages - 1, maxVisiblePages);
+                    }
+                    
+                    // וודא שאנחנו מציגים לפחות 5 עמודים אחרונים
+                    if (currentPage >= totalPages - 2) {
+                      startPage = Math.max(2, totalPages - maxVisiblePages + 1);
+                    }
+                    
+                    // הוסף עמודים בין הראשונים לאחרונים
+                    for (let i = startPage; i <= endPage; i++) {
+                      if (!pages.includes(i)) {
+                        pages.push(i);
+                      }
+                    }
+                    
+                    // הוסף את העמוד האחרון אם הוא לא כבר ברשימה
+                    if (!pages.includes(totalPages)) {
+                      pages.push(totalPages);
+                    }
+                  }
+                  
+                  // הוסף "..." אם יש פערים
+                  const finalPages: JSX.Element[] = [];
+                  for (let i = 0; i < pages.length; i++) {
+                    if (i > 0 && pages[i] - pages[i-1] > 1) {
+                      finalPages.push(
+                        <span key={`ellipsis-${i}`} className="px-2 text-gray-500">
+                          ...
+                        </span>
+                      );
+                    }
+                    finalPages.push(
+                      <button
+                        key={pages[i]}
+                        onClick={() => loadEvents(pages[i])}
+                        className={`${getPaginationBtnClass()} rounded ${currentPage === pages[i]
+                            ? 'font-bold underline text-blue-600'
+                            : 'text-gray-700 hover:bg-gray-100'
+                          }`}
+                      >
+                        {pages[i]}
+                      </button>
+                    );
+                  }
+                  
+                  return finalPages;
+                })()}
 
                 <button
                   onClick={() => loadEvents(currentPage + 1)}

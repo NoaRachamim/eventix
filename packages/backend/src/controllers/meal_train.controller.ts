@@ -1,8 +1,6 @@
 import { Request, Response } from 'express';
-import { createMealTrain,  } from '../services/meal_trains.service';
-import { MealTrainResponse } from '@eventix/shared/src';
-import { getMealTrainById, getMealTrainDate, getMealTrainsForUser, sendMailToVolunteers } from '../services/meal_trains.service';
-
+import { getMealTrainDatesByTrainId,getMealTrainWithVolunteers, getMealTrainsForUser, sendAdminReminder, sendParticipantsRemindersByPreference,getMealTrainById, getMealTrainDate, createMealTrain, sendMailToVolunteers} from '../services/meal_trains.service';
+import { MealTrainResponse } from '@eventix/shared';
 export const MealTrainController = {
  getMealTrains:async(req: Request, res: Response)=> {
   try {
@@ -61,11 +59,7 @@ sendMailToVolunteers: async (req: Request, res: Response) => {
   }
 }
 
-
-
 ,
-
-  
   createMealTrainController: async (req: Request, res: Response<MealTrainResponse>) => {
     try {
       const {
@@ -119,6 +113,54 @@ sendMailToVolunteers: async (req: Request, res: Response) => {
         data: null as any,
       });
     }
-  }
+  },
+getWithVolunteers: async (req: Request, res: Response) => {
+        try {
+            console.log('-----------------------------------!!!!!!!!!!!!!!!!!!!!!-------------------');
+            const token = req.cookies.accessToken;
+console.log('Token from cookies:', token);
+            if (!token) {
+                return res.status(401).json({ error: 'Missing token' });
+            }
+
+            const count = await getMealTrainWithVolunteers();
+            res.status(200).json({ count });
+
+        } catch (error: any) {
+            console.error('Error fetching meal train data:', error);
+            res.status(500).json({ error: 'Failed to fetch meal train data' });
+        }
+    },
   
+  // // תזכורת למנהל
+  // async sendAdminReminder(req: Request, res: Response) {
+  //   try {
+
+  //     await sendAdminReminder();
+  //     res.json({ success: true });
+  //   } catch (error: any) {
+  //     res.status(500).json({ success: false, error: error.message });
+  //   }
+  // },
+
+  // // תזכורת למשתתף
+  // async sendParticipantReminder(req: Request, res: Response) {
+  //   try {
+
+  //     await sendParticipantsRemindersByPreference();
+  //     res.json({ success: true });
+  //   } catch (error: any) {
+  //     res.status(500).json({ success: false, error: error.message });
+  //   }
+  // },
+
+  async getMealTrainDates(req: Request, res: Response) {
+    try {
+      const { mealTrainId } = req.params;
+      const dates = await getMealTrainDatesByTrainId(mealTrainId);
+      res.json(dates); // מחזירים את המערך של האובייקטים
+    } catch (err) {
+      res.status(500).json({ error: (err as Error).message });
+    }
+  }
 }

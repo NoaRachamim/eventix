@@ -3,6 +3,8 @@ import { WebSocketServer, WebSocket } from 'ws';
 
 // יצירת WebSocket Server
 export const wss = new WebSocketServer({ port: 8080 });
+// const PORT = process.env.WEBSOCKET_PORT || 8080;
+// export const wss = new WebSocketServer({ port: Number(PORT) });
 
 wss.on('connection', (ws: WebSocket) => {
   console.log('🟢 לקוח התחבר ל־WebSocket');
