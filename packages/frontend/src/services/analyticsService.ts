@@ -22,7 +22,7 @@ export const fetchWeeklyActiveAccounts = async (): Promise<any> => {
 
   
 export const fetchPlansThisWeek = async (): Promise<any> => {
-  const response = await getRequest<number>('/analytics/plans-this-week');
+  const response = await getRequest<any>('/analytics/plans-this-week');
   if (response) {
     return response;
   } else {

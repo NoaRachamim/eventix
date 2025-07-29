@@ -24,7 +24,7 @@ export async function getWeeklyActiveAccounts(): Promise<any> {
     return uniqueAccounts.size;
 }
 
-export async function getPlansCountForThisWeek(): Promise<number> {
+export async function getPlansCountForThisWeek(): Promise<any> {
     // תחילת השבוע - יום ראשון בשעה 00:00
     const startOfWeek = moment().startOf('week').startOf('day').format('YYYY-MM-DD');
 
