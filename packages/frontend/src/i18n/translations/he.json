@@ -96,6 +96,7 @@
     "password_changed": "הסיסמה שונתה בהצלחה!"
   },
   "signupForm": {
+    "title": "הרשמה",
     "username": "שם",
     "email": "אימייל",
     "password": "סיסמה",
@@ -124,37 +125,26 @@
       "success": "ההרשמה בוצעה בהצלחה!",
       "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
       "emailExists": "האימייל כבר רשום. נא להתחבר",
-      "error": "שגיאה בהתחברות עם גוגל",
-      "strength": {
-        "passwordStrengthLabel": {
-          "label": "חוזק סיסמה",
-          "weak": "חלשה",
-          "medium": "בינונית",
-          "strong": "חזקה"
-        },
-        "dietary": {
-          "label": "מגבלות תזונתיות:",
-          "error": "לא ניתן לטעון מגבלות תזונתיות. נסה שוב מאוחר יותר."
-        },
-        "google": {
-          "success": "ההרשמה בוצעה בהצלחה!",
-          "alreadyExists": "המשתמש כבר קיים, מתבצע מעבר לדף התחברות",
-          "emailExists": "האימייל כבר רשום. נא להתחבר",
-          "error": "שגיאה בהתחברות עם גוגל"
-        }
-      },
-      "errors": {
-        "usernameRequired": "נא להזין שם",
-        "emailRequired": "נא להזין אימייל",
-        "invalidEmail": "אימייל לא תקין",
-        "passwordRequired": "נא להזין סיסמה",
-        "passwordMin": "הסיסמה צריכה לכלול לפחות 8 תווים",
-        "passwordUppercase": "הסיסמה חייבת לכלול לפחות אות גדולה אחת",
-        "passwordSpecial": "הסיסמה חייבת לכלול לפחות תו מיוחד אחד",
-        "confirmPasswordRequired": "נא לאשר את הסיסמה",
-        "passwordsMismatch": "הסיסמאות לא תואמות",
-        "languageRequired": "יש לבחור שפה"
+      "error": "שגיאה בהתחברות עם גוגל"
+    },
+    "strength": {
+      "passwordStrengthLabel": {
+        "label": "חוזק סיסמה",
+        "weak": "חלשה",
+        "medium": "בינונית",
+        "strong": "חזקה"
       }
+    },
+    "errors": {
+      "usernameRequired": "נא להזין שם",
+      "emailRequired": "נא להזין אימייל",
+      "invalidEmail": "אימייל לא תקין",
+      "passwordRequired": "נא להזין סיסמה",
+      "passwordMin": "הסיסמה צריכה לכלול לפחות 8 תווים",
+      "passwordUppercase": "הסיסמה חייבת לכלול לפחות אות גדולה אחת",
+      "passwordSpecial": "הסיסמה חייבת לכלול לפחות תו מיוחד אחד",
+      "confirmPasswordRequired": "נא לאשר את הסיסמה",
+      "passwordsMismatch": "הסיסמאות לא תואמות"
     },
     "imageUploader": {
       "uploadTooltip": "לחץ כדי להעלות תמונה",
@@ -789,7 +779,7 @@
     "step_1_title": "שיתוף מיקום",
     "step_2_title": "שיתוף התכניות שלך",
     "step": "שלב",
-    "Friend’s View": "תצוגת חבר",
+    "Friend's View": "תצוגת חבר",
     "Location": "מיקום",
     "Connect to My Locations": "חבר למיקומים שלי",
     "locations matches": " איזה מהמיקומים שלי מתאים למיקום זה?",

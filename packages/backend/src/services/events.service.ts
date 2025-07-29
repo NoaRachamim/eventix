@@ -139,6 +139,9 @@ export async function createEvent(event: Omit<Event, 'id'>): Promise<Event> {
   return createdEvent;
 
 }
+
+
+
 export async function getParticipantOfEvent(id: string): Promise<Object[] | undefined> {
 
   // שליפת כל רשומות user_event עם ה־eventId
