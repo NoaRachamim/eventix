@@ -1,11 +1,12 @@
 import { Request, Response } from 'express';
-import { getMealTrainDatesByTrainId,getMealTrainWithVolunteers, getMealTrainsForUser, sendAdminReminder, sendParticipantsRemindersByPreference,getMealTrainById, getMealTrainDate, createMealTrain} from '../services/meal_trains.service';
+import { getMealTrainDatesByTrainId,getMealTrainWithVolunteers, getMealTrainsForUser, sendAdminReminder, sendParticipantsRemindersByPreference,getMealTrainById, getMealTrainDate, createMealTrain, sendMailToVolunteers} from '../services/meal_trains.service';
 import { MealTrainResponse } from '@eventix/shared';
 export const MealTrainController = {
   getMealTrains: async (req: Request, res: Response) => {
     try {
       const userId = (req as any).user.userId;
-      const mealTrains = await getMealTrainsForUser(userId);
+      const userRole = (req as any).user.role;
+      const mealTrains = await getMealTrainsForUser(userId, userRole);
       res.json(mealTrains);
     } catch (err) {
       res.status(500).json({ error: (err as Error).message });
@@ -64,8 +65,7 @@ export const MealTrainController = {
         data: null as any,
       });
     }
-  }
-  ,
+  },
 getWithVolunteers: async (req: Request, res: Response) => {
         try {
             const token = req.cookies.accessToken;
@@ -113,10 +113,23 @@ getWithVolunteers: async (req: Request, res: Response) => {
       console.error(error); res.status(500).json({ message: 'Server error' });
     }
   },
+  sendMailToVolunteers: async (req: Request, res: Response) => {
+    try {
+      const mealTrainId = req.params.mealTrainId;
+      await sendMailToVolunteers(mealTrainId);
+
+      res.status(200).json({ message: 'Emails sent successfully' });
+
+
+    } catch (error) {
+      console.error("error", error);
+      res.status(500).json({ message: 'Server error' });
+    }
+  },
   // // תזכורת למנהל
   // async sendAdminReminder(req: Request, res: Response) {
   //   try {
-      
+
   //     await sendAdminReminder();
   //     res.json({ success: true });
   //   } catch (error: any) {
@@ -127,7 +140,7 @@ getWithVolunteers: async (req: Request, res: Response) => {
   // // תזכורת למשתתף
   // async sendParticipantReminder(req: Request, res: Response) {
   //   try {
-    
+
   //     await sendParticipantsRemindersByPreference();
   //     res.json({ success: true });
   //   } catch (error: any) {
@@ -136,13 +149,12 @@ getWithVolunteers: async (req: Request, res: Response) => {
   // },
 
   async getMealTrainDates(req: Request, res: Response) {
-  try {
-    const { mealTrainId } = req.params;
-    const dates = await getMealTrainDatesByTrainId(mealTrainId);
-    res.json(dates); // מחזירים את המערך של האובייקטים
-  } catch (err) {
-    res.status(500).json({ error: (err as Error).message });
+    try {
+      const { mealTrainId } = req.params;
+      const dates = await getMealTrainDatesByTrainId(mealTrainId);
+      res.json(dates); // מחזירים את המערך של האובייקטים
+    } catch (err) {
+      res.status(500).json({ error: (err as Error).message });
+    }
   }
 }
-}
-

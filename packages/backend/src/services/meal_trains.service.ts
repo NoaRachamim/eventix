@@ -3,11 +3,14 @@ import { sendMail } from './email.Service';
 import dayjs from 'dayjs';
 
 import { BaseResponse, MealTrainDates, MealTrainResponse, MealTrains } from '@eventix/shared';
-import { v4 as uuidv4 } from 'uuid';
+// import { v4 as uuidv4 } from 'uuid';
 import { columnMappings, mapKeys } from './column.mapper';
 import { createMealTrainDate } from '../services/mealTrainDates.service';
 const { toCamel, toSnake } = columnMappings.meal_train;
-export async function getMealTrainsForUser(userId: string) {
+const { toCamel:meal_train_dates} = columnMappings.meal_trains_date;
+
+
+export async function getMealTrainsForUser(userId: string, userRole: string) {
   // שליפת כל ה-meal_train_id שבהם המשתמש מתנדב
   const { data: volunteerDates } = await supabase
     .from('meal_train_dates')
@@ -31,9 +34,37 @@ export async function getMealTrainsForUser(userId: string) {
     volunteerTrains = vData || [];
   }
   // איחוד ומיון (הסרת כפילויות)
-  const allTrains = [...(adminTrains || []), ...volunteerTrains]
+  let allTrains = [...(adminTrains || []), ...volunteerTrains]
     .filter((v, i, a) => a.findIndex(t => t.id === v.id) === i)
     .sort((a, b) => new Date(b.start_date).getTime() - new Date(a.start_date).getTime());
+  if (userRole === 'administator') {
+    const { data: data, error: Error } = await supabase
+      .from('meal_trains')
+      .select(`* `)
+      .order('start_date', { ascending: false });
+    if (Error) throw Error;
+    allTrains = data;
+  }
+  for (const train of allTrains) {
+    const { data: mealTrainDates, error: datesError } = await supabase
+      .from('meal_train_dates')
+      .select('*')
+      .eq('meal_train_id', train.id);
+    if (datesError) {
+      throw datesError;
+    }
+    const startDate = new Date((train as any).start_date);
+    const endDate = new Date((train as any).end_date);
+    const timeDifference = endDate.getTime() - startDate.getTime();
+    const totalDates = Math.ceil(timeDifference / (1000 * 3600 * 24)) + 1; // הוסף 1 כדי לכלול את היום הראשון
+    const bookedDates = mealTrainDates.filter(date => date.volunteer_user_id !== null).length;
+    const availableDates = totalDates - bookedDates;
+    train.progress = {
+      total_dates: totalDates,
+      booked_dates: bookedDates,
+      available_dates: availableDates
+    }
+  }
   // שליפת שמות אדמינים
   const adminIds = [...new Set(allTrains.map((m: any) => m.admin_user_id))];
   const { data: admins } = await supabase
@@ -51,7 +82,8 @@ export async function getMealTrainsForUser(userId: string) {
       role,
     };
   });
-  return result;
+  const mapped = (result || []).map(x => mapKeys(x, toCamel as unknown as Record<string, keyof MealTrains>));
+  return mapped;
 }
 
 // שליחת תזכורת למנהל 3 ימים לפני
@@ -141,8 +173,9 @@ export async function getMealTrainDatesByTrainId(mealTrainId: string): Promise<a
 
 }
 
+
 export async function createMealTrain(mealtrain: Omit<MealTrains, 'id'>): Promise<MealTrains> {
-  const shareToken = uuidv4();
+  // const shareToken = uuidv4();
 
   const snakeCaseMeal = mapKeys(mealtrain, toSnake);
   const { data, error } = await supabase
@@ -240,7 +273,8 @@ export async function getMealTrainDate(volunteerUserId: string, mealTrainDateId:
     console.error('Error fetching specific meal train date:', error);
     return null;
   }
-  return data;
+
+  return mapKeys<MealTrainDates>(data, meal_train_dates as unknown as Record<string, keyof MealTrainDates>);
 }
 export const getMealTrainWithVolunteers = async (): Promise<number> => {
   const startOfMonth = dayjs().startOf('month').toISOString();
@@ -262,3 +296,39 @@ try{
 };
 
 
+export async function sendMailToVolunteers(mealTrainId: string) {
+  const { data: mealTrain, error: mealTrainError } = await supabase
+    .from('meal_train_dates')
+    .select('*')
+    .eq('meal_train_id', mealTrainId);
+
+  if (mealTrainError) {
+    throw new Error(`Error fetching meal train: ${mealTrainError.message}`);
+  }
+  if (mealTrain.length !== 0) {
+    for (const date of mealTrain) {
+      const { data: mail, error: mailError } = await supabase
+        .from('users')
+        .select('email')
+        .eq('id', date.volunteer_user_id)
+        .single()
+      if (mailError) {
+        throw new Error(`Error fetching volunteer email: ${mailError.message}`);
+      }
+      const { data: admin, error: adminError } = await supabase
+        .from('meal_trains')
+        .select('users(name)')
+        .eq('id', date.meal_train_id)
+        .single()
+      if (adminError) {
+        throw new Error(`Error fetching volunteer email: ${adminError.message}`);
+      }
+
+      sendMail(mail.email, `תודה על ההתנדבות ב-${date.meal_description}`,
+        `שלום ${date.volunteer_name},\n\nתודה רבה על ההתנדבות שלך ב-${date.meal_description}
+                 .\n\nבברכה \n${(admin.users as any).name}`,);
+
+
+    }
+  }
+}

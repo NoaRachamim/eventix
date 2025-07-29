@@ -1,7 +1,8 @@
 import { Request, Response } from 'express';
 import { statisticsService } from '../services/plans.services';
 
-export const getPlansThisWeek = async (req: Request, res: Response) => {
+export const getPlansThisWeek={
+  getPlansThisWeek: async (req: Request, res: Response) => {
   try {
     const count = await statisticsService.getPlansCountForThisWeek();
     res.json({ count });
@@ -9,4 +10,7 @@ export const getPlansThisWeek = async (req: Request, res: Response) => {
     console.error('Error in getPlansThisWeek controller:', error);
     res.status(500).json({ error: 'Failed to fetch plans count for this week' });
   }
+}
 };
+
+

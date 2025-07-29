@@ -24,22 +24,17 @@ type ShowMenuProps = {
     eventId: string;
 };
 
-// const API_URL = 'http://localhost:3001';
-const backendUrl = process.env.REACT_APP_BACKEND_URL;
-const API_URL = `${backendUrl}`;
+
 
 const ShowMenu = ({ eventId }: ShowMenuProps) => {
-    const { t }: { t: (key: string) => string } = useTranslation();
-
-
-
+    const { t, i18n }: { t: (key: string) => string; i18n: any } = useTranslation();
+    const navigate = useNavigate();
     console.log("eventId שהתקבל:", eventId)
     // const [menuOpen, setMenuOpen] = useState(false);
     const [participantsOpen, setParticipantsOpen] = useState(false);
     // const [menu, setMenu] = useState<any>(null);
     const [participants, setParticipants] = useState<Attendee[] | null>(null);
     const [loading, setLoading] = useState(false);
-    const navigate = useNavigate()
     const [currentUser, setCurrentUser] = useState<User | null>(null);
     const [event, setEvent] = useState<Event | null>(null);
     const [userEventsInEvent, setUserEventsInEvent] = useState<UserEvent[]>([]);
@@ -106,6 +101,7 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
         return response.data as Attendee[];
     };
 
+
     const handleRemove = async (attendeeId: string, attendeeName: string, isSelf: boolean) => {
         const confirmMessage = isSelf
             ? t('ShowMenu.removeU')
@@ -128,19 +124,16 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
 
     return (
         <Box>
+            {/* Fixed Menu Button - Bottom of Screen */}
             <button
                 onClick={() => navigate(`/menu/${eventId}`)}
-                className="m-2 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
+                className={`fixed bottom-4 z-50 p-4 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 transition-all duration-200 shadow-black/50 ${
+                    i18n.language === 'he' ? 'left-4' : 'right-4'
+                }`}
             >
                 {t('menu')}
             </button>
 
-            <button
-                onClick={handleOpen}
-                className="m-2 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
-            >
-                {t('participants')}
-            </button>
 
 
             <Dialog open={participantsOpen} onClose={handleClose}>
@@ -190,5 +183,4 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
         </Box>
     );
 };
-
 export default ShowMenu;

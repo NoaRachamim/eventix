@@ -30,6 +30,10 @@ import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
 import ShabbatStatisticsCard from './components/ShabbatStatistics';
 import ShareRemindersScreen from './components/ShareRemindersScreen';
 import SignupForm from './components/Signup/SignupForm';
+import MealTrainScreen from './components/MealTrain/MealTrainScreen';
+import MealTrainDetails from './components/MealTrain/MealTrainDetails';
+import MyMealInfo from './components/MealTrain/MyMealInfo';
+import MealTrainForm from './components/MealTrainForm';
 // i18n Configuration
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
@@ -98,23 +102,33 @@ function App() {
               <Route path="/event/:id" element={<EventDetails />} />
               <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
               <Route path="/menu/:eventId" element={<MenuDisplay />} /> {/* כפילות, ניתן להסיר אחד */}
-              {/* <Route path="/menu/:eventId/" element={<MenuDisplay />} /> */} {/* כפילות נוספת, ניתן להסיר */}
+
               {/* ראוטים של שבתון / מיקומים */}
               <Route path="/ShareLocationFriends" element={<ShareLocationSecond />} />
               <Route path="/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/shabbat-profile" element={<ProfileSettings />} />
+              <Route path="/mealTrain" element={<MealTrainScreen />} />
+              <Route path="/meal-trains/:mealTrainId" element={<MealTrainDetails />} />
+              <Route path="/meal-trains/:mealTrainId/my-hosting" element={<MyMealInfo />} />
+              <Route path="/meal-trains/createMealtrain" element={<MealTrainForm />} />
+
               <Route path="/invite/:accountId" element={<JoinAccountPage />} />
               <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
               <Route path="/shabbat-signUp" element={<OnboardingFlow />} />
               <Route path="*" element={<div>404 Not Found</div>} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
-              <Route path="/events" element={
+              {/* <Route path="/events" element={ */}
+              <Route path="/shabbat-profile/shareLocation" element={<ShareLocationFirst />} />
+              <Route path="/invite/:accountId" element={<JoinAccountPage />} />
+              <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
+              <Route path="/shabbat-signUp" element={<OnboardingFlow />} />
+              {/* <Route path="/events" element={
                 <ThemeProvider theme={theme}>
                   <CssBaseline />
                   <EventsList />
                 </ThemeProvider>
-              } />
+              } /> */}
               <Route path="/Analytics" element={<Analytics />} />
               <Route path='/bar' element={<MonthlyActiveUsersByApp />} />
               <Route path="/general-statistics" element={<GeneralStatisticsCard />} />

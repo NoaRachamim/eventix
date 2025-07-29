@@ -53,7 +53,7 @@ export interface Event {
   createdAt: Date;
   updatedAt: Date;
   isLimited: boolean
-  thumbnail: string;
+  thumbnail: string | null; // תמונה מוקטנת לאירוע
 }
 export type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 export interface UserEvent {
@@ -73,7 +73,7 @@ export interface MenuAction {
   actionData: MenuActionData;
   timestamp: Date;
 }
-export type MenuActionType = 'add_category' | 'remove_category' | 'update_category' | 'add_dish' | 'remove_dish' | 'update_dish' | 'update_category' | 'move_item' | 'assign_dish' | 'unassign_dish'|'undo_action';
+export type MenuActionType = 'add_category' | 'remove_category' | 'update_category' | 'add_dish' | 'remove_dish' | 'update_dish' | 'update_category' | 'move_item' | 'assign_dish' | 'unassign_dish' | 'undo_action';
 export interface MenuActionData {
   itemId?: string;
   name?: string;
@@ -155,6 +155,7 @@ export interface EventsResponse extends BaseResponse {
 }
 // מייצג משתתף בארוע עם העדפת התזונה שלו
 export interface Attendee {
+  id: string;
   name: string;
   dietaryRestrictions?: string[];
 }
@@ -192,16 +193,16 @@ export type ShareLinkNotAuthenticatedSuccess = {
   accessLevel: string;
   isAuthenticated: false;
 };
-export interface AssignedMenuItem{
+export interface AssignedMenuItem {
   assignedUser?: User;
   item: MenuItem;
 }
 export interface AssignedMenuResponse {
-    success: boolean;
-    eventName?: string;
-    eventCreatorID?: string;
-    assignedMenuItems: AssignedMenuItem[];
-    error?: string;
+  success: boolean;
+  eventName?: string;
+  eventCreatorID?: string;
+  assignedMenuItems: AssignedMenuItem[];
+  error?: string;
 }
 export interface MenuActionsResponse extends BaseResponse {
   data: MenuAction[];
@@ -210,24 +211,12 @@ export interface EventResponse extends BaseResponse {
   data: Event;
 }
 export interface EventsResponse extends BaseResponse {
-    success: boolean;
-     data: Event[];
-   
-    totalItems?: number;
-    totalPages?: number;
-    currentPage?: number;
-    error?: string;
-}
-export interface EventsUserResponse extends BaseResponse {
-    success: boolean;
-         data: { 
-       event: Event;
-       role: string;
-     }[];
-    totalItems?: number;
-    totalPages?: number;
-    currentPage?: number;
-    error?: string;
+  success: boolean;
+  data: Event[];
+  totalItems?: number;     // סך כל האירועים במערכת
+  totalPages?: number;     // כמה עמודים יש בסה"כ
+  currentPage?: number;    // העמוד הנוכחי
+  error?: string;
 }
 export interface UserEventResponse extends BaseResponse {
   data: UserEvent;
@@ -281,22 +270,22 @@ export interface AttendeesResponse {
 
 
 export interface AccountUser {
-    name: string;
-    profile_image: string;
-  }
+  name: string;
+  profile_image: string;
+}
 
-  export interface UsersInAccountResponse {
-    success: boolean;
-    accountName: string;
-    accountId: string;
-    data: AccountUser[];
-    error?: string;
-  }
+export interface UsersInAccountResponse {
+  success: boolean;
+  accountName: string;
+  accountId: string;
+  data: AccountUser[];
+  error?: string;
+}
 
-export type LocationType = 'home' | 'inlaws' | 'parents'|'friends' | 'other';
+export type LocationType = 'home' | 'inlaws' | 'parents' | 'friends' | 'other';
 
 export interface AccountLocation {
-  id:string;
+  id: string;
   name: string;
   address: string;
   locationType: LocationType;
@@ -356,26 +345,19 @@ export interface ShabbatDataForFrontend {
   parasha: string;
   locations: LocationDataForFrontend[];
 }
-export interface connectionLocations {
-  createdAt?: Date,
-  accountIdA: string,
-  locationIdA: string,
-  accountIdB: string,
-  locationIdB: string,
+export interface connectionLocations{
+  createdAt?:Date,
+  accountIdA:string,
+  locationIdA:string,
+  accountIdB:string,
+  locationIdB:string,
 }
-export interface MealTrains {
-  id: string,
-  name: string,
-  address: string
-  startDate: Date
-  endDate: Date
-  adults:number,
-        childrens:number,
-  dietaryInfo: string
-  deliveryTime: string
-  adminUserId: string
-  shareToken: string
-  createdAt: Date
+export interface MealTrainWithRole extends MealTrains {
+  role: 'admin' | 'volunteer' | 'viewer';
+   progress?: {
+    total_dates: number;
+    booked_dates: number;
+  };
 }
 
 export interface MealTrainResponse extends BaseResponse{
@@ -390,8 +372,27 @@ export interface Location {
   location_type: 'home' | 'parents' | 'inlaws' | 'other';  // שים לב: location_type
 }
 
+export interface MealTrainWithDates extends MealTrains {
+  meal_train_dates: MealTrainDates[];
+}
+
 export interface GetAccountNameResponse {
   success: boolean;
   data: string | [];
   error?: string;
 }
+
+export interface EventsUserResponse extends BaseResponse {
+    success: boolean;
+         data: { 
+       event: Event;
+       role: string;
+     }[];
+    totalItems?: number;
+    totalPages?: number;
+    currentPage?: number;
+    error?: string;
+}
+
+
+//# sourceMappingURL=types.d.ts.map
