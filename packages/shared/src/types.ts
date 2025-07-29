@@ -247,13 +247,13 @@ export interface MenuActionResponse extends BaseResponse {
   data: MenuAction;
 }
 
-export interface Location {
-  id: string;
-  accountId: string;
-  name: string;
-  address: string;
-  location_type: LocationType;
-}
+// export interface Location {
+//   id: string;
+//   accountId: string;
+//   name: string;
+//   address: string;
+//   location_type: LocationType;
+// }
 export interface OnboardingInput {
   name: string;
   email: string;
@@ -386,7 +386,7 @@ export interface Location {
   id: string;
   name: string;
   address: string;
-  // location_type: 'home' | 'parents' | 'inlaws' | 'other';  // שים לב: location_type
+  location_type: 'home' | 'parents' | 'inlaws' | 'other';  // שים לב: location_type
 }
 export type SharedLocationConnection = {
   id: string;

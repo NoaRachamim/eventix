@@ -29,7 +29,6 @@ import ProfileSettings from './components/Shabatix/ProfileSetting';
 import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
 import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
 import ShabbatStatisticsCard from './components/ShabbatStatistics';
-import ManageConnectionsScreen from './components/Shabatix/ManageConnectionsScreen';
 // i18n Configuration
 import ShareRemindersScreen from './components/ShareRemindersScreen';
 import SignupForm from './components/Signup/SignupForm';
@@ -39,6 +38,7 @@ import MyMealInfo from './components/MealTrain/MyMealInfo';
 import MealTrainForm from './components/MealTrainForm';
 import JoinAccountPage from './components/Shabatix/JoinAccount';
 import Manage from './components/MealTrain/Manage';
+import ManageConnectionsScreen from './components/Shabatix/ManageConnectionsScreen';
 
 
 
