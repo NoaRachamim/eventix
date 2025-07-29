@@ -2,6 +2,8 @@ import { Request, Response } from 'express';
 import { shabbatService } from '../services/shabbat.service';
 import { JwtPayload } from '../middlewares/authMiddleware';
 import { supabase } from '../services/database.service';
+import { log } from 'node:console';
+// import { getSharedLocationsByUser, deleteLocationShare } from '../services/shabbat.service';
 
 
 export const shabbatController = {
@@ -54,6 +56,37 @@ export const shabbatController = {
             return res.status(500).json({ message: 'Failed to retrieve shabbat data', error: (error as Error).message });
         }
     },
+    getMyLocationShares: async (req: Request & { user?: JwtPayload }, res: Response) => {
+        try {
+            const userId = req.user?.userId;
+            // const userId = '5447af7a-a6be-485f-99b0-535fe25fb1f9';
+            if (!userId) return res.status(401).json({ success: false, error: 'Missing user ID' });
+            const shares = await shabbatService.getSharedLocationsByUser(userId);
+            return res.status(200).json({ success: true, data: shares });
+        } catch (error: any) {
+            console.error('Error getting location shares:', error);
+            return res.status(500).json({ success: false, error: error.message });
+        }
+    },
+
+    deleteMyLocationShare: async (req: Request & { user?: JwtPayload }, res: Response) => {
+        try {
+            const accountAId = req.user?.userId;
+            // const accountAId = '5447af7a-a6be-485f-99b0-535fe25fb1f9';
+
+            const accountBId = req.params.accountBId;
+
+            if (!accountAId || !accountBId)
+                return res.status(400).json({ success: false, error: 'Missing user IDs' });
+
+            await shabbatService.deleteLocationShare(accountAId, accountBId);
+            return res.status(204).send();
+        } catch (error: any) {
+            console.error('Error deleting location share:', error);
+            return res.status(500).json({ success: false, error: error.message });
+        }
+    },
+
     // מחזיר למשתמש את כל המיקומים האישיים שלו לשבת הנוכחית
     // כולל הסטטוס האישי שלו ומי מהחברים שלו מתכנן להיות בכל מיקום
     getShabbatDecision: async (req: Request & { user?: JwtPayload }, res: Response) => {

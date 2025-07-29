@@ -368,11 +368,6 @@
     "copyLink": "העתק קישור",
     "linkCopied": "הקישור הועתק"
   },
-  "NewUsersCard": {
-    "title": "משתמשים חדשים החודש",
-    "description": "משתמשים חדשים שנרשמו החודש",
-    "no_users": "אין משתמשים חדשים ב-30 הימים האחרונים"
-  },
   "CreateMealTrain": {
     "next": "המשך",
     "address example": "רחוב בן יהודה 15, תל אביב",
@@ -577,7 +572,6 @@
     "waitlist_message": "⏳ האירוע מלא כרגע. נרשמת לרשימת ההמתנה, ונשלח אליך מייל. נחזיר אותך לדף האירוע בעוד 10 שניות...",
     "dietary_restrictions": "מגבלות תזונתיות",
     "event_details": "פרטי האירוע"
-   
   },
   "ShareLocationFirst": {
     "step_1_title": "שיתוף מיקום",
@@ -675,6 +669,7 @@
     "sharing_privacy": "שיתוף ופרטיות",
     "add": "+ הוספה",
     "edit": "עריכה",
+    "manage_connections": "נהל את החיבורים שלי",
     "sharing_location": "קישור מיקום משותף עם אחרים",
     "profile": "פרופיל שבת"
   },
@@ -711,19 +706,34 @@
     "house_number_numeric": "מספר הבית צריך להיות מספר בלבד",
     "address_must_contain_number": "הכתובת חייבת להכיל מספר בית"
   },
+  "ManageConnections": {
+    "title": "ניהול חיבורים",
+    "back": "חזרה",
+    "network": "הרשת שלך",
+    "description": "רשימת החיבורים ששיתפת איתם מיקומים.",
+    "loading": "טוען חיבורים...",
+    "error_loading": "אירעה שגיאה בעת טעינת החיבורים.",
+    "empty": "אין חיבורים להצגה.",
+    "you": "את/ה",
+    "mutual": "הדדי",
+    "remove": "הסר",
+    "removed": "החיבור הוסר בהצלחה.",
+    "error_removing": "אירעה שגיאה בעת הסרת החיבור.",
+    "confirm_remove": "האם את/ה בטוח/ה שברצונך להסיר את החיבור?"
+  },
   "MyMealTrain": {
     "my_meal_trains": "רכבות הארוחות שלי",
     "create_meal_train": "צור רכבת ארוחות",
     "all": "הכל",
     "admin": "מנהל",
     "volunteer": "מתנדב",
-    "viewer":"צופה",
+    "viewer": "צופה",
     "meal_trains": "רכבות ארוחות",
     "no_meal_trains": "אין רכבות ארוחות זמינות",
     "try_filtering": "נסה לסנן בדרך אחרת או צור אחת חדשה",
     "search_placeholder": "חיפוש לפי שם משפחה",
     "loading": "טוען ארוחות...",
-    "error_loading_mealTrain":"שגיאה בטעינת הארוחות"
+    "error_loading_mealTrain": "שגיאה בטעינת הארוחות"
   },
   "MealTrainCard": {
     "status": {
@@ -751,7 +761,7 @@
     "children": "ילדים",
     "progress": "התקדמות",
     "my_meal": "הארוחה שלי",
-    "role":{
+    "role": {
       "admin": "מנהל",
       "volunteer": "מתנדב",
       "viewer": "צופה"
@@ -762,17 +772,7 @@
     "address":"כתובת",
     "loading":"טוען פרטי ארוחה...",
     "no_notes":"לא הוזנו הערות",
-    "you_provide": "אתם מספקים ב",
-    "thank_you": "תודות",
-    "send_emails_question":"האם אתה בטוח שברצונך לשלוח את המייל למתנדבים?",
-    "send_emails_text":"שליחת מייל תודה למתנדבים בארוחה זו.",
-    "send_emails_confirm":"כן, שלח את המייל",
-    "send_emails_cancel":"ביטול",
-    "send_emails_success":"הצלחה!",
-    "send_emails_success_text":"המייל נשלח בהצלחה לכל המתנדבים.",
-    "send_emails_cancel_text":"הפעולה בוטלה.",
-    "send_emails_error":"שגיאה",
-    "send_emails_error_text":"נפלה שגיאה בשליחת המיילים."
+    "you_provide": "אתם מספקים ב"
   },
   "MealTrainDetails": {
     "mealTrain_details": "פרטי הארוחה",
@@ -946,6 +946,7 @@
     "checklist_ready_to_share": "מוכנים לשיתוף עם חברים",
     "start_planning_button": "התחילו לתכנן את השבת הזו"
   },
+<<<<<<< HEAD
   "MealTrainJoin": {
     "invit": "הוזמנתם לרכבת ארוחות",
     "join__message": "חבר שלכם הזמין אתכם להצטרף לרכבת ארוחות ולעזור למשפחה הזקוקה לתמיכה",
@@ -966,12 +967,19 @@
     "removeAttendee":" האם אתה בטוח שברצונך להסיר את {{name}}?",
     "removeSuccess":"המחיקה בוצעה בהצלחה",
     "removeError":"אירעה שגיאה במחיקה"
+=======
+  "ShowMenu": {
+    "removeU": "האם אתה בטוח שברצונך לעזוב את האירוע?",
+    "removeAttendee": " האם אתה בטוח שברצונך להסיר את {{name}}?",
+    "removeSuccess": "המחיקה בוצעה בהצלחה",
+    "removeError": "אירעה שגיאה במחיקה"
+>>>>>>> main
   },
-  "AnalyticsActiveMealTRain":{
-    "title":"מספר הארוחות הפעילות",
-    "description":"מספר הארוחות שעדין לא נמסרו וניתן לקחת בהן חלק"
+  "AnalyticsActiveMealTRain": {
+    "title": "מספר הארוחות הפעילות",
+    "description": "מספר הארוחות שעדין לא נמסרו וניתן לקחת בהן חלק"
   },
-   "volunteers": {
+  "volunteers": {
     "title": "סה\"כ מתנדבים החודש",
     "description": "מספר המתנדבים שהתנדבו החודש",
     "error": "אירעה שגיאה בעת שליפת מתנדבים"

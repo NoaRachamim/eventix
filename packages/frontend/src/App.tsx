@@ -1,3 +1,4 @@
+import './App.css';
 import { CssBaseline } from '@mui/material';
 import { enUS, heIL } from '@mui/material/locale';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
@@ -21,17 +22,14 @@ import LoginPage from './components/LoginPage';
 import MealsStatisticsCard from './components/MealsStatistics';
 import MenuDisplay from './components/MenuDisplay';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
-
 import UserEventsList from './components/EventUserList';
-
 import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
 import NavBar from './components/NavBar';
-
 import ProfileSettings from './components/Shabatix/ProfileSetting';
-
 import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
 import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
 import ShabbatStatisticsCard from './components/ShabbatStatistics';
+// i18n Configuration
 import ShareRemindersScreen from './components/ShareRemindersScreen';
 import SignupForm from './components/Signup/SignupForm';
 import MealTrainScreen from './components/MealTrain/MealTrainScreen';
@@ -40,7 +38,10 @@ import MyMealInfo from './components/MealTrain/MyMealInfo';
 import MealTrainForm from './components/MealTrainForm';
 import JoinAccountPage from './components/Shabatix/JoinAccount';
 import Manage from './components/MealTrain/Manage';
-// i18n Configuration
+import ManageConnectionsScreen from './components/Shabatix/ManageConnectionsScreen';
+
+
+
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
 function App() {
@@ -63,19 +64,25 @@ function App() {
     document.documentElement.lang = i18n.language;
   }, [i18n.language]);
   useEffect(() => {
+    const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+    const wsHost = `${wsProtocol}${process.env.REACT_APP_BACKEND_WS_URL}` || `${wsProtocol}${window.location.host}`;
+    console.log("wsHost: ", wsHost);
+    // const ws = new WebSocket(wsHost);
     // const host =
     //   process.env.NODE_ENV === 'production'
     //     ? 'wss://eventix-backend-hiii.onrender.com:10000'
     //     : 'ws://localhost:8080';
     //     console.log("host: ", host);
-        
+
     // const ws = new WebSocket(host);
     const ws = new WebSocket('ws://localhost:8080');
     console.log("ws: ", ws);
-    
+
     ws.onopen = () => {
-      console.log(':white_check_mark: התחברנו ל־WebSocket');
-      ws.send('שלום מהקליינט :tada:');
+      // console.log(':white_check_mark: התחברנו ל־WebSocket');
+      // ws.send('שלום מהקליינט :tada:');
+      console.log('✅ התחברנו ל־WebSocket');
+      ws.send('שלום מהקליינט 🎉');
       setSocket(ws);
     };
     ws.onmessage = (event) => {
@@ -114,6 +121,9 @@ function App() {
               <Route path="/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/shabbat-profile" element={<ProfileSettings />} />
+              <Route path="/connections" element={<ManageConnectionsScreen />} />
+
+              <Route path="shabbat-profile/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/meal-train" element={<MealTrainForm />} />
               <Route path="/mealTrain" element={<MealTrainScreen />} />
               <Route path="/meal-trains/:mealTrainId" element={<MealTrainDetails />} />
@@ -135,17 +145,18 @@ function App() {
                   <CssBaseline />
                   <EventsList />
                 </ThemeProvider>
-              } /> */}
+              } />
               <Route path="/Analytics" element={<Analytics />} />
               <Route path='/bar' element={<MonthlyActiveUsersByApp />} />
+              <Route path="*" element={<div>404 Not Found</div>} />
               <Route path="/general-statistics" element={<GeneralStatisticsCard />} />
               <Route path="/events-statistics" element={<EventStatisticsCard />} />
               <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />
               <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
               <Route path="/my-events" element={<UserEventsList />} />
- <Route path="/graph" element={<AcquisitionChart />} />
-  {/* נתיב לגרף רכישה */}
-{/* **הוספה: ראוט עבור MonthlyActiveUsersCard אם הוא דף נפרד** */}
+              <Route path="/graph" element={<AcquisitionChart />} />
+              {/* נתיב לגרף רכישה */}
+              {/* **הוספה: ראוט עבור MonthlyActiveUsersCard אם הוא דף נפרד** */}
               <Route path="/graph" element={<AcquisitionChart />} /> {/* נתיב לגרף רכישה */}
               {/* **הוספה: ראוט עבור MonthlyActiveUsersCard אם הוא דף נפרד** */}
               {/* <Route path="/monthly-active-users-card" element={<MonthlyActiveUsersCard />} /> */}
