@@ -55,15 +55,17 @@ export interface UserEventInfo {
 }
 
 // טיפוס שמכיל גם אירוע וגם מידע משתמש
-
+export type SortBy  = 'name' | 'date' | 'mealType';
+export type SortDir = 'asc'  | 'desc';
  export  interface EventFilterOptions {
   page?: number;
   pageSize?: number;
   title?: string;
-  fromDate?: string;       // תאריך בפורמט ISO string
-  toDate?: string;
+ date?: string;       // תאריך בפורמט ISO string
+
   mealType?: string | string[];
-  sort?: 'name' | 'nameDescending' | 'date' | 'dateDescending' | 'mealType' | 'mealTypeDescending';
+   sortBy?: SortBy;          // ← במקום sort
+  sortDir?: SortDir; 
 }
 const eventService = {
   getEvents: async (page: number = 1, limit: number = 5): Promise<{
@@ -96,10 +98,10 @@ const eventService = {
   if (params.page) queryParams.append('page', params.page.toString());
   if (params.pageSize) queryParams.append('pageSize', params.pageSize.toString());
   if (params.title) queryParams.append('title', params.title);
-  if (params.fromDate) queryParams.append('fromDate', params.fromDate);
-  if (params.toDate) queryParams.append('toDate', params.toDate);
-  if (params.sort) queryParams.append('sort', params.sort);
+  if (params.date) queryParams.append('fromDate', params.date);
 
+  if (params.sortBy) queryParams.append('sort', params.sortBy);
+ if (params.sortDir) queryParams.append('sort', params.sortDir);
   // תמיכה ב־mealType כערך אחד או מערך
   if (params.mealType) {
     if (Array.isArray(params.mealType)) {
