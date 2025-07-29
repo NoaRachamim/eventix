@@ -10,6 +10,7 @@ import dotenv from 'dotenv';
 import fs from 'fs';
 import jwt from 'jsonwebtoken';
 import path from 'path';
+import { error } from 'console';
 dotenv.config();
 console.log('JWT_SECRET =', process.env.JWT_SECRET);
 // import { sendMail } from './email.Service';
@@ -325,21 +326,19 @@ export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
   }));
 }
 
-//פונקציה להצטרפות לאירוע מסויים
+// פונקציה להצטרפות לאירוע מסויים עם הדפסות DEBUG
 export async function handleJoinEvent(userId: string, token: string): Promise<{
   status: number;
   body: object;
 }> {
   let decodedToken: any;
 
-  // שלב 1: פענוח הטוקן
   try {
-    console.log("טוקן בבאק לפני:", token);
-    console.log("🧪 JWT_SECRET בשימוש לפיענוח:", JWT_SECRET);
+    console.log("🚀 התחלת handleJoinEvent");
+    console.log("📨 טוקן שהתקבל:", token);
+    console.log("🔑 JWT_SECRET:", JWT_SECRET);
     decodedToken = jwt.verify(token, JWT_SECRET);
-    console.log("אורך JWT_SECRET:", JWT_SECRET.length);
-    console.log("ה־SECRET עצמו:", JSON.stringify(JWT_SECRET));
-    console.log("✅ טוקן בבאק אחרי", decodedToken);
+    console.log("✅ טוקן פוענח בהצלחה:", decodedToken);
   } catch (error: any) {
     console.error("❌ שגיאה בפיענוח הטוקן:", error.message);
     if (error.name === 'TokenExpiredError') {
@@ -349,12 +348,14 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
   }
 
   const { eventId, accessLevel } = decodedToken;
+  console.log("🔍 eventId:", eventId, "| accessLevel:", accessLevel);
 
   if (accessLevel === 'view_only') {
+    console.warn("🚫 למשתמש יש גישה לצפייה בלבד");
     return { status: 403, body: { success: false, error: 'View-only access' } };
   }
 
-  // שלב 2: בדיקה אם המשתמש כבר הצטרף
+  console.log("🔎 בודק אם המשתמש כבר הצטרף לאירוע...");
   const { data: existing } = await supabase
     .from('user_events')
     .select('*')
@@ -363,10 +364,11 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
     .maybeSingle();
 
   if (existing) {
+    console.warn("⚠️ המשתמש כבר רשום לאירוע הזה");
     return { status: 409, body: { success: false, error: 'User already joined this event' } };
   }
 
-  // שלב 3: בדיקת מקסימום משתתפים לאירוע
+  console.log("📅 טוען פרטי אירוע...");
   const { data: event, error: eventError } = await supabase
     .from('events')
     .select('expected_count,title, datetime')
@@ -374,26 +376,28 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
     .maybeSingle();
 
   if (eventError || !event) {
+    console.error("❌ אירוע לא נמצא או שגיאה:", eventError);
     return { status: 404, body: { success: false, error: 'Event not found' } };
   }
 
   const maxParticipants = event.expected_count;
+  console.log("👥 מקסימום משתתפים לאירוע:", maxParticipants);
 
-  // שלב 4: ספירת המשתמשים שכבר רשומים לאירוע
   const { count: currentCount, error: countError } = await supabase
     .from('user_events')
     .select('*', { count: 'exact', head: true })
     .eq('event_id', eventId);
 
   if (countError) {
+    console.error("❌ שגיאה בספירת המשתתפים:", countError);
     return { status: 500, body: { success: false, error: 'Failed to count participants' } };
   }
 
   const newCount = (currentCount || 0) + 1;
+  console.log("📈 משתתפים אחרי הצטרפות:", newCount);
 
-  // שלב 5: בדיקה אם יש מקום
   if (newCount <= maxParticipants) {
-    // הכנסת המשתמש
+    console.log("✅ יש מקום באירוע — מוסיף משתמש...");
     const { data: inserted, error: insertError } = await supabase
       .from('user_events')
       .insert([{
@@ -405,13 +409,12 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
       .select()
       .single();
 
-    console.log(insertError);
-
     if (insertError) {
+      console.error("❌ שגיאה בהכנסת המשתמש לטבלת user_events:", insertError);
       return { status: 500, body: { success: false, error: 'Failed to join event' } };
     }
 
-    // שלב 6: שליחת מייל אישור הצטרפות לפי העדפה
+    console.log("📧 טוען פרטי משתמש והעדפות התראות...");
     const { data: userData, error: userError } = await supabase
       .from('users')
       .select('email, name')
@@ -426,38 +429,33 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
 
     let emailSent = false;
 
-    if (
-      !userError &&
-      !prefError &&
-      userData?.email &&
-      notificationPrefs?.notify_joined_event
-    ) {
+    if (!userError && !prefError && userData?.email && notificationPrefs?.notify_joined_event) {
       const subject = `🎉 הצטרפת לאירוע: ${event.title}`;
       const text = `שלום ${userData.name || ''},\n\nהצטרפת בהצלחה לאירוע "${event.title}".\n\nתאריך האירוע: ${new Date(event.datetime).toLocaleString()}\n\nנתראה שם!`;
-      const result = await sendMail(userData.email, subject, text);
-      emailSent = result.success;
-
-      if (emailSent) {
-        console.log(`📧 מייל נשלח ל־${userData.email}`);
-      } else {
-        console.error(`❌ כשלון בשליחת מייל ל־${userData.email}`);
+      try {
+        console.log("📨 מנסה לשלוח מייל ל:", userData.email);
+        const result = await sendMail(userData.email, subject, text);
+        console.log("📤 תוצאת שליחת מייל:", result);
+        emailSent = result.success;
+        if (!emailSent) console.warn("⚠️ שליחת המייל נכשלה");
+      } catch (mailError) {
+        console.error("❌ שגיאה כללית בשליחת מייל:", mailError);
       }
+    } else {
+      console.log("🔕 מייל לא נשלח בגלל העדפות או חוסר במידע");
     }
 
     return {
       status: 201,
       body: {
+        status: 201,
         success: true,
         data: inserted,
         emailSent,
-        message: notificationPrefs?.notify_joined_event
-          ? "מייל נשלח בהצלחה"
-          : "לא נשלח מייל לפי העדפות המשתמש",
       },
     };
-
   } else {
-    // אין מקום – הוספה לרשימת המתנה
+    console.log("⏳ אין מקום — מוסיף לרשימת המתנה...");
     const { data: waitRow, error: waitError } = await supabase
       .from('waiting_list')
       .insert([{
@@ -469,10 +467,10 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
       .single();
 
     if (waitError) {
+      console.error("❌ שגיאה בהוספה לרשימת המתנה:", waitError);
       return { status: 500, body: { success: false, error: 'Failed to join waiting list' } };
     }
 
-    // שליחת מייל הצטרפות לרשימת המתנה לפי העדפה
     const { data: userData, error: userError } = await supabase
       .from('users')
       .select('email, name')
@@ -487,38 +485,35 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
 
     let emailSent = false;
 
-    if (
-      !userError &&
-      !prefError &&
-      userData?.email &&
-      notificationPrefs?.notify_joined_event
-    ) {
+    if (!userError && !prefError && userData?.email && notificationPrefs?.notify_joined_event) {
       const subject = `📋 נרשמת לרשימת המתנה: ${event.title}`;
       const text = `שלום ${userData.name || ''},\n\nנרשמת לרשימת ההמתנה לאירוע "${event.title}". נעדכן אותך אם יתפנה מקום.\n\nתודה!`;
-      const result = await sendMail(userData.email, subject, text);
-      emailSent = result.success;
-
-      if (emailSent) {
-        console.log(`📧 מייל רשימת המתנה נשלח ל־${userData.email}`);
-      } else {
-        console.error(`❌ כשלון בשליחת מייל ל־${userData.email}`);
+      try {
+        console.log("📨 מנסה לשלוח מייל ל:", userData.email);
+        const result = await sendMail(userData.email, subject, text);
+        console.log("📤 תוצאת שליחת מייל (רשימת המתנה):", result);
+        emailSent = result.success;
+        if (!emailSent) console.warn("⚠️ שליחת מייל לרשימת המתנה נכשלה");
+      } catch (mailError) {
+        console.error("❌ שגיאה כללית בשליחת מייל לרשימת המתנה:", mailError);
       }
+    } else {
+      console.log("🔕 מייל רשימת המתנה לא נשלח בגלל העדפות או חוסר בפרטים");
     }
 
     return {
       status: 202,
       body: {
+        status: 202,
         success: true,
         message: 'Added to waiting list',
         data: waitRow,
         emailSent,
-        messageDetail: notificationPrefs?.notify_joined_event
-          ? "מייל נשלח בהצלחה"
-          : "לא נשלח מייל לפי העדפות המשתמש",
       },
     };
   }
 }
+
 export const getAverageActualAttendees = async (): Promise<number | null> => {
   // 1. שליפת כל האירועים שהיו בפועל
   const { data, error } = await supabase

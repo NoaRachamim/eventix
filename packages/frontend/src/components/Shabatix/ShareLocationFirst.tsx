@@ -49,7 +49,7 @@ const ShareLocationFirst: React.FC = () => {
 
     const copyToClipboard = () => {
         if (accountId && selectedLocation) {
-            const url = `${frontendUrl}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`;
+            const url = `${window.location.origin}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`;
             navigator.clipboard.writeText(url);
             alert(t('ShareLocationFirst.copy_success'));
         }

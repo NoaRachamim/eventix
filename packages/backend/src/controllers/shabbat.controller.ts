@@ -73,7 +73,9 @@ export const shabbatController = {
 
     deleteMyLocationShare: async (req: Request & { user?: JwtPayload }, res: Response) => {
         try {
-            const accountAId = req.user?.userId;
+            // const accountAId = req.user?.userId;
+            const accountAId = '5447af7a-a6be-485f-99b0-535fe25fb1f9';
+
             const accountBId = req.params.accountBId;
 
             if (!accountAId || !accountBId)
