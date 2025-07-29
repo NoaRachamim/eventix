@@ -386,7 +386,7 @@ export interface Location {
   id: string;
   name: string;
   address: string;
-  LocationType: 'home' | 'parents' | 'inlaws' | 'other'; 
+  // location_type: 'home' | 'parents' | 'inlaws' | 'other';  // שים לב: location_type
 }
 export type SharedLocationConnection = {
   id: string;
