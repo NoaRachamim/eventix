@@ -9,15 +9,16 @@ import { JwtPayload } from '@supabase/supabase-js';
 import { sendMail } from '../services/email.Service';
 
 export const MealTrainController = {
-  getMealTrains: async (req: Request, res: Response) => {
-    try {
-      const userId = (req as any).user.userId;
-      const mealTrains = await getMealTrainsForUser(userId);
-      res.json(mealTrains);
-    } catch (err) {
-      res.status(500).json({ error: (err as Error).message });
-    }
-  },
+  getMealTrains:async(req: Request, res: Response)=> {
+  try {
+    const userId = (req as any).user.userId;
+     const userRole= (req as any).user.role;
+    const mealTrains = await getMealTrainsForUser(userId, userRole);
+    res.json(mealTrains);
+  } catch (err) {
+    res.status(500).json({ error: (err as Error).message });
+  }
+},
 
 
   getMealTrainById: async (req: Request, res: Response) => {
