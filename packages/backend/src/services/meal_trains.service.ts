@@ -82,9 +82,20 @@ export async function getMealTrainsForUser(userId: string, userRole: string) {
     volunteerTrains = vData || [];
   }
   // איחוד ומיון (הסרת כפילויות)
-  let allTrains = [...(adminTrains || []), ...volunteerTrains]
-    .filter((v, i, a) => a.findIndex(t => t.id === v.id) === i)
-    .sort((a, b) => new Date(b.start_date).getTime() - new Date(a.start_date).getTime());
+ 
+console.log("volunteerTrains", volunteerTrains);
+
+// מסננים כפילויות רק בין volunteerTrains
+let uniqueVolunteerTrains = volunteerTrains.filter((v, i, a) => 
+    a.findIndex(t => t.id === v.id) === i
+);
+
+// מאחדים את adminTrains עם uniqueVolunteerTrains
+let allTrains = [
+    ...(adminTrains || []),
+    ...uniqueVolunteerTrains
+];
+   allTrains.sort((a, b) => new Date(b.start_date).getTime() - new Date(a.start_date).getTime());
   if (userRole === 'administator') {
     const { data: data, error: Error } = await supabase
       .from('meal_trains')
@@ -113,6 +124,8 @@ export async function getMealTrainsForUser(userId: string, userRole: string) {
       available_dates: availableDates
     }
   }
+  console.log("allTrains", allTrains);
+  
   // שליפת שמות אדמינים
   const adminIds = [...new Set(allTrains.map((m: any) => m.admin_user_id))];
   const { data: admins } = await supabase
@@ -122,8 +135,9 @@ export async function getMealTrainsForUser(userId: string, userRole: string) {
   // מיפוי סופי עם role
   const result = allTrains.map((m: any) => {
     let role = 'viewer';
-    if (m.admin_user_id === userId) role = 'admin';
-    else if (volunteerTrainIds.includes(m.id)) role = 'volunteer';
+    if (volunteerTrainIds.includes(m.id)) role = 'volunteer';
+    else if (m.admin_user_id === userId) role = 'admin';
+  
     return {
       ...m,
       admin_name: admins?.find((a: any) => a.id === m.admin_user_id)?.name || '',
