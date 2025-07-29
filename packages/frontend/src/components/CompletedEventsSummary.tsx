@@ -1,14 +1,17 @@
 import React, { useEffect, useState } from 'react';
+import { FaCheckCircle } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import eventService from '../services/eventsService';
 import CardWrapper from './CardWrapper';
+
+// ⚠️ תיקון חשוב לטיפוס של האייקון:
+const CheckIcon = FaCheckCircle as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 
 const CompletedEventsCard: React.FC = () => {
   const [completedCount, setCompletedCount] = useState<number | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const { t }: { t: (key: string) => string } = useTranslation();
-
   useEffect(() => {
     async function fetchCompletedEvents() {
       try {
@@ -20,14 +23,12 @@ const CompletedEventsCard: React.FC = () => {
         setLoading(false);
       }
     }
-
     fetchCompletedEvents();
   }, [t]);
-
   return (
     <CardWrapper
       title={t('AnalyticsCard.CompletedEventsCard.title')}
-      icon={<span className="text-4xl text-green-600">✔️</span>}
+      icon={<CheckIcon className="text-4xl text-green-600" />}
       value={
         loading ? (
           <span className="text-3xl font-bold text-gray-700">
@@ -47,5 +48,4 @@ const CompletedEventsCard: React.FC = () => {
     />
   );
 };
-
 export default CompletedEventsCard;

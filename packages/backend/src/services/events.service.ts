@@ -1,19 +1,18 @@
-import { Event, Attendee, MealType, UserEventRole } from '@eventix/shared';
+import { Event, Attendee, MealType, UserEventRole, EventsResponse } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
 // import { log } from 'console';
 import { sendMail } from '../services/email.Service';
 // טבלת האירועים
-const tableName2 = 'user_events'
 
-import dotenv from 'dotenv';
 import fs from 'fs';
-import jwt from 'jsonwebtoken';
 import path from 'path';
 import { error } from 'console';
+import jwt from 'jsonwebtoken';
+import dotenv from 'dotenv';
 dotenv.config();
 console.log('JWT_SECRET =', process.env.JWT_SECRET);
-// import { sendMail } from './email.Service';
+
 
 
 // טבלת האירועים
@@ -33,16 +32,7 @@ export async function getAllEvents(page = 1, limit = 5): Promise<{
   const from = (page - 1) * limit;
   const to = from + limit - 1;
 
-  // // שליפת האירועים של הדף הנוכחי
-  // const { data, error, count } = await supabase
-  //   .from(tableName)
-  //   .select('*', { count: 'exact' }) // נדרש לקבל גם את הספירה הכוללת
-  //   .order('datetime', { ascending: true })
-  //   .range(from, to);
 
-  // if (error) {
-  //   throw new Error(error.message);
-  // }
 
   const { data, error, count } = await supabase
     .from(tableName)
@@ -59,17 +49,40 @@ export async function getAllEvents(page = 1, limit = 5): Promise<{
     totalPages,
   };
 }
-// public async getAllEvents( page = 1, limit = 10): Promise<Event[]> {
-//   const { data, error } = await supabase
-//     .from(tableName)
-//     .select('*')
-//     .order('datetime', { ascending: true });
-//   if (error) {
-//     throw new Error(error.message);
-//   }
-//   if (!data) return [];
-//   return data.map(row => mapKeys<Event>(row, toCamel));
-// }
+
+  export async function getAllEventsForUser(userId: string, page = 1, limit = 5): Promise<{
+  data: { event: Event; role: string }[];
+  totalItems: number;
+  totalPages: number;
+}> {
+  const from = (page - 1) * limit;
+  const to = from + limit - 1;
+
+  // שליפת כל האירועים של המשתמש כולל role
+  const { data, error, count } = await supabase
+    .from('user_events')
+    .select('role, event:events(*)', { count: 'exact' }) // קשר לטבלת Event
+    .eq('user_id', userId)
+    .range(from, to);
+
+  if (error) throw new Error(error.message);
+
+  const mapped = (data || []).map(item => ({
+    role: item.role,
+    event: mapKeys<Event>(item.event, toCamel as unknown as Record<string, keyof Event>),
+  }));
+
+  const totalItems = count || 0;
+  const totalPages = Math.ceil(totalItems / limit);
+
+  return {
+    data: mapped,
+    totalItems,
+    totalPages,
+  };
+}
+
+
 export async function getEventById(id: string): Promise<Event | null> {
   const { data, error } = await supabase
     .from(tableName)
@@ -83,6 +96,7 @@ export async function getEventById(id: string): Promise<Event | null> {
   if (!data) return null;
   return mapKeys<Event>(data, toCamel as unknown as Record<string, keyof Event>);
 }
+
 export async function createEvent(event: Omit<Event, 'id'>): Promise<Event> {
   const snakeCaseEvent = mapKeys(event, toSnake);
   const { data, error } = await supabase
@@ -112,23 +126,6 @@ export async function createEvent(event: Omit<Event, 'id'>): Promise<Event> {
   return createdEvent;
 
 }
-// מחזירה את כל האירועים שהסתיימו (תאריך קטן מהיום הנוכחי)
-export async function getCompletedEvents(): Promise<Event[]> {
-  const now = new Date().toISOString();
-  console.log('NOW:', now);
-  console.log('Querying events with datetime < now…');
-
-  const { data, error } = await supabase
-    .from('events')
-    .select('*')
-    .lt('datetime', now)
-    .order('datetime', { ascending: false });
-  console.log('Error:', error);
-  console.log('Data returned:', data);
-  if (error) throw new Error(error.message);
-  return (data || []).map(row => mapKeys<Event>(row, toCamel));
-}
-
 export async function getParticipantOfEvent(id: string): Promise<Object[] | undefined> {
 
   // שליפת כל רשומות user_event עם ה־eventId
@@ -172,7 +169,8 @@ export async function getParticipantOfEvent(id: string): Promise<Object[] | unde
   });
   return result;
 }
-export async function deleteEvent(id: string, userId: string): Promise<void> {
+
+ export async function deleteEvent(id: string, userId: string): Promise<void> {
   // שלב 1: שליפת האירוע
   const event = await getEventById(id);
   if (!event) {
@@ -292,22 +290,13 @@ export async function updateEvent(id: string, updates: Partial<Event>, userId: s
   if (!data) throw new Error('Failed to update event');
   return mapKeys<Event>(data, toCamel);
 }
-// export async function updateEvent(id: string, updatedFields: Partial<Event>): Promise<Event> {
-//   const snakeFields = mapKeys(updatedFields, toSnake);
-//   const { data, error } = await supabase
-//     .from(tableName)
-//     .update(snakeFields)
-//     .eq('id', id)
-//     .select()
-//     .single();
-//   if (error || !data) throw new Error(error?.message || 'Failed to update event');
-//   return mapKeys<Event>(data, toCamel);
-// }
+
 export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
   const { data, error } = await supabase
     .from('user_events')
     .select(`
       users!inner(
+        id,
         name,
         user_dietary_restriction(
           dietary_restriction(name)
@@ -315,10 +304,13 @@ export async function getEventAttendees(eventId: string): Promise<Attendee[]> {
       )
     `)
     .eq('event_id', eventId);
+
   if (error) {
     throw new Error(`Failed to fetch user names for event ${eventId}: ${error.message}`);
   }
+
   return (data || []).map((row: any) => ({
+    id: row.users.id,
     name: row.users.name,
     dietaryRestrictions: row.users.user_dietary_restriction?.map(
       (r: any) => r.dietary_restriction.name
@@ -514,34 +506,34 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
   }
 }
 
-export const getAverageActualAttendees = async (): Promise<number | null> => {
-  // 1. שליפת כל האירועים שהיו בפועל
-  const { data, error } = await supabase
-    .from("user_events")
-    .select("event_id");
+// export const getAverageActualAttendees = async (): Promise<number | null> => {
+//   // 1. שליפת כל האירועים שהיו בפועל
+//   const { data, error } = await supabase
+//     .from("user_events")
+//     .select("event_id");
 
-  if (error) {
-    console.error("Error fetching user_event:", error);
-    return null;
-  }
-  if (!data || data.length === 0) {
-    return 0;
-  }
+//   if (error) {
+//     console.error("Error fetching user_event:", error);
+//     return null;
+//   }
+//   if (!data || data.length === 0) {
+//     return 0;
+//   }
 
-  // 2. ספירת משתתפים לכל event_id
-  const countsByEvent: Record<string, number> = {};
-  data.forEach((row) => {
-    const id = row.event_id;
-    countsByEvent[id] = (countsByEvent[id] || 0) + 1;
-  });
+//   // 2. ספירת משתתפים לכל event_id
+//   const countsByEvent: Record<string, number> = {};
+//   data.forEach((row) => {
+//     const id = row.event_id;
+//     countsByEvent[id] = (countsByEvent[id] || 0) + 1;
+//   });
 
-  // 3. חישוב הממוצע
-  const totalEvents = Object.keys(countsByEvent).length;
-  const totalAttendees = Object.values(countsByEvent).reduce((a, b) => a + b, 0);
-  const average = totalAttendees / totalEvents;
+//   // 3. חישוב הממוצע
+//   const totalEvents = Object.keys(countsByEvent).length;
+//   const totalAttendees = Object.values(countsByEvent).reduce((a, b) => a + b, 0);
+//   const average = totalAttendees / totalEvents;
 
-  return Math.round(average * 100) / 100; // לדוגמא, עם שתי ספרות אחרי הנקודה
-};
+//   return Math.round(average * 100) / 100; // לדוגמא, עם שתי ספרות אחרי הנקודה
+// };
 
 export async function getEventPreviewHtml(id: string): Promise<string> {
   const { data: event, error } = await supabase
@@ -691,6 +683,76 @@ export async function createEventShareLink(
   return whatsappUrl;
 }
 
+export async function getUserEventsWithFilter(
+  req: any,
+ 
+  eventFilters?: Record<string, any>
+): Promise<EventsResponse> {
+  try {
+    const user_id = req.user?.userId;
+
+    if (!user_id) {
+      return { success: false, data: [], error: 'Unauthorized' };
+    }
+
+    const { data: userEvents, error } = await supabase
+      .from('user_events')
+      .select('event_id, role')
+      .eq('user_id', user_id);
+
+    if (error) {
+      return { success: false, data: [], error: error.message };
+    }
+
+    if (!userEvents || userEvents.length === 0) {
+      return { success: true, data: [], totalItems: 0, totalPages: 0, currentPage: 1 };
+    }
+
+    const eventIds = userEvents.map(ue => ue.event_id);
+    const eventRoleMap = userEvents.reduce((map, ue) => {
+      map[ue.event_id] = ue.role;
+      return map;
+    }, {} as Record<string, string>);
+
+    const { data: events, error: eventsError } = await supabase
+      .from('events')
+      .select('*')
+      .in('id', eventIds)
+      .order('created_at', { ascending: true });
+
+    if (eventsError) {
+      return { success: false, data: [], error: eventsError.message };
+    }
+
+    if (!events || events.length === 0) {
+      return { success: true, data: [], totalItems: 0, totalPages: 0, currentPage: 1 };
+    }
+
+    // צירוף role לכל event
+    const eventsWithRole = events.map(event => ({
+      ...event,
+      role: eventRoleMap[event.id] ?? null,
+    }));
+    console.log('eventsWithRole:', eventsWithRole);
+
+    // מיפוי למפתחות camelCase
+    const eventsCamel = eventsWithRole.map(event => mapKeys<Event>(event, toCamel));
+ return {
+  success: true,
+  data: eventsCamel,   // מחזיר כאן את המיפוי הנכון!
+  totalItems: eventsCamel.length,
+  totalPages: 1,
+  currentPage: 1,
+};
+
+  } catch (e: any) {
+    return {
+      success: false,
+      data: [],
+      error: e.message || 'Unknown server error',
+    };
+  }
+}
 export async function getMonthlyEventCreationStats(year?: number): Promise<{ month: number; count: number }[]> {
   const targetYear = year || new Date().getFullYear();
 
@@ -740,3 +802,117 @@ export async function getEventsCreatedThisMonth(): Promise<any> {
   }
   return data.length; // מחזירים את מספר האירועים
 };
+
+export async function countUsersWithMoreThanTwoEvents(): Promise<number> {
+  const { data, error } = await supabase
+    .from('events')
+    .select('*');
+
+  if (error) throw new Error(error.message);
+  if (!data) return 0;
+
+  // סופרים כמה אירועים יש לכל משתמש
+  const userEventCounts: Record<string, number> = {};
+  data.forEach(event => {
+    userEventCounts[event.created_by] = (userEventCounts[event.created_by] || 0) + 1;
+  });
+console.log("userEventCounts:", userEventCounts);
+  // סופרים כמה משתמשים יש להם יותר מ-2 אירועים
+  const count = Object.values(userEventCounts).filter(c => c >= 2).length;
+  console.log("count:", count);
+  return count;
+}
+
+
+export function filterTitle(events: Event[], title?: string): Event[] {
+  if (!title) return events;
+  return events.filter(event =>
+    event.title.toLowerCase().includes(title.toLowerCase())
+  );
+}
+export function filterByFromDate(events: Event[], fromDate?: Date): Event[] {
+  console.log("filterByFromDate called with fromDate:", fromDate);
+  if (!fromDate) return events;
+  return events.filter(event => new Date(event.datetime) > fromDate);
+}
+export function filterByToDate(events: Event[], toDate?: Date): Event[] {
+  console.log("filterByToDate called with toDate:", toDate);
+  if (!toDate) return events;
+  return events.filter(event => new Date(event.datetime) < toDate);
+}
+export function filterByMealTypes(events: Event[], mealTypes?: MealType[]): Event[] {
+  if (!mealTypes || mealTypes.length === 0) return events;
+  return events.filter(event => mealTypes.includes(event.mealType as MealType));
+}
+// פונקציות מיון
+export function sortByname(events: Event[]) {
+  console.log("sortByname called");
+  return [...events].sort((a, b) => a.title.localeCompare(b.title));
+}
+export function sortBynameDescending(events: Event[]) {
+  console.log("sortBynameDescending called");
+  return [...events].sort((a, b) => b.title.localeCompare(a.title));
+}
+export function sortByDate(events: Event[]) {
+  console.log("sortByDate called");
+  return [...events].sort((a, b) => new Date(a.datetime).getTime() - new Date(b.datetime).getTime());
+}
+export function sortByDateDescending(events: Event[]) {
+  console.log("sortByDateDescending called");
+  return [...events].sort((a, b) => new Date(b.datetime).getTime() - new Date(a.datetime).getTime());
+}
+export function sortByMealType(events: Event[]) {
+  console.log("sortByMealType called");
+  return [...events].sort((a, b) => a.mealType.localeCompare(b.mealType));
+}
+ export function sortByMealTypeDescending(events: Event[]) {
+  console.log("sortByMealTypeDescending called" );
+  return [...events].sort((a, b) => b.mealType.localeCompare(a.mealType));
+}
+export async function getCompletedEvents(): Promise<Event[]> {
+  const now = new Date().toISOString();
+  console.log('NOW:', now);
+  console.log('Querying events with datetime < now…');
+
+  const { data, error } = await supabase
+    .from('events')
+    .select('*')
+    .lt('datetime', now)
+    .order('datetime', { ascending: false });
+  console.log('Error:', error);
+  console.log('Data returned:', data);
+  if (error) throw new Error(error.message);
+  return (data || []).map(row => mapKeys<Event>(row, toCamel));
+}
+export const getAverageActualAttendees = async (): Promise<number | null> => {
+  // 1. שליפת כל האירועים שהיו בפועל
+  const { data, error } = await supabase
+    .from("user_events")
+    .select("event_id");
+
+  if (error) {
+    console.error("Error fetching user_event:", error);
+    return null;
+  }
+  if (!data || data.length === 0) {
+    return 0;
+  }
+
+  // 2. ספירת משתתפים לכל event_id
+  const countsByEvent: Record<string, number> = {};
+  data.forEach((row) => {
+    const id = row.event_id;
+    countsByEvent[id] = (countsByEvent[id] || 0) + 1;
+  });
+
+  // 3. חישוב הממוצע
+  const totalEvents = Object.keys(countsByEvent).length;
+  const totalAttendees = Object.values(countsByEvent).reduce((a, b) => a + b, 0);
+  const average = totalAttendees / totalEvents;
+
+  return Math.round(average * 100) / 100; // לדוגמא, עם שתי ספרות אחרי הנקודה
+};
+
+
+
+

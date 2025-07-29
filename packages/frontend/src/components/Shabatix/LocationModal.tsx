@@ -8,6 +8,13 @@ interface LocationModalProps {
   onSubmit: (location: AccountLocation) => void;
   initialData?: AccountLocation | null;
 }
+const initialLocation: AccountLocation = {
+  id: '',
+  name: '',
+  address: '',
+  locationType: 'other',
+};
+
 
 const LocationModal: React.FC<LocationModalProps> = ({
   isOpen,
@@ -16,13 +23,7 @@ const LocationModal: React.FC<LocationModalProps> = ({
   initialData = null,
 }) => {
 
-  const initialLocation: AccountLocation = {
-    id: '',
-    name: '',
-    address: '',
-    locationType: 'other',
-  };
-
+  
   const [street, setStreet] = useState('');
   const [houseNumber, setHouseNumber] = useState('');
   const [city, setCity] = useState('');
@@ -44,9 +45,7 @@ const LocationModal: React.FC<LocationModalProps> = ({
     } else {
       setShow(false);
     }
-  // }, [isOpen, initialData, initialLocation]);
   }, [isOpen, initialData]);
-
 
 
   const validate = () => {

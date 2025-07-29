@@ -15,17 +15,28 @@ function InvitePartners({ onNext, onBack, data }: Props) {
 
   const [email, setEmail] = useState('');
 
+
   const handleShareWhatsApp = () => {
-    const inviteUrl = `https://yachad.app/invite/${data.accountName}`;
-    const message = `היי! יצרתי חשבון שיתוף שבת עבורנו 😊\n\nהצטרפ/י אליי כאן: ${inviteUrl}`;
+    if (!data.id) return; 
+    const inviteUrl = `${window.location.origin}/invite/${data.id}`;
+    const message = `היי! יצרתי חשבון שיתוף שבת עבורנו 🎉\n\nהצטרפ/י אליי כאן:\n${inviteUrl}`;
     const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
     window.open(whatsappLink, '_blank');
   };
 
-  const handleShareEmail = () => {
-    alert('📧 Opening Email...\n\nHi Sarah! I set up our Shabbat planning account. Join here: https://yachad.app/invite/abc123');
 
-  };
+
+  const handleShareEmail = () => {
+  if (!data.id) return;
+
+  const inviteUrl = `${window.location.origin}/invite/${data.id}`;
+  const subject = 'הזמנה לשיתוף שבת 🕯️';
+  const body = `היי! יצרתי חשבון שיתוף שבת עבורנו 🎉\n\nהצטרפ/י אליי כאן:\n${inviteUrl}`;
+
+  const mailtoLink = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.open(mailtoLink, '_blank');
+};
+
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans">

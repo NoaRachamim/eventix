@@ -6,9 +6,41 @@ import Profile from '../components/Proffile';
 import { useAuth } from '../context/AuthContext';
 import { fetchAddUserActivity } from '../services/userActivityService';
 import LanguageSwitcher from './LanguageSwitcher';
+
+// כפתור החלפת שפה פשוט למובייל
+const MobileLanguageToggle = () => {
+    const { i18n } = useTranslation();
+    
+    const getCurrentLanguageDisplay = () => {
+        return i18n.language === 'he' ? 'עברית' : 'English';
+    };
+
+    const toggleLanguage = () => {
+        const newLang = i18n.language === 'he' ? 'en' : 'he';
+        i18n.changeLanguage(newLang);
+    };
+
+    return (
+        <button
+            onClick={toggleLanguage}
+            className="
+                px-3 py-2 rounded-lg text-sm font-medium text-white
+                bg-gradient-to-r from-gray-800 to-gray-900
+                border border-gray-700/60 hover:border-gray-500/80
+                shadow-md shadow-gray-800/30 hover:shadow-gray-600/50
+                transform transition-all duration-300 hover:scale-105
+                focus:outline-none
+            "
+        >
+            {getCurrentLanguageDisplay()}
+        </button>
+    );
+};
+
 function NavBar() {
     const { t }: { t: (key: string) => string } = useTranslation();
     const [isProfileOpen, setIsProfileOpen] = useState(false);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [profileImage, setProfileImage] = useState<string | null>(null);
     const { user } = useAuth();
     const location = useLocation();
@@ -16,7 +48,7 @@ function NavBar() {
 
     const handleAddActivity = async (appName: string) => {
         try {
-            const response = await fetchAddUserActivity(appName);            
+            const response = await fetchAddUserActivity(appName);
             console.log('Activity added:', response);
         }
         catch (error: any) {
@@ -25,15 +57,15 @@ function NavBar() {
         }
     };
 
-  useEffect(() => {
-        const appName = getAppNameFromPath(location.pathname); // פונקציה שתמצא את השם המתאים
-        if(appName === 'Events' || appName === 'Shabbat' || appName === 'MealTrain' ){
-            handleAddActivity(appName);  // כאן תוכל לשים את שם האפליקציה או הערך המתאים
+    useEffect(() => {
+        const appName = getAppNameFromPath(location.pathname);
+        if (appName === 'Events' || appName === 'Shabbat' || appName === 'MealTrain') {
+            handleAddActivity(appName);
         }
         setIsProfileOpen(false);
+        setIsMobileMenuOpen(false);
     }, [location.pathname]);
 
-    // פונקציה שמחזירה את שם האפליקציה לפי ה-pathname
     const getAppNameFromPath = (pathname: string) => {
         switch (pathname) {
             case '/AppHome':
@@ -44,21 +76,32 @@ function NavBar() {
                 return 'Shabbat';
             case '/meals':
                 return 'MealTrain';
-            // הוסף עוד מקרים לפי הצורך
             default:
-                return 'Unknown App'; // ברירת מחדל אם לא מצאנו את הנתיב
+                return 'Unknown App';
         }
     };
-    
+
+    const navLinks = [
+        { to: "/AppHome", label: t("NavBar.Home_Button") },
+        ...(user?.role === 'administrator' ? [
+            { to: "/Analytics", label: t("NavBar.Analytics_Button") },
+            // { to: "/user_management", label: t("NavBar.User_Management_Button") }
+        ] : []),
+        { to: "/events", label: t("NavBar.Events_Button") },
+        { to: "/shabbat", label: t("NavBar.Shabbat_Button") },
+        { to: "/mealTrain", label: t("NavBar.Meals_Button") }
+    ];
+
     return (
         <>
             <header className="fixed top-0 left-0 w-full z-50 bg-gradient-to-r from-black via-gray-900 to-black shadow-2xl border-b border-gray-800 py-4">
                 <div className="text-center mb-4">
                     <h1 className="text-3xl font-bold text-white pb-4">{t('title')}</h1>
                 </div>
-                {/* תמונת פרופיל — בצד שמאל עליון */}
+                
+                {/* תמונת פרופיל — בצד שמאל עליון (רק דסקטופ) */}
                 {seeProfile && (
-                    <div className="absolute top-4 start-6 z-20">
+                    <div className="hidden md:block absolute top-4 start-6 z-20">
                         <button
                             data-tooltip-id="profile-tooltip"
                             data-tooltip-content="Go to Profile"
@@ -87,29 +130,98 @@ function NavBar() {
                         </button>
                     </div>
                 )}
-                {/* בורר שפה — בצד ימין עליון */}
-                <div className="absolute top-4 right-6 z-20">
-                    <LanguageSwitcher />
-                </div>
-                {/* סרגל הניווט המרכזי */}
-                <div className="flex justify-center w-full px-6">
+                
+                {/* בורר שפה — בצד ימין עליון (רק דסקטופ) */}
+                {seeProfile && (
+                    <div className="hidden md:block absolute top-4 end-6 z-20">
+                        <LanguageSwitcher />
+                    </div>
+                )}
+                
+                {/* סרגל הניווט המרכזי (דסקטופ) */}
+                <div className="hidden md:flex justify-center w-full px-6">
                     {seeProfile && (
                         <nav className="flex gap-2 md:gap-3">
-                            <StyledLink to="/AppHome">{t("NavBar.Home_Button")}</StyledLink>
-                            {user?.role === 'administrator' &&
-                                (<>
-                                    <StyledLink to="/Analytics">{t("NavBar.Analytics_Button")}</StyledLink>
-                                    <StyledLink to="/user_management">{t("NavBar.User_Management_Button")}</StyledLink>
-                                </>)
-                            }
-                            <StyledLink to="/events">{t("NavBar.Events_Button")}</StyledLink>
-                            <StyledLink to="/shabbat">{t("NavBar.Shabbat_Button")}</StyledLink>
-                            <StyledLink to="/meals">{t("NavBar.Meals_Button")}</StyledLink>
+                            {navLinks.map((link, index) => (
+                                <StyledLink key={index} to={link.to}>
+                                    {link.label}
+                                </StyledLink>
+                            ))}
                         </nav>
                     )}
                 </div>
-                {/* <Tooltip id="profile-tooltip" place="bottom" /> */}
+
+                {/* שורת ניווט מובייל - פרופיל, תפריט, שפות */}
+                {seeProfile && (
+                    <div className="md:hidden flex items-center justify-between px-6">
+                        {/* תמונת פרופיל - מובייל */}
+                        <button
+                            data-tooltip-id="profile-tooltip"
+                            data-tooltip-content="Go to Profile"
+                            onClick={() => setIsProfileOpen(true)}
+                            className="group relative focus:outline-none transform transition-all duration-300 hover:scale-110"
+                        >
+                            {profileImage ? (
+                                <img
+                                    src={profileImage}
+                                    alt="Profile"
+                                    className="w-10 h-10 rounded-full object-cover border-2 border-green-400 shadow-lg shadow-green-400/50 group-hover:shadow-green-400/80 transition-all duration-300"
+                                />
+                            ) : (
+                                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-green-500 flex items-center justify-center shadow-lg shadow-green-400/50 group-hover:shadow-green-400/80 transition-all duration-300">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="currentColor"
+                                        viewBox="0 0 24 24"
+                                        className="w-5 h-5 text-white"
+                                    >
+                                        <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5Zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5Z" />
+                                    </svg>
+                                </div>
+                            )}
+                            <div className="absolute inset-0 rounded-full bg-green-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+                        </button>
+
+                        {/* כפתור החלפת שפה - במרכז */}
+                        <MobileLanguageToggle />
+
+                        {/* כפתור המבורגר - בצד */}
+                        <button
+                            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                            className="relative group p-2 rounded-lg bg-gradient-to-r from-gray-800 to-gray-900 border border-gray-700/60 hover:border-gray-500/80 shadow-md shadow-gray-800/30 hover:shadow-gray-600/50 transform transition-all duration-300 hover:scale-105"
+                            aria-label="Toggle navigation menu"
+                        >
+                            <div className="w-6 h-6 flex flex-col justify-center items-center">
+                                <span className={`block w-5 h-0.5 bg-white transform transition-all duration-300 ${isMobileMenuOpen ? 'rotate-45 translate-y-1.5' : '-translate-y-1'}`}></span>
+                                <span className={`block w-5 h-0.5 bg-white transform transition-all duration-300 ${isMobileMenuOpen ? 'opacity-0' : 'opacity-100'}`}></span>
+                                <span className={`block w-5 h-0.5 bg-white transform transition-all duration-300 ${isMobileMenuOpen ? '-rotate-45 -translate-y-1.5' : 'translate-y-1'}`}></span>
+                            </div>
+                        </button>
+                    </div>
+                )}
+
+                {/* תפריט מובייל נפתח */}
+                {seeProfile && (
+                    <div className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
+                        <div className="bg-gradient-to-r from-gray-900 via-black to-gray-900 border-t border-gray-700/50">
+                            <nav className="px-4 py-3 space-y-2">
+                                {navLinks.map((link, index) => (
+                                    <MobileNavLink 
+                                        key={index} 
+                                        to={link.to} 
+                                        onClick={() => setIsMobileMenuOpen(false)}
+                                        delay={index * 50}
+                                        isVisible={isMobileMenuOpen}
+                                    >
+                                        {link.label}
+                                    </MobileNavLink>
+                                ))}
+                            </nav>
+                        </div>
+                    </div>
+                )}
             </header>
+
             <main>
                 {/* פרופיל צידי */}
                 {isProfileOpen && (
@@ -117,7 +229,7 @@ function NavBar() {
                         position: 'fixed',
                         top: 0,
                         right: 0,
-                        width: '400px',
+                        width: 'min(400px, 90vw)',
                         height: '100%',
                         backgroundColor: 'white',
                         boxShadow: '-2px 0 5px rgba(0,0,0,0.3)',
@@ -142,10 +254,19 @@ function NavBar() {
                         <Profile embedded={true} onImageChange={setProfileImage} />
                     </div>
                 )}
+
+                {/* overlay למובייל מנו */}
+                {isMobileMenuOpen && (
+                    <div 
+                        className="md:hidden fixed inset-0 bg-black/20 backdrop-blur-sm z-40"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                    />
+                )}
             </main>
         </>
     );
 }
+
 const StyledLink = ({ to, children }: { to: string; children: React.ReactNode }) => (
     <Link
         to={to}
@@ -175,4 +296,51 @@ const StyledLink = ({ to, children }: { to: string; children: React.ReactNode })
         <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 transform -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
     </Link>
 );
+
+const MobileNavLink = ({ 
+    to, 
+    children, 
+    onClick, 
+    delay = 0, 
+    isVisible 
+}: { 
+    to: string; 
+    children: React.ReactNode; 
+    onClick: () => void;
+    delay?: number;
+    isVisible: boolean;
+}) => (
+    <Link
+        to={to}
+        onClick={onClick}
+        className={`
+            block w-full px-4 py-3 rounded-lg font-medium text-white text-base
+            bg-gradient-to-r from-gray-800/80 to-gray-900/80
+            border border-gray-700/40 hover:border-gray-500/60
+            shadow-md shadow-gray-800/20 hover:shadow-gray-600/40
+            transform transition-all duration-300 ease-out
+            hover:scale-[1.02] hover:bg-gradient-to-r hover:from-gray-700/80 hover:to-gray-800/80
+            active:scale-[0.98]
+            no-underline
+            backdrop-blur-sm
+            ${isVisible ? 'translate-x-0 opacity-100' : 'translate-x-4 opacity-0'}
+        `}
+        style={{ 
+            transitionDelay: isVisible ? `${delay}ms` : '0ms'
+        }}
+    >
+        <span className="flex items-center justify-between">
+            {children}
+            <svg 
+                className="w-4 h-4 text-gray-400 group-hover:text-white transition-colors duration-300" 
+                fill="none" 
+                stroke="currentColor" 
+                viewBox="0 0 24 24"
+            >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+        </span>
+    </Link>
+);
+
 export default NavBar;

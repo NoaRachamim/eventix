@@ -19,19 +19,26 @@ interface SendMailResult {
   success: boolean;     // האם השליחה הצליחה
   error?: Error;        // אם נכשל – תכיל את השגיאה
 }
+
 // פונקציה אסינכרונית ששולחת מייל
 export async function sendMail(
   to: string,            // כתובת הנמען
   subject: string,       // נושא המייל
-  text: string           // גוף המייל (טקסט פשוט)
+  text: string,          // גוף המייל (טקסט פשוט)
+  language: 'he' | 'en'='he' // פרמטר חדש לציון השפה
 ): Promise<SendMailResult> {
+  // הגדרת יישור טקסט בהתאם לשפה
+  const directionStyle = language === 'he' ? 'direction: rtl; text-align: right;' : 'direction: ltr; text-align: left;';
+  
+  const htmlContent = `<div style="${directionStyle}">${text}</div>`; // תוכן HTML עם יישור
+
   try {
     // שליחת המייל בפועל דרך Nodemailer
     await transporter.sendMail({
       from: `'מנהל אירועים' <${process.env.EMAIL_USER}>`, // שם השולח + כתובת
       to,      // נמען
       subject, // נושא
-      text     // גוף ההודעה
+      html: htmlContent // גוף ההודעה ב-HTML
     });
     // אם הצליח – הודעה ללוג
     console.log(`${to} המייל נשלח אל`);
@@ -45,9 +52,3 @@ export async function sendMail(
     };
   }
 }
-
-
-
-
-
-

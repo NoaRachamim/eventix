@@ -101,6 +101,7 @@ export const updateUser = async (id: string, name: string, email: string,
 //   }
 // };
 export const fetchAuthenticatedUser = async (): Promise<User> => {
+  debugger
   const response = await getRequest<UserResponse>('users/auth/user');
   console.log('Response from /users/auth/user:', response);
   //console.log('Response from /users/auth/user:', response);
@@ -184,4 +185,3 @@ export const getCurrentUserAccountId = async (): Promise<{ data: { accountId: st
   const accountId = await getRequest<{ accountId: string }>('users/account-id');
   return { data: accountId };
 };
-  
