@@ -6,7 +6,7 @@ import fs from 'fs'
 import { supabase } from '../services/database.service';
 import { JwtPayload } from '@supabase/supabase-js';
 import { sendMail } from '../services/email.Service';
-import { addMealTrainDateServiceOne, getMealTrainByIdOne, getMealTrainDatesByTrainIdOne } from 'src/services/meal_train.service';
+import { addMealTrainDateServiceOne, getMealTrainByIdOne, getMealTrainDatesByTrainIdOne } from '../services/meal_train.service';
 
 export const MealTrainController = {
 
@@ -134,6 +134,7 @@ getMealTrainByIdOne: async (req: Request, res: Response) => {
         address,
         startDate,
         endDate,
+        peopleCount: 0,
         adults,
         childrens,
         dietaryInfo,

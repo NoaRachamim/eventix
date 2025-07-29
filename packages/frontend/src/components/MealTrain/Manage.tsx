@@ -175,6 +175,7 @@ const Manage = () => {
                     id: data.id,
                     name: data.name,
                     address: data.address,
+                    peopleCount: data.peopleCount,
                     adults: data.adults,
                     childrens: data.childrens,
                     dietaryInfo: data.dietaryInfo,
