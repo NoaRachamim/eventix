@@ -2,22 +2,22 @@
 import { Request, Response } from 'express';
 import { getMealTrainDatesByTrainId,getMealTrainWithVolunteers, getMealTrainsForUser, sendAdminReminder, sendParticipantsRemindersByPreference,getMealTrainById, getMealTrainDate, createMealTrain, sendMailToVolunteers} from '../services/meal_trains.service';
 import { MealTrainResponse } from '@eventix/shared';
-import { addMealTrainDateService } from 'src/services/meal_train.service';
+import { addMealTrainDateServiceOne, getMealTrainByIdOne, getMealTrainDatesByTrainIdOne } from '../services/meal_train.service';
 export const MealTrainController = {
 
-  getMealTrainById: async (req: Request, res: Response) => {
+  getMealTrainByIdOne: async (req: Request, res: Response) => {
     try {
       const { id } = req.params;
-      const mealTrain = await getMealTrainById(id);
+      const mealTrain = await getMealTrainByIdOne(id);
       res.json(mealTrain);
     } catch (err) {
       res.status(500).json({ error: (err as Error).message });
     }
   }
-  , getMealTrainDates: async (req: Request, res: Response) => {
+  , getMealTrainDatesOne: async (req: Request, res: Response) => {
     try {
       const { mealTrainId } = req.params;
-      const dates = await getMealTrainDatesByTrainId(mealTrainId);
+      const dates = await getMealTrainDatesByTrainIdOne(mealTrainId);
       // מחזירים רק את מערך התאריכים ללקוח
       console.log('dates:', dates);
       res.json(dates);
@@ -26,14 +26,14 @@ export const MealTrainController = {
     }
   }
   ,
-  addMealTrainDateController: async (req: Request, res: Response) => {
+  addMealTrainDateControllerOne: async (req: Request, res: Response) => {
     try {
       console.log('📥 Controller got request');
       const { id } = req.params;
       console.log('📥 Meal Train Date ID:', id);
       const { date, volunteer_name, meal_description, reminder_days, notes, volunteer_user_id, meal_train_id } = req.body;
 
-      await addMealTrainDateService(id, { date, volunteer_name, meal_description, reminder_days, notes, volunteer_user_id, meal_train_id });
+      await addMealTrainDateServiceOne(id, { date, volunteer_name, meal_description, reminder_days, notes, volunteer_user_id, meal_train_id });
       res.status(200).json({ success: true });
     } catch (error) {
       console.error('Error in controller:', error);
@@ -117,21 +117,21 @@ console.log('Token from cookies:', token);
             res.status(500).json({ error: 'Failed to fetch meal train data' });
         }
     },
-  // getMealTrainById: async (req: Request, res: Response) => {
-  //   try {
-  //     // מהאימות
-  //     const mealTrainId = req.params.mealTrainId;
-  //     const mealTrain = await getMealTrainById(mealTrainId);
-  //     if (!mealTrain) {
-  //       return res.status(404).json({ message: ' mealTrain not found' });
-  //     }
-  //     res.json(mealTrain);
-  //   }
-  //   catch
-  //   (error) {
-  //     console.error(error); res.status(500).json({ message: 'Server error' });
-  //   }
-  // },
+  getMealTrainById: async (req: Request, res: Response) => {
+    try {
+      // מהאימות
+      const mealTrainId = req.params.mealTrainId;
+      const mealTrain = await getMealTrainById(mealTrainId);
+      if (!mealTrain) {
+        return res.status(404).json({ message: ' mealTrain not found' });
+      }
+      res.json(mealTrain);
+    }
+    catch
+    (error) {
+      console.error(error); res.status(500).json({ message: 'Server error' });
+    }
+  },
   getMyMealTrainById: async (req: Request, res: Response) => {
     try {
       // מהאימות
@@ -176,13 +176,13 @@ console.log('Token from cookies:', token);
   //     res.status(500).json({ success: false, error: error.message });
   //   }
   // },
-  // async getMealTrainDates(req: Request, res: Response) {
-  //   try {
-  //     const { mealTrainId } = req.params;
-  //     const dates = await getMealTrainDatesByTrainId(mealTrainId);
-  //     res.json(dates); // מחזירים את המערך של האובייקטים
-  //   } catch (err) {
-  //     res.status(500).json({ error: (err as Error).message });
-  //   }
-  // }
+  async getMealTrainDates(req: Request, res: Response) {
+    try {
+      const { mealTrainId } = req.params;
+      const dates = await getMealTrainDatesByTrainId(mealTrainId);
+      res.json(dates); // מחזירים את המערך של האובייקטים
+    } catch (err) {
+      res.status(500).json({ error: (err as Error).message });
+    }
+  }
 }

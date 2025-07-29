@@ -78,7 +78,7 @@ const availableDates = totalDates - bookedDates;
     return result;
 }
 // ⬇️ פונקציה חדשה לשליפת meal train לפי ID
-export async function getMealTrainById(id: string) {
+export async function getMealTrainByIdOne(id: string) {
     const { data, error } = await supabase
         .from('meal_trains')
         .select(`*, users (name)`)
@@ -102,7 +102,7 @@ const fullMappedEvent = mapKeys<MealTrains>(
 
 
 
-export async function getMealTrainDatesByTrainId(mealTrainId: string): Promise<any[]> {
+export async function getMealTrainDatesByTrainIdOne(mealTrainId: string): Promise<any[]> {
   const { data, error } = await supabase
     .from('meal_train_dates')
     .select('*') // בוחרים את כל העמודות
@@ -183,7 +183,7 @@ interface MealDateInput {
   volunteer_user_id?: string; // אם יש ID של משתמש מתנדב
 }
 
-export async function addMealTrainDateService(
+export async function addMealTrainDateServiceOne(
   mealTrainDateId: string,
   input: MealDateInput
 ) {

@@ -6,9 +6,9 @@ const router = express.Router();
 
 router.get('/with-volunteers', authMiddleware, MealTrainController.getWithVolunteers);//////////////////
 router.get('/',authMiddleware, MealTrainController.getMealTrains);
-router.get('/:id', MealTrainController.getMealTrainById);
-router.get('/:mealTrainId/dates', MealTrainController.getMealTrainDates);
-router.put('/:id', MealTrainController.addMealTrainDateController);
+router.get('/:id', MealTrainController.getMealTrainByIdOne);
+router.get('/:mealTrainId/dates', MealTrainController.getMealTrainDatesOne);
+router.put('/:id', MealTrainController.addMealTrainDateControllerOne);
 // router.post('/send-admin-reminder',MealTrainController.sendAdminReminder);
 // router.post('/send-participant-reminder', MealTrainController.sendParticipantReminder);
 router.get('/:mealTrainId/dates', MealTrainController.getMealTrainDates);
