@@ -111,13 +111,69 @@ getCompletedEvents: async (): Promise<Event[]> => {
   },
 
   // Update event function
-  updateEvent: async (id: string, updatedData: Partial<Event>): Promise<Event> => {
+  // updateEvent: async (id: string, updatedData: Partial<Event>): Promise<Event> => {
+  //   const response = await putRequest<EventResponse>(`/events/${id}`, updatedData);
+  //   if (response.success && response.data) {
+  //     return response.data;
+  //   }
+  //   throw new Error(response.error || 'Failed to update event');
+  // },
+//   updateEvent: async (id: string, updatedData: Partial<Event>): Promise<Event> => {
+//   if (updatedData.thumbnail === null) {
+//     // אם התמונה נדרשת להסרה (null), נשלח בקשה לעדכון האירוע עם null בתור thumbnail
+//     updatedData.thumbnail = null;
+//     const response = await putRequest<EventResponse>(`/events/${id}`, updatedData);
+//     if (response.success && response.data) {
+//       return response.data;
+//     }
+//     throw new Error(response.error || 'Failed to update event');
+//   }
+
+//   // אם יש תמונה, נשתמש ב- updateEventWithImage לעדכון
+//   const formData = new FormData();
+//   Object.keys(updatedData).forEach((key) => formData.append(key, updatedData[key as keyof typeof updatedData] as string | Blob));
+//   return updateEventWithImage(id, formData); // זו הפונקציה לעדכון עם תמונה
+// },
+updateEvent: async (id: string, updatedData: Partial<Event>): Promise<Event> => {
+  if (updatedData.thumbnail === null) {
+    // אם התמונה נדרשת להסרה (null), נשלח בקשה לעדכון האירוע עם null בתור thumbnail
+    updatedData.thumbnail = null; // אפשר להקצות null כאן
     const response = await putRequest<EventResponse>(`/events/${id}`, updatedData);
     if (response.success && response.data) {
       return response.data;
     }
     throw new Error(response.error || 'Failed to update event');
-  },
+  }
+
+  // אם יש תמונה, נשתמש ב- updateEventWithImage לעדכון
+  const formData = new FormData();
+  Object.keys(updatedData).forEach((key) => formData.append(key, updatedData[key as keyof typeof updatedData] as string | Blob));
+  return updateEventWithImage(id, formData); // זו הפונקציה לעדכון עם תמונה
+},
+
+
+updateEventWithImage: async (id: string, formData: FormData): Promise<Event> => {
+  const response = await fetch(`/api/events/${id}`, {
+    method: 'PUT',
+    body: formData,
+    // שימי לב: אין להוסיף Content-Type, הדפדפן מוסיף אותו לבד עם boundary
+  });
+
+  if (!response.ok) {
+    const text = await response.text();
+    throw new Error(`Failed to update event. Server response: ${text}`);
+  }
+
+  const json = await response.json();
+
+  if (json.success && json.data) {
+    return json.data as Event;
+  } else {
+    throw new Error(json.error || 'Failed to update event');
+  }
+},
+
+
 
   // Delete event function
   delete: async (id: string): Promise<void> => {
@@ -325,6 +381,7 @@ export const {
   handleJoinEvent,
   getParticipantsWithDiets,
   getUserEventsWithFilter,
+  updateEventWithImage,
   getEventsCreatedThisMonth,
   getUsersWithManyEvents
 } = eventService;

@@ -139,6 +139,7 @@
     "no changes made": "No changes were made to the event",
     "duplicate success": "New event duplicated successfully!",
     "duplicate error": "Error duplicating new event",
+    "thumbnail removed": "Thumbnail removed successfully",
     "duplicate event": "Duplicate Event",
     "copy link": "Copy Link",
     "participants": "Participants",
@@ -335,7 +336,12 @@
     "duplicate event": "Duplicate Event",
     "save": "Save Changes",
     "cancel": "Cancel",
-    "image": "image"
+    "image": "image",
+    "remove image": "Remove Image",
+    "thumbnail": "Thumbnail",
+    "remove image question": "Are you sure you want to remove the image?",
+    "remove image information": "You will remove the thumbnail image from your event.",
+    "remove image confirm": "Yes, remove it"
   },
   "EventExpired": {
     "error_title": "Error",
@@ -678,6 +684,66 @@
     "required": "Please fill in all fields",
     "house_number_numeric": "House number must be numeric only",
     "address_must_contain_number": "Address must contain a house number"
+  },
+  "MyMealTrain": {
+    "my_meal_trains": "My Meal Trains",
+    "create_meal_train": "Create Meal Train",
+    "all": "All",
+    "admin": "Admin",
+    "volunteer": "Volunteer",
+    "viewer": "Viewer",
+    "meal_trains": "Meal Trains",
+    "no_meal_trains": "No meal trains available",
+    "try_filtering": "Try filtering another way or create a new one",
+    "search_placeholder": "Search by last name",
+    "loading": "Loading meal trains...",
+    "error_loading_mealTrain": "Error load MealTrains"
+  },
+  "MealTrainCard": {
+    "status": {
+      "active": "Active",
+      "upcoming": "Upcoming",
+      "completed": "Completed"
+    },
+    "completed_successfully": "Completed successfully",
+    "registration_progress": "Registration Progress",
+    "meals": "Meals",
+    "you_provide_at": "You provide at",
+    "manage": "Manage",
+    "share": "Share",
+    "my_meal_train": "My Meal Train",
+    "view": "View",
+    "volunteer": "Volunteer",
+    "viewer":"Viewer",
+    "view_summary": "View Summary",
+    "thanks": "Thanks",
+    "date_range": "Date Range",
+    "people_count": "People Count",
+    "delivery_time": "Delivery Time",
+    "dietary_info": "Dietary Info",
+    "no_dietary_info": "No dietary info",
+    "adults": "Adults",
+    "children": "Children",
+    "progress": "Progress",
+    "my_meal": "My Meal",
+    "role":{
+      "admin": "Admin",
+      "volunteer": "Volunteer",
+      "viewer": "Viewer"
+    },
+    "date":"Date",
+    "meal_description":"Meal Description",
+    "notes":"Notes",
+    "address":"Address",
+    "loading":"Loading meal details...",
+    "no_notes":"No notes provided",
+    "you_provide": "You provide at"
+  },
+  "MealTrainDetails": {
+    "mealTrain_details": "Meal Train Details",
+    "loading": "Loading...",
+    "error_loading": "Error loading meal train details",
+    "not_found": "Meal train not found"
   },
   "addDishForm": {
     "title": "Add New Dish",

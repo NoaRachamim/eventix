@@ -89,7 +89,7 @@ function NavBar() {
         ] : []),
         { to: "/events", label: t("NavBar.Events_Button") },
         { to: "/shabbat", label: t("NavBar.Shabbat_Button") },
-        { to: "/meals", label: t("NavBar.Meals_Button") }
+        { to: "/mealTrain", label: t("NavBar.Meals_Button") }
     ];
 
     return (

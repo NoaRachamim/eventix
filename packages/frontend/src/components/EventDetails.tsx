@@ -23,7 +23,12 @@ const EventDetails = () => {
   const [isEditDialogOpen, setEditDialogOpen] = useState(false);
   const [editedEvent, setEditedEvent] = useState<Partial<Event>>({});
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
-  const [isDuplicateMode, setIsDuplicateMode] = useState(false);
+  const [isDuplicateMode, setIsDuplicateMode] = useState(false); // מצב שכפו
+  const [userRole, setUserRole] = useState<string | null>(null);
+  const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
+
+
+
   const [token, setToken] = useState<string | null>(null);
   const [isImageModalOpen, setImageModalOpen] = useState(false);
   const [isOptionsMenuOpen, setOptionsMenuOpen] = useState(false);
@@ -42,6 +47,7 @@ const EventDetails = () => {
       try {
         const user = await fetchAuthenticatedUser();
         setCurrentUserId(user?.id);
+        setUserRole(user?.role);
       } catch (err) {
         console.error('Failed to fetch current user', err);
       }
@@ -89,6 +95,27 @@ const EventDetails = () => {
       toast.error(t('EventDetails.duplicate error'), { position: 'top-center', autoClose: 2500 });
     }
   };
+  const handleThumbnailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files.length > 0) {
+      setThumbnailFile(e.target.files[0]);
+    }
+  };
+
+const handleRemoveThumbnail = async () => {
+  if (!id) return;
+
+  try {
+    const updatedEvent = { ...editedEvent, thumbnail: null }; // הסרת התמונה
+    await eventsService.updateEvent(id, updatedEvent); // שליחה לעדכון הנתונים
+    setEditedEvent(updatedEvent); // עדכון הקומפוננטה עם התמונה החדשה (ללא תמונה)
+    toast.success(t('EventDetails.thumbnail removed'), { position: 'top-center', autoClose: 2500 });
+  } catch (error) {
+    console.error(error);
+    toast.error(t('EventDetails.update error'), { position: 'top-center', autoClose: 2500 });
+  }
+  window.location.reload();
+};
+
 
   // עריכה רגילה
   const handleEditEvent = () => {
@@ -99,7 +126,9 @@ const EventDetails = () => {
     }
   };
 
-  const isOrganizer = selectedEvent?.createdBy === currentUserId;
+  const isOrganizer = selectedEvent?.createdBy === currentUserId || userRole === 'administrator';
+  const canDuplicateEvent = true; // אפשר לכולם לשכפל
+
   console.log('createdBy:', selectedEvent?.createdBy, 'currentUserId:', currentUserId);
 
   // Handle input changes in the edit dialog
@@ -122,21 +151,32 @@ const EventDetails = () => {
   // Handle saving changes in the edit dialog
   const handleSaveChanges = async () => {
     if (!id) return;
-    if (Object.keys(editedEvent).length === 0) {
+    if (Object.keys(editedEvent).length === 0 && !thumbnailFile) {
       toast.warn(t('EventDetails.no changes made'), { position: 'top-center', autoClose: 2500 });
       setEditDialogOpen(false);
       return;
     }
     try {
-      const updatedEvent = { ...selectedEvent!, ...editedEvent };
-      await eventsService.updateEvent(id, updatedEvent);
-      setSelectedEvent(updatedEvent);
+      const formData = new FormData();
+      // הוספת שדות האירוע ל-FormData
+      Object.entries(editedEvent).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          formData.append(key, value.toString());
+        }
+      });
+      // הוספת קובץ התמונה אם קיים
+      if (thumbnailFile) {
+        formData.append('thumbnail', thumbnailFile);
+      }
+
+      await eventsService.updateEventWithImage(id, formData);
       setEditDialogOpen(false);
       toast.success(t('EventDetails.update success'), { position: 'top-center', autoClose: 2500 });
     } catch (error) {
       console.error(error);
       toast.error(t('EventDetails.update error'), { position: 'top-center', autoClose: 2500 });
     }
+    window.location.reload();
   };
 
   // Handle creating a new event in the edit dialog
@@ -541,8 +581,11 @@ const EventDetails = () => {
           onCreateNewEvent={handleCreateNewEvent}
           editedEvent={editedEvent}
           originalEvent={selectedEvent}
+          onThumbnailChange={handleThumbnailChange}
           onChange={handleInputChange}
-          isDuplicate={isDuplicateMode}
+
+          isDuplicate={isDuplicateMode} // ← זה מה שמסתיר את כפתור השמירה במצב שכפול
+          onRemoveThumbnail={handleRemoveThumbnail}
         />
       )}
     </main>
