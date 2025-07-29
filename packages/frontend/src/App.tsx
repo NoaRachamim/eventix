@@ -4,10 +4,9 @@ import { enUS, heIL } from '@mui/material/locale';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { createContext, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Route, BrowserRouter as Router, Routes } from 'react-router-dom'; // ניתן להשאיר את זה כאן או להסיר את הכפילות
+import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import './App.css';
 import AcquisitionChart from './components/AcquisitionChart';
 import Analytics from './components/Analytics';
 import OnboardingFlow from './components/CreateAccount/OnboadingFlow';
@@ -29,7 +28,6 @@ import ProfileSettings from './components/Shabatix/ProfileSetting';
 import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
 import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
 import ShabbatStatisticsCard from './components/ShabbatStatistics';
-// i18n Configuration
 import ShareRemindersScreen from './components/ShareRemindersScreen';
 import SignupForm from './components/Signup/SignupForm';
 import MealTrainScreen from './components/MealTrain/MealTrainScreen';
@@ -39,16 +37,18 @@ import MealTrainForm from './components/MealTrainForm';
 import JoinAccountPage from './components/Shabatix/JoinAccount';
 import Manage from './components/MealTrain/Manage';
 import ManageConnectionsScreen from './components/Shabatix/ManageConnectionsScreen';
-
+import Decision from './components/Shabatix/Decision'
 
 
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
+
 function App() {
   const { t } = useTranslation();
   const { i18n } = useTranslation();
   const [socket, setSocket] = useState<WebSocket | null>(null);
   const wsUrl = process.env.REACT_APP_BACKEND_WS_URL;
+
   // יוצרים את ה-theme דינמית לפי השפה הנוכחית
   const theme = useMemo(() => {
     const direction = i18n.language === 'he' ? 'rtl' : 'ltr';
@@ -58,29 +58,21 @@ function App() {
         direction,
       }, locale);
   }, [i18n.language]);
+
   useEffect(() => {
     const dir = i18n.language === 'he' ? 'rtl' : 'ltr';
     document.documentElement.dir = dir;
     document.documentElement.lang = i18n.language;
   }, [i18n.language]);
+
   useEffect(() => {
     const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
     const wsHost = `${wsProtocol}${process.env.REACT_APP_BACKEND_WS_URL}` || `${wsProtocol}${window.location.host}`;
     console.log("wsHost: ", wsHost);
-    // const ws = new WebSocket(wsHost);
-    // const host =
-    //   process.env.NODE_ENV === 'production'
-    //     ? 'wss://eventix-backend-hiii.onrender.com:10000'
-    //     : 'ws://localhost:8080';
-    //     console.log("host: ", host);
-
-    // const ws = new WebSocket(host);
-    const ws = new WebSocket('ws://localhost:8080');
+    const ws = new WebSocket(wsHost);
     console.log("ws: ", ws);
 
     ws.onopen = () => {
-      // console.log(':white_check_mark: התחברנו ל־WebSocket');
-      // ws.send('שלום מהקליינט :tada:');
       console.log('✅ התחברנו ל־WebSocket');
       ws.send('שלום מהקליינט 🎉');
       setSocket(ws);
@@ -98,6 +90,7 @@ function App() {
     };
     return () => ws.close();
   }, []);
+
   return (
     <SocketContext.Provider value={socket}>
       <div className="App" dir={i18n.language === 'he' ? 'rtl' : 'ltr'}>
@@ -114,16 +107,18 @@ function App() {
               <Route path="/share/:token" element={<EventShareRouter />} />
               <Route path="/event/:id" element={<EventDetails />} />
               <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
-              <Route path="/menu/:eventId" element={<MenuDisplay />} /> {/* כפילות, ניתן להסיר אחד */}
+              <Route path="/menu/:eventId" element={<MenuDisplay />} />
 
               {/* ראוטים של שבתון / מיקומים */}
-              <Route path="/ShareLocationFriends" element={<ShareLocationSecond />} />
+              <Route path="/shareLocationFriends" element={<ShareLocationSecond />} />
               <Route path="/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/shabbat" element={<ShabbatMainScreen />} />
               <Route path="/shabbat-profile" element={<ProfileSettings />} />
+              <Route path="/shabbat-profile/shareLocation" element={<ShareLocationFirst />} />
               <Route path="/connections" element={<ManageConnectionsScreen />} />
+              <Route path="/desicion" element={<Decision />} />
 
-              <Route path="shabbat-profile/shareLocation" element={<ShareLocationFirst />} />
+
               <Route path="/meal-train" element={<MealTrainForm />} />
               <Route path="/mealTrain" element={<MealTrainScreen />} />
               <Route path="/meal-trains/:mealTrainId" element={<MealTrainDetails />} />
@@ -133,36 +128,19 @@ function App() {
               <Route path="/invite/:accountId" element={<JoinAccountPage />} />
               <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
               <Route path="/shabbat-signUp" element={<OnboardingFlow />} />
-              <Route path="*" element={<div>404 Not Found</div>} />
-              <Route path="/shabbat" element={<ShabbatMainScreen />} />
-              {/* <Route path="/events" element={ */}
-              <Route path="/shabbat-profile/shareLocation" element={<ShareLocationFirst />} />
-              <Route path="/invite/:accountId" element={<JoinAccountPage />} />
-              <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
-              <Route path="/shabbat-signUp" element={<OnboardingFlow />} />
-              {/* <Route path="/events" element={
-                <ThemeProvider theme={theme}>
-                  <CssBaseline />
-                  <EventsList />
-                </ThemeProvider>
-              } />
+
+              {/* נתיבים נוספים */}
+              <Route path="/events" element={<EventsList />} />
               <Route path="/Analytics" element={<Analytics />} />
               <Route path='/bar' element={<MonthlyActiveUsersByApp />} />
-              <Route path="*" element={<div>404 Not Found</div>} />
               <Route path="/general-statistics" element={<GeneralStatisticsCard />} />
               <Route path="/events-statistics" element={<EventStatisticsCard />} />
               <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />
               <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
               <Route path="/my-events" element={<UserEventsList />} />
               <Route path="/graph" element={<AcquisitionChart />} />
-              {/* נתיב לגרף רכישה */}
-              {/* **הוספה: ראוט עבור MonthlyActiveUsersCard אם הוא דף נפרד** */}
-              <Route path="/graph" element={<AcquisitionChart />} /> {/* נתיב לגרף רכישה */}
-              {/* **הוספה: ראוט עבור MonthlyActiveUsersCard אם הוא דף נפרד** */}
-              {/* <Route path="/monthly-active-users-card" element={<MonthlyActiveUsersCard />} /> */}
               <Route path="/meal-trains/:mealTrainId/manage" element={<Manage />} />
-              {/* ראוטים נוספים */}
-              <Route path="/events" element={<EventsList />} />
+
               {/* **חובה: ראוט 404 - חייב להיות האחרון ברשימה** */}
               <Route path="*" element={<div>404 Not Found</div>} />
             </Routes>
@@ -173,4 +151,5 @@ function App() {
     </SocketContext.Provider>
   );
 }
+
 export default App;
