@@ -18,6 +18,7 @@ const userEventService = new UserEventService();
 export const eventsController = {
   getAllEvents: async (req: Request, res: Response) => {
     try {
+    
       // קבלת page ו-limit מה-query עם ערכים ברירת מחדל
       const page = parseInt(req.query.page as string) || 1;
       const limit = parseInt(req.query.limit as string) || 5;
@@ -249,6 +250,7 @@ getAllEventsForUser: async (req: Request , res: Response) => {
   updateEvent: async (req: Request, res: Response) => {
   const eventId = req.params.id;
   const updates = req.body;
+  const userRole = (req as any).user.role;
   const userId = (req as any).user.userId;
   try {
     const event = await getEventById(eventId);
@@ -289,7 +291,7 @@ getAllEventsForUser: async (req: Request , res: Response) => {
     }
 
     // שלב עדכון האירוע
-    const updatedEvent = await updateEvent(eventId, updates, userId);
+    const updatedEvent = await updateEvent(eventId, updates, userId,userRole);
     const response: EventResponse = { success: true, data: updatedEvent };
     res.json(response);
   } catch (error: any) {
@@ -307,6 +309,10 @@ getAllEventsForUser: async (req: Request , res: Response) => {
     const eventId = req.params.id;
     const userId = (req as any).user.userId;
     const userRole= (req as any).user.role;
+    console.log((req as any).user);
+    
+    console.log("userRole", userRole);
+    
     try {
       await deleteEvent(eventId, userId,userRole);
       res.status(204).send();
