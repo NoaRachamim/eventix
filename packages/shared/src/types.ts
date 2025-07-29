@@ -326,7 +326,6 @@ export interface MealTrains {
   adminUserId:string
   shareToken:string
   createdAt:Date,
-
 }
 export interface MealTrainDates {
   id:string
@@ -394,5 +393,23 @@ export interface EventsUserResponse extends BaseResponse {
     error?: string;
 }
 
+export interface SharedMealTrainResponse {
+  success: boolean;
+  error?: string;
+  data: {
+    isAuthenticated: boolean;
+  };
+}
+export interface MealTrainsResponse {
+  success: boolean;
+  data: MealTrains[];
+  error?: string;
+}
+
+export interface JoinMealTrainResponse {
+  success: boolean;
+  data: MealTrainDates;
+  error?: string;
+}
 
 //# sourceMappingURL=types.d.ts.map
