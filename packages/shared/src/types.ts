@@ -411,6 +411,15 @@ export interface JoinMealTrainResponse {
   data: MealTrainDates;
   error?: string;
 }
-
+export interface EmailListResponse extends BaseResponse {
+  success: boolean;
+  data: string[];
+  error?: string;
+}
+export interface MealTrainDatesResponse extends BaseResponse {
+  success: boolean;
+  data: MealTrainDates[];
+  error?: string;
+}
 
 //# sourceMappingURL=types.d.ts.map
