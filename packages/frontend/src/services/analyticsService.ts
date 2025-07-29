@@ -19,3 +19,15 @@ export const fetchWeeklyActiveAccounts = async (): Promise<any> => {
     throw new Error( 'Failed to fetch weekly active accounts');
   }
 };
+
+
+// export const activeMealTRain = async()=> {
+//   const res= await getRequest<{ mumActiv: string |null  }>(`/meal_train/numActiveTrauns`);
+//   if (res.mumActiv){
+//     return res.mumActiv
+//   }
+//   throw new Error('Failed to get num active meal train');
+// };
+export const activeMealTRain = async (): Promise<{ activeMealTrains: number }> => {
+  return await getRequest<{ activeMealTrains: number }>('/analytics/numActiveTrains');
+};

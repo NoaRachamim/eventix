@@ -21,3 +21,19 @@ export async function getWeeklyActiveAccounts(): Promise<any> {
     const uniqueAccounts = new Set(data?.map((row) => row.account_id));
     return uniqueAccounts.size;
 }
+
+//my
+export const getActiveMealTrainsCount = async () => {
+  const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+  const now = new Date().toISOString(); // כולל שעה
+  const { count, error } = await supabase
+    .from('meal_trains')
+    .select('*', { count: 'exact', head: true })
+    .gte('end_date', now); // end_date >= today
+
+  if (error) {
+    throw new Error(`Error fetching active meal trains: ${error.message}`);
+  }
+
+  return count ?? 0;
+};

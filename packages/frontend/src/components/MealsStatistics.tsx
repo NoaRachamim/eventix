@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import AnalyticsActiveMealTRain from './AnalyticsActuveMealTrain';
+import AnalyticsActiveMealTRain from './AnalyticsActiveMealTrain';
 
 const MealsStatisticsCard = () => {
   const { t }: { t: (key: string) => string } = useTranslation();
