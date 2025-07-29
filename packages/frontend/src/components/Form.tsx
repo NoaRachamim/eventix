@@ -5,6 +5,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import { EventTemplate } from './eventTemplates';
 import { useEffect } from 'react';
 import axios  from 'axios';
+import eventService from '../services/eventsService';
 
 // אפשרות חלופית - שימוש בטקסט במקום אייקונים אם יש בעיה עם החבילה
 const CalendarIcon = () => <span className="inline-block mr-1 text-green-600">📅</span>;
@@ -167,13 +168,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess, templateData }) => {
       }
    
 
-      await axios.post('/api/events', formDataToSend, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-        withCredentials: true
-      });
-
+     const response =await eventService.createEvent(formDataToSend);
       toast.success(t('EditEvent.create event'), {
         position: 'top-center',
         autoClose: 2500,
