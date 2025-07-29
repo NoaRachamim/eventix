@@ -57,3 +57,71 @@ export async function saveUserDietaryRestrictions(
   }
 }
 
+
+export async function createDietaryRestriction(restriction: Omit<DietaryRestriction, 'id'>): Promise<DietaryRestriction> {
+  const { data, error } = await supabase
+  .from('Dietary_restriction')
+  .insert([restriction])
+  .select()
+  .single();
+  console.log('Created DietaryRestriction', data);
+  
+  if (error) throw new Error(error.message);
+  return data as DietaryRestriction;
+}
+export async function updateDietaryRestrictionByName(oldName: string, newName: string): Promise<DietaryRestriction> {
+  // שלב 1: מציאת ה-id לפי השם הישן
+  const { data: restriction, error: findError } = await supabase
+    .from('dietary_restriction')
+    .select('id')
+    .eq('name', oldName)
+    .single();
+
+  if (findError || !restriction?.id) {
+    throw new Error('לא נמצאה מגבלה בשם הזה');
+  }
+
+  // שלב 2: עדכון לפי ה-id שמצאנו
+  const { data, error } = await supabase
+    .from('dietary_restriction')
+    .update({ name: newName })
+    .eq('id', restriction.id)
+    .select()
+    .single();
+
+  if (error) throw new Error(error.message);
+  return data as DietaryRestriction;
+}
+
+export async function deleteDietaryRestrictionByName(name: string): Promise<void> {
+  // שלב 1: מציאת ה-id לפי השם
+  const { data: restriction, error: findError } = await supabase
+    .from('dietary_restriction')
+    .select('id')
+    .eq('name', name)
+    .single();
+
+  if (findError || !restriction?.id) {
+    throw new Error('לא נמצאה מגבלה בשם הזה');
+  }
+
+  // שלב 2: מחיקה לפי ה-id שמצאנו
+  const { error } = await supabase
+    .from('dietary_restriction')
+    .delete()
+    .eq('id', restriction.id);
+
+  if (error) throw new Error(error.message);
+}
+
+export async function getAllDietaryRestrictionNames(): Promise<{ id: string; name: string }[]> {
+  const { data, error } = await supabase
+    .from(tableName)
+    .select('id, name'); 
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return data || [];
+}

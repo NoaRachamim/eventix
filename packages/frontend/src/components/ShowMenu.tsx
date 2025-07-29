@@ -97,7 +97,7 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
 
 
     const fetchEventAttendees = async (eventId: string): Promise<Attendee[]> => {
-        const response: any = await getRequest(`/events/${eventId}/attendees`);
+        const response:any =await getRequest(`/events/${eventId}/attendees`);
         return response.data as Attendee[];
     };
 
@@ -127,8 +127,9 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
             {/* Fixed Menu Button - Bottom of Screen */}
             <button
                 onClick={() => navigate(`/menu/${eventId}`)}
-                className={`fixed bottom-4 z-50 p-4 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 transition-all duration-200 shadow-black/50 ${i18n.language === 'he' ? 'left-4' : 'right-4'
-                    }`}
+                className={`fixed bottom-4 z-50 p-4 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 transition-all duration-200 shadow-black/50 ${
+                    i18n.language === 'he' ? 'left-4' : 'right-4'
+                }`}
             >
                 {t('menu')}
             </button>
@@ -140,19 +141,17 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
                 <DialogContent>
                     {loading && <Typography>טוען נתונים...</Typography>}
 
-                    {!loading && participants && currentUser && event && (
+                                        {!loading && participants && currentUser && event && (
                         <Box>
                             {participants.map((p, index) => {
                                 const isSelf = p.id === currentUser.id;
                                 const participantIsOrganizer = p.id === event.createdBy;
 
                                 const canRemove =
-                                (!isAdmin && !isOrganizer && isSelf) || // רגיל – את עצמו בלבד
-                                  
-                                (!isAdmin && isOrganizer && !isSelf) || // מארגן – אחרים בלבד
-                                   
-                                (isAdmin && !participantIsOrganizer);   // אדמין – כולם חוץ ממארגן
-                                console.log(`Checking participant ${p.id} (${p.name}): canRemove=${canRemove}, isSelf=${isSelf}, isOrganizer=${isOrganizer}, isAdmin=${isAdmin}`);
+                                    (!isAdmin && !isOrganizer && isSelf) || // רגיל – את עצמו בלבד
+                                    (!isAdmin && isOrganizer && !isSelf) || // מארגן – אחרים בלבד
+                                    (isAdmin && !participantIsOrganizer);   // אדמין – כולם חוץ ממארגן
+
                                 return (
                                     <Box
                                         key={p.id}
