@@ -311,7 +311,7 @@ createEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
     const userId = (req as any).user.userId;
     const userRole= (req as any).user.role;
     try {
-      await deleteEvent(eventId, userId,userRole);
+      await deleteEvent(eventId, userId);
       res.status(204).send();
     } catch (error: any) {
       if (error.message === 'Event not found') {

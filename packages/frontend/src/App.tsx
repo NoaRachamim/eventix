@@ -21,18 +21,14 @@ import LoginPage from './components/LoginPage';
 import MealsStatisticsCard from './components/MealsStatistics';
 import MenuDisplay from './components/MenuDisplay';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
-<<<<<<< HEAD
-import ShabbatStatisticsCard from './components/ShabbatStatistics';
+
 import UserEventsList from './components/EventUserList';
-import MealTrainForm from './components/MealTrainForm';
-import ShareRemindersScreen from './components/ShareRemindersScreen';
+
 import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
-=======
 import NavBar from './components/NavBar';
-import JoinAccountPage from './components/Shabatix/JoinAccount';
->>>>>>> 846698894d626d5ab27140f966e58decf88ec9fa
+
 import ProfileSettings from './components/Shabatix/ProfileSetting';
-import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
+
 import ShareLocationFirst from './components/Shabatix/ShareLocationFirst';
 import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
 import ShabbatStatisticsCard from './components/ShabbatStatistics';

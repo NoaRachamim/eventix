@@ -336,6 +336,7 @@ const handleRemoveThumbnail = async () => {
         <button
           onClick={() => navigate(`/events?page=${page}`)}
           style={{
+            margin: '10px',
             marginBottom: '20px',
             padding: '8px 16px',
             marginRight: '10px',
@@ -362,28 +363,29 @@ const handleRemoveThumbnail = async () => {
         >
           {t('EventDetails.duplicate event')}
         </button>
-        <h2>{t('EventDetails.event details')} </h2>
-        {loading && <p>{t('EventDetails.loading details')}...</p>}
+        <h2 className="text-3xl font-bold text-gray-800 mb-6">{t('EventDetails.event details')} </h2>
+        {loading && <p >{t('EventDetails.loading details')}...</p>}
         {error && <p style={{ color: 'red' }}>{error}</p>}
-        {selectedEvent && <EventCard event={selectedEvent}  currentUserId={currentUserId}/>}
-     
-        {selectedEvent && (
+         {selectedEvent && (
           <h1 className="text-3xl font-bold text-gray-800 mb-6">
             {selectedEvent.title}
           </h1>
         )}
+          {selectedEvent && <EventCard event={selectedEvent}  currentUserId={currentUserId}/>}
+     
+       
         
 
       </div>
 
-      {/* Event Details Card */}
+      {/* Event Details Card
       {selectedEvent && (
         <div className="bg-transparent p-6 mb-8">
           <div className="bg-transparent p-4">
             <EventCard event={selectedEvent} />
           </div>
         </div>
-      )}
+      )} */}
 
       {/* Menu Section */}
       <ShowMenu eventId={id !== undefined ? id : "123"} />
