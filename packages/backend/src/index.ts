@@ -51,7 +51,7 @@ app.use('/api/notification', notificationroutes);
 app.use('/api', analystRoter);
 app.use('/api/analytics',analyticsRoutes);
 app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
-app.use('/api/statistics',authMiddleware, statisticsRoutes);
+app.use('/api/statistics', statisticsRoutes);
 app.use('/api/meal_train', mealTrainRouter);////////////
 app.use('/api/user_events', user_eventsRoutes);
 app.use('/api/email', emailRoutes);
