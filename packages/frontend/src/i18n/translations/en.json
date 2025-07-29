@@ -45,6 +45,11 @@
     "CreatedManyEventsCard": {
       "title": "event management users",
       "description": "number of users created more than two events"
+    },
+    "EventsCreatedThisMonth": {
+      "fetch_error": "Error fetching events",
+      "title": "events created",
+      "description": "number of events created this month"
     }
   },
   "Login": {
@@ -133,7 +138,12 @@
     "update error": "Error updating event",
     "no changes made": "No changes were made to the event",
     "duplicate success": "New event duplicated successfully!",
-    "duplicate error": "Error duplicating new event"
+    "duplicate error": "Error duplicating new event",
+    "thumbnail removed": "Thumbnail removed successfully",
+    "duplicate event": "Duplicate Event",
+    "copy link": "Copy Link",
+    "participants": "Participants",
+    "no participants": "No participants for this event"
   },
   "EventList": {
     "event details": "Event Details",
@@ -326,7 +336,12 @@
     "duplicate event": "Duplicate Event",
     "save": "Save Changes",
     "cancel": "Cancel",
-    "image": "image"
+    "image": "image",
+    "remove image": "Remove Image",
+    "thumbnail": "Thumbnail",
+    "remove image question": "Are you sure you want to remove the image?",
+    "remove image information": "You will remove the thumbnail image from your event.",
+    "remove image confirm": "Yes, remove it"
   },
   "EventExpired": {
     "error_title": "Error",
@@ -452,7 +467,6 @@
     "passwordsMismatch": "Passwords do not match",
     "languageRequired": "Please select a language"
   },
-  "MealEventView": {
     "addCategory": {
       "mainButtonName": "Add Category",
       "insertNewCategory": "Insert New Category",
@@ -469,32 +483,10 @@
         "unknownUser": "You are not yet identified",
         "error": "Adding the category failed :",
         "success": "new category added successfully"
-      },
-      "MealEventView ": {
-        "join_success_message": "🎉 You've joined successfully! A confirmation email has been sent...",
-        "joining_loading": "Joining...",
-        "waitlist_message": "⏳ This event is currently full. You've been added to the waitlist, and we'll email you when there's room. Redirecting to the event page in 10 seconds...",
-        "event_details": "Event Details",
-        "dietary_restrictions": "Dietary Restrictions",
-        "starters": "Starters",
-        "main_course": "Main Course",
-        "titleMealInvitation": "Go to the meal join screen",
-        "join_meal": "Join this meal",
-        "decline_meal": "No thanks",
-        "meal_menu": "Meal Menu",
-        "participants_list": "Participants",
-        "dish_name": "Dish Name",
-        "dish_brought_by": "Brought By",
-        "participant_name": "Participant",
-        "participant_diet": "Dietary Restriction",
-        "none": "—",
-        "error_prefix": "error",
-        "Unknown error": "Unknown error"
-      }
-    },
+      }},
+      
     "error_prefix": "Error",
-    "Unknown_error": "Unknown error"
-  },
+    "Unknown_error": "Unknown error",
   "Profile": {
     "Not_entered_yet": "Not entered yet",
     "Error_loading_profile": "Error loading profile",
@@ -523,13 +515,15 @@
       "cancel": "Cancel"
     },
     "delete_image_success": "Image removed successfully",
-    "delete_image_error": "Error removing image :x:",
-    "upload_error": "Error uploading image :x:",
+    "delete_image_error": "Error removing image ❌",
+    "upload_error": "Error uploading image ❌",
     "upload_tooltip": "Click to upload image",
     "profile_image_alt": "Profile Image",
     "change_password": "Change Password",
     "notification_preferences": "Notification Preferences",
-    "unlink_google": ":x: Unlink Google Account",
+    "unlink_google": "❌ Unlink Google Account",
+    "unlink_google_success": "Google account unlinked successfully!",
+    "unlink_google_error": "❌ Failed to unlink Google account",
     "logout": "Logout",
     "logout_confirm": {
       "title": "Are you sure you want to log out?",
@@ -543,6 +537,10 @@
     "delete_account_error": "Something went wrong. Please try again.",
     "loading": "Loading profile..."
   },
+  "LinkGoogleAccount":{
+    "link_google_success": "The account is linked successfully!",
+    "link_google_error": "❌ Account linking failed"
+  },
   "EditableField": {
     "cancel_edit": "Cancel edit"
   },
@@ -554,24 +552,6 @@
     "eggs": "Eggs",
     "kosher": "Kosher",
     "vegan": "Vegan"
-  },
-  "addCategory": {
-    "mainButtonName": "Add Category",
-    "insertNewCategory": "Insert New Category",
-    "newCategoryPlaceholder": "Category Name",
-    "addButton": "Add",
-    "cancelButton": "Cancel",
-    "inCorrectInput": {
-      "nothing": "You have not yet entered a category name",
-      "short": "Category name is too short",
-      "startDigit": "Category name can't start with char or digit"
-    },
-    "alert": {
-      "unknownEvent": "unknown event",
-      "unknownUser": "You are not yet identified",
-      "error": "Adding the category failed :",
-      "success": "new category added successfully"
-    }
   },
   "Template": {
     "create_event": "Create Event",
@@ -585,6 +565,11 @@
     "army": "Army",
     "birthday": "Birthday",
     "cancel": "Cancel"
+  },
+  "NewUsersCard": {
+    "title": "New Users This Month",
+    "description": "New users that signed up this month",
+    "no_users": "No new users in the last 30 days"
   },
   "AppHome": {
     "shabat_title": "Shabbat Synchronization",
@@ -602,22 +587,6 @@
     "description": "Average number of attendees per event",
     "no_data": "No data available for this event"
   },
-  "undoAction": {
-    "undoMainButton": "undo last action",
-    "alerts": {
-      "noAction": "No recent actions",
-      "error": "Error occurred while undoing the action",
-      "success": "Action undone successfully"
-    },
-    "ShabbatSyncAnalytics": {
-      "title": "Plans This Week",
-      "description": "Number of synced plans for this week"
-    }
-  },
-  "ShareLocationFirst": {
-    "step_1_title": "Share Location Plans",
-    "step_2_title": "Share Your Plans",
-    "step_indicator": "Step {{step}}/2",
     "ShareLocationFirst": {
       "step_1_title": "Share Location Plans",
       "step_2_title": "Share Your Plans",
@@ -635,10 +604,28 @@
       "no_location_alert": "Please select a location",
       "load_error": "Failed to load locations. Please try again later."
     },
-    "ShabbatSyncAnalytics": {
-      "title": "Plans This Week",
-      "description": "Number of synced plans for this week"
+   
+  "undoAction": {
+    "undoMainButton": "Undo Last Action",
+    "alerts": {
+      "noAction": "No recent actions",
+      "error": "Error occurred while undoing the action",
+      "success": "Action undone successfully"
     }
+  },
+  "backToEvent": {
+    "buttonText": "Back to Event"
+  },
+  "MonthlyActiveUsersByApp":{
+    "title": "number of monthly active users per app",
+    "fetch_error": "Failed to fetch data"
+  },
+  "EventsCreatedThisMonth": {
+    "fetch_error": "Error fetching events"
+  },
+  "ShabbatSyncAnalytics": {
+    "title": "Plans This Week",
+    "description": "Number of synced plans for this week"
   },
   "ExportMenuButton": {
     "export_options": "Export Options",
@@ -698,6 +685,66 @@
     "house_number_numeric": "House number must be numeric only",
     "address_must_contain_number": "Address must contain a house number"
   },
+  "MyMealTrain": {
+    "my_meal_trains": "My Meal Trains",
+    "create_meal_train": "Create Meal Train",
+    "all": "All",
+    "admin": "Admin",
+    "volunteer": "Volunteer",
+    "viewer": "Viewer",
+    "meal_trains": "Meal Trains",
+    "no_meal_trains": "No meal trains available",
+    "try_filtering": "Try filtering another way or create a new one",
+    "search_placeholder": "Search by last name",
+    "loading": "Loading meal trains...",
+    "error_loading_mealTrain": "Error load MealTrains"
+  },
+  "MealTrainCard": {
+    "status": {
+      "active": "Active",
+      "upcoming": "Upcoming",
+      "completed": "Completed"
+    },
+    "completed_successfully": "Completed successfully",
+    "registration_progress": "Registration Progress",
+    "meals": "Meals",
+    "you_provide_at": "You provide at",
+    "manage": "Manage",
+    "share": "Share",
+    "my_meal_train": "My Meal Train",
+    "view": "View",
+    "volunteer": "Volunteer",
+    "viewer":"Viewer",
+    "view_summary": "View Summary",
+    "thanks": "Thanks",
+    "date_range": "Date Range",
+    "people_count": "People Count",
+    "delivery_time": "Delivery Time",
+    "dietary_info": "Dietary Info",
+    "no_dietary_info": "No dietary info",
+    "adults": "Adults",
+    "children": "Children",
+    "progress": "Progress",
+    "my_meal": "My Meal",
+    "role":{
+      "admin": "Admin",
+      "volunteer": "Volunteer",
+      "viewer": "Viewer"
+    },
+    "date":"Date",
+    "meal_description":"Meal Description",
+    "notes":"Notes",
+    "address":"Address",
+    "loading":"Loading meal details...",
+    "no_notes":"No notes provided",
+    "you_provide": "You provide at"
+  },
+  "MealTrainDetails": {
+    "mealTrain_details": "Meal Train Details",
+    "loading": "Loading...",
+    "error_loading": "Error loading meal train details",
+    "not_found": "Meal train not found"
+  },
   "addDishForm": {
     "title": "Add New Dish",
     "namePlaceholder": "Dish Name",
@@ -720,164 +767,186 @@
         "download_json_desc": "Full data for developers",
         "export_sheets": ":bar_chart: Export to Google Sheets",
         "export_sheets_desc": "Create spreadsheet in Drive"
-      },
-      "MealEventView": {
-        "titleMealInvitation": "Go to the meal invitation screen",
-        "join_meal": "Join this meal",
-        "decline_meal": "No thanks",
-        "meal_menu": "Meal Menu",
-        "participants_list": "Participants List",
-        "dish_name": "Dish Name",
-        "dish_brought_by": "Brought By",
-        "participant_name": "Participant Name",
-        "participant_diet": "Dietary Restriction",
-        "none": "—",
-        "error_prefix": "Error",
-        "Unknown error": "An error occurred",
-        "join_success_message": "🎉 You've joined successfully! A confirmation email has been sent...",
-        "joining_loading": "Joining...",
-        "waitlist_message": "⏳ This event is currently full. You've been added to the waitlist, and we'll email you when there's room. Redirecting to the event page in 10 seconds...",
-        "event_details": "Event Details",
-        "dietary_restrictions": "Dietary Restrictions",
-        "starters": "Starters",
-        "main_course": "Main Course"
-      },
-      "AppHome": {
-        "shabat_title": "Shabbat Synchronization",
-        "shabat_second_title": "Weekly Coordination",
-        "shabat_description": "Coordinate with family and friends where to spend Shabbat and holidays",
-        "event_title": "Event Planning",
-        "event_second_title": "Potluck Coordination",
-        "event_description": "Organize potluck events with smart food coordination and avoid duplication",
-        "meal_train_title": "Meal Train",
-        "meal_train_second_title": "Care Coordination",
-        "meal_train_description": "Support families during challenging times with coordinated meal delivery"
-      },
-      "ProfileSetting": {
-        "title": "Profile & Settings ",
-        "account_members": "Account Members",
-        "invite_family": "Invite Family Member",
-        "invite_description": "Send a link to add someone to this account",
-        "share_invite_link": "share invite link 📱",
-        "my_locations": "My Locations",
-        "sharing_privacy": "Sharing & Privacy",
-        "add": " +add",
-        "edit": "edit",
-        "sharing_location": "share location with others",
-        "link_copied": "Link copied to clipboard!",
-        "profile": "Shabbat profile"
-      },
-      "LocationModal": {
-        "editTitle": "Edit Location",
-        "addTitle": "Add New Location",
-        "name": "Name",
-        "address": "Address",
-        "street": "Street",
-        "houseNumber": "House Number",
-        "city": "City",
-        "type": "Location Type",
-        "selectType": "Select type",
-        "home": "🏠 Home",
-        "parents": "👨‍👩‍👧‍👦 Parents",
-        "inlaws": "👰 In-laws",
-        "friends": "👥 Friends",
-        "other": "📍 Other",
-        "save": "Save",
-        "update": "Update"
-      },
-      "Errors": {
-        "unauthorized": "Access is denied for unauthenticated users. Please log in to continue.",
-        "users": "An error occurred while loading users. Please try again later.",
-        "locations": "An error occurred while loading locations. Please try again.",
-        "general": "An unexpected error occurred. Please try again or contact support."
-      },
-      "Success": {
-        "locationSaved": "📍 Location saved successfully!",
-        "locationUpdated": "📍 Location updated successfully!"
-      },
-      "Validation": {
-        "required": "Please fill in all fields",
-        "house_number_numeric": "House number must be numeric only",
-        "address_must_contain_number": "Address must contain a house number"
-      },
-      "ShareLocationSecond": {
-        "headerTitle": "Share Location Plans",
-        "step": "Step",
-        "Friend’s View": "Friend’s View",
-        "Location": "Location:",
-        "back": "Back",
-        "Connect to My Locations": "Connect to My Locations",
-        "continue": "Continue",
-        "locations matches": "Which of your locations matches theirs?",
-        "The": "The",
-        "Loading locations": "Loading locations...",
-        "Your Locations": "Your Locations",
-        "Choose below": "Choose below",
-        "Connect Locations": "Connect Locations",
-        "Connected": "Connected!",
-        "Youll see when The": "You'll see when The",
-        "are in": " are in",
-        "Share your plans back": "?Share your plans back",
-        "yes": "Yes",
-        "no": "No",
-        "home": "Home",
-        "Yes share my": "Yes, share my",
-        "plans": "plans",
-        "Theyll see when Im": "They'll see when I'm",
-        "No keep my plans private": "No, keep my plans private",
-        "They wont see my plans": "They won't see my plans",
-        "Mutual sharing with": "Mutual sharing with",
-        "You are now sharing your plans with": "You are now sharing your plans with",
-        "Sharing plans with you but you still arent sharing back": "Sharing plans with you, but you still aren't sharing back.",
-        "OK": "OK",
-        "Cancel": "Cancel",
-        "want to share with you": "wants to share with you",
-        "Loading invitations": "...Loading invitations",
-        "Complete Connection": "Complete Connection",
-        "locationShared": "Location shared successfully!",
-        "errorSharingLocation": "Error sharing location. Please try again.",
-        "noLocationSelected": "Please select a location to share.",
-        "shareLinkCopied": "Share link copied to clipboard!",
-        "Invitation Received": "Invitation Received"
-      },
-      "JoinAccount": {
-        "title": "You've been invited to join an account ✨",
-        "account_name": "Account name:",
-        "description": "Someone invited you to join a Shabbat Sharing account. By clicking the button below, you will join the account immediately.",
-        "confirm_button": "Confirm joining the account",
-        "confirmation_note": "You have successfully joined the account:  ",
-        "errors": {
-          "unauthorized": "You must log in to join the account",
-          "general": "An error occurred while joining the account",
-          "missingAccountId": "Account ID not found",
-          "missingAccountName": "Cannot confirm joining without account name",
-          "loadingAccountName": "An error occurred while loading the account name"
-        }
-      },
-      "MonthlyActiveUsersCard": {
-        "title": "Monthly Active Users",
-        "description": "Number of users active this month"
-      },
-      "common": {
-        "loading": "Loading",
-        "error": "Error",
-        "failedToFetchData": "Failed to fetch data",
-        "unexpectedError": "An unexpected error occurred",
-        "noData": "No data available"
-      },
-      "shabbatMainAcreen": {
-        "going": "going",
-        "maybe": "maybe",
-        "noSignal": "You didn't signal arrival or hesitation",
-        "noSignalGeneral": "No people have marked arrival or hesitation",
-        "noGoing": "No people have marked arrival",
-        "noMaybe": "No people have marked hesitation",
-        "tapDecide": "Tap to see details and decide",
-        "load": "load more shabatts",
-        "endList": "You have reached the end of the list",
-        "loading": "loading",
-        "status": "MY STATUS"
       }
     }
+  },
+  "MealEventView": {
+    "titleMealInvitation": "Go to the meal invitation screen",
+    "join_meal": "Join this meal",
+    "decline_meal": "No thanks",
+    "meal_menu": "Meal Menu",
+    "participants_list": "Participants List",
+    "dish_name": "Dish Name",
+    "dish_brought_by": "Brought By",
+    "participant_name": "Participant Name",
+    "participant_diet": "Dietary Restriction",
+    "none": "—",
+    "error_prefix": "Error",
+    "Unknown error": "An error occurred",
+    "join_success_message": "🎉 You've joined successfully! A confirmation email has been sent...",
+    "joining_loading": "Joining...",
+    "waitlist_message": "⏳ This event is currently full. You've been added to the waitlist, and we'll email you when there's room. Redirecting to the event page in 10 seconds...",
+    "event_details": "Event Details",
+    "dietary_restrictions": "Dietary Restrictions",
+    "starters": "Starters",
+    "main_course": "Main Course"
+  },
+
+  "ShareLocationSecond": {
+    "headerTitle": "Share Location Plans",
+    "step": "Step",
+    "Friend’s View": "Friend’s View",
+    "Location": "Location:",
+    "back": "Back",
+    "Connect to My Locations": "Connect to My Locations",
+    "continue": "Continue",
+    "locations matches": "Which of your locations matches theirs?",
+    "The": "The",
+    "Loading locations": "Loading locations...",
+    "Your Locations": "Your Locations",
+    "Choose below": "Choose below",
+    "Connect Locations": "Connect Locations",
+    "Connected": "Connected!",
+    "Youll see when The": "You'll see when The",
+    "are in": " are in",
+    "Share your plans back": "?Share your plans back",
+    "yes": "Yes",
+    "no": "No",
+    "home": "Home",
+    "Yes share my": "Yes, share my",
+    "plans": "plans",
+    "Theyll see when Im": "They'll see when I'm",
+    "No keep my plans private": "No, keep my plans private",
+    "They wont see my plans": "They won't see my plans",
+    "Mutual sharing with": "Mutual sharing with",
+    "You are now sharing your plans with": "You are now sharing your plans with",
+    "Sharing plans with you but you still arent sharing back": "Sharing plans with you, but you still aren't sharing back.",
+    "OK": "OK",
+    "Cancel": "Cancel",
+    "want to share with you": "wants to share with you",
+    "Loading invitations": "...Loading invitations",
+    "Complete Connection": "Complete Connection",
+    "locationShared": "Location shared successfully!",
+    "errorSharingLocation": "Error sharing location. Please try again.",
+    "noLocationSelected": "Please select a location to share.",
+    "shareLinkCopied": "Share link copied to clipboard!",
+    "Invitation Received": "Invitation Received"
+  },
+  "JoinAccount": {
+    "title": "You've been invited to join an account ✨",
+    "account_name": "Account name:",
+    "description": "Someone invited you to join a Shabbat Sharing account. By clicking the button below, you will join the account immediately.",
+    "confirm_button": "Confirm joining the account",
+    "confirmation_message": "You have successfully joined the account:  ",
+    "confirmation_note": "By clicking 'Confirm', you will automatically join the shared account",
+
+    "errors": {
+      "unauthorized": "You must log in to join the account",
+      "general": "An error occurred while joining the account",
+      "missingAccountId": "Account ID not found",
+      "missingAccountName": "Cannot confirm joining without account name",
+      "loadingAccountName": "An error occurred while loading the account name"
+    }
+  },
+  "MonthlyActiveUsersCard": {
+    "title": "Monthly Active Users",
+    "description": "Number of users active this month"
+  },
+  "common": {
+    "loading": "Loading",
+    "error": "Error",
+    "failedToFetchData": "Failed to fetch data",
+    "unexpectedError": "An unexpected error occurred",
+    "noData": "No data available"
+  },
+  "shabbatMainAcreen": {
+    "going": "going",
+    "maybe": "maybe",
+    "noSignal": "You didn't signal arrival or hesitation",
+    "noSignalGeneral": "No people have marked arrival or hesitation",
+    "noGoing": "No people have marked arrival",
+    "noMaybe": "No people have marked hesitation",
+    "tapDecide": "Tap to see details and decide",
+    "load": "load more shabatts",
+    "endList": "You have reached the end of the list",
+    "loading": "loading",
+    "status": "MY STATUS"
+  },
+  "AddHomeLocationShabbat": {
+    "add_first_location": "Add Your First Location",
+    "where_is_home": "Where is \"home\" for you?",
+    "main_location_subtitle": "This will be your main location for Shabbat planning",
+    "location_name": "Location name",
+    "address": "Address",
+    "add_more_locations tip": "You can add more locations (parents, in-laws, etc.) later",
+    "add_location": "Add Location"
+  },
+  "AddLocationsShabbat": {
+    "add_more_locations_title": "Add More Locations",
+    "where_else_for_shabbat": "Where else do you spend Shabbat?",
+    "common_places_subtitle": "Add your common places",
+    "parents_label": "Parents",
+    "parents_placeholder": "456 King George St, Jerusalem",
+    "inlaws_label": "In-Laws",
+    "inlaws_placeholder": "789 Herzl St, Netanya",
+    "save_locations": "Save Locations",
+    "skip_for_now": "Skip for now"
+  },
+  "CreateAccountShabbat": {
+    "onboarding_tagline": "Plan Shabbat together",
+    "create_account_title": "Create your account",
+    "create_account_subtitle": "Let's get you set up",
+    "account_name": "Account name",
+    "account_name_required": "Account name is required",
+    "account_type_required": "Account type is required",
+    "account_family": "Family",
+    "account_family_desc": "Share with spouse",
+    "account_individual": "Individual",
+    "account_individual_desc": "Just for me",
+    "next": "Next →"
+  },
+  "InvitePartnersShabbat": {
+    "invite_family_member": "Invite Family Member",
+    "invite_sarah_to_join": "Invite Sarah to join",
+    "share_account_access": "Share account access so you can plan together",
+    "send_invite_whatsapp": "Send Invite via WhatsApp",
+    "send_invite_email": "Send Invite via Email",
+    "both_can_set_plans": "Both of you will be able to set plans for \"David & Sarah\"",
+    "continue": "Continue",
+    "skip_for_now": "Skip for now"
+  },
+  "SharingHomeShabbat": {
+    "share_with_friends": "Share with Friends",
+    "start_coordinating": "Start coordinating!",
+    "share_tel_aviv_with_friends": "Share your Tel Aviv plans with friends and family",
+    "share_home_location": "Share your home location",
+    "share_tel_aviv_tip": "Let friends know when you're planning to be in Tel Aviv",
+    "youll_be_sharing": "You'll be sharing:",
+    "share_via_whatsapp": "Share via WhatsApp",
+    "copy_share_link": "Copy Share Link",
+    "copied_to_clipboard": "📋 Link copied to clipboard!",
+    "copy_failed": "Failed to copy link. Please try again.",
+    "share_link_tip": "💡 People with this link will see when you're planning to be home in Tel Aviv",
+    "continue": "Continue",
+    "skip_for_now": "Skip for now",
+    "step_5_of_6": "Step 5/6",
+    "whatsapp_message": "Hi! I'm sharing my Tel Aviv Shabbat plans with you. You can see when I'm planning to be home: https://yachad.app/share/xyz789"
+  },
+  "OnboardingCompleteShabbat": {
+    "screen_title": "Complete!",
+    "congrats_icon": "🎉",
+    "header": "You're all set!",
+    "subtitle": "Ready to start planning your first Shabbat",
+    "checklist_account_created": "Account created for \"{{accountName}}\"",
+    "checklist_home_location": "Added home location: {{homeLocationName}} – {{homeLocationAddress}}",
+    "checklist_additional_locations": "Added {{count}} additional location{{count > 1 ? 's' : ''}}",
+    "checklist_ready_to_share": "Ready to share with friends",
+    "start_planning_button": "Start Planning This Shabbat"
+  },
+  "ShowMenu":{
+    "removeU":"Are you sure you want to leave the event?",
+    "removeAttendee":"Are you sure you want to remove {{name}}?",
+    "removeSuccess":"The deletion was successful",
+    "removeError":"An error occurred while deleting"
   }
 }

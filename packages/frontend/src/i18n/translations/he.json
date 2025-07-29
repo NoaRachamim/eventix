@@ -3,7 +3,6 @@
   "participants": "משתתפים עם הגבלות תזונה",
   "not_found": "404 - הדף לא נמצא",
   "chart_title": "משתמשים פעילים לפי אפליקציה בחלוקה לחודשים",
-
   "Events": {
     "title": "כל האירועים"
   },
@@ -49,16 +48,21 @@
     "title_meals": "סטטיסטיקות ארוחות",
     "description_meals": "צפה בנתונים ובסטטיסטיקות של הארוחות"
   },
- "AnalyticsCard": {
-  "CompletedEventsCard": {
-    "title": "אירועים שהושלמו",
-    "description": "מספר אירועים שהסתיימו בהצלחה"
+  "AnalyticsCard": {
+    "CompletedEventsCard": {
+      "title": "אירועים שהושלמו",
+      "description": "מספר אירועים שהסתיימו בהצלחה"
+    },
+    "CreatedManyEventsCard": {
+      "title": "משתמשים מנהלי אירועים",
+      "description": "מספר המשתמשים שיצרו יותר מ-2 אירועים"
+    },
+    "EventsCreatedThisMonth": {
+      "fetch_error": "שגיאה באחזור אירועים",
+      "title": "אירועים שנוצרו",
+      "description": "מספר האירועים שנוצרו החודש"
+    }
   },
-   "CreatedManyEventsCard":{
-    "title":"משתמשים מנהלי אירועים",
-    "description":"מספר המשתמשים שיצרו יותר מ-2 אירועים"
-  }
- }, 
   "Login": {
     "email": "מייל",
     "password": "סיסמה",
@@ -181,7 +185,11 @@
     "no changes made": "לא נעשו שינויים באירוע",
     "duplicate success": "האירוע הועתק בהצלחה!",
     "duplicate error": "שגיאה בהעתקת האירוע",
-    "duplicate event": "שכפל אירוע"
+    "duplicate event": "שכפל אירוע",
+    "thumbnail removed": "התמונה הוסרה בהצלחה",
+    "copy link": "העתק קישור",
+    "participants": "משתתפים",
+    "no participants": "אין משתתפים לאירוע זה"
   },
   "EventList": {
     "event details": "פרטי אירוע",
@@ -241,9 +249,14 @@
     "duplicate event": "שיכפול אירוע",
     "save": "שמור שינויים",
     "cancel": "ביטול",
-    "image": "תמונה"
+    "image": "תמונה",
+    "remove image": "מחק תמונה",
+    "thumbnail": "תמונה ממוזערת",
+    "remove image question": "האם אתה בטוח שברצונך למחוק את התמונה?",
+    "remove image information": "אתה תסיר את התמונה הממוזערת מהאירוע שלך.",
+    "remove image confirm": "כן, מחק את זה"
   },
-"MenuDisplay": {
+  "MenuDisplay": {
     "loading": "טוען תפריט...",
     "title": "תפריט",
     "no_items": "אין קטגוריות או מנות להצגה.",
@@ -353,7 +366,6 @@
     "chiken": "פרגית",
     "chiknote": "פרגית מוקפצת ברוטב חמוץ מתוק"
   },
-
   "EventPreview": {
     "menu": "תפריט",
     "singin": "התחבר",
@@ -370,6 +382,11 @@
     "participants": "מספר המשתתפים",
     "copyLink": "העתק קישור",
     "linkCopied": "הקישור הועתק"
+  },
+  "NewUsersCard": {
+    "title": "משתמשים חדשים החודש",
+    "description": "משתמשים חדשים שנרשמו החודש",
+    "no_users": "אין משתמשים חדשים ב-30 הימים האחרונים"
   },
   "CreateMealTrain": {
     "next": "המשך",
@@ -481,6 +498,8 @@
     "change_password": "שינוי סיסמה",
     "notification_preferences": "העדפות קבלת מיילים",
     "unlink_google": "❌ נתק חשבון גוגל",
+    "unlink_google_success": "חשבון גוגל נותק בהצלחה",
+    "unlink_google_error": "❌ שגיאה בניתוק חשבון גוגל",
     "logout": "התנתקות",
     "logout_confirm": {
       "title": "האם אתה בטוח שברצונך להתנתק?",
@@ -493,6 +512,10 @@
     "delete_account_success": "!החשבון נמחק בהצלחה",
     "delete_account_error": "אירעה שגיאה. נסה שוב.",
     "loading": "...טוען פרופיל"
+  },
+  "LinkGoogleAccount": {
+    "link_google_success": "חשבון גוגל קושר בהצלחה",
+    "link_google_error": "❌ שגיאה בקישור חשבון גוגל"
   },
   "EditableField": {
     "cancel_edit": "בטל עריכה"
@@ -536,6 +559,13 @@
       "success": "הפעולה בוטלה בהצלחה"
     }
   },
+  "backToEvent": {
+    "buttonText": "חזרה לאירוע"
+  },
+  "MonthlyActiveUsersByApp": {
+    "title": "מספר המשתמשים הפעילים החודש לכל אפליקציה",
+    "fetch_error": "אחזור הנתונים נכשל"
+  },
   "ShabbatSyncAnalytics": {
     "title": "תכנונים לשבוע זה",
     "description": "מספר התכנונים שסונכרנו לשבוע הנוכחי"
@@ -561,24 +591,8 @@
     "joining_loading": "מצטרף...",
     "waitlist_message": "⏳ האירוע מלא כרגע. נרשמת לרשימת ההמתנה, ונשלח אליך מייל. נחזיר אותך לדף האירוע בעוד 10 שניות...",
     "dietary_restrictions": "מגבלות תזונתיות",
-    "event_details": "פרטי האירוע",
-    "ShareLocationFirst": {
-      "step_1_title": "שיתוף מיקום",
-      "step_2_title": "שיתוף התכניות שלך",
-      "step_indicator": "שלב",
-      "choose_location_title": "איזה מיקום ברצונך לשתף?",
-      "choose_location_subtitle": "תן לאחרים לדעת מתי אתה במקום הזה",
-      "continue_button": "המשך",
-      "share_created_title": "קישור לשיתוף נוצר! 🎉",
-      "share_created_subtitle": "שלח את זה למשפחה וחברים",
-      "sharing_label": "משתף:",
-      "whatsapp_button": "📱 וואטסאפ",
-      "copy_button": "📋 העתק קישור",
-      "back_home_button": "חזרה לדף הבית",
-      "copy_success": "הקישור הועתק!",
-      "no_location_alert": "אנא בחר מיקום",
-      "load_error": "טעינת המיקומים נכשלה. נסה שוב מאוחר יותר."
-    }
+    "event_details": "פרטי האירוע"
+   
   },
   "ShareLocationFirst": {
     "step_1_title": "שיתוף מיקום",
@@ -712,6 +726,65 @@
     "house_number_numeric": "מספר הבית צריך להיות מספר בלבד",
     "address_must_contain_number": "הכתובת חייבת להכיל מספר בית"
   },
+  "MyMealTrain": {
+    "my_meal_trains": "רכבות הארוחות שלי",
+    "create_meal_train": "צור רכבת ארוחות",
+    "all": "הכל",
+    "admin": "מנהל",
+    "volunteer": "מתנדב",
+    "viewer":"צופה",
+    "meal_trains": "רכבות ארוחות",
+    "no_meal_trains": "אין רכבות ארוחות זמינות",
+    "try_filtering": "נסה לסנן בדרך אחרת או צור אחת חדשה",
+    "search_placeholder": "חיפוש לפי שם משפחה",
+    "loading": "טוען ארוחות...",
+    "error_loading_mealTrain":"שגיאה בטעינת הארוחות"
+  },
+  "MealTrainCard": {
+    "status": {
+      "active": "פעיל",
+      "upcoming": "עתיד",
+      "completed": "הושלם"
+    },
+    "completed_successfully": "הושלם בהצלחה",
+    "registration_progress": "התקדמות רישום",
+    "meals": "ארוחות",
+    "you_provide_at": "אתם מספקים ב",
+    "manage": "נהל",
+    "share": "שתף",
+    "my_meal_train": "הארוחה שלי",
+    "view": "צפה",
+    "volunteer": "התנדב",
+    "view_summary": "צפה בסיכום",
+    "thanks": "תודות",
+    "date_range": "טווח תאריכים",
+    "people_count": "מספר משתתפים",
+    "delivery_time": "זמן משלוח",
+    "dietary_info": "העדפות תזונה",
+    "no_dietary_info": "אין העדפות תזונה",
+    "adults": "מבוגרים",
+    "children": "ילדים",
+    "progress": "התקדמות",
+    "my_meal": "הארוחה שלי",
+    "role":{
+      "admin": "מנהל",
+      "volunteer": "מתנדב",
+      "viewer": "צופה"
+    },
+    "date":"תאריך",
+    "meal_description":"תיאור הארוחה",
+    "notes":"הערות",
+    "address":"כתובת",
+    "loading":"טוען פרטי ארוחה...",
+    "no_notes":"לא הוזנו הערות",
+    "you_provide": "אתם מספקים ב"
+  },
+  "MealTrainDetails": {
+    "mealTrain_details": "פרטי הארוחה",
+    "loading": "טוען...",
+    "error_loading": "שגיאה בטעינת פרטי הארוחה",
+    "not_found": "הארוחה לא נמצאה"
+  },
   "ShareLocationSecond": {
     "step_1_title": "שיתוף מיקום",
     "step_2_title": "שיתוף התכניות שלך",
@@ -720,13 +793,13 @@
     "Location": "מיקום",
     "Connect to My Locations": "חבר למיקומים שלי",
     "locations matches": " איזה מהמיקומים שלי מתאים למיקום זה?",
-    "The":"ה",
+    "The": "ה",
     "Loading locations": "טוען מיקומים...",
     "Your Locations": "המיקומים שלי",
     "Choose below": "בחר למטה",
     "Connect Locations": "חבר מיקומים",
     "Connected": "חובר!",
-    "Youll see when The":" אתה תראה מתי ש",
+    "Youll see when The": " אתה תראה מתי ש",
     "are in": "נמצאים",
     "Share your plans back": "שתף את התכניות שלך בחזרה?",
     "yes": "כן",
@@ -734,7 +807,7 @@
     "home": "🏠 בית",
     "Yes share my": "כן, שתף את",
     "plans": "תכניות שלי",
-    "Theyll see when Im": " הם יראו מתי אני ב" ,
+    "Theyll see when Im": " הם יראו מתי אני ב",
     "No keep my plans private": "לא, שמור את התכניות שלי פרטיות",
     "They wont see my plans": " הם לא יראו את התכניות שלי",
     "Mutual sharing with": "שיתוף הדדי עם",
@@ -776,7 +849,8 @@
     "account_name": "שם החשבון:",
     "description": "מישהו הזמין אותך להצטרף לחשבון שיתוף שבת. אם תלחצ/י על הכפתור למטה, תצטרפ/י לחשבון באופן מיידי.",
     "confirm_button": "אשר/י הצטרפות לחשבון",
-    "confirmation_note": "הצטרפת בהצלחה לחשבון ",
+    "confirmation_message": "הצטרפת בהצלחה לחשבון ",
+    "confirmation_note": " :בלחיצה על 'אישור', תצטרף אוטומטית לחשבון ",
     "errors": {
       "unauthorized": "עליך להתחבר כדי להצטרף לחשבון",
       "general": "אירעה שגיאה בעת ההצטרפות לחשבון",
@@ -804,5 +878,82 @@
     "endList": "הגעת לסוף הרשימה",
     "loading": "טוען",
     "status": "הסטטוס שלי"
+  },
+  "AddHomeLocationShabbat": {
+    "add_first_location": "הוסף את המיקום הראשון שלך",
+    "where_is_home": "איפה \"הבית\" שלך?",
+    "main_location_subtitle": "זה יהיה המיקום הראשי שלך לתכנון שבת",
+    "location_name": "שם המיקום",
+    "address": "כתובת",
+    "add_more_locations tip": "תוכל להוסיף מיקומים נוספים (הורים, חמים וכו') מאוחר יותר",
+    "add_location": "הוסף מיקום"
+  },
+  "AddLocationsShabbat": {
+    "add_more_locations_title": "הוסף מיקומים נוספים",
+    "where_else_for_shabbat": "איפה עוד אתה שוהה בשבת?",
+    "common_places_subtitle": "הוסף את המקומות הנפוצים שלך",
+    "parents_label": "הורים",
+    "parents_placeholder": "רח' קינג ג'ורג' 456, ירושלים",
+    "inlaws_label": "חמים",
+    "inlaws_placeholder": "רח' הרצל 789, נתניה",
+    "save_locations": "שמור מיקומים",
+    "skip_for_now": "דלג בשלב זה"
+  },
+  "CreateAccountShabbat": {
+    "onboarding_tagline": "נתכנן שבת יחד",
+    "create_account_title": "צור את החשבון שלך",
+    "create_account_subtitle": "בוא נתחיל",
+    "account_name": "שם החשבון",
+    "account_name_required": "נדרש להזין שם לחשבון",
+    "account_type_required": "נדרש לבחור סוג חשבון",
+    "account_family": "משפחה",
+    "account_family_desc": "שיתוף עם בן/בת זוג",
+    "account_individual": "אישי",
+    "account_individual_desc": "עבורי בלבד",
+    "next": "הבא →"
+  },
+  "InvitePartnersShabbat": {
+    "invite_family_member": "הזמן בן משפחה",
+    "invite_sarah_to_join": "הזמן את שרה להצטרף",
+    "share_account_access": "שתפו גישה לחשבון כדי לתכנן יחד",
+    "send_invite_whatsapp": "שלח הזמנה דרך וואטסאפ",
+    "send_invite_email": "שלח הזמנה דרך אימייל",
+    "both_can_set_plans": "שניכם תוכלו להגדיר תוכניות עבור \"דוד ושרה\"",
+    "continue": "המשך",
+    "skip_for_now": "דלג בשלב זה"
+  },
+  "SharingHomeShabbat": {
+    "share_with_friends": "שתף עם חברים",
+    "start_coordinating": "התחילו לתאם!",
+    "share_tel_aviv_with_friends": "שתף את תוכניות השבת שלך בתל אביב עם חברים ובני משפחה",
+    "share_home_location": "שתף את מיקום הבית שלך",
+    "share_tel_aviv_tip": "תן לחברים לדעת מתי אתה מתכנן להיות בתל אביב",
+    "youll_be_sharing": "אתה עומד לשתף:",
+    "share_via_whatsapp": "שתף דרך וואטסאפ",
+    "copy_share_link": "העתק קישור שיתוף",
+    "copied_to_clipboard": "📋 הקישור הועתק ללוח!",
+    "copy_failed": "העתקת הקישור נכשלה. נסה שוב.",
+    "share_link_tip": "💡 מי שיקבל את הקישור יוכל לראות מתי אתה מתכנן להיות בבית בתל אביב",
+    "continue": "המשך",
+    "skip_for_now": "דלג בשלב זה",
+    "step_5_of_6": "שלב 5 מתוך 6",
+    "whatsapp_message": "היי! אני משתף אותך בתוכניות השבת שלי בתל אביב. תוכל לראות מתי אני מתכנן להיות בבית: https://yachad.app/share/xyz789"
+  },
+  "OnboardingCompleteShabbat": {
+    "screen_title": "השלמת ההרשמה!",
+    "congrats_icon": "🎉",
+    "header": "סיימת בהצלחה!",
+    "subtitle": "מוכנים להתחיל לתכנן את השבת הראשונה שלכם",
+    "checklist_account_created": "נוצר חשבון עבור \"{{accountName}}\"",
+    "checklist_home_location": "מיקום בית נוסף: {{homeLocationName}} – {{homeLocationAddress}}",
+    "checklist_additional_locations": "נוספו {{count}} מיקומים נוספים",
+    "checklist_ready_to_share": "מוכנים לשיתוף עם חברים",
+    "start_planning_button": "התחילו לתכנן את השבת הזו"
+  },
+  "ShowMenu": {
+    "removeU": "האם אתה בטוח שברצונך לעזוב את האירוע?",
+    "removeAttendee": " האם אתה בטוח שברצונך להסיר את {{name}}?",
+    "removeSuccess": "המחיקה בוצעה בהצלחה",
+    "removeError": "אירעה שגיאה במחיקה"
   }
 }

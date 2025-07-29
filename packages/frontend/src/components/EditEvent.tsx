@@ -1,8 +1,16 @@
 //EditEvent.tsx
 import { Event, MealType } from '@eventix/shared';
 import { useTranslation } from 'react-i18next';
+import { FaTrash } from 'react-icons/fa';
+import Swal from 'sweetalert2';
 
+const TrashIcon = FaTrash as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const mealTypes: MealType[] = ['meat', 'dairy', 'vegetarian', 'vegan', 'kosher', 'bbq', 'other'];
+const SUPABASE_URL = 'https://tvqfvpqfdjqreivzhmcm.supabase.co';
+const BUCKET_NAME = 'event-thumbnails';
+const getImageUrl = (path: string) => {
+  return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET_NAME}/${path}`;
+};
 
 interface EditEventProps {
   open: boolean;
@@ -12,8 +20,9 @@ interface EditEventProps {
   editedEvent: Partial<Event>;
   originalEvent: Event;
   onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
-          isDuplicate?: boolean; // Optional prop to indicate if this is a duplicate event 
-
+  isDuplicate?: boolean; // Optional prop to indicate if this is a duplicate event 
+  onThumbnailChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onRemoveThumbnail: () => void;
 }
 
 const EditEvent = ({
@@ -25,11 +34,16 @@ const EditEvent = ({
   originalEvent,
   onChange,
   isDuplicate = false, // Default to false if not provided
+  onThumbnailChange,
+  onRemoveThumbnail
 }: EditEventProps) => {
   const { t }: { t: (key: string) => string } = useTranslation();
+
   if (!open) return null;
 
+
   const handleCreateClick = () => {
+
     const combinedEvent = { ...originalEvent, ...editedEvent };
     if (!combinedEvent.title || !combinedEvent.datetime) {
       alert('Please fill in a title and date');
@@ -145,44 +159,103 @@ const EditEvent = ({
             </div>
 
             <div className="flex items-center gap-2">
-              <input
-                name="isLimited"
-                type="checkbox"
-                // checked={editedEvent.isLimited ?? originalEvent.isLimited ?? false}
-                onChange={(e) =>
-                  onChange({
-                    ...e,
-                    target: {
-                      ...e.target,
-                      name: 'isLimited',
-                      value: e.target.checked ? 'true' : 'false',
-                    },
-                  } as React.ChangeEvent<HTMLInputElement>)
-                }
-              />
-              <label className="text-sm">{t("EditEvent.is limited")}</label>
+  <input
+    name="isLimited"
+    type="checkbox"
+    checked={editedEvent.isLimited ?? originalEvent.isLimited ?? false}
+    onChange={(e) =>
+      onChange({
+        ...e,
+        target: {
+          ...e.target,
+          name: 'isLimited',
+          value: e.target.checked,
+        },
+      } as unknown as React.ChangeEvent<HTMLInputElement>)
+    }
+  />
+  <label className="text-sm">{t("EditEvent.is limited")}</label>
+  <input
+    name="description"
+    type="text"
+    placeholder={editedEvent.isLimited ? t("EditEvent.yes") : t("EditEvent.no")}
+  />
+</div>
+
+
+            <div className="flex justify-center mt-4 mb-8">
+              <label className="relative cursor-pointer w-32 h-32">
+                {editedEvent.thumbnail ? (
+                  <img
+                    src={getImageUrl(editedEvent.thumbnail)}
+                    alt="Thumbnail"
+                    className="rounded-lg object-cover w-full h-full border-4 border-blue-500 shadow-md"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-gray-200 rounded-lg">
+                    <span className="text-gray-400 text-3xl">+</span>
+                  </div>
+                )}
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={onThumbnailChange}
+                  className="absolute inset-0 opacity-0 cursor-pointer"
+                />
+              </label>
             </div>
+
+            {editedEvent.thumbnail && (
+              <div className="flex justify-center">
+                <button
+                  onClick={() => {
+                    Swal.fire({
+                      title: t("EditEvent.remove image question"),
+                      text: t("EditEvent.remove image information"),
+                      icon: "warning",
+                      showCancelButton: true,
+                      confirmButtonColor: "#d33",
+                      cancelButtonColor: "#3085d6",
+                      confirmButtonText: t('EditEvent.remove image confirm'),
+                      cancelButtonText: t('EditEvent.cancel'),
+                      background: "#fff",
+                      color: "#333",
+                      backdrop: `rgba(0,0,0,0.6)`,
+                    }).then((result) => {
+                      if (result.isConfirmed) {
+                        onRemoveThumbnail(); // replace with your remove function
+                      }
+                    });
+                  }}
+                  className="text-sm text-red-600 hover:underline mt-2"
+                >
+                  <TrashIcon className="inline-block mr-1" />
+                  {t('EditEvent.remove image')}
+                </button>
+              </div>
+            )}
+
           </div>
         </div>
 
         <div className="flex justify-end gap-3 flex-wrap mt-auto">
-        {isDuplicate && (
-  <button
-    onClick={handleCreateClick}
-    className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
-  >
-    {t("EditEvent.duplicate event")}
-  </button>
-)}
+          {isDuplicate && (
+            <button
+              onClick={handleCreateClick}
+              className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
+            >
+              {t("EditEvent.duplicate event")}
+            </button>
+          )}
 
-           {!isDuplicate && (
-    <button
-      onClick={onSave}
-      className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
-    >
-      {t("EditEvent.save")}
-    </button>
-  )}
+          {!isDuplicate && (
+            <button
+              onClick={onSave}
+              className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+            >
+              {t("EditEvent.save")}
+            </button>
+          )}
 
           <button
             onClick={onClose}

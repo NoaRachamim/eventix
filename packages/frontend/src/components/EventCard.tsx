@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Event } from '@eventix/shared';
+import { Event } from '@eventix/shared/src/types';
 import { fetchAuthenticatedUser } from '../services/usersService';
 
 
@@ -47,30 +47,34 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrgan
     <div
       onClick={() => onClick?.(event)}
       className={`
-        border border-gray-300 rounded-lg p-4 m-2 bg-gray-50 transition-all duration-200
+        relative px-4 pb-4 pt-0 m-2 mt-0 bg-transparent border border-green-600 rounded-lg transition-all duration-200
         ${onClick ? 'hover:bg-gray-100 hover:-translate-y-0.5 hover:shadow-md cursor-pointer' : ''}
         w-full max-w-xl mx-auto
       `}
     >
-      <h3 className="text-base font-medium text-gray-800 mb-2">{event.title}</h3>
+      {/* Event Title on Border */}
+      <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gray-50 px-2">
+        <span className="text-sm font-semibold text-green-600">{event.title}</span>
+      </div>
 
-      <p className="my-1 text-sm text-gray-600">
+
+      <p className="my-2 text-lg text-gray-600">
         <strong>{t('EventCard.when')}:</strong> {formatDate(event.datetime)}
       </p>
-      <p className="my-1 text-sm text-gray-600">
+      <p className="my-2 text-lg text-gray-600">
         <strong>{t('EventCard.where')}:</strong> {event.location}
       </p>
-      <p className="my-1 text-sm text-gray-600">
+      <p className="my-2 text-lg text-gray-600">
         <strong>{t('EventCard.expected guests')}:</strong> {event.expectedCount}
       </p>
     
-      <p className="my-1 text-sm text-gray-600 text-center">
+      <p className="my-2 text-lg text-gray-600 text-center">
         <strong>{t('EventCard.role')}:</strong>{' '}
         {event.createdBy === currentUserId
           ? t('EventCard.organizer')
           : t('EventCard.participant')}
       </p>
-      <p className="my-1 text-sm text-gray-600 text-center">
+      <p className="my-2 text-lg text-gray-600 text-center">
         <strong>כמות משתתפים מוגבלת?</strong>{' '}
         {event.isLimited ? (
           <span className="text-red-600 font-semibold">כן</span>
@@ -88,9 +92,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, onClick, onDelete, isOrgan
         </button>
       )}
 
-      <p className="mt-2 text-xs text-gray-400">
-        {t('EventCard.id')}: {event.id}
-      </p>
+
     </div>
   );
 };
