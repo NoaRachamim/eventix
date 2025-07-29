@@ -88,7 +88,7 @@ const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName,
 
       toast.info('🔄 מבצע התחברות לגוגל...');
       const tokenClient = window.google.accounts.oauth2.initTokenClient({
-        client_id: '480612303107-8hktn2197hvsaabtmvo9qqtulr0dv78c.apps.googleusercontent.com',
+        client_id: "1026356442288-5gfnohdl66v4qrfpubnnrvnbo4ijfar4.apps.googleusercontent.com",
         scope: 'https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/drive.file',
         callback: async (tokenResponse: any) => {
           if (tokenResponse.error) {
