@@ -21,7 +21,7 @@ const passedRole = location.state?.role;
   useEffect(() => {
     const fetchTrain = async () => {
       try {
-        const data = await MealTrainService.getMealTrainById(mealTrainId!);
+        const data = await MealTrainService.fetchMealTrainById(mealTrainId!);
         setMealTrain(data);
       } catch (err) {
         console.error(err);

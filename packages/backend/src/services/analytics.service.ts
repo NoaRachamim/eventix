@@ -24,6 +24,20 @@ export async function getWeeklyActiveAccounts(): Promise<any> {
     return uniqueAccounts.size;
 }
 
+export const getActiveMealTrainsCount = async () => {
+  const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+  const now = new Date().toISOString(); // כולל שעה
+  const { count, error } = await supabase
+    .from('meal_trains')
+    .select('*', { count: 'exact', head: true })
+    .gte('end_date', now); // end_date >= today
+
+  if (error) {
+    throw new Error(`Error fetching active meal trains: ${error.message}`);
+  }
+
+  return count ?? 0;
+};
 export async function getPlansCountForThisWeek(): Promise<number> {
     // תחילת השבוע - יום ראשון בשעה 00:00
     const startOfWeek = moment().startOf('week').startOf('day').format('YYYY-MM-DD');

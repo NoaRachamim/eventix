@@ -1,5 +1,4 @@
 import { Event } from '@eventix/shared';
-import TablePagination from '@mui/material/TablePagination';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -12,6 +11,8 @@ import Swal from 'sweetalert2';
 import EventCreateModeDialog from './templatesDialog'; // ton dialog de choix
 import { EventTemplate } from './eventTemplates'; // adapte le chemin si besoin
 import Form from './Form'; // <-- c'est ton vrai composant de formulaire
+import TablePagination from '@mui/material/TablePagination';
+import { FaUserCircle } from 'react-icons/fa';
 import eventService from '../services/eventsService';
 import EventCard from './EventCard';
 import DietaryRestrictionsManager from './DietaryRestrictionsManager';
@@ -22,14 +23,13 @@ function EventsList() {
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [Upcomingevents, setUpcomingEvents] = useState<Event[]>([]);
-  const [PastEvents, setPastEvents] = useState<Event[]>([]);
+
   const [viewMode, setViewMode] = useState<'cards' | 'rows'>('cards');
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState<number>(5); // ברירת מחדל 5
   const [totalItem, setTotalItem] = useState<number>();
-  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const [currentUserId, setCurrentUserId] = useState<string|null >(null);
   const [isFormOpen, setIsFormOpen] = useState(false); // מצב חדש לניהול פתיחת הטופס
   const [showCreateModeDialog, setShowCreateModeDialog] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -41,30 +41,26 @@ function EventsList() {
   const pageFromUrl = parseInt(queryParams.get('page') || '1', 10);
   const loadEvents = useCallback(async (page: number = currentPage, perPage: number = itemsPerPage) => {
     try {
-      console.log("!!!!!!!!!!!!!!!!!!1")
+
       setLoading(true);
       setError(null);
-      const response = await eventService.getEvents(page, perPage);
+      // const response = await eventService.getEvents(page, perPage);
+      const response = await eventService.getUserEventsWithFilter({
+             page: page,
+  pageSize: perPage,
+    });
+    debugger
       if (response.success) {
+        console.log("response data",response.data)
         const fetchedEvents = response.data;
-        setEvents(fetchedEvents);
+        
+        setEvents(response.data);
         setTotalPages(response.totalPages || 1);
         setCurrentPage(page);
         setTotalItem(response.totalItems);
-
-        const upcoming: Event[] = [];
-        const past: Event[] = [];
-        const now = new Date();
-        for (const event of fetchedEvents) {
-          if (new Date(event.datetime) > now) {
-            upcoming.push(event);
-          } else {
-            past.push(event);
-          }
-        }
-        setUpcomingEvents(upcoming);
-        setPastEvents(past);
-      } else {
+       
+      }
+      else {
         setError('Failed to fetch events');
       }
     } catch (err) {
@@ -120,10 +116,13 @@ function EventsList() {
   //כדי לדעת מי מחובר... דרך ה API
   useEffect(() => {
     const loadUser = async () => {
+      
       try {
         const user = await fetchAuthenticatedUser();
         setCurrentUserId(user?.id);
-        setIsAdmin((user as any)?.isAdmin); // ודאי שהשרת מחזיר isAdmin
+        setIsAdmin(user?.role === 'administrator');
+        console.log(isAdmin)
+
       } catch (err) {
         console.error('Failed to fetch current user', err);
       }
@@ -145,6 +144,7 @@ function EventsList() {
       }}>
         <h2>{t('EventList.events')} ({totalItem})</h2>
       </header>
+      
       <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
 
 
@@ -245,98 +245,36 @@ function EventsList() {
             {t('EventList.row display')}
           </button>
         </div>
-        {/* אירועים עתידיים */}
-        {Upcomingevents.length > 0 ? (
-          <div style={{ marginBottom: '40px' }}>
-            <h2 style={{ marginBottom: '16px' }}>{t('EventList.upcoming events')}...</h2>
-            {viewMode === 'cards' ? (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '16px' }}>
-                {Upcomingevents.map((event) => (
-                  <EventCard
-                    key={event.id}
-                    event={event}
-                    onClick={handleEventClick}
-                    onDelete={handleDelete}
-                    isOrganizer={currentUserId === event.createdBy}
-                  />
-                ))}
-              </div>
-            ) : (
-              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                <thead>
-                  <tr style={{ backgroundColor: '#F2F2F2' }}>
-                    <th></th> {/* עמודה למחיקה */}
-                    <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.title')}</th>
-                    <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.date')}</th>
-                    <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.location')}</th>
-                    <th style={{ padding: '10px', border: '1px solid #ddd' }}>{t('EventList.role')}</th>
-                    <th></th> {/* עמודה לצפייה */}
-                  </tr>
-                </thead>
-                <tbody>
-                  {Upcomingevents.map((event) => (
-                    <tr key={event.id}>
-                      <td style={{ padding: '10px', border: '1px solid #ddd', textAlign: 'center' }}>
-                        {event.createdBy === currentUserId && (
-                          <button
-                            style={{
-                              padding: '4px 8px',
-                              backgroundColor: loading ? '#ccc' : 'red',
-                              color: 'white',
-                              border: 'none',
-                              borderRadius: '4px',
-                              cursor: loading ? 'not-allowed' : 'pointer'
-                            }}
-                            onClick={() => handleDelete(event.id)}
-                          >{t('EventList.delete')}</button>
-                        )}
-                      </td>
-                      <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.title}</td>
-                      <td style={{ padding: '10px', border: '1px solid #ddd' }}>{new Date(event.datetime).toLocaleString()}</td>
-                      <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.location}</td>
-                      <td style={{ padding: '10px', border: '1px solid #ddd' }}>participant</td>
-                      <td style={{ padding: '10px', border: '1px solid #ddd' }}>
-                        <button
-                          style={{
-                            padding: '4px 8px',
-                            backgroundColor: loading ? '#ccc' : '#28A745',
-                            color: 'white',
-                            border: 'none',
-                            borderRadius: '4px',
-                            cursor: loading ? 'not-allowed' : 'pointer'
-                          }}
-                          onClick={() => handleEventClick(event)}
-                        >{t('EventList.show')}</button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-          </div>
-        ) : null}
+     
         {/* אירועים קודמים */}
-        {PastEvents.length > 0 ? (
+        {events.length > 0 ? (
           <div>
+          
             {viewMode === 'cards' ? (
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-                  gap: '16px',
-                }}
-              >
-                {PastEvents.map((event) => (
-                  <EventCard
-                    key={event.id}
-                    event={event}
-                    onClick={handleEventClick}
-                    onDelete={handleDelete}
-                    isOrganizer={currentUserId === event.createdBy}
-                  // isOrganizer={true}
-                  />
-                ))}
-              </div>
+             <div
+  style={{
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+    gap: '16px',
+  }}
+>
+  {!currentUserId ? (
+  <p>טוען משתמש...</p>
+) : ( 
+  events.map((event) =>
+   
+      <EventCard
+        key={event.id}
+        event={event}
+        onClick={handleEventClick}
+        onDelete={handleDelete}
+        isOrganizer={currentUserId === event.createdBy}
+        currentUserId={currentUserId}
+      />
+
+  ))}
+</div>
+
             ) : (
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
@@ -350,7 +288,7 @@ function EventsList() {
                   </tr>
                 </thead>
                 <tbody>
-                  {PastEvents.map((event) => (
+                  {events.map((event) => (
                     <tr key={event.id}>
                       <td style={{ padding: '10px', border: '1px solid #ddd', textAlign: 'center' }}>
                         {event.createdBy === currentUserId && (
@@ -370,8 +308,8 @@ function EventsList() {
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.title}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{new Date(event.datetime).toLocaleString()}</td>
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>{event.location}</td>
-                      <td style={{ padding: '10px', border: '1px solid #ddd' }}>participant</td>
-
+                      <td style={{ padding: '10px', border: '1px solid #ddd' }}> {event.createdBy === currentUserId ? `organizer` : `participant`}</td>
+                  
                       <td style={{ padding: '10px', border: '1px solid #ddd' }}>
                         <button
                           style={{

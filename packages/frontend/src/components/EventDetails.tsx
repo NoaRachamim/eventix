@@ -22,7 +22,7 @@ const EventDetails = () => {
   const [error, setError] = useState<string | null>(null);
   const [isEditDialogOpen, setEditDialogOpen] = useState(false);
   const [editedEvent, setEditedEvent] = useState<Partial<Event>>({});
-  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const [currentUserId, setCurrentUserId] = useState<string >("");
   const [isDuplicateMode, setIsDuplicateMode] = useState(false); // מצב שכפו
   const [userRole, setUserRole] = useState<string | null>(null);
   const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
@@ -331,26 +331,61 @@ const handleRemoveThumbnail = async () => {
   }
 
   return (
-    <main className="max-w-6xl mx-auto px-4 py-10 text-gray-900">
-      {/* Header Section */}
-      <div className="mb-8 mt-8">
-        {selectedEvent && (
+    <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
+      <div>
+        <button
+          onClick={() => navigate(`/events?page=${page}`)}
+          style={{
+            margin: '10px',
+            marginBottom: '20px',
+            padding: '8px 16px',
+            marginRight: '10px',
+            backgroundColor: '#007BFF',
+            color: 'white',
+            border: 'none',
+            borderRadius: '4px',
+            cursor: 'pointer'
+          }}
+        >
+          ← {t('EventDetails.back to events')}
+        </button>
+        <button
+          onClick={handleDuplicateEvent}
+          style={{
+            marginBottom: '20px',
+            padding: '8px 16px',
+            backgroundColor: '#28A745',
+            color: 'white',
+            border: 'none',
+            borderRadius: '4px',
+            cursor: 'pointer'
+          }}
+        >
+          {t('EventDetails.duplicate event')}
+        </button>
+        <h2 className="text-3xl font-bold text-gray-800 mb-6">{t('EventDetails.event details')} </h2>
+        {loading && <p >{t('EventDetails.loading details')}...</p>}
+        {error && <p style={{ color: 'red' }}>{error}</p>}
+         {selectedEvent && (
           <h1 className="text-3xl font-bold text-gray-800 mb-6">
             {selectedEvent.title}
           </h1>
         )}
+          {selectedEvent && <EventCard event={selectedEvent}  currentUserId={currentUserId}/>}
+     
+       
         
 
       </div>
 
-      {/* Event Details Card */}
+      {/* Event Details Card
       {selectedEvent && (
         <div className="bg-transparent p-6 mb-8">
           <div className="bg-transparent p-4">
             <EventCard event={selectedEvent} />
           </div>
         </div>
-      )}
+      )} */}
 
       {/* Menu Section */}
       <ShowMenu eventId={id !== undefined ? id : "123"} />

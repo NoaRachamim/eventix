@@ -31,6 +31,7 @@ import userActivityRoutes from './routes/user_activity.router';
 import user_eventsRoutes from './routes/user_event.router';
 import usersRoutes from './routes/users.router';
 import './services/socket.service';
+import statisticsRoutes from './routes/analytics.router'
 
 // הגדרת משתנים
 // import statisticsRoutes from './routes/statistics.router';
@@ -54,13 +55,17 @@ app.use(cors({
   origin: CORS_ORIGIN,
   credentials: true,
 }));
+app.use(cookieParser());
 
+app.use(express.json());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(express.json());
 app.use(cookieParser());
 
 // ✅ Routes
+app.use('/api/meal_train', mealTrainRouter);
+
 // Routes
 app.use('/api/onboarding', onboardingRoutes);
 app.use('/api/health', healthRoutes);
@@ -76,6 +81,9 @@ app.use('/api/menu-actions',authMiddleware, menuActionRoutes);
 // app.use('/api/statistics',authMiddleware, statisticsRoutes);
 app.use('/api/meal_train', mealTrainRouter);
 app.use('/api/user_events', userEventsRoutes);
+app.use('/api/statistics',authMiddleware, statisticsRoutes);
+
+
 //app.use('/api/statistics', statisticsRoutes);
 app.use('/api/meal_train', mealTrainRouter);////////////
 app.use('/api/user_events', user_eventsRoutes);
@@ -101,6 +109,9 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use(cookieParser());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+app.use(cookieParser());
+
+
 app.use('/api/locations',accountsRouter);
 app.use('/api/connectionLocations',connecctionLocationsRouter);
 

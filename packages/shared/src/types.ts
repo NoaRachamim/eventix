@@ -41,6 +41,13 @@ export interface DietaryRestriction {
   name: string;
   description?: string;
 }
+export interface MealTrainWithRole extends MealTrains {
+  role: 'admin' | 'volunteer' | 'viewer';
+   progress?: {
+    total_dates: number;
+    booked_dates: number;
+  };
+}
 export interface Event {
   id: string;
   title: string;
@@ -337,7 +344,7 @@ export interface MealTrains {
   adminUserId:string
   shareToken:string
   createdAt:Date,
-
+   Image:string|null
 }
 export interface MealTrainDates {
   id:string
@@ -405,6 +412,47 @@ export interface EventsUserResponse extends BaseResponse {
     error?: string;
 }
 
+export interface SharedMealTrainResponse {
+  success: boolean;
+  error?: string;
+  data: {
+    isAuthenticated: boolean;
+  };
+}
+export interface MealTrainsResponse {
+  success: boolean;
+  data: MealTrains[];
+  error?: string;
+}
 
-
+export interface JoinMealTrainResponse {
+  success: boolean;
+  data: MealTrainDates;
+  error?: string;
+}
+export interface EmailListResponse extends BaseResponse {
+  success: boolean;
+  data: string[];
+  error?: string;
+}
+export interface MealTrainDatesResponse extends BaseResponse {
+  success: boolean;
+  data: MealTrainDates[];
+  error?: string;
+}
+export interface JoinMealTrainResponse {
+  success: boolean;
+  data: MealTrainDates;
+  error?: string;
+}
+export interface EmailListResponse extends BaseResponse {
+  success: boolean;
+  data: string[];
+  error?: string;
+}
+export interface MealTrainDatesResponse extends BaseResponse {
+  success: boolean;
+  data: MealTrainDates[];
+  error?: string;
+}
 //# sourceMappingURL=types.d.ts.map
