@@ -241,7 +241,7 @@ export async function getMealTrainDate(volunteerUserId: string, mealTrainDateId:
     return null;
   }
   return data;
-}/////////////////
+}
 export const getMealTrainWithVolunteers = async (): Promise<number> => {
   const startOfMonth = dayjs().startOf('month').toISOString();
   const endOfMonth = dayjs().endOf('month').toISOString();
