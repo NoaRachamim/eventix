@@ -1,5 +1,5 @@
 
-import { MenuAction, User } from "@eventix/shared";
+import { MealTrainDates, MenuAction, User } from "@eventix/shared";
 export const columnMappings = {
 meal_train:{
   toCamel:{
@@ -41,7 +41,7 @@ meal_trains_date:{
   notes: 'notes',
   reminder_days:'reminderDays',
   created_at: 'createdAt'
-  },
+  }as Record<string, keyof MealTrainDates>, 
   toSnake:{
    mealTrainId:'meal_train_id',
   date: 'date',
@@ -51,7 +51,7 @@ meal_trains_date:{
   notes: 'notes',
   reminderDays:'reminder_days',
   createdAt: 'created_at'
-  }
+  } as Record<keyof MealTrainDates, string>,
 },
     user_events:{
  toSnake: {

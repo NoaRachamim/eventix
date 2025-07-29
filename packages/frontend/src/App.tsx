@@ -34,6 +34,7 @@ import MealTrainScreen from './components/MealTrain/MealTrainScreen';
 import MealTrainDetails from './components/MealTrain/MealTrainDetails';
 import MyMealInfo from './components/MealTrain/MyMealInfo';
 import MealTrainForm from './components/MealTrainForm';
+import Manage from './components/MealTrain/Manage';
 // i18n Configuration
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
@@ -138,7 +139,7 @@ function App() {
               <Route path="/graph" element={<AcquisitionChart />} /> {/* נתיב לגרף רכישה */}
               {/* **הוספה: ראוט עבור MonthlyActiveUsersCard אם הוא דף נפרד** */}
               {/* <Route path="/monthly-active-users-card" element={<MonthlyActiveUsersCard />} /> */}
-
+              <Route path="/meal-trains/:mealTrainId/manage" element={<Manage />} />
               {/* ראוטים נוספים */}
               <Route path="/events" element={<EventsList />} />
               {/* **חובה: ראוט 404 - חייב להיות האחרון ברשימה** */}
