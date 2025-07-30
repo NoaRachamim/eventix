@@ -62,7 +62,8 @@ export default function AccountVerification() {
                 user.id,
                 email,
                 t('account_verification.sent_token.subject'),
-                t('account_verification.sent_token.text')
+                t('account_verification.sent_token.text'),
+                "signup"
             );
             if (response !== false) {
                 toast.success(t('account_verification.sent_token.success'));

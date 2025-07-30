@@ -42,7 +42,8 @@ export default function AccountVerificationPofile() {
                 userId,
                 email,
                 t('account_verification.sent_token.subject'),
-                t('account_verification.sent_token.text')
+                t('account_verification.sent_token.text'),
+                "profile"
             );
 
             if (response !== false) {
@@ -78,7 +79,7 @@ export default function AccountVerificationPofile() {
                 if (response) {
                     localStorage.setItem("changEmail", email);
                     toast.success(t('account_verification.verify_code.success2'));
-                    setTimeout(() => navigate('/events'), 5000);
+                    
                 } else {
                     toast.error(t('account_verification.verify_code.error'));
                 }

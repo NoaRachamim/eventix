@@ -207,12 +207,13 @@ export async function sendVerificationCode(
   userId: string,
   email: string,
   subject: string ,
-  text: string 
+  text: string ,
+  from:string,
 ): Promise<boolean> {
   console.log("servise email:", email);
   const data = await postRequest<{ success: boolean; message?: string; error?: string }>(
     "users/send-token",
-    {userId, email, subject, text } // הוספת subject ו-text ל-body של הבקשה
+    {userId, email, subject, text,from } // הוספת subject ו-text ל-body של הבקשה
   );
   console.log("sent token data:", data);
   

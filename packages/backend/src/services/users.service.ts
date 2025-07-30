@@ -489,7 +489,7 @@ export async function insertVerificationToken(userId: string, token: string, exp
 
 // NEW: Insert user to email verification table with empty token fields
 export async function insertUserToEmailV(userId: string,from:string) {
-   console.log("I am in insertUserToEmailVerify function");
+   console.log("I am in insertUserToEmailVerify function:",from);
    
     const{ error}=await supabase.from("email_verification").upsert({
       user_id: userId,
@@ -515,6 +515,7 @@ export async function isValidVerificationToken(userId: string, token: string): P
       .eq("user_id", userId)
       .eq("token", token)
       .gt("expires_at", new Date().toISOString());
+      console.log("data in token",data)
    return !!(data && data.length > 0);
 }
 export const checkUserIdExists = async (userId: string): Promise<string | undefined> => {

@@ -38,8 +38,10 @@ function EditableField({
   isSelect = false,
   options = [],
   error = "",
-  showValidationButton = false,
   isEmailField = false,
+  setIsSaveButtonDisabled,
+  email,
+  setNewEmail
 }: {
   label: string;
   value: string;
@@ -51,9 +53,16 @@ function EditableField({
   error?: string;
   showValidationButton?: boolean;
   isEmailField?: boolean;
+  setIsSaveButtonDisabled: (value: boolean) => void;
+  email?: string;
+  setNewEmail?: (val: string) => void;
 }) {
+  // שאר הקוד
+
+
   const [isEditing, setIsEditing] = useState(false);
   const [tempValue, setTempValue] = useState(value);
+
   const { t }: { t: (key: string) => string } = useTranslation();
 
   useEffect(() => {
@@ -143,18 +152,26 @@ function EditableField({
             <div className="flex items-center justify-between space-x-2">
               <XIcon
                 onClick={() => {
-                  setTempValue(value);
+                  
+                  if (setNewEmail) {
+                    setNewEmail(value); // עדכון האימייל החדש
+                  }
+
+                  setTempValue(value); // אם אתה רוצה לשמור את הערך המקורי
                   setIsEditing(false);
+                  setIsSaveButtonDisabled(false);
                 }}
                 className="ml-0 text-red-500 hover:text-red-700 cursor-pointer"
               />
               {label === t('Profile.email') && (
                 <button
                   onClick={handleVerifyEmail}
-                  className="p-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition mr-0"
+                  // כפתור האימות יהיה חסום כאשר כפתור השמירה פתוח
+                  className='bg-green-600 hover:bg-green-700 p-2 text-white rounded-md transition mr-0'
                 >
                   {t('Profile.verify_email')}
                 </button>
+
               )}
             </div>
           </motion.div>
@@ -375,7 +392,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
       console.error('Error deleting account: ', error);
       if (error && error.message && error.message.includes("The user is in the events table")) {
         toast.error(t("deleting_account.in_event"))
-        
+
       } else
         toast.error(error.message || t("deleting_account.error_message"));
     }
@@ -383,7 +400,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
 
 
   const handleSaveAll = async () => {
-
+    console.log("newEmail", newEmail)
     setIsSaving(true);
     try {
       const isNameValid = validateName(name);
@@ -511,6 +528,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
           }}
           error={nameError}
           showValidationButton={false} // לא להציג את כפתור האימות כאן
+          setIsSaveButtonDisabled={setIsSaveButtonDisabled} // הוסף שורה זו
         />
         <EditableField
           label={t('Profile.email')}
@@ -521,8 +539,13 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
             else setEmailError("");
           }}
           error={emailError}
-          showValidationButton={!isSaveButtonDisabled} // להציג את כפתור האימות רק אם isSaveButtonDisabled שווה ל-false
+          showValidationButton={!isSaveButtonDisabled}
+          setIsSaveButtonDisabled={setIsSaveButtonDisabled}
+          // הוסף כאן את הפרופס setNewEmail
+          setNewEmail={setNewEmail} // הוסף שורה זו
         />
+
+
         <DietaryRestrictionsList
           selected={dietaryRestrictions}
           onChange={setDietaryRestrictions}
@@ -537,7 +560,8 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
             { value: "he", label: t('Profile.language_options.he') },
             { value: "en", label: t('Profile.language_options.en') },
           ]}
-          showValidationButton={false} // לא להציג את כפתור האימות כאן
+          showValidationButton={false}
+          setIsSaveButtonDisabled={setIsSaveButtonDisabled} // הוסף שורה זו // לא להציג את כפתור האימות כאן
         />
         <div className="bg-gray-100 rounded-xl p-4 mb-4 shadow-sm w-full flex justify-between items-center">
           <span className="text-gray-800 font-semibold">{t('Profile.notification_preferences')}</span>
@@ -620,7 +644,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         <div className="text-center mt-10">
           <button
             onClick={handleSaveAll}
-            disabled={isSaveButtonDisabled}
+            disabled={isSaveButtonDisabled} // כפתור השמירה יהיה חסום כאשר כפתור האימות פתוח
             className={`${isSaveButtonDisabled ? 'bg-gray-400 cursor-not-allowed' : 'bg-green-700'} text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-800 transition mx-auto`}
           >
             {isSaving ? <LoaderIcon className="animate-spin" /> : <SaveIcon width={20} height={20} />}
