@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { savePlan } from "../../services/shabbatService";
+import { toast } from "react-toastify";
 
 type Person = {
   name: string;
@@ -77,16 +78,22 @@ export default function Decision() {
               : loc
           )
         );
-        alert(t("Decision.save_success") || "העדכון נשמר בהצלחה!");
+        // alert(t("Decision.save_success") || "העדכון נשמר בהצלחה!");
+        toast.success(t("Decision.save_success") || "העדכון נשמר בהצלחה!");
       } else {
-        alert(
+        // alert(
+        //   t("Decision.save_failed")
+        //     .replace("{{message}}", result.message || t("Decision.error_saving"))
+        // );
+        toast.error(
           t("Decision.save_failed")
             .replace("{{message}}", result.message || t("Decision.error_saving"))
         );
       }
     } catch (error) {
       console.error("שגיאה בשמירת התוכנית:", error);
-      alert(t("Decision.error_saving") || "שגיאה בעדכון התכנון");
+      // alert(t("Decision.error_saving") || "שגיאה בעדכון התכנון");
+      toast.error(t("Decision.error_saving") || "שגיאה בעדכון התכנון");
     }
   };
 
