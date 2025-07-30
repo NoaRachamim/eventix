@@ -6,7 +6,8 @@ import { getCurrentUserAccountId } from '../../services/usersService';
 import { Location } from '@eventix/shared/src';
 
 const ShareLocationFirst: React.FC = () => {
-const { t }: { t: (key: string) => string } = useTranslation();    const [step, setStep] = useState(0);
+    const { t }: { t: (key: string) => string } = useTranslation();
+    const [step, setStep] = useState(0);
     const [locations, setLocations] = useState<Location[]>([]);
     const [selectedLocation, setSelectedLocation] = useState<string>('');
     const [accountId, setAccountId] = useState<string>('');
@@ -19,7 +20,6 @@ const { t }: { t: (key: string) => string } = useTranslation();    const [step, 
                 setLocations(Array.isArray(locs) ? locs : []);
                 if (locs.length > 0) setSelectedLocation(locs[0].id);
 
-                type AccountIdResponse = { accountId: string };
                 const response = await getCurrentUserAccountId();
                 if (response.data?.accountId) {
                     setAccountId(response.data.accountId);
@@ -48,42 +48,45 @@ const { t }: { t: (key: string) => string } = useTranslation();    const [step, 
 
     const shareUrl =
         accountId && selectedLocation
-            ? `http://localhost:3000/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`
+            ? `${window.location.origin}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`
             : '';
+
     const copyToClipboard = () => {
         if (shareUrl) {
             navigator.clipboard.writeText(shareUrl);
             alert(t('ShareLocationFirst.copy_success'));
         }
     };
+
     const shareWhatsapp = () => {
-    if (shareUrl) {
-        const text = `${t('ShareLocationFirst.whatsapp_text')} ${shareUrl}`;
-        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
-        window.open(whatsappUrl, '_blank');
-    }
-};
+        if (shareUrl) {
+            const text = `${t('ShareLocationFirst.whatsapp_text')} ${shareUrl}`;
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    };
 
     return (
         <div className="min-h-screen bg-gray-50 flex flex-col w-full">
-            <header className="bg-white px-5 py-4 border-b sticky top-0 z-10">
+            <header className="bg-white px-5 py-3 border-b sticky top-0 z-10">
                 <div className="flex items-center">
                     {step > 0 ? (
-                        <button onClick={back} className="text-blue-600 text-2xl font-bold mr-5">←</button>
+                        <button onClick={back} className="text-blue-600 text-2xl font-bold mr-5 rtl:rotate-180">←</button>
                     ) : (
-                        <div className="w-8 mr-5" />
+                        <button onClick={() => navigate('/shabbat-profile')} className="text-blue-600 text-2xl font-bold mr-5 rtl:rotate-180">←</button>
                     )}
                     <h1 className="text-lg font-semibold text-gray-800 flex-1">
                         {t(`ShareLocationFirst.step_${step + 1}_title`)}
                     </h1>
                 </div>
+
+                <div className="bg-red-100 text-xs text-gray-700 px-2 py-1 ">
+                    {t('ShareLocationFirst.step_indicator')} {step + 1}/2
+                </div>
             </header>
 
-            <div className="text-xs text-gray-500 text-center mt-1 mb-1 w-full">
-                {`${t('ShareLocationFirst.step_indicator')} ${step + 1}/2`}
-            </div>
 
-            <main className="flex-grow px-5 w-full overflow-auto space-y-6">
+            <main className="flex-1 px-5 w-full overflow-auto space-y-6 pt-0 mt-0">
                 {step === 0 && (
                     <div className="bg-white rounded-xl shadow-md overflow-hidden">
                         <div className="border-b px-5 py-4">
