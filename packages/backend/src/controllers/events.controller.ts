@@ -85,7 +85,7 @@ export const eventsController = {
     try {
       //ברגד שיהיה middleWare מסודר
       const userId = req.user?.userId;
-      //const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba'
+      console.log("req.user", req.user)
       const eventId = req.params.id
       // const userFlag=req.params?.flag? req.params.flag : false
       const checkAuth = req.query.checkAuth !== 'false';
@@ -295,7 +295,7 @@ export const eventsController = {
       }
 
       // שלב עדכון האירוע
-      const updatedEvent = await updateEvent(eventId, updates, userId);
+      const updatedEvent = await updateEvent(eventId, updates, userId, userRole);
       const response: EventResponse = { success: true, data: updatedEvent };
       res.json(response);
     } catch (error: any) {
@@ -318,7 +318,7 @@ export const eventsController = {
     console.log("userRole", userRole);
 
     try {
-      await deleteEvent(eventId, userId);
+      await deleteEvent(eventId, userId, userRole);
       res.status(204).send();
     } catch (error: any) {
       if (error.message === 'Event not found') {
@@ -345,10 +345,10 @@ export const eventsController = {
   //אפרת עזאני
   joinEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
     try {
-      const token = req.body.token;
+      const token = req.body;
       const userId = req.user?.userId;
-      console.log('🔐 token:', token);
-      console.log('🧑 userId:', userId);
+      console.log("userId", userId);
+
 
       if (!userId || !token) {
         return res.status(400).json({ success: false, error: 'Missing token or user' });

@@ -20,7 +20,7 @@
     "description": "מספר חשבונות שקבעו תוכנית בשבוע האחרון"
   },
   "LoginPage": {
-    "success": "ההרשמה הצליחה! אתה מועבר לדף האירועים שלך",
+    "success": "ההתחברות הצליחה! אתה מועבר לדף הבית",
     "notRegistered": "אינך רשום דרך גוגל. כדי להתחבר, אנא שנה את הגדרות הפרופיל שלך.",
     "userNotFound": "המשתמש אינו קיים. ממשיך להרשמה...",
     "verifyError": "שגיאה באימות אסימון גוגל",
@@ -44,6 +44,11 @@
    "CreatedManyEventsCard":{
     "title":"משתמשים מנהלי אירועים",
     "description":"מספר המשתמשים שיצרו יותר מ-2 אירועים"
+  },
+  "EventsCreatedThisMonth": {
+    "fetch_error": "שגיאה באחזור אירועים",
+    "title": "אירועים שנוצרו",
+    "description": "מספר האירועים שנוצרו החודש"
   }
  }, 
   "Login": {
@@ -719,7 +724,7 @@
     "meal_trains": "רכבות ארוחות",
     "no_meal_trains": "אין רכבות ארוחות זמינות",
     "try_filtering": "נסה לסנן בדרך אחרת או צור אחת חדשה",
-    "search_placeholder": "חיפוש לפי שם משפחה",
+    "search_placeholder": "הקלד כדי לחפש ארוחות",
     "loading": "טוען ארוחות...",
     "error_loading_mealTrain": "שגיאה בטעינת הארוחות"
   },
@@ -752,7 +757,8 @@
     "role": {
       "admin": "מנהל",
       "volunteer": "מתנדב",
-      "viewer": "צופה"
+      "viewer": "צופה",
+      "admin_volunteer": "מנהל/מתנדב"
     },
     "date":"תאריך",
     "meal_description":"תיאור הארוחה",
@@ -760,7 +766,18 @@
     "address":"כתובת",
     "loading":"טוען פרטי ארוחה...",
     "no_notes":"לא הוזנו הערות",
-    "you_provide": "אתם מספקים ב"
+    "you_provide": "אתם מספקים ב",
+    "thank_you": "תודות",
+    "send_emails_question":"האם אתה בטוח שברצונך לשלוח את המייל למתנדבים?",
+    "send_emails_text":"שליחת מייל תודה למתנדבים בארוחה זו.",
+    "send_emails_confirm":"כן, שלח את המייל",
+    "send_emails_cancel":"ביטול",
+    "send_emails_success":"הצלחה!",
+    "send_emails_success_text":"המייל נשלח בהצלחה לכל המתנדבים.",
+    "send_emails_cancel_text":"הפעולה בוטלה.",
+    "send_emails_error":"שגיאה",
+    "send_emails_error_text":"נפלה שגיאה בשליחת המיילים.",
+    "you_provided": "אתם מספקים ב"
   },
   "MealTrainDetails": {
     "mealTrain_details": "פרטי הארוחה",

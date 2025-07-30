@@ -7,7 +7,9 @@ import { log } from 'console';
 import { fetchAuthenticatedUser } from '../services/usersService';
 import { use } from 'i18next';
 import { useTranslation } from 'react-i18next';
-const API_URL = 'http://localhost:3001'
+// const API_URL = 'http://localhost:3001'
+const API_URL = process.env.REACT_APP_API_URL;
+
 // const API_URL = `${window.location.origin}`;
 // למשל: http://localhost:3000/events/123?page=2
 
@@ -64,7 +66,7 @@ const ShareRemindersScreen = () => {
       };
 
       console.log('📦 נתונים שנשלחים:', payload);
-      await axios.put(`${API_URL}/api/meal_train/${currentObj?.id}`, payload);
+      await axios.put(`${API_URL}/meal_train/${currentObj?.id}`, payload);
 
       goToNext(); // עוברים למסך הבא של אישור
     } catch (error) {
