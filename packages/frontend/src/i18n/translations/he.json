@@ -44,6 +44,11 @@
    "CreatedManyEventsCard":{
     "title":"משתמשים מנהלי אירועים",
     "description":"מספר המשתמשים שיצרו יותר מ-2 אירועים"
+  },
+  "EventsCreatedThisMonth": {
+    "fetch_error": "שגיאה באחזור אירועים",
+    "title": "אירועים שנוצרו",
+    "description": "מספר האירועים שנוצרו החודש"
   }
  }, 
   "Login": {
