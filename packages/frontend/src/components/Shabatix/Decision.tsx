@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { savePlan } from "../../services/shabbatService";
+import { toast } from "react-toastify";
 
 type Person = {
   name: string;
@@ -28,6 +29,8 @@ type ShabbatData = {
 
 export default function Decision() {
   const location = useLocation();
+  const nav = useNavigate();
+  const back = () => nav("/Shabbat");
   const { t }: { t: (key: string) => string } = useTranslation();
   const shabbat: ShabbatData | null = location.state || null;
 
@@ -61,7 +64,7 @@ export default function Decision() {
   const handleSavePlan = async (
     date: string,
     locationId: string,
-    status: "going" | "away"
+    status: "going" | "tentative"
   ) => {
     console.log("handleSavePlan called with:", { date, locationId, status });
     try {
@@ -77,28 +80,64 @@ export default function Decision() {
               : loc
           )
         );
-        alert(t("Decision.save_success") || "העדכון נשמר בהצלחה!");
+        // window.alert(t("Decision.save_success") || "העדכון נשמר בהצלחה!");
+        toast.success(t("Decision.save_success") || "העדכון נשמר בהצלחה!");
+        back(); // ניווט חזרה לאחר אישור ההודעה
       } else {
-        alert(
-          t("Decision.save_failed")
-            .replace("{{message}}", result.message || t("Decision.error_saving"))
+        // window.alert(
+        //   (t("Decision.save_failed")
+        //     .replace("{{message}}", result.message || t("Decision.error_saving"))) ||
+        //     "שגיאה בשמירת הנתונים"
+        // );
+        toast.error(
+          (t("Decision.save_failed")
+            .replace("{{message}}", result.message || t("Decision.error_saving"))) ||
+            "שגיאה בשמירת הנתונים"
         );
       }
     } catch (error) {
       console.error("שגיאה בשמירת התוכנית:", error);
-      alert(t("Decision.error_saving") || "שגיאה בעדכון התכנון");
+      // window.alert(t("Decision.error_saving") || "שגיאה בעדכון התכנון");
+      toast.error(t("Decision.error_saving") || "שגיאה בעדכון התכנון");
     }
   };
 
   return (
     <div
       style={{
+        position: "relative", // חשוב!
         fontFamily:
           "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         padding: 20,
         background: "#f8f9fa",
       }}
     >
+      {/* כפתור חזרה */}
+      <button
+        onClick={back}
+        style={{
+          position: "absolute",
+          top: 20,
+          left: 20,
+          zIndex: 10,
+          background: "transparent",
+          border: "none",
+          cursor: "pointer",
+        }}
+        title="חזרה"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          strokeWidth={2}
+          stroke="currentColor"
+          style={{ width: 32, height: 32, color: "#333" }}
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
       <div style={{ textAlign: "center", marginBottom: 30 }}>
         <h1
           style={{
@@ -193,9 +232,9 @@ export default function Decision() {
                 console.log("Calling handleSavePlan with:", {
                   date: shabbat?.dateEnglish || "",
                   locationId: location.id,
-                  status: "away",
+                  status: "tentative",
                 });
-                handleSavePlan(shabbat?.dateEnglish || "", location.id, "away");
+                handleSavePlan(shabbat?.dateEnglish || "", location.id, "tentative");
               }}
             />
           </div>

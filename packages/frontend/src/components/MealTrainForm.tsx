@@ -612,6 +612,7 @@ export const MealTrainForm = () => {
   const goToMealTrain = () => {
     window.location.href = shareLink;
   };
+  const backendUrl = process.env.REACT_APP_BACKEND_URL;
 
 
   const [currentUserId, setCurrentUserId] = useState<string|null >(null);
@@ -656,7 +657,7 @@ const submit = async () => {
     }
 
     // שולחים את הבקשה עם axios (או השירות שאת משתמשת בו)
-       const newItem = await axios.post('http://localhost:3001/api/meal_train/', formDataToSend, {
+       const newItem = await axios.post(`${backendUrl}/api/meal_train/`, formDataToSend, {
             headers: {
               'Content-Type': 'multipart/form-data',
             },
@@ -666,7 +667,8 @@ const submit = async () => {
    
 
     if (newItem) {
-      alert("שרשרת הארוחות התווספה בהצלחה");
+      // alert("שרשרת הארוחות התווספה בהצלחה");
+      toast.success("שרשרת הארוחות התווספה בהצלחה");
     } else {
       console.error("שגיאה בהוספת שרשרת הארוחות");
     }

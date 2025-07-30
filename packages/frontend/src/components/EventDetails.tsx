@@ -33,8 +33,6 @@ const EventDetails = () => {
   const [isImageModalOpen, setImageModalOpen] = useState(false);
   const [isOptionsMenuOpen, setOptionsMenuOpen] = useState(false);
   const [isParticipantsModalOpen, setParticipantsModalOpen] = useState(false);
-  const [participants, setParticipants] = useState<any[] | null>(null);
-  const [participantsLoading, setParticipantsLoading] = useState(false);
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   const page = queryParams.get('page') || '1';
@@ -276,21 +274,9 @@ const handleRemoveThumbnail = async () => {
   const handleParticipantsFromMenu = async () => {
     setOptionsMenuOpen(false);
     setParticipantsModalOpen(true);
-    setParticipantsLoading(true);
-    try {
-      const data = await fetchEventAttendees(id!);
-      setParticipants(data);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setParticipantsLoading(false);
-    }
   };
 
-  const fetchEventAttendees = async (eventId: string): Promise<any[]> => {
-    const response = await axios.get(`${process.env.REACT_APP_BACKEND_URL}/api/events/${eventId}/attendees`);
-    return (response.data as { data: any[] }).data;
-  };
+
 
   // Close menu when clicking outside
   useEffect(() => {
@@ -331,43 +317,12 @@ const handleRemoveThumbnail = async () => {
   }
 
   return (
-    <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
+    <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto', backgroundColor: '#f5f5f5', minHeight: '100vh' }}>
       <div>
-        <button
-          onClick={() => navigate(`/events?page=${page}`)}
-          style={{
-            margin: '10px',
-            marginBottom: '20px',
-            padding: '8px 16px',
-            marginRight: '10px',
-            backgroundColor: '#007BFF',
-            color: 'white',
-            border: 'none',
-            borderRadius: '4px',
-            cursor: 'pointer'
-          }}
-        >
-          ← {t('EventDetails.back to events')}
-        </button>
-        <button
-          onClick={handleDuplicateEvent}
-          style={{
-            marginBottom: '20px',
-            padding: '8px 16px',
-            backgroundColor: '#28A745',
-            color: 'white',
-            border: 'none',
-            borderRadius: '4px',
-            cursor: 'pointer'
-          }}
-        >
-          {t('EventDetails.duplicate event')}
-        </button>
-        <h2 className="text-3xl font-bold text-gray-800 mb-6">{t('EventDetails.event details')} </h2>
         {loading && <p >{t('EventDetails.loading details')}...</p>}
         {error && <p style={{ color: 'red' }}>{error}</p>}
          {selectedEvent && (
-          <h1 className="text-3xl font-bold text-gray-800 mb-6">
+          <h1 className="text-3xl font-bold text-gray-800 mb-12 mt-16">
             {selectedEvent.title}
           </h1>
         )}
@@ -388,7 +343,11 @@ const handleRemoveThumbnail = async () => {
       )} */}
 
       {/* Menu Section */}
-      <ShowMenu eventId={id !== undefined ? id : "123"} />
+      <ShowMenu 
+        eventId={id !== undefined ? id : "123"} 
+        openParticipantsModal={isParticipantsModalOpen}
+        onCloseParticipantsModal={() => setParticipantsModalOpen(false)}
+      />
 
 
 
@@ -554,58 +513,7 @@ const handleRemoveThumbnail = async () => {
         </div>
       )}
 
-      {/* Participants Modal */}
-      {isParticipantsModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-          <div className="bg-white rounded-2xl p-6 max-w-2xl w-full mx-4 max-h-[80vh] overflow-y-auto">
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="text-xl font-bold text-gray-800">
-                {t('participants')}
-              </h3>
-              <button
-                onClick={() => setParticipantsModalOpen(false)}
-                className="text-gray-500 hover:text-gray-700"
-              >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-            
-            <div className="space-y-4">
-              {participantsLoading && (
-                <div className="flex justify-center items-center py-8">
-                  <div className="flex space-x-2">
-                    <span className="w-2 h-2 bg-black rounded-full animate-bounce" style={{ animationDelay: '0s' }}></span>
-                    <span className="w-2 h-2 bg-black rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></span>
-                    <span className="w-2 h-2 bg-black rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></span>
-                  </div>
-                  <span className="text-gray-500 text-sm mr-2">טוען נתונים...</span>
-                </div>
-              )}
 
-              {!participantsLoading && participants && participants.length > 0 && (
-                <div className="space-y-3">
-                  {participants.map((participant, index) => (
-                    <div key={index} className="p-3 bg-gray-50 rounded-lg">
-                      <p className="font-semibold text-gray-800">{participant.name}</p>
-                      <p className="text-gray-600">
-                        {participant.dietaryRestrictions?.join(', ') || 'ללא הגבלות'}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {!participantsLoading && (!participants || participants.length === 0) && (
-                <p className="text-gray-600 text-center py-8">
-                  {t('EventDetails.no participants')}
-                </p>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Edit Dialog */}
       {selectedEvent && (

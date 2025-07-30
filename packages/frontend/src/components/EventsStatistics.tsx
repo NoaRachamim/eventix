@@ -6,11 +6,19 @@ import UserCreateEventCard from './UserCreateEventCard';
 
 import { useTranslation } from 'react-i18next';
 import EventDistributionChart from './EventDistributionChart';
+import MonthlyEventChart from './MonthlyEventChart';
 
 const EventStatisticsCard = () => {
     const { t }: { t: (key: string) => string } = useTranslation();
+
     return (
-        <div className="p-4">
+        <div
+            className="p-4"
+            style={{
+                maxHeight: '90vh', // מגביל את הגובה ל-90% מהחלון ומאפשר גלילה פנימית
+                overflowY: 'auto',
+            }}
+        >
             {/* כפתור לינק */}
             <div style={{ marginTop: '15px', padding: '20px' }}>
                 <Link
@@ -43,6 +51,7 @@ const EventStatisticsCard = () => {
                     {t("NavBar.Back_To_Analytics")}
                 </Link>
             </div>
+
             {/* אזור הכרטיסים */}
             <div
                 style={{
@@ -50,7 +59,7 @@ const EventStatisticsCard = () => {
                     flexWrap: 'wrap',
                     justifyContent: 'center',
                     gap: '20px',
-                    marginTop: '20', // עדכון ל-marginTop חיובי
+                    marginTop: 20,
                 }}
             >
                 <CompletedEventsCard />
@@ -58,19 +67,42 @@ const EventStatisticsCard = () => {
                 <EventsCreatedThisMonth />
                 <UserCreateEventCard />
             </div>
+
             {/* אזור הגרפים */}
             <div
                 style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                    display: 'flex',
                     gap: '30px',
-                    justifyItems: 'center',
-                    marginTop: '100px', // עדכון ל-marginTop חיובי
+                    marginTop: '50px',
+                    justifyContent: 'center',
+                    flexWrap: 'wrap',
                 }}
             >
-                <EventDistributionChart />
+                <div
+                    style={{
+                        flex: '1 1 45%',
+                        minWidth: '300px',
+                        maxWidth: '600px',
+                        height: '450px',
+                        boxSizing: 'border-box',
+                    }}
+                >
+                    <EventDistributionChart />
+                </div>
+                <div
+                    style={{
+                        flex: '1 1 45%',
+                        minWidth: '300px',
+                        maxWidth: '600px',
+                        height: '450px',
+                        boxSizing: 'border-box',
+                    }}
+                >
+                    <MonthlyEventChart />
+                </div>
             </div>
         </div>
     );
-}
+};
+
 export default EventStatisticsCard;

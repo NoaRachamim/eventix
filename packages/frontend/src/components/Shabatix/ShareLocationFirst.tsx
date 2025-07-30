@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { getLocationsByUserId } from '../../services/accountService';
 import { getCurrentUserAccountId } from '../../services/usersService';
 import { Location } from '@eventix/shared/src';
+import { toast } from 'react-toastify';
 
 const ShareLocationFirst: React.FC = () => {
     const { t }: { t: (key: string) => string } = useTranslation();
@@ -12,6 +13,7 @@ const ShareLocationFirst: React.FC = () => {
     const [selectedLocation, setSelectedLocation] = useState<string>('');
     const [accountId, setAccountId] = useState<string>('');
     const navigate = useNavigate();
+    const frontendUrl = process.env.REACT_APP_FRONTEND_URL;
 
     useEffect(() => {
         const fetchData = async () => {
@@ -36,7 +38,8 @@ const ShareLocationFirst: React.FC = () => {
 
     const next = () => {
         if (!selectedLocation) {
-            alert(t('ShareLocationFirst.no_location_alert'));
+            // alert(t('ShareLocationFirst.no_location_alert'));
+            toast.error(t('ShareLocationFirst.no_location_alert'));
             return;
         }
         setStep((s) => s + 1);
@@ -46,15 +49,17 @@ const ShareLocationFirst: React.FC = () => {
 
     const locationName = locations.find((loc) => loc.id === selectedLocation)?.name || '';
 
-    const shareUrl =
+   const shareUrl =
         accountId && selectedLocation
-            ? `${window.location.origin}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`
+            // ? `${window.location.origin}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`
+            ? `${frontendUrl}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`
             : '';
 
     const copyToClipboard = () => {
         if (shareUrl) {
             navigator.clipboard.writeText(shareUrl);
-            alert(t('ShareLocationFirst.copy_success'));
+            // alert(t('ShareLocationFirst.copy_success'));
+            toast.success(t('ShareLocationFirst.copy_success'));
         }
     };
 
