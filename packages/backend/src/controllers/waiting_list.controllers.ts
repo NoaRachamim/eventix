@@ -1,3 +1,4 @@
+//waiting_list.controllers
 import { Request, Response } from 'express';
 import {
   getFirstFromWaitingList,

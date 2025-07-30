@@ -235,10 +235,6 @@ export async function getMealTrainByIdOne(id: string) {
     if (error||!data) throw error;
 const fullMappedEvent = mapKeys<MealTrains>(
     data,
-
-
-
-    
     columnMappings.mealTrains.toCamel as Record<string, keyof MealTrains>
   );
     return {
@@ -246,9 +242,6 @@ const fullMappedEvent = mapKeys<MealTrains>(
     adminName: data.users?.name || '',
     };
 }
-
-
-
 export async function getMealTrainDatesByTrainIdOne(mealTrainId: string): Promise<any[]> {
   const { data, error } = await supabase
     .from('meal_train_dates')
@@ -286,7 +279,8 @@ console.log(`Sending reminder to admin: ${admin?.email} for meal train: ${name}`
   await sendMail(
     admin.email,
     `תזכורת: רכבת הארוחות "${name}" מתחילה בעוד 3 ימים`,
-    `שלום ${admin.name},\n\nרכבת הארוחות "${name}" תתחיל ב-${start_date} בכתובת ${address}.\nמספר משתתפים: ${people_count}\nמידע תזונתי: ${dietary_info}\n\nבהצלחה!`
+    `שלום ${admin.name},\n\nרכבת הארוחות "${name}" תתחיל ב-${start_date} בכתובת ${address}
+    .\nמספר משתתפים: ${people_count}\nמידע תזונתי: ${dietary_info}\n\nבהצלחה!`
   );
 }
 }

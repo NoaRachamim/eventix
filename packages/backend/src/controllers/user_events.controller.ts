@@ -8,8 +8,10 @@ import {
   getFirstFromWaitingList,
   removeFromWaitingList,
   addUserToEvent,
-  getUserById
+  getUserById,
+  moveFirstUserFromWaitingList
 } from '../services/waiting_list.services';
+import { waitingListController } from './waiting_list.controllers';
 
 const userEventService = new UserEventService();
 
@@ -88,19 +90,14 @@ export const UserEventsController = {
       await userEventService.removeUserFromEvents(userIdToDelete, eventId);
       console.log('User removed from event successfully');
       // שליחת בקשה פנימית ל־handle-user-removed עם event_id
-await fetch(`http://localhost:3001/api/waiting_list/handle-user-removed`, {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ event_id: eventId }),
-});
-      return res.json({ success: true }); // שימי לב שתיקנתי מ־false ל־true כאן
-    } catch (error: any) {
-      console.log(error);
-      res.status(500).json({ success: false, error: error.message });
-    }
+// שליחת בקשה פנימית ל־handle-user-removed עם event_id
+  await moveFirstUserFromWaitingList(eventId); // ← שינוי: קריאה ישירה לשירות
+    return res.json({ success: true });
+  } catch (error: any) {
+    console.log(error);
+    res.status(500).json({ success: false, error: error.message });
   }
-
-
+}
 };
 
 

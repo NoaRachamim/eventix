@@ -1,9 +1,12 @@
+//waiting_list.services
 import { supabase } from './database.service';
 import { UserEvent } from '@eventix/shared';
 import { columnMappings, mapKeys } from './column.mapper';
+import { sendMail } from './email.Service';
 
 const { toSnake } = columnMappings.user_events;
 
+// שליפת פרטי משתמש לפי מזהה
 export async function getUserById(userId: string) {
   const { data, error } = await supabase
     .from('users')
@@ -53,4 +56,20 @@ export async function addUserToEvent(eventId: string, userId: string) {
     .insert([snakeCaseData]);
 
   if (error) throw new Error(error.message);
+}
+
+// העברת המשתמש הראשון מרשימת המתנה לאירוע בפועל
+export async function moveFirstUserFromWaitingList(eventId: string) {
+  const waitingUser = await getFirstFromWaitingList(eventId);
+  if (!waitingUser) return;
+
+  await removeFromWaitingList(waitingUser.id);
+  await addUserToEvent(eventId, waitingUser.user_id);
+
+  const user = await getUserById(waitingUser.user_id);
+  if (user?.email) {
+    const subject = 'הצטרפותך לאירוע אושרה';
+    const text = `שלום ${user.name || ''},\n\nמקומך באירוע התפנה, והצטרפותך אושרה.\nנתראה!`;
+    await sendMail(user.email, subject, text);
+  }
 }
