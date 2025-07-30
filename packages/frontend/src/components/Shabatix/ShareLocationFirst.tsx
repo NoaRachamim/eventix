@@ -51,7 +51,7 @@ const { t }: { t: (key: string) => string } = useTranslation();    const [step, 
 
     const locationName = locations.find((loc) => loc.id === selectedLocation)?.name || '';
 
-    const shareUrl =
+   const shareUrl =
         accountId && selectedLocation
             ? `${frontendUrl}/shareLocationFriends?account_id=${accountId}&location_id=${selectedLocation}`
             : '';

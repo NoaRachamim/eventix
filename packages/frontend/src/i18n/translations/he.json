@@ -441,6 +441,10 @@
   },
   "Profile": {
     "Not entered yet": "לא הוזן עדיין",
+    "Are you sure you want to remove the picture?": "האם אתה בטוח שברצונך להסיר את התמונה?",
+    "You will remove the picture from your account": "התמונה תוסר מהחשבון שלך.",
+    "Yes, remove it": "כן, הסר אותה",
+    "Cancel": "ביטול",
     "Error loading profile": "שגיאה בטעינת הפרופיל",
     "User ID not found": "מזהה משתמש לא נמצא. נא לנסות להתחבר שוב.",
     "title": "פרופיל אישי",
@@ -1018,5 +1022,22 @@
     "error_saving": "שגיאה בעדכון התכנון",
     "save_failed": "שגיאה בשמירת התוכנית: {{message}}",
     "save_success": "העדכון נשמר בהצלחה!"
+  },
+  "MangmentUser":
+  {
+    "Error loading users": "שגיאה בטעינת המשתמשים:",
+    "Should I update a role?": "האם  לעדכן את התפקיד?",
+    "change the role of": "שנה את התפקיד של",
+    "to": "ל",
+    "Yes, update": "כן, עדכן",
+    "Cancellation": "ביטול",
+    "The role has been updated!": "התפקיד עודכן בהצלחה!",
+     "now he is": "עכשיו הוא",
+     "error!": "שגיאה!",
+     "Something went wrong updating the role": "משהו השתבש בעדכון התפקיד.",
+     "User list": "רשימת משתמשים",
+     "Search by name": "חפש לפי שם...",
+     "Search by email": "חפש לפי אימייל...",
+     "Update role": "עדכן תפקיד"
   }
 }

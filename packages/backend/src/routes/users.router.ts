@@ -55,6 +55,8 @@ router.delete('/:userId/removeImage', usersController.removeImage);
 // ---------- General ----------
 router.get('/', usersController.getAllUsers);
 router.get('/:id', usersController.getUserById);
+router.put('/update-role/:userId', usersController.updateUserRoleController);
+
 // router.delete('/account/:id', usersController.deleteAccount);
 // router.post('/upload-image', authMiddleware, upload.single('profileImage'), usersController.uploadProfileImage);
 export default router;

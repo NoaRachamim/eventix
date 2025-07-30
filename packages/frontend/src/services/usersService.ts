@@ -1,4 +1,4 @@
-import { DietaryRestriction, User } from '@eventix/shared';
+import { DietaryRestriction,User } from '@eventix/shared';
 import { getRequest, postRequest, putRequest, deleteRequest } from './apiServices';
 
 interface UserResponse {
@@ -43,6 +43,33 @@ interface EventDistributionResponse {
   '21-50': number;
   '50+': number;
 }
+// טיפוס למשתמש
+
+
+// שליפת כל המשתמשים
+export const fetchAllUsers = async (): Promise<User[]> => {
+  try {
+    const response = await getRequest<{ success: boolean; data: User[] }>('/users');
+    return response.data; // ✅ קח את המערך מתוך `data`
+  } catch (error) {
+    console.error('שגיאה בשליפת המשתמשים:', error);
+    throw new Error('שגיאה בשליפת המשתמשים');
+  }
+};
+
+// עדכון תפקיד של משתמש
+export const updateUserRole = async (userId: string, newRole: 'user' | 'administrator'): Promise<{ success: boolean }> => {
+  try {
+    const response = await putRequest<{ success: boolean }>(`/users/update-role/${userId}`, {
+      role: newRole,
+    });
+    return response;
+  } catch (error) {
+    console.error('שגיאה בעדכון תפקיד:', error);
+    throw new Error('שגיאה בעדכון תפקיד');
+  }
+};
+
 export const changePassword = async (userId: string, oldPassword: string, newPassword: string): Promise<ChangePasswordResponse> => {
   return await postRequest<ChangePasswordResponse>('users/changePassword', { userId, oldPassword, newPassword });
 };

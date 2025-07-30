@@ -619,9 +619,6 @@ const MenuDisplay: React.FC = () => {
     .filter((e) => !e.item.isCategory)
     .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
 
-  // בדיקה אם יש קטגוריות
-  const hasCategories = categories.length > 0;
-
   return (
     <main className="relative max-w-6xl mx-auto px-4 py-10 text-gray-900">
       {/* כפתור ייצוא וראשית */}
@@ -631,29 +628,25 @@ const MenuDisplay: React.FC = () => {
         </div>
         <div className={`${windowWidth < 1024 ? (i18n.language === 'he' ? 'order-1 mr-2' : 'order-2 ml-2') : ''}`}>
           {/* מחליף את StarIcon ב-ChickenIcon */}
-          {hasCategories && (
-            <>
-              <button
-                onClick={() => setisPush(v => !v)}
-                onMouseEnter={() => setHovered(true)}
-                onMouseLeave={() => setHovered(false)}
-                className="w-12 h-12 flex items-center justify-center rounded-lg transition lg:hidden hover:bg-[#28A745]/20"
-                aria-label={t('MenuSuggestions.title')}
-              >
-                <ChickenIcon className="w-8 h-8 text-black" />
-              </button>
-              {hovered && (
-                <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-gray-800 text-white text-sm rounded shadow-lg whitespace-nowrap">
-                  {t('MenuSuggestions.title')}
-                </div>
-              )}
-            </>
+          <button
+            onClick={() => setisPush(v => !v)}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+            className="w-12 h-12 flex items-center justify-center rounded-lg transition lg:hidden hover:bg-[#28A745]/20"
+            aria-label={t('MenuSuggestions.title')}
+          >
+            <ChickenIcon className="w-8 h-8 text-black" />
+          </button>
+          {hovered && (
+            <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-gray-800 text-white text-sm rounded shadow-lg whitespace-nowrap">
+              {t('MenuSuggestions.title')}
+            </div>
           )}
         </div>
       </div>
 
       <h1
-        className={`font-extrabold text-center text-gray-800 max-w-[80vw] mx-auto break-words text-xl sm:text-2xl md:text-4xl leading-tight line-clamp-2 ${windowWidth < 600 ? 'mt-0' : 'mt-40 md:mt-0'} ${windowWidth < 1024 ? 'ml-[80px] mr-[30px]' : ''} ${hasCategories ? (i18n.language === 'he' ? 'lg:ml-[20%]' : 'lg:mr-[20%]') : ''}`}
+        className={`font-extrabold text-center text-gray-800 max-w-[80vw] mx-auto break-words text-xl sm:text-2xl md:text-4xl leading-tight line-clamp-2 ${windowWidth < 600 ? 'mt-0' : 'mt-40 md:mt-0'} ${windowWidth < 1024 ? 'ml-[80px] mr-[30px]' : ''} ${i18n.language === 'he' ? 'lg:ml-[20%]' : 'lg:mr-[20%]'}`}
         style={{ lineHeight: 1.2, paddingRight: 56 }}
       >
         {t('MenuDisplay.title')}
@@ -664,7 +657,7 @@ const MenuDisplay: React.FC = () => {
 
       {/* --- SUGGESTIONS PANEL --- */}
       {/* Mobile/Tablet: toggled panel */}
-      {isPush && hasCategories && (
+      {isPush && (
         <div ref={suggestionsRef} className="flex flex-col lg:hidden gap-6">
           <div
             className={`
@@ -733,48 +726,46 @@ const MenuDisplay: React.FC = () => {
       )}
 
       {/* Desktop: always visible panel on the side */}
-      {hasCategories && (
-        <div className={`hidden lg:block lg:fixed lg:top-32 ${i18n.language === 'he' ? 'lg:left-4' : 'lg:right-4'} lg:w-[20%] lg:p-4 lg:z-40`}>
-          <div
-            className={`
-              shadow-md
-              rounded-2xl
-              border border-gray-200
-              p-4
-              sticky top-4 max-h-[80vh] overflow-y-auto
-            `}
-          >
-            <label className="block font-bold text-base text-green-600 mb-3 bg-[#F8FAFC] sticky top-0 z-10 px-3 py-2 border-2 border-green-400 rounded-md shadow-sm">
-              {t('MenuSuggestions.title')}
-            </label>
-            <ul className={`
-              ${windowWidth < 1024 ? 'flex flex-row gap-2 overflow-x-auto whitespace-nowrap max-w-full' : 'flex flex-col text-sm gap-2'}
-            `}>
-              {meals.map((meal) => (
-                <li
-                  key={meal.name}
-                  draggable
-                  onDragStart={(e) => e.dataTransfer.setData('text/plain', meal.name)}
-                  onMouseEnter={() => handleHover(meal.name)}
-                  onMouseLeave={handleLeave}
-                  className={`
-                    relative bg-[#F8FAFC] px-3 py-2 rounded-lg text-black font-medium shadow-sm cursor-grab text-sm hover:bg-[#28A745]/20 transition-colors duration-200
-                    ${windowWidth < 1024 ? 'min-w-[140px]' : ''}
-                  `}
-                >
-                  {t(`MenuSuggestions.${getMealKey(meal.name)}`)}
-                  {hoveredMeal?.name === meal.name && (
-                    <div className="absolute top-full left-0 mt-2 bg-white border p-2 rounded-md text-xs text-gray-800 shadow-lg min-w-[150px] z-50">
-                      <strong>{t('MenuSuggestions.tags_label')}</strong> {hoveredMeal.tags.map(tag => t(`MenuSuggestions.tag_${getTagKey(tag)}`)).join(', ')}<br />
-                      <strong>{t('MenuSuggestions.note_label')}</strong> {t(`MenuSuggestions.note_${getMealKey(hoveredMeal.name)}`)}
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
+      <div className={`hidden lg:block lg:fixed lg:top-32 ${i18n.language === 'he' ? 'lg:left-4' : 'lg:right-4'} lg:w-[20%] lg:p-4 lg:z-40`}>
+        <div
+          className={`
+            shadow-md
+            rounded-2xl
+            border border-gray-200
+            p-4
+            sticky top-4 max-h-[80vh] overflow-y-auto
+          `}
+        >
+          <label className="block font-bold text-base text-green-600 mb-3 bg-[#F8FAFC] sticky top-0 z-10 px-3 py-2 border-2 border-green-400 rounded-md shadow-sm">
+            {t('MenuSuggestions.title')}
+          </label>
+          <ul className={`
+            ${windowWidth < 1024 ? 'flex flex-row gap-2 overflow-x-auto whitespace-nowrap max-w-full' : 'flex flex-col text-sm gap-2'}
+          `}>
+            {meals.map((meal) => (
+              <li
+                key={meal.name}
+                draggable
+                onDragStart={(e) => e.dataTransfer.setData('text/plain', meal.name)}
+                onMouseEnter={() => handleHover(meal.name)}
+                onMouseLeave={handleLeave}
+                className={`
+                  relative bg-[#F8FAFC] px-3 py-2 rounded-lg text-black font-medium shadow-sm cursor-grab text-sm hover:bg-[#28A745]/20 transition-colors duration-200
+                  ${windowWidth < 1024 ? 'min-w-[140px]' : ''}
+                `}
+              >
+                {t(`MenuSuggestions.${getMealKey(meal.name)}`)}
+                {hoveredMeal?.name === meal.name && (
+                  <div className="absolute top-full left-0 mt-2 bg-white border p-2 rounded-md text-xs text-gray-800 shadow-lg min-w-[150px] z-50">
+                    <strong>{t('MenuSuggestions.tags_label')}</strong> {hoveredMeal.tags.map(tag => t(`MenuSuggestions.tag_${getTagKey(tag)}`)).join(', ')}<br />
+                    <strong>{t('MenuSuggestions.note_label')}</strong> {t(`MenuSuggestions.note_${getMealKey(hoveredMeal.name)}`)}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
-      )}
+      </div>
 
 
 
@@ -794,7 +785,7 @@ const MenuDisplay: React.FC = () => {
       {/* MAIN CONTENT: categories and dishes, with margin on desktop */}
       <div
         style={{ paddingBottom: isPush && windowWidth < 1024 ? suggestionsHeight : undefined }}
-        className={`${hasCategories ? (i18n.language === 'he' ? 'lg:ml-[22%]' : 'lg:mr-[22%]') : ''}`}
+        className={`${i18n.language === 'he' ? 'lg:ml-[22%]' : 'lg:mr-[22%]'}`}
       >
         <>
           {/* כפתור הוספת קטגוריה */}
