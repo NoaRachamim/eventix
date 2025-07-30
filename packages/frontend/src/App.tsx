@@ -197,7 +197,7 @@ import LoginPage from './components/LoginPage';
 import MealsStatisticsCard from './components/MealsStatistics';
 import MenuDisplay from './components/MenuDisplay';
 import MonthlyActiveUsersByApp from './components/MonthlyActiveUsersByApp';
-import UserEventsList from './components/EventUserList';
+
 import ShabbatMainScreen from './components/Shabatix/ShabbatMainScreen';
 import NavBar from './components/NavBar';
 import ProfileSettings from './components/Shabatix/ProfileSetting';
@@ -206,6 +206,10 @@ import ShareLocationSecond from './components/Shabatix/ShareLocationSecond';
 import ShabbatStatisticsCard from './components/ShabbatStatistics';
 import ShareRemindersScreen from './components/ShareRemindersScreen';
 import SignupForm from './components/Signup/SignupForm';
+import AccountVerification from './components/Signup/emailVerification';
+import AccountVerificationPofile from './components/emailVerification';
+import UserEventsList from './components/EventUserList'
+import AnalyticsCards  from './components/AnalyticsCards'
 import MealTrainScreen from './components/MealTrain/MealTrainScreen';
 import MealTrainDetails from './components/MealTrain/MealTrainDetails';
 import MyMealInfo from './components/MealTrain/MyMealInfo';
@@ -231,10 +235,7 @@ function App() {
   const theme = useMemo(() => {
     const direction = i18n.language === 'he' ? 'rtl' : 'ltr';
     const locale = i18n.language === 'he' ? heIL : enUS;
-    return createTheme(
-      {
-        direction,
-      }, locale);
+    return createTheme({ direction }, locale);
   }, [i18n.language]);
 
   useEffect(() => {
@@ -309,6 +310,8 @@ function App() {
 
               <Route path="/invite/:accountId" element={<JoinAccountPage />} />
               <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
+              <Route path='/verify' element={<AccountVerification />} />
+              <Route path='/verify-profile' element={<AccountVerificationPofile />} />
               <Route path="/shabbat-signUp" element={<OnboardingFlow />} />
 
               {/* נתיבים נוספים */}

@@ -1,7 +1,7 @@
 
 import { JwtPayload } from '@supabase/supabase-js';
 import { Request, Response } from 'express';
-import { addUserActivity, getMonthlyActiveUsersByApp, getUserAcquisitionAnalytics } from "../services/user_activity.service";
+import { addUserActivity, getMonthlyActiveUsersByApp, getUserAcquisitionAnalytics,getCrossPlatformAdoptionRate } from "../services/user_activity.service";
 export const userActivityController = {
 
   addUserActivity: async (req: Request & { user?: JwtPayload }, res: Response) => {
@@ -32,5 +32,16 @@ export const userActivityController = {
     } catch (error: any) {
       res.status(500).json({ error: error.message });
     }
+  },
+  getCrossPlatformAdoptionRate: async (req: Request, res: Response) => {
+  try {
+    const data = await getCrossPlatformAdoptionRate();
+    console.log("the percent",data);
+    
+    res.status(200).json(data);
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
   }
+}
+
 }

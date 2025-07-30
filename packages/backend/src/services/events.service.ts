@@ -875,6 +875,119 @@ export async function getEventsCreatedThisMonth(): Promise<any> {
   return data.length; // מחזירים את מספר האירועים
 };
 
+// export async function getUserEventsWithFilter(
+//   req: any,
+//   res: Response,
+//   page: number = 1,
+//   pageSize: number = 15,
+//   eventFilters?: Record<string, any>
+// ): Promise<{ event: Event }[]> {
+//  //const user_id ='04cd1f19-8800-494e-914a-e5256b876fab' // זמני בגלל NetFree
+//   const user_id = req.user?.userId; // שליפת userId מה-Middleware
+//   console.log(':mag: [getUserEventsWithFilter] req.user:', req.user);
+//   console.log(':mag: [getUserEventsWithFilter] user_id:', user_id);
+//   if (!user_id) throw new Error('Unauthorized');
+//   // שלב 1: שליפת כל האירועים של המשתמש (בלי paging)
+//   const { data: userEvents, error } = await supabase
+//     .from('user_events')
+//     .select('event_id, role')
+//     .eq('user_id', user_id);
+//   console.log(':mag: [getUserEventsWithFilter] userEvents:', userEvents);
+//   if (error) throw new Error(error.message);
+//   if (!userEvents || userEvents.length === 0) {
+//     console.log(':x: No user events found - returning empty array');
+//     return [];
+//   }
+//   const eventIds = userEvents.map(ue => ue.event_id);
+//   console.log(':dart: Event IDs found:', eventIds);
+//   if (!eventIds || eventIds.length === 0) {
+//     console.log(':x: No event IDs - returning empty array');
+//     return [];
+//   }
+//   // יצירת מפה של event_id לrole
+//   const eventRoleMap = userEvents.reduce((map, ue) => {
+//     map[ue.event_id] = ue.role;
+//     return map;
+//   }, {} as Record<string, string>);
+//   // שלב 2: שליפת כל האירועים עצמם (בלי paging)
+//   console.log(':mag: Fetching events data...');
+//   const { data: events, error: eventsError } = await supabase
+//     .from('events')
+//     .select('*')
+//     .in('id', eventIds)
+//     .order('created_at', { ascending: true });
+//   if (eventsError) throw new Error(eventsError.message);
+//   if (!events) {
+//     console.log(':x: No events data - returning empty array');
+//     return [];
+//   }
+//   // שלב 3: סינון ומיון (ב-controller) והוספת userRole
+//  console. log('events', events);
+//   for (const  key of events) {
+//   console.log("key",key );
+//   console.log((key as any).user_id);
+//    const { data: rol, error: rolError } = await supabase
+//     .from('user_events')
+//     .select('role')
+//     .eq('event_id', (key as any).id)
+//     .eq('user_id',user_id);
+// if(rolError) {
+//      throw  rolError;
+//     }
+//     (key as any).role = rol.length > 0 ? rol[0].role : null;
+//     // (key as any).role=rol;
+//     console.log(key);
+//   }
+//   return events;
+// }
+// export function filterTitle(events: Event[], title?: string): Event[] {
+//   if (!title) return events;
+//   return events.filter(event =>
+//     event.title.toLowerCase().includes(title.toLowerCase())
+//   );
+// }
+// export function filterByFromDate(events: Event[], fromDate?: Date): Event[] {
+//   console.log("filterByFromDate called with fromDate:", fromDate);
+//   if (!fromDate) return events;
+//   return events.filter(event => new Date(event.datetime) > fromDate);
+// }
+// export function filterByToDate(events: Event[], toDate?: Date): Event[] {
+//   console.log("filterByToDate called with toDate:", toDate);
+//   if (!toDate) return events;
+//   return events.filter(event => new Date(event.datetime) < toDate);
+// }
+// export function filterByMealTypes(events: Event[], mealTypes?: MealType[]): Event[] {
+//   if (!mealTypes || mealTypes.length === 0) return events;
+//   return events.filter(event => mealTypes.includes(event.mealType as MealType));
+// }
+// // פונקציות מיון
+// export function sortByname(events: Event[]) {
+//   console.log("sortByname called");
+//   return [...events].sort((a, b) => a.title.localeCompare(b.title));
+// }
+// export function sortBynameDescending(events: Event[]) {
+//   console.log("sortBynameDescending called");
+//   return [...events].sort((a, b) => b.title.localeCompare(a.title));
+// }
+// export function sortByDate(events: Event[]) {
+//   console.log("sortByDate called");
+//   return [...events].sort((a, b) => new Date(a.datetime).getTime() - new Date(b.datetime).getTime());
+// }
+// export function sortByDateDescending(events: Event[]) {
+//   console.log("sortByDateDescending called");
+//   return [...events].sort((a, b) => new Date(b.datetime).getTime() - new Date(a.datetime).getTime());
+// }
+// export function sortByMealType(events: Event[]) {
+//   console.log("sortByMealType called");
+//   return [...events].sort((a, b) => a.mealType.localeCompare(b.mealType));
+// }
+//  export function sortByMealTypeDescending(events: Event[]) {
+//   console.log("sortByMealTypeDescending called" );
+//   return [...events].sort((a, b) => b.mealType.localeCompare(a.mealType));
+// }
+
+
+
 export async function countUsersWithMoreThanTwoEvents(): Promise<number> {
   const { data, error } = await supabase
     .from('events')
