@@ -20,6 +20,8 @@ router.get('/', eventsController.getAllEvents);
 //אנליטיקות
 router.get('/events-created-this-month', eventsController.getEventsCreatedThisMonthController);
 router.get("/users-with-many-events",eventsController.getUsersWithMoreThanTwoEventsCount);
+router.get('/stats/monthly-event-creation', eventsController.getMonthlyEventStats);
+
 
 
 //  מחזיר את רשימת האירועים שהסתיימו

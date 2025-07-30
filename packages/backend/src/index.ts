@@ -46,10 +46,13 @@ setupReminderCronJob();
 
 dotenv.config();
 setupReminderCronJob();
-setupMealTrainReminderCronJob();
 const app = express();
 const PORT = process.env.PORT || 3001;
 const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
+console.log("🧪 JWT_SECRET מתוך index.ts:", process.env.JWT_SECRET);
+
+// ✅ Middleware (הגדרות לפי סדר חשוב!)
+setupMealTrainReminderCronJob();
 // :white_check_mark: Middleware (הגדרות לפי סדר חשוב!)
 app.use(cors({
   origin: CORS_ORIGIN,

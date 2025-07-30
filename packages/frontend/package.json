@@ -60,7 +60,6 @@
     "sweetalert2-react-content": "^5.1.0",
     "typescript": "^5.8.3",
     "web-vitals": "^2.1.4",
-    "webpack-dev-server": "^5.2.2",
     "workbox-webpack-plugin": "^6.6.0",
     "yup": "^1.6.1"
   },
