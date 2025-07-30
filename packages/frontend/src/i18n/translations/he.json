@@ -274,7 +274,8 @@
   },
   "messages": {
     "categoryUpdated": " הקטגוריה עודכנה בהצלחה",
-    "categoryDeleted": " הקטגוריה נמחקה בהצלחה",
+     "categoryDeletedTitle": "הקטגוריה נמחקה",
+    "categoryDeletedText": "הקטגוריה '{{name}}' נמחקה בהצלחה.",
     "updateFailed": " העדכון נכשל",
     "deleteFailed": " המחיקה נכשלה"
   },
@@ -292,7 +293,8 @@
   },
   "button": {
     "cancel": "בטל",
-    "delete": "מחק"
+    "delete": "מחק",
+    "ok": "אישור"
   },
   "category": {
     "edit": "ערוך קטגוריה",

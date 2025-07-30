@@ -14,7 +14,7 @@ interface Props {
 }
 export const useCategoryActions = ({ eventId, userId, assignedMenuItems, setAssignedMenuItems, t, isOwner }: Props) => {
   const { send: sendSocketMessage } = useSendSocketMessage(); // websocket message sender
-  
+
   const handleDelete = async (categoryId: string, currentName: string) => {
     if (!isOwner || !eventId || !userId) return;
     const { isConfirmed } = await Swal.fire({
@@ -58,7 +58,17 @@ export const useCategoryActions = ({ eventId, userId, assignedMenuItems, setAssi
       const removedItemId = resp.data;
       if (!removedItemId) throw new Error('itemId missing');
       setAssignedMenuItems(prev => prev.filter(i => i.item.id !== removedItemId));
-      toast.success(t('messages.categoryDeleted'));
+
+// SweetAlert 
+      await Swal.fire({
+        title: t('messages.categoryDeletedTitle'),
+        text: t('messages.categoryDeletedText', { name: category.name }),
+        icon: 'success',
+        confirmButtonColor: '#28A745',
+        confirmButtonText: t('button.ok')
+      });
+
+      // toast.success(t('messages.categoryDeleted'));
       sendSocketMessage({
         type: 'category',
         action: 'delete',
@@ -102,7 +112,7 @@ export const useCategoryActions = ({ eventId, userId, assignedMenuItems, setAssi
       toast.error(t('messages.categoryNotFound'));
       return;
     }
-    
+
     //enter an update action line to MenuAction table
     const { item } = category;
     const action: MenuAction = {

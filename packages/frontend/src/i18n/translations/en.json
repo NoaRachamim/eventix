@@ -286,7 +286,8 @@
   },
   "messages": {
     "categoryUpdated": " Category updated successfully",
-    "categoryDeleted": " Category deleted successfully",
+    "categoryDeletedTitle": "delete",
+    "categoryDeletedText": "The category '{{name}}' was successfully deleted.",
     "updateFailed": " Failed to update category",
     "deleteFailed": " Failed to delete category"
   },
@@ -327,7 +328,8 @@
   },
   "button": {
     "cancel": "Cancel",
-    "delete": "Delete"
+    "delete": "Delete",
+    "ok":"OK"
   },
   "category": {
     "edit": "Edit Category",
