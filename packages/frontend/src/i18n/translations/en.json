@@ -21,7 +21,7 @@
     "description": "Number of accounts that have set a plan in the last week"
   },
   "LoginPage": {
-    "success": "Registration successful! You are being redirected to your events page",
+    "success": "Login successful! You are being redirected to the home page",
     "notRegistered": "You are not registered via Google. To log in, please change your profile settings.",
     "userNotFound": "User does not exist. Proceeding to registration...",
     "verifyError": "Error verifying Google token",
