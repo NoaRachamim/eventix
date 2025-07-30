@@ -23,7 +23,7 @@ const ResetPasswordPage = () => {
     e.preventDefault();
     setError("");
     try {
-      await apiService.post('/password/reset-password', { token, newPassword });
+      await apiService.post('/auth/password/reset-password', { token, newPassword });
       setSuccess(true);
     } catch {
       setError("איפוס הסיסמה נכשל. נסה שוב.");

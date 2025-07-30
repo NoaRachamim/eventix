@@ -14,7 +14,7 @@ const ForgotPasswordPage = () => {
     e.preventDefault();
     setError("");
     try {
-      await apiService.post('/password/forgot-password', { email });
+      await apiService.post('/auth/password/forgot-password', { email });
       setSent(true);
     } catch {
       setError("שליחת המייל נכשלה. נסה שוב.");
