@@ -470,7 +470,7 @@ export const usersController = {
 
 
   checkUser: async (req: Request, res: Response) => {
-    const { userId } = req.body; // קבלת ה-ID מה-BODY
+    const { userId } = req.body;
 
     if (!userId) {
 
@@ -492,7 +492,7 @@ export const usersController = {
       console.error(error);
       res.status(500).json({ error: 'Database query failed' });
     }
-  },// userController.ts
+  },
 
 
 
