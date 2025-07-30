@@ -95,6 +95,8 @@
     "submit": "Sign Up",
     "sending": "Sending...",
     "profileImage": "Profile Image",
+    "alreadyHaveAccount": "Already have an account?",
+    "loginHere": "Log in here",
     "dietary": {
       "selectPlaceholder": "Select Dietary Restrictions",
       "label": "Dietary Restrictions",

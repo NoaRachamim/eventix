@@ -94,6 +94,8 @@
     "submit": "הרשמה",
     "sending": "שולח...",
     "profileImage": "תמונת פרופיל",
+    "alreadyHaveAccount": "כבר יש לך חשבון?",
+    "loginHere": "התחבר/י כאן",
     "passwordStrengthLabel": {
       "label": "חוזק סיסמה",
       "weak": "חלשה",
