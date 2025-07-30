@@ -208,7 +208,6 @@ export const menuActionsController = {
       // שולחים רק את שם האירוע והתפריט המסודר
       res.status(200).json({
         eventName: menuData.eventName,
-        eventCreatorID: menuData.eventCreatorID,
         menu: cleanMenu,
       });
 

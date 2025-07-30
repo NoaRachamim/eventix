@@ -18,12 +18,14 @@ const supabase = createClient(
   process.env.SUPABASE_URL!,
   process.env.SUPABASE_ANON_KEY!
 );
-
+router.get('/user-events',authMiddleware,eventsController.getUserEventsWithFilter);
 router.get('/', eventsController.getAllEvents);
 
 //אנליטיקות
 router.get('/events-created-this-month', eventsController.getEventsCreatedThisMonthController);
 router.get("/users-with-many-events",eventsController.getUsersWithMoreThanTwoEventsCount);
+router.get('/stats/monthly-event-creation', eventsController.getMonthlyEventStats);
+
 
 
 //  מחזיר את רשימת האירועים שהסתיימו

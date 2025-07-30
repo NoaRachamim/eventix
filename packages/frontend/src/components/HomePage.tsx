@@ -27,7 +27,7 @@ function AppHome() {
             navigate("/events")
         }
         if(appName==="MealTrain"){
-            navigate("/mealTrain");
+             navigate("/mealTrain")
         }
         await handleAddActivity(appName);
     }
@@ -38,7 +38,7 @@ function AppHome() {
         setUserId(userData.id)
       }
       loadUser();
-    })
+    },[])
 
     const handleAddActivity = async (appName: string) => {
       try {

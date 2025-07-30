@@ -64,7 +64,8 @@ function CreateAccount({ onNext, data, setData }: Props) {
           userId: data.id,
           email: data.email,
           accountName: data.accountName,
-        })
+        }),
+        credentials: 'include',
       });
 
       if (!response.ok) throw new Error('Failed to create account');

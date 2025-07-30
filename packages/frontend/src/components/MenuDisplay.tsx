@@ -28,7 +28,6 @@ import {
   Draggable,
   DropResult,
 } from '@hello-pangea/dnd';
-import i18n from '../i18n/i18n';
 import UndoButton from './UndoButton';
 import BackToEventButton from './BackToEventButton';
 import { FaPen, FaTrash, FaPlus } from 'react-icons/fa';

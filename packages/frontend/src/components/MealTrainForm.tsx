@@ -1,11 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { ChangeEvent, useEffect, useState } from 'react';
 import styles from '../css/MealTrainFlow.module.css';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
 import i18n from '../i18n/i18n';
 import { MealTrainService } from '../services/mealTrainService';
 
-
+import axios from 'axios';
+import { fetchAuthenticatedUser } from '../services/usersService';
 
 const StepIndicator = ({ current }: { current: number }) => {
   const steps = Array.from({ length: 6 }, (_, i) => i);
@@ -307,19 +308,15 @@ const ExtraDetailsScreen = ({
   onBack: () => void;
   extraDetails: string;
   setExtraDetails: (details: string) => void;
-  photo: File | null;
+ photo: File | null;
   setPhoto: (file: File | null) => void;
 }) => {
-  const handlePhotoUpload = () => {
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = 'image/*';
-    input.onchange = (e: any) => {
-      if (e.target.files && e.target.files[0]) {
-        setPhoto(e.target.files[0]);
-      }
-    };
-    input.click();
+  const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+    debugger
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setPhoto(file);
+
   };
          const { t }: { t: (key: string) => string } = useTranslation();
   return (
@@ -339,18 +336,54 @@ const ExtraDetailsScreen = ({
         />
       </div>
 
+   
       <div className={styles.form_group}>
-        <label className={styles.form_label_optional}> {t('CreateMealTrain.Photo of the family')} </label>
-        <div
-          className={styles.photo_upload}
-          onClick={handlePhotoUpload}
-          style={{ cursor: 'pointer' }}
-          title={t('CreateMealTrain.Click to add a picture')}
-        >
-          <div className={styles.photo_upload_icon}>📷</div>
-          <div className={styles.photo_upload_text}>
-            {photo ? photo.name : `${t('CreateMealTrain.Add image (optionnaly)')}`}
-          </div>
+        <label className={styles.form_label_optional}>{t('CreateMealTrain.Photo of the family')}</label>
+        <div className={styles.photo_upload}>
+          {/* קלט קבצים מוסתר */}
+          <input
+            type="file"
+            id="photo-upload"
+            accept="image/*"
+            onChange={handleImageChange}
+            className="hidden"
+          />
+          {/* תווית שתפעיל את ה-input */}
+          <label
+            htmlFor="photo-upload"
+            className={styles.photo_upload_label}
+            style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8 }}
+            title={t('CreateMealTrain.Click to add a picture')}
+          >
+            {photo ? (
+              <>
+                <img
+                  src={URL.createObjectURL(photo)}
+                  alt="Preview"
+                  style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'cover', border: '2px solid #4ade80' }} // דוגמה לעיצוב ירוק
+                />
+                <span>{photo.name}</span>
+              </>
+            ) : (
+              <>
+                <div
+                  style={{
+                    width: 64,
+                    height: 64,
+                    borderRadius: '50%',
+                    backgroundColor: '#e5e7eb',
+                    border: '2px dashed #9ca3af',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  📷
+                </div>
+                <span>{t('CreateMealTrain.Add image (optionnaly)')}</span>
+              </>
+            )}
+          </label>
         </div>
       </div>
 
@@ -579,34 +612,69 @@ export const MealTrainForm = () => {
   const goToMealTrain = () => {
     window.location.href = shareLink;
   };
+  const backendUrl = process.env.REACT_APP_BACKEND_URL;
 
-//פעולה שיוצרת את הmealTrain
-const submit=async()=>{
+
+  const [currentUserId, setCurrentUserId] = useState<string|null >(null);
+  useEffect(() => {
+    const loadUser = async () => {
+      
+      try {
+        const user = await fetchAuthenticatedUser();
+        setCurrentUserId(user?.id);
+      } catch (err) {
+        console.error('Failed to fetch current user', err);
+      }
+    };
+    loadUser();
+  }, []);
+const submit = async () => {
   debugger
-  const dates = selectedDates
-  .map(dateStr => new Date(dateStr))
-  .sort((a, b) => a.getTime() - b.getTime());
- const obj={
-  name:mealTrainName,
-  address:address,
-  startDate:dates[0],
-  endDate:dates[dates.length-1],
-  childrens:kidCount,
-  adults:adultCount,
-  dietaryInfo:allergies+" "+extraDetails+" "+preferredFoods,
-  deliveryTime:selectedTime,
-  adminUserId:'04cd1f19-8800-494e-914a-e5256b876fab',
-  shareToken:shareLink,
-  createdAt: new Date,
-  // photo:photo
-}
-const newItem=await MealTrainService.createMealTrain(obj);
-if(newItem)
-  alert("שרשרת הארוחות התווספה בהצלחה")
-else
-  console.log()
-}
+  try {
+    const dates = selectedDates
+      .map(dateStr => new Date(dateStr))
+      .sort((a, b) => a.getTime() - b.getTime());
 
+    // בונים את ה-FormData לשליחה מול backend
+    const formDataToSend = new FormData();
+
+    formDataToSend.append('name', mealTrainName);
+    formDataToSend.append('address', address);
+    formDataToSend.append('startDate', dates[0].toISOString());
+    formDataToSend.append('endDate', dates[dates.length - 1].toISOString());
+    formDataToSend.append('childrens', String(kidCount));
+    formDataToSend.append('adults', String(adultCount));
+    formDataToSend.append('dietaryInfo', allergies + " " + extraDetails + " " + preferredFoods);
+    formDataToSend.append('deliveryTime', selectedTime);
+    if(currentUserId!=null)
+    formDataToSend.append('adminUserId', currentUserId);
+    formDataToSend.append('shareToken', shareLink);
+    formDataToSend.append('createdAt', new Date().toISOString());
+
+    // אם יש תמונה (קובץ) מצורף, מוסיפים אותה
+    if (photo instanceof File) {
+      formDataToSend.append('Image', photo); // חשוב שהשם 'photo' יתאים לשם בקצה השרת שמטפל בקובץ (upload.single('photo'))
+    }
+
+    // שולחים את הבקשה עם axios (או השירות שאת משתמשת בו)
+       const newItem = await axios.post(`${backendUrl}/api/meal_train/`, formDataToSend, {
+            headers: {
+              'Content-Type': 'multipart/form-data',
+            },
+            withCredentials: true
+          });
+    
+   
+
+    if (newItem) {
+      alert("שרשרת הארוחות התווספה בהצלחה");
+    } else {
+      console.error("שגיאה בהוספת שרשרת הארוחות");
+    }
+  } catch (error) {
+    console.error("Error submitting meal train:", error);
+  }
+};
 
 
 

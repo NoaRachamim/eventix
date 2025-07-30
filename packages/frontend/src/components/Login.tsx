@@ -27,7 +27,8 @@ function Login() {
   const { t }: { t: (key: string) => string } = useTranslation();
   const navigate = useNavigate();
   const { login } = useAuth();
-
+  const params = new URLSearchParams(window.location.search);
+  const redirectPath = params.get("redirect");
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
@@ -36,6 +37,9 @@ function Login() {
         toast.success(t('Login.login_successful'));
         setTimeout(() => {
           const s = localStorage.getItem('eventSharedUrl');
+          if (redirectPath) {
+            navigate(redirectPath);
+          } else
           if (s != null) {
             localStorage.removeItem('eventSharedUrl');
             navigate(s);

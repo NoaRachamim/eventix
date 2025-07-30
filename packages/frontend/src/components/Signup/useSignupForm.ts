@@ -1,14 +1,14 @@
-import { useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import * as yup from "yup";
-import { registerUser } from "../../services/authService";
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { useTranslation } from "react-i18next";
+import * as yup from "yup";
+import { registerUser } from "../../services/authService";
 
-export function useSignupForm(profileImageBase64: string) {
+export function useSignupForm(profileImageBase64: string, profileImageFile?: File | null) {
   const navigate = useNavigate();
   const { t }: { t: (key: string) => string } = useTranslation();
 
@@ -25,7 +25,7 @@ export function useSignupForm(profileImageBase64: string) {
       .string()
       .oneOf([yup.ref("password")], t("signupForm.errors.passwordsMismatch"))
       .required(t("signupForm.errors.confirmPasswordRequired")),
-    language: yup.mixed<'he' | 'en'>().oneOf(['he', 'en']).required(t("signupForm.errors.languageRequired")),
+    language: yup.mixed<'he' | 'en'>().optional(),
   });
 
   const [showPassword, setShowPassword] = useState(false);
@@ -64,18 +64,24 @@ export function useSignupForm(profileImageBase64: string) {
     try {
       setLoading(true);
       setServerError("");
-
+      let profileImageUrl = null;
+      if (profileImageFile) {
+        // upload image to backend
+        const formData = new FormData();
+        formData.append('file', profileImageFile);
+        // you may need to get userId after registration, but for signup, use a temp endpoint or handle after registration
+        // for now, skip image upload if no endpoint for pre-user
+        // profileImageUrl = await uploadProfileImage(formData); // implement this if you have endpoint
+      }
       const payload = {
         username: data.username,
         email: data.email.toLowerCase(),
         password: data.password,
-        language: data.language,
+        language: data.language || 'he',
         dietaryRestrictions: selectedDietaryRestrictions,
-        profileImage: profileImageBase64 || null,
+        profileImage: profileImageUrl || profileImageBase64 || null,
       };
-
       await registerUser(payload);
-
       toast.success(t("signupForm.google.success"));
       setTimeout(() => {
         const s = localStorage.getItem('eventSharedUrl');
@@ -83,10 +89,9 @@ export function useSignupForm(profileImageBase64: string) {
           localStorage.removeItem('eventSharedUrl');
           navigate(s);
         } else {
-          navigate('/events');
+          navigate('/AppHome');
         }
       }, 2000);
-
     } catch (error: any) {
       console.log("🔥 שגיאה מהשרת:", error);
 
