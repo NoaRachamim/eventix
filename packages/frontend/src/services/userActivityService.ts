@@ -16,7 +16,16 @@ export const fetchMonthlyActiveUsersByApp = async (): Promise<ActiveUsers> => {
     throw new Error(error.message || 'An error occurred while fetching data');
   }
 };
-
+export const fetchPlatformAdoptionRate = async (): Promise<any> => {
+  try {
+    // השתמש ב-getRequest לקריאה ל-API
+    const response = await getRequest('user-activity/cross-platform-adoption');
+    
+    return response;  // מחזיר את הנתונים שהתקבלו מה-API
+  } catch (error: any) {
+    throw new Error(error.message || 'An error occurred while fetching cross-platform adoption rate');
+  }
+};
 export const fetchAddUserActivity = async (app_name: string): Promise<boolean> => {  
   return await postRequest<boolean>('user-activity/add', { app_name });
 };

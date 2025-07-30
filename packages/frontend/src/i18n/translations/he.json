@@ -94,6 +94,8 @@
     "submit": "הרשמה",
     "sending": "שולח...",
     "profileImage": "תמונת פרופיל",
+    "alreadyHaveAccount": "כבר יש לך חשבון?",
+    "loginHere": "התחבר/י כאן",
     "passwordStrengthLabel": {
       "label": "חוזק סיסמה",
       "weak": "חלשה",
@@ -448,6 +450,7 @@
     "title": "פרופיל אישי",
     "full_name": "שם מלא",
     "email": "אימייל",
+    "verify_email": "אמת אימייל",
     "preferred_language": "שפה מועדפת",
     "language_options": {
       "he": "עברית",
@@ -883,6 +886,28 @@
     "endList": "הגעת לסוף הרשימה",
     "loading": "טוען",
     "status": "הסטטוס שלי"
+  },
+  "PlatformAdoptionRateCard":{
+    "title":"אחוז משתמשים מרובי אפליקציות",
+    "description":"אחוז המשתמשים הפעילים בשתי אפליקציות או יותר מתוך כלל המשתמשים"
+  },
+  
+  "deleting_account": {
+    "confirm": "מחיקת החשבון שלך תמחק את כל הנתונים שלך לצמיתות. האם אתה בטוח שברצונך להמשיך?",
+    "email_subject": "מחיקת חשבון",
+    "email_body": "החשבון שלך נמחק בהצלחה.",
+    "success_message": "!החשבון נמחק בהצלחה",
+    "error_message": "משהו השתבש. אנא נסה שוב.",
+    "in_event":"לא ניתן למחוק משתמש המשויך לאירועים. יש להסיר אותו מהאירועים לפני המחיקה."
+  },
+  
+ 
+  "update_details": {
+    "name_error": "השם חייב להכיל רק אותיות בעברית או אנגלית.",
+    "email_error": "אימייל לא תקין.",
+    "success_message": "!כל השינויים נשמרו בהצלחה",
+    "error_message": "משהו השתבש. אנא נסה שוב.",
+    "already_email":"המייל כבר קיים.שנה אימייל"
   },
   "AddHomeLocationShabbat": {
     "add_first_location": "הוסף את המיקום הראשון שלך",

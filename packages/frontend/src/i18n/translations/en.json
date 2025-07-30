@@ -95,6 +95,8 @@
     "submit": "Sign Up",
     "sending": "Sending...",
     "profileImage": "Profile Image",
+    "alreadyHaveAccount": "Already have an account?",
+    "loginHere": "Log in here",
     "dietary": {
       "selectPlaceholder": "Select Dietary Restrictions",
       "label": "Dietary Restrictions",
@@ -103,6 +105,12 @@
       "kosher": "Kosher",
       "allergy": "Allergy",
       "supervision": "Supervision"
+    },
+    "passwordStrengthLabel": {
+      "label": "Password Strength",
+      "weak": "Weak",
+      "medium": "Medium",
+      "strong": "Strong"
     },
     "strength": {
       "passwordStrengthLabel": {
@@ -392,6 +400,97 @@
     "error_prefix": "error",
     "Unknown error": "Unknown error"
   },
+  "MealEventView": {
+    "addCategory": {
+      "mainButtonName": "Add Category",
+      "insertNewCategory": "Insert New Category",
+      "newCategoryPlaceholder": "Category Name",
+      "addButton": "Add",
+      "cancelButton": "Cancel",
+      "inCorrectInput": {
+        "nothing": "You have not yet entered a category name",
+        "short": "Category name is too short",
+        "startDigit": "Category name can't start with char or digit"
+      },
+      "alert": {
+        "unknownEvent": "unknown event",
+        "unknownUser": "You are not yet identified",
+        "error": "Adding the category failed :",
+        "success": "new category added successfully"
+      },
+      "MealEventView ": {
+        "titleMealInvitation": "Go to the meal join screen",
+        "join_meal": "Join this meal",
+        "decline_meal": "No thanks",
+        "meal_menu": "Meal Menu",
+        "participants_list": "Participants",
+        "dish_name": "Dish Name",
+        "dish_brought_by": "Brought By",
+        "participant_name": "Participant",
+        "participant_diet": "Dietary Restriction",
+        "none": "—",
+        "error_prefix": "error",
+        "Unknown error": "Unknown error"
+      }
+    },
+    "Profile": {
+      "Not entered yet": "Not entered yet",
+      "Error loading profile": "Error loading profile",
+      "User ID not found": "User ID not found. Please try logging in again.",
+      "title": "Personal Profile",
+      "full_name": "Full Name",
+      "email": "Gmail",
+      "verify_email": "Verify Email",
+      "preferred_language": "Preferred Language",
+      "language_options": {
+        "he": "Hebrew",
+        "en": "English"
+      },
+      "language": "Language",
+      "not_provided": "Not provided yet",
+      "email_error": "Invalid email",
+      "name_error": "Name must contain only Hebrew or English letters",
+      "save_success": "All changes saved successfully!",
+      "save_error": "Something went wrong. Please try again.",
+      "image_uploaded": "✅ Image saved successfully!",
+      "image_uploaded_hint": "To view the updated image, click the refresh button.",
+      "delete_image": "Delete Image",
+      "delete_image_confirm": {
+        "title": "Are you sure you want to remove the picture?",
+        "text": "You will remove the picture from your account.",
+        "confirm": "Yes, remove it",
+        "cancel": "Cancel"
+      },
+      "delete_image_success": "Image removed successfully",
+      "delete_image_error": "Error removing image ❌",
+      "upload_error": "Error uploading image ❌",
+      "upload_tooltip": "Click to upload image",
+      "profile_image_alt": "Profile Image",
+      "change_password": "Change Password",
+      "notification_preferences": "Notification Preferences",
+      "unlink_google": "❌ Unlink Google Account",
+      "logout": "Logout",
+      "logout_confirm": {
+        "title": "Are you sure you want to log out?",
+        "text": "You will be logged out and redirected to the home page.",
+        "confirm": "Yes, log me out",
+        "cancel": "Cancel"
+      },
+      "delete_account": "Delete Account",
+      "logout_success": "Logged out successfully",
+      "deletion_warning": "Deleting your account will remove all your data permanently. Are you sure you want to proceed?",
+      "delete_account_success": "Account deleted successfully!",
+      "delete_account_error": "Something went wrong. Please try again.",
+      "loading": "Loading profile...",
+      "sentEmail": {
+        "titele": "Delete Account",
+        "text": "Deleteing Account Successful!"
+      }
+    }
+  },
+  "EditableField": {
+    "cancel_edit": "Cancel edit"
+  },
   "CreateMealTrain": {
     "next": "Next",
     "address example": "Street Ben Yeuda 15 Tel Aviv",
@@ -495,6 +594,7 @@
     "title": "Personal Profile",
     "full_name": "Full Name",
     "email": "Gmail",
+    "verify_email": "Verify Email",
     "preferred_language": "Preferred Language",
     "language_options": {
       "he": "Hebrew",
@@ -586,6 +686,38 @@
     "meal_train_title": "Meal Train",
     "meal_train_second_title": "Care Coordination",
     "meal_train_description": "Support families during challenging times with coordinated meal delivery"
+  },
+  "account_verification": {
+    "sent_token": {
+      "missimng_email": "Verification code cannot be sent without email.",
+      "subject": "Website verification code",
+      "text": "Your verification code:",
+      "success": "Verification code was sent successfully!",
+      "error": "Error sending email, check the details to see if the email is correct."
+    },
+    "verify_code": {
+      "existing_code": "You must enter a verification code.",
+      "success": "The code was successfully verified, the account has been saved!",
+      "success2": "The code was successfully verified!",
+      "error": "Code verification failed, try again"
+    },
+    "title": "Account verification",
+    "sent_Email": "Sending a verification code to email",
+    "verification_code": "Verification code",
+    "enter_code": "Enter the code you received in the email",
+    "is_verifying": {
+      "click": "Code Verification",
+      "on_click": "Verify..."
+    },
+    "changeEmail": {
+      "to": "To change email",
+      "new_email": "New email",
+      "enter_email": "Enter a new email",
+      "change": "Email change",
+      "back": "Back",
+      "success": "Email updated successfully!",
+      "error": "Email change failed."
+    }
   },
   "AverageAttendeesCard": {
     "title": "Average Attendees",
@@ -856,6 +988,39 @@
       "missingAccountName": "Cannot confirm joining without account name",
       "loadingAccountName": "An error occurred while loading the account name"
     }
+  },
+  "shabbatMainAcreen": {
+    "going": "going",
+    "maybe": "maybe",
+    "noSignal": "You didn't signal arrival or hesitation",
+    "noSignalGeneral": "No people have marked arrival or hesitation",
+    "noGoing": "No people have marked arrival",
+    "noMaybe": "No people have marked hesitation",
+    "tapDecide": "Tap to see details and decide",
+    "load": "load more shabatts",
+    "endList": "You have reached the end of the list",
+    "loading": "loading",
+    "status": "MY STATUS"
+  },
+  "PlatformAdoptionRateCard": {
+    "title": "Percentage of multi-app users",
+    "description": "Percentage of active users in two or more apps out of all users"
+  },
+  "deleting_account": {
+    "confirm": "Deleting your account will remove all your data permanently. Are you sure you want to proceed?",
+    "email_subject": "Delete Account",
+    "email_body": "Your account has been successfully deleted.",
+    "success_message": "Account deleted successfully!",
+    "error_message": "Something went wrong. Please try again.",
+    "in_event":"A user associated with events cannot be deleted. Remove them from the events before deleting."
+       
+  },
+  "update_details": {
+    "name_error": "The name must contain only letters in Hebrew or English.",
+    "email_error": "Invalid email.",
+    "success_message": "All changes saved successfully!",
+    "error_message": "Something went wrong. Please try again.",
+    "already_email":"The email already exists. Change email."
   },
   "shabbatMainAcreen": {
     "going": "going",

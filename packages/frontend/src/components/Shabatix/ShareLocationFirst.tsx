@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { getLocationsByUserId } from '../../services/accountService';
 import { getCurrentUserAccountId } from '../../services/usersService';
 import { Location } from '@eventix/shared/src';
+import { toast } from 'react-toastify';
 
 const ShareLocationFirst: React.FC = () => {
 const { t }: { t: (key: string) => string } = useTranslation();    const [step, setStep] = useState(0);
@@ -39,7 +40,8 @@ const { t }: { t: (key: string) => string } = useTranslation();    const [step, 
 
     const next = () => {
         if (!selectedLocation) {
-            alert(t('ShareLocationFirst.no_location_alert'));
+            // alert(t('ShareLocationFirst.no_location_alert'));
+            toast.error(t('ShareLocationFirst.no_location_alert'));
             return;
         }
         setStep((s) => s + 1);
@@ -56,7 +58,8 @@ const { t }: { t: (key: string) => string } = useTranslation();    const [step, 
     const copyToClipboard = () => {
         if (shareUrl) {
             navigator.clipboard.writeText(shareUrl);
-            alert(t('ShareLocationFirst.copy_success'));
+            // alert(t('ShareLocationFirst.copy_success'));
+            toast.success(t('ShareLocationFirst.copy_success'));
         }
     };
     const shareWhatsapp = () => {
