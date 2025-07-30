@@ -72,12 +72,7 @@ export default function Decision() {
             loc.id === locationId
               ? {
                   ...loc,
-                  status:
-                    status === "going"
-                      ? "going"
-                      : status === "away"
-                      ? "away"
-                      : null,
+                  status: status,
                 }
               : loc
           )
@@ -85,15 +80,13 @@ export default function Decision() {
         alert(t("Decision.save_success") || "העדכון נשמר בהצלחה!");
       } else {
         alert(
-          t("Decision.save_failed").replace(
-            "{{message}}",
-            result.message || t("Decision.error_saving")
-          )
+          t("Decision.save_failed")
+            .replace("{{message}}", result.message || t("Decision.error_saving"))
         );
       }
     } catch (error) {
       console.error("שגיאה בשמירת התוכנית:", error);
-      alert(t("Decision.error_saving"));
+      alert(t("Decision.error_saving") || "שגיאה בעדכון התכנון");
     }
   };
 
@@ -164,10 +157,7 @@ export default function Decision() {
             title={t("Decision.priority_people")}
             people={location.priorityPeople}
           />
-          <PeopleSection
-            title={t("Decision.other_people")}
-            people={location.others}
-          />
+          <PeopleSection title={t("Decision.other_people")} people={location.others} />
 
           <div
             style={{
