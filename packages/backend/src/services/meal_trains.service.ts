@@ -6,58 +6,12 @@ import { BaseResponse, MealTrainDates, MealTrainResponse, MealTrains } from '@ev
 // import { v4 as uuidv4 } from 'uuid';
 import { columnMappings, mapKeys } from './column.mapper';
 import { createMealTrainDate } from '../services/mealTrainDates.service';
+import { log } from 'node:console';
 const { toCamel, toSnake } = columnMappings.meal_train;
 const { toCamel: meal_train_dates } = columnMappings.meal_trains_date;
 const { toCamel: toCamelMealDates, toSnake: toSnakeDates } = columnMappings.meal_trains_date;
 
-// export async function getMealTrainsForUser(userId: string) {
-//     // שליפת כל ה-meal_train_id שבהם המשתמש מתנדב
-//     const { data: volunteerDates } = await supabase
-//         .from('meal_train_dates')
-//         .select('meal_train_id')
-//         .eq('volunteer_user_id', userId);
-//     const volunteerTrainIds = volunteerDates?.map((row: any) => row.meal_train_id) || [];
-//     // שליפת כל ה-meal trains שהמשתמש אדמין בהם
-//     const { data: adminTrains, error: adminError } = await supabase
-//         .from('meal_trains')
-//         .select(`  * `)
-//         .eq('admin_user_id', userId);
-//     if (adminError) throw adminError;
-//     // שליפת כל ה-meal trains שהמשתמש מתנדב בהם
-//     let volunteerTrains: any[] = [];
-//     if (volunteerTrainIds.length) {
-//         const { data: vData, error: vError } = await supabase
-//             .from('meal_trains')
-//             .select(`* `)
-//             .in('id', volunteerTrainIds);
-//         if (vError) throw vError;
-//         volunteerTrains = vData || [];
-//     }
-//     // איחוד ומיון (הסרת כפילויות)
-//     const allTrains = [...(adminTrains || []), ...volunteerTrains]
-//         .filter((v, i, a) => a.findIndex(t => t.id === v.id) === i)
-//         .sort((a, b) => new Date(b.start_date).getTime() - new Date(a.start_date).getTime());
-//     // שליפת שמות אדמינים
-//     const adminIds = [...new Set(allTrains.map((m: any) => m.admin_user_id))];
-//     const { data: admins } = await supabase
-//         .from('users')
-//         .select('id, name')
-//         .in('id', adminIds);
-//     // מיפוי סופי עם role
-//     const result = allTrains.map((m: any) => {
-//         let role = 'viewer';
-//         if (m.admin_user_id === userId) role = 'admin';
-//         else if (volunteerTrainIds.includes(m.id)) role = 'volunteer';
-//         return {
-//             ...m,
-//             admin_name: admins?.find((a: any) => a.id === m.admin_user_id)?.name || '',
-//             role,
-//         };
-//     });
-//     return result;
-// }
 
-// שליחת תזכורת למנהל 3 ימים לפני
 export async function getMealTrainsForUser(userId: string, userRole: string) {
   // שליפת כל ה-meal_train_id שבהם המשתמש מתנדב
   const { data: volunteerDates } = await supabase
@@ -82,9 +36,20 @@ export async function getMealTrainsForUser(userId: string, userRole: string) {
     volunteerTrains = vData || [];
   }
   // איחוד ומיון (הסרת כפילויות)
-  let allTrains = [...(adminTrains || []), ...volunteerTrains]
-    .filter((v, i, a) => a.findIndex(t => t.id === v.id) === i)
-    .sort((a, b) => new Date(b.start_date).getTime() - new Date(a.start_date).getTime());
+ 
+console.log("volunteerTrains", volunteerTrains);
+
+// מסננים כפילויות רק בין volunteerTrains
+let uniqueVolunteerTrains = volunteerTrains.filter((v, i, a) => 
+    a.findIndex(t => t.id === v.id) === i
+);
+
+// מאחדים את adminTrains עם uniqueVolunteerTrains
+let allTrains = [
+    ...(adminTrains || []),
+    ...uniqueVolunteerTrains
+];
+   allTrains.sort((a, b) => new Date(b.start_date).getTime() - new Date(a.start_date).getTime());
   if (userRole === 'administator') {
     const { data: data, error: Error } = await supabase
       .from('meal_trains')
@@ -113,6 +78,8 @@ export async function getMealTrainsForUser(userId: string, userRole: string) {
       available_dates: availableDates
     }
   }
+  console.log("allTrains", allTrains);
+  
   // שליפת שמות אדמינים
   const adminIds = [...new Set(allTrains.map((m: any) => m.admin_user_id))];
   const { data: admins } = await supabase
@@ -122,8 +89,9 @@ export async function getMealTrainsForUser(userId: string, userRole: string) {
   // מיפוי סופי עם role
   const result = allTrains.map((m: any) => {
     let role = 'viewer';
-    if (m.admin_user_id === userId) role = 'admin';
-    else if (volunteerTrainIds.includes(m.id)) role = 'volunteer';
+    if (volunteerTrainIds.includes(m.id)) role = 'volunteer';
+    else if (m.admin_user_id === userId) role = 'admin';
+  
     return {
       ...m,
       admin_name: admins?.find((a: any) => a.id === m.admin_user_id)?.name || '',
@@ -152,7 +120,7 @@ export async function sendAdminReminder(): Promise<void> {
 
   for (const mealTrain of trainsIn3Days) {
     // כאן תשלוף את המנהל ותשלח מייל
-    const { admin_user_id, name, address, start_date, people_count, dietary_info } = mealTrain;
+    const { admin_user_id, name, address, start_date, childrens,adults, dietary_info } = mealTrain;
 
     const { data: admin } = await supabase
       .from('users')
@@ -163,11 +131,31 @@ export async function sendAdminReminder(): Promise<void> {
 
     if (!admin) throw new Error('Admin user not found');
 
-    await sendMail(
-      admin.email,
-      `תזכורת: רכבת הארוחות "${name}" מתחילה בעוד 3 ימים`,
-      `שלום ${admin.name},\n\nרכבת הארוחות "${name}" תתחיל ב-${start_date} בכתובת ${address}.\nמספר משתתפים: ${people_count}\nמידע תזונתי: ${dietary_info}\n\nבהצלחה!`
-    );
+    // await sendMail(
+    //   admin.email,
+    //   `תזכורת: רכבת הארוחות "${name}" מתחילה בעוד 3 ימים`,
+    //   `שלום ${admin.name},\n\nרכבת הארוחות "${name}" תתחיל ב-${start_date} בכתובת ${address}.\nמבוגרים: ${adults} וילדים:${childrens}\nמידע תזונתי: ${dietary_info}\n\nבהצלחה!`
+    // );
+const language = admin.language === 'he' ? 'he' : 'en';
+
+const subject =
+  language === 'he'
+    ? `תזכורת: רכבת הארוחות "${name}" מתחילה בעוד 3 ימים`
+    : `Reminder: The meal train "${name}" starts in 3 days`;
+
+const body =
+  language === 'he'
+    ? `שלום ${admin.name},\n\nרכבת הארוחות "${name}" תתחיל ב-${start_date} בכתובת ${address}.\nמבוגרים: ${adults} וילדים: ${childrens}\nמידע תזונתי: ${dietary_info}\n\nבהצלחה!`
+    : `Hello ${admin.name},\n\nThe meal train "${name}" will start on ${start_date} at ${address}.\nAdults: ${adults}, Children: ${childrens}\nDietary info: ${dietary_info}\n\nGood luck!`;
+console.log("!!!!!!---Sending email to admin:", admin.email, "Subject:", subject, "Body:", body);
+await sendMail(
+  admin.email,
+  subject,
+  body,
+ language // אם sendMail שלך תומכת בפרמטר שפה – את מעבירה אותו כאן
+);
+
+    
   }
 }
 
@@ -199,11 +187,29 @@ export async function sendParticipantsRemindersByPreference(): Promise<void> {
 
       if (!user) continue;
 
-      await sendMail(
-        user.email,
-        `תזכורת: רכבת הארוחות "${date.meal_description}" בעוד ${date.reminder_days} ימים`,
-        `שלום ${user.name},\n\nהתחייבת ליום ${date.date}.\nהערות: ${date.notes || 'אין'}\n\nבהצלחה!`
-      );
+      // await sendMail(
+      //   user.email,
+      //   `תזכורת: רכבת הארוחות "${date.meal_description}" בעוד ${date.reminder_days} ימים`,
+      //   `שלום ${user.name},\n\nהתחייבת ליום ${date.date}.\nהערות: ${date.notes || 'אין'}\n\nבהצלחה!`
+      // );
+      const language = user.language === 'he' ? 'he' : 'en';
+
+const subject =
+  language === 'he'
+    ? `תזכורת: רכבת הארוחות "${date.meal_description}" בעוד ${date.reminder_days} ימים`
+    : `Reminder: The meal train "${date.meal_description}" is in ${date.reminder_days} days`;
+
+const body =
+  language === 'he'
+    ? `שלום ${user.name},\n\nהתחייבת ליום ${date.date}.\nהערות: ${date.notes || 'אין'}\n\nבהצלחה!`
+    : `Hello ${user.name},\n\nYou committed to ${date.date}.\nNotes: ${date.notes || 'None'}\n\nGood luck!`;
+
+await sendMail(
+  user.email,
+  subject,
+  body,
+  language // אם sendMail שלך תומכת בפרמטר שפה – זה יעביר RTL או LTR אוטומטית
+);
     }
   }
 }
@@ -409,6 +415,7 @@ ${(data.users as any).name}`);
       }
     }
   }
+  
 }
 export async function getMealTrainDatesByMealTrainId(mealTrainId: string): Promise<MealTrainDates[]> {
   const { data, error } = await supabase

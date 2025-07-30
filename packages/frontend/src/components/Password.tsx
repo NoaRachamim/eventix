@@ -13,7 +13,6 @@ const EyeSlashIcon = EyeSlashRaw as unknown as React.FC<React.SVGProps<SVGSVGEle
 
 function ChangePasswordPrompt({ onClose }: { onClose: () => void }) {
     const { i18n } = useTranslation();
-    const { t }: { t: (key: string) => string } = useTranslation();
     const [showCurrentPassword, setShowCurrentPassword] = useState(false);
     const [showNewPassword, setShowNewPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -26,6 +25,7 @@ function ChangePasswordPrompt({ onClose }: { onClose: () => void }) {
     const isRTL = i18n.language === 'he';
     
     const dir = isRTL ? "rtl" : "ltr";
+    const { t }: { t: (key: string) => string } = useTranslation();
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setError('');

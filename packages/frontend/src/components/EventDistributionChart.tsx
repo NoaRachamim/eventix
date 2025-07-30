@@ -3,16 +3,19 @@ import ReactApexChart from 'react-apexcharts';
 import { userevent } from '../services/usersService';
 import { ApexOptions } from 'apexcharts';
 import { useMediaQuery } from 'react-responsive';
+
 interface EventData {
     range: string;
     count: number;
 }
+
 const EventDistributionChart = () => {
     const isMobile = useMediaQuery({ maxWidth: 767 });
     const [data, setData] = useState<EventData[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const ApexChart = ReactApexChart as any;
+
     useEffect(() => {
         const fetchData = async () => {
             setLoading(true);
@@ -40,7 +43,9 @@ const EventDistributionChart = () => {
         };
         fetchData();
     }, []);
+
     const colors = ['#008FFB', '#00E396', '#FEB019', '#FF4560'];
+
     const series = [
         {
             name: 'Event Distribution',
@@ -51,10 +56,11 @@ const EventDistributionChart = () => {
             })),
         },
     ];
+
     const options: ApexOptions = {
         chart: {
             type: 'bar',
-            height: 400,
+            height: '100%', // מתאימים לגובה של המכל החיצוני
             zoom: { enabled: true },
             toolbar: { show: true },
         },
@@ -85,7 +91,7 @@ const EventDistributionChart = () => {
                 },
             },
         },
-        colors: colors.slice(0, data.length), // מבטח שהצבעים יותאמו למספר העמודות
+        colors: colors.slice(0, data.length),
         grid: {
             padding: {
                 left: isMobile ? 0 : 20,
@@ -97,21 +103,29 @@ const EventDistributionChart = () => {
             intersect: false,
         },
     };
+
     if (loading) return <div>Loading...</div>;
     if (error) return <div>Error: {error}</div>;
+
     return (
-        <div className="bg-white rounded-2xl shadow-md p-6 max-w-5xl mx-auto">
+        <div className="bg-white rounded-2xl shadow-md p-6 h-full w-full box-border flex flex-col">
             <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
                 Event Distribution Chart
             </h2>
-            <div style={{ minWidth: '600px', maxWidth: '100%' }}>
-                <ApexChart options={options} series={series} type="bar" height={400} width="100%" />
+            <div style={{ flexGrow: 1, width: '100%' }}>
+                <ApexChart
+                    options={options}
+                    series={series}
+                    type="bar"
+                    height="100%"
+                    width="100%"
+                />
             </div>
         </div>
     );
 };
-export default EventDistributionChart;
 
+export default EventDistributionChart;
 
 
 

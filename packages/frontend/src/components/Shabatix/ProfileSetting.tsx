@@ -75,12 +75,12 @@ const ProfileSettings: React.FC = () => {
     const message =
       `היי! יצרתי חשבון שיתוף שבת עבורנו \n\n` +
       `הצטרפ/י אליי כאן:\n` +
-      `${inviteUrl}`; 
+      `${inviteUrl}`;
     const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
     window.open(whatsappLink, '_blank');
   };
-  
-  
+
+
 
   function hexToString(hex: string): string {
     if (hex.startsWith('\\x')) {
@@ -173,6 +173,14 @@ const ProfileSettings: React.FC = () => {
         </button>
         <div className="text-lg font-semibold text-gray-800">{t('ProfileSetting.title')}</div>
       </div>
+      
+      <button
+        onClick={() => navigate('/connections')}
+        className="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-6 py-2 rounded-full shadow transition ml-4"
+      >
+        {t('ProfileSetting.manage_connections')}
+      </button>
+
 
       <div className="p-5 ">
         {/* Account Info */}
