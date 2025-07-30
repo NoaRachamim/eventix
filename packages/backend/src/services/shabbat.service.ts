@@ -406,7 +406,7 @@ savePlan: async (
     accountId: string,
     date: string, // קלט כמו: "August 2,2025"
     locationId: string | null,
-    status: 'going' | 'maybe' | 'away'
+    status: "going" | "away" | "maybe" | "tentative"
 ): Promise<{ success: boolean; status: number; data?: any; message?: string }> => {
 
     console.log('▶️ savePlan called with:', { accountId, date, locationId, status });
@@ -430,7 +430,7 @@ savePlan: async (
     console.log('✅ Parsed and formatted date:', formattedDate);
 
     // ✅ בדיקת סטטוס
-    if (!['going', 'maybe', 'away'].includes(status)) {
+    if (!['going', 'maybe', 'away', 'tentative'].includes(status)) {
         console.warn('⛔ Invalid status:', status);
         return { success: false, status: 400, data: null, message: 'Invalid status' };
     }
@@ -461,14 +461,14 @@ savePlan: async (
     }
 
     // ✅ going/away => מחיקה והוספה
-    if (status === 'going' || status === 'away') {
+    if (status === 'going' || status === 'away'|| status === 'tentative') {
         console.log(`🧹 Deleting existing 'going' or 'away' plans for date ${formattedDate}...`);
         const { error: deleteError } = await supabase
             .from('plans')
             .delete()
             .eq('account_id', accountId)
             .eq('date', formattedDate)
-            .in('status', ['going', 'away']);
+            .in('status', ['going', 'away', 'tentative']);
 
         if (deleteError) {
             console.error('❌ Failed to delete old plans:', deleteError);
