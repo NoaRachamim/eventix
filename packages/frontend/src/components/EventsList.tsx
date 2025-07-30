@@ -2,20 +2,19 @@ import { Event } from '@eventix/shared';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
-import 'react-tooltip/dist/react-tooltip.css';
-import { fetchAuthenticatedUser } from '../services/usersService';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import 'react-tooltip/dist/react-tooltip.css';
 import Swal from 'sweetalert2';
+import { fetchAuthenticatedUser } from '../services/usersService';
 // import styles from "../css/Login.module.css";
-import EventCreateModeDialog from './templatesDialog'; // ton dialog de choix
+import TablePagination from '@mui/material/TablePagination';
+import eventService from '../services/eventsService';
+import DietaryRestrictionsManager from './DietaryRestrictionsManager';
+import EventCard from './EventCard';
 import { EventTemplate } from './eventTemplates'; // adapte le chemin si besoin
 import Form from './Form'; // <-- c'est ton vrai composant de formulaire
-import TablePagination from '@mui/material/TablePagination';
-import { FaUserCircle } from 'react-icons/fa';
-import eventService from '../services/eventsService';
-import EventCard from './EventCard';
-import DietaryRestrictionsManager from './DietaryRestrictionsManager';
+import EventCreateModeDialog from './templatesDialog'; // ton dialog de choix
 function EventsList() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
 
@@ -44,11 +43,11 @@ function EventsList() {
 
       setLoading(true);
       setError(null);
-      // const response = await eventService.getEvents(page, perPage);
-      const response = await eventService.getUserEventsWithFilter({
-             page: page,
-  pageSize: perPage,
-    });
+      const response = await eventService.getEvents(page, perPage);
+  //     const response = await eventService.getUserEventsWithFilter({
+  //            page: page,
+  // pageSize: perPage,
+  //   });
     debugger
       if (response.success) {
         console.log("response data",response.data)

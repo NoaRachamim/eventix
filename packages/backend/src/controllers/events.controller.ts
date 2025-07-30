@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import {  getAllEventsForUser, getUserEventsWithFilter } from '../services/events.service';
-import {EventsUserResponse, MealType } from '@eventix/shared';
+import { MealType } from '@eventix/shared';
 
 
 
@@ -15,6 +15,7 @@ import { supabase } from '../services/database.service';
 import { UserEventService } from '../services/event_user.service';
 //import { getAllUsers } from '../services/users.service';
 import { getAverageActualAttendees } from "../services/events.service";
+import { EventsUserResponse } from '@eventix/shared/types';
 
 
 const userEventService = new UserEventService();
@@ -344,10 +345,10 @@ createEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
   //אפרת עזאני
   joinEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
     try {
-      const token = req.body;
+      const token = req.body.token;
       const userId = req.user?.userId;
-      console.log("userId", userId);
-
+      console.log('🔐 token:', token);
+      console.log('🧑 userId:', userId);
 
       if (!userId || !token) {
         return res.status(400).json({ success: false, error: 'Missing token or user' });
