@@ -129,8 +129,8 @@ function EditableField({
               <div className="flex justify-end">
                 <XIcon
                   onClick={() => {
-                    setTempValue(value); // מחזיר לערך המקורי
-                    setIsEditing(false); // סוגר עריכה
+                    setTempValue(value); 
+                    setIsEditing(false); 
                   }}
                   className="text-red-500 hover:text-red-700 cursor-pointer"
                 />
@@ -214,12 +214,10 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         console.log("matchedIds", matchedIds);
 
 
-        setDietaryRestrictions(matchedIds); // ← שמירה של IDs
+        setDietaryRestrictions(matchedIds); 
         setGoogleId(userData.googleId || null);
 
-        // const allOptions = await fetchDietaryRestrictions();
-        // const namesOnly = allOptions.map((opt: any) => opt.name);
-        // setAllDietaryOptions(namesOnly);
+        
         setGoogleId(userData.googleId || null);
         setPassword(userData.passwordHash || null);
         console.log("googleId: ", userData.googleId, "password: ", userData.passwordHash);
@@ -392,14 +390,14 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
             <button
               onClick={() => {
                 Swal.fire({
-                  title: "Are you sure you want to remove the picture?",
-                  text: "You will reomve the picture from your account.",
+                  title: t('Profile.Are you sure you want to remove the picture?'),
+                  text: t('Profile.You will remove the picture from your account'),
                   icon: "warning",
                   showCancelButton: true,
                   confirmButtonColor: "#d33",
                   cancelButtonColor: "#3085d6",
-                  confirmButtonText: "Yes, remove it",
-                  cancelButtonText: "Cancel",
+                  confirmButtonText: t('Profile.Yes, remove it'),
+                  cancelButtonText: t('Profile.Cancel'),
                   background: "#fff",
                   color: "#333",
                   backdrop: `rgba(0,0,0,0.6)`,

@@ -526,6 +526,10 @@
     "unlink_google_success": "Google account unlinked successfully!",
     "unlink_google_error": "❌ Failed to unlink Google account",
     "logout": "Logout",
+    "Are you sure you want to remove the picture?": "Are you sure you want to remove the picture?",
+    "You will remove the picture from your account": "You will remove the picture from your account.",
+    "Yes, remove it": "Yes, remove it",
+    "Cancel": "Cancel",
     "logout_confirm": {
       "title": "Are you sure you want to log out?",
       "text": "You will be logged out and redirected to the home page.",
@@ -993,5 +997,21 @@
     "error_saving": "Error updating the plan",
     "save_failed": "Failed to save the plan: {{message}}",
     "save_success": "The update was saved successfully!"
+  },
+  "MangmentUser": {
+   "Error loading users": "Error loading users",
+   "Should I update a role?": "Should I update a role?",
+   "change the role of": "Change the role of",
+   "to": "to",
+   "Yes, update": "Yes, update",
+   "Cancellation": "Cancellation",
+   "The role has been updated!": "The role has been updated!",
+   "now he is": "Now he is",
+   "error!": "Error!",
+   "Something went wrong updating the role": "Something went wrong updating the role.",
+   "User list": "User List",
+   "Search by name": "Search by name...",
+   "Search by email": "Search by email...",
+   "Update role": "Update Role"
   }
 }
