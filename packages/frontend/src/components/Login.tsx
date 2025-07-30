@@ -1,34 +1,35 @@
 import React, { useState } from "react";
 import { useNavigate, useLocation } from 'react-router-dom';
-import { toast } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
-import { FaEnvelope, FaLock } from "react-icons/fa";
+import { FaEnvelope, FaLock, FaEye, FaEyeSlash } from "react-icons/fa";
 import styles from "../css/Login.module.css";
+import ForgotPasswordPage from "./ForgotPasswordPage";
 import LoginPage from "./LoginPage";
-import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { fetchAuthenticatedUser, loginUser } from "../services/usersService";
 import { useTranslation } from "react-i18next";
-// import AverageAttendeesCard from '../components/AverageAttendees';
 import { useAuth } from '../context/AuthContext';
 
 const UserIcon = FaEnvelope as React.FC;
 const UserIcon2 = FaLock as React.FC;
 const EyeIcon = FaEye as React.FC;
 const EyeSlashIcon = FaEyeSlash as React.FC;
+
 function Login() {
   const location = useLocation();
-
   const from = (location.state?.from?.pathname + location.state?.from?.search) || '/';
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [emailError, setEmailError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [showForgotForm, setShowForgotForm] = useState(false);
   const { t }: { t: (key: string) => string } = useTranslation();
   const navigate = useNavigate();
   const { login } = useAuth();
   const params = new URLSearchParams(window.location.search);
   const redirectPath = params.get("redirect");
+  
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
@@ -49,12 +50,11 @@ function Login() {
                 const fetchedUser = await fetchAuthenticatedUser();
                 login(fetchedUser);
                 console.log("Redirecting back to:", from);
-                if(from==='/')
-                {
+                if(from==='/') {
                   navigate('/AppHome');
-                }
-                else
+                } else {
                   navigate(from, { replace: true });
+                }
               } catch (err) {
                 console.error('Failed to fetch user:', err);
               }
@@ -64,10 +64,10 @@ function Login() {
       }
     } catch (error: any) {
       console.log(error.message);
-
       toast.error(error.message || "Something went wrong");
     }
   };
+
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setEmail(value);
@@ -75,12 +75,12 @@ function Login() {
   };
 
   return (
-
     <div className={styles.container}>
       <div className={styles.card}>
         <h1 className={styles.title}>{t('title')}</h1>
         <h2 className={styles.subtitle}>{t('Login.login')}</h2>
 
+        {/* טופס התחברות רגיל */}
         <form onSubmit={handleSubmit} className={styles.form}>
           <div>
             <label htmlFor="email" className={styles.label}>{t('Login.email')}</label>
@@ -129,7 +129,6 @@ function Login() {
             </div>
           </div>
 
-
           <button
             type="submit"
             disabled={!email || !password || !!emailError}
@@ -137,22 +136,38 @@ function Login() {
           >
             {t('Login.login')}
           </button>
-          {/* <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID!}> */}
-          <LoginPage />
-          {/* </GoogleOAuthProvider> */}
 
+          {/* הוספת LoginPage מהקוד השני */}
+          <LoginPage />
         </form>
 
+        {/* תיבת איפוס סיסמה מוצגת מתחת לטופס ההתחברות */}
+        {showForgotForm && (
+          <div className={styles.forgotBox}>
+            <ForgotPasswordPage />
+            <button
+              type="button"
+              className={styles.linkButton}
+              style={{ marginTop: "1rem" }}
+              onClick={() => setShowForgotForm(false)}
+            >
+              חזור להתחברות
+            </button>
+          </div>
+        )}
+
+        {/* כפתורים נוספים */}
         <p className={styles.linkText}>
           {t('Login.forgot_password')}{" "}
           <button
             type="button"
             className={styles.linkButton}
-            onClick={() => navigate("/changePassword")}
+            onClick={() => setShowForgotForm(true)}
           >
             {t('Login.change_here')}
           </button>
         </p>
+        
         <p className={styles.linkText}>
           {t('Login.create_account')}{" "}
           <button
@@ -164,7 +179,10 @@ function Login() {
           </button>
         </p>
       </div>
+
+      <ToastContainer position="top-center" autoClose={3000} aria-label="Toast notifications container" />
     </div>
   );
 }
+
 export default Login;
