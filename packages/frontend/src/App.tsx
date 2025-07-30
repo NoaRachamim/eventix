@@ -220,6 +220,8 @@ import JoinAccountPage from './components/Shabatix/JoinAccount';
 import Manage from './components/MealTrain/Manage';
 import ManageConnectionsScreen from './components/Shabatix/ManageConnectionsScreen';
 import Decision from './components/Shabatix/Decision'
+import ForgotPasswordPage from './components/ForgotPasswordPage';
+import ResetPasswordPage from './components/ResetPasswordPage';
 
 
 // :jigsaw: Context לשיתוף WebSocket
@@ -289,6 +291,8 @@ function App() {
               <Route path="/event/:id" element={<EventDetails />} />
               <Route path="/event/:eventId/menu" element={<MenuDisplay />} />
               <Route path="/menu/:eventId" element={<MenuDisplay />} />
+              <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+              <Route path="/reset-password" element={<ResetPasswordPage />} />
 
               {/* ראוטים של שבתון / מיקומים */}
               <Route path="/shareLocationFriends" element={<ShareLocationSecond />} />
