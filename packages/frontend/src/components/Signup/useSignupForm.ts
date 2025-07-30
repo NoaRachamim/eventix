@@ -1,12 +1,12 @@
-import { useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import * as yup from "yup";
-import { registerUser } from "../../services/authService";
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { useTranslation } from "react-i18next";
+import * as yup from "yup";
+import { registerUser } from "../../services/authService";
 
 export function useSignupForm(profileImageBase64: string, profileImageFile?: File | null) {
   const navigate = useNavigate();
@@ -89,7 +89,7 @@ export function useSignupForm(profileImageBase64: string, profileImageFile?: Fil
           localStorage.removeItem('eventSharedUrl');
           navigate(s);
         } else {
-          navigate('/events');
+          navigate('/AppHome');
         }
       }, 2000);
     } catch (error: any) {

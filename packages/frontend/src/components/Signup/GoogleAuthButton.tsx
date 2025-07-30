@@ -1,9 +1,8 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
 import { GoogleLogin } from "@react-oauth/google";
-import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
-import { registerWithGoogle, getAuthenticatedUser } from "../../services/authService";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import { getAuthenticatedUser, registerWithGoogle } from "../../services/authService";
 
 export function GoogleAuthButton() {
   const navigate = useNavigate();
@@ -18,7 +17,7 @@ export function GoogleAuthButton() {
           localStorage.setItem("currentUser", JSON.stringify(user));
 
           toast.success(t("signupForm.google.success"));
-          setTimeout(() => navigate("/events"), 2000);
+          setTimeout(() => navigate("/AppHome"), 2000);
         } else {
           toast.error(t("signupForm.google.emailExists"));
           setTimeout(() => navigate("/login"), 2000);
