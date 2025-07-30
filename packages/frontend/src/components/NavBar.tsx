@@ -85,7 +85,7 @@ function NavBar() {
         { to: "/AppHome", label: t("NavBar.Home_Button") },
         ...(user?.role === 'administrator' ? [
             { to: "/Analytics", label: t("NavBar.Analytics_Button") },
-            // { to: "/user_management", label: t("NavBar.User_Management_Button") }
+            { to: "/user_management", label: t("NavBar.User_Management_Button") }
         ] : []),
         { to: "/events", label: t("NavBar.Events_Button") },
         { to: "/shabbat", label: t("NavBar.Shabbat_Button") },

@@ -1,4 +1,4 @@
-import { User } from '@eventix/shared';
+import { User,UserRole } from '@eventix/shared';
 import { Response } from 'express';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
@@ -81,7 +81,7 @@ export async function getUserById(id: string): Promise<User | null> {
    }
 }
 //Function to create tokens and save them in a cookie
-export function setAuthCookies(res: Response, user: { id: string, email: string , role?: string}) {
+export function setAuthCookies(res: Response, user: { id: string, email: string , role?: UserRole}) {
    // Create an Access Token: Sign an access token (JWT)
    //containing the user ID and email, with a short validity.
    const accessToken = jwt.sign(
@@ -237,7 +237,7 @@ export async function verifyGoogleToken(idToken: string, res: Response): Promise
          }
          console.log(`[verifyGoogleToken] :bust_in_silhouette: User found in DB: ${user.name} (${user.id})`);
          // Creates access & refresh tokens and stores them in cookies
-         setAuthCookies(res, { id: user.id, email: user.email });
+         setAuthCookies(res, { id: user.id, email: user.email,role:user.role });
          return true;
       } catch (dbError) {
          console.error('[verifyGoogleToken]  DB error during user lookup:', dbError);
@@ -614,4 +614,13 @@ export async function updateAccountIdForUser (userId: string, accountId: string)
      throw new Error(error.message);
    }
  }
- 
+ export async function updateRoleForUser(userId: string, role: string): Promise<void> {
+  const { error } = await supabase
+    .from('users')
+    .update({ role })
+    .eq('id', userId);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+}

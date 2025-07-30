@@ -34,6 +34,7 @@ import MealTrainScreen from './components/MealTrain/MealTrainScreen';
 import MealTrainDetails from './components/MealTrain/MealTrainDetails';
 import MyMealInfo from './components/MealTrain/MyMealInfo';
 import MealTrainForm from './components/MealTrainForm';
+import MsnagmentUsers from './components/ManegmentUsers/ManagmentUsers';
 // i18n Configuration
 // :jigsaw: Context לשיתוף WebSocket
 export const SocketContext = createContext<WebSocket | null>(null);
@@ -127,9 +128,11 @@ function App() {
                 <ThemeProvider theme={theme}>
                   <CssBaseline />
                   <EventsList />
+                  
                 </ThemeProvider>
               } /> */}
               <Route path="/Analytics" element={<Analytics />} />
+              <Route path='/user_management' element={<MsnagmentUsers />} />'
               <Route path='/bar' element={<MonthlyActiveUsersByApp />} />
               <Route path="/general-statistics" element={<GeneralStatisticsCard />} />
               <Route path="/events-statistics" element={<EventStatisticsCard />} />

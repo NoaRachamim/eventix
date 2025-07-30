@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { putRequest, getRequest } from "../services/apiServices";
 import { toast } from "react-toastify";
+import { FaPlus, FaTimes } from "react-icons/fa";
+
 // טיפוסים
 interface BooleanNotificationPreferences {
   notify_joined_event: boolean;
@@ -119,18 +121,20 @@ export default function NotificationPreferencesModal({
                   ))}
                 </select>
                 <button
-                  className="text-red-500 font-bold"
+                  className="text-red-500 text-lg"
                   onClick={() => {
                     const updated = preferences.notify_reminder.filter((_, i) => i !== index);
                     setPreferences((prev) => ({ ...prev, notify_reminder: updated }));
                   }}
+                  aria-label="מחק תזכורת"
                 >
-                  :heavy_multiplication_x:
+                  <FaTimes />
                 </button>
+
               </div>
             ))}
             <button
-              className="mt-2 px-4 py-1 bg-green-600 text-white rounded hover:bg-green-700"
+              className="mt-2 px-4 py-1 bg-green-600 text-white rounded hover:bg-green-700 flex items-center gap-2"
               onClick={() =>
                 setPreferences((prev) => ({
                   ...prev,
@@ -138,7 +142,7 @@ export default function NotificationPreferencesModal({
                 }))
               }
             >
-              :heavy_plus_sign: הוסף תזכורת
+              <FaPlus /> הוסף תזכורת
             </button>
           </div>
         </div>
