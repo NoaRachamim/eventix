@@ -84,7 +84,7 @@ getAllEventsForUser: async (req: Request , res: Response) => {
     try {
       //ברגד שיהיה middleWare מסודר
       const userId = req.user?.userId;
-      //const userId = '04fc1787-e65f-43fc-bed9-4c6902d760ba'
+   console.log("req.user",req.user)
       const eventId = req.params.id
       // const userFlag=req.params?.flag? req.params.flag : false
       const checkAuth = req.query.checkAuth !== 'false';
@@ -294,7 +294,7 @@ createEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
     }
 
     // שלב עדכון האירוע
-    const updatedEvent = await updateEvent(eventId, updates, userId);
+    const updatedEvent = await updateEvent(eventId, updates, userId, userRole);
     const response: EventResponse = { success: true, data: updatedEvent };
     res.json(response);
   } catch (error: any) {
@@ -317,7 +317,7 @@ createEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
     console.log("userRole", userRole);
     
     try {
-      await deleteEvent(eventId, userId);
+      await deleteEvent(eventId, userId, userRole);
       res.status(204).send();
     } catch (error: any) {
       if (error.message === 'Event not found') {
