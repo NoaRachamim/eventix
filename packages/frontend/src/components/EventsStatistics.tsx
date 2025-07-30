@@ -6,6 +6,7 @@ import UserCreateEventCard from './UserCreateEventCard';
 
 import { useTranslation } from 'react-i18next';
 import EventDistributionChart from './EventDistributionChart';
+import MonthlyEventChart from './MonthlyEventChart';
 
 const EventStatisticsCard = () => {
     const { t }: { t: (key: string) => string } = useTranslation();
@@ -69,6 +70,7 @@ const EventStatisticsCard = () => {
                 }}
             >
                 <EventDistributionChart />
+                <MonthlyEventChart />
             </div>
         </div>
     );
