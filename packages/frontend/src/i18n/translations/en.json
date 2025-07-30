@@ -285,7 +285,8 @@
     "note_Margherita Pizza": "Pizza topped with tomato, mozzarella, and fresh basil"
   },
   "messages": {
-    "categoryUpdated": " Category updated successfully",
+    "categoryUpdatedTitle": "succeed",
+    "categoryUpdatedText": "The category was successfully updated to '{{name}}'.",
     "categoryDeletedTitle": "delete",
     "categoryDeletedText": "The category '{{name}}' was successfully deleted.",
     "updateFailed": " Failed to update category",
