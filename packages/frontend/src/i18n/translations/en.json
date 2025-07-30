@@ -652,7 +652,6 @@
     "kosher": "Kosher",
     "vegan": "Vegan"
   },
- 
   "Template": {
     "create_event": "Create Event",
     "choose_template": "Choose a Template",
@@ -736,74 +735,71 @@
     "no_location_alert": "Please select a location",
     "load_error": "Failed to load locations. Please try again later."
   },
-  
-   
-    "MealEventView": {
-      "titleMealInvitation": "Go to the meal invitation screen",
-      "join_meal": "Join this meal",
-      "decline_meal": "No thanks",
-      "meal_menu": "Meal Menu",
-      "participants_list": "Participants List",
-      "dish_name": "Dish Name",
-      "dish_brought_by": "Brought By",
-      "participant_name": "Participant Name",
-      "participant_diet": "Dietary Restriction",
-      "none": "—",
-      "error_prefix": "Error",
-      "Unknown error": "An error occurred",
-      "join_success_message": "🎉 You've joined successfully! A confirmation email has been sent...",
-      "joining_loading": "Joining...",
-      "waitlist_message": "⏳ This event is currently full. You've been added to the waitlist, and we'll email you when there's room. Redirecting to the event page in 10 seconds...",
-      "event_details": "Event Details",
-      "dietary_restrictions": "Dietary Restrictions",
-      "starters": "Starters",
-      "main_course": "Main Course"
-    },
-    "LocationModal": {
-      "editTitle": "Edit Location",
-      "addTitle": "Add New Location",
-      "name": "Name",
-      "address": "Address",
-      "street": "Street",
-      "houseNumber": "House Number",
-      "city": "City",
-      "type": "Location Type",
-      "selectType": "Select type",
-      "home": "🏠 Home",
-      "parents": "👨‍👩‍👧‍👦 Parents",
-      "inlaws": "👰 In-laws",
-      "friends": "👥 Friends",
-      "other": "📍 Other",
-      "save": "Save",
-      "update": "Update"
-    },
-    "Errors": {
-      "unauthorized": "Access is denied for unauthenticated users. Please log in to continue.",
-      "users": "An error occurred while loading users. Please try again later.",
-      "locations": "An error occurred while loading locations. Please try again.",
-      "general": "An unexpected error occurred. Please try again or contact support."
-    },
-    "Success": {
-      "locationSaved": "📍 Location saved successfully!",
-      "locationUpdated": "📍 Location updated successfully!"
-    },
-    "Validation": {
-      "required": "Please fill in all fields",
-      "house_number_numeric": "House number must be numeric only",
-      "address_must_contain_number": "Address must contain a house number"
-    },
-    "MonthlyActiveUsersCard": {
-      "title": "Monthly Active Users",
-      "description": "Number of users active this month"
-    },
-    "common": {
-      "loading": "Loading",
-      "error": "Error",
-      "failedToFetchData": "Failed to fetch data",
-      "unexpectedError": "An unexpected error occurred",
-      "noData": "No data available"
-    },
-
+  "MealEventView": {
+    "titleMealInvitation": "Go to the meal invitation screen",
+    "join_meal": "Join this meal",
+    "decline_meal": "No thanks",
+    "meal_menu": "Meal Menu",
+    "participants_list": "Participants List",
+    "dish_name": "Dish Name",
+    "dish_brought_by": "Brought By",
+    "participant_name": "Participant Name",
+    "participant_diet": "Dietary Restriction",
+    "none": "—",
+    "error_prefix": "Error",
+    "Unknown error": "An error occurred",
+    "join_success_message": "🎉 You've joined successfully! A confirmation email has been sent...",
+    "joining_loading": "Joining...",
+    "waitlist_message": "⏳ This event is currently full. You've been added to the waitlist, and we'll email you when there's room. Redirecting to the event page in 10 seconds...",
+    "event_details": "Event Details",
+    "dietary_restrictions": "Dietary Restrictions",
+    "starters": "Starters",
+    "main_course": "Main Course"
+  },
+  "LocationModal": {
+    "editTitle": "Edit Location",
+    "addTitle": "Add New Location",
+    "name": "Name",
+    "address": "Address",
+    "street": "Street",
+    "houseNumber": "House Number",
+    "city": "City",
+    "type": "Location Type",
+    "selectType": "Select type",
+    "home": "🏠 Home",
+    "parents": "👨‍👩‍👧‍👦 Parents",
+    "inlaws": "👰 In-laws",
+    "friends": "👥 Friends",
+    "other": "📍 Other",
+    "save": "Save",
+    "update": "Update"
+  },
+  "Errors": {
+    "unauthorized": "Access is denied for unauthenticated users. Please log in to continue.",
+    "users": "An error occurred while loading users. Please try again later.",
+    "locations": "An error occurred while loading locations. Please try again.",
+    "general": "An unexpected error occurred. Please try again or contact support."
+  },
+  "Success": {
+    "locationSaved": "📍 Location saved successfully!",
+    "locationUpdated": "📍 Location updated successfully!"
+  },
+  "Validation": {
+    "required": "Please fill in all fields",
+    "house_number_numeric": "House number must be numeric only",
+    "address_must_contain_number": "Address must contain a house number"
+  },
+  "MonthlyActiveUsersCard": {
+    "title": "Monthly Active Users",
+    "description": "Number of users active this month"
+  },
+  "common": {
+    "loading": "Loading",
+    "error": "Error",
+    "failedToFetchData": "Failed to fetch data",
+    "unexpectedError": "An unexpected error occurred",
+    "noData": "No data available"
+  },
   "backToEvent": {
     "buttonText": "Back to Event"
   },
@@ -844,8 +840,6 @@
     "link_copied": "Link copied to clipboard!",
     "profile": "Shabbat profile"
   },
- 
- 
   "MyMealTrain": {
     "my_meal_trains": "My Meal Trains",
     "create_meal_train": "Create Meal Train",
@@ -856,7 +850,7 @@
     "meal_trains": "Meal Trains",
     "no_meal_trains": "No meal trains available",
     "try_filtering": "Try filtering another way or create a new one",
-    "search_placeholder": "Search by last name",
+    "search_placeholder": "Type to search meal trains",
     "loading": "Loading meal trains...",
     "error_loading_mealTrain": "Error load MealTrains"
   },
@@ -890,7 +884,8 @@
     "role": {
       "admin": "Admin",
       "volunteer": "Volunteer",
-      "viewer": "Viewer"
+      "viewer": "Viewer",
+      "admin_volunteer": "Admin/Volunteer"
     },
     "date": "Date",
     "meal_description": "Meal Description",
@@ -908,7 +903,8 @@
     "send_emails_success_text": "The email was successfully sent to all volunteers.",
     "send_emails_cancel_text": "The action was canceled.",
     "send_emails_error": "Error",
-    "send_emails_error_text": "An error occurred while sending the emails."
+    "send_emails_error_text": "An error occurred while sending the emails.",
+    "you_provided": "You provided at"
   },
   "MealTrainDetails": {
     "mealTrain_details": "Meal Train Details",
@@ -932,7 +928,6 @@
       "serverError": "Error submitting to server"
     }
   },
- 
   "ShareLocationSecond": {
     "headerTitle": "Share Location Plans",
     "step": "Step",
@@ -988,7 +983,6 @@
       "loadingAccountName": "An error occurred while loading the account name"
     }
   },
- 
   "shabbatMainAcreen": {
     "going": "going",
     "maybe": "maybe",
@@ -1055,7 +1049,6 @@
     "save_locations": "Save Locations",
     "skip_for_now": "Skip for now"
   },
-  
   "ShowMenu": {
     "removeU": "Are you sure you want to leave the event?",
     "removeAttendee": "Are you sure you want to remove {{name}}?",
@@ -1083,8 +1076,6 @@
       "description": "Number of synced plans for this week"
     }
   },
- 
- 
   "InvitePartnersShabbat": {
     "invite_family_member": "Invite Family Member",
     "invite_sarah_to_join": "Invite Sarah to join",
@@ -1153,7 +1144,6 @@
     "available": "available",
     "occupied": "occupied"
   },
- 
   "Decision": {
     "parasha": "{{parasha}}",
     "title": "Where will you be this Shabbat?",

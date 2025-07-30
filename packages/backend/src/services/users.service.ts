@@ -7,6 +7,7 @@ import { OAuth2Client } from 'google-auth-library';
 //A library that enables the creation and validation of JSON Web Tokens in JavaScript.
 import jwt from 'jsonwebtoken';
 import nodemailer from 'nodemailer';
+import { sendMail } from './email.Service';
 //JWT_SECRET is the secret key used to sign and verify JWT tokens.
 const JWT_SECRET = process.env.JWT_SECRET;
 // ACCESS_TOKEN_EXPIRES_IN defines the expiration time of an access token.
@@ -291,29 +292,18 @@ export async function updateUser(id: string,
 export function isStrongPassword(password: string): boolean {
    return /^(?=.*[A-Z])(?=.*[\W_]).{8,}$/.test(password);
 }
+
 export async function sendPasswordChangeEmail(email: string) {
-   const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-         user: process.env.EMAIL_USER,
-         pass: process.env.EMAIL_PASS,
-      },
-   });
-   const mailOptions = {
-      from: process.env.EMAIL_USER,
-      to: email,
-      subject: 'Password Changed',
-      text: 'Your password was successfully changed.' +
-         'If you did not perform this action, please contact support immediately.'
-   };
-   try {
-      const info = await transporter.sendMail(mailOptions);
+   const subject = `Password Changed`;
+   const text = `Your password was successfully changed.
+   If you did not perform this action, please contact support immediately.`;
+   const result = await sendMail(email, subject, text);
+   if (result) {
       console.log(`Password change confirmation sent to ${email}`);
-      console.log('Email sent:', info.response);
-   } catch (err) {
-      console.error('Failed to send email:', err);
+   } else {
+      console.error(`Failed to send password change confirmation to ${email}`);
    }
-}
+};
 export async function updateUserPasswordHashById(userId: string
    , newHash: string) {
    try {

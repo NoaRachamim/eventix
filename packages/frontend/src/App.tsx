@@ -243,10 +243,12 @@ function App() {
   }, [i18n.language]);
 
   useEffect(() => {
-    const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
-    const wsHost = `${wsProtocol}${process.env.REACT_APP_BACKEND_WS_URL}` || `${wsProtocol}${window.location.host}`;
-    console.log("wsHost: ", wsHost);
-    const ws = new WebSocket(wsHost);
+    // const wsProtocol = window.location.protocol === "https:" ? "wss://" : "ws://";
+    // const wsHost = `${wsProtocol}${process.env.REACT_APP_BACKEND_WS_URL}` || `${wsProtocol}${window.location.host}`;
+    // console.log("wsHost: ", wsHost);
+    // const ws = new WebSocket(wsHost);
+    const ws = new WebSocket('ws://localhost:8080');
+
     console.log("ws: ", ws);
 
     ws.onopen = () => {
