@@ -8,7 +8,7 @@ export interface EventCardProps {
   onClick?: (event: Event) => void;
   onDelete?: (id: string) => void;
   isOrganizer?: boolean;
-    currentUserId?: string | null;
+  currentUserId?: string | null;
 }
 
 

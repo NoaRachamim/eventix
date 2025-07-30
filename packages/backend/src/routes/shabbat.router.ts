@@ -9,8 +9,6 @@ router.get('/', authMiddleware, shabbatController.getAllShabbat);
 router.get('/decision', shabbatController.getShabbatDecision);
 router.get('/decision', authMiddleware, shabbatController.getShabbatDecision);
 router.post('/plan', authMiddleware, shabbatController.savePlan);
-
-
 router.get('/analytics/weekly-active',analyticsController.getWeeklyActiveAccounts);
 
 //לצורך בדיקות- להחליף בין השורות

@@ -20,23 +20,11 @@
     "description": "מספר חשבונות שקבעו תוכנית בשבוע האחרון"
   },
   "LoginPage": {
-    "success": "ההרשמה הצליחה! אתה מועבר לדף האירועים שלך",
+    "success": "ההתחברות הצליחה! אתה מועבר לדף הבית",
     "notRegistered": "אינך רשום דרך גוגל. כדי להתחבר, אנא שנה את הגדרות הפרופיל שלך.",
     "userNotFound": "המשתמש אינו קיים. ממשיך להרשמה...",
     "verifyError": "שגיאה באימות אסימון גוגל",
     "unexpectedError": "שגיאה בלתי צפויה"
-  },
-  "Decision": {
-    "parasha": "{{parasha}}",
-    "title": "איפה להיות בשבת הזו?",
-    "count_people": "{{count}} אנשים מתכננים להיות כאן",
-    "priority_people": "⭐ אנשים בעדיפות",
-    "other_people": "חברים נוספים",
-    "confirm_button": "אשרו: נהיה ב{{location}}",
-    "maybe_button": "אולי: אולי ב{{location}}",
-    "no_data": "אין נתוני שבת להצגה.",
-    "error_saving": "שגיאה בעדכון התכנון",
-    "save_failed": "שגיאה בשמירת התוכנית: {{message}}"
   },
   "Analytics": {
     "title_general": "סטטיסטיקות כלליות",
@@ -48,21 +36,21 @@
     "title_meals": "סטטיסטיקות ארוחות",
     "description_meals": "צפה בנתונים ובסטטיסטיקות של הארוחות"
   },
-  "AnalyticsCard": {
-    "CompletedEventsCard": {
-      "title": "אירועים שהושלמו",
-      "description": "מספר אירועים שהסתיימו בהצלחה"
-    },
-    "CreatedManyEventsCard": {
-      "title": "משתמשים מנהלי אירועים",
-      "description": "מספר המשתמשים שיצרו יותר מ-2 אירועים"
-    },
-    "EventsCreatedThisMonth": {
-      "fetch_error": "שגיאה באחזור אירועים",
-      "title": "אירועים שנוצרו",
-      "description": "מספר האירועים שנוצרו החודש"
-    }
+ "AnalyticsCard": {
+  "CompletedEventsCard": {
+    "title": "אירועים שהושלמו",
+    "description": "מספר אירועים שהסתיימו בהצלחה"
   },
+   "CreatedManyEventsCard":{
+    "title":"משתמשים מנהלי אירועים",
+    "description":"מספר המשתמשים שיצרו יותר מ-2 אירועים"
+  },
+  "EventsCreatedThisMonth": {
+    "fetch_error": "שגיאה באחזור אירועים",
+    "title": "אירועים שנוצרו",
+    "description": "מספר האירועים שנוצרו החודש"
+  }
+ }, 
   "Login": {
     "email": "מייל",
     "password": "סיסמה",
@@ -951,6 +939,21 @@
     "checklist_ready_to_share": "מוכנים לשיתוף עם חברים",
     "start_planning_button": "התחילו לתכנן את השבת הזו"
   },
+  "MealTrainJoin": {
+    "invit": "הוזמנתם לרכבת ארוחות",
+    "join__message": "חבר שלכם הזמין אתכם להצטרף לרכבת ארוחות ולעזור למשפחה הזקוקה לתמיכה",
+    "family": "משפחת",
+    "days": "ימים",
+    "childrens": "ילדים",
+    "adults": "מבוגרים",
+    "preferreddelivery": "משלוח מועדף",
+    "notDlivery": "No delivery time selected",
+    "wantsHelp": "רוצה לעזור!",
+    "seeDetails": "רק לראות פרטים",
+    "chooseDate": "בחרו תאריך",
+    "available": "זמין",
+    "occupied": "תפוס"
+  },
   "ShowMenu": {
     "removeU": "האם אתה בטוח שברצונך לעזוב את האירוע?",
     "removeAttendee": " האם אתה בטוח שברצונך להסיר את {{name}}?",
@@ -965,5 +968,18 @@
     "title": "סה\"כ מתנדבים החודש",
     "description": "מספר המתנדבים שהתנדבו החודש",
     "error": "אירעה שגיאה בעת שליפת מתנדבים"
+  },
+  "Decision": {
+    "parasha": "{{parasha}}",
+    "title": "איפה להיות בשבת הזו?",
+    "count_people": "{{count}} אנשים מתכננים להיות כאן",
+    "priority_people": ":star: אנשים בעדיפות",
+    "other_people": "חברים נוספים",
+    "confirm_button": "אשרו: נהיה ב{{location}}",
+    "maybe_button": "אולי: אולי ב{{location}}",
+    "no_data": "אין נתוני שבת להצגה.",
+    "error_saving": "שגיאה בעדכון התכנון",
+    "save_failed": "שגיאה בשמירת התוכנית: {{message}}",
+    "save_success": "העדכון נשמר בהצלחה!"
   }
 }

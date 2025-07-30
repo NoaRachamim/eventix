@@ -216,6 +216,43 @@ meal_trains_date:{
       app_name: 'appName',
     } as const,
   },
+mealTrains:{
+  toSnake: {
+     id: 'id',
+    name: 'name',
+    address: 'address',
+    startDate: 'start_date',
+    endDate: 'end_date',
+    peopleCount: 'people_count',
+    adults: 'adults',
+    childrens: 'childrens',
+    dietaryInfo: 'dietary_info',
+    deliveryTime: 'delivery_time',
+    adminUserId: 'admin_user_id',
+    shareToken: 'share_token',
+    createdAt: 'created_at',
+    Image: 'Image',
+
+    } as const,
+    toCamel: {
+      id: 'id',
+      name: 'name',
+      address: 'address',
+      start_date: 'startDate',
+      end_date: 'endDate',
+      people_count: 'peopleCount',
+      adults: 'adults',
+      childrens: 'childrens',
+      dietary_info: 'dietaryInfo',
+      delivery_time: 'deliveryTime',
+      admin_user_id: 'adminUserId',
+      share_token: 'shareToken',
+      created_at: 'createdAt',
+      Image: 'Image',
+    } as const,
+    
+}
+
 };
 
 

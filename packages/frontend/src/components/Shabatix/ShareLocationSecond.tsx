@@ -81,6 +81,8 @@ const ShareLocationSecond: React.FC = () => {
   const [selectedLocation, setSelectedLocation] = useState<string>('');
   const [location_id, setLocationId] = useState<string>('');
   const [accountIdB, setAccountIdB] = useState<string>('');
+
+  
   useEffect(() => {
     const fetchData = async () => {
       const accountId = searchParams.get("account_id");
