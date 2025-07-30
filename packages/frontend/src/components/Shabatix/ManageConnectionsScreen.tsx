@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { deleteRequest } from '../../services/apiServices';
 import { getLocationShares } from '../../services/shabbatService';
+import { toast } from 'react-toastify';
 
 type Connection = {
   account_b: {
@@ -52,7 +53,8 @@ const ManageConnectionsScreen = () => {
       setConnections((prev) =>
         prev.filter((conn) => conn.account_b.id !== accountBId)
       );
-      alert(t('ManageConnections.removed'));
+      // alert(t('ManageConnections.removed'));
+      toast.success(t('ManageConnections.removed'));
     } catch (err) {
       console.error('Failed to remove connection:', err);
     }
