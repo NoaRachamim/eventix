@@ -37,7 +37,8 @@ export async function getAllEvents(page = 1, limit = 5): Promise<{
   const { data, error, count } = await supabase
     .from(tableName)
     .select('*', { count: 'exact' })
-    .order('datetime', { ascending: true })
+    // .order('datetime', { ascending: true })
+    .order('created_at', { ascending: false })
     .range(from, to);
   if (error) throw new Error(error.message);
   const mapped = (data || []).map(row => mapKeys<Event>(row, toCamel as unknown as Record<string, keyof Event>));
@@ -718,7 +719,7 @@ export async function getUserEventsWithFilter(
       .from('events')
       .select('*')
       .in('id', eventIds)
-      .order('created_at', { ascending: true });
+      .order('created_at', { ascending: false });
 
     if (eventsError) {
       return { success: false, data: [], error: eventsError.message };
