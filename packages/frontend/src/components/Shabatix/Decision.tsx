@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { savePlan } from "../../services/shabbatService";
+import { toast } from "react-toastify";
 
 type Person = {
   name: string;

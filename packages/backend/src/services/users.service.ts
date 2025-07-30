@@ -449,6 +449,85 @@ export const saveImageUrl = async (userId: string, imageUrl: string) => {
    }
    return data;
 }
+
+export async function getUserIdByEmail(email: string): Promise<string | null> {
+   const { data, error } = await supabase
+      .from("users")
+      .select("id")
+      .eq("email", email)
+      .single();
+   if (error || !data) return null;
+   return data.id;
+}
+
+// מחיקת טוקן קודם
+export async function deleteVerificationToken(userId: string) {
+   console.log("I am in deleteVerificationToken function");
+   
+   await supabase.from("email_verification").delete().eq("user_id", userId);
+}
+
+// יצירת טוקן חדש
+export async function insertVerificationToken(userId: string, token: string, expiresInMs: number,from:string) {
+   await supabase.from("email_verification").update({
+      token,
+      created_at: new Date().toISOString(),
+      expires_at: new Date(Date.now() + expiresInMs).toISOString(),
+      from:from
+   }).eq('user_id', userId);
+}
+
+// NEW: Insert user to email verification table with empty token fields
+export async function insertUserToEmailV(userId: string,from:string) {
+   console.log("I am in insertUserToEmailVerify function:",from);
+   
+    const{ error}=await supabase.from("email_verification").upsert({
+      user_id: userId,
+      token: null,
+      created_at: null,
+      expires_at: null,
+      from:from
+   });
+
+   if (error) {
+      console.error("Error inserting user to email verification:", error);
+      throw error;
+   }
+}
+
+
+// בדיקת טוקן
+export async function isValidVerificationToken(userId: string, token: string): Promise<boolean> {
+   console.log("I am in isValidVerificationToken function",userId);
+   const { data } = await supabase
+      .from("email_verification")
+      .select("*")
+      .eq("user_id", userId)
+      .eq("token", token)
+      .gt("expires_at", new Date().toISOString());
+      console.log("data in token",data)
+   return !!(data && data.length > 0);
+}
+export const checkUserIdExists = async (userId: string): Promise<string | undefined> => {
+  console.log("checkUserIdExists called with userId:", userId);
+  
+  const { data, error } = await supabase
+    .from('email_verification')
+    .select('from')
+    .eq('user_id', userId)
+    .single(); // עדיין נשאיר את .single() כאן כדי להחזיר שורה אחת
+
+  // אם יש שגיאה, נבדוק אם היא נובעת ממחסור בשורות
+  if (error && error.code !== 'PGRST116') {
+    console.error('Error executing query', error);
+    throw new Error('Database query failed');
+  }
+
+  // מחזירים את הערך של 'from' אם קיים, אחרת מחזירים undefined
+  return data ? data.from : undefined;
+};
+
+
 export const getUserDietaryRestrictions = async (userId: string) => {
    console.log("userId:", userId); // האם הוא undefined?
 
@@ -562,38 +641,56 @@ export const getAccount = async (userId: string | null) => {
    }
    return { accountId: data[0]?.account_id };
 };
+export const updateUserEmail = async (userId: string, email: string): Promise<boolean> => {
+  const { data, error } = await supabase
+    .from('users') // הנח שהשם של הטבלה הוא 'users'
+    .update({ email: email })
+    .eq('id', userId);
+
+  if (error) {
+    console.error('Error updating email', error);
+    return false; // מחזירים false במקרה של שגיאה
+  }
+
+  return true; // מחזירים true אם העדכון הצליח
+};
 //פונקציה להחזרת מזהה חשבון לפי מזהה משתמש
-export async function getAccountIdByUserId(userId: string): Promise<string | null> {
-   try {
-      const { data, error } = await supabase
-         .from('users')
-         .select('account_id')
-         .eq('id', userId)
-         .single(); // שימוש ב-single() כי אנו מצפים לתוצאה אחת בלבד
-
-      if (error) {
-         // אם השגיאה היא "לא נמצא", נחזיר null במקום לזרוק שגיאה
-         if (error.code === 'PGRST116') { // PGRST116 הוא קוד שגיאה של Supabase ל"לא נמצא"
-            console.warn(`[getAccountIdByUserId] No user found with ID: ${userId}`);
-            return null;
-         }
-         console.error(`[getAccountIdByUserId] Error fetching account_id for user ${userId}:`, error.message);
-         throw new Error(`Failed to retrieve account ID for user ${userId}: ${error.message}`);
-      }
-
-        // וודא ש-data קיים וש-account_id אינו null או undefined
-        if (data && data.account_id) {
-            return data.account_id;
-        } else {
-            console.warn(`[getAccountIdByUserId] User ${userId} found but has no account_id.`);
-            return null; // או לזרוק שגיאה אם account_id הוא חובה
-        }
-    } catch (error: any) {
-        console.error('[getAccountIdByUserId] Unexpected error:', error.message || error);
-        throw error;
+export const getAccountIdByUserId = async (userId: string): Promise<string | ''> => {
+    const { data, error } = await supabase
+      .from('users')
+      .select('account_id')
+      .eq('id', userId)
+      .single();
+    if (error || !data) {
+      throw new Error('account not found for this user');
     }
+    return data.account_id;
+};
+
+//       if (error) {
+//          // אם השגיאה היא "לא נמצא", נחזיר null במקום לזרוק שגיאה
+//          if (error.code === 'PGRST116') { // PGRST116 הוא קוד שגיאה של Supabase ל"לא נמצא"
+//             console.warn(`[getAccountIdByUserId] No user found with ID: ${userId}`);
+//             return null;
+//          }
+//          console.error(`[getAccountIdByUserId] Error fetching account_id for user ${userId}:`, error.message);
+//          throw new Error(`Failed to retrieve account ID for user ${userId}: ${error.message}`);
+//       }
+
+//         // וודא ש-data קיים וש-account_id אינו null או undefined
+//         if (data && data.account_id) {
+//             return data.account_id;
+//         } else {
+//             console.warn(`[getAccountIdByUserId] User ${userId} found but has no account_id.`);
+//             return null; // או לזרוק שגיאה אם account_id הוא חובה
+//         }
+//     } catch (error: any) {
+//         console.error('[getAccountIdByUserId] Unexpected error:', error.message || error);
+//         throw error;
+//     }
+// }
     
-}
+
 export async function updateAccountIdForUser (userId: string, accountId: string): Promise<void>  {
    const { error } = await supabase
      .from('users')

@@ -1,13 +1,13 @@
 import { Request, Response } from 'express';
 import { getAllEventsForUser, getUserEventsWithFilter } from '../services/events.service';
-import { MealType } from '@eventix/shared';
+
 
 
 
 import { countUsersWithMoreThanTwoEvents, createEvent, createEventShareLink, deleteEvent, getAllEvents, getCompletedEvents, getEventAttendees, getEventById, getEventPreviewHtml, getEventsCreatedThisMonth, getMonthlyEventCreationStats, getParticipantOfEvent, handleJoinEvent, updateEvent } from '../services/events.service';
 // import { EventsResponse, EventResponse, AttendeesResponse, UserEvent } from '@eventix/shared/src/types';
 // import { getAllEvents, getEventAttendees, getEventById, handleJoinEvent, createEvent, getParticipantOfEvent, updateEvent,deleteEvent } from '../services/events.service';
-import { AttendeesResponse, EventResponse, EventsResponse, UserEvent } from '@eventix/shared';
+import { AttendeesResponse, EventResponse, EventsResponse, MealType, UserEvent } from '@eventix/shared';
 
 import fs from 'fs';
 import { JwtPayload } from 'jsonwebtoken';
@@ -494,4 +494,8 @@ export const eventsController = {
     }
   },
 
+  
+
+ 
 };
+

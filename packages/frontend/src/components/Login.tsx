@@ -6,7 +6,7 @@ import { FaEnvelope, FaLock } from "react-icons/fa";
 import styles from "../css/Login.module.css";
 import LoginPage from "./LoginPage";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import { fetchAuthenticatedUser, loginUser } from "../services/usersService";
+import { fetchAuthenticatedUser, loginUser ,existUserInEmailVerify} from "../services/usersService";
 import { useTranslation } from "react-i18next";
 // import AverageAttendeesCard from '../components/AverageAttendees';
 import { useAuth } from '../context/AuthContext';
@@ -34,40 +34,41 @@ function Login() {
     try {
       const loginSuccessful = await loginUser(email, password);
       if (loginSuccessful) {
-        toast.success(t('Login.login_successful'));
-        setTimeout(() => {
-          const s = localStorage.getItem('eventSharedUrl');
-          if (redirectPath) {
-            navigate(redirectPath);
-          } else
-          if (s != null) {
-            localStorage.removeItem('eventSharedUrl');
-            navigate(s);
+        // הצגת ההודעה על הצלחה
+
+        try {
+          const user = await fetchAuthenticatedUser();
+          const userId = user.id;
+          const response = await existUserInEmailVerify(userId);
+          console.log("I am in login", response);
+          if (response==="signup") {
+            navigate("/verify");
           } else {
-            (async () => {
-              try {
-                const fetchedUser = await fetchAuthenticatedUser();
-                login(fetchedUser);
-                console.log("Redirecting back to:", from);
-                if(from==='/')
-                {
-                  navigate('/AppHome');
-                }
-                else
-                  navigate(from, { replace: true });
-              } catch (err) {
-                console.error('Failed to fetch user:', err);
+            // לאחר שההודעה הוצגה, נעבור לעמוד EVENTS
+            toast.success("Login successful!");
+
+            setTimeout(async () => {
+              const s = localStorage.getItem('eventSharedUrl');
+              if (s != null) {
+                localStorage.removeItem('eventSharedUrl');
+                navigate(s);
+              } else {
+                navigate('/events');
               }
-            })();
+            }, 3000);
           }
-        }, 1000);
+        } catch (error: any) {
+          toast.error("Error fetching user data. Please try again.");
+        }
       }
+      // המתנה של שנייה לפני המעבר לעמוד
+
     } catch (error: any) {
       console.log(error.message);
-
       toast.error(error.message || "Something went wrong");
     }
   };
+
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setEmail(value);
