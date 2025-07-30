@@ -80,10 +80,16 @@ export default function Decision() {
               : loc
           )
         );
-        window.alert(t("Decision.save_success") || "העדכון נשמר בהצלחה!");
+        // window.alert(t("Decision.save_success") || "העדכון נשמר בהצלחה!");
+        toast.success(t("Decision.save_success") || "העדכון נשמר בהצלחה!");
         back(); // ניווט חזרה לאחר אישור ההודעה
       } else {
-        window.alert(
+        // window.alert(
+        //   (t("Decision.save_failed")
+        //     .replace("{{message}}", result.message || t("Decision.error_saving"))) ||
+        //     "שגיאה בשמירת הנתונים"
+        // );
+        toast.error(
           (t("Decision.save_failed")
             .replace("{{message}}", result.message || t("Decision.error_saving"))) ||
             "שגיאה בשמירת הנתונים"
@@ -91,7 +97,8 @@ export default function Decision() {
       }
     } catch (error) {
       console.error("שגיאה בשמירת התוכנית:", error);
-      window.alert(t("Decision.error_saving") || "שגיאה בעדכון התכנון");
+      // window.alert(t("Decision.error_saving") || "שגיאה בעדכון התכנון");
+      toast.error(t("Decision.error_saving") || "שגיאה בעדכון התכנון");
     }
   };
 

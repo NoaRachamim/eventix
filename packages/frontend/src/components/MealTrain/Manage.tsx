@@ -344,11 +344,13 @@ const Manage = () => {
 
             const response = await MealTrainService.sendUpdateToVolunteers(mealTrainId, updateMessage);
 
-            alert("ההודעה נשלחה בהצלחה!");
+            // alert("ההודעה נשלחה בהצלחה!");
+            toast.success("ההודעה נשלחה בהצלחה!");
             setUpdateModalOpen(false);
         } catch (error) {
             console.error("שגיאה בשליחת המייל :", error);
-            alert("אירעה שגיאה בעת שליחת ההודעה.");
+            // alert("אירעה שגיאה בעת שליחת ההודעה.");
+            toast.error("אירעה שגיאה בעת שליחת ההודעה.");
         }
     };
 
