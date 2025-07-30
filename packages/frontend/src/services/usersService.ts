@@ -1,4 +1,4 @@
-import { DietaryRestriction, User } from '@eventix/shared';
+import { DietaryRestriction,User } from '@eventix/shared';
 import { getRequest, postRequest, putRequest, deleteRequest } from './apiServices';
 
 interface UserResponse {
@@ -43,6 +43,33 @@ interface EventDistributionResponse {
   '21-50': number;
   '50+': number;
 }
+// טיפוס למשתמש
+
+
+// שליפת כל המשתמשים
+export const fetchAllUsers = async (): Promise<User[]> => {
+  try {
+    const response = await getRequest<{ success: boolean; data: User[] }>('/users');
+    return response.data; // ✅ קח את המערך מתוך `data`
+  } catch (error) {
+    console.error('שגיאה בשליפת המשתמשים:', error);
+    throw new Error('שגיאה בשליפת המשתמשים');
+  }
+};
+
+// עדכון תפקיד של משתמש
+export const updateUserRole = async (userId: string, newRole: 'user' | 'administrator'): Promise<{ success: boolean }> => {
+  try {
+    const response = await putRequest<{ success: boolean }>(`/users/update-role/${userId}`, {
+      role: newRole,
+    });
+    return response;
+  } catch (error) {
+    console.error('שגיאה בעדכון תפקיד:', error);
+    throw new Error('שגיאה בעדכון תפקיד');
+  }
+};
+
 export const changePassword = async (userId: string, oldPassword: string, newPassword: string): Promise<ChangePasswordResponse> => {
   return await postRequest<ChangePasswordResponse>('users/changePassword', { userId, oldPassword, newPassword });
 };
@@ -81,16 +108,40 @@ export const updateUser = async (id: string, name: string, email: string,
     if (response.success) {
       return true;
     } else {
-      throw new Error(response.error || 'Update failed');
+      throw new Error(response.message || 'Update failed');
     }
   } catch (error: any) {
     console.error("Update error:", error);
-    if (error.response && error.response.data && error.response.data.error) {
-      throw new Error(error.response.data.error);
+    if (error.response && error.response.data && error.response.data.message) {
+      throw new Error(error.response.data.message);
     }
     throw new Error('Something went wrong');
   }
 };
+
+export const updateUserEmail = async (id: string, email: string): Promise<boolean> => {
+  try {
+    console.log("Updating user email:", id, email);
+    const response = await putRequest<UserResponse>('/users/update-email', { userId: id, email });
+    console.log("response", response);
+    
+    if (response.success) {
+      return true; // מחזירים true במקרה של הצלחה
+    } else {
+      throw new Error(response.error || 'Email update failed');
+    }
+  } catch (error: any) {
+    console.error("Update error:", error);
+    throw new Error('Something went wrong');
+  }
+};
+
+
+
+
+
+
+
 // export const getMyProfile = async (): Promise<UserProfile> => {
 //   const response = await getRequest<UserResponse>('users/me');
 //   console.log('Response from /users/me:', response);
@@ -161,7 +212,7 @@ export const deleteAccount = async (id: string): Promise<boolean> => {
   }
 
 };
-export const sendAccountDeletedEmail = async (
+export const sendEmail = async (
   to: string,
   subject: string,
   text: string
@@ -176,12 +227,72 @@ export const sendAccountDeletedEmail = async (
     console.error("Failed to send account deleted email:", error);
     return false;
   }
+
 };
+
+
+export async function sendVerificationCode(
+  userId: string,
+  email: string,
+  subject: string ,
+  text: string ,
+  from:string,
+): Promise<boolean> {
+  console.log("servise email:", email);
+  const data = await postRequest<{ success: boolean; message?: string; error?: string }>(
+    "users/send-token",
+    {userId, email, subject, text,from } // הוספת subject ו-text ל-body של הבקשה
+  );
+  console.log("sent token data:", data);
+  
+  if (data.success) {
+    return true;
+  } else {
+    throw new Error(data.error || data.message || "שליחת קוד נכשלה");
+  }
+};
+
+export async function verifyCode( userId:string,email: string, code: string): Promise<boolean> {
+  const data = await postRequest<{ success: boolean; message?: string; error?: string }>(
+    "users/verify-token",
+    {userId, email, token: code }
+  );
+  if (data.success) return true;
+  
+   throw new Error(data.error || data.message || "אימות נכשל");
+ 
+};
+export const existUserInEmailVerify = async (userId: string): Promise<string> => {
+  const response = await postRequest<{ success: boolean; from: string }>('users/check-newUser', { userId });
+  
+  if (response.success) {
+    return response.from; // מחזירים את הערך של 'from'
+  } else {
+    throw new Error('Failed to check user existence');
+  }
+};
+
 
 export const userAccount = async (id: string): Promise<{ accountId: string }> => {
   return await getRequest<{ accountId: string }>(`/users/accountNum/${id}`);
+};
+export async function insertUserToEmailVerify(userId: string,from:string): Promise<boolean> {
+  try {
+    const data = await postRequest<{ success: boolean; message?: string; error?: string }>(
+      "users/insertEmailVerify", 
+      { userId ,from}
+    );
+    
+    if (data.success) return true;
+    
+    throw new Error(data.error || data.message || "הוספת משתמש לאימות דוא״ל נכשלה");
+  } catch (error) {
+    console.error("Error inserting user to email verification:", error);
+    throw error;
+  }
 };
 export const getCurrentUserAccountId = async (): Promise<{ data: { accountId: string } }> => {
   const accountId = await getRequest<{ accountId: string }>('users/account-id');
   return { data: accountId };
 };
+  

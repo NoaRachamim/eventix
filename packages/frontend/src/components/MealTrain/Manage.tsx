@@ -7,6 +7,7 @@ import { fetchAuthenticatedUser } from '../../services/usersService';
 import { Square2StackIcon } from '@heroicons/react/24/outline';
 import i18n from '../../i18n/i18n';
 import { formatDateRange } from './DateManage'; // adapte le chemin si besoin
+import { toast } from 'react-toastify';
 
 
 const Modal = React.memo(({ children, onClose }: { children: React.ReactNode; onClose: () => void }) => (
@@ -294,7 +295,8 @@ const Manage = () => {
             showSuccessToast('✅ הפרטים נשמרו בהצלחה!');
         } catch (error) {
             console.error("Erreur lors de la mise à jour :", error);
-            alert("שגיאה בעת שמירת השינויים.");
+            // alert("שגיאה בעת שמירת השינויים.");
+            toast.error("שגיאה בעת שמירת השינויים.");
         }
     };
 

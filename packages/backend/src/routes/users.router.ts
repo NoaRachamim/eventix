@@ -3,14 +3,25 @@ import { usersController } from '../controllers/users.controller';
 import { authMiddleware } from '../middlewares/authMiddleware';
 import { upload } from '../middlewares/upload.middleware';
 import { clearAuthCookies } from '../services/users.service';
+
+// הוסיפי למעלה:
+
 const router: Router = Router();
+
+
+
+router.post('/insertEmailVerify', usersController.insertUserToEmailVerify);
+router.post('/send-token', usersController.sendToken);
+router.post('/verify-token', usersController.verifyToken);
+router.post('/check-newUser', usersController.checkUser); 
+router.put('/update-email', usersController.updateEmail);
 // ---------- Authentication ----------
 router.post('/changePassword', authMiddleware, usersController.changePassword);
 router.get('/:email', usersController.getUserByEmail);
 router.post('/:userId/uploadImage', upload.single('image'), usersController.uploadImage);
 router.get('/bla/bla/getNewUsersCount', usersController.getNewUsersCount);
 router.get('/bla/bla/getUserDietaryRestrictions', usersController.getEventDistribution);
-// router.delete('/account/:id', usersController.deleteAccount);
+router.delete('/account/:id', usersController.deleteAccount);
 router.get('/user', authMiddleware, usersController.getAuthenticatedUser);
 router.post('/login', usersController.login); // Assuming you have a loginUser method in your controller
 // router.post('/upload-image', authMiddleware, upload.single('profileImage'), usersController.uploadProfileImage);
@@ -44,6 +55,8 @@ router.delete('/:userId/removeImage', usersController.removeImage);
 // ---------- General ----------
 router.get('/', usersController.getAllUsers);
 router.get('/:id', usersController.getUserById);
+router.put('/update-role/:userId', usersController.updateUserRoleController);
+
 // router.delete('/account/:id', usersController.deleteAccount);
 // router.post('/upload-image', authMiddleware, upload.single('profileImage'), usersController.uploadProfileImage);
 export default router;

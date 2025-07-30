@@ -82,14 +82,15 @@ export function useSignupForm(profileImageBase64: string, profileImageFile?: Fil
         profileImage: profileImageUrl || profileImageBase64 || null,
       };
       await registerUser(payload);
-      toast.success(t("signupForm.google.success"));
+
+      // toast.success(t("signupForm.google.success"));
       setTimeout(() => {
         const s = localStorage.getItem('eventSharedUrl');
         if (s != null) {
           localStorage.removeItem('eventSharedUrl');
           navigate(s);
         } else {
-          navigate('/AppHome');
+          navigate('/verify');
         }
       }, 2000);
     } catch (error: any) {
