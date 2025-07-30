@@ -1,5 +1,3 @@
-// ✅ meal_train.controller.ts 
-
 import { Request, Response } from 'express';
 import { getMealTrainDatesByTrainId, getMealTrainWithVolunteers, getMealTrainsForUser, sendAdminReminder, sendParticipantsRemindersByPreference, loadMealTrainById, getMealTrainDate, createMealTrain, sendMailToVolunteers, getMealTrainDatesByMealTrainId, updateMealTrain, getVolunteerCountByMealTrainId, volunteerForDate, getVolunteerUserIds, mailByIdVolunteer, updateReminderDays, volunteerForMeal, getVolunteerEmails, getMealTrainById } from '../services/meal_trains.service';
 import { MealTrainResponse } from '@eventix/shared';
@@ -106,7 +104,7 @@ export const MealTrainController = {
         adminUserId,
         shareToken,
         createdAt,
-        // Image
+        Image
       });
 
       return res.status(201).json({
@@ -223,7 +221,7 @@ export const MealTrainController = {
   },
   volunteerForMeal: async (req: Request, res: Response) => {
     const { meal_train_id, meal_train_date_id } = req.params;
-    const userId = (req as any).user?.userId; // Auth middleware neededS
+    const userId = (req as any).user?.userId; // Auth middleware needed
     const { name } = req.body;
 
     try {
@@ -269,6 +267,3 @@ export const MealTrainController = {
     }
   },
 }
-
-
-
