@@ -18,7 +18,7 @@ export const deleteLocationShare = async (accountBId: string): Promise<void> => 
 export const savePlan = async (
   date: string,
   locationId: string | null,
-  status: "going" | "maybe" | "away"
+  status: "going" | "maybe" | "away"|"tentative"
 ): Promise<{ success: boolean; message?: string; data?: any }> => {
   // const endpoint = '/shabbat/plan'; 
   
