@@ -1001,6 +1001,7 @@
     "maybe_button": "Maybe: Maybe at {{location}}",
     "no_data": "No Shabbat data to display.",
     "error_saving": "Error updating the plan",
-    "save_failed": "Failed to save the plan: {{message}}"
+    "save_failed": "Failed to save the plan: {{message}}",
+    "save_success": "The update was saved successfully!"
   }
 }
