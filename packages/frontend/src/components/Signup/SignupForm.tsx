@@ -14,6 +14,7 @@ import { ProfileImageUploader } from "./ProfileImageUploader";
 export default function SignupForm() {
   const { t }: { t: (key: string) => string } = useTranslation();
   const [profileImageBase64, setProfileImageBase64] = useState<string | null>(null);
+  const [profileImageFile, setProfileImageFile] = useState<File | null>(null);
 
   const {
     register,
@@ -29,11 +30,12 @@ export default function SignupForm() {
     selectedDietaryRestrictions,
     setLanguage,
     watch
-  } = useSignupForm(profileImageBase64 || ""); // שולחים ל-hook
+  } = useSignupForm(profileImageBase64 || "", profileImageFile); // pass both arguments
 
   // פונקציה שתעביר את הבסיס64 מהקומפוננטה
-  const handleImageChange = (base64: string | null) => {
+  const handleImageChange = (base64: string | null, file?: File | null) => {
     setProfileImageBase64(base64);
+    setProfileImageFile(file || null);
   };
 
   return (

@@ -23,6 +23,7 @@ function ChangePasswordPrompt({ onClose }: { onClose: () => void }) {
     const [success, setSuccess] = useState('');
     // RTL/LTR
     const isRTL = i18n.language === 'he';
+    
     const dir = isRTL ? "rtl" : "ltr";
     const { t }: { t: (key: string) => string } = useTranslation();
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {

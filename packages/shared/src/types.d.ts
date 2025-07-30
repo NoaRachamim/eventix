@@ -1,4 +1,3 @@
-/// <reference types="node" />
 export interface User {
     id: string;
     name: string;
@@ -38,6 +37,13 @@ export interface DietaryRestriction {
     name: string;
     description?: string;
 }
+export interface MealTrainWithRole extends MealTrains {
+    role: 'admin' | 'volunteer' | 'viewer';
+    progress?: {
+        total_dates: number;
+        booked_dates: number;
+    };
+}
 export interface Event {
     id: string;
     title: string;
@@ -52,7 +58,7 @@ export interface Event {
     createdAt: Date;
     updatedAt: Date;
     isLimited: boolean;
-    thumbnail: string;
+    thumbnail: string | null;
 }
 export type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 export interface UserEvent {
@@ -151,6 +157,7 @@ export interface EventsResponse extends BaseResponse {
     error?: string;
 }
 export interface Attendee {
+    id: string;
     name: string;
     dietaryRestrictions?: string[];
 }
@@ -208,11 +215,6 @@ export interface EventsResponse extends BaseResponse {
     currentPage?: number;
     error?: string;
 }
-export interface BaseResponse {
-    success: boolean;
-    error?: string;
-    message?: string;
-}
 export interface UserEventResponse extends BaseResponse {
     data: UserEvent;
 }
@@ -234,7 +236,23 @@ export interface MenuActionsResponse extends BaseResponse {
 export interface MenuActionResponse extends BaseResponse {
     data: MenuAction;
 }
+export interface OnboardingInput {
+    name: string;
+    email: string;
+    accountName: string;
+    accountType: 'family' | 'individual';
+    mainLocation: {
+        name: string;
+        address: string;
+    };
+    additionalLocations?: {
+        name: string;
+        address: string;
+        location_type?: LocationType;
+    }[];
+}
 export interface Attendee {
+    id: string;
     name: string;
     dietaryRestrictions?: string[];
 }
@@ -250,6 +268,7 @@ export interface AccountUser {
 export interface UsersInAccountResponse {
     success: boolean;
     accountName: string;
+    accountId: string;
     data: AccountUser[];
     error?: string;
 }
@@ -272,6 +291,7 @@ export interface ShabbatDataForFrontend {
     locations: LocationDataForFrontend[];
 }
 export interface LocationDataForFrontend {
+    id: string;
     type: string;
     name: string;
     subtitle: string;
@@ -287,19 +307,21 @@ export interface MealTrains {
     address: string;
     startDate: Date;
     endDate: Date;
-    peopleCount: number;
+    peopleCount?: number;
+    adults: number;
+    childrens: number;
     dietaryInfo: string;
     deliveryTime: string;
     adminUserId: string;
     shareToken: string;
     createdAt: Date;
-    photo: File;
+    Image: string | null;
 }
 export interface MealTrainDates {
     id: string;
     mealTrainId: string;
     date: Date;
-    volunteerUserId: string;
+    volunteerUserId: string | null;
     volunteerName: string;
     mealDescription: string;
     notes: string;
@@ -319,16 +341,96 @@ export interface connectionLocations {
     accountIdB: string;
     locationIdB: string;
 }
+export interface MealTrainWithRole extends MealTrains {
+    role: 'admin' | 'volunteer' | 'viewer';
+    progress?: {
+        total_dates: number;
+        booked_dates: number;
+    };
+}
+export interface MealTrainResponse extends BaseResponse {
+    success: boolean;
+    data: MealTrains;
+    error?: string;
+}
 export interface Location {
     id: string;
     name: string;
     address: string;
     location_type: 'home' | 'parents' | 'inlaws' | 'other';
 }
-  
-   export interface GetAccountNameResponse {
+export type SharedLocationConnection = {
+    id: string;
+    created_at: string;
+    location_b: {
+        id: string;
+        name: string;
+        address: string;
+    };
+    account_b: {
+        id: string;
+        name: string;
+    };
+};
+export interface MealTrainWithDates extends MealTrains {
+    meal_train_dates: MealTrainDates[];
+}
+export interface GetAccountNameResponse {
     success: boolean;
     data: string | [];
     error?: string;
-  }
+}
+export interface EventsUserResponse extends BaseResponse {
+    success: boolean;
+    data: {
+        event: Event;
+        role: string;
+    }[];
+    totalItems?: number;
+    totalPages?: number;
+    currentPage?: number;
+    error?: string;
+}
+export interface SharedMealTrainResponse {
+    success: boolean;
+    error?: string;
+    data: {
+        isAuthenticated: boolean;
+    };
+}
+export interface MealTrainsResponse {
+    success: boolean;
+    data: MealTrains[];
+    error?: string;
+}
+export interface JoinMealTrainResponse {
+    success: boolean;
+    data: MealTrainDates;
+    error?: string;
+}
+export interface EmailListResponse extends BaseResponse {
+    success: boolean;
+    data: string[];
+    error?: string;
+}
+export interface MealTrainDatesResponse extends BaseResponse {
+    success: boolean;
+    data: MealTrainDates[];
+    error?: string;
+}
+export interface JoinMealTrainResponse {
+    success: boolean;
+    data: MealTrainDates;
+    error?: string;
+}
+export interface EmailListResponse extends BaseResponse {
+    success: boolean;
+    data: string[];
+    error?: string;
+}
+export interface MealTrainDatesResponse extends BaseResponse {
+    success: boolean;
+    data: MealTrainDates[];
+    error?: string;
+}
 //# sourceMappingURL=types.d.ts.map

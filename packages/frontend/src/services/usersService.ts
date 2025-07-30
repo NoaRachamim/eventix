@@ -125,6 +125,7 @@ export const updateUserEmail = async (id: string, email: string): Promise<boolea
 //   }
 // };
 export const fetchAuthenticatedUser = async (): Promise<User> => {
+  debugger
   const response = await getRequest<UserResponse>('users/auth/user');
   console.log('Response from /users/auth/user:', response);
   //console.log('Response from /users/auth/user:', response);

@@ -1,9 +1,8 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
 import { GoogleLogin } from "@react-oauth/google";
-import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
-import { registerWithGoogle, getAuthenticatedUser } from "../../services/authService";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import { getAuthenticatedUser, registerWithGoogle } from "../../services/authService";
 
 export function GoogleAuthButton() {
   const navigate = useNavigate();

@@ -94,7 +94,7 @@ export default function AccountVerification() {
             if (response) {
                 toast.success(t('account_verification.verify_code.success'));
                 setTimeout(() => {
-                    navigate("/events");
+                    navigate("/AppHome");
                 }, 5000);
             } else {
                 toast.error(t('account_verification.verify_code.error'));

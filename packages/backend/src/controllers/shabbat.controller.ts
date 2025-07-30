@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
 import { shabbatService } from '../services/shabbat.service';
 import { JwtPayload } from '../middlewares/authMiddleware';
-// import { getSharedLocationsByUser, deleteLocationShare,getShabbatDecisionData  } from '../services/shabbat.service';
 import { supabase } from '../services/database.service';
+import { log } from 'node:console';
 // import { getSharedLocationsByUser, deleteLocationShare } from '../services/shabbat.service';
 
 
@@ -15,8 +15,7 @@ export const shabbatController = {
             if (user && user.userId) {
                 userId = user.userId;
             } else {
-                // userId = "ee340e39-a217-4e2b-9196-db98f2dea662"
-                console.error("No authenticated user in req.user. Cannot proceed without userId.");
+                  console.error("No authenticated user in req.user. Cannot proceed without userId.");
             }
 
             if (!userId) {
@@ -60,8 +59,8 @@ export const shabbatController = {
     getMyLocationShares: async (req: Request & { user?: JwtPayload }, res: Response) => {
         try {
             const userId = req.user?.userId;
+            // const userId = '5447af7a-a6be-485f-99b0-535fe25fb1f9';
             if (!userId) return res.status(401).json({ success: false, error: 'Missing user ID' });
-
             const shares = await shabbatService.getSharedLocationsByUser(userId);
             return res.status(200).json({ success: true, data: shares });
         } catch (error: any) {
@@ -73,6 +72,8 @@ export const shabbatController = {
     deleteMyLocationShare: async (req: Request & { user?: JwtPayload }, res: Response) => {
         try {
             const accountAId = req.user?.userId;
+            // const accountAId = '5447af7a-a6be-485f-99b0-535fe25fb1f9';
+
             const accountBId = req.params.accountBId;
 
             if (!accountAId || !accountBId)

@@ -1,9 +1,11 @@
-import axios from 'axios';
-import React, { ChangeEvent, FormEvent, useEffect, useState } from 'react';
+import React, { useState, ChangeEvent, FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { EventTemplate } from './eventTemplates';
+import { useEffect } from 'react';
+import axios  from 'axios';
+import eventService from '../services/eventsService';
 
 // אפשרות חלופית - שימוש בטקסט במקום אייקונים אם יש בעיה עם החבילה
 const CalendarIcon = () => <span className="inline-block mr-1 text-green-600">📅</span>;
@@ -93,6 +95,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess, templateData }) => {
   const isMealType = (value: any): value is MealType => mealTypes.includes(value);
 
   const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+    debugger
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -125,7 +128,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess, templateData }) => {
     } else {
       setFormData(initFormData());
     }
-  }, [templateData, isMealType]);
+  }, [templateData]);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
@@ -144,6 +147,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess, templateData }) => {
     }
   };
   const handleSubmit = async (e: FormEvent) => {
+    debugger
     e.preventDefault();
     setIsLoading(true);
 
@@ -164,13 +168,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess, templateData }) => {
       }
    
 
-      await axios.post('/api/events', formDataToSend, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-        withCredentials: true
-      });
-
+     const response =await eventService.createEvent(formDataToSend);
       toast.success(t('EditEvent.create event'), {
         position: 'top-center',
         autoClose: 2500,

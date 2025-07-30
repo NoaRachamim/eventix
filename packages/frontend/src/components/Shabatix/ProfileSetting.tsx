@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AccountUser, AccountLocation } from '@eventix/shared';
 import { getUsersInMyAccount, getLocationsInMyAccount, addLocation, updateLocation } from '../../services/accountService';
-import LocationModal from '../Shabatix/LocationModal';
+import LocationModal from './LocationModal';
 import { toast } from 'react-toastify';
 import { useTranslation } from "react-i18next";
 import i18n from 'i18next';
@@ -18,10 +18,11 @@ const ProfileSettings: React.FC = () => {
   const [accountId, setAccountId] = useState<string>('');
   const [locationToEdit, setLocationToEdit] = useState<AccountLocation | null>(null);
   const [notAuthorized, setNotAuthorized] = useState(false);
+
   const { t }: { t: (key: string) => string } = useTranslation();
   const isRTL = i18n.dir() === 'rtl';
   const navigate = useNavigate()
-
+  const frontendUrl = process.env.REACT_APP_FRONTEND_URL;
 
 
 
@@ -61,19 +62,25 @@ const ProfileSettings: React.FC = () => {
       .catch((err) => handleError(err, 'locations'));
   };
   const handleCopyLink = () => {
+    console.log(accountId)
     if (accountId) {
-      const inviteUrl = `${window.location.origin}/invite/${accountId}`;
+      const inviteUrl = `${frontendUrl}/invite/${accountId}`;
       navigator.clipboard.writeText(inviteUrl);
       toast.success(t('ShareLocationFirst.copy_success'));
     }
   };
 
   const handleShareWhatsApp = () => {
-    const inviteUrl = `${window.location.origin}/invite/${accountId}`;
-    const message = `היי! יצרתי חשבון שיתוף שבת עבורנו 😊\n\nהצטרפ/י אליי כאן: ${inviteUrl}`;
+    const inviteUrl = `${frontendUrl}/invite/${accountId}`;
+    const message =
+      `היי! יצרתי חשבון שיתוף שבת עבורנו \n\n` +
+      `הצטרפ/י אליי כאן:\n` +
+      `${inviteUrl}`;
     const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
     window.open(whatsappLink, '_blank');
   };
+
+
 
   function hexToString(hex: string): string {
     if (hex.startsWith('\\x')) {
@@ -166,6 +173,14 @@ const ProfileSettings: React.FC = () => {
         </button>
         <div className="text-lg font-semibold text-gray-800">{t('ProfileSetting.title')}</div>
       </div>
+      
+      <button
+        onClick={() => navigate('/connections')}
+        className="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-6 py-2 rounded-full shadow transition ml-4"
+      >
+        {t('ProfileSetting.manage_connections')}
+      </button>
+
 
       <div className="p-5 ">
         {/* Account Info */}

@@ -4,6 +4,33 @@ import moment from 'moment-timezone';
 import { ShabbatDataForFrontend, LocationDataForFrontend } from '@eventix/shared';
 import { getAccountIdByUserId } from '../services/users.service';
 
+type SharedLocation = {
+    id: string;
+    created_at: string;
+    location_b: {
+        id: string;
+        name: string;
+        address: string;
+    }[];
+
+    account_b: {
+        id: string;
+        name: string;
+    }[];
+};
+type ConnectionFull = {
+    id: string;
+    created_at: string;
+    location_b: {
+        id: string;
+        name: string;
+        address: string;
+    } | null;
+    account_b: {
+        id: string;
+        name: string;
+    } | null;
+};
 export const shabbatService = {
     getAllUpcomingShabbats: async (
         userId: string,
@@ -13,19 +40,15 @@ export const shabbatService = {
         try {
             //שליפת מזהה החשבון מהפונקציה בuser.service
             const accountId = await getAccountIdByUserId(userId);
-
             if (!accountId) {
                 console.warn(`User ${userId} not found or has no account_id.`);
                 return []; // אם אין accountId, אין טעם להמשיך
             }
             // קבלת שבתות מהלוח
-            const allCalendarShabbats = getUpcomingShabbatsFromCalendar(new Date(), offset + limit + 2);
-            const selectedShabbats = allCalendarShabbats.slice(offset, offset + limit);
-
+            const selectedShabbats = getUpcomingShabbatsFromCalendar(new Date(), limit, offset);
             if (selectedShabbats.length === 0) {
                 return [];
             }
-
             // שליפת מיקומי המשתמש
             const { data: locationsData, error: locationsError } = await supabase
                 .from('locations')
@@ -46,7 +69,6 @@ export const shabbatService = {
                     locations: []
                 }));
             }
-
             const userLocationIds = allUserLocations.map(loc => loc.id);
             const shabbatDatesStrings = selectedShabbats.map(s => moment(s.date).format('YYYY-MM-DD'));
 
@@ -58,7 +80,6 @@ export const shabbatService = {
                     locations: []
                 }));
             }
-
             // שליפת תוכניות (plans) לכל התאריכים הנבחרים, בלי לסנן לפי location_id
             const { data: plansData, error: plansError } = await supabase
                 .from('plans')
@@ -148,7 +169,7 @@ export const shabbatService = {
                         if (plan.status === 'going') {
                             confirmedCount++;
                             confirmedNames.push(accountName);
-                        } else if (plan.status === 'maybe') {
+                        } else if (plan.status === 'tentative') {
                             pendingCount++;
                             pendingNames.push(accountName);
                         }
@@ -185,6 +206,7 @@ export const shabbatService = {
         }
     },
     getSharedLocationsByUser: async (userId: string) => {
+        console.log(':mag: getSharedLocationsByUser called with userId:', userId);
         const { data, error } = await supabase
             .from('location_connections')
             .select(`
@@ -197,15 +219,17 @@ export const shabbatService = {
       ),
       account_b:account_b_id (
         id,
-        full_name,
-        email
+        name
       )
     `)
             .eq('account_a_id', userId);
-
-        if (error) throw new Error(error.message);
+        if (error)
+            throw new Error(error.message);
+        console.log(':white_check_mark: getSharedLocationsByUser result data:', data);
         return data;
     },
+
+
 
     deleteLocationShare: async (accountAId: string, accountBId: string) => {
         const { error } = await supabase
@@ -230,52 +254,66 @@ export const shabbatService = {
                 .from('locations')
                 .select('id, name, location_type, address')
                 .eq('account_id', accountId);
+
             if (locationsError) {
                 console.error('Error fetching locations:', locationsError.message);
-                return { status: 500, body: { success: false, error: 'Failed to retrieve locations' } };
+                throw new Error('Failed to retrieve locations.');
             }
+
             const locations = locationsData || [];
+
             //  שלב 2: שליפת הקשרים של המשתמש
             const { data: connectionsData, error: connectionsError } = await supabase
                 .from('location_connections')
                 .select('account_b_id')
                 .eq('account_a_id', accountId);
+
             if (connectionsError) {
                 console.error('Error fetching connections:', connectionsError.message);
-                return { status: 500, body: { success: false, error: 'Failed to retrieve connections' } };
+                throw new Error('Failed to retrieve connections.');
             }
+            // יוצר מערך של כל מזהי החברים מהתוצאות
             const connectionAccountIds = (connectionsData || []).map(
                 (conn: { account_b_id: string }) => conn.account_b_id
             );
+
             //  שלב 2.5: שליפת השמות של הקשרים
+
+            // יוצר מפה ריקה לאחסון מזהה => שם
             let accountNamesMap = new Map<string, string>();
             if (connectionAccountIds.length > 0) {
                 const { data: accountsData, error: accountsError } = await supabase
                     .from('accounts')
-                    .select('id, full_name')
+                    .select('id, name')
                     .in('id', connectionAccountIds);
+
                 if (accountsError) {
                     console.error('Error fetching account names:', accountsError.message);
-                    return { status: 500, body: { success: false, error: 'Failed to retrieve account names' } };
+                    throw new Error('Failed to retrieve account names.');
                 }
+
                 accountNamesMap = new Map<string, string>(
-                    (accountsData || []).map((a: { id: string; full_name: string }) => [
+                    (accountsData || []).map((a: { id: string; name: string }) => [
                         a.id,
-                        a.full_name,
+                        a.name,
                     ])
                 );
             }
+
             //  שלב 3: שליפת התכניות
             const { data: plansData, error: plansError } = await supabase
                 .from('plans')
                 .select('account_id, location_id, status')
                 .eq('date', date)
                 .in('account_id', [accountId, ...connectionAccountIds]);
+
             if (plansError) {
                 console.error('Error fetching plans:', plansError.message);
-                return { status: 500, body: { success: false, error: 'Failed to retrieve plans' } };
+                throw new Error('Failed to retrieve plans.');
             }
+
             const plans = plansData || [];
+
             //  שלב 4: בניית התוצאה
             const result = {
                 date,
@@ -290,13 +328,16 @@ export const shabbatService = {
                 }[],
                 away: false,
             };
+
             //  שלב 5: עבור כל מיקום – חיבור סטטוס אישי ורשימת קשרים
             for (const location of locations) {
                 const locationId = location.id;
+
                 const myPlan = plans.find(
                     (p) => p.account_id === accountId && p.location_id === locationId
                 );
                 const status = myPlan?.status || null;
+
                 const confirmed = plans
                     .filter(
                         (p) =>
@@ -309,6 +350,7 @@ export const shabbatService = {
                             accountNamesMap.get(p.account_id) ||
                             `Account ${p.account_id}`
                     );
+
                 const maybe = plans
                     .filter(
                         (p) =>
@@ -321,6 +363,7 @@ export const shabbatService = {
                             accountNamesMap.get(p.account_id) ||
                             `Account ${p.account_id}`
                     );
+
                 result.locations.push({
                     id: locationId,
                     name: location.name,
@@ -331,19 +374,20 @@ export const shabbatService = {
                     maybe,
                 });
             }
-            // "away" שלב 6: בדיקה אם המשתמש סימן שהוא
+
+            // "away" שלב 6: בדיקה אם המשתמש סימן שהוא 
             const isaway = plans.some(
                 (p) => p.account_id === accountId && p.status === 'away'
             );
             result.away = isaway;
+
             //  שלב 7: החזרת התוצאה
-            return { status: 200, body: { success: true, data: result } };
+            return result;
         } catch (error) {
             console.error('Error in shabbatService.getShabbatDecisionData:', error);
-            return { status: 500, body: { success: false, error: 'Failed to fetch Shabbat decision data' } };
+            throw new Error('Failed to fetch Shabbat decision data.');
         }
     },
-
     /**
      * שומר את החלטת השבת של המשתמש עבור תאריך מסוים.
      * 
@@ -357,92 +401,127 @@ export const shabbatService = {
      * @param locationId מזהה המיקום (אם נדרש)
      * @param status סטטוס ההחלטה
      */
-   savePlan: async (
+savePlan: async (
     accountId: string,
-    date: string, // לדוגמה "July 26,2025"
+    date: string, // קלט כמו: "August 2,2025"
     locationId: string | null,
     status: 'going' | 'maybe' | 'away'
 ): Promise<{ success: boolean; status: number; data?: any; message?: string }> => {
-    
-    // 1️⃣ בדיקת תקינות סטטוס
-    if (!['going', 'maybe', 'away'].includes(status)) {
-        return { success: false, status: 400, data: null, message: 'Invalid status' };
-    }
 
-    // 2️⃣ פריסינג של תאריך: "July 26,2025" ➜ moment תומך בזה אם נותנים פורמט מדויק
-    const planDate = moment(date, 'MMMM D,YYYY'); // שם חודש מלא, מספר יום, פסיק, שנה
-    if (!planDate.isValid() || planDate.isBefore(moment(), 'day')) {
+    console.log('▶️ savePlan called with:', { accountId, date, locationId, status });
+
+    // ✅ תיקון פורמט התאריך — הוספת רווח אחרי הפסיק אם חסר
+    const fixedDateStr = date.replace(/,(\S)/, ', $1');
+
+    // ✅ פענוח התאריך
+    const planDateMoment = moment(fixedDateStr, 'MMMM D, YYYY', true);
+    if (!planDateMoment.isValid()) {
+        console.warn('⛔ Invalid date format after fix:', fixedDateStr);
         return { success: false, status: 400, data: null, message: 'Invalid or past date' };
     }
 
-    // 3️⃣ בדיקת תקינות מיקום — נדרש ל־'going' ול־'maybe'
+    if (planDateMoment.isBefore(moment(), 'day')) {
+        console.warn('⛔ Date is in the past:', planDateMoment.format());
+        return { success: false, status: 400, data: null, message: 'Invalid or past date' };
+    }
+
+    const formattedDate = planDateMoment.format('YYYY-MM-DD');
+    console.log('✅ Parsed and formatted date:', formattedDate);
+
+    // ✅ בדיקת סטטוס
+    if (!['going', 'maybe', 'away'].includes(status)) {
+        console.warn('⛔ Invalid status:', status);
+        return { success: false, status: 400, data: null, message: 'Invalid status' };
+    }
+
+    // ✅ בדיקת מיקום אם נדרש
     if (status !== 'away') {
         if (!locationId) {
+            console.warn('⛔ locationId is missing for status:', status);
             return { success: false, status: 400, data: null, message: 'locationId is required for going or maybe' };
         }
 
+        console.log('🔍 Checking location ownership...');
         const { data: locationData, error: locationError } = await supabase
             .from('locations')
             .select('id, account_id')
             .eq('id', locationId)
             .single();
 
-        if (locationError || !locationData || locationData.account_id !== accountId) {
+        if (locationError) {
+            console.error('❌ Supabase location fetch error:', locationError);
+        }
+        if (!locationData || locationData.account_id !== accountId) {
+            console.warn('⛔ Invalid locationId or not owned by user:', locationData);
             return { success: false, status: 403, data: null, message: 'Invalid locationId' };
         }
+
+        console.log('✅ Location validated:', locationData);
     }
 
-    // 4️⃣ טיפול ב־'going' או 'away' — מחיקה ואז הוספה
+    // ✅ going/away => מחיקה והוספה
     if (status === 'going' || status === 'away') {
+        console.log(`🧹 Deleting existing 'going' or 'away' plans for date ${formattedDate}...`);
         const { error: deleteError } = await supabase
             .from('plans')
             .delete()
             .eq('account_id', accountId)
-            .eq('date', planDate.format('YYYY-MM-DD'))
+            .eq('date', formattedDate)
             .in('status', ['going', 'away']);
 
         if (deleteError) {
+            console.error('❌ Failed to delete old plans:', deleteError);
             return { success: false, status: 500, data: null, message: 'Failed to remove existing plan' };
         }
 
+        console.log('➕ Inserting new plan...');
         const { data: insertedData, error: insertError } = await supabase
             .from('plans')
             .insert({
                 account_id: accountId,
-                location_id: status === 'away' ? null : locationId,
-                date: planDate.format('YYYY-MM-DD'),
+                location_id: locationId,
+                date: formattedDate,
                 status,
                 created_at: new Date().toISOString()
             })
             .select();
 
         if (insertError) {
+            console.error('❌ Failed to insert new plan:', insertError);
             return { success: false, status: 500, data: null, message: 'Failed to save plan' };
         }
 
+        console.log('✅ Plan saved successfully:', insertedData);
         return { success: true, status: 201, data: insertedData };
     }
 
-    // 5️⃣ טיפול ב־'maybe'
+    // ✅ maybe => רק הוספה
     if (status === 'maybe') {
+        console.log('➕ Inserting maybe plan...');
         const { data: maybeInsertedData, error: insertMaybeError } = await supabase
             .from('plans')
             .insert({
                 account_id: accountId,
                 location_id: locationId,
-                date: planDate.format('YYYY-MM-DD'),
+                date: formattedDate,
                 status: 'maybe',
                 created_at: new Date().toISOString()
             })
             .select();
 
         if (insertMaybeError) {
+            console.error('❌ Failed to insert maybe plan:', insertMaybeError);
             return { success: false, status: 500, data: null, message: 'Failed to save maybe plan' };
         }
 
+        console.log('✅ Maybe plan saved successfully:', maybeInsertedData);
         return { success: true, status: 201, data: maybeInsertedData };
     }
 
+    console.warn('⚠️ Unhandled case reached. Should not happen.');
     return { success: true, status: 200, data: null };
+},
+
 }
-}
+
+

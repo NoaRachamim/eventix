@@ -6,6 +6,7 @@ import { toast } from 'react-toastify';
 import { fetchMonthlyActiveUsersByApp } from '../services/userActivityService';
 import ReactApexChart from 'react-apexcharts';
 import { supabase } from '../services/supabaseClient';
+import { useTranslation } from 'react-i18next';
 type ActiveUsers = {
   [appName: string]: number;
 };
@@ -15,6 +16,7 @@ const MonthlyActiveUsersByApp = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const isMobile = useMediaQuery({ maxWidth: 767 });
+  const { t }: { t: (key: string) => string } = useTranslation();
   const fetchMonthlyActiveUsers = async () => {
     setLoading(true);
     setError(null);
@@ -26,14 +28,12 @@ const MonthlyActiveUsersByApp = () => {
       setActiveUsers(response);
     } catch (error: any) {
       setError(error.message);
-      toast.error('Failed to fetch data: ' + error.message);
+      toast.error( t('MonthlyActiveUsersByApp.error') + ':' + error.message);
     } finally {
       setLoading(false);
     }
   };
-  // useEffect(() => {
-  //   fetchMonthlyActiveUsers();
-  // }, []);
+
   useEffect(() => {
     fetchMonthlyActiveUsers(); // טען פעם ראשונה
     // התחברות לערוץ בזמן אמת על טבלת user_event
@@ -127,7 +127,7 @@ const MonthlyActiveUsersByApp = () => {
   return (
     <div className="bg-white rounded-2xl shadow-md p-6 max-w-5xl mx-auto">
       <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
-        מספר המשתמשים הפעילים החודש לכל אפליקציה
+      {t('MonthlyActiveUsersByApp.title')}
       </h2>
       <div style={{ minWidth: '600px', maxWidth: '100%' }}>
         <ApexChart options={options} series={series} type="bar" height={400} width="100%" />

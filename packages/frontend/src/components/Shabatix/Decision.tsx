@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { savePlan } from "../services/shabbatService"; 
+import { savePlan } from "../../services/shabbatService";
 
 type Person = {
   name: string;
@@ -20,10 +20,10 @@ type Location = {
 
 type ShabbatData = {
   date: string;
-  dateEnglish?: string;  
-  dateHebrew?: string;  
+  dateEnglish?: string;
+  dateHebrew?: string;
   parasha: string;
-  locations: any[]; 
+  locations: any[];
 };
 
 export default function Decision() {
@@ -34,7 +34,7 @@ export default function Decision() {
   const [locations, setLocations] = useState<Location[]>([]);
 
   useEffect(() => {
-     console.log('shabbat.locations raw:', shabbat?.locations);
+    console.log("shabbat.locations raw:", shabbat?.locations);
     if (shabbat?.locations) {
       const mappedLocations: Location[] = shabbat.locations.map((loc: any) => ({
         id: loc.id,
@@ -56,27 +56,37 @@ export default function Decision() {
     }
   }, [shabbat]);
 
-  if (!shabbat) return <div>{t('Decision.no_data')}</div>;
+  if (!shabbat) return <div>{t("Decision.no_data")}</div>;
 
-  
-  // הפונקציה שמבצעת את העדכון של הסטטוס ע"י קריאה לשירות
-  const handleSavePlan = async (date: string,locationId: string, status: "going" | "maybe" | "away") => {
-    console.log('handleSavePlan called with:', { date,locationId, status });
+  const handleSavePlan = async (
+    date: string,
+    locationId: string,
+    status: "going" | "away"
+  ) => {
+    console.log("handleSavePlan called with:", { date, locationId, status });
     try {
-      const result = await savePlan( date,locationId, status);
+      const result = await savePlan(date, locationId, status);
       if (result.success) {
-        // אם הצליח, עדכן את המיקום המקומי
         setLocations((prev) =>
           prev.map((loc) =>
-            loc.id === locationId ? { ...loc, status: status === "going" ? "going" : status === "maybe" ? "tentative" : null } : loc
+            loc.id === locationId
+              ? {
+                  ...loc,
+                  status: status,
+                }
+              : loc
           )
         );
+        alert(t("Decision.save_success") || "העדכון נשמר בהצלחה!");
       } else {
-        alert(t('Decision.save_failed').replace('{{message}}', result.message || t('Decision.error_saving')));
+        alert(
+          t("Decision.save_failed")
+            .replace("{{message}}", result.message || t("Decision.error_saving"))
+        );
       }
     } catch (error) {
       console.error("שגיאה בשמירת התוכנית:", error);
-      alert(t('Decision.error_saving'));
+      alert(t("Decision.error_saving") || "שגיאה בעדכון התכנון");
     }
   };
 
@@ -98,7 +108,7 @@ export default function Decision() {
             marginBottom: 8,
           }}
         >
-          {t('Decision.parasha').replace('{{parasha}}', shabbat.parasha)}
+          {t("Decision.parasha").replace("{{parasha}}", shabbat.parasha)}
         </h1>
         <h2
           style={{
@@ -107,7 +117,7 @@ export default function Decision() {
             color: "#333",
           }}
         >
-          {t('Decision.title')}
+          {t("Decision.title")}
         </h2>
       </div>
 
@@ -136,18 +146,18 @@ export default function Decision() {
               {location.name}
             </div>
             <div style={{ fontSize: 14, color: "#666" }}>
-              {t('Decision.count').replace('{{count}}', location.count.toString())}
+              {t("Decision.count_people").replace(
+                "{{count}}",
+                location.count.toString()
+              )}
             </div>
           </div>
 
-          <PeopleSection 
-            title={t('Decision.priority_people')} 
-            people={location.priorityPeople} 
+          <PeopleSection
+            title={t("Decision.priority_people")}
+            people={location.priorityPeople}
           />
-          <PeopleSection 
-            title={t('Decision.other_people')} 
-            people={location.others} 
-          />
+          <PeopleSection title={t("Decision.other_people")} people={location.others} />
 
           <div
             style={{
@@ -159,21 +169,34 @@ export default function Decision() {
             }}
           >
             <HoverButton
-              text={t('Decision.confirm_button').replace('{{location}}', location.name)}
+              text={t("Decision.confirm_button").replace(
+                "{{location}}",
+                location.name
+              )}
               borderColor="#007bff"
               hoverBg="#007bff"
               hoverText="white"
-              onClick={() => {  
-              console.log('location.id:', location.id);
-              handleSavePlan(shabbat?.dateEnglish || '', location.id, "going");          
-            }}
+              onClick={() => {
+                console.log("location.id:", location.id);
+                handleSavePlan(shabbat?.dateEnglish || "", location.id, "going");
+              }}
             />
             <HoverButton
-              text={t('Decision.maybe_button').replace('{{location}}', location.name)}
+              text={t("Decision.maybe_button").replace(
+                "{{location}}",
+                location.name
+              )}
               borderColor="#ffc107"
               hoverBg="#ffc107"
               hoverText="black"
-              onClick={() => handleSavePlan(shabbat?.dateEnglish || '', location.id,"maybe")}
+              onClick={() => {
+                console.log("Calling handleSavePlan with:", {
+                  date: shabbat?.dateEnglish || "",
+                  locationId: location.id,
+                  status: "away",
+                });
+                handleSavePlan(shabbat?.dateEnglish || "", location.id, "away");
+              }}
             />
           </div>
         </div>

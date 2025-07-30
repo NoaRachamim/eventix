@@ -3,6 +3,21 @@ import { dietaryRestrictionController } from "../controllers/dietaryRestricition
 
 const router = express.Router();
 
-router.get("/", dietaryRestrictionController.getAll); // /api/dietary-restrictions
+
+// GET all dietary restrictions
+router.get("/", dietaryRestrictionController.getAll);
+
+router.get("/all", dietaryRestrictionController.getAllDietaryRestrictions);
+
+
+// POST new dietary restriction
+router.post("/add", dietaryRestrictionController.create);
+
+// PUT update dietary restriction by name
+router.put("/update", dietaryRestrictionController.updateByName);
+
+// DELETE dietary restriction by name
+router.delete("/delete", dietaryRestrictionController.deleteByName);
+
 
 export default router;
