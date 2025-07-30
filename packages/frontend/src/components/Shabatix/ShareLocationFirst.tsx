@@ -16,13 +16,11 @@ const { t }: { t: (key: string) => string } = useTranslation();    const [step, 
         const fetchData = async () => {
             try {
                 const locs = await getLocationsByUserId();
-                console.log(locs)
                 setLocations(Array.isArray(locs) ? locs : []);
                 if (locs.length > 0) setSelectedLocation(locs[0].id);
 
                 type AccountIdResponse = { accountId: string };
                 const response = await getCurrentUserAccountId();
-                console.log(response)
                 if (response.data?.accountId) {
                     setAccountId(response.data.accountId);
                 } else {
@@ -152,8 +150,8 @@ const { t }: { t: (key: string) => string } = useTranslation();    const [step, 
                             </div>
                         </div>
 
-                        <button onClick={() => navigate('/')} className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold">
-                            {t('ShareLocationFirst.back_home_button')}
+                        <button onClick={() => navigate('/shabbat-profile')} className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold">
+                            {t('ShareLocationFirst.back_profile_button')}
                         </button>
                     </div>
                 )}
