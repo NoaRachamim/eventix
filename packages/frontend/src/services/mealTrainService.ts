@@ -130,6 +130,7 @@ export const MealTrainService = {
       throw new Error(error.response?.data?.error || 'Error when send the update to volunteers');
     }
   },
+  
   getWithVolunteers: async (): Promise<{ count: number }> => {
     try {
   const response = await getRequest<{ count: number }>('/meal_train/with-volunteers');

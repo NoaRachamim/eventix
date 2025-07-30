@@ -13,8 +13,8 @@ interface Props {
   isOwner: boolean;
 }
 export const useCategoryActions = ({ eventId, userId, assignedMenuItems, setAssignedMenuItems, t, isOwner }: Props) => {
-  const { send: sendSocketMessage } = useSendSocketMessage(); //  הפעלת השידור
-
+  const { send: sendSocketMessage } = useSendSocketMessage(); // websocket message sender
+  
   const handleDelete = async (categoryId: string, currentName: string) => {
     if (!isOwner || !eventId || !userId) return;
     const { isConfirmed } = await Swal.fire({
@@ -28,7 +28,7 @@ export const useCategoryActions = ({ eventId, userId, assignedMenuItems, setAssi
       cancelButtonText: t('button.cancel'),
     });
     if (!isConfirmed) return;
-    // מחפשים את הקטגוריה מתוך הרשימה
+    //look for the category in the assignedMenuItems
     const categoryItem = assignedMenuItems.find(i => i.item.id === categoryId);
     if (!categoryItem) {
       toast.error(t('messages.categoryNotFound'));
@@ -76,6 +76,9 @@ export const useCategoryActions = ({ eventId, userId, assignedMenuItems, setAssi
       toast.error(t('messages.deleteFailed'));
     }
   };
+
+
+
   const handleEdit = async (categoryId: string, currentName: string) => {
     if (!isOwner || !eventId || !userId) return;
     const { value: newName, isConfirmed } = await Swal.fire({
@@ -93,12 +96,14 @@ export const useCategoryActions = ({ eventId, userId, assignedMenuItems, setAssi
       }
     });
     if (!isConfirmed || !newName?.trim()) return;
-    // שליפת הקטגוריה המלאה
+    // find the category in the assignedMenuItems
     const category = assignedMenuItems.find(i => i.item.id === categoryId);
     if (!category) {
       toast.error(t('messages.categoryNotFound'));
       return;
     }
+    
+    //enter an update action line to MenuAction table
     const { item } = category;
     const action: MenuAction = {
       id: crypto.randomUUID(),
@@ -115,6 +120,8 @@ export const useCategoryActions = ({ eventId, userId, assignedMenuItems, setAssi
       },
       timestamp: new Date(),
     };
+
+    //update the category in the screen
     try {
       await menuActionService.sendAction(action);
       setAssignedMenuItems(prev =>

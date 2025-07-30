@@ -349,6 +349,7 @@ export async function getMealTrainDate(volunteerUserId: string, mealTrainDateId:
 
   return mapKeys<MealTrainDates>(data, meal_train_dates as unknown as Record<string, keyof MealTrainDates>);
 }
+
 export const getMealTrainWithVolunteers = async (): Promise<number> => {
   const startOfMonth = dayjs().startOf('month').toISOString();
   const endOfMonth = dayjs().endOf('month').toISOString();
