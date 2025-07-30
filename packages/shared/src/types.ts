@@ -39,13 +39,7 @@ export interface DietaryRestriction {
   name: string;
   description?: string;
 }
-export interface MealTrainWithRole extends MealTrains {
-  role: 'admin' | 'volunteer' | 'viewer';
-   progress?: {
-    total_dates: number;
-    booked_dates: number;
-  };
-}
+
 export interface Event {
   id: string;
   title: string;
@@ -371,7 +365,7 @@ export interface connectionLocations {
   locationIdB: string,
 }
 export interface MealTrainWithRole extends MealTrains {
-  role: 'admin' | 'volunteer' | 'viewer';
+  role: 'admin' | 'volunteer' | 'viewer' | 'adminVolunteer';
   progress?: {
     total_dates: number;
     booked_dates: number;

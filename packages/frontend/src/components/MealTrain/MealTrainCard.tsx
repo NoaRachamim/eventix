@@ -83,13 +83,15 @@ export default function MealTrainCard({ train, showActions = true }: Props) {
     const roleLabel = {
         admin: t('MealTrainCard.role.admin'),
         volunteer: t('MealTrainCard.role.volunteer'),
-        viewer: t('MealTrainCard.role.viewer')
+        viewer: t('MealTrainCard.role.viewer'),
+        adminVolunteer: t('MealTrainCard.role.admin_volunteer')
     }[train.role];
 
     const roleColor = {
         admin: 'bg-blue-100 text-blue-800',
         volunteer: 'bg-green-100 text-green-800',
-        viewer: 'bg-orange-100 text-orange-800'
+        viewer: 'bg-orange-100 text-orange-800',
+        adminVolunteer: 'bg-purple-100 text-purple-800'
     }[train.role];
 
     const handleSendThankYouEmails = async (mealTrainId: string) => {
@@ -180,11 +182,19 @@ export default function MealTrainCard({ train, showActions = true }: Props) {
                 )}
 
                 {/* הצגת שורת המתנדב */}
-                {train.role === 'volunteer' && (
+                {(train.role === 'volunteer' || train.role === 'adminVolunteer') && (
                     <div className="flex items-center">
                         <span className="w-4 ml-2">🍲</span>
                         {/* <span>{t('MealTrainCard.you_provide')}: {format(new Date(train.startDate), 'd MMMM yyyy', { locale: language.startsWith('he') ? he : enUS })}</span> */}
-                        <span>{t('MealTrainCard.you_provide')}: 28 ביולי 2025</span>
+                        {/* <span>{t('MealTrainCard.you_provide')}: 28 ביולי 2025</span> */}
+                        <span>
+                            {t(
+                                status === 'upcoming' || status === 'active'
+                                    ? 'MealTrainCard.you_provide'
+                                    : 'MealTrainCard.you_provided'
+                            )}
+                            : 28 ביולי 2025
+                        </span>
 
                     </div>
                 )}
@@ -198,6 +208,7 @@ export default function MealTrainCard({ train, showActions = true }: Props) {
                 </div>
 
                 {/* כפתורים */}
+
                 {showActions && (
                     <div className="mt-3 flex gap-2">
                         {/* כפתור צפייה */}
@@ -209,7 +220,7 @@ export default function MealTrainCard({ train, showActions = true }: Props) {
                         </button>
 
                         {/* כפתור ניהול אם הרול הוא מנהל והסטטוס הוא פעיל או עתידי */}
-                        {train.role === 'admin' && (status === 'active' || status === 'upcoming') && (
+                        {(train.role === 'admin' || train.role === 'adminVolunteer') && (
                             <button
                                 className="flex-1 px-4 py-2 bg-gray-300 text-gray-900 rounded-md hover:bg-gray-400 text-sm font-semibold"
                                 onClick={() => navigate(`/meal-trains/${train.id}/manage`)}
@@ -219,7 +230,7 @@ export default function MealTrainCard({ train, showActions = true }: Props) {
                         )}
 
                         {/* כפתור 'תודות' אם הסטטוס הוא 'מושלם' ורק אם הרול הוא מנהל */}
-                        {status === 'completed' && train.role === 'admin' && (
+                        {status === 'completed' && (train.role === 'admin' || train.role === 'adminVolunteer') && (
                             <button
                                 onClick={() => handleSendThankYouEmails(train.id)}
                                 className="flex-1 px-4 py-2 bg-pink-600 text-white rounded-md hover:bg-pink-700 text-sm font-semibold"
@@ -229,7 +240,7 @@ export default function MealTrainCard({ train, showActions = true }: Props) {
                         )}
 
                         {/* כפתור 'הארוחה שלי' אם הרול הוא מתנדב והסטטוס הוא פעיל או עתידי */}
-                        {train.role === 'volunteer' && (status === 'active' || status === 'upcoming') && (
+                        {(train.role === 'volunteer' || train.role === 'adminVolunteer') && (
                             <button
                                 className="flex-1 px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 text-sm font-semibold"
                                 onClick={() => navigate(`/meal-trains/${train.id}/my-hosting`)}

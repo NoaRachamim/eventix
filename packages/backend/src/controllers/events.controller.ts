@@ -85,7 +85,7 @@ export const eventsController = {
     try {
       //ברגד שיהיה middleWare מסודר
       const userId = req.user?.userId;
-   console.log("req.user",req.user)
+      console.log("req.user", req.user)
       const eventId = req.params.id
       // const userFlag=req.params?.flag? req.params.flag : false
       const checkAuth = req.query.checkAuth !== 'false';
@@ -295,7 +295,7 @@ export const eventsController = {
       }
 
       // שלב עדכון האירוע
-      const updatedEvent = await updateEvent(eventId, updates, userId,userRole);
+      const updatedEvent = await updateEvent(eventId, updates, userId, userRole);
       const response: EventResponse = { success: true, data: updatedEvent };
       res.json(response);
     } catch (error: any) {
