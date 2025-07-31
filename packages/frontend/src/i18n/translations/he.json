@@ -273,8 +273,10 @@
     "cancelButton": "ביטול"
   },
   "messages": {
-    "categoryUpdated": " הקטגוריה עודכנה בהצלחה",
-    "categoryDeleted": " הקטגוריה נמחקה בהצלחה",
+    "categoryUpdatedTitle": "הצלחה",
+    "categoryUpdatedText": "הקטגוריה עודכנה בהצלחה ל- '{{name}}' .",
+    "categoryDeletedTitle": "הקטגוריה נמחקה",
+    "categoryDeletedText": "הקטגוריה '{{name}}' נמחקה בהצלחה.",
     "updateFailed": " העדכון נכשל",
     "deleteFailed": " המחיקה נכשלה"
   },
@@ -292,7 +294,8 @@
   },
   "button": {
     "cancel": "בטל",
-    "delete": "מחק"
+    "delete": "מחק",
+    "ok": "אישור"
   },
   "category": {
     "edit": "ערוך קטגוריה",
@@ -1042,5 +1045,13 @@
      "Search by name": "חפש לפי שם...",
      "Search by email": "חפש לפי אימייל...",
      "Update role": "עדכן תפקיד"
+  },
+  "MonthlyMealTrainCard": {
+    "title": "רכבות מאכל שנוצרו לפי חודש",
+    "month": "חודש",
+    "events": "רכבות מאכל",
+    "events_created": "רכבות מאכל שנוצרו"
   }
+
+
 }

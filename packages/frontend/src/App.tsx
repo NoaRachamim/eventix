@@ -219,6 +219,7 @@ import MsnagmentUsers from './components/ManegmentUsers/ManagmentUsers';
 import JoinAccountPage from './components/Shabatix/JoinAccount';
 import Manage from './components/MealTrain/Manage';
 import ManageConnectionsScreen from './components/Shabatix/ManageConnectionsScreen';
+import MonthlyActiveUsersCard from './components/MonthlyActiveUsersCard';
 import Decision from './components/Shabatix/Decision'
 import ForgotPasswordPage from './components/ForgotPasswordPage';
 import ResetPasswordPage from './components/ResetPasswordPage';
@@ -322,13 +323,13 @@ function App() {
               <Route path="/invite/:accountId" element={<JoinAccountPage />} />
               <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
               <Route path="/shabbat-signUp" element={<OnboardingFlow />} />
-              {/* <Route path="/events" element={
+              <Route path="/events" element={
                 <ThemeProvider theme={theme}>
                   <CssBaseline />
                   <EventsList />
                   
                 </ThemeProvider>
-              } /> */}
+              } /> 
 
               {/* נתיבים נוספים */}
               <Route path="/events" element={<EventsList />} />
@@ -340,6 +341,11 @@ function App() {
               <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />
               <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
               <Route path="/my-events" element={<UserEventsList />} />
+              {/* <Route path="/graph" element={<AcquisitionChart />} /> */}
+              {/* נתיב לגרף רכישה
+              <Route path="/graph" element={<AcquisitionChart />} /> {/* נתיב לגרף רכישה */}
+              {/* **הוספה: ראוט עבור MonthlyActiveUsersCard אם הוא דף נפרד** */}
+              <Route path="/monthly-active-users-card" element={<MonthlyActiveUsersCard />} />
               <Route path="/graph" element={<AcquisitionChart />} />
               <Route path="/meal-trains/:mealTrainId/manage" element={<Manage />} />
 
