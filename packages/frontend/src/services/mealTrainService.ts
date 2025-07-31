@@ -1,6 +1,7 @@
 import { getRequest, postRequest, putRequest } from './apiServices';
 import { MealTrainResponse, MealTrains, EmailListResponse, MealTrainDates, MealTrainDatesResponse, JoinMealTrainResponse } from '@eventix/shared';
 import { MealTrainWithDates, MealTrainWithRole } from '@eventix/shared/src';
+import axios from 'axios'
 
 //סילשתי כי לא היו בשימוש:
 // import { c } from 'framer-motion/dist/types.d-Bq-Qm38R';
