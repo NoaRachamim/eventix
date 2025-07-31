@@ -59,10 +59,6 @@ export const UserEventsController = {
 
   removeUserFromEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
     try {
-
-
-
-
       const userIdToDelete = req.query.userIdToDelete as string;
       const eventId = req.query.eventId as string;
       const UserId = req.query.userId as string;
