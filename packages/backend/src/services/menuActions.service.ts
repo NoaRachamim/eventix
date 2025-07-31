@@ -1,6 +1,6 @@
 import { MenuAction, MenuActionData, User, AssignedMenuItem, MenuItem } from "@eventix/shared";
 import { columnMappings, mapKeys } from './column.mapper';
-import { broadcastMessage } from './socket.service'; 
+import { broadcastMessage } from './socket.service';
 import { createSupabaseClientWithToken, supabase } from './database.service';
 import { getEventById } from "./events.service";
 import createHttpError from 'http-errors';
@@ -26,7 +26,7 @@ export async function addCategory(cat: MenuAction, user: User) {
     const event = events[0];
     //בדיקת הרשאה לפי מי שיצר את הארוע או לפי מנהל כללי
     if (cat.userId !== event.created_by || user?.role == 'administrator')
-      return { status: 404, body: { success: false, error: `אינך רשאי לבצע פעולה זו` } };
+      return { status: 401, body: { success: false, error: `אינך רשאי לבצע פעולה זו` } };
     //הוספה לטבלת menuAction
     const toInsert = flattenMenuAction3ForCategory(cat);
     const { data, error } = await supabase.from("menuaction").insert([toInsert]).select();
@@ -42,11 +42,11 @@ export async function addCategory(cat: MenuAction, user: User) {
       }
     });
 
-        return {
+    return {
       status: 200,
       body: {
         success: true,
-        data: data[0], 
+        data: data[0],
       }
     };
   } catch (err) {
@@ -129,6 +129,11 @@ export async function removeCategory(cat: MenuAction, user: User) {
 //לכל המשתמשים
 export async function addDish(dish: MenuAction, user: User) {
   console.log("מנסה להוסיף את הפעולה ל־Supabase:", dish);
+  const eventId = dish.eventId;
+  //בדיקת הרשאות גישה
+  const isAdmin = await isParticipant(user.id, eventId);
+  if (isAdmin.body.error && user?.role != 'administrator')
+    return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
   //הוספה לטבלת menuAction
   const toInsert = flattenMenuAction2ForDish(dish);
   const { data, error } = await supabase.from("menuaction").insert([toInsert]).select();
@@ -159,7 +164,7 @@ export async function addDish(dish: MenuAction, user: User) {
       status: 200,
       body: {
         success: true,
-        data: data[0], 
+        data: data[0],
       }
     };
 
@@ -172,6 +177,10 @@ export async function updateDish(dish: MenuAction, user: User) {
   try {
     const eventId = dish.eventId;
     console.log('item', dish.actionData.itemId);
+  //בדיקת הרשאות גישה
+  const isAdmin = await isParticipant(user.id, eventId);
+  if (isAdmin.body.error && user?.role != 'administrator')
+    return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
     //שליפת המנה מהטבלה
     const { data: events, error: eventError } = await supabase.from('events').select('*').eq('id', eventId);
     if (eventError) return { status: 404, body: { success: false, error: `שגיאה בשליפת האירוע: ${eventError.message}` } };
@@ -210,6 +219,10 @@ export async function updateDish(dish: MenuAction, user: User) {
 export async function removeDish(dish: MenuAction, user: User) {
   try {
     const eventId = dish.eventId;
+  //בדיקת הרשאות גישה
+  const isAdmin = await isParticipant(user.id, eventId);
+  if (isAdmin.body.error && user?.role != 'administrator')
+    return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
     //שליפת המנה מהטבלה
     const { data: events, error: eventError } = await supabase.from('events').select('*').eq('id', eventId);
     if (eventError) return { status: 404, body: { success: false, error: `שגיאה בשליפת האירוע: ${eventError.message}` } };
@@ -244,6 +257,11 @@ export async function removeDish(dish: MenuAction, user: User) {
 export async function assignDish(dish: MenuAction, user: User) {
   try {
     const dishId = dish.actionData.itemId;
+    const eventId = dish.eventId;
+  //בדיקת הרשאות גישה
+  const isAdmin = await isParticipant(user.id, eventId);
+  if (isAdmin.body.error && user?.role != 'administrator')
+    return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
     //שליפת המנה מהטבלה
     if (!dishId) return { status: 404, body: { success: false, error: `לא סופק מזהה מנה` } };
     const { data: dishes, error: dishError } = await supabase.from('menuaction').select('*').eq('itemid', dishId);
@@ -284,6 +302,11 @@ export async function assignDish(dish: MenuAction, user: User) {
 export async function unassignDish(dish: MenuAction, user: User) {
   try {
     const dishId = dish.actionData.itemId;
+    const eventId = dish.eventId;
+  //בדיקת הרשאות גישה
+  const isAdmin = await isParticipant(user.id, eventId);
+  if (isAdmin.body.error && user?.role != 'administrator')
+    return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
     //Aליפת המנה מהטבלה
     const { data: dishes, error: dishError } = await supabase.from('menuaction').select('*').eq('itemid', dishId);
     if (dishError) return { status: 404, body: { success: false, error: `שגיאה בשליפת המנה: ${dishError.message}` } };
@@ -318,6 +341,10 @@ export async function unassignDish(dish: MenuAction, user: User) {
 export async function moveItem(act: MenuAction, user: User) {
   try {
     const eventId = act.eventId;
+  //בדיקת הרשאות גישה
+  const isAdmin = await isParticipant(user.id, eventId);
+  if (isAdmin.body.error && user?.role != 'administrator')
+    return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
     //שליפת הארוע מהטבלה
     const { data: events, error: eventError } = await supabase.from('events').select('*').eq('id', eventId);
     if (eventError) return { status: 404, body: { success: false, error: `שגיאה בשליפת האירוע: ${eventError.message}` } };
@@ -334,7 +361,7 @@ export async function moveItem(act: MenuAction, user: User) {
     //שליחת הודעה ל webSocket
     broadcastMessage({
       type: act.actionData.isCategory ? 'category' : 'dish',
-      action: 'move', 
+      action: 'move',
       payload: {
         itemId: act.actionData.itemId,
         categoryId: act.actionData.categoryId,
@@ -446,6 +473,48 @@ export function flattenMenuAction3ForCategory(action: MenuAction) {
   };
 }
 
+export async function isParticipant(participantId: string, eventId: string) {
+  // שליפת רשומות עבור המשתמש הספציפי
+  const { data: records, error } = await supabase
+    .from('user_events')
+    .select('*')
+    .eq('id', participantId)
+    .eq('event_id', eventId); // מסנן גם לפי האירוע
+
+  // טיפול בשגיאה טכנית
+  if (error) {
+    return {
+      status: 500,
+      body: {
+        success: false,
+        error: `שגיאה בשליפת נתונים: ${error.message}`
+      }
+    };
+  }
+
+  // אם לא נמצאה התאמה – המשתמש לא משתתף באירוע
+  if (!records || records.length === 0) {
+    return {
+      status: 401,
+      body: {
+        success: false,
+        isParticipant: false,
+        error: "אינך משתתף בארוע"
+      }
+    };
+  }
+
+  // נמצאה התאמה – המשתמש משתתף באירוע
+  return {
+    status: 200,
+    body: {
+      success: true,
+      isParticipant: true,
+      details: records[0] // ניתן להחזיר מידע נוסף אם נדרש
+    }
+  };
+}
+
 
 export async function getMenuActionsById(id: string): Promise<MenuAction[] | null> {
   const { data, error } = await supabase
@@ -457,7 +526,7 @@ export async function getMenuActionsById(id: string): Promise<MenuAction[] | nul
     throw new Error(error.message);
   }
   if (!data) return null;
-  const dataCamel= data.map(item => ({
+  const dataCamel = data.map(item => ({
     ...mapKeys(
       {
         id: item.id,
@@ -578,7 +647,7 @@ export async function getMenuActionsByEventID(eventId: string): Promise<MenuActi
   const { data, error } = await supabase
     .from(tableName)
     .select('*')
-    .eq('eventid', eventId) 
+    .eq('eventid', eventId)
     .order('timestamp', { ascending: true });
 
   if (error) {
@@ -663,7 +732,7 @@ export function filterUndoneActions(actions: MenuAction[]): MenuAction[] {
 
   // יצירת מפה של פעולות לביטול לפי משתמש
   const undoActionsByUser = new Map<string, number[]>();
-  
+
   // איסוף כל פעולות ה-undo_action
   for (let i = 0; i < actions.length; i++) {
     const action = actions[i];
@@ -682,12 +751,12 @@ export function filterUndoneActions(actions: MenuAction[]): MenuAction[] {
 
   // יצירת Set של אינדקסים לביטול
   const indicesToRemove = new Set<number>();
-  
+
   // עבור כל משתמש עם פעולות undo
   for (const [userId, undoIndices] of undoActionsByUser) {
     // מיון האינדקסים בסדר יורד כדי לא לפגוע באינדקסים
     undoIndices.sort((a, b) => b - a);
-    
+
     for (const undoIndex of undoIndices) {
       // חיפוש הפעולה האחרונה של אותו משתמש לפני ה-undo_action
       for (let i = undoIndex - 1; i >= 0; i--) {
@@ -859,7 +928,7 @@ export async function getProcessedMenuByEventId(eventId: string): Promise<{
     }
 
     // שליפת משתמשים רק לפי ה-IDs הנדרשים
-    const users = assignedUserIds.size > 0 
+    const users = assignedUserIds.size > 0
       ? await getUsersByIds(Array.from(assignedUserIds))
       : [];
 
@@ -885,7 +954,7 @@ export async function getProcessedMenuByEventId(eventId: string): Promise<{
       const data = action.actionData;
       const createdAt = createdAtMap.get(data.itemId!) ?? action.timestamp;
       const updatedAt = action.timestamp;
-      
+
       const item: MenuItem = {
         id: data.itemId!,
         name: data.name ?? '',
@@ -919,7 +988,7 @@ export async function getProcessedMenuByEventId(eventId: string): Promise<{
 // פונקציה חדשה לשליפת משתמשים לפי IDs
 async function getUsersByIds(userIds: string[]): Promise<User[]> {
   if (userIds.length === 0) return [];
-  
+
   const { data, error } = await supabase
     .from('users')
     .select('*')
@@ -979,14 +1048,13 @@ export function groupAndSortDishesByCategory(
   return result;
 }
 
-  //בדיקת הרשאות
+//בדיקת הרשאות
 export async function canEditOrRemoveDish(eventId: string, userId: string): Promise<boolean> {
   const isCreatedBy = await getEventById(eventId);
   if (!isCreatedBy)
     return false;
   return isCreatedBy.createdBy === userId;
 }
-
 export async function getMenuActionsByUserId(eventId: string, userId: string) {
   const { data, error } = await supabase
     .from('menuaction')
@@ -1000,7 +1068,7 @@ export async function getMenuActionsByUserId(eventId: string, userId: string) {
   }
 
   if (!data) return [];
-  const dataCamel= data.map(item => ({
+  const dataCamel = data.map(item => ({
     ...mapKeys(
       {
         id: item.id,
