@@ -449,33 +449,33 @@ const MenuDisplay: React.FC = () => {
       const destinationCategoryId = destination.droppableId;
       const draggedIndex = source.index;
       const targetIndex = destination.index;
-      
+
       // מציאת המנה שנגררה
       const movedItem = updated.find(i => i.item.id === draggableId);
       if (!movedItem) return;
-      
+
       if (sourceCategoryId === destinationCategoryId) {
         // הזזה בתוך אותה קטגוריה
         const dishesInCategory = updated
           .filter((i) => !i.item.isCategory && i.item.categoryId === sourceCategoryId)
           .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
-        
+
         // סידור מחדש במערך
         const [movedDish] = dishesInCategory.splice(draggedIndex, 1);
         dishesInCategory.splice(targetIndex, 0, movedDish);
-        
+
         // עדכון מיקומים חדשים לכל המנות בקטגוריה
         dishesInCategory.forEach((dish, index) => {
           dish.item.position = index;
         });
-        
+
         // עדכון הסטייט עם המיקומים החדשים
         const newAssigned = updated.map((i) => {
           const found = dishesInCategory.find((d) => d.item.id === i.item.id);
           return found ? { ...i, item: { ...i.item, position: found.item.position } } : i;
         });
         setAssignedMenuItems(newAssigned);
-        
+
         // יצירת ושליחת הפעולה לשרת
         const oldPosition = movedDish.item.position ?? 0;
         const newPosition = targetIndex;
@@ -500,12 +500,12 @@ const MenuDisplay: React.FC = () => {
       if (draggedIndex === -1) return;
       const [movedCategory] = categories.splice(draggedIndex, 1);
       categories.splice(destination.index, 0, movedCategory);
-      
+
       // עדכון מיקומים חדשים לכל הקטגוריות
       categories.forEach((cat, index) => {
         cat.item.position = index;
       });
-      
+
       // עדכון הסטייט עם המיקומים החדשים
       const newAssigned = updated.map((i) => {
         if (!i.item.isCategory) return i;
@@ -513,7 +513,7 @@ const MenuDisplay: React.FC = () => {
         return updatedCat ?? i;
       });
       setAssignedMenuItems(newAssigned);
-      
+
       const oldPosition = movedCategory.item.position ?? 0;
       const newPosition = destination.index;
       const action = buildMenuAction(movedCategory.item, oldPosition, newPosition);
@@ -657,7 +657,7 @@ const MenuDisplay: React.FC = () => {
 
       {/* --- SUGGESTIONS PANEL --- */}
       {/* Mobile/Tablet: toggled panel */}
-      {isPush && (
+      {categories.length > 0 && isPush && (
         <div ref={suggestionsRef} className="flex flex-col lg:hidden gap-6">
           <div
             className={`
@@ -726,47 +726,48 @@ const MenuDisplay: React.FC = () => {
       )}
 
       {/* Desktop: always visible panel on the side */}
-      <div className={`hidden lg:block lg:fixed lg:top-32 ${i18n.language === 'he' ? 'lg:left-4' : 'lg:right-4'} lg:w-[20%] lg:p-4 lg:z-40`}>
-        <div
-          className={`
+      {categories.length > 0 && (
+        <div className={`hidden lg:block lg:fixed lg:top-32 ${i18n.language === 'he' ? 'lg:left-4' : 'lg:right-4'} lg:w-[20%] lg:p-4 lg:z-40`}>
+          <div
+            className={`
             shadow-md
             rounded-2xl
             border border-gray-200
             p-4
             sticky top-4 max-h-[80vh] overflow-y-auto
           `}
-        >
-          <label className="block font-bold text-base text-green-600 mb-3 bg-[#F8FAFC] sticky top-0 z-10 px-3 py-2 border-2 border-green-400 rounded-md shadow-sm">
-            {t('MenuSuggestions.title')}
-          </label>
-          <ul className={`
+          >
+            <label className="block font-bold text-base text-green-600 mb-3 bg-[#F8FAFC] sticky top-0 z-10 px-3 py-2 border-2 border-green-400 rounded-md shadow-sm">
+              {t('MenuSuggestions.title')}
+            </label>
+            <ul className={`
             ${windowWidth < 1024 ? 'flex flex-row gap-2 overflow-x-auto whitespace-nowrap max-w-full' : 'flex flex-col text-sm gap-2'}
           `}>
-            {meals.map((meal) => (
-              <li
-                key={meal.name}
-                draggable
-                onDragStart={(e) => e.dataTransfer.setData('text/plain', meal.name)}
-                onMouseEnter={() => handleHover(meal.name)}
-                onMouseLeave={handleLeave}
-                className={`
+              {meals.map((meal) => (
+                <li
+                  key={meal.name}
+                  draggable
+                  onDragStart={(e) => e.dataTransfer.setData('text/plain', meal.name)}
+                  onMouseEnter={() => handleHover(meal.name)}
+                  onMouseLeave={handleLeave}
+                  className={`
                   relative bg-[#F8FAFC] px-3 py-2 rounded-lg text-black font-medium shadow-sm cursor-grab text-sm hover:bg-[#28A745]/20 transition-colors duration-200
                   ${windowWidth < 1024 ? 'min-w-[140px]' : ''}
                 `}
-              >
-                {t(`MenuSuggestions.${getMealKey(meal.name)}`)}
-                {hoveredMeal?.name === meal.name && (
-                  <div className="absolute top-full left-0 mt-2 bg-white border p-2 rounded-md text-xs text-gray-800 shadow-lg min-w-[150px] z-50">
-                    <strong>{t('MenuSuggestions.tags_label')}</strong> {hoveredMeal.tags.map(tag => t(`MenuSuggestions.tag_${getTagKey(tag)}`)).join(', ')}<br />
-                    <strong>{t('MenuSuggestions.note_label')}</strong> {t(`MenuSuggestions.note_${getMealKey(hoveredMeal.name)}`)}
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
+                >
+                  {t(`MenuSuggestions.${getMealKey(meal.name)}`)}
+                  {hoveredMeal?.name === meal.name && (
+                    <div className="absolute top-full left-0 mt-2 bg-white border p-2 rounded-md text-xs text-gray-800 shadow-lg min-w-[150px] z-50">
+                      <strong>{t('MenuSuggestions.tags_label')}</strong> {hoveredMeal.tags.map(tag => t(`MenuSuggestions.tag_${getTagKey(tag)}`)).join(', ')}<br />
+                      <strong>{t('MenuSuggestions.note_label')}</strong> {t(`MenuSuggestions.note_${getMealKey(hoveredMeal.name)}`)}
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
-
+      )}
 
 
       {showAddDishForm && (

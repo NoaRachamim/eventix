@@ -68,7 +68,7 @@ export const useCategoryActions = ({ eventId, userId, assignedMenuItems, setAssi
         confirmButtonText: t('button.ok')
       });
       
-      sendSocketMessage({
+       sendSocketMessage({
         type: 'category',
         action: 'delete',
         payload: {
@@ -140,16 +140,14 @@ export const useCategoryActions = ({ eventId, userId, assignedMenuItems, setAssi
             : i
         )
       );
-
       await Swal.fire({
-      title: t('messages.categoryUpdatedTitle'),
-      text: t('messages.categoryUpdatedText', { name: newName.trim() }),
-      icon: 'success',
-      confirmButtonColor: '#28A745',
-      confirmButtonText: t('button.ok')
-    });
-      // toast.success(t('messages.categoryUpdated'));
-      sendSocketMessage({
+        title: t('messages.categoryUpdatedTitle'),
+        text: t('messages.categoryUpdatedText', { name: newName.trim() }),
+        icon: 'success',
+        confirmButtonColor: '#28A745',
+        confirmButtonText: t('button.ok')
+      });
+       sendSocketMessage({
         type: 'category',
         action: 'update',
         payload: {
