@@ -73,7 +73,7 @@ const EventDetails = () => {
     loadEventDetails();
   }, [id]);
 
-  const SUPABASE_URL = 'https://tvqfvpqfdjqreivzhmcm.supabase.co';
+  const SUPABASE_URL = process.env.REACT_APP_SUPABASE_URL;
   const BUCKET_NAME = 'event-thumbnails';
   const getImageUrl = (path: string) => {
     return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET_NAME}/${path}`;

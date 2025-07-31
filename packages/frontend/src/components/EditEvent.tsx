@@ -7,7 +7,7 @@ import Swal from 'sweetalert2';
 
 const TrashIcon = FaTrash as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const mealTypes: MealType[] = ['meat', 'dairy', 'vegetarian', 'vegan', 'kosher', 'bbq', 'other'];
-const SUPABASE_URL = 'https://tvqfvpqfdjqreivzhmcm.supabase.co';
+const SUPABASE_URL = process.env.REACT_APP_SUPABASE_URL;
 const BUCKET_NAME = 'event-thumbnails';
 const getImageUrl = (path: string) => {
   return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET_NAME}/${path}`;
