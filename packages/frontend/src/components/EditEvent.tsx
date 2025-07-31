@@ -1,3 +1,4 @@
+//EditEvent.tsx
 import { Event, MealType } from '@eventix/shared';
 import { useTranslation } from 'react-i18next';
 import { FaTrash } from 'react-icons/fa';

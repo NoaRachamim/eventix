@@ -1097,7 +1097,3 @@ export const getAverageActualAttendees = async (): Promise<number | null> => {
 
   return Math.round(average * 100) / 100; // לדוגמא, עם שתי ספרות אחרי הנקודה
 };
-
-
-
-
