@@ -1,3 +1,4 @@
+//shabbat.router
 import { Router } from 'express';
 import { shabbatController } from "../controllers/shabbat.controller";
 import { authMiddleware } from '../middlewares/authMiddleware';

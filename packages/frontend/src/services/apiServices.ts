@@ -76,6 +76,8 @@ export const putRequest = async <T>(endpoint: string, data: any): Promise<T> => 
 };
 // Basic DELETE request wrapper
 export const deleteRequest = async <T>(endpoint: string): Promise<T> => {
+  console.log("endpoint",endpoint);
+  
   const response = await apiService.delete<T>(endpoint, { withCredentials: true });
   // אם אין תוכן (204), נחזיר אובייקט הצלחה ריק
   if (response.status === 204) {

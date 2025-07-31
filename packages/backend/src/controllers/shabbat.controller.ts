@@ -1,3 +1,4 @@
+//shabbat.controller
 import { Request, Response } from 'express';
 import { shabbatService } from '../services/shabbat.service';
 import { JwtPayload } from '../middlewares/authMiddleware';
