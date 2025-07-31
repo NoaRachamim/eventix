@@ -292,7 +292,7 @@ export async function insertUserToEmailVerify(userId: string,from:string): Promi
   }
 };
 export const getCurrentUserAccountId = async (): Promise<{ data: { accountId: string } }> => {
-  const accountId = await getRequest<{ accountId: string }>('users/account-id');
+  const accountId = await getRequest<{ accountId: string }>('users/auth/account-id');
   return { data: accountId };
 };
   

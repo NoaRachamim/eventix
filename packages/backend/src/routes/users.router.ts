@@ -16,7 +16,7 @@ router.post('/verify-token', usersController.verifyToken);
 router.post('/check-newUser', usersController.checkUser); 
 router.put('/update-email', usersController.updateEmail);
 // ---------- Authentication ----------
-router.post('/changePassword', authMiddleware, usersController.changePassword);
+router.get('/auth/account-id', authMiddleware, usersController.getAccountIdForAuthenticatedUser);router.post('/changePassword', authMiddleware, usersController.changePassword);
 router.get('/:email', usersController.getUserByEmail);
 router.post('/:userId/uploadImage', upload.single('image'), usersController.uploadImage);
 router.get('/bla/bla/getNewUsersCount', usersController.getNewUsersCount);
@@ -39,7 +39,6 @@ router.post('/verifyGoogleToken', usersController.verifyGoogleToken);
 router.get('/auth/user', authMiddleware, usersController.getAuthenticatedUser);
 router.get('/users/auth/user', authMiddleware, usersController.getAuthenticatedUser);
 router.get('/user', authMiddleware, usersController.getAuthenticatedUser);
-router.get('/account-id', authMiddleware, usersController.getAccountIdForAuthenticatedUser);
 router.post('/changePassword', authMiddleware, usersController.changePassword);
 router.post('/link-google', authMiddleware, usersController.linkGoogleAccount);
 router.post('/unlink-google', authMiddleware, usersController.unlinkGoogle);

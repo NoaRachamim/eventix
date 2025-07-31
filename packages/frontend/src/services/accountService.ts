@@ -80,6 +80,7 @@ export default accountService;
 export const getLocationsByUserId = async (): Promise<Location[]> => {
   return await getRequest<Location[]>(`/locations`);
 };
+
 export const getCurrentUserAccountId = async (userId: string): Promise<string | null> => {
   try {
     const response = await getRequest<{ accountName: string }>(`/locations/${userId}`);

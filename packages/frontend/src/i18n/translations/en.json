@@ -736,10 +736,10 @@
     "continue_button": "Continue",
     "share_created_title": "Share link created! 🎉",
     "share_created_subtitle": "Send this to family and friends",
-    "sharing_label": "Sharing: {{locationName}}",
+    "sharing_label": "Sharing: ",
     "whatsapp_button": "📱 WhatsApp",
     "copy_button": "📋 Copy Link",
-    "back_home_button": "Back to Home",
+    "back_profile_button": "Back to shabbat profile",
     "copy_success": "Link copied!",
     "no_location_alert": "Please select a location",
     "load_error": "Failed to load locations. Please try again later."
