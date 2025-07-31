@@ -29,43 +29,49 @@ function Login() {
   const { login } = useAuth();
   const params = new URLSearchParams(window.location.search);
   const redirectPath = params.get("redirect");
-  
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
+      const user = await fetchAuthenticatedUser();
       const loginSuccessful = await loginUser(email, password);
       if (loginSuccessful) {
+        const userId = user.id
+        const res = await existUserInEmailVerify(userId)
+        console.log("res", res)
+        if (res === "signup"){
+          navigate('/verify')
+        }
+        else{
         toast.success(t('Login.login_successful'));
         setTimeout(() => {
           const s = localStorage.getItem('eventSharedUrl');
           if (redirectPath) {
             navigate(redirectPath);
           } else
-          if (s != null) {
-            localStorage.removeItem('eventSharedUrl');
-            navigate(s);
-          } else {
-            (async () => {
-              try {
-                const fetchedUser = await fetchAuthenticatedUser();
-                login(fetchedUser);
-                console.log("Redirecting back to:", from);
-                const userId=fetchedUser.id
-                const res=await existUserInEmailVerify(userId)
-                if(res==="signup"){
-                  navigate('/verfiy')
+            if (s != null) {
+              localStorage.removeItem('eventSharedUrl');
+              navigate(s);
+            } else {
+              (async () => {
+                try {
+                  const fetchedUser = await fetchAuthenticatedUser();
+                  login(fetchedUser);
+                  console.log("Redirecting back to:", from);
+
+                  if (from === '/') {
+                    console.log("i am move to AppHome");
+                    
+                    navigate('/AppHome');
+                  } else {
+                    navigate(from, { replace: true });
+                  }
+                } catch (err) {
+                  console.error('Failed to fetch user:', err);
                 }
-                if(from==='/') {
-                  navigate('/AppHome');
-                } else {
-                  navigate(from, { replace: true });
-                }
-              } catch (err) {
-                console.error('Failed to fetch user:', err);
-              }
-            })();
-          }
-        }, 1000);
+              })();
+            }
+        }, 1000);}
       }
     } catch (error: any) {
       console.log(error.message);
@@ -172,7 +178,7 @@ function Login() {
             {t('Login.change_here')}
           </button>
         </p>
-        
+
         <p className={styles.linkText}>
           {t('Login.create_account')}{" "}
           <button

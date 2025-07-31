@@ -986,7 +986,7 @@
     "enter_code": "הזן את הקוד שקיבלת במייל",
     "is_verifying": {
       "click": "אימות קוד",
-      "on_click": "אמת..."
+      "on_click": "מאמת..."
     },
     "changeEmail": {
       "to": "לשינוי המייל",

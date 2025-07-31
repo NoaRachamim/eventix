@@ -8,7 +8,7 @@ import { FcGoogle } from "react-icons/fc";
 import { FaCamera, FaLock, FaTrash, FaUserCircle } from "react-icons/fa";
 import { FiLogOut } from 'react-icons/fi';
 import { useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Swal from 'sweetalert2';
 import NotificationPreferencesModal from "../components/NotificationPreferences";
@@ -391,11 +391,9 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
       const result = await deleteAccount(id);
       if (result) {
         await sendEmail(email, t("deleting_account.email_subject"), t("deleting_account.email_body"));
-
-        toast.success(t("deleting_account.success_message"));
-
+       toast.success(t("deleting_account.success_message"));
         setTimeout(() => {
-          navigate("/login");
+          navigate("/");
         }, 5000);
       }
     } catch (error: any) {
@@ -675,6 +673,7 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
           </div>
         </div>
       )}
+       <ToastContainer />
     </motion.div>
   );
 }
