@@ -36,21 +36,21 @@
     "title_meals": "סטטיסטיקות ארוחות",
     "description_meals": "צפה בנתונים ובסטטיסטיקות של הארוחות"
   },
- "AnalyticsCard": {
-  "CompletedEventsCard": {
-    "title": "אירועים שהושלמו",
-    "description": "מספר אירועים שהסתיימו בהצלחה"
+  "AnalyticsCard": {
+    "CompletedEventsCard": {
+      "title": "אירועים שהושלמו",
+      "description": "מספר אירועים שהסתיימו בהצלחה"
+    },
+    "CreatedManyEventsCard": {
+      "title": "משתמשים מנהלי אירועים",
+      "description": "מספר המשתמשים שיצרו יותר מ-2 אירועים"
+    },
+    "EventsCreatedThisMonth": {
+      "fetch_error": "שגיאה באחזור אירועים",
+      "title": "אירועים שנוצרו",
+      "description": "מספר האירועים שנוצרו החודש"
+    }
   },
-   "CreatedManyEventsCard":{
-    "title":"משתמשים מנהלי אירועים",
-    "description":"מספר המשתמשים שיצרו יותר מ-2 אירועים"
-  },
-  "EventsCreatedThisMonth": {
-    "fetch_error": "שגיאה באחזור אירועים",
-    "title": "אירועים שנוצרו",
-    "description": "מספר האירועים שנוצרו החודש"
-  }
- }, 
   "Login": {
     "email": "מייל",
     "password": "סיסמה",
@@ -773,23 +773,23 @@
       "viewer": "צופה",
       "admin_volunteer": "מנהל/מתנדב"
     },
-    "date":"תאריך",
-    "meal_description":"תיאור הארוחה",
-    "notes":"הערות",
-    "address":"כתובת",
-    "loading":"טוען פרטי ארוחה...",
-    "no_notes":"לא הוזנו הערות",
+    "date": "תאריך",
+    "meal_description": "תיאור הארוחה",
+    "notes": "הערות",
+    "address": "כתובת",
+    "loading": "טוען פרטי ארוחה...",
+    "no_notes": "לא הוזנו הערות",
     "you_provide": "אתם מספקים ב",
     "thank_you": "תודות",
-    "send_emails_question":"האם אתה בטוח שברצונך לשלוח את המייל למתנדבים?",
-    "send_emails_text":"שליחת מייל תודה למתנדבים בארוחה זו.",
-    "send_emails_confirm":"כן, שלח את המייל",
-    "send_emails_cancel":"ביטול",
-    "send_emails_success":"הצלחה!",
-    "send_emails_success_text":"המייל נשלח בהצלחה לכל המתנדבים.",
-    "send_emails_cancel_text":"הפעולה בוטלה.",
-    "send_emails_error":"שגיאה",
-    "send_emails_error_text":"נפלה שגיאה בשליחת המיילים.",
+    "send_emails_question": "האם אתה בטוח שברצונך לשלוח את המייל למתנדבים?",
+    "send_emails_text": "שליחת מייל תודה למתנדבים בארוחה זו.",
+    "send_emails_confirm": "כן, שלח את המייל",
+    "send_emails_cancel": "ביטול",
+    "send_emails_success": "הצלחה!",
+    "send_emails_success_text": "המייל נשלח בהצלחה לכל המתנדבים.",
+    "send_emails_cancel_text": "הפעולה בוטלה.",
+    "send_emails_error": "שגיאה",
+    "send_emails_error_text": "נפלה שגיאה בשליחת המיילים.",
     "you_provided": "אתם מספקים ב"
   },
   "MealTrainDetails": {
@@ -893,27 +893,24 @@
     "loading": "טוען",
     "status": "הסטטוס שלי"
   },
-  "PlatformAdoptionRateCard":{
-    "title":"אחוז משתמשים מרובי אפליקציות",
-    "description":"אחוז המשתמשים הפעילים בשתי אפליקציות או יותר מתוך כלל המשתמשים"
+  "PlatformAdoptionRateCard": {
+    "title": "אחוז משתמשים מרובי אפליקציות",
+    "description": "אחוז המשתמשים הפעילים בשתי אפליקציות או יותר מתוך כלל המשתמשים"
   },
-  
   "deleting_account": {
     "confirm": "מחיקת החשבון שלך תמחק את כל הנתונים שלך לצמיתות. האם אתה בטוח שברצונך להמשיך?",
     "email_subject": "מחיקת חשבון",
     "email_body": "החשבון שלך נמחק בהצלחה.",
     "success_message": "!החשבון נמחק בהצלחה",
     "error_message": "משהו השתבש. אנא נסה שוב.",
-    "in_event":"לא ניתן למחוק משתמש המשויך לאירועים. יש להסיר אותו מהאירועים לפני המחיקה."
+    "in_event": "לא ניתן למחוק משתמש המשויך לאירועים. יש להסיר אותו מהאירועים לפני המחיקה."
   },
-  
- 
   "update_details": {
     "name_error": "השם חייב להכיל רק אותיות בעברית או אנגלית.",
     "email_error": "אימייל לא תקין.",
     "success_message": "!כל השינויים נשמרו בהצלחה",
     "error_message": "משהו השתבש. אנא נסה שוב.",
-    "already_email":"המייל כבר קיים.שנה אימייל"
+    "already_email": "המייל כבר קיים.שנה אימייל"
   },
   "AddHomeLocationShabbat": {
     "add_first_location": "הוסף את המיקום הראשון שלך",
@@ -975,6 +972,38 @@
     "step_5_of_6": "שלב 5 מתוך 6",
     "whatsapp_message": "היי! אני משתף אותך בתוכניות השבת שלי בתל אביב. תוכל לראות מתי אני מתכנן להיות בבית: https://yachad.app/share/xyz789"
   },
+  "account_verification": {
+    "sent_token": {
+      "missimng_email": "לא ניתן לשלוח קוד אימות ללא מייל",
+      "subject": "קוד אימות אתר",
+      "text": "קוד האימות שלך:",
+      "success": "קוד האימות נשלח בהצלחה!",
+      "error": "שגיאה בשליחת האימייל ,בדוק את הפרטים כדי לראות אם אימייל נכון"
+    },
+    "verify_code": {
+      "existing_code": "עליך להזין קוד אימות.",
+      "success": "הקוד אומת בהצלחה, החשבון נשמר!",
+      "success2": "הקוד אומת בהצלחה!",
+      "error": "אימות הקוד נכשל, נסה שוב"
+    },
+    "title": "אימות חשבון",
+    "sent_Email": "שליחת קוד אימות למייל שלך",
+    "verification_code": "קוד אימות",
+    "enter_code": "הזן את הקוד שקיבלת במייל",
+    "is_verifying": {
+      "click": "אימות קוד",
+      "on_click": "מאמת..."
+    },
+    "changeEmail": {
+      "to": "לשינוי המייל",
+      "new_email": "אימייל חדש",
+      "enter_email": "הכנס מייל חדש",
+      "change": "שינוי האימייל",
+      "back": "חזור",
+      "success": "האימייל עודכן בהצלחה!",
+      "error": "שינוי המייל נכשל"
+    }
+  },
   "OnboardingCompleteShabbat": {
     "screen_title": "השלמת ההרשמה!",
     "congrats_icon": "🎉",
@@ -1029,8 +1058,7 @@
     "save_failed": "שגיאה בשמירת התוכנית: {{message}}",
     "save_success": "העדכון נשמר בהצלחה!"
   },
-  "MangmentUser":
-  {
+  "MangmentUser": {
     "Error loading users": "שגיאה בטעינת המשתמשים:",
     "Should I update a role?": "האם  לעדכן את התפקיד?",
     "change the role of": "שנה את התפקיד של",

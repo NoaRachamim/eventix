@@ -455,7 +455,7 @@ export const usersController = {
 
 
   verifyToken: async (req: Request, res: Response) => {
-    const { userId,email, token } = req.body;
+    const { userId ,email , token } = req.body;
     if (!email || !token) return res.status(400).json({ error: "Email and token are required" });
 
     const isValid = await isValidVerificationToken(userId, token);
