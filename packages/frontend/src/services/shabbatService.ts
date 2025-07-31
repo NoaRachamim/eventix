@@ -90,16 +90,31 @@ export const addHomeLocationToAccount = async (
   }
 };
 //3
-export const saveLocations = async (
-  userId: string,
-  locations: { name: string; address: string; locationType: string }[]
-): Promise<{ success: boolean; message?: string }> => {
+// export const saveLocations = async (
+//   userId: string,
+//   locations: { name: string; address: string; locationType: string }[]
+// ): Promise<{ success: boolean; message?: string }> => {
+//   try {
+//     const response = await postRequest('/onboarding/locations', {
+//       userId,
+//       locations,
+//     });
+//     return response as { success: boolean; message?: string };
+//   } catch (error: any) {
+//     console.error("שגיאה בשמירת המיקומים:", error);
+//     return {
+//       success: false,
+//       message: error.message || "שגיאה בשמירה",
+//     };
+//   }
+// };
+export const saveLocations = async (userId: string, locations: { name: string; address: string; locationType: string }[]): Promise<{ success: boolean; message?: string }> => {
   try {
-    const response = await postRequest('/onboarding/locations', {
+    const response = await postRequest('onboarding/locations', {
       userId,
       locations,
     });
-    return response as { success: boolean; message?: string };
+   return response as { success: boolean; message?: string; data?: any };
   } catch (error: any) {
     console.error("שגיאה בשמירת המיקומים:", error);
     return {

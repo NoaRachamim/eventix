@@ -88,16 +88,32 @@ const AddLocations: React.FC<AddLocationsProps> = ({ onNext, onBack, data, setDa
       toast.error(t('AddLocationsShabbat.save_locations_error') || 'User ID is missing.');
       return;
     }
+    // try {
+    //   const response = await saveLocations(data.id, locations); // הפונקציה עכשיו תופסת את המקרה של undefined
+    //   if (response.success) {
+    //     onNext();
+    //   } else {
+    //     toast.error(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
+    //   }
+    // } catch (error) {
+    //   toast.error(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
+    // }
     try {
-      const response = await saveLocations(data.id, locations); // הפונקציה עכשיו תופסת את המקרה של undefined
-      if (response.success) {
-        onNext();
+      if (data.id) { // בדוק אם data.id קיים
+        const response = await saveLocations(data.id, locations);
+        if (response.success) {
+          onNext();
+        } else {
+          toast.error(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
+        }
       } else {
-        toast.error(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
+        toast.error(t('AddLocationsShabbat.save_locations_error') || 'User ID is missing.');
       }
     } catch (error) {
       toast.error(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
     }
+  // };
+  
   };
 
   const handleSkip = (): void => {
