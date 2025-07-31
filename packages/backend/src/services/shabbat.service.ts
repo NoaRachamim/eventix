@@ -32,6 +32,21 @@ type ConnectionFull = {
         name: string;
     } | null;
 };
+export type SharedLocationConnection = {
+  id: string;
+  created_at: string;
+
+  location_b: {
+    id: string;
+    name: string;
+    address: string;
+  };
+
+  account_b: {
+    id: string;
+    name: string;
+  };
+};
 export const shabbatService = {
     getAllUpcomingShabbats: async (
         userId: string,
