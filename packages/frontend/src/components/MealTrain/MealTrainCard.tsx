@@ -153,101 +153,86 @@ export default function MealTrainCard({ train, showActions = true }: Props) {
                     <span className="font-bold">{formattedDateRange}</span>
                 </div>
 
-                {/* הצגת מספר המשתתפים רק אם לא מדובר במתנדב */}
-                {train.role !== 'volunteer' && (
-                    <div className="flex items-center">
-                        <span className="w-4 ml-2">👥</span>
-                        <span>
-                            {t('MealTrainCard.people_count')}: {train.adults} {t('MealTrainCard.adults')} + {train.childrens} {t('MealTrainCard.children')}
-                        </span>
-                    </div>
-                )}
-
-                {/* הצגת זמן משלוח רק אם לא מדובר במתנדב */}
-                {train.role !== 'volunteer' && (
-                    <div className="flex items-center">
-                        <span className="w-4 ml-2">🕐</span>
-                        <span>{t('MealTrainCard.delivery_time')}: {train.deliveryTime}</span>
-                    </div>
-                )}
-
-                {/* הצגת העדפות תזונה רק אם לא מדובר במתנדב */}
-                {train.role !== 'volunteer' && (
-                    <div className="flex items-center">
-                        <span className="w-4 ml-2">🥗</span>
-                        <span className={classNames(!train.dietaryInfo && 'text-gray-400 italic')}>
-                            {train.dietaryInfo || t('MealTrainCard.no_dietary_info')}
-                        </span>
-                    </div>
-                )}
-
-                {/* הצגת שורת המתנדב */}
-                {(train.role === 'volunteer' || train.role === 'adminVolunteer') && (
-                    <div className="flex items-center">
-                        <span className="w-4 ml-2">🍲</span>
-                        {/* <span>{t('MealTrainCard.you_provide')}: {format(new Date(train.startDate), 'd MMMM yyyy', { locale: language.startsWith('he') ? he : enUS })}</span> */}
-                        {/* <span>{t('MealTrainCard.you_provide')}: 28 ביולי 2025</span> */}
-                        <span>
-                            {t(
-                                status === 'upcoming' || status === 'active'
-                                    ? 'MealTrainCard.you_provide'
-                                    : 'MealTrainCard.you_provided'
-                            )}
-                            : 28 ביולי 2025
-                        </span>
-
-                    </div>
-                )}
-
-                {/* פס התקדמות */}
-                <div className="mt-2">
-                    <div className="text-xs mb-1">{t('MealTrainCard.registration_progress')}: {booked}/{total} {t('MealTrainCard.meals')}</div>
-                    <div className="w-full h-2 bg-gray-200 rounded">
-                        <div className="h-2 bg-green-500 rounded" style={{ width: `${progressPercent}%` }}></div>
-                    </div>
+                <div className="flex items-center">
+                    <span className="w-4 ml-2">👥</span>
+                    <span>
+                        {t('MealTrainCard.people_count')}: {train.adults} {t('MealTrainCard.adults')} + {train.childrens} {t('MealTrainCard.children')}
+                    </span>
                 </div>
 
-                {/* כפתורים */}
+                <div className="flex items-center">
+                    <span className="w-4 ml-2">🕐</span>
+                    <span>{t('MealTrainCard.delivery_time')}: {train.deliveryTime}</span>
+                </div>
+
+                <div className="flex items-center">
+                    <span className="w-4 ml-2">🥗</span>
+                    <span className={classNames(!train.dietaryInfo && 'text-gray-400 italic')}>
+                        {train.dietaryInfo || t('MealTrainCard.no_dietary_info')}
+                    </span>
+                </div>
 
                 {showActions && (
-                    <div className="mt-3 flex gap-2">
-                        {/* כפתור צפייה */}
-                        <button
-                            className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-sm font-semibold"
-                            onClick={() => navigate(`/meal-trains/${train.id}`, { state: { role: train.role } })}
-                        >
-                            {t('MealTrainCard.view')}
-                        </button>
+                    <div>
+                        {/* פס התקדמות */}
+                        <div className="mt-2">
+                            <div className="text-xs mb-1">
+                                {t('MealTrainCard.registration_progress')}: {booked}/{total} {t('MealTrainCard.meals')}
+                            </div>
+                            <div className="w-full h-2 bg-gray-200 rounded">
+                                <div className="h-2 bg-green-500 rounded" style={{ width: `${progressPercent}%` }}></div>
+                            </div>
+                        </div>
 
-                        {/* כפתור ניהול אם הרול הוא מנהל והסטטוס הוא פעיל או עתידי */}
-                        {(train.role === 'admin' || train.role === 'adminVolunteer') && (
+                        {/* כפתורים */}
+                        <div className="mt-3 flex gap-2">
+                            {/* כפתור צפייה */}
                             <button
-                                className="flex-1 px-4 py-2 bg-gray-300 text-gray-900 rounded-md hover:bg-gray-400 text-sm font-semibold"
-                                onClick={() => navigate(`/meal-trains/${train.id}/manage`)}
+                                className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-sm font-semibold"
+                                onClick={() => navigate(`/meal-trains/${train.id}`, { state: { role: train.role } })}
                             >
-                                {t('MealTrainCard.manage')}
+                                {t('MealTrainCard.view')}
                             </button>
-                        )}
 
-                        {/* כפתור 'תודות' אם הסטטוס הוא 'מושלם' ורק אם הרול הוא מנהל */}
-                        {status === 'completed' && (train.role === 'admin' || train.role === 'adminVolunteer') && (
-                            <button
-                                onClick={() => handleSendThankYouEmails(train.id)}
-                                className="flex-1 px-4 py-2 bg-pink-600 text-white rounded-md hover:bg-pink-700 text-sm font-semibold"
-                            >
-                                {t('MealTrainCard.thank_you')}
-                            </button>
-                        )}
+                            {/* כפתור התנדבות */}
+                            {(train.role !== 'volunteer' && train.role !== 'adminVolunteer') && status !== 'completed' && progressPercent !== 100 && (
+                                <button
+                                    className="flex-1 px-4 py-2 bg-orange-500 text-white rounded-md hover:bg-orange-600 text-sm font-semibold"
+                                    onClick={() => navigate(`/shareRemindersScreen/${train.id}`)}
+                                >
+                                    {t('MealTrainCard.volunteer')}
+                                </button>
+                            )}
+                            {/* כפתור ניהול */}
+                            {train.role !== 'volunteer' && (
+                                <button
+                                    className="flex-1 px-4 py-2 bg-gray-300 text-gray-900 rounded-md hover:bg-gray-400 text-sm font-semibold"
+                                    onClick={() => navigate(`/meal-trains/${train.id}/manage`)}
+                                >
+                                    {t('MealTrainCard.manage')}
+                                </button>
+                            )}
 
-                        {/* כפתור 'הארוחה שלי' אם הרול הוא מתנדב והסטטוס הוא פעיל או עתידי */}
-                        {(train.role === 'volunteer' || train.role === 'adminVolunteer') && (
-                            <button
-                                className="flex-1 px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 text-sm font-semibold"
-                                onClick={() => navigate(`/meal-trains/${train.id}/my-hosting`)}
-                            >
-                                {t('MealTrainCard.my_meal')}
-                            </button>
-                        )}
+                            {/* כפתור תודות */}
+                            {status === 'completed' && train.role !== 'volunteer' && (
+                                <button
+                                    onClick={() => handleSendThankYouEmails(train.id)}
+                                    className="flex-1 px-4 py-2 bg-pink-600 text-white rounded-md hover:bg-pink-700 text-sm font-semibold"
+                                >
+                                    {t('MealTrainCard.thank_you')}
+                                </button>
+                            )}
+
+                            {/* כפתור הארוחה שלי */}
+                            {(train.role === 'volunteer' || train.role === 'adminVolunteer') && (
+                                <button
+                                    className="flex-1 px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 text-sm font-semibold"
+                                    onClick={() => navigate(`/meal-trains/${train.id}/my-hosting`)}
+                                >
+                                    {t('MealTrainCard.my_meal')}
+                                </button>
+                            )}
+                        </div>
                     </div>
                 )}
 
