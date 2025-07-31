@@ -123,7 +123,7 @@ const ShowMenu = ({ eventId, openParticipantsModal = false, onCloseParticipantsM
         if (!confirmed) return;
 
         try {
-            await deleteRequest(`/user_events/remove-user?userIdToDelete=${attendeeId}&eventId=${eventId}`);
+            await deleteRequest(`/user_events/remove-user?userIdToDelete=${attendeeId}&eventId=${eventId}&userId=${currentUserId}&role=${currentUser?.role}`);
             toast.success(t('ShowMenu.removeSuccess'));
             setParticipants((prev) => prev ? prev.filter((p) => p.id !== attendeeId) : null);
         } catch (error) {

@@ -1,3 +1,5 @@
+//types.d.ts
+/// <reference types="node" />
 export interface User {
     id: string;
     name: string;
@@ -58,7 +60,8 @@ export interface Event {
     createdAt: Date;
     updatedAt: Date;
     isLimited: boolean;
-    thumbnail: string | null;
+    thumbnail: string;
+    userRole: string;
 }
 export type MealType = 'meat' | 'dairy' | 'vegetarian' | 'vegan' | 'kosher' | 'bbq' | 'other';
 export interface UserEvent {
@@ -190,6 +193,10 @@ export type ShareLinkNotAuthenticatedSuccess = {
     accessLevel: string;
     isAuthenticated: false;
 };
+export interface AssignedMenuResponse {
+    success: boolean;
+    eventName?: string;
+}
 export interface AssignedMenuItem {
     assignedUser?: User;
     item: MenuItem;
@@ -214,6 +221,11 @@ export interface EventsResponse extends BaseResponse {
     totalPages?: number;
     currentPage?: number;
     error?: string;
+}
+export interface BaseResponse {
+    success: boolean;
+    error?: string;
+    message?: string;
 }
 export interface UserEventResponse extends BaseResponse {
     data: UserEvent;
@@ -359,6 +371,12 @@ export interface Location {
     address: string;
     location_type: 'home' | 'parents' | 'inlaws' | 'other';
 }
+  
+   export interface GetAccountNameResponse {
+    success: boolean;
+    data: string | [];
+    error?: string;
+  }
 export type SharedLocationConnection = {
     id: string;
     created_at: string;

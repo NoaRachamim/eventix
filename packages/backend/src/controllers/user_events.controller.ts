@@ -1,14 +1,22 @@
+//user_events.controller.ts
 import { Request, Response } from 'express';
 import { UserEventService } from '../services/event_user.service';
 import { UserEventResponse, UserEventsResponse } from '@eventix/shared';
 import { JwtPayload } from '@supabase/supabase-js';
-import { addUserToEvent } from '../services/waiting_list.services'; // הוסף ייבוא זה
 import { sendMail } from '../services/email.Service';
-
-
+import {
+  getFirstFromWaitingList,
+  removeFromWaitingList,
+  addUserToEvent,
+  getUserById,
+  moveFirstUserFromWaitingList
+} from '../services/waiting_list.services';
+import { waitingListController } from './waiting_list.controllers';
 
 const userEventService = new UserEventService();
+
 export const UserEventsController = {
+  // פעולה שמחזירה את כל האירועים שהמשתמש מארגן או משתתף
   getAllUserEvents: async (req: Request, res: Response) => {
     try {
       const events = await userEventService.getAllUser_Events();
@@ -19,7 +27,6 @@ export const UserEventsController = {
     }
   },
 
-  //פעולה שמחזירה את כל האירועים שהמשתמש מארגן או משתתף
   getUserEventByUserId: async (req: Request, res: Response) => {
     try {
       const event = await userEventService.getUserEventByUserId(req.params.id);
@@ -33,17 +40,13 @@ export const UserEventsController = {
       res.status(500).json({ success: false, error: error.message });
     }
   },
+
   createUserEvent: async (req: Request, res: Response) => {
     try {
-      const {
-        userId,
-        eventId,
-        role,
-        joinedAt,
-      } = req.body
-      if (!userId || !eventId || !role || !joinedAt)
+      const { user_id, event_id, role } = req.body;
+      if (!user_id || !event_id || !role)
         return res.status(404).json({ success: false, error: 'one of params was wrong' });
-      const userEvent = await userEventService.createUserEvent(req.body)
+      const userEvent = await userEventService.createUserEvent(req.body);
       if (!userEvent)
         return res.status(404).json({ success: false, error: 'cant create user event' });
       const response: UserEventResponse = { success: true, data: userEvent };
@@ -52,6 +55,7 @@ export const UserEventsController = {
       res.status(500).json({ success: false, error: error.message });
     }
   },
+
 
   removeUserFromEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
     try {
@@ -81,14 +85,15 @@ export const UserEventsController = {
       }
       await userEventService.removeUserFromEvents(userIdToDelete, eventId);
       console.log('User removed from event successfully');
-      return res.json({ success: true }); // שימי לב שתיקנתי מ־false ל־true כאן
-    } catch (error: any) {
-      console.log(error);
-      res.status(500).json({ success: false, error: error.message });
-    }
+      // שליחת בקשה פנימית ל־handle-user-removed עם event_id
+// שליחת בקשה פנימית ל־handle-user-removed עם event_id
+  await moveFirstUserFromWaitingList(eventId); // ← שינוי: קריאה ישירה לשירות
+    return res.json({ success: true });
+  } catch (error: any) {
+    console.log(error);
+    res.status(500).json({ success: false, error: error.message });
   }
-
-
+}
 };
 
 
