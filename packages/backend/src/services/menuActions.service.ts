@@ -6,7 +6,6 @@ import { getEventById } from "./events.service";
 import createHttpError from 'http-errors';
 import { data } from "react-router";
 import { log } from "console";
-import { JwtPayload } from "@supabase/supabase-js";
 
 export const addMenuAction = async (menuAction: any, accessToken: string) => {
   const supabase = createSupabaseClientWithToken(accessToken);
@@ -131,11 +130,11 @@ export async function removeCategory(cat: MenuAction, user: User) {
 
 //הוספת מנה
 //לכל המשתמשים
-export async function addDish(dish: MenuAction, user: JwtPayload) {
+export async function addDish(dish: MenuAction, user: any) {
   console.log("מנסה להוסיף את הפעולה ל־Supabase:", dish);
   const eventId = dish.eventId;
   //בדיקת הרשאות גישה
-  const isAdmin = await isParticipant(user.userId, eventId);
+  const isAdmin = await isParticipant(dish.userId, eventId);
     if (user?.role != 'administrator' && isAdmin.body.error)
     return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
   //הוספה לטבלת menuAction
@@ -177,12 +176,12 @@ export async function addDish(dish: MenuAction, user: JwtPayload) {
 
 //עדכון מנה
 //רק למנהל
-export async function updateDish(dish: MenuAction, user: JwtPayload) {
+export async function updateDish(dish: MenuAction, user: any) {
   try {
     const eventId = dish.eventId;
     console.log('item', dish.actionData.itemId);
     //בדיקת הרשאות גישה
-    const isAdmin = await isParticipant(user.userId, eventId);
+    const isAdmin = await isParticipant(dish.userId, eventId);
     if (user?.role != 'administrator' && isAdmin.body.error)
       return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
     //שליפת המנה מהטבלה
@@ -220,11 +219,11 @@ export async function updateDish(dish: MenuAction, user: JwtPayload) {
 
 //הסרת מנה
 //רק למנהל
-export async function removeDish(dish: MenuAction, user: JwtPayload) {
+export async function removeDish(dish: MenuAction, user: any) {
   try {
     const eventId = dish.eventId;
     //בדיקת הרשאות גישה
-    const isAdmin = await isParticipant(user.userId, eventId);
+    const isAdmin = await isParticipant(dish.userId, eventId);
     if (user?.role != 'administrator' && isAdmin.body.error)
       return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
     //שליפת המנה מהטבלה
@@ -258,12 +257,12 @@ export async function removeDish(dish: MenuAction, user: JwtPayload) {
 
 //בחירת מנה זמינה
 //כל המשתמשים בתנאי שהיא זמינה
-export async function assignDish(dish: MenuAction, user: JwtPayload) {
+export async function assignDish(dish: MenuAction, user: any) {
   try {
     const dishId = dish.actionData.itemId;
     const eventId = dish.eventId;
     //בדיקת הרשאות גישה
-    const isAdmin = await isParticipant(user.userId, eventId);
+    const isAdmin = await isParticipant(dish.userId, eventId);
     if (user?.role != 'administrator' && isAdmin.body.error)
       return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
     //שליפת המנה מהטבלה
@@ -303,12 +302,12 @@ export async function assignDish(dish: MenuAction, user: JwtPayload) {
 
 //הסרת הבאת מנה
 //מי שלקח את המנה על עצמו
-export async function unassignDish(dish: MenuAction, user: JwtPayload) {
+export async function unassignDish(dish: MenuAction, user: any) {
   try {
     const dishId = dish.actionData.itemId;
     const eventId = dish.eventId;
     //בדיקת הרשאות גישה
-    const isAdmin = await isParticipant(user.userId, eventId);
+    const isAdmin = await isParticipant(dish.userId, eventId);
     if (user?.role != 'administrator' && isAdmin.body.error)
       return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
     //Aליפת המנה מהטבלה
@@ -342,11 +341,11 @@ export async function unassignDish(dish: MenuAction, user: JwtPayload) {
 
 //הזזת סדר כרונולוגי של מנה או קטגוריה
 //רק המנהל
-export async function moveItem(act: MenuAction, user: JwtPayload) {
+export async function moveItem(act: MenuAction, user: any) {
   try {
     const eventId = act.eventId;
     //בדיקת הרשאות גישה
-    const isAdmin = await isParticipant(user.userId, eventId);
+    const isAdmin = await isParticipant(act.userId, eventId);
     if (user?.role != 'administrator' && isAdmin.body.error)
       return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
     //שליפת הארוע מהטבלה
