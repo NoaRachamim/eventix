@@ -1,4 +1,4 @@
-import { Event, MealType } from '@eventix/shared';
+import { Event, EventsResponse, MealType } from '@eventix/shared';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -81,16 +81,9 @@ function EventsList() {
     try {
       setLoading(true);
       setError(null);
-      const payload: EventFilterOptions = {
-        page: currentPage,
-        pageSize: itemsPerPage,
-        title: searchTitle || undefined,
-        date: selectedDate || undefined,
-        mealType: selectedMealTypes.length ? selectedMealTypes : undefined,
-        sortBy: currentSortBy,
-        sortDir: currentSortDir,
-      };
-      const response = await eventService.getUserEventsWithFilter(payload);
+
+      
+      const response = await eventService.getEvents(currentPage,itemsPerPage);
       if (response.success) {
         setEvents(response.data);
         setTotalPages(response.totalPages || 1);
