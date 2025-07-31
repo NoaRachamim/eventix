@@ -329,7 +329,8 @@
   },
   "button": {
     "cancel": "Cancel",
-    "delete": "Delete"
+    "delete": "Delete",
+    "ok":"OK"
   },
   "category": {
     "edit": "Edit Category",

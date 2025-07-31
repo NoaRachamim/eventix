@@ -294,7 +294,8 @@
   },
   "button": {
     "cancel": "בטל",
-    "delete": "מחק"
+    "delete": "מחק",
+    "ok": "אישור"
   },
   "category": {
     "edit": "ערוך קטגוריה",
