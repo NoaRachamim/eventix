@@ -17,7 +17,7 @@ function EventSharedView({ event, token }: EventSharedViewProps) {
   const { title, datetime, location, DietaryRestriction, joinedCount } = event;
   const { t }: { t: (key: string) => string } = useTranslation();
   const backendUrl = process.env.REACT_APP_BACKEND_URL;
-  const BASE_URL = `${backendUrl}/api/event/share`;
+  const BASE_URL = `${backendUrl}/api/events/share`;
   const fullUrl = `${BASE_URL}?token=${token}`;
   const FaWhatsappIcon = FaWhatsapp as unknown as FC<{ className?: string }>;
 

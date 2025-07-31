@@ -48,6 +48,8 @@ export const getShabbatList = async (
   return await getRequest<ShabbatDataForFrontend[]>(`/shabbat?limit=${limit}&offset=${offset}&userId=${userId}`);
 };
 
+//CreateAccount:
+//1
 export const completeOnboarding = async (
   userId: string,
   email: string,
@@ -63,5 +65,46 @@ export const completeOnboarding = async (
   } catch (error: any) {
     console.error("שגיאה בהשלמת ההדרכה:", error);
     return { success: false, message: error.message || "שגיאה בהשלמת ההדרכה" };
+  }
+};
+//2
+export const addHomeLocationToAccount = async (
+  userId: string,
+  email: string,
+  accountName: string,
+  homeLocation: { name: string; address: string }
+) => {
+  try {
+    const response = await postRequest('/onboarding/complete', {
+      userId,
+      email,
+      accountName,
+      homeLocation,
+      locationType: 'home',
+    });
+
+    return response;
+  } catch (error: any) {
+    console.error("שגיאה בהוספת מיקום הביתה:", error);
+    throw new Error(error.message || "שגיאה בהוספת מיקום הביתה");
+  }
+};
+//3
+export const saveLocations = async (
+  userId: string,
+  locations: { name: string; address: string; locationType: string }[]
+): Promise<{ success: boolean; message?: string }> => {
+  try {
+    const response = await postRequest('/onboarding/locations', {
+      userId,
+      locations,
+    });
+    return response as { success: boolean; message?: string };
+  } catch (error: any) {
+    console.error("שגיאה בשמירת המיקומים:", error);
+    return {
+      success: false,
+      message: error.message || "שגיאה בשמירה",
+    };
   }
 };

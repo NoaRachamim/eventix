@@ -386,111 +386,7 @@
     "copyLink": "Copy link",
     "linkCopied": "Link copied"
   },
-  "MealEventView ": {
-    "titleMealInvitation": "Go to the meal join screen",
-    "join_meal": "Join this meal",
-    "decline_meal": "No thanks",
-    "meal_menu": "Meal Menu",
-    "participants_list": "Participants",
-    "dish_name": "Dish Name",
-    "dish_brought_by": "Brought By",
-    "participant_name": "Participant",
-    "participant_diet": "Dietary Restriction",
-    "none": "—",
-    "error_prefix": "error",
-    "Unknown error": "Unknown error"
-  },
-  "MealEventView": {
-    "addCategory": {
-      "mainButtonName": "Add Category",
-      "insertNewCategory": "Insert New Category",
-      "newCategoryPlaceholder": "Category Name",
-      "addButton": "Add",
-      "cancelButton": "Cancel",
-      "inCorrectInput": {
-        "nothing": "You have not yet entered a category name",
-        "short": "Category name is too short",
-        "startDigit": "Category name can't start with char or digit"
-      },
-      "alert": {
-        "unknownEvent": "unknown event",
-        "unknownUser": "You are not yet identified",
-        "error": "Adding the category failed :",
-        "success": "new category added successfully"
-      },
-      "MealEventView ": {
-        "titleMealInvitation": "Go to the meal join screen",
-        "join_meal": "Join this meal",
-        "decline_meal": "No thanks",
-        "meal_menu": "Meal Menu",
-        "participants_list": "Participants",
-        "dish_name": "Dish Name",
-        "dish_brought_by": "Brought By",
-        "participant_name": "Participant",
-        "participant_diet": "Dietary Restriction",
-        "none": "—",
-        "error_prefix": "error",
-        "Unknown error": "Unknown error"
-      }
-    },
-    "Profile": {
-      "Not entered yet": "Not entered yet",
-      "Error loading profile": "Error loading profile",
-      "User ID not found": "User ID not found. Please try logging in again.",
-      "title": "Personal Profile",
-      "full_name": "Full Name",
-      "email": "Gmail",
-      "verify_email": "Verify Email",
-      "preferred_language": "Preferred Language",
-      "language_options": {
-        "he": "Hebrew",
-        "en": "English"
-      },
-      "language": "Language",
-      "not_provided": "Not provided yet",
-      "email_error": "Invalid email",
-      "name_error": "Name must contain only Hebrew or English letters",
-      "save_success": "All changes saved successfully!",
-      "save_error": "Something went wrong. Please try again.",
-      "image_uploaded": "✅ Image saved successfully!",
-      "image_uploaded_hint": "To view the updated image, click the refresh button.",
-      "delete_image": "Delete Image",
-      "delete_image_confirm": {
-        "title": "Are you sure you want to remove the picture?",
-        "text": "You will remove the picture from your account.",
-        "confirm": "Yes, remove it",
-        "cancel": "Cancel"
-      },
-      "delete_image_success": "Image removed successfully",
-      "delete_image_error": "Error removing image ❌",
-      "upload_error": "Error uploading image ❌",
-      "upload_tooltip": "Click to upload image",
-      "profile_image_alt": "Profile Image",
-      "change_password": "Change Password",
-      "notification_preferences": "Notification Preferences",
-      "unlink_google": "❌ Unlink Google Account",
-      "logout": "Logout",
-      "logout_confirm": {
-        "title": "Are you sure you want to log out?",
-        "text": "You will be logged out and redirected to the home page.",
-        "confirm": "Yes, log me out",
-        "cancel": "Cancel"
-      },
-      "delete_account": "Delete Account",
-      "logout_success": "Logged out successfully",
-      "deletion_warning": "Deleting your account will remove all your data permanently. Are you sure you want to proceed?",
-      "delete_account_success": "Account deleted successfully!",
-      "delete_account_error": "Something went wrong. Please try again.",
-      "loading": "Loading profile...",
-      "sentEmail": {
-        "titele": "Delete Account",
-        "text": "Deleteing Account Successful!"
-      }
-    }
-  },
-  "EditableField": {
-    "cancel_edit": "Cancel edit"
-  },
+
   "CreateMealTrain": {
     "next": "Next",
     "address example": "Street Ben Yeuda 15 Tel Aviv",
@@ -509,6 +405,9 @@
     "Preffered time delvery": "Preffered time delvery",
     "When and for how many people to cook": "When and for how many people to cook?",
     "logistique": "Logistics",
+    "Please select at least one date":"lease select at least one date",
+    "Address is required":"Address is required",
+    "Name is required":"Name is required",
     "months": [
       "January",
       "February",
@@ -1021,19 +920,6 @@
     "success_message": "All changes saved successfully!",
     "error_message": "Something went wrong. Please try again.",
     "already_email":"The email already exists. Change email."
-  },
-  "shabbatMainAcreen": {
-    "going": "going",
-    "maybe": "maybe",
-    "noSignal": "You didn't signal arrival or hesitation",
-    "noSignalGeneral": "No people have marked arrival or hesitation",
-    "noGoing": "No people have marked arrival",
-    "noMaybe": "No people have marked hesitation",
-    "tapDecide": "Tap to see details and decide",
-    "load": "load more shabatts",
-    "endList": "You have reached the end of the list",
-    "loading": "loading",
-    "status": "MY STATUS"
   },
   "AddHomeLocationShabbat": {
     "add_first_location": "Add Your First Location",

@@ -381,6 +381,9 @@
     "Preffered time delvery": "זמן משלוח מועדף",
     "When and for how many people to cook": "? מתי ולכמה אנשים לבשל",
     "logistique": "לוגיסטיקה",
+    "Please select at least one date":"בחר לפחות תאריך אחד",
+    "Address is required":"כתובת הוא שדה חובה",
+    "Name is required":"שם הוא שדה חובה",
     "months": [
       "ינואר",
       "פברואר",

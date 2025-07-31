@@ -134,7 +134,11 @@ export const UseHandleMenuActionFunction = async (menuAction: MenuAction,userId:
     } };
 }};
 
-
+export const putRequestWithConfig = async <T>(endpoint: string, data: any, config: object): Promise<T> => {
+  console.log("PUT request to:", endpoint, "with data:", data, "and config:", config);
+  const response = await apiService.put<T>(endpoint, data, config);  // עם config מותאם אישית
+  return response.data;
+};
 
 
 
