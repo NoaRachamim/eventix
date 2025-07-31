@@ -10,6 +10,39 @@ import axios from 'axios'
 const backendUrl = process.env.REACT_APP_BACKEND_URL;
 
 export const MealTrainService = {
+  fetchFamilyDetails: async (familyId: string): Promise<MealTrains> => {
+    const response = await axios.get(`${backendUrl}/api/meal_train/${familyId}`);
+    return response.data as MealTrains;
+  },
+  fetchMealDates : async (id: string): Promise<MealTrainDates[]> => {
+    const response = await axios.get<MealTrainDates[]>(`${backendUrl}/api/meal_train/${id}/dates`);
+    
+    const mappedData = response.data.map((item: any) => ({
+    ...item,
+    volunteerName: item.volunteer_name,
+    mealDescription: item.meal_description,
+    reminderDays: item.reminder_days,
+    
+    
+  }));
+
+  return mappedData as MealTrainDates[];
+  },
+
+
+  submitMealSignup: async (currentObjId: string | undefined, payload: {
+    meal_train_id: string | undefined;
+    date: string;
+    volunteer_name: string;
+    notes: string;
+    meal_description: string;
+    reminder_days: number;
+    volunteer_user_id: string;
+  }) => {
+    if (!currentObjId) throw new Error('Missing currentObjId');
+    return axios.put(`${backendUrl}/api/meal_train/${currentObjId}`, payload);
+  },
+
   // createMealTrain: async (mealTrainData: any): Promise<MealTrains> => {
   //   debugger
   //   const response = await postRequest<MealTrainResponse>(`${backendUrl}/api/meal_train/`, mealTrainData);
