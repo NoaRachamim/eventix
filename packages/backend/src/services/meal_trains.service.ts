@@ -357,8 +357,8 @@ export const getMealTrainWithVolunteers = async (): Promise<number> => {
       .from('meal_train_dates')
       .select('id', { count: 'exact' })
       .not('volunteer_user_id', 'is', null)
-      .gte('created_at', startOfMonth)
-      .lte('created_at', endOfMonth);
+      .gte('date', startOfMonth)
+      .lte('date', endOfMonth);
 
     if (error) throw new Error(error.message);
     return count || 0;

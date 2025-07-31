@@ -22,7 +22,7 @@ function generateToken() {
   return crypto.randomBytes(4).toString("hex").toUpperCase();
 }
 import { getAccount, getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, getUserDietaryRestrictions, isStrongPassword, linkGoogleAccount, removeProfileImage, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById, verifyGoogleToken,calculateEventDistribution,getNewUsersCount, updateAccountIdForUser } from '../services/users.service';
-import { getAccountIdByUserId } from '../services/users.service';
+import { getAccountIdByUserId,updateRoleForUser } from '../services/users.service';
 import path from 'path';
 
 interface AuthenticatedRequest extends Request {
@@ -118,7 +118,7 @@ export const usersController = {
         console.log('Password mismatch:', { password, passwordHash: user.passwordHash });
         return res.status(401).json({ success: false, error: 'Invalid password' });
       }
-      setAuthCookies(res, { id: user.id, email: user.email });
+      setAuthCookies(res, { id: user.id, email: user.email,role: user.role });
       res.json({ success: true });
     } catch (error) {
       res.status(500).json({ success: false, error: 'Server error' });
@@ -676,6 +676,21 @@ getEventDistribution: async (req: Request, res: Response): Promise<void> => {
   } catch (error: any) {
     console.error('Error updating account ID:', error.message);
     res.status(500).json({ message: 'Failed to update account ID' });
+  }
+},
+ updateUserRoleController :async (req: Request, res: Response) => {
+  const { userId } = req.params;
+  const { role } = req.body;
+
+  if (!role) {
+    return res.status(400).json({ message: 'Role is required' });
+  }
+
+  try {
+    await updateRoleForUser(userId, role);
+    res.status(200).json({ message: 'User role updated successfully' });
+  } catch (error) {
+    res.status(500).json({ message: 'Failed to update user role', error: (error as Error).message });
   }
 }
 };

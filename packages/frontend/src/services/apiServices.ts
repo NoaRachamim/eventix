@@ -1,9 +1,7 @@
 import axios from 'axios';
 import { MenuAction } from '@eventix/shared';
-
 const backendUrl = process.env.REACT_APP_BACKEND_URL;
 const BASE_URL =  `${backendUrl}/api/`;
-
 interface CheckPermissionResponse {
   success: boolean;
   canEdit: boolean;
@@ -135,3 +133,15 @@ export const UseHandleMenuActionFunction = async (menuAction: MenuAction,userId:
       data: error
     } };
 }};
+
+
+
+
+
+
+
+
+
+
+ 
+ 

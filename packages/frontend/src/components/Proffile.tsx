@@ -57,13 +57,11 @@ function EditableField({
   email?: string;
   setNewEmail?: (val: string) => void;
 }) {
-  // שאר הקוד
-
-
   const [isEditing, setIsEditing] = useState(false);
   const [tempValue, setTempValue] = useState(value);
 
   const { t }: { t: (key: string) => string } = useTranslation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     setTempValue(value);
@@ -80,7 +78,6 @@ function EditableField({
     }
   };
 
-  const navigate = useNavigate();
   const handleVerifyEmail = () => {
     onValidate(tempValue); // שמירה על הלוגיקה הקודמת
     navigate('/verify-profile'); // ניווט לדף החדש
@@ -152,27 +149,35 @@ function EditableField({
             <div className="flex items-center justify-between space-x-2">
               <XIcon
                 onClick={() => {
-                  
                   if (setNewEmail) {
                     setNewEmail(value); // עדכון האימייל החדש
                   }
 
-                  setTempValue(value); // אם אתה רוצה לשמור את הערך המקורי
+                  setTempValue(value); // שמירה על הערך המקורי
                   setIsEditing(false);
                   setIsSaveButtonDisabled(false);
                 }}
                 className="ml-0 text-red-500 hover:text-red-700 cursor-pointer"
               />
+
               {label === t('Profile.email') && (
                 <button
                   onClick={handleVerifyEmail}
-                  // כפתור האימות יהיה חסום כאשר כפתור השמירה פתוח
-                  className='bg-green-600 hover:bg-green-700 p-2 text-white rounded-md transition mr-0'
+                  className="bg-green-600 hover:bg-green-700 p-2 text-white rounded-md transition mr-0"
                 >
                   {t('Profile.verify_email')}
                 </button>
-
               )}
+
+              <div className="flex justify-end">
+                <XIcon
+                  onClick={() => {
+                    setTempValue(value);
+                    setIsEditing(false);
+                  }}
+                  className="text-red-500 hover:text-red-700 cursor-pointer"
+                />
+              </div>
             </div>
           </motion.div>
         )}
@@ -180,6 +185,7 @@ function EditableField({
     </div>
   );
 }
+
 
 function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onImageChange?: (img: string) => void; }) {
   const { t }: { t: (key: string) => string } = useTranslation();
@@ -299,6 +305,13 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
         const matchedIds = allOptions
           .filter(opt => userRestrictions.some(ur => ur.name === opt.name))
           .map(opt => opt.id);
+        console.log("matchedIds", matchedIds);
+
+
+        setDietaryRestrictions(matchedIds); 
+        setGoogleId(userData.googleId || null);
+
+        
         setDietaryRestrictions(matchedIds);
         setGoogleId(userData.googleId || null);
         setPassword(userData.passwordHash || null);
@@ -495,14 +508,14 @@ function Profile({ embedded = false, onImageChange }: { embedded?: boolean; onIm
             <button
               onClick={() => {
                 Swal.fire({
-                  title: "Are you sure you want to remove the picture?",
-                  text: "You will remove the picture from your account.",
+                  title: t('Profile.Are you sure you want to remove the picture?'),
+                  text: t('Profile.You will remove the picture from your account'),
                   icon: "warning",
                   showCancelButton: true,
                   confirmButtonColor: "#d33",
                   cancelButtonColor: "#3085d6",
-                  confirmButtonText: "Yes, remove it",
-                  cancelButtonText: "Cancel",
+                  confirmButtonText: t('Profile.Yes, remove it'),
+                  cancelButtonText: t('Profile.Cancel'),
                   background: "#fff",
                   color: "#333",
                   backdrop: `rgba(0,0,0,0.6)`,
