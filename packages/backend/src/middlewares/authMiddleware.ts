@@ -1,10 +1,11 @@
 import { NextFunction, Request, Response } from "express";
+import { UserRole } from "@eventix/shared";
 import jwt from "jsonwebtoken";
 //Defines what the information contained within the token looks like
 export interface JwtPayload {
     userId: string;
     email?: string;
-    role?: string; // Optional, can be used for role-based access control
+    role?: UserRole; // Optional, can be used for role-based access control
 }
 //Sets the maximum time without activity: 30 minutes.
 const MAX_INACTIVITY_MS = 30 * 60 * 1000;
@@ -77,9 +78,13 @@ export const authMiddleware = async (
                 secure: process.env.NODE_ENV === 'production',
                 sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
             });
+            console.log(decodedRefresh.role);
+            
 
             //Put the information that came from the JWT on the req object.
             req.user = decodedRefresh;
+            console.log("userrole",req.user.role);
+            
             console.log(`🔁 Access token refreshed - userId: ${decodedRefresh.userId}`);
             return next();
         }

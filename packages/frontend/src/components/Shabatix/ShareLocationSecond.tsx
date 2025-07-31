@@ -81,6 +81,8 @@ const ShareLocationSecond: React.FC = () => {
   const [selectedLocation, setSelectedLocation] = useState<string>('');
   const [location_id, setLocationId] = useState<string>('');
   const [accountIdB, setAccountIdB] = useState<string>('');
+
+  
   useEffect(() => {
     const fetchData = async () => {
       const accountId = searchParams.get("account_id");
@@ -121,7 +123,7 @@ const ShareLocationSecond: React.FC = () => {
   }, [searchParams]);
 
   const [step, setStep] = useState(2);
-  const [linkedLocation, setLinkedLocation] = useState<string>('myhome');
+  // const [linkedLocation, setLinkedLocation] = useState<string>('myhome');
   const [shareBack, setShareBack] = useState<boolean>(true);
   const locationName = locations.find((loc) => loc.id === selectedLocation)?.name || '';
 

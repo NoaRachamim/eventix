@@ -1,3 +1,4 @@
+//EmailController
 import { Request,Response } from "express";
 import { sendMail } from "../services/email.Service"
 import { lang } from "moment";

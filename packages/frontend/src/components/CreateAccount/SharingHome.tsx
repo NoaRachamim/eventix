@@ -2,6 +2,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { NewAccountData } from './OnboadingFlow';
+import { toast } from 'react-toastify';
 
 interface SharingHomeProps {
   onNext: () => void;
@@ -15,16 +16,19 @@ const SharingHome: React.FC<SharingHomeProps> = ({ onNext, onBack, data }) => {
 
 
   const handleShareWhatsApp = (): void => {
-    alert(`📱 ${t('SharingHomeShabbat.whatsapp_message')}`);
+    // alert(`📱 ${t('SharingHomeShabbat.whatsapp_message')}`);
+    toast.success(`📱 ${t('SharingHomeShabbat.whatsapp_message')}`);
   };
 
   const handleCopyLink = async (): Promise<void> => {
     try {
       await navigator.clipboard.writeText('https://yachad.app/share/xyz789');
-      alert(t('copied_to_clipboard'));
+      // alert(t('copied_to_clipboard'));
+      toast.success(t('copied_to_clipboard'));
     } catch (err) {
       console.error('Failed to copy link:', err);
-      alert(t('copy_failed'));
+      // alert(t('copy_failed'));
+      toast.error(t('copy_failed'));
     }
   };
 

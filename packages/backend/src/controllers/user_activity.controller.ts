@@ -1,7 +1,7 @@
 
 import { JwtPayload } from '@supabase/supabase-js';
 import { Request, Response } from 'express';
-import { addUserActivity, getMonthlyActiveUsersByApp, getOverallMonthlyActiveUsers, getUserAcquisitionAnalytics } from "../services/user_activity.service";
+import { addUserActivity, getCrossPlatformAdoptionRate, getMonthlyActiveUsersByApp, getOverallMonthlyActiveUsers, getUserAcquisitionAnalytics } from "../services/user_activity.service";
 export const userActivityController = {
 
   addUserActivity: async (req: Request & { user?: JwtPayload }, res: Response) => {
@@ -48,4 +48,15 @@ export const userActivityController = {
       res.status(500).json({ success: false, error: error.message || 'שגיאה בחישוב סך משתמשים פעילים חודשיים.' });
     }
   }, // **תיקון תחבירי: סוגר מסולסל סוגר חסר שהיה חסר כאן**
+  getCrossPlatformAdoptionRate: async (req: Request, res: Response) => {
+    try {
+      const data = await getCrossPlatformAdoptionRate();
+      console.log("the percent", data);
+
+      res.status(200).json(data);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  }
+
 }

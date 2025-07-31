@@ -22,11 +22,13 @@ type Props = {
 
 type ShowMenuProps = {
     eventId: string;
+    openParticipantsModal?: boolean;
+    onCloseParticipantsModal?: () => void;
 };
 
 
 
-const ShowMenu = ({ eventId }: ShowMenuProps) => {
+const ShowMenu = ({ eventId, openParticipantsModal = false, onCloseParticipantsModal }: ShowMenuProps) => {
     const { t, i18n }: { t: (key: string) => string; i18n: any } = useTranslation();
     const navigate = useNavigate();
     console.log("eventId שהתקבל:", eventId)
@@ -70,6 +72,13 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
         fetchEvent();
     }, [eventId]);
 
+    // Open participants modal when openParticipantsModal prop changes
+    useEffect(() => {
+        if (openParticipantsModal) {
+            handleOpen();
+        }
+    }, [openParticipantsModal]);
+
     const currentUserId = currentUser?.id;
     const isAdmin = currentUser?.role === 'administrator';
     const isOrganizer = event && currentUserId === event.createdBy;
@@ -79,6 +88,9 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
         setParticipantsOpen(false);
         // setMenu(null);
         setParticipants(null);
+        if (onCloseParticipantsModal) {
+            onCloseParticipantsModal();
+        }
     };
 
     const handleOpen = async () => {
@@ -111,7 +123,7 @@ const ShowMenu = ({ eventId }: ShowMenuProps) => {
         if (!confirmed) return;
 
         try {
-            await deleteRequest(`/user_events/remove-user?userIdToDelete=${attendeeId}&eventId=${eventId}`);
+            await deleteRequest(`/user_events/remove-user?userIdToDelete=${attendeeId}&eventId=${eventId}&userId=${currentUserId}&role=${currentUser?.role}`);
             toast.success(t('ShowMenu.removeSuccess'));
             setParticipants((prev) => prev ? prev.filter((p) => p.id !== attendeeId) : null);
         } catch (error) {

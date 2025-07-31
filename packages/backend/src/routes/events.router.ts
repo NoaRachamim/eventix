@@ -1,13 +1,9 @@
-
+//events.router.ts
 import { Router } from 'express';
 import { eventsController } from '../controllers/events.controller';
-import fs from 'fs';
-import path from 'path';
-import { createClient } from '@supabase/supabase-js';
-import dotenv from 'dotenv';
-
-dotenv.config();
 import { authMiddleware } from '../middlewares/authMiddleware';
+import { createClient } from '@supabase/supabase-js';
+
 
 // const router = Router();
 import multer from 'multer'
@@ -24,6 +20,8 @@ router.get('/', eventsController.getAllEvents);
 //אנליטיקות
 router.get('/events-created-this-month', eventsController.getEventsCreatedThisMonthController);
 router.get("/users-with-many-events",eventsController.getUsersWithMoreThanTwoEventsCount);
+router.get('/stats/monthly-event-creation', eventsController.getMonthlyEventStats);
+
 
 
 //  מחזיר את רשימת האירועים שהסתיימו
@@ -34,6 +32,7 @@ router.get('/preview/:id', eventsController.previewEventHtml);
 //מי שעשתה את הניתוב הזה- עשית נוסף בלי אימות משתמש בשביל בדיקה בפוסטמן?
 // router.get('/:id', eventsController.getEventById);
 router.get('/:id',authMiddleware, eventsController.getEventById);
+router.get('/:eventId/attendees', eventsController.getEventAttendees);
 
 router.get('/:eventId/attendees', eventsController.getEventAttendees);
 

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NewAccountData } from './OnboadingFlow';
+import { toast } from 'react-toastify';
 
 interface AddLocationsProps {
   onNext: () => void;
@@ -53,10 +54,12 @@ const AddLocations: React.FC<AddLocationsProps> = ({ onNext, onBack, data, setDa
       if (response.ok) {
         onNext();
       } else {
-        alert(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
+        // alert(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
+        toast.error(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
       }
     } catch (error) {
-      alert(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
+      // alert(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
+      toast.error(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
     }
   };
 

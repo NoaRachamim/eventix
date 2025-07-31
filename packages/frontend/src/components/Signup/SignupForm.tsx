@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useTranslation } from 'react-i18next';
 import { useSignupForm } from "./useSignupForm";
 import { PasswordStrengthMeter } from "./PasswordStrengthMeter";
@@ -7,15 +7,14 @@ import DietaryRestrictionsList from "../Signup/DietaryRestrictionsLis";
 import { GoogleAuthButton } from './GoogleAuthButton';
 import 'react-toastify/dist/ReactToastify.css';
 import styles from '../../css/Login.module.css';
-
+import { useNavigate } from 'react-router-dom';
 // הוספת הייבוא של קומפוננטת טעינת תמונת הפרופיל
 import { ProfileImageUploader } from "./ProfileImageUploader";
-
 export default function SignupForm() {
   const { t }: { t: (key: string) => string } = useTranslation();
   const [profileImageBase64, setProfileImageBase64] = useState<string | null>(null);
   const [profileImageFile, setProfileImageFile] = useState<File | null>(null);
-
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -31,28 +30,23 @@ export default function SignupForm() {
     setLanguage,
     watch
   } = useSignupForm(profileImageBase64 || "", profileImageFile); // pass both arguments
-
   // פונקציה שתעביר את הבסיס64 מהקומפוננטה
   const handleImageChange = (base64: string | null, file?: File | null) => {
     setProfileImageBase64(base64);
     setProfileImageFile(file || null);
   };
-
   return (
     <div dir="rtl" className={styles.container}>
       <div className={styles.card}>
         <h2 className={styles.title}>{t('signupForm.title')}</h2>
-
         <div className="flex justify-center mb-4">
           <GoogleAuthButton />
         </div>
-
         {serverError && (
           <div className="mb-4 text-red-600 border border-red-400 bg-red-100 rounded p-2 text-sm">
             {serverError}
           </div>
         )}
-
         <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
           {/* שם משתמש */}
           <div>
@@ -66,7 +60,6 @@ export default function SignupForm() {
               <p className={styles.errorText}>{errors.username.message}</p>
             )}
           </div>
-
           {/* אימייל */}
           <div>
             <label className={styles.label}>{t('signupForm.email')}</label>
@@ -79,7 +72,6 @@ export default function SignupForm() {
               <p className={styles.errorText}>{errors.email.message}</p>
             )}
           </div>
-
           {/* סיסמה */}
           <div>
             <label className={styles.label}>{t('signupForm.password')}</label>
@@ -101,9 +93,7 @@ export default function SignupForm() {
               {errors.password?.message || t('signupForm.passwordHint')}
             </p>
           </div>
-
           <PasswordStrengthMeter strength={passwordStrength} />
-
           {/* אישור סיסמה */}
           <div>
             <label className={styles.label}>{t('signupForm.confirmPassword')}</label>
@@ -117,7 +107,6 @@ export default function SignupForm() {
               <p className={styles.errorText}>{errors.confirmPassword.message}</p>
             )}
           </div>
-
           {/* שפת ממשק */}
           <div className="text-center my-4">
             <label className="block mb-2 text-base font-semibold">{t('signupForm.language')}</label>
@@ -142,7 +131,6 @@ export default function SignupForm() {
               <p className={styles.errorText}>{errors.language.message}</p>
             )}
           </div>
-
           {/* מגבלות תזונה */}
           <div className="mt-4">
             <DietaryRestrictionsList
@@ -150,17 +138,14 @@ export default function SignupForm() {
               onChange={setSelectedDietaryRestrictions}
             />
           </div>
-
           {/* כאן מחליפים את שדה הקובץ בקומפוננטה ProfileImageUploader */}
           <div className="mt-4">
             <label className={styles.label}>{t('signupForm.profileImage') || "תמונת פרופיל"}</label>
             <ProfileImageUploader
               imageBase64={profileImageBase64}
               onImageChange={handleImageChange}
-
             />
           </div>
-
           {/* כפתור שליחה */}
           <button
             type="submit"
@@ -173,7 +158,24 @@ export default function SignupForm() {
             {loading ? t('signupForm.sending') : t('signupForm.submit')}
           </button>
         </form>
+        <div className="text-center mt-6">
+          <p className="text-sm text-gray-600">
+            {t('signupForm.alreadyHaveAccount') || "כבר יש לך חשבון?"}{" "}
+            <button
+              type="button"
+              onClick={() => navigate('/login')}
+              className="text-green-600 hover:underline font-medium"
+            >
+              {t('signupForm.loginHere') || "התחבר/י כאן"}
+            </button>
+          </p>
+        </div>
       </div>
     </div>
   );
 }
+
+
+
+
+

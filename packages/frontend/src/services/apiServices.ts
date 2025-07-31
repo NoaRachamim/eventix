@@ -79,6 +79,8 @@ export const putRequest = async <T>(endpoint: string, data: any): Promise<T> => 
 };
 
 export const deleteRequest = async <T>(endpoint: string): Promise<T> => {
+  console.log("endpoint",endpoint);
+  
   const response = await apiService.delete<T>(endpoint, { withCredentials: true });
   if (response.status === 204) {
     return { success: true } as T;

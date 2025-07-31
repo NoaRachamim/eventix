@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NewAccountData } from './OnboadingFlow';
 import { fetchAuthenticatedUser } from '../../services/usersService';
+import { completeOnboarding } from '../../services/shabbatService';
 
 interface Props {
   onNext: () => void;
@@ -56,23 +57,38 @@ function CreateAccount({ onNext, data, setData }: Props) {
   const signUp = async () => {
     if (!validate()) return;
 
+    // try {
+    //   const response = await fetch('/api/onboarding/complete', {
+    //     method: 'POST',
+    //     headers: { 'Content-Type': 'application/json' },
+    //     body: JSON.stringify({
+    //       userId: data.id,
+    //       email: data.email,
+    //       accountName: data.accountName,
+    //     }),
+    //     credentials: 'include',
+    //   });
+
+    //   if (!response.ok) throw new Error('Failed to create account');
+
+    //   onNext();
+    // } catch (error) {
+    //   console.error('Error during sign up:', error);
+    // }
+    if (!data.id || !data.email || !data.accountName) {
+      console.error("ישנם שדות חסרים. אנא מלא את כל השדות.");
+      return;
+    }
     try {
-      const response = await fetch('/api/onboarding/complete', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          userId: data.id,
-          email: data.email,
-          accountName: data.accountName,
-        }),
-        credentials: 'include',
-      });
-
-      if (!response.ok) throw new Error('Failed to create account');
-
-      onNext();
+      const result = await completeOnboarding(data.id, data.email, data.accountName);
+  
+      if (result.success) {
+        onNext();
+      } else {
+        console.error("שגיאה בהשלמת ההדרכה:", result.message);
+      }
     } catch (error) {
-      console.error('Error during sign up:', error);
+      console.error("Error during sign up:", error);
     }
   };
 

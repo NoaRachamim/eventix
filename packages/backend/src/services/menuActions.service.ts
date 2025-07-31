@@ -986,6 +986,7 @@ export async function canEditOrRemoveDish(eventId: string, userId: string): Prom
     return false;
   return isCreatedBy.createdBy === userId;
 }
+
 export async function getMenuActionsByUserId(eventId: string, userId: string) {
   const { data, error } = await supabase
     .from('menuaction')

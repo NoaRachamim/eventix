@@ -11,7 +11,6 @@ import { getOverallMonthlyActiveUsers } from '../services/userActivityService';
 
 
 const PrimaryUserIcon = FaUser as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
-
 const MonthlyActiveUsersCard = () => {
   const { t }: { t: (key: string) => string } = useTranslation();
   const [monthlyActiveUsers, setMonthlyActiveUsers] = useState<number | null>(null);

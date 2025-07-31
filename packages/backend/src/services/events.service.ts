@@ -37,7 +37,8 @@ export async function getAllEvents(page = 1, limit = 5): Promise<{
   const { data, error, count } = await supabase
     .from(tableName)
     .select('*', { count: 'exact' })
-    .order('datetime', { ascending: true })
+    // .order('datetime', { ascending: true })
+    .order('created_at', { ascending: false })
     .range(from, to);
   if (error) throw new Error(error.message);
   const mapped = (data || []).map(row => mapKeys<Event>(row, toCamel as unknown as Record<string, keyof Event>));
@@ -170,24 +171,28 @@ export async function getParticipantOfEvent(id: string): Promise<Object[] | unde
   return result;
 }
 
- export async function deleteEvent(id: string, userId: string): Promise<void> {
+ export async function deleteEvent(id: string, userId: string,userRole:string): Promise<void> {
   // שלב 1: שליפת האירוע
   const event = await getEventById(id);
   if (!event) {
     throw new Error('Event not found');
   }
   // שלב 2: בדיקת הרשאה
+    if(userRole!=='administrator')
+    {
   const { data: user, error: userError } = await supabase
     .from('user_events').select('user_id')
     .eq('event_id', id).eq('user_id', userId).eq('role', 'admin')
-
+    console.log('user',user);
+    
+    
   if (userError) {
     throw new Error(userError.message);
   }
   if (!user || user.length === 0) {
     throw new Error('Permission denied: Only the organizer can delete this event');
   }
-
+}
 
   // שלב 3: שליפת כל המשתתפים שרוצים לקבל עדכון לפני מחיקה
   const { data: participants, error: participantsError } = await supabase
@@ -236,7 +241,36 @@ export async function getParticipantOfEvent(id: string): Promise<Object[] | unde
     .from('share_link')
     .delete()
     .eq('event_id', id);
-  if (sharedLinkError) throw new Error(sharedLinkError.message + 'shared_link' + id);
+  if (sharedLinkError) throw new Error(sharedLinkError.message+'shared_link'+id);
+// מחיקת התמונה מהסטורג
+ const { data: event1, error: fetchError } = await supabase
+      .from('events')
+      .select('thumbnail')
+      .eq('id', id)
+      .single();
+
+    if (fetchError) {
+      console.error('Fetch Event Error:', fetchError);
+      throw fetchError;
+    }
+
+    // Log the thumbnail path
+    console.log('Full Thumbnail Path:', event1.thumbnail);
+
+    if (event1.thumbnail) {
+      // Directly use the path as it appears to be already in the correct format
+      const { error: storageError, data: storageData } = await supabase
+        .storage
+        .from('event-thumbnails')
+        .remove([event1.thumbnail]);
+
+      if (storageError) {
+        console.error('Storage Deletion Error:', storageError);
+        throw storageError;
+      }
+
+      console.log('Storage Deletion Result:', storageData);
+    }
 
   // שלב 7: מחיקת האירוע עצמו
   const { error } = await supabase
@@ -253,28 +287,51 @@ export async function getParticipantOfEvent(id: string): Promise<Object[] | unde
   if (emails && emails.length > 0) {
     for (const email of emails) {
       console.log(`Sending email to ${email}: The event with ID ${id} has been deleted.`);
-      sendMail(email, 'Event Deleted', `The event ${event.title} has been deleted. 😕`);
+      sendMail(email, 'Event Deleted', `The event ${event.title} has been deleted. 😕,'en`);
 
     }
   }
 }
-export async function updateEvent(id: string, updates: Partial<Event>, userId: string): Promise<Event> {
+
+export async function updateEvent(id: string, updates: Partial<Event>, userId: string,userRole:string): Promise<Event> {
   // שלב 1: שליפת האירוע
   const event = await getEventById(id);
   if (!event) {
     throw new Error('Event not found');
   }
   // // שלב 2: בדיקת הרשאה
+   if(userRole!=='administrator')
+    {
   const { data: user, error: userError } = await supabase
     .from('user_events').select('*')
     .eq('event_id', id).eq('user_id', userId).eq('role', 'admin');
   if (userError) throw new Error(userError.message);
   if (!user) {
-    throw new Error('Permission denied: User is not registered for this event');
+    throw new Error('Permission denied: User is not orgnaize for this event');
   }
-  // if (event.createdBy.toString() !== userId) {
-  //   throw new Error('Permission denied: Only the organizer can update this event');
-  // }
+}
+  // שלב 3: שליפת כל המשתתפים שרוצים לקבל עדכון לפני עריכה
+const { data: participants, error: participantsError } = await supabase
+  .from('user_events')
+  .select('user_id, users(email)')
+  .eq('event_id', id);
+if (participantsError) throw new Error(participantsError.message);
+const userIds = participants.map((p: any) => p.user_id);
+console.log('User IDs to notify:', userIds);
+// שלב 3.1: שליפת משתמשים שמעדיפים לקבל עדכון על עריכת אירוע
+const { data: notifyUsers, error: notifyError } = await supabase
+  .from('notification_preferences')
+  .select('user_id')
+  .in('user_id', userIds)
+  .eq('notify_event_updated',1);
+if (notifyError) throw new Error(notifyError.message);
+console.log('notifyUsers:', notifyUsers);
+const notifyUserIds = notifyUsers.map((n: any) => n.user_id);
+// שלב 3.2: סינון המיילים של המשתמשים שרוצים לקבל עדכון
+const emails = participants
+  .filter((p: any) => notifyUserIds.includes(p.user_id))
+  .map((p: any) => p.users?.email)
+  .filter((email: string | undefined) => !!email);
   // שלב 3: עדכון האירוע
   const snakeCaseUpdates = mapKeys(updates, toSnake);
   const { data, error } = await supabase
@@ -288,6 +345,13 @@ export async function updateEvent(id: string, updates: Partial<Event>, userId: s
     throw new Error(error.message);
   }
   if (!data) throw new Error('Failed to update event');
+   console.log(emails);
+  if (emails && emails.length > 0) {
+    for (const email of emails) {
+      console.log(`Sending email to ${email}: The event with ID ${id} has been updated.`);
+      sendMail(email, 'Event Updated', `The event ${event.title} has been updated. :sparkles:,'en`);
+    }
+  }
   return mapKeys<Event>(data, toCamel);
 }
 
@@ -718,7 +782,7 @@ export async function getUserEventsWithFilter(
       .from('events')
       .select('*')
       .in('id', eventIds)
-      .order('created_at', { ascending: true });
+      .order('created_at', { ascending: false });
 
     if (eventsError) {
       return { success: false, data: [], error: eventsError.message };
@@ -802,6 +866,119 @@ export async function getEventsCreatedThisMonth(): Promise<any> {
   }
   return data.length; // מחזירים את מספר האירועים
 };
+
+// export async function getUserEventsWithFilter(
+//   req: any,
+//   res: Response,
+//   page: number = 1,
+//   pageSize: number = 15,
+//   eventFilters?: Record<string, any>
+// ): Promise<{ event: Event }[]> {
+//  //const user_id ='04cd1f19-8800-494e-914a-e5256b876fab' // זמני בגלל NetFree
+//   const user_id = req.user?.userId; // שליפת userId מה-Middleware
+//   console.log(':mag: [getUserEventsWithFilter] req.user:', req.user);
+//   console.log(':mag: [getUserEventsWithFilter] user_id:', user_id);
+//   if (!user_id) throw new Error('Unauthorized');
+//   // שלב 1: שליפת כל האירועים של המשתמש (בלי paging)
+//   const { data: userEvents, error } = await supabase
+//     .from('user_events')
+//     .select('event_id, role')
+//     .eq('user_id', user_id);
+//   console.log(':mag: [getUserEventsWithFilter] userEvents:', userEvents);
+//   if (error) throw new Error(error.message);
+//   if (!userEvents || userEvents.length === 0) {
+//     console.log(':x: No user events found - returning empty array');
+//     return [];
+//   }
+//   const eventIds = userEvents.map(ue => ue.event_id);
+//   console.log(':dart: Event IDs found:', eventIds);
+//   if (!eventIds || eventIds.length === 0) {
+//     console.log(':x: No event IDs - returning empty array');
+//     return [];
+//   }
+//   // יצירת מפה של event_id לrole
+//   const eventRoleMap = userEvents.reduce((map, ue) => {
+//     map[ue.event_id] = ue.role;
+//     return map;
+//   }, {} as Record<string, string>);
+//   // שלב 2: שליפת כל האירועים עצמם (בלי paging)
+//   console.log(':mag: Fetching events data...');
+//   const { data: events, error: eventsError } = await supabase
+//     .from('events')
+//     .select('*')
+//     .in('id', eventIds)
+//     .order('created_at', { ascending: true });
+//   if (eventsError) throw new Error(eventsError.message);
+//   if (!events) {
+//     console.log(':x: No events data - returning empty array');
+//     return [];
+//   }
+//   // שלב 3: סינון ומיון (ב-controller) והוספת userRole
+//  console. log('events', events);
+//   for (const  key of events) {
+//   console.log("key",key );
+//   console.log((key as any).user_id);
+//    const { data: rol, error: rolError } = await supabase
+//     .from('user_events')
+//     .select('role')
+//     .eq('event_id', (key as any).id)
+//     .eq('user_id',user_id);
+// if(rolError) {
+//      throw  rolError;
+//     }
+//     (key as any).role = rol.length > 0 ? rol[0].role : null;
+//     // (key as any).role=rol;
+//     console.log(key);
+//   }
+//   return events;
+// }
+// export function filterTitle(events: Event[], title?: string): Event[] {
+//   if (!title) return events;
+//   return events.filter(event =>
+//     event.title.toLowerCase().includes(title.toLowerCase())
+//   );
+// }
+// export function filterByFromDate(events: Event[], fromDate?: Date): Event[] {
+//   console.log("filterByFromDate called with fromDate:", fromDate);
+//   if (!fromDate) return events;
+//   return events.filter(event => new Date(event.datetime) > fromDate);
+// }
+// export function filterByToDate(events: Event[], toDate?: Date): Event[] {
+//   console.log("filterByToDate called with toDate:", toDate);
+//   if (!toDate) return events;
+//   return events.filter(event => new Date(event.datetime) < toDate);
+// }
+// export function filterByMealTypes(events: Event[], mealTypes?: MealType[]): Event[] {
+//   if (!mealTypes || mealTypes.length === 0) return events;
+//   return events.filter(event => mealTypes.includes(event.mealType as MealType));
+// }
+// // פונקציות מיון
+// export function sortByname(events: Event[]) {
+//   console.log("sortByname called");
+//   return [...events].sort((a, b) => a.title.localeCompare(b.title));
+// }
+// export function sortBynameDescending(events: Event[]) {
+//   console.log("sortBynameDescending called");
+//   return [...events].sort((a, b) => b.title.localeCompare(a.title));
+// }
+// export function sortByDate(events: Event[]) {
+//   console.log("sortByDate called");
+//   return [...events].sort((a, b) => new Date(a.datetime).getTime() - new Date(b.datetime).getTime());
+// }
+// export function sortByDateDescending(events: Event[]) {
+//   console.log("sortByDateDescending called");
+//   return [...events].sort((a, b) => new Date(b.datetime).getTime() - new Date(a.datetime).getTime());
+// }
+// export function sortByMealType(events: Event[]) {
+//   console.log("sortByMealType called");
+//   return [...events].sort((a, b) => a.mealType.localeCompare(b.mealType));
+// }
+//  export function sortByMealTypeDescending(events: Event[]) {
+//   console.log("sortByMealTypeDescending called" );
+//   return [...events].sort((a, b) => b.mealType.localeCompare(a.mealType));
+// }
+
+
 
 export async function countUsersWithMoreThanTwoEvents(): Promise<number> {
   const { data, error } = await supabase
@@ -912,7 +1089,3 @@ export const getAverageActualAttendees = async (): Promise<number | null> => {
 
   return Math.round(average * 100) / 100; // לדוגמא, עם שתי ספרות אחרי הנקודה
 };
-
-
-
-
