@@ -4,6 +4,9 @@ import { broadcastMessage } from './socket.service';
 import { createSupabaseClientWithToken, supabase } from './database.service';
 import { getEventById } from "./events.service";
 import createHttpError from 'http-errors';
+import { data } from "react-router";
+import { log } from "console";
+import { JwtPayload } from "@supabase/supabase-js";
 
 export const addMenuAction = async (menuAction: any, accessToken: string) => {
   const supabase = createSupabaseClientWithToken(accessToken);
@@ -37,8 +40,9 @@ export async function addCategory(cat: MenuAction, user: User) {
       type: 'category',
       action: 'add',
       payload: {
-        itemId: cat.actionData.itemId,
-        name: cat.actionData.name
+        itemId: data[0].id,
+        name: cat.actionData.name,
+        position: cat.actionData.position
       }
     });
 
@@ -127,12 +131,12 @@ export async function removeCategory(cat: MenuAction, user: User) {
 
 //הוספת מנה
 //לכל המשתמשים
-export async function addDish(dish: MenuAction, user: User) {
+export async function addDish(dish: MenuAction, user: JwtPayload) {
   console.log("מנסה להוסיף את הפעולה ל־Supabase:", dish);
   const eventId = dish.eventId;
   //בדיקת הרשאות גישה
-  const isAdmin = await isParticipant(user.id, eventId);
-  if (isAdmin.body.error && user?.role != 'administrator')
+  const isAdmin = await isParticipant(user.userId, eventId);
+    if (user?.role != 'administrator' && isAdmin.body.error)
     return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
   //הוספה לטבלת menuAction
   const toInsert = flattenMenuAction2ForDish(dish);
@@ -146,7 +150,7 @@ export async function addDish(dish: MenuAction, user: User) {
       type: 'dish',
       action: 'add',
       payload: {
-        itemId: dish.actionData.itemId,
+        itemId: data[0].id,
         name: dish.actionData.name,
         categoryId: dish.actionData.categoryId,
         notes: dish.actionData.notes,
@@ -173,14 +177,14 @@ export async function addDish(dish: MenuAction, user: User) {
 
 //עדכון מנה
 //רק למנהל
-export async function updateDish(dish: MenuAction, user: User) {
+export async function updateDish(dish: MenuAction, user: JwtPayload) {
   try {
     const eventId = dish.eventId;
     console.log('item', dish.actionData.itemId);
-  //בדיקת הרשאות גישה
-  const isAdmin = await isParticipant(user.id, eventId);
-  if (isAdmin.body.error && user?.role != 'administrator')
-    return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
+    //בדיקת הרשאות גישה
+    const isAdmin = await isParticipant(user.userId, eventId);
+    if (user?.role != 'administrator' && isAdmin.body.error)
+      return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
     //שליפת המנה מהטבלה
     const { data: events, error: eventError } = await supabase.from('events').select('*').eq('id', eventId);
     if (eventError) return { status: 404, body: { success: false, error: `שגיאה בשליפת האירוע: ${eventError.message}` } };
@@ -216,13 +220,13 @@ export async function updateDish(dish: MenuAction, user: User) {
 
 //הסרת מנה
 //רק למנהל
-export async function removeDish(dish: MenuAction, user: User) {
+export async function removeDish(dish: MenuAction, user: JwtPayload) {
   try {
     const eventId = dish.eventId;
-  //בדיקת הרשאות גישה
-  const isAdmin = await isParticipant(user.id, eventId);
-  if (isAdmin.body.error && user?.role != 'administrator')
-    return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
+    //בדיקת הרשאות גישה
+    const isAdmin = await isParticipant(user.userId, eventId);
+    if (user?.role != 'administrator' && isAdmin.body.error)
+      return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
     //שליפת המנה מהטבלה
     const { data: events, error: eventError } = await supabase.from('events').select('*').eq('id', eventId);
     if (eventError) return { status: 404, body: { success: false, error: `שגיאה בשליפת האירוע: ${eventError.message}` } };
@@ -254,14 +258,14 @@ export async function removeDish(dish: MenuAction, user: User) {
 
 //בחירת מנה זמינה
 //כל המשתמשים בתנאי שהיא זמינה
-export async function assignDish(dish: MenuAction, user: User) {
+export async function assignDish(dish: MenuAction, user: JwtPayload) {
   try {
     const dishId = dish.actionData.itemId;
     const eventId = dish.eventId;
-  //בדיקת הרשאות גישה
-  const isAdmin = await isParticipant(user.id, eventId);
-  if (isAdmin.body.error && user?.role != 'administrator')
-    return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
+    //בדיקת הרשאות גישה
+    const isAdmin = await isParticipant(user.userId, eventId);
+    if (user?.role != 'administrator' && isAdmin.body.error)
+      return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
     //שליפת המנה מהטבלה
     if (!dishId) return { status: 404, body: { success: false, error: `לא סופק מזהה מנה` } };
     const { data: dishes, error: dishError } = await supabase.from('menuaction').select('*').eq('itemid', dishId);
@@ -299,14 +303,14 @@ export async function assignDish(dish: MenuAction, user: User) {
 
 //הסרת הבאת מנה
 //מי שלקח את המנה על עצמו
-export async function unassignDish(dish: MenuAction, user: User) {
+export async function unassignDish(dish: MenuAction, user: JwtPayload) {
   try {
     const dishId = dish.actionData.itemId;
     const eventId = dish.eventId;
-  //בדיקת הרשאות גישה
-  const isAdmin = await isParticipant(user.id, eventId);
-  if (isAdmin.body.error && user?.role != 'administrator')
-    return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
+    //בדיקת הרשאות גישה
+    const isAdmin = await isParticipant(user.userId, eventId);
+    if (user?.role != 'administrator' && isAdmin.body.error)
+      return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
     //Aליפת המנה מהטבלה
     const { data: dishes, error: dishError } = await supabase.from('menuaction').select('*').eq('itemid', dishId);
     if (dishError) return { status: 404, body: { success: false, error: `שגיאה בשליפת המנה: ${dishError.message}` } };
@@ -338,13 +342,13 @@ export async function unassignDish(dish: MenuAction, user: User) {
 
 //הזזת סדר כרונולוגי של מנה או קטגוריה
 //רק המנהל
-export async function moveItem(act: MenuAction, user: User) {
+export async function moveItem(act: MenuAction, user: JwtPayload) {
   try {
     const eventId = act.eventId;
-  //בדיקת הרשאות גישה
-  const isAdmin = await isParticipant(user.id, eventId);
-  if (isAdmin.body.error && user?.role != 'administrator')
-    return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
+    //בדיקת הרשאות גישה
+    const isAdmin = await isParticipant(user.userId, eventId);
+    if (user?.role != 'administrator' && isAdmin.body.error)
+      return { status: 401, body: { success: false, error: `אינך משתתף בארוע` } };
     //שליפת הארוע מהטבלה
     const { data: events, error: eventError } = await supabase.from('events').select('*').eq('id', eventId);
     if (eventError) return { status: 404, body: { success: false, error: `שגיאה בשליפת האירוע: ${eventError.message}` } };
@@ -478,9 +482,8 @@ export async function isParticipant(participantId: string, eventId: string) {
   const { data: records, error } = await supabase
     .from('user_events')
     .select('*')
-    .eq('id', participantId)
+    .eq('user_id', participantId)
     .eq('event_id', eventId); // מסנן גם לפי האירוע
-
   // טיפול בשגיאה טכנית
   if (error) {
     return {
@@ -514,7 +517,6 @@ export async function isParticipant(participantId: string, eventId: string) {
     }
   };
 }
-
 
 export async function getMenuActionsById(id: string): Promise<MenuAction[] | null> {
   const { data, error } = await supabase
@@ -774,7 +776,6 @@ export function filterUndoneActions(actions: MenuAction[]): MenuAction[] {
   // יצירת המערך הסופי ללא הפעולות שבוטלו
   return actions.filter((_, index) => !indicesToRemove.has(index));
 }
-
 
 export async function getProcessedMenuByEventId(eventId: string): Promise<{
   eventName: string;

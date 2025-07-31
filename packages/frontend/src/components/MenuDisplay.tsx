@@ -34,6 +34,8 @@ import { FaPen, FaTrash, FaPlus } from 'react-icons/fa';
 import { GiChickenOven } from 'react-icons/gi';
 import { FiChevronDown } from 'react-icons/fi';
 import AddDishForm from './AddDish/AddDishForm';
+import { fetchIsUserExistsInEvent } from '../services/userEventService';
+import NoConnectedUser from './NoConnectedUser';
 
 const PenIcon = FaPen as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const TrashIcon = FaTrash as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
@@ -50,7 +52,7 @@ const Tooltip: React.FC<{ text: string }> = ({ text }) => (
 
 const MenuDisplay: React.FC = () => {
   const { t, i18n }: any = useTranslation();
-  const { eventId } = useParams();
+  const { eventId } = useParams<string>();
   const navigate = useNavigate();
   const [createdBy, setCreatedBy] = useState<string | null>(null);
   const [assignedMenuItems, setAssignedMenuItems] = useState<AssignedMenuItem[] | null>(null);
@@ -74,8 +76,7 @@ const MenuDisplay: React.FC = () => {
   const [isPush, setisPush] = useState(false);
   //const toggleSuggestions = () => setisPush(false);
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-
-  const [showSuggestions, setShowSuggestions] = React.useState(false);
+  const [isUSerExists, setIsUSerExists] = useState<boolean>(false);
   const isCreator = createdBy === user?.id;
   const isAdmin = user?.role === 'administrator';
   const loggedInUserId = user ? user.id : '';
@@ -282,7 +283,19 @@ const MenuDisplay: React.FC = () => {
     }
 
   ];
-
+  useEffect(() => {
+    const ifUserInEvent = async () => {
+      try {
+        if (eventId === undefined) return;
+        const ifExists: boolean = await fetchIsUserExistsInEvent(loggedInUserId, eventId);
+        setIsUSerExists(ifExists);
+        if (!eventId) return;
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    ifUserInEvent();
+  }, [eventId]);
   useEffect(() => {
     const getUser = async () => {
       try {
@@ -325,7 +338,7 @@ const MenuDisplay: React.FC = () => {
     assignedMenuItems: assignedMenuItems ?? [], // <- אם null => []
     setAssignedMenuItems: setAssignedMenuItems as React.Dispatch<React.SetStateAction<AssignedMenuItem[]>>, // <- טיפוס ברור
     t,
-    isOwner: loggedInUserId === createdBy
+    isOwner: isCreator || isAdmin,
   });
 
   // הוסף בראש הקובץ (אחרי imports):
@@ -445,6 +458,26 @@ const MenuDisplay: React.FC = () => {
       return;
     const updated = [...assignedMenuItems];
     if (type === 'dish') {
+      // מוודא שהמנה נגררת רק בתוך אותה קטגוריה
+      if (destination.droppableId !== source.droppableId) {
+        const errorDiv = document.createElement('div');
+        errorDiv.className = `
+  fixed bottom-6 left-1/2 transform -translate-x-1/2
+  bg-red-500 text-white px-4 py-2 rounded-lg shadow-lg
+  text-sm font-medium z-50 pointer-events-none
+`;
+        errorDiv.innerText = t('MenuDisplay.error_drag_dish');
+        document.body.appendChild(errorDiv);
+        setTimeout(() => {
+          errorDiv.remove();
+        }, 3000);
+        toast.error(t('MenuDisplay.error_drag_dish'));
+        return;
+      }
+      const categoryId = source.droppableId;
+      const dishesInCategory = updated
+        .filter((i) => !i.item.isCategory && i.item.categoryId === categoryId)
+        .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
       const sourceCategoryId = source.droppableId;
       const destinationCategoryId = destination.droppableId;
       const draggedIndex = source.index;
@@ -537,13 +570,6 @@ const MenuDisplay: React.FC = () => {
       </div>
     );
   }
-
-  //שליטה בהסתרה ובהצגה של המנות המומלצות כאשר לוחצים על הכפתור
-
-  const toggleSuggestions = () => {
-    setShowSuggestions(prev => !prev);
-  };
-
   const handleHover = (nameMeal: string) => {
     const meal = meals.find((item) => item.name === nameMeal);
     if (meal)
@@ -555,8 +581,12 @@ const MenuDisplay: React.FC = () => {
   };
 
 
-  if (error)
+  if (error){
+    if(error=="Request failed with status code 401"||error=="Request failed with status code 400")
+      return <NoConnectedUser></NoConnectedUser>
     return <div className="p-6 text-red-600">{error}</div>;
+
+  }
   // const categories = assignedMenuItems?.filter((e) => e.item.isCategory).map((e) => e.item);
   // const dishes = assignedMenuItems?.filter((e) => !e.item.isCategory);
 
@@ -583,18 +613,7 @@ const MenuDisplay: React.FC = () => {
   const getTagKey = (tag: string) => {
     return tag.toLowerCase().replace(/\s+/g, '_');
   };
-
-  // Define a simple SVG icon for fork and knife
-  const ForkKnifeIcon = () => (
-    <svg className="w-8 h-8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-      <path d="M7 2v8.5a2.5 2.5 0 1 1-2 0V2M12 2v8m0 0c0 2.5 2 2.5 2 5.5V22M12 10c0 2.5-2 2.5-2 5.5V22" stroke="#000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M17 2v20" stroke="#000" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  );
-
   // Detect if mobile and English
-  const isMobile = windowWidth < 600;
-  const isEnglish = i18n.language === 'en';
   const exportOpenDirection = i18n.language === 'he' ? 'right' : 'left';
 
   if (!assignedMenuItems) {
@@ -619,6 +638,9 @@ const MenuDisplay: React.FC = () => {
     .filter((e) => !e.item.isCategory)
     .sort((a, b) => (a.item.position ?? 0) - (b.item.position ?? 0));
 
+  // בדיקה אם יש קטגוריות
+  const hasCategories = categories.length > 0;
+
   return (
     <main className="relative max-w-6xl mx-auto px-4 py-10 text-gray-900">
       {/* כפתור ייצוא וראשית */}
@@ -628,25 +650,29 @@ const MenuDisplay: React.FC = () => {
         </div>
         <div className={`${windowWidth < 1024 ? (i18n.language === 'he' ? 'order-1 mr-2' : 'order-2 ml-2') : ''}`}>
           {/* מחליף את StarIcon ב-ChickenIcon */}
-          <button
-            onClick={() => setisPush(v => !v)}
-            onMouseEnter={() => setHovered(true)}
-            onMouseLeave={() => setHovered(false)}
-            className="w-12 h-12 flex items-center justify-center rounded-lg transition lg:hidden hover:bg-[#28A745]/20"
-            aria-label={t('MenuSuggestions.title')}
-          >
-            <ChickenIcon className="w-8 h-8 text-black" />
-          </button>
-          {hovered && (
-            <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-gray-800 text-white text-sm rounded shadow-lg whitespace-nowrap">
-              {t('MenuSuggestions.title')}
-            </div>
+          {hasCategories && (
+            <>
+              <button
+                onClick={() => setisPush(v => !v)}
+                onMouseEnter={() => setHovered(true)}
+                onMouseLeave={() => setHovered(false)}
+                className="w-12 h-12 flex items-center justify-center rounded-lg transition lg:hidden hover:bg-[#28A745]/20"
+                aria-label={t('MenuSuggestions.title')}
+              >
+                <ChickenIcon className="w-8 h-8 text-black" />
+              </button>
+              {hovered && (
+                <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-gray-800 text-white text-sm rounded shadow-lg whitespace-nowrap">
+                  {t('MenuSuggestions.title')}
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>
 
       <h1
-        className={`font-extrabold text-center text-gray-800 max-w-[80vw] mx-auto break-words text-xl sm:text-2xl md:text-4xl leading-tight line-clamp-2 ${windowWidth < 600 ? 'mt-0' : 'mt-40 md:mt-0'} ${windowWidth < 1024 ? 'ml-[80px] mr-[30px]' : ''} ${i18n.language === 'he' ? 'lg:ml-[20%]' : 'lg:mr-[20%]'}`}
+        className={`font-extrabold text-center text-gray-800 max-w-[80vw] mx-auto break-words text-xl sm:text-2xl md:text-4xl leading-tight line-clamp-2 ${windowWidth < 600 ? 'mt-0' : 'mt-40 md:mt-0'} ${windowWidth < 1024 ? 'ml-[80px] mr-[30px]' : ''} ${hasCategories ? (i18n.language === 'he' ? 'lg:ml-[20%]' : 'lg:mr-[20%]') : ''}`}
         style={{ lineHeight: 1.2, paddingRight: 56 }}
       >
         {t('MenuDisplay.title')}
@@ -657,7 +683,7 @@ const MenuDisplay: React.FC = () => {
 
       {/* --- SUGGESTIONS PANEL --- */}
       {/* Mobile/Tablet: toggled panel */}
-      {categories.length > 0 && isPush && (
+      {isPush && hasCategories && (
         <div ref={suggestionsRef} className="flex flex-col lg:hidden gap-6">
           <div
             className={`
@@ -726,23 +752,23 @@ const MenuDisplay: React.FC = () => {
       )}
 
       {/* Desktop: always visible panel on the side */}
-      {categories.length > 0 && (
+      {hasCategories && (
         <div className={`hidden lg:block lg:fixed lg:top-32 ${i18n.language === 'he' ? 'lg:left-4' : 'lg:right-4'} lg:w-[20%] lg:p-4 lg:z-40`}>
           <div
             className={`
-            shadow-md
-            rounded-2xl
-            border border-gray-200
-            p-4
-            sticky top-4 max-h-[80vh] overflow-y-auto
-          `}
+              shadow-md
+              rounded-2xl
+              border border-gray-200
+              p-4
+              sticky top-4 max-h-[80vh] overflow-y-auto
+            `}
           >
             <label className="block font-bold text-base text-green-600 mb-3 bg-[#F8FAFC] sticky top-0 z-10 px-3 py-2 border-2 border-green-400 rounded-md shadow-sm">
               {t('MenuSuggestions.title')}
             </label>
             <ul className={`
-            ${windowWidth < 1024 ? 'flex flex-row gap-2 overflow-x-auto whitespace-nowrap max-w-full' : 'flex flex-col text-sm gap-2'}
-          `}>
+              ${windowWidth < 1024 ? 'flex flex-row gap-2 overflow-x-auto whitespace-nowrap max-w-full' : 'flex flex-col text-sm gap-2'}
+            `}>
               {meals.map((meal) => (
                 <li
                   key={meal.name}
@@ -751,9 +777,9 @@ const MenuDisplay: React.FC = () => {
                   onMouseEnter={() => handleHover(meal.name)}
                   onMouseLeave={handleLeave}
                   className={`
-                  relative bg-[#F8FAFC] px-3 py-2 rounded-lg text-black font-medium shadow-sm cursor-grab text-sm hover:bg-[#28A745]/20 transition-colors duration-200
-                  ${windowWidth < 1024 ? 'min-w-[140px]' : ''}
-                `}
+                    relative bg-[#F8FAFC] px-3 py-2 rounded-lg text-black font-medium shadow-sm cursor-grab text-sm hover:bg-[#28A745]/20 transition-colors duration-200
+                    ${windowWidth < 1024 ? 'min-w-[140px]' : ''}
+                  `}
                 >
                   {t(`MenuSuggestions.${getMealKey(meal.name)}`)}
                   {hoveredMeal?.name === meal.name && (
@@ -770,12 +796,10 @@ const MenuDisplay: React.FC = () => {
       )}
 
 
-      {showAddDishForm && (
+
+       {showAddDishForm && (
         <AddDishForm
           onClose={() => setShowAddDishForm(false)}
-          onDishAdded={(dish) => {
-            loadMenu();
-          }}
           categories={assignedMenuItems}
           defaultCategoryId={addDishCategoryId}
         />
@@ -786,7 +810,7 @@ const MenuDisplay: React.FC = () => {
       {/* MAIN CONTENT: categories and dishes, with margin on desktop */}
       <div
         style={{ paddingBottom: isPush && windowWidth < 1024 ? suggestionsHeight : undefined }}
-        className={`${i18n.language === 'he' ? 'lg:ml-[22%]' : 'lg:mr-[22%]'}`}
+        className={`${hasCategories ? (i18n.language === 'he' ? 'lg:ml-[22%]' : 'lg:mr-[22%]') : ''}`}
       >
         <>
           {/* כפתור הוספת קטגוריה */}
@@ -796,11 +820,8 @@ const MenuDisplay: React.FC = () => {
                 navigate(`/event/${eventId}`);
               }}
             />
-            {loggedInUserId === createdBy && (
+            {(isCreator || isAdmin) && (
               <AddCategoryButton
-                onCategoryAdded={() => {
-                  loadMenu();
-                }}
                 assignedMenuItemsProps={assignedMenuItems}
               />
             )}
@@ -833,9 +854,10 @@ const MenuDisplay: React.FC = () => {
                               <h2 className="text-xl font-semibold text-gray-700 flex items-center gap-2">
                                 {category.name}
                                 {/* אייקוני עריכה ומחיקה - רק ליוצר האירוע */}
-                                {loggedInUserId === createdBy && (
+                                {(isCreator || isAdmin) && (
                                   <>
-                                    <button className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center transition-colors duration-200 hover:bg-[#28A745]/20 relative group" title={i18n.language === 'he' ? 'ערוך קטגוריה' : 'Edit Category'}
+                                    <button className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center transition-colors duration-200 hover:bg-[#28A745]/20 relative group"
+
                                       onClick={() => handleEdit(category.id, category.name)}
                                     >
                                       <PenIcon className="w-4 h-4 text-black" />
@@ -843,7 +865,8 @@ const MenuDisplay: React.FC = () => {
                                         <Tooltip text={i18n.language === 'he' ? 'עדכון קטגוריה' : 'Update category'} />
                                       </span>
                                     </button>
-                                    <button className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center transition-colors duration-200 hover:bg-[#28A745]/20 relative group" title={i18n.language === 'he' ? 'מחק קטגוריה' : 'Delete Category'}
+                                    <button className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center transition-colors duration-200 hover:bg-[#28A745]/20 relative group"
+
                                       onClick={() => handleDelete(category.id, category.name)}
                                     >
                                       <TrashIcon className="w-4 h-4 text-black" />
@@ -854,9 +877,9 @@ const MenuDisplay: React.FC = () => {
                                   </>
                                 )}
                                 {/* אייקון פלוס - תמיד מוצג */}
-                                <span
+                                {(isUSerExists || isAdmin || isCreator) && <span
                                   className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center transition-colors duration-200 hover:bg-[#28A745]/20 relative group ml-1 cursor-pointer"
-                                  title={i18n.language === 'he' ? 'הוסף מנה' : 'Add Dish'}
+
                                   style={{ position: 'relative' }}
                                   onClick={() => {
                                     setAddDishCategoryId(category.id);
@@ -868,6 +891,7 @@ const MenuDisplay: React.FC = () => {
                                     {i18n.language === 'he' ? 'הוספת מנה עבור קטגוריה זו' : 'Add a dish for this category'}
                                   </span>
                                 </span>
+                                }
                               </h2>
                             </div>
                             <Droppable droppableId={category.id} type="dish">
@@ -954,11 +978,11 @@ const MenuDisplay: React.FC = () => {
                                               {/* כפתור שיבוץ / שחרור */}
                                               <div className="flex flex-row gap-2 ml-4 items-center" style={{ position: 'relative' }}>
                                                 {/* כפתורי עדכון/מחיקה - תמיד ראשונים */}
-                                                {loggedInUserId === createdBy && (
+                                                {(createdBy || isAdmin) && (
                                                   <>
                                                     <span
                                                       className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center transition-colors duration-200 hover:bg-[#28A745]/20 relative group cursor-pointer"
-                                                      title={i18n.language === 'he' ? 'ערוך מנה' : 'Edit Dish'}
+
                                                       onClick={() => handleEditDish(item)}
                                                     >
                                                       <PenIcon className="w-4 h-4 text-black" />
@@ -968,7 +992,7 @@ const MenuDisplay: React.FC = () => {
                                                     </span>
                                                     <span
                                                       className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center transition-colors duration-200 hover:bg-[#28A745]/20 relative group cursor-pointer"
-                                                      title={i18n.language === 'he' ? 'מחק מנה' : 'Delete Dish'}
+
                                                       onClick={() => handleDeleteDish(item)}
                                                     >
                                                       <TrashIcon className="w-4 h-4 text-black" />
@@ -979,22 +1003,8 @@ const MenuDisplay: React.FC = () => {
                                                   </>
                                                 )}
                                                 {/* כפתורים חדשים: עדכון ומחיקה ישירה */}
-                                                {/* מחק את הכפתורים הבאים:
-                                                  <button
-                                                    onClick={() => handleEditDish(item)}
-                                                    className="text-xs px-2 py-1 bg-blue-100 text-blue-700 rounded hover:bg-blue-200 mt-1"
-                                                  >
-                                                    {t('MenuDisplay.editdish')}
-                                                  </button>
-                                                  <button
-                                                    onClick={() => handleDeleteDish(item)}
-                                                    className="text-xs px-2 py-1 bg-red-100 text-red-700 rounded hover:bg-red-200 mt-1"
-                                                  >
-                                                    {t('MenuDisplay.removedish')}
-                                                  </button>
-                                                  */}
                                                 {/* שיוך/הסרת שיוך/שם משויך - תמיד אחרון */}
-                                                {!isAssigned && user && (
+                                                {!isAssigned && user && (isUSerExists || isAdmin || isCreator) && (
                                                   <button
                                                     onClick={async () => {
                                                       const action = createMenuActionObject(
