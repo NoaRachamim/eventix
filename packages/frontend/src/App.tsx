@@ -340,7 +340,8 @@ function App() {
               <Route path="/events-statistics" element={<EventStatisticsCard />} />
               <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />
               <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
-              <Route path="/my-events" element={<UserEventsList />} />
+              <Route path="/user-events" element={<UserEventsList />} />
+              {/* <Route path="/my-events" element={<UserEventsList />} /> */}
               {/* <Route path="/graph" element={<AcquisitionChart />} /> */}
               {/* נתיב לגרף רכישה
               <Route path="/graph" element={<AcquisitionChart />} /> {/* נתיב לגרף רכישה */}
