@@ -829,7 +829,6 @@ export async function getMonthlyEventCreationStats(year?: number): Promise<{ mon
   if (error) {
     throw new Error(error.message);
   }
-  console.log("✍️ Signing token with JWT_SECRET:", JWT_SECRET);
 
 
 

@@ -1,6 +1,7 @@
 import { getRequest, postRequest, putRequest } from './apiServices';
 import { MealTrainResponse, MealTrains, EmailListResponse, MealTrainDates, MealTrainDatesResponse, JoinMealTrainResponse } from '@eventix/shared';
 import { MealTrainWithDates, MealTrainWithRole } from '@eventix/shared/src';
+import axios from 'axios'
 
 //סילשתי כי לא היו בשימוש:
 // import { c } from 'framer-motion/dist/types.d-Bq-Qm38R';
@@ -9,17 +10,27 @@ import { MealTrainWithDates, MealTrainWithRole } from '@eventix/shared/src';
 const backendUrl = process.env.REACT_APP_BACKEND_URL;
 
 export const MealTrainService = {
-  createMealTrain: async (mealTrainData: any): Promise<MealTrains> => {
-    debugger
-    const response = await postRequest<MealTrainResponse>(`${backendUrl}/api/meal_train/`, mealTrainData);
+  // createMealTrain: async (mealTrainData: any): Promise<MealTrains> => {
+  //   debugger
+  //   const response = await postRequest<MealTrainResponse>(`${backendUrl}/api/meal_train/`, mealTrainData);
 
-    if (response.success && response.data) {
-      return response.data;
-    }
+  //   if (response.success && response.data) {
+  //     return response.data;
+  //   }
 
-    throw new Error(response.error || 'Failed to create meal train');
+  //   throw new Error(response.error || 'Failed to create meal train');
+  // },
+  createMealTrain: async (mealTrainData: any): Promise<MealTrainResponse> => {
+    const item = await axios.post<MealTrainResponse>(`${process.env.REACT_APP_BACKEND_URL}/api/meal_train/`, mealTrainData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+      withCredentials: true
+    });
+    if (item.data.success)
+      return item.data
+    throw new Error(item.data.error || 'Failed to creye meal train');
   },
-
   getMyMealTrains: async (): Promise<MealTrainWithRole[]> => {
     const response = await getRequest<MealTrainWithRole[]>('/meal_train');
     console.log('MealTrainService getMyMealTrains response:', response);
@@ -131,9 +142,9 @@ export const MealTrainService = {
     }
   },
   getWithVolunteers: async (): Promise<{ count: number }> => {
-  const response = await getRequest<{ count: number }>('/meal_train/with-volunteers');
-  return response;
-},
+    const response = await getRequest<{ count: number }>('/meal_train/with-volunteers');
+    return response;
+  },
 
 }
 

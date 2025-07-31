@@ -3,6 +3,7 @@ import { toast } from 'react-toastify';
 import { apiService } from '../services/apiServices';
 import { useTranslation } from 'react-i18next';
 import { ClipboardCopy, Download, FileSpreadsheet } from 'lucide-react';
+import { getMenuDataAsJSON } from '../services/menuActionService';
 
 
 
@@ -31,9 +32,8 @@ const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName,
   const copyToClipboard = async () => {
     setIsExporting(true);
     try {
-      const response = await apiService.get(`/menu-actions/export-menu/JSON/${eventId}`);
-      // Copy JSON data to clipboard
-      const jsonText = JSON.stringify(response.data, null, 2);
+      const menuData = await getMenuDataAsJSON(eventId);
+      const jsonText = JSON.stringify(menuData, null, 2);
       await navigator.clipboard.writeText(jsonText);
       toast.success(`✅ Menu for "${eventName}" copied to clipboard as JSON! You can now paste it anywhere.`);
     } catch (error: any) {
@@ -52,9 +52,10 @@ const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName,
     setIsExporting(true);
     try {
       toast.info('🔄 Preparing JSON file for download...');
-      const response = await apiService.get(`/menu-actions/export-menu/JSON/${eventId}`);
+      
+      const menuData = await getMenuDataAsJSON(eventId);
       // Create and download JSON file
-      const blob = new Blob([JSON.stringify(response.data, null, 2)], {
+      const blob = new Blob([JSON.stringify(menuData, null, 2)], {
         type: 'application/json',
       });
       const url = window.URL.createObjectURL(blob);
@@ -120,8 +121,8 @@ const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName,
           // שלב 1: קבלת נתוני התפריט מהשרת (כ-JSON)
           let menuData;
           try {
-            const response = await apiService.get(`/menu-actions/export-menu/JSON/${eventId}`);
-            menuData = response.data;
+
+            menuData = await getMenuDataAsJSON(eventId);
 
             // Check if menuData is an array and not empty, or if it's an object with keys
             const isEmpty =

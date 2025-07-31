@@ -14,25 +14,41 @@ function InvitePartners({ onNext, onBack, data }: Props) {
   const { t }: { t: (key: string) => string } = useTranslation();
 
   const [email, setEmail] = useState('');
+  const frontendUrl = process.env.REACT_APP_FRONTEND_URL;
 
-
+  // const handleShareWhatsApp = () => {
+  //   if (!data.id) return; 
+  //   const inviteUrl = `${window.location.origin}/invite/${data.id}`;
+  //   const message = `היי! יצרתי חשבון שיתוף שבת עבורנו 🎉\n\nהצטרפ/י אליי כאן:\n${inviteUrl}`;
+  //   const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
+  //   window.open(whatsappLink, '_blank');
+  // };
   const handleShareWhatsApp = () => {
-    if (!data.id) return; 
-    const inviteUrl = `${window.location.origin}/invite/${data.id}`;
-    const message = `היי! יצרתי חשבון שיתוף שבת עבורנו 🎉\n\nהצטרפ/י אליי כאן:\n${inviteUrl}`;
+    const inviteUrl = `${frontendUrl}/invite/${data.id}`;
+    const message =
+      `היי! יצרתי חשבון שיתוף שבת עבורנו \n\n` +
+      `הצטרפ/י אליי כאן:\n` +
+      `${inviteUrl}`;
     const whatsappLink = `https://wa.me/?text=${encodeURIComponent(message)}`;
     window.open(whatsappLink, '_blank');
   };
 
 
+//   const handleShareEmail = () => {
+//   if (!data.id) return;
 
-  const handleShareEmail = () => {
+//   const inviteUrl = `${window.location.origin}/invite/${data.id}`;
+//   const subject = 'הזמנה לשיתוף שבת 🕯️';
+//   const body = `היי! יצרתי חשבון שיתוף שבת עבורנו 🎉\n\nהצטרפ/י אליי כאן:\n${inviteUrl}`;
+
+//   const mailtoLink = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+//   window.open(mailtoLink, '_blank');
+// };
+const handleShareEmail = () => {
   if (!data.id) return;
-
-  const inviteUrl = `${window.location.origin}/invite/${data.id}`;
-  const subject = 'הזמנה לשיתוף שבת 🕯️';
-  const body = `היי! יצרתי חשבון שיתוף שבת עבורנו 🎉\n\nהצטרפ/י אליי כאן:\n${inviteUrl}`;
-
+  const inviteUrl = `${frontendUrl}/invite/${data.id}`;
+  const subject = 'הזמנה לשיתוף שבת :candle:';
+  const body = `היי! יצרתי חשבון שיתוף שבת עבורנו :tada:\n\nהצטרפ/י אליי כאן:\n${inviteUrl}`;
   const mailtoLink = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   window.open(mailtoLink, '_blank');
 };

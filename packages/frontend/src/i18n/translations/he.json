@@ -273,8 +273,10 @@
     "cancelButton": "ביטול"
   },
   "messages": {
-    "categoryUpdated": " הקטגוריה עודכנה בהצלחה",
-    "categoryDeleted": " הקטגוריה נמחקה בהצלחה",
+    "categoryUpdatedTitle": "הצלחה",
+    "categoryUpdatedText": "הקטגוריה עודכנה בהצלחה ל- '{{name}}' .",
+    "categoryDeletedTitle": "הקטגוריה נמחקה",
+    "categoryDeletedText": "הקטגוריה '{{name}}' נמחקה בהצלחה.",
     "updateFailed": " העדכון נכשל",
     "deleteFailed": " המחיקה נכשלה"
   },
@@ -292,7 +294,8 @@
   },
   "button": {
     "cancel": "בטל",
-    "delete": "מחק"
+    "delete": "מחק",
+    "ok": "אישור"
   },
   "category": {
     "edit": "ערוך קטגוריה",
@@ -381,6 +384,9 @@
     "Preffered time delvery": "זמן משלוח מועדף",
     "When and for how many people to cook": "? מתי ולכמה אנשים לבשל",
     "logistique": "לוגיסטיקה",
+    "Please select at least one date":"בחר לפחות תאריך אחד",
+    "Address is required":"כתובת הוא שדה חובה",
+    "Name is required":"שם הוא שדה חובה",
     "months": [
       "ינואר",
       "פברואר",
@@ -1060,12 +1066,20 @@
     "Yes, update": "כן, עדכן",
     "Cancellation": "ביטול",
     "The role has been updated!": "התפקיד עודכן בהצלחה!",
-    "now he is": "עכשיו הוא",
-    "error!": "שגיאה!",
-    "Something went wrong updating the role": "משהו השתבש בעדכון התפקיד.",
-    "User list": "רשימת משתמשים",
-    "Search by name": "חפש לפי שם...",
-    "Search by email": "חפש לפי אימייל...",
-    "Update role": "עדכן תפקיד"
+     "now he is": "עכשיו הוא",
+     "error!": "שגיאה!",
+     "Something went wrong updating the role": "משהו השתבש בעדכון התפקיד.",
+     "User list": "רשימת משתמשים",
+     "Search by name": "חפש לפי שם...",
+     "Search by email": "חפש לפי אימייל...",
+     "Update role": "עדכן תפקיד"
+  },
+  "MonthlyMealTrainCard": {
+    "title": "רכבות מאכל שנוצרו לפי חודש",
+    "month": "חודש",
+    "events": "רכבות מאכל",
+    "events_created": "רכבות מאכל שנוצרו"
   }
+
+
 }
