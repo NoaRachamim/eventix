@@ -79,6 +79,7 @@ export default function AccountVerificationPofile() {
                 if (response) {
                     localStorage.setItem("changEmail", email);
                     toast.success(t('account_verification.verify_code.success2'));
+                    setCode("");
                     
                 } else {
                     toast.error(t('account_verification.verify_code.error'));

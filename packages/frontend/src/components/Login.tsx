@@ -6,7 +6,7 @@ import { FaEnvelope, FaLock, FaEye, FaEyeSlash } from "react-icons/fa";
 import styles from "../css/Login.module.css";
 import ForgotPasswordPage from "./ForgotPasswordPage";
 import LoginPage from "./LoginPage";
-import { fetchAuthenticatedUser, loginUser } from "../services/usersService";
+import { existUserInEmailVerify, fetchAuthenticatedUser, loginUser } from "../services/usersService";
 import { useTranslation } from "react-i18next";
 import { useAuth } from '../context/AuthContext';
 
@@ -50,6 +50,11 @@ function Login() {
                 const fetchedUser = await fetchAuthenticatedUser();
                 login(fetchedUser);
                 console.log("Redirecting back to:", from);
+                const userId=fetchedUser.id
+                const res=await existUserInEmailVerify(userId)
+                if(res==="signup"){
+                  navigate('/verfiy')
+                }
                 if(from==='/') {
                   navigate('/AppHome');
                 } else {

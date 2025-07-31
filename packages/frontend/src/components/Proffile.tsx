@@ -168,16 +168,6 @@ function EditableField({
                   {t('Profile.verify_email')}
                 </button>
               )}
-
-              <div className="flex justify-end">
-                <XIcon
-                  onClick={() => {
-                    setTempValue(value);
-                    setIsEditing(false);
-                  }}
-                  className="text-red-500 hover:text-red-700 cursor-pointer"
-                />
-              </div>
             </div>
           </motion.div>
         )}

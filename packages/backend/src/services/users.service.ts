@@ -524,7 +524,7 @@ export const checkUserIdExists = async (userId: string): Promise<string | undefi
     throw new Error('Database query failed');
   }
 
-  // מחזירים את הערך של 'from' אם קיים, אחרת מחזירים undefined
+  
   return data ? data.from : undefined;
 };
 
