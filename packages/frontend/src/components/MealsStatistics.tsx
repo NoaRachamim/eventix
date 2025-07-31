@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import AnalyticsActiveMealTRain from './AnalyticsActiveMealTrain';
 import TotalMonthlyVolunteers from './TotalMonthlyVolunteers';
+import MonthlyMealTrainCard from './MonthlyMealTrainCard';
 
 const MealsStatisticsCard = () => {
   const { t }: { t: (key: string) => string } = useTranslation();
@@ -68,6 +69,7 @@ const MealsStatisticsCard = () => {
     {/* כאן להוסיף את הקומפוננטות של הגרפים */}
 
   </div>
+  <MonthlyMealTrainCard/>
     </div >
   );
 };

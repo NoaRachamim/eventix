@@ -1039,5 +1039,13 @@
      "Search by name": "חפש לפי שם...",
      "Search by email": "חפש לפי אימייל...",
      "Update role": "עדכן תפקיד"
+  },
+  "MonthlyMealTrainCard": {
+    "title": "רכבות מאכל שנוצרו לפי חודש",
+    "month": "חודש",
+    "events": "רכבות מאכל",
+    "events_created": "רכבות מאכל שנוצרו"
   }
+
+
 }

@@ -488,9 +488,11 @@
       }
     }
   },
+
   "EditableField": {
     "cancel_edit": "Cancel edit"
   },
+
   "CreateMealTrain": {
     "next": "Next",
     "address example": "Street Ben Yeuda 15 Tel Aviv",
@@ -646,9 +648,7 @@
     "link_google_success": "The account is linked successfully!",
     "link_google_error": "❌ Account linking failed"
   },
-  "EditableField": {
-    "cancel_edit": "Cancel edit"
-  },
+
   "tags": {
     "Gluten": "Gluten",
     "peanuts": "Peanuts",
@@ -740,27 +740,6 @@
     "copy_success": "Link copied!",
     "no_location_alert": "Please select a location",
     "load_error": "Failed to load locations. Please try again later."
-  },
-  "MealEventView": {
-    "titleMealInvitation": "Go to the meal invitation screen",
-    "join_meal": "Join this meal",
-    "decline_meal": "No thanks",
-    "meal_menu": "Meal Menu",
-    "participants_list": "Participants List",
-    "dish_name": "Dish Name",
-    "dish_brought_by": "Brought By",
-    "participant_name": "Participant Name",
-    "participant_diet": "Dietary Restriction",
-    "none": "—",
-    "error_prefix": "Error",
-    "Unknown error": "An error occurred",
-    "join_success_message": "🎉 You've joined successfully! A confirmation email has been sent...",
-    "joining_loading": "Joining...",
-    "waitlist_message": "⏳ This event is currently full. You've been added to the waitlist, and we'll email you when there's room. Redirecting to the event page in 10 seconds...",
-    "event_details": "Event Details",
-    "dietary_restrictions": "Dietary Restrictions",
-    "starters": "Starters",
-    "main_course": "Main Course"
   },
   "LocationModal": {
     "editTitle": "Edit Location",
@@ -1022,19 +1001,7 @@
     "error_message": "Something went wrong. Please try again.",
     "already_email":"The email already exists. Change email."
   },
-  "shabbatMainAcreen": {
-    "going": "going",
-    "maybe": "maybe",
-    "noSignal": "You didn't signal arrival or hesitation",
-    "noSignalGeneral": "No people have marked arrival or hesitation",
-    "noGoing": "No people have marked arrival",
-    "noMaybe": "No people have marked hesitation",
-    "tapDecide": "Tap to see details and decide",
-    "load": "load more shabatts",
-    "endList": "You have reached the end of the list",
-    "loading": "loading",
-    "status": "MY STATUS"
-  },
+
   "AddHomeLocationShabbat": {
     "add_first_location": "Add Your First Location",
     "where_is_home": "Where is \"home\" for you?",
@@ -1178,5 +1145,11 @@
    "Search by name": "Search by name...",
    "Search by email": "Search by email...",
    "Update role": "Update Role"
+  },
+  "MonthlyMealTrainCard": {
+    "title": "Meal Trains Created by Month",
+    "month": "Month",
+    "events": "Meal Trains",
+    "events_created": "Meal Trains Created"
   }
 }
