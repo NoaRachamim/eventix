@@ -1,11 +1,13 @@
+//EditEvent.tsx
 import { Event, MealType } from '@eventix/shared';
 import { useTranslation } from 'react-i18next';
 import { FaTrash } from 'react-icons/fa';
+import { toast } from 'react-toastify';
 import Swal from 'sweetalert2';
 
 const TrashIcon = FaTrash as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 const mealTypes: MealType[] = ['meat', 'dairy', 'vegetarian', 'vegan', 'kosher', 'bbq', 'other'];
-const SUPABASE_URL = 'https://tvqfvpqfdjqreivzhmcm.supabase.co';
+const SUPABASE_URL = process.env.REACT_APP_SUPABASE_URL;
 const BUCKET_NAME = 'event-thumbnails';
 const getImageUrl = (path: string) => {
   return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET_NAME}/${path}`;
@@ -45,7 +47,8 @@ const EditEvent = ({
 
     const combinedEvent = { ...originalEvent, ...editedEvent };
     if (!combinedEvent.title || !combinedEvent.datetime) {
-      alert('Please fill in a title and date');
+      // alert('Please fill in a title and date');
+      toast.error('Please fill in a title and date')
       return;
     }
     const newEventData: Partial<Event> = { ...combinedEvent };

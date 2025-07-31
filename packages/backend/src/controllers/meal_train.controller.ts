@@ -304,6 +304,3 @@ getMealTrainByIdOne: async (req: Request, res: Response) => {
     }
   },
 }
-
-
-

@@ -20,23 +20,11 @@
     "description": "מספר חשבונות שקבעו תוכנית בשבוע האחרון"
   },
   "LoginPage": {
-    "success": "ההרשמה הצליחה! אתה מועבר לדף האירועים שלך",
+    "success": "ההתחברות הצליחה! אתה מועבר לדף הבית",
     "notRegistered": "אינך רשום דרך גוגל. כדי להתחבר, אנא שנה את הגדרות הפרופיל שלך.",
     "userNotFound": "המשתמש אינו קיים. ממשיך להרשמה...",
     "verifyError": "שגיאה באימות אסימון גוגל",
     "unexpectedError": "שגיאה בלתי צפויה"
-  },
-  "Decision": {
-    "parasha": "{{parasha}}",
-    "title": "איפה להיות בשבת הזו?",
-    "count_people": "{{count}} אנשים מתכננים להיות כאן",
-    "priority_people": "⭐ אנשים בעדיפות",
-    "other_people": "חברים נוספים",
-    "confirm_button": "אשרו: נהיה ב{{location}}",
-    "maybe_button": "אולי: אולי ב{{location}}",
-    "no_data": "אין נתוני שבת להצגה.",
-    "error_saving": "שגיאה בעדכון התכנון",
-    "save_failed": "שגיאה בשמירת התוכנית: {{message}}"
   },
   "Analytics": {
     "title_general": "סטטיסטיקות כלליות",
@@ -48,16 +36,21 @@
     "title_meals": "סטטיסטיקות ארוחות",
     "description_meals": "צפה בנתונים ובסטטיסטיקות של הארוחות"
   },
- "AnalyticsCard": {
-  "CompletedEventsCard": {
-    "title": "אירועים שהושלמו",
-    "description": "מספר אירועים שהסתיימו בהצלחה"
+  "AnalyticsCard": {
+    "CompletedEventsCard": {
+      "title": "אירועים שהושלמו",
+      "description": "מספר אירועים שהסתיימו בהצלחה"
+    },
+    "CreatedManyEventsCard": {
+      "title": "משתמשים מנהלי אירועים",
+      "description": "מספר המשתמשים שיצרו יותר מ-2 אירועים"
+    },
+    "EventsCreatedThisMonth": {
+      "fetch_error": "שגיאה באחזור אירועים",
+      "title": "אירועים שנוצרו",
+      "description": "מספר האירועים שנוצרו החודש"
+    }
   },
-   "CreatedManyEventsCard":{
-    "title":"משתמשים מנהלי אירועים",
-    "description":"מספר המשתמשים שיצרו יותר מ-2 אירועים"
-  }
- }, 
   "Login": {
     "email": "מייל",
     "password": "סיסמה",
@@ -101,6 +94,8 @@
     "submit": "הרשמה",
     "sending": "שולח...",
     "profileImage": "תמונת פרופיל",
+    "alreadyHaveAccount": "כבר יש לך חשבון?",
+    "loginHere": "התחבר/י כאן",
     "passwordStrengthLabel": {
       "label": "חוזק סיסמה",
       "weak": "חלשה",
@@ -278,8 +273,10 @@
     "cancelButton": "ביטול"
   },
   "messages": {
-    "categoryUpdated": " הקטגוריה עודכנה בהצלחה",
-    "categoryDeleted": " הקטגוריה נמחקה בהצלחה",
+    "categoryUpdatedTitle": "הצלחה",
+    "categoryUpdatedText": "הקטגוריה עודכנה בהצלחה ל- '{{name}}' .",
+    "categoryDeletedTitle": "הקטגוריה נמחקה",
+    "categoryDeletedText": "הקטגוריה '{{name}}' נמחקה בהצלחה.",
     "updateFailed": " העדכון נכשל",
     "deleteFailed": " המחיקה נכשלה"
   },
@@ -297,7 +294,8 @@
   },
   "button": {
     "cancel": "בטל",
-    "delete": "מחק"
+    "delete": "מחק",
+    "ok": "אישור"
   },
   "category": {
     "edit": "ערוך קטגוריה",
@@ -386,6 +384,9 @@
     "Preffered time delvery": "זמן משלוח מועדף",
     "When and for how many people to cook": "? מתי ולכמה אנשים לבשל",
     "logistique": "לוגיסטיקה",
+    "Please select at least one date":"בחר לפחות תאריך אחד",
+    "Address is required":"כתובת הוא שדה חובה",
+    "Name is required":"שם הוא שדה חובה",
     "months": [
       "ינואר",
       "פברואר",
@@ -446,11 +447,16 @@
   },
   "Profile": {
     "Not entered yet": "לא הוזן עדיין",
+    "Are you sure you want to remove the picture?": "האם אתה בטוח שברצונך להסיר את התמונה?",
+    "You will remove the picture from your account": "התמונה תוסר מהחשבון שלך.",
+    "Yes, remove it": "כן, הסר אותה",
+    "Cancel": "ביטול",
     "Error loading profile": "שגיאה בטעינת הפרופיל",
     "User ID not found": "מזהה משתמש לא נמצא. נא לנסות להתחבר שוב.",
     "title": "פרופיל אישי",
     "full_name": "שם מלא",
     "email": "אימייל",
+    "verify_email": "אמת אימייל",
     "preferred_language": "שפה מועדפת",
     "language_options": {
       "he": "עברית",
@@ -585,7 +591,7 @@
     "sharing_label": "משתף:",
     "whatsapp_button": "📱 וואטסאפ",
     "copy_button": "📋 העתק קישור",
-    "back_home_button": "חזרה לדף הבית",
+    "back_profile_button": "חזרה לפרופיל שבת",
     "copy_success": "הקישור הועתק!",
     "no_location_alert": "אנא בחר מיקום",
     "load_error": "טעינת המיקומים נכשלה. נסה שוב מאוחר יותר."
@@ -731,7 +737,7 @@
     "meal_trains": "רכבות ארוחות",
     "no_meal_trains": "אין רכבות ארוחות זמינות",
     "try_filtering": "נסה לסנן בדרך אחרת או צור אחת חדשה",
-    "search_placeholder": "חיפוש לפי שם משפחה",
+    "search_placeholder": "הקלד כדי לחפש ארוחות",
     "loading": "טוען ארוחות...",
     "error_loading_mealTrain": "שגיאה בטעינת הארוחות"
   },
@@ -764,15 +770,27 @@
     "role": {
       "admin": "מנהל",
       "volunteer": "מתנדב",
-      "viewer": "צופה"
+      "viewer": "צופה",
+      "admin_volunteer": "מנהל/מתנדב"
     },
-    "date":"תאריך",
-    "meal_description":"תיאור הארוחה",
-    "notes":"הערות",
-    "address":"כתובת",
-    "loading":"טוען פרטי ארוחה...",
-    "no_notes":"לא הוזנו הערות",
-    "you_provide": "אתם מספקים ב"
+    "date": "תאריך",
+    "meal_description": "תיאור הארוחה",
+    "notes": "הערות",
+    "address": "כתובת",
+    "loading": "טוען פרטי ארוחה...",
+    "no_notes": "לא הוזנו הערות",
+    "you_provide": "אתם מספקים ב",
+    "thank_you": "תודות",
+    "send_emails_question": "האם אתה בטוח שברצונך לשלוח את המייל למתנדבים?",
+    "send_emails_text": "שליחת מייל תודה למתנדבים בארוחה זו.",
+    "send_emails_confirm": "כן, שלח את המייל",
+    "send_emails_cancel": "ביטול",
+    "send_emails_success": "הצלחה!",
+    "send_emails_success_text": "המייל נשלח בהצלחה לכל המתנדבים.",
+    "send_emails_cancel_text": "הפעולה בוטלה.",
+    "send_emails_error": "שגיאה",
+    "send_emails_error_text": "נפלה שגיאה בשליחת המיילים.",
+    "you_provided": "אתם מספקים ב"
   },
   "MealTrainDetails": {
     "mealTrain_details": "פרטי הארוחה",
@@ -875,6 +893,25 @@
     "loading": "טוען",
     "status": "הסטטוס שלי"
   },
+  "PlatformAdoptionRateCard": {
+    "title": "אחוז משתמשים מרובי אפליקציות",
+    "description": "אחוז המשתמשים הפעילים בשתי אפליקציות או יותר מתוך כלל המשתמשים"
+  },
+  "deleting_account": {
+    "confirm": "מחיקת החשבון שלך תמחק את כל הנתונים שלך לצמיתות. האם אתה בטוח שברצונך להמשיך?",
+    "email_subject": "מחיקת חשבון",
+    "email_body": "החשבון שלך נמחק בהצלחה.",
+    "success_message": "!החשבון נמחק בהצלחה",
+    "error_message": "משהו השתבש. אנא נסה שוב.",
+    "in_event": "לא ניתן למחוק משתמש המשויך לאירועים. יש להסיר אותו מהאירועים לפני המחיקה."
+  },
+  "update_details": {
+    "name_error": "השם חייב להכיל רק אותיות בעברית או אנגלית.",
+    "email_error": "אימייל לא תקין.",
+    "success_message": "!כל השינויים נשמרו בהצלחה",
+    "error_message": "משהו השתבש. אנא נסה שוב.",
+    "already_email": "המייל כבר קיים.שנה אימייל"
+  },
   "AddHomeLocationShabbat": {
     "add_first_location": "הוסף את המיקום הראשון שלך",
     "where_is_home": "איפה \"הבית\" שלך?",
@@ -935,6 +972,38 @@
     "step_5_of_6": "שלב 5 מתוך 6",
     "whatsapp_message": "היי! אני משתף אותך בתוכניות השבת שלי בתל אביב. תוכל לראות מתי אני מתכנן להיות בבית: https://yachad.app/share/xyz789"
   },
+  "account_verification": {
+    "sent_token": {
+      "missimng_email": "לא ניתן לשלוח קוד אימות ללא מייל",
+      "subject": "קוד אימות אתר",
+      "text": "קוד האימות שלך:",
+      "success": "קוד האימות נשלח בהצלחה!",
+      "error": "שגיאה בשליחת האימייל ,בדוק את הפרטים כדי לראות אם אימייל נכון"
+    },
+    "verify_code": {
+      "existing_code": "עליך להזין קוד אימות.",
+      "success": "הקוד אומת בהצלחה, החשבון נשמר!",
+      "success2": "הקוד אומת בהצלחה!",
+      "error": "אימות הקוד נכשל, נסה שוב"
+    },
+    "title": "אימות חשבון",
+    "sent_Email": "שליחת קוד אימות למייל שלך",
+    "verification_code": "קוד אימות",
+    "enter_code": "הזן את הקוד שקיבלת במייל",
+    "is_verifying": {
+      "click": "אימות קוד",
+      "on_click": "מאמת..."
+    },
+    "changeEmail": {
+      "to": "לשינוי המייל",
+      "new_email": "אימייל חדש",
+      "enter_email": "הכנס מייל חדש",
+      "change": "שינוי האימייל",
+      "back": "חזור",
+      "success": "האימייל עודכן בהצלחה!",
+      "error": "שינוי המייל נכשל"
+    }
+  },
   "OnboardingCompleteShabbat": {
     "screen_title": "השלמת ההרשמה!",
     "congrats_icon": "🎉",
@@ -959,7 +1028,26 @@
     "seeDetails": "רק לראות פרטים",
     "chooseDate": "בחרו תאריך",
     "available": "זמין",
-    "occupied": "תפוס"
+    "occupied": "תפוס",
+     "volunteertoMeal": "התנדבו לארוחה",
+    "name":"השם המלא שלכם",
+    "bring":"מה תביאו?",
+    "notes":"הערות והודעות למשפחה",
+    "reminder":"מתי להזכיר לכם?",
+    "reminder1":"יום לפני", 
+    "reminder2":"2 ימים לפני",
+    "reminder3":"3 ימים לפני",
+    "approval":"אשר התנדבות",
+    "thanks":"תודה רבה על התנדבותכם!",
+    "joinSuccess": "ההתנדבות נרשמה בהצלחה 🎉",
+    "date":"תאריך",
+    "meal":"ארוחה",
+    "reminderTime":"זמן תזכורת",
+    "address":"כתובת",
+    "shareLink":"שתפו את הקישור עם חברים נוספים:",
+    "copyLinkSuccess": "הקישור הועתק בהצלחה!",
+    "WatchtheMealTrain": "צפו ברכבת הארוחות",
+    "back":"⬅ חזור"
   },
   "ShowMenu": {
     "removeU": "האם אתה בטוח שברצונך לעזוב את האירוע?",
@@ -975,5 +1063,42 @@
     "title": "סה\"כ מתנדבים החודש",
     "description": "מספר המתנדבים שהתנדבו החודש",
     "error": "אירעה שגיאה בעת שליפת מתנדבים"
+  },
+  "Decision": {
+    "parasha": "{{parasha}}",
+    "title": "איפה להיות בשבת הזו?",
+    "count_people": "{{count}} אנשים מתכננים להיות כאן",
+    "priority_people": ":star: אנשים בעדיפות",
+    "other_people": "חברים נוספים",
+    "confirm_button": "אשרו: נהיה ב{{location}}",
+    "maybe_button": "אולי: אולי ב{{location}}",
+    "no_data": "אין נתוני שבת להצגה.",
+    "error_saving": "שגיאה בעדכון התכנון",
+    "save_failed": "שגיאה בשמירת התוכנית: {{message}}",
+    "save_success": "העדכון נשמר בהצלחה!"
+  },
+  "MangmentUser": {
+    "Error loading users": "שגיאה בטעינת המשתמשים:",
+    "Should I update a role?": "האם  לעדכן את התפקיד?",
+    "change the role of": "שנה את התפקיד של",
+    "to": "ל",
+    "Yes, update": "כן, עדכן",
+    "Cancellation": "ביטול",
+    "The role has been updated!": "התפקיד עודכן בהצלחה!",
+     "now he is": "עכשיו הוא",
+     "error!": "שגיאה!",
+     "Something went wrong updating the role": "משהו השתבש בעדכון התפקיד.",
+     "User list": "רשימת משתמשים",
+     "Search by name": "חפש לפי שם...",
+     "Search by email": "חפש לפי אימייל...",
+     "Update role": "עדכן תפקיד"
+  },
+  "MonthlyMealTrainCard": {
+    "title": "רכבות מאכל שנוצרו לפי חודש",
+    "month": "חודש",
+    "events": "רכבות מאכל",
+    "events_created": "רכבות מאכל שנוצרו"
   }
+
+
 }

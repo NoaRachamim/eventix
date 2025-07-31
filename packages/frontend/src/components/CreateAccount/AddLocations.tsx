@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NewAccountData } from './OnboadingFlow';
+import { toast } from 'react-toastify';
+import { saveLocations } from '../../services/shabbatService';
 
 interface AddLocationsProps {
   onNext: () => void;
@@ -14,9 +16,55 @@ const AddLocations: React.FC<AddLocationsProps> = ({ onNext, onBack, data, setDa
   const [parentsAddress, setParentsAddress] = useState<string>('');
   const [inlawsAddress, setInlawsAddress] = useState<string>('');
 
+  // const handleSaveLocations = async (): Promise<void> => {
+  //   const locations: { name: string; address: string; locationType: string }[] = [];
+
+  //   if (data.additionalLocations) {
+  //     locations.push(
+  //       ...data.additionalLocations.map(loc => ({
+  //         name: loc.name,
+  //         address: loc.address,
+  //         locationType: loc.type ?? 'other',
+  //       }))
+  //     );
+  //   }
+
+  //   if (parentsAddress) {
+  //     locations.push({ name: t('AddLocationsShabbat.parents_label'), address: parentsAddress, locationType: 'parents' });
+  //   }
+
+  //   if (inlawsAddress) {
+  //     locations.push({ name: t('AddLocationsShabbat.inlaws_label'), address: inlawsAddress, locationType: 'inlaws' });
+  //   }
+
+  //   setData((prev: NewAccountData) => ({
+  //     ...prev,
+  //     additionalLocations: locations.length > 0 ? locations : undefined,
+  //   }));
+
+  //   try {
+  //     const response = await fetch('/api/onboarding/locations', {
+  //       method: 'POST',
+  //       headers: { 'Content-Type': 'application/json' },
+  //       body: JSON.stringify({
+  //         userId: data.id,
+  //         locations,
+  //       }),
+  //     });
+
+  //     if (response.ok) {
+  //       onNext();
+  //     } else {
+  //       // alert(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
+  //       toast.error(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
+  //     }
+  //   } catch (error) {
+  //     // alert(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
+  //     toast.error(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
+  //   }
+  // };
   const handleSaveLocations = async (): Promise<void> => {
     const locations: { name: string; address: string; locationType: string }[] = [];
-
     if (data.additionalLocations) {
       locations.push(
         ...data.additionalLocations.map(loc => ({
@@ -26,38 +74,46 @@ const AddLocations: React.FC<AddLocationsProps> = ({ onNext, onBack, data, setDa
         }))
       );
     }
-
     if (parentsAddress) {
       locations.push({ name: t('AddLocationsShabbat.parents_label'), address: parentsAddress, locationType: 'parents' });
     }
-
     if (inlawsAddress) {
       locations.push({ name: t('AddLocationsShabbat.inlaws_label'), address: inlawsAddress, locationType: 'inlaws' });
     }
-
     setData((prev: NewAccountData) => ({
       ...prev,
       additionalLocations: locations.length > 0 ? locations : undefined,
     }));
-
+    if (!data.id) {
+      toast.error(t('AddLocationsShabbat.save_locations_error') || 'User ID is missing.');
+      return;
+    }
+    // try {
+    //   const response = await saveLocations(data.id, locations); // הפונקציה עכשיו תופסת את המקרה של undefined
+    //   if (response.success) {
+    //     onNext();
+    //   } else {
+    //     toast.error(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
+    //   }
+    // } catch (error) {
+    //   toast.error(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
+    // }
     try {
-      const response = await fetch('/api/onboarding/locations', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          userId: data.id,
-          locations,
-        }),
-      });
-
-      if (response.ok) {
-        onNext();
+      if (data.id) { // בדוק אם data.id קיים
+        const response = await saveLocations(data.id, locations);
+        if (response.success) {
+          onNext();
+        } else {
+          toast.error(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
+        }
       } else {
-        alert(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
+        toast.error(t('AddLocationsShabbat.save_locations_error') || 'User ID is missing.');
       }
     } catch (error) {
-      alert(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
+      toast.error(t('AddLocationsShabbat.save_locations_error') || 'Something went wrong while saving.');
     }
+  // };
+  
   };
 
   const handleSkip = (): void => {

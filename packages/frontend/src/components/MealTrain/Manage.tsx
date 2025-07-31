@@ -2,21 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { FaWhatsapp, FaFacebook, FaEnvelope } from 'react-icons/fa';
 import { useParams } from 'react-router-dom';
 import {MealTrainService} from '../../services/mealTrainService';
-import { MealTrainDates, MealTrains, UsersResponse, User } from '@eventix/shared';
+import { MealTrainDates, MealTrains, User } from '@eventix/shared';
 import { fetchAuthenticatedUser } from '../../services/usersService';
 import { Square2StackIcon } from '@heroicons/react/24/outline';
-// import { toast } from 'react-hot-toast';
-import { format, differenceInCalendarDays, isBefore, isAfter } from 'date-fns';
-import { he, enUS } from 'date-fns/locale';
 import i18n from '../../i18n/i18n';
 import { formatDateRange } from './DateManage'; // adapte le chemin si besoin
-import { text } from 'body-parser';
+import { toast } from 'react-toastify';
 
-
-
-type ShowMealTrainProps = {
-    mealTrainId: string;
-};
 
 const Modal = React.memo(({ children, onClose }: { children: React.ReactNode; onClose: () => void }) => (
     <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center px-4" onClick={onClose}>
@@ -303,7 +295,8 @@ const Manage = () => {
             showSuccessToast('✅ הפרטים נשמרו בהצלחה!');
         } catch (error) {
             console.error("Erreur lors de la mise à jour :", error);
-            alert("שגיאה בעת שמירת השינויים.");
+            // alert("שגיאה בעת שמירת השינויים.");
+            toast.error("שגיאה בעת שמירת השינויים.");
         }
     };
 
@@ -351,11 +344,13 @@ const Manage = () => {
 
             const response = await MealTrainService.sendUpdateToVolunteers(mealTrainId, updateMessage);
 
-            alert("ההודעה נשלחה בהצלחה!");
+            // alert("ההודעה נשלחה בהצלחה!");
+            toast.success("ההודעה נשלחה בהצלחה!");
             setUpdateModalOpen(false);
         } catch (error) {
             console.error("שגיאה בשליחת המייל :", error);
-            alert("אירעה שגיאה בעת שליחת ההודעה.");
+            // alert("אירעה שגיאה בעת שליחת ההודעה.");
+            toast.error("אירעה שגיאה בעת שליחת ההודעה.");
         }
     };
 

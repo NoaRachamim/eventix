@@ -1,3 +1,4 @@
+//shabbat.controller
 import { Request, Response } from 'express';
 import { shabbatService } from '../services/shabbat.service';
 import { JwtPayload } from '../middlewares/authMiddleware';
@@ -58,8 +59,8 @@ export const shabbatController = {
     },
     getMyLocationShares: async (req: Request & { user?: JwtPayload }, res: Response) => {
         try {
-            const userId = req.user?.userId;
-            // const userId = '5447af7a-a6be-485f-99b0-535fe25fb1f9';
+            // const userId = req.user?.userId;
+            const userId = '5447af7a-a6be-485f-99b0-535fe25fb1f9';
             if (!userId) return res.status(401).json({ success: false, error: 'Missing user ID' });
             const shares = await shabbatService.getSharedLocationsByUser(userId);
             return res.status(200).json({ success: true, data: shares });

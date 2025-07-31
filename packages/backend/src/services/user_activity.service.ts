@@ -104,3 +104,61 @@ export async function getUserAcquisitionAnalytics(): Promise<any[]> {
   console.log('📊 Final result:', result);
   return result;
 }
+export async function getOverallMonthlyActiveUsers(year: number, month: number): Promise<number> {
+  const startDate = new Date(year, month - 1, 1);
+  const endDate = new Date(year, month, 1);
+  console.log(`Calculating overall active users for: ${startDate.toISOString()} to ${endDate.toISOString()}`);
+  try {
+    const { data, error } = await supabase
+      .from(tableName) // שונה מ-this.userActivityTableName
+      .select('user_id')
+      .gte('activity_date', startDate.toISOString())
+      .lt('activity_date', endDate.toISOString());
+    if (error) {
+      console.error('Error fetching overall user activity from Supabase:', error);
+      throw new Error(`Failed to fetch overall user activity: ${error.message}`);
+    }
+    const uniqueUserIds = new Set<string>();
+    if (data) {
+      data.forEach((row: { user_id: string }) => {
+        uniqueUserIds.add(row.user_id);
+      });
+    }
+    console.log('Start date:', startDate.toISOString());
+    console.log('End date:', endDate.toISOString());
+    const activeUsersCount = uniqueUserIds.size;
+    console.log(`Found ${activeUsersCount} overall distinct active users for ${month}/${year}.`);
+    return activeUsersCount;
+  } catch (error) {
+    console.error('An unexpected error occurred in getOverallMonthlyActiveUsers:', error);
+    throw error;
+  }
+}
+export async function getCrossPlatformAdoptionRate(): Promise<any> {
+  // שליפת כל המשתמשים והאפליקציות
+  const { data, error } = await supabase
+    .from(tableName)
+    .select('user_id, app_name');
+
+  if (error) throw new Error(`Error fetching user activity: ${error.message}`);
+  if (!data) throw new Error('No data returned from Supabase');
+
+  const userAppCount: { [key: string]: Set<string> } = {};
+  
+  data.forEach((row) => {
+    if (!userAppCount[row.user_id]) {
+      userAppCount[row.user_id] = new Set();
+    }
+    userAppCount[row.user_id].add(row.app_name);
+  });
+
+  const totalUsers = Object.keys(userAppCount).length;
+  const multiAppUsers = Object.values(userAppCount).filter(apps => apps.size >= 2).length;
+
+  const adoptionRate = totalUsers > 0 ? Number(((multiAppUsers / totalUsers) * 100).toFixed(0)) : 0;
+
+  return {
+    adoptionRate
+  };
+}
+

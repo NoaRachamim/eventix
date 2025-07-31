@@ -143,7 +143,7 @@ export default function AcquisitionChart() {
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-md p-6 max-w-5xl mx-auto">
+    <div className="bg-white rounded-2xl shadow-md p-6 h-full w-full box-border flex flex-col">
       <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
         {t('chart_title') || 'Acquisition Chart'}
       </h2>
@@ -152,16 +152,15 @@ export default function AcquisitionChart() {
           <span className="loading loading-spinner loading-lg" />
         </div>
       ) : hasData ? (
-        <div style={{ overflowX: isMobile ? 'auto' : 'visible' }}>
-          <div style={{ minWidth: isMobile ? '600px' : '100%' }}>
-            <ApexChart
-              options={options}
-              series={series}
-              type="line"
-              height={isMobile ? 300 : 400}
-              width="100%"
-            />
-          </div>
+        <div style={{ flexGrow: 1, width: '100%' }}>
+
+          <ApexChart
+            options={options}
+            series={series}
+            type="line"
+            height="100%"
+            width="100%"
+          />
         </div>
       ) : (
         <div className="text-center text-gray-500 py-10">

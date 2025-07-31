@@ -14,25 +14,21 @@ export const getLocationShares = async (): Promise<SharedLocationConnection[]> =
 export const deleteLocationShare = async (accountBId: string): Promise<void> => {
   await deleteRequest(`/shabbat/location-shares/${accountBId}`);
 };
-// פונקציה שמביאה את הנתונים
-// export const getShabbatList = async (): Promise<ShabbatDataForFrontend[]> => {
-//   return await getRequest<ShabbatDataForFrontend[]>('/shabbat?limit=4&offset=0');
-// };
 
 export const savePlan = async (
   date: string,
   locationId: string | null,
-  status: "going" | "maybe" | "away"
+  status: "going" | "maybe" | "away"|"tentative"
 ): Promise<{ success: boolean; message?: string; data?: any }> => {
-  const endpoint = '/shabbat/plan';
-
+  // const endpoint = '/shabbat/plan'; 
+  
   try {
     const response = await postRequest('/shabbat/plan', {
       date,
       locationId,
       status,
     });
-
+  
     return response as { success: boolean; message?: string; data?: any };
   } catch (error: any) {
     console.error("שגיאה בשמירת התוכנית:", error);
@@ -52,3 +48,78 @@ export const getShabbatList = async (
   return await getRequest<ShabbatDataForFrontend[]>(`/shabbat?limit=${limit}&offset=${offset}&userId=${userId}`);
 };
 
+//CreateAccount:
+//1
+export const completeOnboarding = async (
+  userId: string,
+  email: string,
+  accountName: string
+): Promise<{ success: boolean; message?: string }> => {
+  try {
+    const response = await postRequest('/onboarding/complete', {
+      userId,
+      email,
+      accountName,
+    });
+    return response as { success: boolean; message?: string };
+  } catch (error: any) {
+    console.error("שגיאה בהשלמת ההדרכה:", error);
+    return { success: false, message: error.message || "שגיאה בהשלמת ההדרכה" };
+  }
+};
+//2
+export const addHomeLocationToAccount = async (
+  userId: string,
+  email: string,
+  accountName: string,
+  homeLocation: { name: string; address: string }
+) => {
+  try {
+    const response = await postRequest('/onboarding/complete', {
+      userId,
+      email,
+      accountName,
+      homeLocation,
+      locationType: 'home',
+    });
+
+    return response;
+  } catch (error: any) {
+    console.error("שגיאה בהוספת מיקום הביתה:", error);
+    throw new Error(error.message || "שגיאה בהוספת מיקום הביתה");
+  }
+};
+//3
+// export const saveLocations = async (
+//   userId: string,
+//   locations: { name: string; address: string; locationType: string }[]
+// ): Promise<{ success: boolean; message?: string }> => {
+//   try {
+//     const response = await postRequest('/onboarding/locations', {
+//       userId,
+//       locations,
+//     });
+//     return response as { success: boolean; message?: string };
+//   } catch (error: any) {
+//     console.error("שגיאה בשמירת המיקומים:", error);
+//     return {
+//       success: false,
+//       message: error.message || "שגיאה בשמירה",
+//     };
+//   }
+// };
+export const saveLocations = async (userId: string, locations: { name: string; address: string; locationType: string }[]): Promise<{ success: boolean; message?: string }> => {
+  try {
+    const response = await postRequest('onboarding/locations', {
+      userId,
+      locations,
+    });
+   return response as { success: boolean; message?: string; data?: any };
+  } catch (error: any) {
+    console.error("שגיאה בשמירת המיקומים:", error);
+    return {
+      success: false,
+      message: error.message || "שגיאה בשמירה",
+    };
+  }
+};

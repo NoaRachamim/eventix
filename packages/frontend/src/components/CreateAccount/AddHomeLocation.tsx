@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NewAccountData } from './OnboadingFlow';
+import { addHomeLocationToAccount } from '../../services/shabbatService';
 
 interface Props {
   onNext: () => void;
@@ -12,33 +13,55 @@ interface Props {
 function AddHomeLocation({ onNext, onBack, data, setData }: Props) {
   const { t }: { t: (key: string) => string } = useTranslation();
 
+  // const AddHomeLocationToAccount = async () => {
+  //   try {
+  //     const response = await fetch('/api/onboarding/complete', {
+  //       method: 'POST',
+  //       headers: {
+  //         'Content-Type': 'application/json',
+  //       },
+
+  //       body: JSON.stringify({
+  //         userId: data.id,
+  //         email: data.email,
+  //         accountName: data.accountName,
+  //         homeLocation: {
+  //           name: data.homeLocation.name,
+  //           address: data.homeLocation.address,
+  //         },
+  //         locationType: 'home',
+  //         credentials: 'include',
+  //       })
+
+  //     });
+
+  //       onNext();
+  //   } catch (error) {
+  //     console.error('Error adding home location:', error);
+  //   }
+  // }
   const AddHomeLocationToAccount = async () => {
+    if (!data.id || !data.email || !data.accountName || !data.homeLocation?.name || !data.homeLocation?.address) {
+      console.error('חלק מהשדות חסרים');
+      return;
+    }
+  
     try {
-      const response = await fetch('/api/onboarding/complete', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-
-        body: JSON.stringify({
-          userId: data.id,
-          email: data.email,
-          accountName: data.accountName,
-          homeLocation: {
-            name: data.homeLocation.name,
-            address: data.homeLocation.address,
-          },
-          locationType: 'home',
-          credentials: 'include',
-        })
-
-      });
-
-        onNext();
+      await addHomeLocationToAccount(
+        data.id,
+        data.email,
+        data.accountName,
+        {
+          name: data.homeLocation.name,
+          address: data.homeLocation.address,
+        }
+      );
+  
+      onNext();
     } catch (error) {
       console.error('Error adding home location:', error);
     }
-  }
+  };
   return (
     <div className="min-h-screen bg-gray-50 font-sans">
       {/* Header */}

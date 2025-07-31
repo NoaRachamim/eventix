@@ -125,12 +125,12 @@ const MonthlyActiveUsersByApp = () => {
 
 
   return (
-    <div className="bg-white rounded-2xl shadow-md p-6 max-w-5xl mx-auto">
+    <div className="bg-white rounded-2xl shadow-md p-6 h-full w-full box-border flex flex-col">
       <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
       {t('MonthlyActiveUsersByApp.title')}
       </h2>
-      <div style={{ minWidth: '600px', maxWidth: '100%' }}>
-        <ApexChart options={options} series={series} type="bar" height={400} width="100%" />
+      <div style={{ flexGrow: 1, width: '100%' }}>
+      <ApexChart options={options} series={series} type="bar" height="100%" width="100%" />
       </div>
     </div>
   );

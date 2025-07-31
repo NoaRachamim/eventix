@@ -7,8 +7,22 @@ import { Request, Response } from 'express';
 import { OAuth2Client } from 'google-auth-library';
 import { supabase } from '../services/database.service';
 import { UserEventService } from '../services/event_user.service';
+import crypto from "crypto";
+import {  checkUserIdExists, insertUserToEmailV, updateUserEmail } from "../services/users.service";
+import { sendMail } from "../services/email.Service";
+import {
+  getUserIdByEmail,
+  deleteVerificationToken,
+  insertVerificationToken,
+  isValidVerificationToken,
+} from "../services/users.service";
+
+
+function generateToken() {
+  return crypto.randomBytes(4).toString("hex").toUpperCase();
+}
 import { getAccount, getAllUsers, getAuthenticatedUserInfo, getUserByEmail, getUserById, getUserDietaryRestrictions, isStrongPassword, linkGoogleAccount, removeProfileImage, saveImageUrl, sendPasswordChangeEmail, setAuthCookies, unlinkGoogle, updateUserPasswordHashById, verifyGoogleToken,calculateEventDistribution,getNewUsersCount, updateAccountIdForUser } from '../services/users.service';
-import { getAccountIdByUserId } from '../services/users.service';
+import { getAccountIdByUserId,updateRoleForUser } from '../services/users.service';
 import path from 'path';
 
 interface AuthenticatedRequest extends Request {
@@ -50,9 +64,8 @@ export const usersController = {
   // Output: Sets accessToken and refreshToken as cookies 
   verifyGoogleToken: async (req: Request, res: Response) => {
     const token = req.body.token;
-
     if (!token) {
-      console.warn('[POST/users/verifyGoogleToken] ⚠️ Backend received request without ID Token.');
+      console.warn('[POST/users/verifyGoogleToken] :warning: Backend received request without ID Token.');
       return res.status(400).json({ success: false, message: 'ID token missing in request body.' });
     }
     try {
@@ -60,19 +73,15 @@ export const usersController = {
       await verifyGoogleToken(token, res);
       console.log('[POST /users/verifyGoogleToken] ✅ Google token verified, cookies set');
       return res.status(200).json({ success: true });
-
     }
     catch (error: any) {
-      console.error('[POST /users/verifyGoogleToken] ❌ Server error during verification:', error.message);
-
+      console.error('[POST /users/verifyGoogleToken] :x: Server error during verification:', error.message);
       if (error.status === 404) {
         return res.status(404).json({ success: false, error: 'User not found' });
       }
-
       if (error.status === 403) {
         return res.status(403).json({ success: false, error: 'Google account not linked' });
       }
-
       return res.status(500).json({ success: false, error: 'Failed to verify Google token' });
     }
   },
@@ -109,7 +118,7 @@ export const usersController = {
         console.log('Password mismatch:', { password, passwordHash: user.passwordHash });
         return res.status(401).json({ success: false, error: 'Invalid password' });
       }
-      setAuthCookies(res, { id: user.id, email: user.email });
+      setAuthCookies(res, { id: user.id, email: user.email,role: user.role });
       res.json({ success: true });
     } catch (error) {
       res.status(500).json({ success: false, error: 'Server error' });
@@ -152,8 +161,8 @@ export const usersController = {
 
     if (updateError) {
       console.log("Error updating user:", updateError);
-      return res.status(500).json({ message: 'Error updating user in the database' });
-    }
+     return res.status(500).json({ message: updateError.message || 'Error updating user', details: updateError });
+}
 
     // עדכון טבלת user_dietary_restriction
     const { data: currentRestrictions, error: fetchError } = await supabase
@@ -282,18 +291,6 @@ export const usersController = {
     }
   },
 
-  getUserById: async (req: Request, res: Response) => {
-    try {
-      const user = await getUserById(req.params.id);
-      if (!user) {
-        return res.status(404).json({ success: false, error: 'User not found' });
-      }
-      const response: UserResponse = { success: true, data: user };
-      res.json(response);
-    } catch (error: any) {
-      res.status(500).json({ success: false, error: error.message });
-    }
-  },
 
   uploadImage: async (req: Request, res: Response) => {
   try {
@@ -347,11 +344,14 @@ export const usersController = {
       if (userEvents && userEvents.length > 0) {
         return res.status(400).json({
           success: false,
-          message: 'A user associated with events cannot be deleted. Remove them from the events before deleting.'
+          message: 'The user is in the events table.'
         });
       }
 
-      // ...המשך הקוד הקיים שלך...
+      // מחיקת טוקן אימות דוא"ל
+      await deleteVerificationToken(userId);
+
+      // מחיקת המשתמש
       const { data, error } = await supabase
         .from('users')
         .delete()
@@ -368,6 +368,7 @@ export const usersController = {
       res.status(500).json({ message: 'Something went wrong' });
     }
   },
+
 
   changePassword: async (req: Request & { user?: { userId: string; name?: string; email?: string; role?: UserRole } }, res: Response) => {
     const { oldPassword, newPassword } = req.body;
@@ -417,6 +418,139 @@ export const usersController = {
       res.status(500).json({ success: false, error: 'Server error' });
     }
   },
+  sendToken: async (req: Request, res: Response) => {
+    const {userId, email, subject, text, from } = req.body;
+    if (!email) return res.status(400).json({ error: "Email is required" });
+    const token = generateToken();
+    await deleteVerificationToken(userId); // מחיקת טוקן קיים אם יש
+    await insertUserToEmailV(userId, from)
+    await insertVerificationToken(userId, token, 5 * 60 * 1000,from); // 5 דקות
+    const subject1 = `${subject}`;
+    const text1 = `${text}\n ${token}`;
+    const result = await sendMail(email, subject1, text1);
+    if (result.success) {
+      console.log("usersemail 📫📫✉✉📧", result.success);
+      res.json({ success: true, message: "Verification code sent to email" });
+    } else {
+      res.status(500).json({ error: "Failed to send email" });
+    }
+  },
+
+  insertUserToEmailVerify: async (req: Request, res: Response) => {
+    const { userId, from } = req.body;
+    if (!userId) return res.status(400).json({ error: "User ID is required" });
+
+    try {
+      const exists = await checkUserIdExists(userId);
+      console.log("User exists:", exists);
+      if (!exists) {
+        await deleteVerificationToken(userId); // מחיקת טוקן קיים אם יש
+        await insertUserToEmailV(userId, from);
+      }
+      res.json({ success: true, message: "User added to email verification" });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to insert user for email verification" });
+    }
+  },
+
+
+  verifyToken: async (req: Request, res: Response) => {
+    const { userId ,email , token } = req.body;
+    if (!email || !token) return res.status(400).json({ error: "Email and token are required" });
+
+    const isValid = await isValidVerificationToken(userId, token);
+    if (!isValid) {
+      return res.status(400).json({ success: false, message: "Invalid or expired token" });
+    }
+
+    await deleteVerificationToken(userId);
+
+    return res.status(200).json({ success: true, message: "Email verified successfully" });
+  },
+
+
+  checkUser: async (req: Request, res: Response) => {
+    const { userId } = req.body;
+
+    if (!userId) {
+
+      return res.status(400).json({ error: 'userId is required' });
+    }
+
+    try {
+      console.log("Checking user existence for ID:", userId);
+
+      const result = await checkUserIdExists(userId);
+      console.log("User exists:", result);
+      if (result) {
+        console.log("User exists:", result);
+        return res.status(200).json({ success: true, from: result });
+      } else {
+        return res.status(200).json({ success: true, from: 'notExist' });
+      }
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: 'Database query failed' });
+    }
+  },
+
+
+
+
+  updateEmail: async (req: Request, res: Response) => {
+    const { userId, email } = req.body;
+
+    if (!userId || !email) {
+      return res.status(400).json({ message: 'UserId and email are required' });
+    }
+
+    const success = await updateUserEmail(userId, email);
+
+    if (success) {
+      return res.status(200).json({ success: true, message: 'Email updated successfully' });
+    } else {
+      return res.status(500).json({ success: false, message: 'Failed to update email' });
+    }
+  },
+  getUserById: async (req: Request, res: Response) => {
+    try {
+      const user = await getUserById(req.params.id);
+      if (!user) {
+        return res.status(404).json({ success: false, error: 'User not found' });
+      }
+      const response: UserResponse = { success: true, data: user };
+      res.json(response);
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  },
+
+  // uploadImage: async (req: Request, res: Response) => {
+  //   try {
+  //     const file = req.file;
+  //     const userId = req.params.userId;
+
+  //     console.log('uploadImage called with userId:', userId);
+  //     console.log('File received:', file);
+
+  //     if (!file) {
+  //       console.log('No file uploaded');
+  //        res.status(400).json({ success: false, message: 'No file uploaded' });
+  //     }
+
+  //     const imageUrl = `/uploads/${file.filename}`;
+  //     console.log('Saving imageUrl:', imageUrl);
+
+  //           res.json({ success: true });
+  //       } catch (error) {
+  //           console.error('Error during password change:', error);
+  //         res.status(500).json({ success: false, error: 'Server error' });
+  //       }
+  //   },
+
+
+
+
 
 
   getUserDietaryRestrictions: async (req: Request, res: Response) => {
@@ -542,6 +676,21 @@ getEventDistribution: async (req: Request, res: Response): Promise<void> => {
   } catch (error: any) {
     console.error('Error updating account ID:', error.message);
     res.status(500).json({ message: 'Failed to update account ID' });
+  }
+},
+ updateUserRoleController :async (req: Request, res: Response) => {
+  const { userId } = req.params;
+  const { role } = req.body;
+
+  if (!role) {
+    return res.status(400).json({ message: 'Role is required' });
+  }
+
+  try {
+    await updateRoleForUser(userId, role);
+    res.status(200).json({ message: 'User role updated successfully' });
+  } catch (error) {
+    res.status(500).json({ message: 'Failed to update user role', error: (error as Error).message });
   }
 }
 };

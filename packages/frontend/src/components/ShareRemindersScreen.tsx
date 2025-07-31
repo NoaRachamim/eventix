@@ -7,9 +7,8 @@ import { log } from 'console';
 import { fetchAuthenticatedUser } from '../services/usersService';
 import { use } from 'i18next';
 import { useTranslation } from 'react-i18next';
-const API_URL = 'http://localhost:3001'
-// const API_URL = `${window.location.origin}`;
-// למשל: http://localhost:3000/events/123?page=2
+import { MealTrainService } from '../services/mealTrainService';
+ const API_URL = `${window.location.origin}`;
 
 const ShareRemindersScreen = () => {
   const { t }: { t: (key: string) => string } = useTranslation();
@@ -38,68 +37,57 @@ const ShareRemindersScreen = () => {
       console.error('Failed to copy link:', err);
     }
   };
+  
+const submitMealSignup = async () => {
+  let user = null;
+  try {
+    user = await fetchAuthenticatedUser();
+  } catch (err) {
+    console.warn('⚠️ לא מחובר - מפנה לדף התחברות', err);
+    const currentPath = location.pathname + location.search;
+    navigate(`/login?redirect=${encodeURIComponent(currentPath)}`);
+    return;
+  }
 
-  const submitMealSignup = async () => {
-    let user = null;
-    try {
-      user = await fetchAuthenticatedUser();
-    } catch (err) {
-      console.warn('⚠️ לא מחובר - מפנה לדף התחברות', err);
-      const currentPath = location.pathname + location.search;
-      navigate(`/login?redirect=${encodeURIComponent(currentPath)}`);
-      return;
-    }
-    if (!familyId && !selectedDate && !volunteerName && !mealDescription && !user.id) return;
-    // log("!!!!!!!!!!"+user_id)
-    try {
-      const payload = {
-        //id: currentObj?.id, // אם יש לך מזהה של התאריך הנבחר
-        meal_train_id: familyId,
-        date: new Date(selectedDate).toISOString(), // תוודאי שזה בתבנית תקינה
-        volunteer_name: volunteerName,
-        notes: notes,
-        meal_description: mealDescription,
-        reminder_days: reminderDays,
-        volunteer_user_id: user.id// הוספת מזהה המשתמש
-      };
+  if (!familyId && !selectedDate && !volunteerName && !mealDescription && !user.id) return;
 
-      console.log('📦 נתונים שנשלחים:', payload);
-      await axios.put(`${API_URL}/api/meal_train/${currentObj?.id}`, payload);
-
-      goToNext(); // עוברים למסך הבא של אישור
-    } catch (error) {
-      console.error('❌ שגיאה בשליחת ההתנדבות:', error);
-      alert('אירעה שגיאה בשמירת ההתנדבות. נסו שוב.');
-    }
-  };
-  const fetchMealDates = async (id: string) => {
-    try {
-      const response = await axios.get(`${API_URL}/api/meal_train/${id}/dates`);
-      setAvailableDates(response.data as MealTrainDates[]); // מחזיר מערך של מחרוזות תאריך
-      console.log('📅 תאריכים זמינים:', response.data);
-    } catch (err) {
-      console.error('❌ שגיאה בשליפת תאריכים:', err);
-    }
+  const payload = {
+    meal_train_id: familyId,
+    date: new Date(selectedDate).toISOString(),
+    volunteer_name: volunteerName,
+    notes: notes,
+    meal_description: mealDescription,
+    reminder_days: reminderDays,
+    volunteer_user_id: user.id,
   };
 
-  const fetchFamilyDetails = async (familyId: string): Promise<MealTrains> => {
-    const response = await axios.get(`${API_URL}/api/meal_train/${familyId}`);
-    return response.data as MealTrains;
-  };
+  try {
+    console.log('📦 נתונים שנשלחים:', payload);
+    await MealTrainService.submitMealSignup(currentObj?.id, payload);
+    goToNext();
+  } catch (error) {
+    console.error('❌ שגיאה בשליחת ההתנדבות:', error);
+    alert('אירעה שגיאה בשמירת ההתנדבות. נסו שוב.');
+  }
+};
 
   useEffect(() => {
-    if (familyId) {
-      fetchFamilyDetails(familyId)
-        .then(data => {
-          console.log("📦 משפחה שהתקבלה:", data); // בדיקה
-          setFamily(data); // כאן את שומרת את המידע לתוך state
-          fetchMealDates(familyId);
-        })
-        .catch(err => {
-          console.error('❌ שגיאה בשליפת משפחה:', err);
-        });
+  const loadData = async () => {
+    try {
+      if (!familyId) return;
+
+      const family = await MealTrainService.fetchFamilyDetails(familyId);
+      setFamily(family);
+
+      const dates = await MealTrainService.fetchMealDates(familyId);
+      setAvailableDates(dates);
+    } catch (err) {
+      console.error('❌ שגיאה בטעינת המידע:', err);
     }
-  }, [familyId]);
+  };
+
+  loadData();
+}, [familyId]);
 
   function formatDate(dateString: string) {
     const date = new Date(dateString);
@@ -116,12 +104,6 @@ const ShareRemindersScreen = () => {
     const diff = endDate.getTime() - startDate.getTime();
     return Math.floor(diff / (1000 * 60 * 60 * 24)) + 1;
   }
-
-
-
-
-
-
 
   const goToNext = () => {
     if (screenIndex === 2) {
@@ -162,13 +144,7 @@ const ShareRemindersScreen = () => {
         <div className="bg-yellow-100 text-yellow-800 p-2 mt-2 rounded text-xs">
           <strong>חשוב לדעת:</strong> {family?.dietaryInfo}
         </div>
-
-
       </div>
-
-
-
-
       <button className="w-full bg-blue-600 text-white p-3 rounded" onClick={goToNext}>{t('MealTrainJoin.wantsHelp')}💪</button>
       <button className="w-full border border-blue-600 text-blue-600 p-3 rounded mt-2" onClick={goToNext}>{t('MealTrainJoin.seeDetails')} 👀</button>
     </div>,
@@ -178,13 +154,13 @@ const ShareRemindersScreen = () => {
       <h2 className="text-xl font-bold mb-4">{t('MealTrainJoin.chooseDate')}</h2>
       <div className="space-y-2">
         {availableDates.map((dateObj: MealTrainDates) => {
+          console.log("Available Date Object:", dateObj);
           const rawDate = typeof dateObj.date === 'string' ? dateObj.date : dateObj.date.toISOString().split('T')[0];
-
-
           const formatted = formatDate(rawDate); // פונקציה שלך לעיצוב תאריך
-
-          const isTaken = !!dateObj.volunteerName;
-
+          
+          const isTaken = !!dateObj.volunteerName
+          console.log( dateObj+"   "+isTaken);
+          
           return (
             <button
               key={rawDate}
@@ -204,7 +180,7 @@ const ShareRemindersScreen = () => {
                 className={`text-sm px-3 py-1 rounded-full font-semibold ${isTaken ? 'bg-gray-100 text-gray-500' : 'bg-green-100 text-green-800'
                   }`}
               >
-                {isTaken ? t('MealTrainJoin.available') : t('MealTrainJoin.available')}
+                {isTaken ? t('MealTrainJoin.occupied') : t('MealTrainJoin.available')}
               </span>
             </button>
 
@@ -212,40 +188,40 @@ const ShareRemindersScreen = () => {
         })}
       </div>
     </div>,
-
     // Screen 2 - Volunteer Form
     <div className="p-4 space-y-4">
-      <h2 className="text-xl font-bold text-center">התנדבות לארוחה</h2>
+      <h2 className="text-xl font-bold text-center">{t('MealTrainJoin.volunteertoMeal')} </h2>
       <div className="text-center bg-blue-100 text-blue-800 p-2 rounded">📅 {selectedDate}</div>
-      <input className="form-input w-full" placeholder="השם המלא שלכם" value={volunteerName} onChange={e => setVolunteerName(e.target.value)} />
-      <input className="form-input w-full" placeholder="מה תביאו?" value={notes} onChange={e => setNotes(e.target.value)} />
-      <input className="form-input w-full" placeholder="הערות והודעה למשפחה (רשות)" value={mealDescription} onChange={e => setMealDescription(e.target.value)} />
+      <input className="form-input w-full" placeholder={t('MealTrainJoin.name')} value={volunteerName} onChange={e => setVolunteerName(e.target.value)} />
+      <input className="form-input w-full" placeholder={t('MealTrainJoin.bring')} value={mealDescription} onChange={e => setMealDescription(e.target.value)} />
+      <input className="form-input w-full" placeholder={t('MealTrainJoin.notes')} value={notes} onChange={e => setNotes(e.target.value)} />
       <div>
-        <label className="block font-semibold mb-1">מתי להזכיר לכם?</label>
+        <label className="block font-semibold mb-1">{t('MealTrainJoin.reminder')}</label>
         <div className="flex gap-2">
           {[1, 2, 3].map(d => (
+            
             <div key={d} className={`flex-1 p-2 text-center border rounded cursor-pointer ${reminderDays === d ? 'bg-blue-100 border-blue-600' : ''}`} onClick={() => selectReminder(d)}>
-              {d === 1 ? 'יום לפני' : d === 2 ? 'יומיים לפני' : '3 ימים לפני'}
+              {d === 1 ? t('MealTrainJoin.reminder1') : d === 2 ? t('MealTrainJoin.reminder2') :t('MealTrainJoin.reminder3')}
             </div>
           ))}
         </div>
       </div>
-      <button className="w-full bg-blue-600 text-white p-3 rounded" onClick={submitMealSignup}>אשר התנדבות</button>
+      <button className="w-full bg-blue-600 text-white p-3 rounded" onClick={submitMealSignup}>{t('MealTrainJoin.approval')} </button>
     </div>,
 
     // Screen 3 - Success
     <div className="p-6 text-center space-y-4">
       <div className="text-5xl">🎉</div>
-      <h2 className="text-xl font-bold">תודה רבה על ההתנדבות!</h2>
-      <p className="text-gray-600">ההתנדבות נרשמה ומשפחת כהן תקבל הודעה</p>
+      <h2 className="text-xl font-bold">{t('MealTrainJoin.thanks')}</h2>
+      <p className="text-gray-600">{t('MealTrainJoin.joinSuccess')}</p>
       <div className="bg-green-100 text-green-800 p-3 rounded text-sm text-right mb-4">
-        <p><strong>תאריך:</strong> {selectedDate}</p>
-        <p><strong>ארוחה:</strong> {mealDescription}</p>
-        <p><strong>תזכורת:</strong> {reminderDays === 1 ? 'יום לפני' : reminderDays === 2 ? 'יומיים לפני' : '3 ימים לפני'}</p>
-        <p><strong>כתובת:</strong> {family?.address || 'לא צוין'}</p>
+        <p><strong>{t('MealTrainJoin.date')}:</strong> {selectedDate}</p>
+        <p><strong>{t('MealTrainJoin.meal')}:</strong> {mealDescription}</p>
+        <p><strong>{t('MealTrainJoin.reminderTime')}:</strong> {reminderDays === 1 ? t('MealTrainJoin.reminder1') : reminderDays === 2 ? t('MealTrainJoin.reminder2') : t('MealTrainJoin.reminder3')}</p>
+        <p><strong>{t('MealTrainJoin.address')}:</strong> {family?.address || 'לא צוין'}</p>
       </div>
       <div className="bg-white p-4 rounded-lg shadow border border-gray-200">
-        <p className="text-sm text-gray-600 mb-3 text-center">שתפו את הקישור עם חברים נוספים:</p>
+        <p className="text-sm text-gray-600 mb-3 text-center"> {t('MealTrainJoin.shareLink')}</p>
         <div className="flex items-center justify-between bg-gray-50 p-2 rounded-lg">
           <span className="text-sm text-gray-700 break-all px-3 py-2 bg-white rounded">
             {fullUrl}
@@ -260,11 +236,11 @@ const ShareRemindersScreen = () => {
         </div>
         {isCopied && (
           <div className="text-center mt-2 text-sm text-green-600">
-            הקישור הועתק!
+            {t('MealTrainJoin.copyLinkSuccess')}
           </div>
         )}
       </div>
-      <button className="w-full bg-blue-600 text-white p-3 rounded mt-4" onClick={() => navigate(`/mealTrain`)}>צפה ברכבת הארוחות</button>
+      <button className="w-full bg-blue-600 text-white p-3 rounded mt-4" onClick={() => navigate(`/mealTrain`)}>{t('MealTrainJoin.WatchtheMealTrain')}</button>
     </div>
   ];
 
@@ -273,7 +249,7 @@ const ShareRemindersScreen = () => {
       {screens[screenIndex]}
       {screenIndex > 0 && screenIndex < screens.length - 1 && (
         <div className="flex justify-between mt-4">
-          <button onClick={goToPrev}>⬅ חזור</button>
+          <button onClick={goToPrev}>{t('MealTrainJoin.back')}</button>
         </div>
       )}
     </div>

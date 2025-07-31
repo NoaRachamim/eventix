@@ -1,12 +1,11 @@
+import dayjs from 'dayjs';
 import { supabase } from './database.service';
 import { sendMail } from './email.Service';
-import dayjs from 'dayjs';
 
-import { BaseResponse, MealTrainDates, MealTrainResponse, MealTrains } from '@eventix/shared';
+import { MealTrainDates, MealTrains } from '@eventix/shared';
 // import { v4 as uuidv4 } from 'uuid';
-import { columnMappings, mapKeys } from './column.mapper';
 import { createMealTrainDate } from '../services/mealTrainDates.service';
-import { log } from 'node:console';
+import { columnMappings, mapKeys } from './column.mapper';
 const { toCamel, toSnake } = columnMappings.meal_train;
 const { toCamel: meal_train_dates } = columnMappings.meal_trains_date;
 const { toCamel: toCamelMealDates, toSnake: toSnakeDates } = columnMappings.meal_trains_date;
@@ -50,7 +49,7 @@ let allTrains = [
     ...uniqueVolunteerTrains
 ];
    allTrains.sort((a, b) => new Date(b.start_date).getTime() - new Date(a.start_date).getTime());
-  if (userRole === 'administator') {
+  if (userRole === 'administrator') {
     const { data: data, error: Error } = await supabase
       .from('meal_trains')
       .select(`* `)
@@ -357,8 +356,8 @@ export const getMealTrainWithVolunteers = async (): Promise<number> => {
       .from('meal_train_dates')
       .select('id', { count: 'exact' })
       .not('volunteer_user_id', 'is', null)
-      .gte('created_at', startOfMonth)
-      .lte('created_at', endOfMonth);
+      .gte('date', startOfMonth)
+      .lte('date', endOfMonth);
 
     if (error) throw new Error(error.message);
     return count || 0;

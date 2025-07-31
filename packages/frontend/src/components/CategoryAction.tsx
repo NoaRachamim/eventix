@@ -58,8 +58,14 @@ export const useCategoryActions = ({ eventId, userId, assignedMenuItems, setAssi
       const removedItemId = resp.data;
       if (!removedItemId) throw new Error('itemId missing');
       setAssignedMenuItems(prev => prev.filter(i => i.item.id !== removedItemId));
-      toast.success(t('messages.categoryDeleted'));
-      sendSocketMessage({
+      await Swal.fire({
+        title: t('messages.categoryDeletedTitle'),
+        text: t('messages.categoryDeletedText', { name: category.name }),
+        icon: 'success',
+        confirmButtonColor: '#28A745',
+        confirmButtonText: t('button.ok')
+      });
+       sendSocketMessage({
         type: 'category',
         action: 'delete',
         payload: {
@@ -124,8 +130,14 @@ export const useCategoryActions = ({ eventId, userId, assignedMenuItems, setAssi
             : i
         )
       );
-      toast.success(t('messages.categoryUpdated'));
-      sendSocketMessage({
+      await Swal.fire({
+        title: t('messages.categoryUpdatedTitle'),
+        text: t('messages.categoryUpdatedText', { name: newName.trim() }),
+        icon: 'success',
+        confirmButtonColor: '#28A745',
+        confirmButtonText: t('button.ok')
+      });
+       sendSocketMessage({
         type: 'category',
         action: 'update',
         payload: {

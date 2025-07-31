@@ -60,14 +60,26 @@ const ShabbatStatisticsCard = () => {
       {/* גרפים - אנליטיקות */}
       <div
         style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          display: 'flex',
           gap: '30px',
           marginTop: '50px',
+          justifyContent: 'center',
+          flexWrap: 'wrap',
         }}
       >
         {/* כאן להכניס את הקומפוננטות של הגרפים */}
-
+       {/* :עם מעטפת כזו לכל גרף */}
+        {/* <div
+          style={{
+            flex: '1 1 45%',
+            minWidth: '300px',
+            maxWidth: '600px',
+            height: '450px',
+            boxSizing: 'border-box',
+          }}
+        >
+          <שם הגרף />
+        </div> */}
       </div>
     </div>
   );

@@ -1,3 +1,5 @@
+//types.ts
+// Core TypeScript Types for Meals Together
 // Core TypeScript Types for Meals Together
 // User and Authentication Types
 export interface User {
@@ -39,13 +41,7 @@ export interface DietaryRestriction {
   name: string;
   description?: string;
 }
-export interface MealTrainWithRole extends MealTrains {
-  role: 'admin' | 'volunteer' | 'viewer';
-   progress?: {
-    total_dates: number;
-    booked_dates: number;
-  };
-}
+
 export interface Event {
   id: string;
   title: string;
@@ -225,6 +221,15 @@ export interface EventsResponse extends BaseResponse {
   currentPage?: number;    // העמוד הנוכחי
   error?: string;
 }
+
+
+export interface BaseResponse {
+  success: boolean;
+  error?: string;
+  message?: string; // **הוסף/י את זה אם חסר**
+}
+
+
 export interface UserEventResponse extends BaseResponse {
   data: UserEvent;
 }
@@ -336,7 +341,7 @@ export interface MealTrains {
   address:string
   startDate:Date
   endDate:Date,
-  peopleCount: number,
+  peopleCount?: number
   adults:number,
   childrens:number,
   dietaryInfo:string
@@ -371,7 +376,7 @@ export interface connectionLocations {
   locationIdB: string,
 }
 export interface MealTrainWithRole extends MealTrains {
-  role: 'admin' | 'volunteer' | 'viewer';
+  role: 'admin' | 'volunteer' | 'viewer' | 'adminVolunteer';
   progress?: {
     total_dates: number;
     booked_dates: number;

@@ -2,7 +2,7 @@ import { EventsResponse } from '@eventix/shared';
 import { Event } from '@eventix/shared/src/types';
 import { AccessLevel } from '@eventix/shared';
 import { EventDetailsView } from '@eventix/shared/src';
-import { deleteRequest, putRequest, getRequest, postRequest } from './apiServices';
+import { deleteRequest, putRequest, getRequest, postRequest, putRequestWithConfig } from './apiServices';
 import { get } from 'axios';
 
 // interface EventsResponse {
@@ -76,7 +76,7 @@ const eventService = {
   }> => {
 
     const response = await getRequest<EventsResponse>(`/events?page=${page}&limit=${limit}`);
-    console.log("aaa", response.data)
+    // console.log("aaa", response.data)
     return {
       success: response.success,
       data: response.data,
@@ -178,27 +178,21 @@ updateEvent: async (id: string, updatedData: Partial<Event>): Promise<Event> => 
 
 
 updateEventWithImage: async (id: string, formData: FormData): Promise<Event> => {
-  const response = await fetch(`/api/events/${id}`, {
-    method: 'PUT',
-    body: formData,
-    // שימי לב: אין להוסיף Content-Type, הדפדפן מוסיף אותו לבד עם boundary
-  });
-
-  if (!response.ok) {
-    const text = await response.text();
-    throw new Error(`Failed to update event. Server response: ${text}`);
-  }
-
-  const json = await response.json();
-
-  if (json.success && json.data) {
-    return json.data as Event;
-  } else {
-    throw new Error(json.error || 'Failed to update event');
+  const config = {
+    headers: {
+    }
+  };
+  try {
+    const response = await putRequestWithConfig<Event>(`/events/${id}`, formData, config);
+    return response;
+  } catch (error: unknown) {
+    if (error instanceof Error) {
+      throw new Error(`Failed to update event. Error: ${error.message}`);
+    } else {
+      throw new Error('Failed to update event. Unknown error');
+    }
   }
 },
-
-
 
   // Delete event function
   delete: async (id: string): Promise<void> => {
@@ -369,7 +363,15 @@ handleJoinEvent: async (
     throw new Error(response.error || 'Failed to fetch participants');
   },
 
-
+  getShareLink: async (): Promise<{ link: string }> => {
+    try {
+      const response = await getRequest<{ link: string }>("/api/event/share-link");
+      return response; // מחזיר את ה-link שנמצא בתוצאה
+    } catch (error: any) {
+      console.error("שגיאה בקבלת הקישור:", error);
+      throw new Error(error.message || "שגיאה בקבלת הקישור");
+    }
+  },
 
   //אנליטיקות
   getEventsCreatedThisMonth: async (): Promise<any> => {
@@ -410,6 +412,8 @@ export const {
   getParticipantsWithDiets,
   getUserEventsWithFilter,
   updateEventWithImage,
+  createEvent,
+  getShareLink,
   getEventsCreatedThisMonth,
   getUsersWithManyEvents
 } = eventService;
