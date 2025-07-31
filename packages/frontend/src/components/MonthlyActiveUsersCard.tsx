@@ -6,15 +6,9 @@ import CardWrapper from './CardWrapper';
 import { getRequest } from '../services/apiServices';
 import { supabase } from '../services/supabaseClient';
 import { data } from 'react-router';
+import { getOverallMonthlyActiveUsers } from '../services/userActivityService';
 
-interface MonthlyActiveUsersResponse extends BaseResponse {
-  data: {
-    year: number;
-    month: number;
-    message?: string;
-    totalMonthlyActiveUsers: number;
-  };
-}
+
 
 const PrimaryUserIcon = FaUser as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 
@@ -35,11 +29,7 @@ const MonthlyActiveUsersCard = () => {
 
       console.log('[fetchData] מבצע קריאה לשרת עבור שנה:', year, 'חודש:', month);
 
-      const responseData = await getRequest<MonthlyActiveUsersResponse>(
-        `/user-activity/overall-monthly-active-users?year=${year}&month=${month}`
-      );
-
-      console.log('[fetchData] תוצאה מהשרת:', JSON.stringify(responseData, null, 2));
+      const responseData = await getOverallMonthlyActiveUsers(year, month);
 
       const count = responseData?.data?.totalMonthlyActiveUsers;
       if (typeof count === 'number') {
