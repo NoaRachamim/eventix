@@ -1,10 +1,11 @@
 import { NextFunction, Request, Response } from "express";
+import { UserRole } from "@eventix/shared";
 import jwt from "jsonwebtoken";
 //Defines what the information contained within the token looks like
 export interface JwtPayload {
     userId: string;
     email?: string;
-    role?: string; // Optional, can be used for role-based access control
+    role?: UserRole; // Optional, can be used for role-based access control
 }
 //Sets the maximum time without activity: 30 minutes.
 const MAX_INACTIVITY_MS = 30 * 60 * 1000;
@@ -13,21 +14,6 @@ export const authMiddleware = async (
     res: Response,
     next: NextFunction
 ) => {
-  // try {
-  //   const token = req.cookies?.token; 
-  // console.log('Cookies:', req.cookies);
-
-  //   // if (!token) {
-  //   //   return res.status(401).json({ message: "Missing token" });
-  //   // }
-
-  //   // const decoded = jwt.verify(token, process.env.JWT_SECRET!) as JwtPayload;
-  //   // req.user = decoded;
-  //   // console.log(`User authenticated: ${decoded.email}`);
-  //   next();
-  // } catch (error) {
-  //   return res.status(403).json({ message: "Invalid or expired token" });
-  // }
     const accessToken = req.cookies?.accessToken;
     const refreshToken = req.cookies?.refreshToken;
     const lastActivity = req.cookies?.lastActivity;
@@ -47,6 +33,10 @@ export const authMiddleware = async (
             const decoded = jwt.verify(accessToken, process.env.JWT_SECRET!) as JwtPayload;
             //Put the information that came from the JWT on the req object.
             req.user = decoded;
+            console.log(`👤 Access token valid - userId: ${decoded.userId}`);
+            console.log(decoded.role);
+            
+            
 
             res.cookie('lastActivity', now.toString(), {
                 httpOnly: true,
@@ -73,24 +63,28 @@ export const authMiddleware = async (
             }
 
             const newAccessToken = jwt.sign(
-                { userId: decodedRefresh.userId },
+                { userId: decodedRefresh.userId ,role: decodedRefresh.role},
                 process.env.JWT_SECRET!,
                 { expiresIn: '15m' }
             );
             res.cookie('accessToken', newAccessToken, {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',
-                sameSite: 'lax',
+                sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
                 maxAge: 15 * 60 * 1000,
             });
             res.cookie('lastActivity', now.toString(), {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',
-                sameSite: 'lax',
+                sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
             });
+            console.log(decodedRefresh.role);
+            
 
             //Put the information that came from the JWT on the req object.
             req.user = decodedRefresh;
+            console.log("userrole",req.user.role);
+            
             console.log(`🔁 Access token refreshed - userId: ${decodedRefresh.userId}`);
             return next();
         }

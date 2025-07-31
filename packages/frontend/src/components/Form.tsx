@@ -1,11 +1,11 @@
 import React, { useState, ChangeEvent, FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import eventsService from '../services/eventsService';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { EventTemplate } from './eventTemplates';
 import { useEffect } from 'react';
 import axios  from 'axios';
+import eventService from '../services/eventsService';
 
 // אפשרות חלופית - שימוש בטקסט במקום אייקונים אם יש בעיה עם החבילה
 const CalendarIcon = () => <span className="inline-block mr-1 text-green-600">📅</span>;
@@ -36,20 +36,20 @@ interface FormData {
   thumbnail?: string | File | null;
 }
 
-// Interface for the Event type that matches the expected structure
-interface EventData {
-  title: string;
-  description: string;
-  location: string;
-  datetime: Date;
-  language: 'en' | 'he';
-  mealType: MealType;
-  expectedCount: number;
-  isLimited: boolean;
-  thumbnail?: string | File | null;
-  // createdBy?: string;
-  updatedAt?: Date;
-}
+// // Interface for the Event type that matches the expected structure
+// interface EventData {
+//   title: string;
+//   description: string;
+//   location: string;
+//   datetime: Date;
+//   language: 'en' | 'he';
+//   mealType: MealType;
+//   expectedCount: number;
+//   isLimited: boolean;
+//   thumbnail?: string | File | null;
+//   // createdBy?: string;
+//   updatedAt?: Date;
+// }
 
 const getNowForInput = () => {
   const now = new Date();
@@ -95,6 +95,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess, templateData }) => {
   const isMealType = (value: any): value is MealType => mealTypes.includes(value);
 
   const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+    debugger
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -146,6 +147,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess, templateData }) => {
     }
   };
   const handleSubmit = async (e: FormEvent) => {
+    debugger
     e.preventDefault();
     setIsLoading(true);
 
@@ -166,13 +168,7 @@ const Form: React.FC<FormProps> = ({ onClose, onSuccess, templateData }) => {
       }
    
 
-      const response = await axios.post('/api/events', formDataToSend, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-        withCredentials: true
-      });
-
+     const response =await eventService.createEvent(formDataToSend);
       toast.success(t('EditEvent.create event'), {
         position: 'top-center',
         autoClose: 2500,

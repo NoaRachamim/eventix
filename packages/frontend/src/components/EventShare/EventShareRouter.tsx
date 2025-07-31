@@ -13,7 +13,7 @@ const EventShareRouter: React.FC = () => {
     const [event, setEvent] = useState<EventDetailsView | null>(null);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [isExpired, setIsExpired] = useState(false);
-    const { token = '' } = useParams();
+    const { token = '' } = useParams<{ token?: string }>();
     console.log(token);
     
     useEffect(() => {

@@ -1,4 +1,7 @@
+import bcrypt from 'bcryptjs';
 import { Request, Response } from 'express';
+import { supabase } from '../services/database.service';
+import { sendMail } from '../services/email.Service';
 //זה פונקציות שלי בouth לא ברור אם צריך...
 // import { getUserByEmail, sendPasswordChangeEmail, isStrongPassword, updateUserPasswordHashByEmail ,getAuthenticatedUserInfo} from '../services/auth.service';
 // import jwt from 'jsonwebtoken';
@@ -84,13 +87,14 @@ import { Request, Response } from 'express';
 import authService from '../services/auth.service';
 import { getAuthenticatedUserInfo } from '../services/users.service'; // פונקציה לקבלת מידע על המשתמש המחובר
 import { getUserByEmail, getUserById } from '../services/users.service';
+import jwt from "jsonwebtoken";
 
 export const AuthController = {
   /* ---------- Google OAuth ---------- */
   googleRegister: async (req: Request, res: Response) => {
     try {
       console.log('🔵 googleRegister called with body:', req.body);
-      const { token , profile_image} = req.body;
+      const { token, profile_image } = req.body;
       if (!token) return res.status(400).json({ message: 'Missing Google token' });
 
       const result = await authService.registerGoogleUser(token, res, profile_image);
@@ -166,4 +170,68 @@ export const AuthController = {
       return res.status(500).json({ success: false, message: 'Internal server error' });
     }
   }
+  , resetPassword: async (req: Request, res: Response) => {
+    try {
+      const { token, newPassword } = req.body;
+      if (!token || !newPassword) {
+        return res.status(400).json({ message: 'Missing token or new password' });
+      }
+      // אימות הטוקן (JWT) והוצאת האימייל ממנו
+      let email;
+      try {
+        const payload = jwt.verify(token, process.env.JWT_SECRET || 'devsecret');
+        if (typeof payload === 'object' && 'email' in payload) {
+          email = (payload as jwt.JwtPayload).email;
+        } else {
+          return res.status(400).json({ message: 'Invalid token payload' });
+        }
+      } catch (err) {
+        return res.status(400).json({ message: 'Invalid or expired token' });
+      }
+      // מציאת המשתמש לפי אימייל
+      const user = await getUserByEmail(email);
+      if (!user) {
+        return res.status(404).json({ message: 'User not found' });
+      }
+      // הצפנת הסיסמה החדשה
+      const passwordHash = await bcrypt.hash(newPassword, 10);
+      // עדכון הסיסמה במסד הנתונים
+      const { error } = await supabase
+        .from('users')
+        .update({ password_hash: passwordHash })
+        .eq('id', user.id);
+      if (error) {
+        return res.status(500).json({ message: 'Failed to update password' });
+      }
+      return res.json({ success: true, message: 'Password reset successful' });
+    } catch (error: any) {
+      return res.status(500).json({ message: error.message || 'Server error' });
+    }
+  },
+  forgotPassword: async (req: Request, res: Response) => {
+    try {
+      const { email } = req.body;
+      if (!email) return res.status(400).json({ message: 'Email is required' });
+      const user = await getUserByEmail(email);
+      // לא לחשוף אם המשתמש קיים או לא
+      if (!user) return res.json({ success: true });
+      // יצירת טוקן JWT עם תוקף קצר (30 דקות)
+      const token = jwt.sign(
+        { email },
+        process.env.JWT_SECRET || 'devsecret',
+        { expiresIn: '30m' }
+      );
+      // יצירת קישור אמיתי לאיפוס סיסמה (להחליף לכתובת שלך)
+      const frontendUrl = process.env.REACT_APP_FRONTEND_URL;
+      const resetLink = `${frontendUrl}/reset-password?token=${token}`      // שליחת המייל בפועל
+      await sendMail(
+        email,
+        "איפוס סיסמה - Eventix",
+        `שלום ${user.name},\n\nלחץ על הקישור הבא כדי לאפס את הסיסמה שלך:\n${resetLink}\n\nאם לא ביקשת איפוס, התעלם מהמייל.`
+      );
+      return res.json({ success: true });
+    } catch (error: any) {
+      return res.status(500).json({ message: error.message || 'משהו השתבש' });
+    }
+  },
 };

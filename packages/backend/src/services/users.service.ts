@@ -1,4 +1,4 @@
-import { User } from '@eventix/shared';
+import { User,UserRole } from '@eventix/shared';
 import { Response } from 'express';
 import { columnMappings, mapKeys } from './column.mapper';
 import { supabase } from './database.service';
@@ -7,6 +7,7 @@ import { OAuth2Client } from 'google-auth-library';
 //A library that enables the creation and validation of JSON Web Tokens in JavaScript.
 import jwt from 'jsonwebtoken';
 import nodemailer from 'nodemailer';
+import { sendMail } from './email.Service';
 //JWT_SECRET is the secret key used to sign and verify JWT tokens.
 const JWT_SECRET = process.env.JWT_SECRET;
 // ACCESS_TOKEN_EXPIRES_IN defines the expiration time of an access token.
@@ -81,18 +82,18 @@ export async function getUserById(id: string): Promise<User | null> {
    }
 }
 //Function to create tokens and save them in a cookie
-export function setAuthCookies(res: Response, user: { id: string, email: string }) {
+export function setAuthCookies(res: Response, user: { id: string, email: string , role?: UserRole}) {
    // Create an Access Token: Sign an access token (JWT)
    //containing the user ID and email, with a short validity.
    const accessToken = jwt.sign(
-      { userId: user.id, email: user.email },
+      { userId: user.id, email: user.email, role: user.role },
       process.env.JWT_SECRET!,
       { expiresIn: ACCESS_TOKEN_EXPIRES_IN }
    );
    // Create Refresh Token: Signs a refresh token (JWT)
    // containing only the user ID, with a longer validity.
    const refreshToken = jwt.sign(
-      { userId: user.id },
+      { userId: user.id , role: user.role},
       process.env.JWT_SECRET!,
       { expiresIn: REFRESH_TOKEN_EXPIRES_IN }
    );
@@ -100,21 +101,21 @@ export function setAuthCookies(res: Response, user: { id: string, email: string 
    res.cookie('accessToken', accessToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       maxAge: 15 * 60 * 1000,
    });
    //Defines the Refresh Token as a client-side cookie with security settings and a longer validity.
    res.cookie('refreshToken', refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       maxAge: 7 * 24 * 60 * 60 * 1000,
    });
    //Saving last activity time:
    res.cookie('lastActivity', Date.now().toString(), {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
    });
 }
 /**
@@ -237,7 +238,7 @@ export async function verifyGoogleToken(idToken: string, res: Response): Promise
          }
          console.log(`[verifyGoogleToken] :bust_in_silhouette: User found in DB: ${user.name} (${user.id})`);
          // Creates access & refresh tokens and stores them in cookies
-         setAuthCookies(res, { id: user.id, email: user.email });
+         setAuthCookies(res, { id: user.id, email: user.email,role:user.role });
          return true;
       } catch (dbError) {
          console.error('[verifyGoogleToken]  DB error during user lookup:', dbError);
@@ -291,29 +292,18 @@ export async function updateUser(id: string,
 export function isStrongPassword(password: string): boolean {
    return /^(?=.*[A-Z])(?=.*[\W_]).{8,}$/.test(password);
 }
+
 export async function sendPasswordChangeEmail(email: string) {
-   const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-         user: process.env.EMAIL_USER,
-         pass: process.env.EMAIL_PASS,
-      },
-   });
-   const mailOptions = {
-      from: process.env.EMAIL_USER,
-      to: email,
-      subject: 'Password Changed',
-      text: 'Your password was successfully changed.' +
-         'If you did not perform this action, please contact support immediately.'
-   };
-   try {
-      const info = await transporter.sendMail(mailOptions);
+   const subject = `Password Changed`;
+   const text = `Your password was successfully changed.
+   If you did not perform this action, please contact support immediately.`;
+   const result = await sendMail(email, subject, text);
+   if (result) {
       console.log(`Password change confirmation sent to ${email}`);
-      console.log('Email sent:', info.response);
-   } catch (err) {
-      console.error('Failed to send email:', err);
+   } else {
+      console.error(`Failed to send password change confirmation to ${email}`);
    }
-}
+};
 export async function updateUserPasswordHashById(userId: string
    , newHash: string) {
    try {
@@ -459,6 +449,85 @@ export const saveImageUrl = async (userId: string, imageUrl: string) => {
    }
    return data;
 }
+
+export async function getUserIdByEmail(email: string): Promise<string | null> {
+   const { data, error } = await supabase
+      .from("users")
+      .select("id")
+      .eq("email", email)
+      .single();
+   if (error || !data) return null;
+   return data.id;
+}
+
+// מחיקת טוקן קודם
+export async function deleteVerificationToken(userId: string) {
+   console.log("I am in deleteVerificationToken function");
+   
+   await supabase.from("email_verification").delete().eq("user_id", userId);
+}
+
+// יצירת טוקן חדש
+export async function insertVerificationToken(userId: string, token: string, expiresInMs: number,from:string) {
+   await supabase.from("email_verification").update({
+      token,
+      created_at: new Date().toISOString(),
+      expires_at: new Date(Date.now() + expiresInMs).toISOString(),
+      from:from
+   }).eq('user_id', userId);
+}
+
+// NEW: Insert user to email verification table with empty token fields
+export async function insertUserToEmailV(userId: string,from:string) {
+   console.log("I am in insertUserToEmailVerify function:",from);
+   
+    const{ error}=await supabase.from("email_verification").upsert({
+      user_id: userId,
+      token: null,
+      created_at: null,
+      expires_at: null,
+      from:from
+   });
+
+   if (error) {
+      console.error("Error inserting user to email verification:", error);
+      throw error;
+   }
+}
+
+
+// בדיקת טוקן
+export async function isValidVerificationToken(userId: string, token: string): Promise<boolean> {
+   console.log("I am in isValidVerificationToken function",userId);
+   const { data } = await supabase
+      .from("email_verification")
+      .select("*")
+      .eq("user_id", userId)
+      .eq("token", token)
+      .gt("expires_at", new Date().toISOString());
+      console.log("data in token",data)
+   return !!(data && data.length > 0);
+}
+export const checkUserIdExists = async (userId: string): Promise<string | undefined> => {
+  console.log("checkUserIdExists called with userId:", userId);
+  
+  const { data, error } = await supabase
+    .from('email_verification')
+    .select('from')
+    .eq('user_id', userId)
+    .single(); // עדיין נשאיר את .single() כאן כדי להחזיר שורה אחת
+
+  // אם יש שגיאה, נבדוק אם היא נובעת ממחסור בשורות
+  if (error && error.code !== 'PGRST116') {
+    console.error('Error executing query', error);
+    throw new Error('Database query failed');
+  }
+
+  // מחזירים את הערך של 'from' אם קיים, אחרת מחזירים undefined
+  return data ? data.from : undefined;
+};
+
+
 export const getUserDietaryRestrictions = async (userId: string) => {
    console.log("userId:", userId); // האם הוא undefined?
 
@@ -494,6 +563,71 @@ export const removeProfileImage = async (userId: string): Promise<boolean> => {
    console.log(`[removeProfileImage] ✅ Image removed for user ${userId}`);
    return true;
 };
+export async function getNewUsersCount() {
+   console.log('[getNewUsersCount] :mag: Fetching new users count for the current month');
+   const startOfMonth = new Date();
+   startOfMonth.setDate(1); // מתחיל מהיום הראשון של החודש
+
+   const { data, error } = await supabase
+      .from('users') // החלף בשם הטבלה שלך
+      .select('id', { count: 'exact' })
+      .gte('created_at', startOfMonth.toISOString());
+   console.log('[getNewUsersCount] :mag: Query executed:', { startOfMonth: startOfMonth.toISOString() });
+   if (error) {
+      throw error;
+   }
+
+   return data.length;
+};
+
+export async function calculateEventDistribution() {
+    // קבלת כל הנתונים מהטבלה user_events
+    const { data: userEvents, error: userEventsError } = await supabase
+        .from('user_events')
+        .select('event_id');
+
+    if (userEventsError) {
+        throw new Error(userEventsError.message);
+    }
+
+    // חישוב מספר המשתתפים לכל אירוע
+    const eventCountMap = new Map<string, number>();
+    userEvents.forEach(({ event_id }) => {
+        eventCountMap.set(event_id, (eventCountMap.get(event_id) || 0) + 1);
+    });
+
+    // קבלת האירועים
+    const { data: events, error: eventsError } = await supabase
+        .from('events')
+        .select('*');
+
+    if (eventsError) {
+        throw new Error(eventsError.message);
+    }
+
+    const distribution = {
+        '1-10': 0,
+        '11-20': 0,
+        '21-50': 0,
+        '50+': 0
+    };
+
+    // עדכון התפלגות האירועים
+    events.forEach(event => {
+        const count = eventCountMap.get(event.id) || 0;
+        if (count >= 0 && count <= 10) {
+            distribution['1-10']++;
+        } else if (count >= 11 && count <= 20) {
+            distribution['11-20']++;
+        } else if (count >= 21 && count <= 50) {
+            distribution['21-50']++;
+        } else if (count > 50) {
+            distribution['50+']++;
+        }
+    });
+
+    return distribution;
+}
 
 export const getAccount = async (userId: string | null) => {
 
@@ -507,34 +641,73 @@ export const getAccount = async (userId: string | null) => {
    }
    return { accountId: data[0]?.account_id };
 };
+export const updateUserEmail = async (userId: string, email: string): Promise<boolean> => {
+  const { data, error } = await supabase
+    .from('users') // הנח שהשם של הטבלה הוא 'users'
+    .update({ email: email })
+    .eq('id', userId);
+
+  if (error) {
+    console.error('Error updating email', error);
+    return false; // מחזירים false במקרה של שגיאה
+  }
+
+  return true; // מחזירים true אם העדכון הצליח
+};
 //פונקציה להחזרת מזהה חשבון לפי מזהה משתמש
-export async function getAccountIdByUserId(userId: string): Promise<string | null> {
-   try {
-      const { data, error } = await supabase
-         .from('users')
-         .select('account_id')
-         .eq('id', userId)
-         .single(); // שימוש ב-single() כי אנו מצפים לתוצאה אחת בלבד
+export const getAccountIdByUserId = async (userId: string): Promise<string | ''> => {
+    const { data, error } = await supabase
+      .from('users')
+      .select('account_id')
+      .eq('id', userId)
+      .single();
+    if (error || !data) {
+      throw new Error('account not found for this user');
+    }
+    return data.account_id;
+};
 
-      if (error) {
-         // אם השגיאה היא "לא נמצא", נחזיר null במקום לזרוק שגיאה
-         if (error.code === 'PGRST116') { // PGRST116 הוא קוד שגיאה של Supabase ל"לא נמצא"
-            console.warn(`[getAccountIdByUserId] No user found with ID: ${userId}`);
-            return null;
-         }
-         console.error(`[getAccountIdByUserId] Error fetching account_id for user ${userId}:`, error.message);
-         throw new Error(`Failed to retrieve account ID for user ${userId}: ${error.message}`);
-      }
+//       if (error) {
+//          // אם השגיאה היא "לא נמצא", נחזיר null במקום לזרוק שגיאה
+//          if (error.code === 'PGRST116') { // PGRST116 הוא קוד שגיאה של Supabase ל"לא נמצא"
+//             console.warn(`[getAccountIdByUserId] No user found with ID: ${userId}`);
+//             return null;
+//          }
+//          console.error(`[getAccountIdByUserId] Error fetching account_id for user ${userId}:`, error.message);
+//          throw new Error(`Failed to retrieve account ID for user ${userId}: ${error.message}`);
+//       }
 
-      // וודא ש-data קיים וש-account_id אינו null או undefined
-      if (data && data.account_id) {
-         return data.account_id;
-      } else {
-         console.warn(`[getAccountIdByUserId] User ${userId} found but has no account_id.`);
-         return null; // או לזרוק שגיאה אם account_id הוא חובה
-      }
-   } catch (error: any) {
-      console.error('[getAccountIdByUserId] Unexpected error:', error.message || error);
-      throw error;
+//         // וודא ש-data קיים וש-account_id אינו null או undefined
+//         if (data && data.account_id) {
+//             return data.account_id;
+//         } else {
+//             console.warn(`[getAccountIdByUserId] User ${userId} found but has no account_id.`);
+//             return null; // או לזרוק שגיאה אם account_id הוא חובה
+//         }
+//     } catch (error: any) {
+//         console.error('[getAccountIdByUserId] Unexpected error:', error.message || error);
+//         throw error;
+//     }
+// }
+    
+
+export async function updateAccountIdForUser (userId: string, accountId: string): Promise<void>  {
+   const { error } = await supabase
+     .from('users')
+     .update({ account_id: accountId })
+     .eq('id', userId);
+ 
+   if (error) {
+     throw new Error(error.message);
    }
+ }
+ export async function updateRoleForUser(userId: string, role: string): Promise<void> {
+  const { error } = await supabase
+    .from('users')
+    .update({ role })
+    .eq('id', userId);
+
+  if (error) {
+    throw new Error(error.message);
+  }
 }

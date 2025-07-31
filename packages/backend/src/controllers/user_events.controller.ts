@@ -19,14 +19,14 @@ export const UserEventsController = {
     }
   },
 
-//פעולה שמחזירה את כל האירועים שהמשתמש מארגן או משתתף
+  //פעולה שמחזירה את כל האירועים שהמשתמש מארגן או משתתף
   getUserEventByUserId: async (req: Request, res: Response) => {
     try {
       const event = await userEventService.getUserEventByUserId(req.params.id);
       if (!event) {
         return res.status(404).json({ success: false, error: 'UserEvent not found' });
       }
-      console.log("event",event)
+      console.log("event", event)
       const response: UserEventsResponse = { success: true, data: event };
       res.json(response);
     } catch (error: any) {
@@ -53,54 +53,44 @@ export const UserEventsController = {
     }
   },
 
-  // מחיקת משתמש מאירוע עם הרשאות ושליחת מייל למנהל שמנסה למחוק את עצמו
   removeUserFromEvent: async (req: Request & { user?: JwtPayload }, res: Response) => {
-    // בדיקה אם המשתמש מחובר
-    console.log('req.user', req.user);
-    
-    if (!req.user) {
-      return res.status(401).json({ success: false, error: 'Unauthorized' });
-    }
     try {
-      const { userIdToDelete, eventId } = req.body; // userId = המשתמש למחיקה
-    //  const {  eventId } = req.body;
-     
-      // const UserId = req.user?.userId; // מזהה המשתמש המחובר
-      const UserId=req.user?.id; // מזהה המשתמש המחובר
-      const currentUserRole = req.user?.role; // תפקיד המשתמש המחובר (admin/user)
-      const currentUserEmail = req.user?.email; // אימייל המשתמש המחובר
-
-      // מנהל לא יכול למחוק את עצמו - שלח מייל והחזר שגיאה
-      if (currentUserRole === 'admin' && UserId === userIdToDelete) {
-        if (currentUserEmail) {
-          // זימון בלבד של פונקציית שליחת המייל
-          await sendMail(
-            currentUserEmail,
-            'ניסיון למחוק את עצמך כמנהל',
-            'מנהל יקר, לא ניתן למחוק את עצמך מהאירוע.'
-          );
-        }
-        console.log('Error removing user from event:');
-        return res.status(403).json({
-           success: false, error: 'Admin cannot remove themselves. Notification sent.' });
+      const userIdToDelete = req.query.userIdToDelete as string;
+      const eventId = req.query.eventId as string;
+      const UserId = req.query.userId as string;
+      const currentUserRole = req.query.role as string;
+      console.log('UserId:', UserId);
+      console.log('currentUserRole:', currentUserRole);
+      console.log('userIdToDelete:', userIdToDelete);
+      console.log('eventId:', eventId);
+      const role = await userEventService.checkIfUserIsAdmin(UserId, eventId);
+      console.log('role--', role);
+      let isAllowedToDelete = false;
+      if (currentUserRole === 'administrator' && !role) {
+        console.log('Admin user allowed to delete');
+        isAllowedToDelete = true;
+      } else if (UserId === userIdToDelete && !role) {
+        console.log('User is deleting themselves');
+        isAllowedToDelete = true;
+      } else if (role && UserId !== userIdToDelete) {
+        console.log('Admin user deleting another user');
+        isAllowedToDelete = true;
       }
-
-      // משתמש רגיל יכול למחוק רק את עצמו
-      if (currentUserRole !== 'admin' && UserId!== userIdToDelete) {
-        return res.status(403).json({ success: false, error: 'Unauthorized action' });
+      if (!isAllowedToDelete) {
+        return res.json({ success: false });
       }
-
-      // מחיקה בפועל
-        await userEventService.removeUserFromEvents(userIdToDelete, eventId);
-        await addUserToEvent(eventId, userIdToDelete); // הוסף את השורה הזו
-         const emailResult = await sendMail(userIdToDelete, 'הצטרפת לאירוע', 'ברוך הבא לאירוע שלנו!');
-      res.json({ success: true });
+      await userEventService.removeUserFromEvents(userIdToDelete, eventId);
+      console.log('User removed from event successfully');
+      return res.json({ success: true }); // שימי לב שתיקנתי מ־false ל־true כאן
     } catch (error: any) {
+      console.log(error);
       res.status(500).json({ success: false, error: error.message });
     }
-  },
-};
-  
+  }
 
- 
+
+};
+
+
+
 

@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { toast } from 'react-toastify';
 import { apiService } from '../services/apiServices';
 import { useTranslation } from 'react-i18next';
+import { ClipboardCopy, Download, FileSpreadsheet } from 'lucide-react';
+
 
 
 declare global {
@@ -13,13 +15,15 @@ declare global {
 interface ExportMenuButtonProps {
   eventId: string;
   eventName: string;
+  openDirection?: 'left' | 'right';
 }
 
-const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName }) => {
+const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName, openDirection }) => {
   const [isExporting, setIsExporting] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
-  const { i18n } = useTranslation();
-  const t: (key: string) => string = useTranslation().t;
+  const { i18n } = useTranslation(); // גישה לשפה הנוכחית ולשינוי שפה
+  const t: (key: string) => string = useTranslation().t; // פונקציה שמחזירה את הטקסט המתורגם
+
   const isRTL = i18n.language === 'he';
 
   // אין צורך בפונקציה requestGoogleDriveAccess או ב-exportToGoogleDrive ישן.
@@ -83,15 +87,15 @@ const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName 
         setIsExporting(false);
         return;
       }
-      
+
       toast.info('🔄 מבצע התחברות לגוגל...');
       const tokenClient = window.google.accounts.oauth2.initTokenClient({
-        client_id: '480612303107-8hktn2197hvsaabtmvo9qqtulr0dv78c.apps.googleusercontent.com',
+        client_id: "1026356442288-5gfnohdl66v4qrfpubnnrvnbo4ijfar4.apps.googleusercontent.com",
         scope: 'https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/drive.file',
         callback: async (tokenResponse: any) => {
           if (tokenResponse.error) {
             console.error('Google OAuth Error:', tokenResponse);
-            
+
             // הודעות שגיאה מפורטות לפי סוג השגיאה
             if (tokenResponse.error === 'access_denied') {
               if (tokenResponse.error_description?.includes('403')) {
@@ -109,10 +113,10 @@ const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName 
             setIsExporting(false);
             return;
           }
-          
+
           const accessToken = tokenResponse.access_token;
           toast.info('🔄 מקבל נתוני תפריט מהשרת...');
-          
+
           // שלב 1: קבלת נתוני התפריט מהשרת (כ-JSON)
           let menuData;
           try {
@@ -144,9 +148,9 @@ const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName 
             setIsExporting(false);
             return;
           }
-          
+
           toast.info('🔄 יוצר גיליון חדש ב-Google Sheets...');
-          
+
           // שלב 2: יצירת גיליון חדש
           let createSheetRes;
           try {
@@ -169,11 +173,11 @@ const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName 
             setIsExporting(false);
             return;
           }
-          
+
           if (!createSheetRes.ok) {
             const errorData = await createSheetRes.json().catch(() => ({}));
             console.error('Google Sheets API Error:', errorData);
-            
+
             if (createSheetRes.status === 401) {
               toast.error('❌ הטוקן פג תוקף. נסי להתחבר שוב.');
             } else if (createSheetRes.status === 403) {
@@ -186,18 +190,18 @@ const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName 
             setIsExporting(false);
             return;
           }
-          
+
           const sheet = await createSheetRes.json();
           const spreadsheetId = sheet.spreadsheetId;
-          
+
           if (!spreadsheetId) {
             toast.error('❌ לא התקבל מזהה גיליון תקין מ-Google.');
             setIsExporting(false);
             return;
           }
-          
+
           toast.info('🔄 מעתיק נתונים לגיליון...');
-          
+
           // שלב 3: כתיבת נתונים לגיליון
           try {
             // Ensure menuData is an array of objects
@@ -235,11 +239,11 @@ const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName 
                 }),
               }
             );
-            
+
             if (!writeRes.ok) {
               const errorData = await writeRes.json().catch(() => ({}));
               console.error('Google Sheets Write Error:', errorData);
-              
+
               if (writeRes.status === 403) {
                 toast.error('❌ אין הרשאה לכתוב לגיליון. בדקי את הרשאות Google Sheets.');
               } else {
@@ -254,13 +258,13 @@ const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName 
             setIsExporting(false);
             return;
           }
-          
+
           toast.success(`✅ התפריט יוצא בהצלחה! פותח את הגיליון...`);
           window.open(`https://docs.google.com/spreadsheets/d/${spreadsheetId}`, '_blank');
           setIsExporting(false);
         },
       });
-      
+
       tokenClient.requestAccessToken();
     } catch (error) {
       console.error('Export Error:', error);
@@ -274,25 +278,20 @@ const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName 
       <button
         onClick={() => setShowDropdown(!showDropdown)}
         disabled={isExporting}
-        className="group relative p-2 transition-all duration-300 ease-in-out rounded-lg hover:bg-blue-100"
+        className={`group relative p-2 transition-all duration-300 ease-in-out rounded-lg
+          ${isExporting ? '' : 'hover:bg-[#28A745]/20'}`}
       >
-        {/* Icon with gradient colors */}
+        {/* Icon with black color */}
         <div className="relative">
           {isExporting ? (
-            <div className="animate-spin rounded-full h-6 w-6 border-2 border-transparent border-t-blue-600 border-r-purple-600"></div>
+            <div className="animate-spin rounded-full h-6 w-6 border-2 border-transparent border-t-green-600 border-r-green-400"></div>
           ) : (
-            <svg 
-              className="w-8 h-8" 
-              viewBox="0 0 24 24" 
-              fill="url(#gradient)"
+            <svg
+              className="w-8 h-8"
+              viewBox="0 0 24 24"
+              fill="black"
             >
-              <defs>
-                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" style={{ stopColor: '#2563eb', stopOpacity: 1 }} />
-                  <stop offset="100%" style={{ stopColor: '#9333ea', stopOpacity: 1 }} />
-                </linearGradient>
-              </defs>
-              <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+              <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
             </svg>
           )}
         </div>
@@ -300,13 +299,13 @@ const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName 
 
       {/* Dropdown Menu */}
       {showDropdown && (
-        <div className={`absolute mt-3 w-72 bg-white rounded-xl shadow-2xl border border-gray-200 z-50 overflow-hidden animate-in slide-in-from-top-2 duration-200 ${isRTL ? 'right-0' : 'left-0'}`}>
+        <div className={`absolute mt-3 w-72 bg-white rounded-2xl shadow-2xl border border-gray-200 z-[1000] overflow-hidden animate-in slide-in-from-top-2 duration-200 ${openDirection === 'right' ? 'right-0' : 'left-0'}`}>
           {/* Header */}
-          <div className="bg-gradient-to-r from-blue-50 to-purple-50 px-4 py-3 border-b border-gray-100">
-            <h3 className="text-sm font-semibold text-gray-700">{t('ExportMenuButton.export_options')}</h3>
+          <div className="bg-white px-4 py-3 border-b border-gray-100">
+            <h3 className="text-sm font-semibold text-gray-800">{t('ExportMenuButton.export_options')}</h3>
             <p className="text-xs text-gray-500 mt-1">{t('ExportMenuButton.choose_how')}</p>
           </div>
-          
+
           {/* Options */}
           <div className="py-2">
             {/* Copy to Clipboard */}
@@ -315,64 +314,61 @@ const ExportMenuButton: React.FC<ExportMenuButtonProps> = ({ eventId, eventName 
                 copyToClipboard();
                 setShowDropdown(false);
               }}
-              className="w-full text-left px-4 py-3 hover:bg-blue-50 transition-colors duration-200 flex items-center gap-3 group"
+              className="w-full text-left px-4 py-3 hover:bg-[#28A745]/20 transition-colors duration-200 flex items-center gap-3 group"
             >
-              <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center group-hover:bg-blue-200 transition-colors duration-200">
-                <svg className="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
-                </svg>
+              <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center group-hover:bg-[#28A745]/20 transition-colors duration-200">
+                <ClipboardCopy className="w-5 h-5 text-gray-800" />
               </div>
               <div>
                 <div className="font-medium text-gray-900">{t('ExportMenuButton.copy_json')}</div>
                 <div className="text-xs text-gray-500">{t('ExportMenuButton.copy_json_desc')}</div>
               </div>
             </button>
-            
+
             {/* Download as JSON */}
             <button
               onClick={() => {
                 exportToJSON();
                 setShowDropdown(false);
               }}
-              className="w-full text-left px-4 py-3 hover:bg-green-50 transition-colors duration-200 flex items-center gap-3 group"
+              className="w-full text-left px-4 py-3 hover:bg-[#28A745]/20 transition-colors duration-200 flex items-center gap-3 group"
             >
-              <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center group-hover:bg-green-200 transition-colors duration-200">
-                <svg className="w-4 h-4 text-green-600" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/>
-                </svg>
+              <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center group-hover:bg-[#28A745]/20 transition-colors duration-200">
+                <Download className="w-5 h-5 text-gray-800" />
               </div>
               <div>
                 <div className="font-medium text-gray-900">{t('ExportMenuButton.download_json')}</div>
                 <div className="text-xs text-gray-500">{t('ExportMenuButton.download_json_desc')}</div>
               </div>
             </button>
-            
-            {/* Export to Google Sheets (Frontend) */}
+
+            {/* Export to Google Sheets */}
             <button
               onClick={() => {
                 exportToGoogleSheetsFrontend();
                 setShowDropdown(false);
               }}
-              className="w-full text-left px-4 py-3 hover:bg-orange-50 transition-colors duration-200 flex items-center gap-3 group"
+              className="w-full text-left px-4 py-3 hover:bg-[#28A745]/20 transition-colors duration-200 flex items-center gap-3 group"
             >
-              <div className="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center group-hover:bg-orange-200 transition-colors duration-200">
-                <svg className="w-4 h-4 text-orange-600" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
-                </svg>
+              <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center group-hover:bg-[#28A745]/20 transition-colors duration-200">
+                <FileSpreadsheet className="w-5 h-5 text-gray-800" />
               </div>
               <div>
                 <div className="font-medium text-gray-900">{t('ExportMenuButton.export_sheets')}</div>
-                <div className="text-xs text-gray-500" style={isRTL ? { direction: 'rtl', textAlign: 'right' } : {}}>{t('ExportMenuButton.export_sheets_desc')}</div>
+                <div className="text-xs text-gray-500" style={isRTL ? { direction: 'rtl', textAlign: 'right' } : {}}>
+                  {t('ExportMenuButton.export_sheets_desc')}
+                </div>
               </div>
             </button>
           </div>
+
         </div>
       )}
 
       {/* Click outside to close dropdown */}
       {showDropdown && (
-        <div 
-          className="fixed inset-0 z-40" 
+        <div
+          className="fixed inset-0 z-40"
           onClick={() => setShowDropdown(false)}
         />
       )}

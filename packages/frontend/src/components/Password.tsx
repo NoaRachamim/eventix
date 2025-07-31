@@ -1,13 +1,15 @@
 import React, { useState } from "react";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
-import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
+import { EyeIcon as EyeRaw, EyeSlashIcon as EyeSlashRaw } from "@heroicons/react/24/outline";
 
 import styles from "../css/Login.module.css";
 import { fetchAuthenticatedUser } from '../services/usersService';
 import { useTranslation } from 'react-i18next';
 import { changePassword } from "../services/usersService";
 
+const EyeIcon = EyeRaw as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
+const EyeSlashIcon = EyeSlashRaw as unknown as React.FC<React.SVGProps<SVGSVGElement>>;
 
 function ChangePasswordPrompt({ onClose }: { onClose: () => void }) {
     const { i18n } = useTranslation();
@@ -21,8 +23,9 @@ function ChangePasswordPrompt({ onClose }: { onClose: () => void }) {
     const [success, setSuccess] = useState('');
     // RTL/LTR
     const isRTL = i18n.language === 'he';
+    
     const dir = isRTL ? "rtl" : "ltr";
-  const { t }: { t: (key: string) => string } = useTranslation();
+    const { t }: { t: (key: string) => string } = useTranslation();
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setError('');
@@ -196,7 +199,6 @@ function ChangePasswordPrompt({ onClose }: { onClose: () => void }) {
                 >
                     {t('ChangePassword.closeButton')}
                 </button>
-                <ToastContainer aria-label="Toast notifications container" position="top-center" autoClose={3000} />
             </div>
         </div>
     );

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { toast } from 'react-toastify';
 import { linkGoogleAccount } from '../services/usersService';
+import { useTranslation } from 'react-i18next';
 
 declare global {
   interface Window {
@@ -13,15 +14,16 @@ interface LinkGoogleAccountProps {
 }
 
 const LinkGoogleAccount = ({ onLinked }: LinkGoogleAccountProps) => {
+  const { t }: { t: (key: string) => string } = useTranslation();
   const handleCredentialResponse = async (response: any) => {
     const token = response.credential;
     try {
       const { googleId } = await linkGoogleAccount(token);
       onLinked(googleId)
-      toast.success('The account is linked successfully!');
+      toast.success(t('LinkGoogleAccount.link_google_success'));
     } catch (error: any) {
       console.error(error);
-      toast.error('Account linking failed: ' + (error.message || 'Unknown error'));
+      toast.error(t('LinkGoogleAccount.link_google_error'));
     }
   };
 
