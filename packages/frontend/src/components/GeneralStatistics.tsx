@@ -49,25 +49,45 @@ const GeneralStatisticsCard = () => {
           flexWrap: 'wrap',
           justifyContent: 'center',
           gap: '20px',
-          marginTop: '20', 
+          marginTop: '20',
         }}
       >
         <AnalyticsCards />
         <MonthlyActiveUsersCard />
-        <PlatformAdoptionRateCard/>
+        <PlatformAdoptionRateCard />
       </div>
       {/* אזור הגרפים */}
       <div
         style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          display: 'flex',
           gap: '30px',
-          justifyItems: 'center',
-          marginTop: '100px', 
+          marginTop: '50px',
+          justifyContent: 'center',
+          flexWrap: 'wrap',
         }}
       >
-        <MonthlyActiveUsersByApp />
-        <AcquisitionChart />
+        <div
+          style={{
+            flex: '1 1 45%',
+            minWidth: '300px',
+            maxWidth: '600px',
+            height: '450px',
+            boxSizing: 'border-box',
+          }}
+        >
+          <MonthlyActiveUsersByApp />
+        </div>
+        <div
+          style={{
+            flex: '1 1 45%',
+            minWidth: '300px',
+            maxWidth: '600px',
+            height: '450px',
+            boxSizing: 'border-box',
+          }}
+        >
+          <AcquisitionChart />
+        </div>
       </div>
     </div>
   );

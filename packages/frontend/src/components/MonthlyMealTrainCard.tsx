@@ -97,26 +97,26 @@ export default function MonthlyMealTrainCard() {
   ];
 
   return (
-    <div className="flex justify-center pt-20">
-      <div className="bg-white rounded-2xl shadow-md p-6 max-w-5xl w-full mx-auto">
+    <div className="bg-white rounded-2xl shadow-md p-6 h-full w-full box-border flex flex-col">
         <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
           {/* שימוש בתרגום הנכון עבור הכותרת */}
           {getTranslation('MonthlyMealTrainCard.title', 'Meal Created by Month')}
         </h2>
         {loading ? (
-          <div className="flex justify-center py-10">
+          // <div className="flex justify-center py-10">
             <span className="loading loading-spinner loading-lg" />
-          </div>
+          // </div>
         ) : (
+          <div style={{ flexGrow: 1, width: '100%' }}>
           <ApexChart
             options={options}
             series={series}
             type="line"
-            height={isMobile ? 300 : 400}
+            height="100%"
             width="100%"
           />
+          </div>
         )}
       </div>
-    </div>
   );
 }
