@@ -39,6 +39,7 @@ import MealTrainForm from './components/MealTrainForm';
 import JoinAccountPage from './components/Shabatix/JoinAccount';
 import Manage from './components/MealTrain/Manage';
 import ManageConnectionsScreen from './components/Shabatix/ManageConnectionsScreen';
+import MonthlyActiveUsersCard from './components/MonthlyActiveUsersCard';
 
 
 
@@ -140,7 +141,7 @@ function App() {
               <Route path="/invite/:accountId" element={<JoinAccountPage />} />
               <Route path='/shareRemindersScreen/:familyId' element={<ShareRemindersScreen />} />
               <Route path="/shabbat-signUp" element={<OnboardingFlow />} />
-              {/* <Route path="/events" element={
+              <Route path="/events" element={
                 <ThemeProvider theme={theme}>
                   <CssBaseline />
                   <EventsList />
@@ -154,12 +155,11 @@ function App() {
               <Route path="/shabbat-statistics" element={<ShabbatStatisticsCard />} />
               <Route path="/meals-statistics" element={<MealsStatisticsCard />} />
               <Route path="/my-events" element={<UserEventsList />} />
-              <Route path="/graph" element={<AcquisitionChart />} />
-              {/* נתיב לגרף רכישה */}
-              {/* **הוספה: ראוט עבור MonthlyActiveUsersCard אם הוא דף נפרד** */}
+              {/* <Route path="/graph" element={<AcquisitionChart />} /> */}
+              {/* נתיב לגרף רכישה
               <Route path="/graph" element={<AcquisitionChart />} /> {/* נתיב לגרף רכישה */}
               {/* **הוספה: ראוט עבור MonthlyActiveUsersCard אם הוא דף נפרד** */}
-              {/* <Route path="/monthly-active-users-card" element={<MonthlyActiveUsersCard />} /> */}
+              <Route path="/monthly-active-users-card" element={<MonthlyActiveUsersCard />} />
               <Route path="/meal-trains/:mealTrainId/manage" element={<Manage />} />
               {/* ראוטים נוספים */}
               <Route path="/events" element={<EventsList />} />

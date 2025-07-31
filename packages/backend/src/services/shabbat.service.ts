@@ -212,7 +212,7 @@ export const shabbatService = {
       id,
       created_at,
       location_b:location_b_id (
-        id,
+        id,D
         name,
         address
       ),

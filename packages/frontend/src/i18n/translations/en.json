@@ -1,3 +1,4 @@
+
 {
   "menu": "Show Menu",
   "participants": "Participants with dietary restrictions",
@@ -52,6 +53,21 @@
       "description": "number of events created this month"
     }
   },
+  "ManageConnections": {
+    "title": "Manage Connections",
+    "back": "Back",
+    "network": "Your Network",
+    "description": "List of connections you've shared locations with.",
+    "loading": "Loading connections...",
+    "error_loading": "An error occurred while loading connections.",
+    "empty": "No connections to display.",
+    "you": "You",
+    "mutual": "Mutual",
+    "remove": "Remove",
+    "removed": "Connection removed successfully.",
+    "error_removing": "An error occurred while removing the connection.",
+    "confirm_remove": "Are you sure you want to remove this connection?"
+  },
   "Login": {
     "email": "Email",
     "password": "Password",
@@ -105,37 +121,36 @@
       "supervision": "Supervision"
     },
     "strength": {
-    "passwordStrengthLabel": {
-      "label": "Password Strength",
-      "weak": "Weak",
-      "medium": "Medium",
-      "strong": "Strong"
+      "passwordStrengthLabel": {
+        "label": "Password Strength",
+        "weak": "Weak",
+        "medium": "Medium",
+        "strong": "Strong"
+      }
+    },
+    "errors": {
+      "usernameRequired": "Username is required",
+      "emailRequired": "Email is required",
+      "invalidEmail": "Invalid email address",
+      "passwordRequired": "Password is required",
+      "passwordMin": "Password must be at least 8 characters",
+      "passwordUppercase": "Password must include at least one uppercase letter",
+      "passwordSpecial": "Password must include at least one special character",
+      "confirmPasswordRequired": "Please confirm your password",
+      "passwordsMismatch": "Passwords do not match"
+    },
+    "google": {
+      "success": "Registration successful!",
+      "alreadyExists": "User already exists, redirecting to login",
+      "emailExists": "Email already registered. Please login",
+      "error": "Google login error"
+    },
+    "imageUploader": {
+      "uploadTooltip": "Click to upload image",
+      "altText": "Profile image",
+      "deleteButton": "Delete image"
     }
   },
-   "errors": {
-    "usernameRequired": "Username is required",
-    "emailRequired": "Email is required",
-    "invalidEmail": "Invalid email address",
-    "passwordRequired": "Password is required",
-    "passwordMin": "Password must be at least 8 characters",
-    "passwordUppercase": "Password must include at least one uppercase letter",
-    "passwordSpecial": "Password must include at least one special character",
-    "confirmPasswordRequired": "Please confirm your password",
-    "passwordsMismatch": "Passwords do not match"
-  },
-  "google": {
-    "success": "Registration successful!",
-    "alreadyExists": "User already exists, redirecting to login",
-    "emailExists": "Email already registered. Please login",
-    "error": "Google login error"
-  },
-    "imageUploader": {
-    "uploadTooltip": "Click to upload image",
-    "altText": "Profile image",
-    "deleteButton": "Delete image"
-  }
-
- },
   "EventCard": {
     "id": "ID",
     "role": "Role",
@@ -469,27 +484,26 @@
     "Go to the meal train": "Go to the meal train",
     "address": "Address"
   },
-
-    "addCategory": {
-      "mainButtonName": "Add Category",
-      "insertNewCategory": "Insert New Category",
-      "newCategoryPlaceholder": "Category Name",
-      "addButton": "Add",
-      "cancelButton": "Cancel",
-      "inCorrectInput": {
-        "nothing": "You have not yet entered a category name",
-        "short": "Category name is too short",
-        "startDigit": "Category name can't start with char or digit"
-      },
-      "alert": {
-        "unknownEvent": "unknown event",
-        "unknownUser": "You are not yet identified",
-        "error": "Adding the category failed :",
-        "success": "new category added successfully"
-      }},
-      
-    "error_prefix": "Error",
-    "Unknown_error": "Unknown error",
+  "addCategory": {
+    "mainButtonName": "Add Category",
+    "insertNewCategory": "Insert New Category",
+    "newCategoryPlaceholder": "Category Name",
+    "addButton": "Add",
+    "cancelButton": "Cancel",
+    "inCorrectInput": {
+      "nothing": "You have not yet entered a category name",
+      "short": "Category name is too short",
+      "startDigit": "Category name can't start with char or digit"
+    },
+    "alert": {
+      "unknownEvent": "unknown event",
+      "unknownUser": "You are not yet identified",
+      "error": "Adding the category failed :",
+      "success": "new category added successfully"
+    }
+  },
+  "error_prefix": "Error",
+  "Unknown_error": "Unknown error",
   "Profile": {
     "Not_entered_yet": "Not entered yet",
     "Error_loading_profile": "Error loading profile",
@@ -540,7 +554,7 @@
     "delete_account_error": "Something went wrong. Please try again.",
     "loading": "Loading profile..."
   },
-  "LinkGoogleAccount":{
+  "LinkGoogleAccount": {
     "link_google_success": "The account is linked successfully!",
     "link_google_error": "❌ Account linking failed"
   },
@@ -769,7 +783,6 @@
     "no_location_alert": "Please select a location",
     "load_error": "Failed to load locations. Please try again later."
   },
-   
   "undoAction": {
     "undoMainButton": "Undo Last Action",
     "alerts": {
@@ -781,7 +794,7 @@
   "backToEvent": {
     "buttonText": "Back to Event"
   },
-  "MonthlyActiveUsersByApp":{
+  "MonthlyActiveUsersByApp": {
     "title": "number of monthly active users per app",
     "fetch_error": "Failed to fetch data"
   },
@@ -815,7 +828,8 @@
     "edit": "edit",
     "sharing_location": "share location with others",
     "link_copied": "Link copied to clipboard!",
-    "profile": "Shabbat profile"
+    "profile": "Shabbat profile",
+    "manage_connections": "Manage Connections"
   },
   "LocationModal": {
     "editTitle": "Edit Location",
@@ -879,7 +893,7 @@
     "my_meal_train": "My Meal Train",
     "view": "View",
     "volunteer": "Volunteer",
-    "viewer":"Viewer",
+    "viewer": "Viewer",
     "view_summary": "View Summary",
     "thanks": "Thanks",
     "date_range": "Date Range",
@@ -891,28 +905,28 @@
     "children": "Children",
     "progress": "Progress",
     "my_meal": "My Meal",
-    "role":{
+    "role": {
       "admin": "Admin",
       "volunteer": "Volunteer",
       "viewer": "Viewer"
     },
-    "date":"Date",
-    "meal_description":"Meal Description",
-    "notes":"Notes",
-    "address":"Address",
-    "loading":"Loading meal details...",
-    "no_notes":"No notes provided",
+    "date": "Date",
+    "meal_description": "Meal Description",
+    "notes": "Notes",
+    "address": "Address",
+    "loading": "Loading meal details...",
+    "no_notes": "No notes provided",
     "you_provide": "You provide at",
     "thank_you": "Thank you",
-    "send_emails_question":"Are you sure you want to send the email to the volunteers?",
-    "send_emails_text":"Sending thank you email to volunteers for this meal.",
-    "send_emails_confirm":"Yes, send the email",
-    "send_emails_cancel":"Cancel",
-    "send_emails_success":"Success!",
-    "send_emails_success_text":"The email was successfully sent to all volunteers.",
-    "send_emails_cancel_text":"The action was canceled.",
-    "send_emails_error":"Error",
-    "send_emails_error_text":"An error occurred while sending the emails."
+    "send_emails_question": "Are you sure you want to send the email to the volunteers?",
+    "send_emails_text": "Sending thank you email to volunteers for this meal.",
+    "send_emails_confirm": "Yes, send the email",
+    "send_emails_cancel": "Cancel",
+    "send_emails_success": "Success!",
+    "send_emails_success_text": "The email was successfully sent to all volunteers.",
+    "send_emails_cancel_text": "The action was canceled.",
+    "send_emails_error": "Error",
+    "send_emails_error_text": "An error occurred while sending the emails."
   },
   "MealTrainDetails": {
     "mealTrain_details": "Meal Train Details",
@@ -957,7 +971,6 @@
     "starters": "Starters",
     "main_course": "Main Course"
   },
-
   "ShareLocationSecond": {
     "headerTitle": "Share Location Plans",
     "step": "Step",
@@ -1005,7 +1018,6 @@
     "confirm_button": "Confirm joining the account",
     "confirmation_message": "You have successfully joined the account:  ",
     "confirmation_note": "By clicking 'Confirm', you will automatically join the shared account",
-
     "errors": {
       "unauthorized": "You must log in to join the account",
       "general": "An error occurred while joining the account",
@@ -1109,13 +1121,13 @@
     "checklist_ready_to_share": "Ready to share with friends",
     "start_planning_button": "Start Planning This Shabbat"
   },
-  "ShowMenu":{
-    "removeU":"Are you sure you want to leave the event?",
-    "removeAttendee":"Are you sure you want to remove {{name}}?",
-    "removeSuccess":"The deletion was successful",
-    "removeError":"An error occurred while deleting"
+  "ShowMenu": {
+    "removeU": "Are you sure you want to leave the event?",
+    "removeAttendee": "Are you sure you want to remove {{name}}?",
+    "removeSuccess": "The deletion was successful",
+    "removeError": "An error occurred while deleting"
   },
-  "AnalyticsActiveMealTRain":{
+  "AnalyticsActiveMealTRain": {
     "title": "Number of Active Meal Trains",
     "description": "The number of meal trains that are still ongoing and open for participation"
   },
@@ -1124,7 +1136,6 @@
     "description": "Number of volunteers who volunteered this month",
     "error": "An error occurred while fetching volunteers"
   },
-
   "undoAction": {
     "undoMainButton": "undo last action",
     "alerts": {
@@ -1212,7 +1223,8 @@
       "edit": "edit",
       "sharing_location": "share location with others",
       "link_copied": "Link copied to clipboard!",
-      "profile": "Shabbat profile"
+      "profile": "Shabbat profile",
+      "manage_connections": "Manage my connections"
     },
     "LocationModal": {
       "editTitle": "Edit Location",
