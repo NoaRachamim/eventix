@@ -1,5 +1,5 @@
 import { AssignedMenuItem,MenuAction,MenuActionData} from '@eventix/shared'; 
-import { getRequest ,postRequest} from './apiServices';
+import { apiService, getRequest ,postRequest} from './apiServices';
 interface MenuActionResponse {
   success: boolean;
   data: any[];
@@ -107,4 +107,14 @@ export const sendMenuAction = async (menuAction: MenuAction, userId?: string) =>
 //     throw new Error(err instanceof Error ? err.message : "failed to fetch menu action by event");
 //   }
 // }
+
+
+export const getMenuDataAsJSON = async (eventId: string) => {
+  try {
+    const response = await apiService.get(`/menu-actions/export-menu/JSON/${eventId}`);
+    return response.data;
+  } catch (err) {
+    throw err; 
+  }
+};
 
