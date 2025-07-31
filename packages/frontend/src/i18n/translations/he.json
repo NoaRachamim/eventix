@@ -273,8 +273,10 @@
     "cancelButton": "ביטול"
   },
   "messages": {
-    "categoryUpdated": " הקטגוריה עודכנה בהצלחה",
-    "categoryDeleted": " הקטגוריה נמחקה בהצלחה",
+    "categoryUpdatedTitle": "הצלחה",
+    "categoryUpdatedText": "הקטגוריה עודכנה בהצלחה ל- '{{name}}' .",
+    "categoryDeletedTitle": "הקטגוריה נמחקה",
+    "categoryDeletedText": "הקטגוריה '{{name}}' נמחקה בהצלחה.",
     "updateFailed": " העדכון נכשל",
     "deleteFailed": " המחיקה נכשלה"
   },
