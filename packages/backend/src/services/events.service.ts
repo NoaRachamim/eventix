@@ -292,6 +292,7 @@ export async function getParticipantOfEvent(id: string): Promise<Object[] | unde
     }
   }
 }
+
 export async function updateEvent(id: string, updates: Partial<Event>, userId: string,userRole:string): Promise<Event> {
   // שלב 1: שליפת האירוע
   const event = await getEventById(id);
@@ -309,35 +310,28 @@ export async function updateEvent(id: string, updates: Partial<Event>, userId: s
     throw new Error('Permission denied: User is not orgnaize for this event');
   }
 }
-
-  // שלב 3: שליפת כל המשתתפים שרוצים לקבל עדכון לפני מחיקה
+  // שלב 3: שליפת כל המשתתפים שרוצים לקבל עדכון לפני עריכה
 const { data: participants, error: participantsError } = await supabase
   .from('user_events')
   .select('user_id, users(email)')
   .eq('event_id', id);
-
 if (participantsError) throw new Error(participantsError.message);
-
 const userIds = participants.map((p: any) => p.user_id);
 console.log('User IDs to notify:', userIds);
-
-// שלב 3.1: שליפת משתמשים שמעדיפים לקבל עדכון על מחיקה
+// שלב 3.1: שליפת משתמשים שמעדיפים לקבל עדכון על עריכת אירוע
 const { data: notifyUsers, error: notifyError } = await supabase
   .from('notification_preferences')
   .select('user_id')
   .in('user_id', userIds)
-  .eq('notify_update_event',1);
-
+  .eq('notify_event_updated',1);
 if (notifyError) throw new Error(notifyError.message);
 console.log('notifyUsers:', notifyUsers);
 const notifyUserIds = notifyUsers.map((n: any) => n.user_id);
-
 // שלב 3.2: סינון המיילים של המשתמשים שרוצים לקבל עדכון
 const emails = participants
   .filter((p: any) => notifyUserIds.includes(p.user_id))
   .map((p: any) => p.users?.email)
   .filter((email: string | undefined) => !!email);
-  
   // שלב 3: עדכון האירוע
   const snakeCaseUpdates = mapKeys(updates, toSnake);
   const { data, error } = await supabase
@@ -351,13 +345,11 @@ const emails = participants
     throw new Error(error.message);
   }
   if (!data) throw new Error('Failed to update event');
-
    console.log(emails);
   if (emails && emails.length > 0) {
     for (const email of emails) {
-      console.log(`Sending email to ${email}: The event with ID ${id} has been deleted.`);
-      sendMail(email, 'Event Deleted', `The event ${event.title} has been deleted. 😕,'en`);
-
+      console.log(`Sending email to ${email}: The event with ID ${id} has been updated.`);
+      sendMail(email, 'Event Updated', `The event ${event.title} has been updated. :sparkles:,'en`);
     }
   }
   return mapKeys<Event>(data, toCamel);
