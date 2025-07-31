@@ -285,8 +285,10 @@
     "note_Margherita Pizza": "Pizza topped with tomato, mozzarella, and fresh basil"
   },
   "messages": {
-    "categoryUpdated": " Category updated successfully",
-    "categoryDeleted": " Category deleted successfully",
+    "categoryUpdatedTitle": "succeed",
+    "categoryUpdatedText": "The category was successfully updated to '{{name}}'.",
+    "categoryDeletedTitle": "delete",
+    "categoryDeletedText": "The category '{{name}}' was successfully deleted.",
     "updateFailed": " Failed to update category",
     "deleteFailed": " Failed to delete category"
   },
@@ -327,7 +329,8 @@
   },
   "button": {
     "cancel": "Cancel",
-    "delete": "Delete"
+    "delete": "Delete",
+    "ok":"OK"
   },
   "category": {
     "edit": "Edit Category",
@@ -1001,7 +1004,6 @@
     "error_message": "Something went wrong. Please try again.",
     "already_email":"The email already exists. Change email."
   },
-
   "AddHomeLocationShabbat": {
     "add_first_location": "Add Your First Location",
     "where_is_home": "Where is \"home\" for you?",
