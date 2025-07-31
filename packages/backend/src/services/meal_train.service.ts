@@ -235,11 +235,7 @@ export async function getMealTrainByIdOne(id: string) {
     if (error||!data) throw error;
 const fullMappedEvent = mapKeys<MealTrains>(
     data,
-<<<<<<< HEAD
-    columnMappings.meal_train.toCamel as Record<string, keyof MealTrains>
-=======
     columnMappings.mealTrains.toCamel as Record<string, keyof MealTrains>
->>>>>>> 99ba614b3ec8cabcf6281114825ce8a47f5dce91
   );
     return {
          ...fullMappedEvent,
