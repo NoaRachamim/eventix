@@ -48,3 +48,20 @@ export const getShabbatList = async (
   return await getRequest<ShabbatDataForFrontend[]>(`/shabbat?limit=${limit}&offset=${offset}&userId=${userId}`);
 };
 
+export const completeOnboarding = async (
+  userId: string,
+  email: string,
+  accountName: string
+): Promise<{ success: boolean; message?: string }> => {
+  try {
+    const response = await postRequest('/onboarding/complete', {
+      userId,
+      email,
+      accountName,
+    });
+    return response as { success: boolean; message?: string };
+  } catch (error: any) {
+    console.error("שגיאה בהשלמת ההדרכה:", error);
+    return { success: false, message: error.message || "שגיאה בהשלמת ההדרכה" };
+  }
+};
