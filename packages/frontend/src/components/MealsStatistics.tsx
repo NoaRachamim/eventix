@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import AnalyticsActiveMealTRain from './AnalyticsActiveMealTrain';
 import TotalMonthlyVolunteers from './TotalMonthlyVolunteers';
+import MonthlyMealTrainCard from './MonthlyMealTrainCard';
 
 const MealsStatisticsCard = () => {
   const { t }: { t: (key: string) => string } = useTranslation();
@@ -52,22 +53,33 @@ const MealsStatisticsCard = () => {
         }}
       >
         {/* כאן להוסיף את הקומפוננטות של הכרטיסים */}
-      <TotalMonthlyVolunteers/>
-      <AnalyticsActiveMealTRain/>
-    </div>
+        <TotalMonthlyVolunteers />
+        <AnalyticsActiveMealTRain />
+      </div>
 
-      {/* גרפים - אנליטיקות */ }
-  <div
-    style={{
-      display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-      gap: '30px',
-      marginTop: '50px',
-    }}
-  >
-    {/* כאן להוסיף את הקומפוננטות של הגרפים */}
-
-  </div>
+      {/* גרפים - אנליטיקות */}
+      <div
+        style={{
+          display: 'flex',
+          gap: '30px',
+          marginTop: '50px',
+          justifyContent: 'center',
+          flexWrap: 'wrap',
+        }}
+      >
+        {/* כאן להוסיף את הקומפוננטות של הגרפים */}
+        <div
+          style={{
+            flex: '1 1 45%',
+            minWidth: '300px',
+            maxWidth: '600px',
+            height: '450px',
+            boxSizing: 'border-box',
+          }}
+        >
+          <MonthlyMealTrainCard />
+        </div>
+      </div>
     </div >
   );
 };

@@ -5,6 +5,7 @@ import { AssignedMenuItem, MenuAction, MenuActionData, User } from '@eventix/sha
 import { useParams } from 'react-router-dom';
 import { fetchAuthenticatedUser } from '../../services/usersService';
 import { useTranslation } from 'react-i18next'; // 🟢 ייבוא ה־t
+import { useSendSocketMessage } from '../hooks/useSendSocketMessage';
 
 interface Category {
   id: string;
@@ -13,12 +14,11 @@ interface Category {
 
 interface AddDishFormProps {
   onClose: () => void;
-  onDishAdded: (dish: any) => void;
   categories: AssignedMenuItem[];
   defaultCategoryId?: string | null;
 }
 
-const AddDishForm: React.FC<AddDishFormProps> = ({ onClose, onDishAdded, categories, defaultCategoryId }) => {
+const AddDishForm: React.FC<AddDishFormProps> = ({ onClose, categories, defaultCategoryId }) => {
   const { t }: any = useTranslation(); // 🟢 שימוש ב־t
 
   const [name, setName] = useState('');
@@ -29,6 +29,7 @@ const AddDishForm: React.FC<AddDishFormProps> = ({ onClose, onDishAdded, categor
   const { eventId } = useParams<{ eventId: string }>();
   const [userid, setUserId] = useState<string>();
   const [Tags, setTags] = useState<string[]>([]);
+  const { send: sendSocket } = useSendSocketMessage();
 
   const toggleTags = (value: string) => {
     setTags(prev => prev.includes(value) ? prev.filter(v => v !== value) : [...prev, value]);
@@ -83,8 +84,19 @@ const AddDishForm: React.FC<AddDishFormProps> = ({ onClose, onDishAdded, categor
     };
 
     try {
-      const response = await addMenuAction(menuAction);
-      onDishAdded(name);
+      const response: any = await addMenuAction(menuAction);
+      sendSocket({
+        type: 'category',
+        action: 'add',
+        payload: {
+          itemId: response.id,
+          name: response.name,
+          notes: response.notes,
+          tags: response.tags,
+          categoryId: response.categoryId,
+          position: response.position,
+        }
+      });
       onClose();
     } catch (err) {
       setError(t('addDishForm.errors.serverError'));

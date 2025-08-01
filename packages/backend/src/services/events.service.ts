@@ -602,7 +602,7 @@ export async function handleJoinEvent(userId: string, token: string): Promise<{
 export async function getEventPreviewHtml(id: string): Promise<string> {
   const { data: event, error } = await supabase
     .from('events')
-    .select('id, title, description, thumbnail,linkevent')
+    .select('id, title, description, thumbnail')
     .eq('id', id)
     .single();
 
@@ -622,7 +622,6 @@ export async function getEventPreviewHtml(id: string): Promise<string> {
     .replace(/{{TITLE}}/g, event.title)
     .replace(/{{DESCRIPTION}}/g, event.description)
     .replace(/{{IMAGE}}/g, event.thumbnail)
-    .replace(/{{URL}}/g, event.linkevent)
     .replace(/{{ID}}/g, event.id);
 }
 
@@ -829,7 +828,6 @@ export async function getMonthlyEventCreationStats(year?: number): Promise<{ mon
   if (error) {
     throw new Error(error.message);
   }
-  console.log("✍️ Signing token with JWT_SECRET:", JWT_SECRET);
 
 
 

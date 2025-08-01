@@ -408,6 +408,9 @@
     "Preffered time delvery": "Preffered time delvery",
     "When and for how many people to cook": "When and for how many people to cook?",
     "logistique": "Logistics",
+    "Please select at least one date":"lease select at least one date",
+    "Address is required":"Address is required",
+    "Name is required":"Name is required",
     "months": [
       "January",
       "February",
@@ -545,9 +548,7 @@
     "link_google_success": "The account is linked successfully!",
     "link_google_error": "❌ Account linking failed"
   },
-  "EditableField": {
-    "cancel_edit": "Cancel edit"
-  },
+
   "tags": {
     "Gluten": "Gluten",
     "peanuts": "Peanuts",
@@ -639,27 +640,6 @@
     "copy_success": "Link copied!",
     "no_location_alert": "Please select a location",
     "load_error": "Failed to load locations. Please try again later."
-  },
-  "MealEventView": {
-    "titleMealInvitation": "Go to the meal invitation screen",
-    "join_meal": "Join this meal",
-    "decline_meal": "No thanks",
-    "meal_menu": "Meal Menu",
-    "participants_list": "Participants List",
-    "dish_name": "Dish Name",
-    "dish_brought_by": "Brought By",
-    "participant_name": "Participant Name",
-    "participant_diet": "Dietary Restriction",
-    "none": "—",
-    "error_prefix": "Error",
-    "Unknown error": "An error occurred",
-    "join_success_message": "🎉 You've joined successfully! A confirmation email has been sent...",
-    "joining_loading": "Joining...",
-    "waitlist_message": "⏳ This event is currently full. You've been added to the waitlist, and we'll email you when there's room. Redirecting to the event page in 10 seconds...",
-    "event_details": "Event Details",
-    "dietary_restrictions": "Dietary Restrictions",
-    "starters": "Starters",
-    "main_course": "Main Course"
   },
   "LocationModal": {
     "editTitle": "Edit Location",
@@ -1034,7 +1014,26 @@
     "seeDetails": "just to see the details",
     "chooseDate": "choose a date",
     "available": "available",
-    "occupied": "occupied"
+    "occupied": "occupied",
+    "volunteertoMeal": "Volunteer to Meal",
+    "name":"your full name",
+    "bring":"what you will bring",
+    "notes":"notes to the family",
+    "reminder":"when to send a reminder",
+    "reminder1":"1 day before", 
+    "reminder2":"2 days before",
+    "reminder3":"3 days before",
+    "approval":"approval volunteer",
+    "thanks":"thanks for your volunteering",
+    "joinSuccess": "the volunteer has been successfully  🎉",
+    "date":"date",
+    "meal":"meal",
+    "reminderTime":" reminder time",
+    "address":"address",
+    "shareLink":"share the link with new friends :",
+    "copyLinkSuccess": "the link has been successfully copied to the clipboard",
+    "WatchtheMealTrain": "whatch the meal train",
+    "back":"⬅ back"
   },
   "Decision": {
     "parasha": "{{parasha}}",
@@ -1064,5 +1063,11 @@
    "Search by name": "Search by name...",
    "Search by email": "Search by email...",
    "Update role": "Update Role"
+  },
+  "MonthlyMealTrainCard": {
+    "title": "Meal Trains Created by Month",
+    "month": "Month",
+    "events": "Meal Trains",
+    "events_created": "Meal Trains Created"
   }
 }

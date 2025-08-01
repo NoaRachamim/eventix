@@ -36,6 +36,7 @@
     "multer": "^2.0.1",
     "node-cron": "^4.2.1",
     "nodemailer": "^7.0.4",
+    "react-router-dom": "^7.7.1",
     "ws": "^8.18.3"
   },
   "devDependencies": {
@@ -48,8 +49,8 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/jwt-decode": "^2.2.1",
     "@types/multer": "^2.0.0",
-    "@types/node-fetch": "^2.6.2",  
     "@types/node": "^20.4.5",
+    "@types/node-fetch": "^2.6.2",
     "@types/nodemailer": "^6.4.17",
     "google-auth-library": "^10.1.0",
     "jsonwebtoken": "^9.0.2",

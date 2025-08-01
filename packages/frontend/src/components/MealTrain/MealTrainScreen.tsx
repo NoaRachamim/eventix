@@ -8,12 +8,13 @@ import { fetchAuthenticatedUser } from '../../services/usersService';
 
 function MealTrainScreen() {
   const { t }: { t: (key: string) => string } = useTranslation();
-  const [search, setSearch] = useState('');
-  const [filter, setFilter] = useState<'all' | 'admin' | 'volunteer'>('all');
+  const [filter, setFilter] = useState<'all' | 'admin' | 'volunteer' | 'viewer'>('all');
   const [mealTrains, setMealTrains] = useState<MealTrainWithRole[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [currentUserId, setCurrentUserId] = useState<string>("");
+  const [searchTerm, setSearchTerm] = useState<string>(''); // הסטייט עבור חיפוש
+
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -33,7 +34,8 @@ function MealTrainScreen() {
       setLoading(true);
       try {
         const trains = await MealTrainService.getMyMealTrains();
-        setMealTrains(trains);
+        const sortedTrains = trains.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        setMealTrains(sortedTrains);
       } catch (err: any) {
         console.error(err);
         setError(t('MyMealTrain.error_loading_mealTrain'));
@@ -44,7 +46,7 @@ function MealTrainScreen() {
     loadMealTrains();
   }, []);
 
-  const filteredMealTrains = mealTrains.reduce((acc: MealTrainWithRole[], train) => {
+  const filteredMealTrainsByRole = mealTrains.reduce((acc: MealTrainWithRole[], train) => {
     // הגדרת משתנים לבדיקת אם המשתמש מנהל או מתנדב
     const isManager = train.adminUserId === currentUserId;  // צריך לוודא שה-ID של המשתמש תואם
     const isVolunteer = train.role === 'volunteer'; // או אם יש לך ID למתנדב, בדוק אותו
@@ -68,15 +70,21 @@ function MealTrainScreen() {
     return acc;
   }, []);
 
-  const filteredByRole = filteredMealTrains.filter((train) => {
-    if (filter === 'all') return true; // אם מסננים לפי כל הארוחות, הצג את הכל
-    if (filter === 'admin') return train.role === 'admin' || train.role === 'adminVolunteer'; // הצג רק מנהלים או שניהם
-    if (filter === 'volunteer') return train.role === 'volunteer' || train.role === 'adminVolunteer'; // הצג רק מתנדבים או שניהם
+  const filteredByRole = filteredMealTrainsByRole.filter((train) => {
+    if (filter === 'all') return true;
+    if (filter === 'admin') return train.role === 'admin' || train.role === 'adminVolunteer';
+    if (filter === 'volunteer') return train.role === 'volunteer' || train.role === 'adminVolunteer';
+    if (filter === 'viewer') return train.role === 'viewer';
     return false;
   });
 
+  const filteredByName = filteredByRole.filter((train) =>
+    train.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+
   // כעת משנה את התגית בזמן הסינון
-  const finalMealTrains = filteredByRole.map((train) => {
+  const finalMealTrains = filteredByName.map((train) => {
     if (filter === 'admin' && train.role === 'adminVolunteer') {
       return { ...train, role: 'admin' as 'admin' }; // אם מסננים לפי מנהל, הצג את זה כ"מנהל"
     }
@@ -98,17 +106,21 @@ function MealTrainScreen() {
       </div>
 
       <div className="max-w-xl mx-auto p-4 pb-20">
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder={t('MyMealTrain.search_placeholder')}
-          className="w-full mb-4 px-3 py-2 border rounded-md text-sm"
-        />
+
+        <div className="mb-4">
+          <input
+            type="text"
+            placeholder={t('MyMealTrain.search_placeholder')}
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-full p-2 border border-gray-300 rounded"
+          />
+        </div>
+
 
         {/* Tabs */}
         <div className="bg-white rounded-lg shadow mb-4 flex overflow-hidden">
-          {['all', 'admin', 'volunteer'].map((tab) => (
+          {['all', 'admin', 'volunteer', 'viewer'].map((tab) => (
             <button
               key={tab}
               className={`flex-1 py-2 text-sm font-bold text-center transition ${filter === tab
@@ -121,7 +133,9 @@ function MealTrainScreen() {
                 ? t('MyMealTrain.all')
                 : tab === 'admin'
                   ? t('MyMealTrain.admin')
-                  : t('MyMealTrain.volunteer')}
+                  : tab === 'volunteer'
+                    ? t('MyMealTrain.volunteer')
+                    : t('MyMealTrain.viewer')}
             </button>
           ))}
         </div>
@@ -144,7 +158,6 @@ function MealTrainScreen() {
       </div>
     </div>
   );
-
 }
 
 export default MealTrainScreen;

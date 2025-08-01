@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { getShareLink } from "../services/eventsService";
 
 // front   להוסיף כפתור של    share event ברגע שילחצו עליו יהיה בקשה של  get
 // לקבלת הקישור (קבוצה של ה share link) שיופיע עם אפשרות של העתקה (גיטי)
@@ -8,20 +9,31 @@ const EventLink: React.FC = () => {
     const [copied, setCopied] = useState(false);
     const [loading, setLoading] = useState(false);
 
+    // const handleShareClick = async () => {
+    //     setLoading(true);
+    //     setCopied(false);
+    //     try {
+    //         // החלף בכתובת ה-API המתאימה לקבלת הקישור
+    //         const response = await fetch("/api/event/share-link");
+    //         const data = await response.json();
+    //         setShareLink(data.link);
+    //     } catch (error) {
+    //         setShareLink(null);
+    //     }
+    //     setLoading(false);
+
+    // };
     const handleShareClick = async () => {
         setLoading(true);
         setCopied(false);
         try {
-            // החלף בכתובת ה-API המתאימה לקבלת הקישור
-             const response = await fetch("/api/event/share-link");
-            const data = await response.json();
-            setShareLink(data.link);
+          const data = await getShareLink(); // קריאה לפונקציה בסרוויס
+          setShareLink(data.link);
         } catch (error) {
-            setShareLink(null);
+          setShareLink(null);
         }
         setLoading(false);
-     
-    };
+      };
 
     const handleCopy = async () => {
         if (shareLink) {

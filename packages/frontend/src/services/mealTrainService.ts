@@ -1,6 +1,7 @@
 import { getRequest, postRequest, putRequest } from './apiServices';
 import { MealTrainResponse, MealTrains, EmailListResponse, MealTrainDates, MealTrainDatesResponse, JoinMealTrainResponse } from '@eventix/shared';
 import { MealTrainWithDates, MealTrainWithRole } from '@eventix/shared/src';
+import axios from 'axios'
 
 //סילשתי כי לא היו בשימוש:
 // import { c } from 'framer-motion/dist/types.d-Bq-Qm38R';
@@ -9,17 +10,60 @@ import { MealTrainWithDates, MealTrainWithRole } from '@eventix/shared/src';
 const backendUrl = process.env.REACT_APP_BACKEND_URL;
 
 export const MealTrainService = {
-  createMealTrain: async (mealTrainData: any): Promise<MealTrains> => {
-    debugger
-    const response = await postRequest<MealTrainResponse>(`${backendUrl}/api/meal_train/`, mealTrainData);
+  fetchFamilyDetails: async (familyId: string): Promise<MealTrains> => {
+    const response = await axios.get(`${backendUrl}/api/meal_train/${familyId}`);
+    return response.data as MealTrains;
+  },
+  fetchMealDates : async (id: string): Promise<MealTrainDates[]> => {
+    const response = await axios.get<MealTrainDates[]>(`${backendUrl}/api/meal_train/${id}/dates`);
+    
+    const mappedData = response.data.map((item: any) => ({
+    ...item,
+    volunteerName: item.volunteer_name,
+    mealDescription: item.meal_description,
+    reminderDays: item.reminder_days,
+    
+    
+  }));
 
-    if (response.success && response.data) {
-      return response.data;
-    }
-
-    throw new Error(response.error || 'Failed to create meal train');
+  return mappedData as MealTrainDates[];
   },
 
+
+  submitMealSignup: async (currentObjId: string | undefined, payload: {
+    meal_train_id: string | undefined;
+    date: string;
+    volunteer_name: string;
+    notes: string;
+    meal_description: string;
+    reminder_days: number;
+    volunteer_user_id: string;
+  }) => {
+    if (!currentObjId) throw new Error('Missing currentObjId');
+    return axios.put(`${backendUrl}/api/meal_train/${currentObjId}`, payload);
+  },
+
+  // createMealTrain: async (mealTrainData: any): Promise<MealTrains> => {
+  //   debugger
+  //   const response = await postRequest<MealTrainResponse>(`${backendUrl}/api/meal_train/`, mealTrainData);
+
+  //   if (response.success && response.data) {
+  //     return response.data;
+  //   }
+
+  //   throw new Error(response.error || 'Failed to create meal train');
+  // },
+  createMealTrain: async (mealTrainData: any): Promise<MealTrainResponse> => {
+    const item = await axios.post<MealTrainResponse>(`${process.env.REACT_APP_BACKEND_URL}/api/meal_train/`, mealTrainData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+      withCredentials: true
+    });
+    if (item.data.success)
+      return item.data
+    throw new Error(item.data.error || 'Failed to creye meal train');
+  },
   getMyMealTrains: async (): Promise<MealTrainWithRole[]> => {
     const response = await getRequest<MealTrainWithRole[]>('/meal_train');
     console.log('MealTrainService getMyMealTrains response:', response);
@@ -132,14 +176,17 @@ export const MealTrainService = {
   },
   
   getWithVolunteers: async (): Promise<{ count: number }> => {
-    try {
-  const response = await getRequest<{ count: number }>('/meal_train/with-volunteers');
-  return response;
-    }
-    catch (error: any) {
-      throw new Error(error.response?.data?.error || 'Error fetching meal trains with volunteers');
-    }
-},
+//     try {
+//   const response = await getRequest<{ count: number }>('/meal_train/with-volunteers');
+//   return response;
+//     }
+//     catch (error: any) {
+//       throw new Error(error.response?.data?.error || 'Error fetching meal trains with volunteers');
+//     }
+// },
+    const response = await getRequest<{ count: number }>('/meal_train/with-volunteers');
+    return response;
+  },
 
 }
 

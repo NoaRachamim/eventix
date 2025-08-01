@@ -32,6 +32,21 @@ type ConnectionFull = {
         name: string;
     } | null;
 };
+export type SharedLocationConnection = {
+    id: string;
+    created_at: string;
+
+    location_b: {
+        id: string;
+        name: string;
+        address: string;
+    };
+
+    account_b: {
+        id: string;
+        name: string;
+    };
+};
 export const shabbatService = {
     getAllUpcomingShabbats: async (
         userId: string,
@@ -139,20 +154,33 @@ export const shabbatService = {
                         const planDateStr = moment(plan.date).format('YYYY-MM-DD');
                         if (planDateStr !== currentShabbatDateString) return false;
 
+
+                        // לכלול גם את עצמי באופן ישיר
+                        const isSelf = plan.account_id === accountId && plan.location_id === locationId;
+
                         // בדיקה בטבלת location_connections האם יש קשר בין המשתמש + מיקום לבין המשתמש + מיקום של התוכנית
-                        return locationConnections.some(conn =>
+                        const isConnected = locationConnections.some(conn =>
                             conn.account_a_id === accountId &&
                             conn.location_a_id === locationId &&
                             conn.account_b_id === plan.account_id &&
                             conn.location_b_id === plan.location_id
                         );
+
+                        return isSelf || isConnected;
                     });
 
                     // מציאת הסטטוס שלי (של המשתמש המחובר) באותו מיקום ושבת
                     let myStatusValue = '?';
                     const userPlanForThisShabbatAndLocation = allRelevantPlans.find(
-                        p => p.account_id === accountId
+                        p =>
+                            p.account_id === accountId &&
+                            p.location_id === locationId &&
+                            moment(p.date).format('YYYY-MM-DD') === currentShabbatDateString
                     );
+                    if (userPlanForThisShabbatAndLocation?.status) {
+                        myStatusValue = userPlanForThisShabbatAndLocation.status;
+                    }
+
                     if (userPlanForThisShabbatAndLocation?.status) {
                         myStatusValue = userPlanForThisShabbatAndLocation.status;
                     }
@@ -206,7 +234,7 @@ export const shabbatService = {
             throw new Error('Failed to fetch upcoming shabbats due to a service error. Please try again later.');
         }
     },
-    getSharedLocationsByUser: async (userId: string) => {
+    getSharedLocationsByUser: async ( userId: string) => {
         console.log(':mag: getSharedLocationsByUser called with userId:', userId);
         const { data, error } = await supabase
             .from('location_connections')
@@ -214,7 +242,7 @@ export const shabbatService = {
       id,
       created_at,
       location_b:location_b_id (
-        id,D
+        id,
         name,
         address
       ),
@@ -402,126 +430,126 @@ export const shabbatService = {
      * @param locationId מזהה המיקום (אם נדרש)
      * @param status סטטוס ההחלטה
      */
-savePlan: async (
-    accountId: string,
-    date: string, // קלט כמו: "August 2,2025"
-    locationId: string | null,
-    status: "going" | "away" | "maybe" | "tentative"
-): Promise<{ success: boolean; status: number; data?: any; message?: string }> => {
+    savePlan: async (
+        accountId: string,
+        date: string, // קלט כמו: "August 2,2025"
+        locationId: string | null,
+        status: "going" | "away" | "maybe" | "tentative"
+    ): Promise<{ success: boolean; status: number; data?: any; message?: string }> => {
 
-    console.log('▶️ savePlan called with:', { accountId, date, locationId, status });
+        console.log('▶️ savePlan called with:', { accountId, date, locationId, status });
 
-    // ✅ תיקון פורמט התאריך — הוספת רווח אחרי הפסיק אם חסר
-    const fixedDateStr = date.replace(/,(\S)/, ', $1');
+        // ✅ תיקון פורמט התאריך — הוספת רווח אחרי הפסיק אם חסר
+        const fixedDateStr = date.replace(/,(\S)/, ', $1');
 
-    // ✅ פענוח התאריך
-    const planDateMoment = moment(fixedDateStr, 'MMMM D, YYYY', true);
-    if (!planDateMoment.isValid()) {
-        console.warn('⛔ Invalid date format after fix:', fixedDateStr);
-        return { success: false, status: 400, data: null, message: 'Invalid or past date' };
-    }
-
-    if (planDateMoment.isBefore(moment(), 'day')) {
-        console.warn('⛔ Date is in the past:', planDateMoment.format());
-        return { success: false, status: 400, data: null, message: 'Invalid or past date' };
-    }
-
-    const formattedDate = planDateMoment.format('YYYY-MM-DD');
-    console.log('✅ Parsed and formatted date:', formattedDate);
-
-    // ✅ בדיקת סטטוס
-    if (!['going', 'maybe', 'away', 'tentative'].includes(status)) {
-        console.warn('⛔ Invalid status:', status);
-        return { success: false, status: 400, data: null, message: 'Invalid status' };
-    }
-
-    // ✅ בדיקת מיקום אם נדרש
-    if (status !== 'away') {
-        if (!locationId) {
-            console.warn('⛔ locationId is missing for status:', status);
-            return { success: false, status: 400, data: null, message: 'locationId is required for going or maybe' };
+        // ✅ פענוח התאריך
+        const planDateMoment = moment(fixedDateStr, 'MMMM D, YYYY', true);
+        if (!planDateMoment.isValid()) {
+            console.warn('⛔ Invalid date format after fix:', fixedDateStr);
+            return { success: false, status: 400, data: null, message: 'Invalid or past date' };
         }
 
-        console.log('🔍 Checking location ownership...');
-        const { data: locationData, error: locationError } = await supabase
-            .from('locations')
-            .select('id, account_id')
-            .eq('id', locationId)
-            .single();
-
-        if (locationError) {
-            console.error('❌ Supabase location fetch error:', locationError);
-        }
-        if (!locationData || locationData.account_id !== accountId) {
-            console.warn('⛔ Invalid locationId or not owned by user:', locationData);
-            return { success: false, status: 403, data: null, message: 'Invalid locationId' };
+        if (planDateMoment.isBefore(moment(), 'day')) {
+            console.warn('⛔ Date is in the past:', planDateMoment.format());
+            return { success: false, status: 400, data: null, message: 'Invalid or past date' };
         }
 
-        console.log('✅ Location validated:', locationData);
-    }
+        const formattedDate = planDateMoment.format('YYYY-MM-DD');
+        console.log('✅ Parsed and formatted date:', formattedDate);
 
-    // ✅ going/away => מחיקה והוספה
-    if (status === 'going' || status === 'away'|| status === 'tentative') {
-        console.log(`🧹 Deleting existing 'going' or 'away' plans for date ${formattedDate}...`);
-        const { error: deleteError } = await supabase
-            .from('plans')
-            .delete()
-            .eq('account_id', accountId)
-            .eq('date', formattedDate)
-            .in('status', ['going', 'away', 'tentative']);
-
-        if (deleteError) {
-            console.error('❌ Failed to delete old plans:', deleteError);
-            return { success: false, status: 500, data: null, message: 'Failed to remove existing plan' };
+        // ✅ בדיקת סטטוס
+        if (!['going', 'maybe', 'away', 'tentative'].includes(status)) {
+            console.warn('⛔ Invalid status:', status);
+            return { success: false, status: 400, data: null, message: 'Invalid status' };
         }
 
-        console.log('➕ Inserting new plan...');
-        const { data: insertedData, error: insertError } = await supabase
-            .from('plans')
-            .insert({
-                account_id: accountId,
-                location_id: locationId,
-                date: formattedDate,
-                status,
-                created_at: new Date().toISOString()
-            })
-            .select();
+        // ✅ בדיקת מיקום אם נדרש
+        if (status !== 'away') {
+            if (!locationId) {
+                console.warn('⛔ locationId is missing for status:', status);
+                return { success: false, status: 400, data: null, message: 'locationId is required for going or maybe' };
+            }
 
-        if (insertError) {
-            console.error('❌ Failed to insert new plan:', insertError);
-            return { success: false, status: 500, data: null, message: 'Failed to save plan' };
+            console.log('🔍 Checking location ownership...');
+            const { data: locationData, error: locationError } = await supabase
+                .from('locations')
+                .select('id, account_id')
+                .eq('id', locationId)
+                .single();
+
+            if (locationError) {
+                console.error('❌ Supabase location fetch error:', locationError);
+            }
+            if (!locationData || locationData.account_id !== accountId) {
+                console.warn('⛔ Invalid locationId or not owned by user:', locationData);
+                return { success: false, status: 403, data: null, message: 'Invalid locationId' };
+            }
+
+            console.log('✅ Location validated:', locationData);
         }
 
-        console.log('✅ Plan saved successfully:', insertedData);
-        return { success: true, status: 201, data: insertedData };
-    }
+        // ✅ going/away => מחיקה והוספה
+        if (status === 'going' || status === 'away' || status === 'tentative') {
+            console.log(`🧹 Deleting existing 'going' or 'away' plans for date ${formattedDate}...`);
+            const { error: deleteError } = await supabase
+                .from('plans')
+                .delete()
+                .eq('account_id', accountId)
+                .eq('date', formattedDate)
+                .in('status', ['going', 'away', 'tentative']);
 
-    // ✅ maybe => רק הוספה
-    if (status === 'maybe') {
-        console.log('➕ Inserting maybe plan...');
-        const { data: maybeInsertedData, error: insertMaybeError } = await supabase
-            .from('plans')
-            .insert({
-                account_id: accountId,
-                location_id: locationId,
-                date: formattedDate,
-                status: 'maybe',
-                created_at: new Date().toISOString()
-            })
-            .select();
+            if (deleteError) {
+                console.error('❌ Failed to delete old plans:', deleteError);
+                return { success: false, status: 500, data: null, message: 'Failed to remove existing plan' };
+            }
 
-        if (insertMaybeError) {
-            console.error('❌ Failed to insert maybe plan:', insertMaybeError);
-            return { success: false, status: 500, data: null, message: 'Failed to save maybe plan' };
+            console.log('➕ Inserting new plan...');
+            const { data: insertedData, error: insertError } = await supabase
+                .from('plans')
+                .insert({
+                    account_id: accountId,
+                    location_id: locationId,
+                    date: formattedDate,
+                    status: status,
+                    created_at: new Date().toISOString()
+                })
+                .select();
+
+            if (insertError) {
+                console.error('❌ Failed to insert new plan:', insertError);
+                return { success: false, status: 500, data: null, message: 'Failed to save plan' };
+            }
+
+            console.log('✅ Plan saved successfully:', insertedData);
+            return { success: true, status: 201, data: insertedData };
         }
 
-        console.log('✅ Maybe plan saved successfully:', maybeInsertedData);
-        return { success: true, status: 201, data: maybeInsertedData };
-    }
+        // ✅ maybe => רק הוספה
+        if (status === 'maybe') {
+            console.log('➕ Inserting maybe plan...');
+            const { data: maybeInsertedData, error: insertMaybeError } = await supabase
+                .from('plans')
+                .insert({
+                    account_id: accountId,
+                    location_id: locationId,
+                    date: formattedDate,
+                    status: 'maybe',
+                    created_at: new Date().toISOString()
+                })
+                .select();
 
-    console.warn('⚠️ Unhandled case reached. Should not happen.');
-    return { success: true, status: 200, data: null };
-},
+            if (insertMaybeError) {
+                console.error('❌ Failed to insert maybe plan:', insertMaybeError);
+                return { success: false, status: 500, data: null, message: 'Failed to save maybe plan' };
+            }
+
+            console.log('✅ Maybe plan saved successfully:', maybeInsertedData);
+            return { success: true, status: 201, data: maybeInsertedData };
+        }
+
+        console.warn('⚠️ Unhandled case reached. Should not happen.');
+        return { success: true, status: 200, data: null };
+    },
 
 }
 

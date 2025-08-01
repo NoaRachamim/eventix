@@ -8,7 +8,7 @@ import ShowMenu from './ShowMenu';
 import { Square2StackIcon, PhotoIcon, TrashIcon, EllipsisVerticalIcon, UserGroupIcon, LinkIcon } from '@heroicons/react/24/outline';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
-import eventsService from '../services/eventsService';
+import eventsService, { createEvent } from '../services/eventsService';
 import { FaWhatsapp } from "react-icons/fa";
 import { getTokenForEvent } from '../services/shareLinkService';
 import axios from 'axios';
@@ -73,7 +73,7 @@ const EventDetails = () => {
     loadEventDetails();
   }, [id]);
 
-  const SUPABASE_URL = 'https://tvqfvpqfdjqreivzhmcm.supabase.co';
+  const SUPABASE_URL = process.env.REACT_APP_SUPABASE_URL;
   const BUCKET_NAME = 'event-thumbnails';
   const getImageUrl = (path: string) => {
     return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET_NAME}/${path}`;
@@ -178,16 +178,30 @@ const handleRemoveThumbnail = async () => {
   };
 
   // Handle creating a new event in the edit dialog
+  // const handleCreateNewEvent = async (eventData: Partial<Event>) => {
+  //   try {
+  //     const res = await fetch(`${frontendUrl}/api/events`, {
+  //       method: 'POST',
+  //       headers: { 'Content-Type': 'application/json' },
+  //       body: JSON.stringify(eventData),
+  //     });
+  //     if (!res.ok) throw new Error('Failed to create event');
+  //     const newEvent = await res.json();
+  //     const eventId = newEvent.data?.id || newEvent.id;
+  //     console.log('New event created:', newEvent);
+  //     toast.success(t('EventDetails.duplicate success'), { position: 'top-center', autoClose: 2500 });
+  //     setEditDialogOpen(false);
+  //     navigate(`/event/${eventId}`);
+  //   } catch (error) {
+  //     console.error(error);
+  //     toast.error(t('EventDetails.duplicate error'), { position: 'top-center', autoClose: 2500 });
+  //   }
+  // };
   const handleCreateNewEvent = async (eventData: Partial<Event>) => {
     try {
-      const res = await fetch(`${frontendUrl}/api/events`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(eventData),
-      });
-      if (!res.ok) throw new Error('Failed to create event');
-      const newEvent = await res.json();
-      const eventId = newEvent.data?.id || newEvent.id;
+      const newEvent = await createEvent(eventData); // קריאה לפונקציה בסרוויס
+      const eventId = newEvent.id;
+  
       console.log('New event created:', newEvent);
       toast.success(t('EventDetails.duplicate success'), { position: 'top-center', autoClose: 2500 });
       setEditDialogOpen(false);
@@ -197,7 +211,7 @@ const handleRemoveThumbnail = async () => {
       toast.error(t('EventDetails.duplicate error'), { position: 'top-center', autoClose: 2500 });
     }
   };
-
+  
   const BASE_URL = `${frontendUrl}/share`;
   const fullUrl = `${BASE_URL}/${token}`;
   const [copied, setCopied] = useState(false);

@@ -8,13 +8,14 @@ import { fetchAuthenticatedUser } from "../services/usersService";
 import { toast } from 'react-toastify';
 import { useSendSocketMessage } from "./hooks/useSendSocketMessage";
 import styles from "../css/AddCategoryButton.module.css";
+import NoConnectedUser from "./NoConnectedUser";
+import { set } from "react-hook-form";
+import Swal from "sweetalert2";
 
 interface AddCategoryButtonProps {
     assignedMenuItemsProps: AssignedMenuItem[] | null;
-    onCategoryAdded: (dish: any) => void;
 }
-const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItemsProps, onCategoryAdded }) => {
-    const [name, setName] = useState('');
+const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItemsProps }) => {
     const [isClicked, setIsClicked] = useState(false);
     const [inputValue, setInputValue] = useState<string | null>(null);
     const [incorrectInput, setIncorrectInput] = useState<string | null>(null);
@@ -23,6 +24,8 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
     const [send, setSending] = useState<boolean>(false);
     const { eventId } = useParams<{ eventId: string }>();
     const { send: sendSocket } = useSendSocketMessage();
+    const [error, setError] = useState<string | null>(null);
+    const [success, setSuccess] = useState<boolean>(false);
     useEffect(() => {
         if (incorrectInput) {
             checkAndSendInputValue();
@@ -43,6 +46,18 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
         });
         return maxPosition;
     }
+    useEffect(() => {
+        if (success) {
+            Swal.fire({
+                title: t('addCategory.alert.success'),
+                icon: 'success',
+                confirmButtonColor: '#28A745',
+                confirmButtonText: t('ShareLocationSecond.OK')
+            });
+            setSuccess(false);
+        }
+    }, [success, t]);
+
     const checkAndSendInputValue = () => {
         if (inputValue === null || inputValue === "")
             setIncorrectInput(t('addCategory.inCorrectInput.nothing'));
@@ -83,33 +98,27 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
                 timestamp: new Date()
             }
             const menuActionResponse: any = await addMenuAction(menuAction);
-            toast.success(t('addCategory.alert.success'));
             // שידור WebSocket לצד ה־Client!
             sendSocket({
                 type: 'category',
                 action: 'add',
                 payload: {
-                    name: nameCategory,
-                    position: menuActionData.position
-                }
-            });
-            const x: AssignedMenuItem = {
-                item: {
-                    id: menuActionResponse.id,
+                    itemId: menuActionResponse.id,
                     name: menuActionResponse.name,
                     position: menuActionResponse.position,
-                    isCategory: menuActionResponse.iscategory,
                     tags: menuActionResponse.tags,
-                    createdAt: new Date(),
-                    updatedAt: new Date()
                 }
-            }
-                  onCategoryAdded(name);
-
+            });
+            setSuccess(true);
         }
         catch (err) {
-            toast.error(`${t('addCategory.alert.error')} ${err instanceof Error && err.message}`);
-            console.error('Failed to add category:', err);
+            if (err instanceof Error && err.message === "Request failed with status code 401") {
+                setError(err instanceof Error ? err.message : 'Unknown error');
+            }
+            else {
+                toast.error(`${t('addCategory.alert.error')} ${err instanceof Error && err.message}`);
+                console.error('Failed to add category:', err);
+            }
         }
         finally {
             setIsClicked(false);
@@ -120,41 +129,43 @@ const AddCategoryButton: React.FC<AddCategoryButtonProps> = ({ assignedMenuItems
 
     return (
         <>
-            {isClicked ? (send ? (<div className="fixed inset-0 flex items-center justify-center">
-                <svg className={styles.spinner} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-100" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-                </svg>
-            </div>
-            ) :
-                <div className={styles.modalOverlay}>
-                    <div className={styles.modalContent}>
-                        <div className="mb-4">
-                            <label className={styles.label}>
-                                {t('addCategory.insertNewCategory')}
-                            </label>
-                            <input type="text" placeholder={t('addCategory.newCategoryPlaceholder')}
-                                onKeyDown={(event) => { if (event.key === 'Enter') checkAndSendInputValue() }}
-                                className={styles.input}
-                                onChange={
-                                    (event) => setInputValue(event.currentTarget.value)
-                                } />
-                            <p className={styles.errorText}>{incorrectInput}</p>
+            {error == "Request failed with status code 401" && <NoConnectedUser></NoConnectedUser>}
+            {isClicked ?
+                (send ? (<div className="fixed inset-0 flex items-center justify-center">
+                    <svg className={styles.spinner} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-100" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                    </svg>
+                </div>
+                ) :
+                    <div className={styles.modalOverlay}>
+                        <div className={styles.modalContent}>
+                            <div className="mb-4">
+                                <label className={styles.label}>
+                                    {t('addCategory.insertNewCategory')}
+                                </label>
+                                <input type="text" placeholder={t('addCategory.newCategoryPlaceholder')}
+                                    onKeyDown={(event) => { if (event.key === 'Enter') checkAndSendInputValue() }}
+                                    className={styles.input}
+                                    onChange={
+                                        (event) => setInputValue(event.currentTarget.value)
+                                    } />
+                                <p className={styles.errorText}>{incorrectInput}</p>
+                            </div>
+                            <div className="inline-flex">
+                                <button onClick={checkAndSendInputValue} className={styles.addButton}>
+                                    {t('addCategory.addButton')}
+                                </button>
+                                <button onClick={() => { setIncorrectInput(null); setInputValue(null); setIsClicked(false); }} className="bg-gray-300 hover:bg-gray-400 text-white font-bold py-2 px-4 rounded m-1">
+                                    {t("addCategory.cancelButton")}
+                                </button>
+                            </div>
                         </div>
-                        <div className="inline-flex">
-                            <button onClick={checkAndSendInputValue} className={styles.addButton}>
-                                {t('addCategory.addButton')}
-                            </button>
-                            <button onClick={() => { setIncorrectInput(null); setInputValue(null); setIsClicked(false); }} className="bg-gray-300 hover:bg-gray-400 text-white font-bold py-2 px-4 rounded m-1">
-                                {t("addCategory.cancelButton")}
-                            </button>
-                        </div>
-                    </div>
-                </div>) :
-                (<button onClick={() => { setIsClicked(true); }} className="bg-[#28A745] hover:bg-[#218838] text-white font-bold py-2 px-4 rounded m-4">
+                    </div>) :
+                (<button onClick={() => { setIsClicked(true); }}
+                    className="bg-[#28A745] hover:bg-[#218838] text-white font-bold py-2 px-4 rounded m-4">
                     {t('addCategory.mainButtonName')}
                 </button>)}
-
 
         </>
     );

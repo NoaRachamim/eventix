@@ -4,26 +4,18 @@ import { shabbatService } from '../services/shabbat.service';
 import { JwtPayload } from '../middlewares/authMiddleware';
 import { supabase } from '../services/database.service';
 import { log } from 'node:console';
+import { getAccountIdByUserId } from '../services/users.service';
 // import { getSharedLocationsByUser, deleteLocationShare } from '../services/shabbat.service';
+
 
 
 export const shabbatController = {
     getAllShabbat: async (req: Request & { user?: JwtPayload }, res: Response) => {
         try {
-            const user = req.user as JwtPayload;
-            let userId: string | undefined;
-
-            if (user && user.userId) {
-                userId = user.userId;
-            } else {
-                  console.error("No authenticated user in req.user. Cannot proceed without userId.");
-            }
-
+            const userId = req.user?.userId
             if (!userId) {
                 return res.status(401).json({ message: 'Unauthorized: User ID not found.' });
             }
-
-
 
             // הגדרת ברירות מחדל למקרה שהפרמטרים לא נשלחו או לא תקינים
             let limit = 4;
@@ -57,12 +49,14 @@ export const shabbatController = {
             return res.status(500).json({ message: 'Failed to retrieve shabbat data', error: (error as Error).message });
         }
     },
+
     getMyLocationShares: async (req: Request & { user?: JwtPayload }, res: Response) => {
         try {
-            // const userId = req.user?.userId;
-            const userId = '5447af7a-a6be-485f-99b0-535fe25fb1f9';
+
+            const userId = req.user?.userId;
             if (!userId) return res.status(401).json({ success: false, error: 'Missing user ID' });
-            const shares = await shabbatService.getSharedLocationsByUser(userId);
+            const accountId = await getAccountIdByUserId(userId);
+            const shares = await shabbatService.getSharedLocationsByUser(accountId);
             return res.status(200).json({ success: true, data: shares });
         } catch (error: any) {
             console.error('Error getting location shares:', error);
@@ -72,7 +66,10 @@ export const shabbatController = {
 
     deleteMyLocationShare: async (req: Request & { user?: JwtPayload }, res: Response) => {
         try {
-            const accountAId = req.user?.userId;
+            
+            const userId = req.user?.userId;
+            if (!userId) return res.status(401).json({ success: false, error: 'Missing user ID' });
+            const accountAId = await getAccountIdByUserId(userId);
             // const accountAId = '5447af7a-a6be-485f-99b0-535fe25fb1f9';
 
             const accountBId = req.params.accountBId;
@@ -88,6 +85,7 @@ export const shabbatController = {
         }
     },
 
+
     // מחזיר למשתמש את כל המיקומים האישיים שלו לשבת הנוכחית
     // כולל הסטטוס האישי שלו ומי מהחברים שלו מתכנן להיות בכל מיקום
     getShabbatDecision: async (req: Request & { user?: JwtPayload }, res: Response) => {
@@ -101,6 +99,7 @@ export const shabbatController = {
             // שלב 2: שליפת המשתמש מהטוקן
             const userId = req.user?.userId;
             if (!userId) {
+                console.log("from getShabbatDecision", userId)
                 console.error("Unauthorized: Missing accountId in token.");
                 return res.status(401).json({ message: 'Unauthorized' });
             }
@@ -128,6 +127,8 @@ export const shabbatController = {
             });
         }
     },
+
+
     //שינוי מקום נוכחי
     savePlan: async (req: Request & { user?: JwtPayload }, res: Response) => {
         try {

@@ -137,12 +137,26 @@ export const UseHandleMenuActionFunction = async (
   } catch (error) {
     console.log('שגיאה בפעולה', error);
     return {
-      status: 500,
-      body: {
-        success: false,
-        error: 'שגיאה בפעולה',
-        data: error,
-      },
-    };
-  }
+    status: 500,
+    body: {
+      success: false,
+      error: "שגיאה בפעולה",
+      data: error
+    } };
+}};
+
+export const putRequestWithConfig = async <T>(endpoint: string, data: any, config: object): Promise<T> => {
+  console.log("PUT request to:", endpoint, "with data:", data, "and config:", config);
+  const response = await apiService.put<T>(endpoint, data, config);  // עם config מותאם אישית
+  return response.data;
 };
+
+
+
+
+
+
+
+
+ 
+ 
