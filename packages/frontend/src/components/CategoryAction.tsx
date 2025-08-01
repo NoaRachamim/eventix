@@ -66,8 +66,7 @@ export const useCategoryActions = ({ eventId, userId, assignedMenuItems, setAssi
         icon: 'success',
         confirmButtonColor: '#28A745',
         confirmButtonText: t('button.ok')
-      });
-      
+      });      
        sendSocketMessage({
         type: 'category',
         action: 'delete',
