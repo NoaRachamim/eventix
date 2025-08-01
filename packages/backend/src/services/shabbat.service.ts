@@ -154,20 +154,33 @@ export const shabbatService = {
                         const planDateStr = moment(plan.date).format('YYYY-MM-DD');
                         if (planDateStr !== currentShabbatDateString) return false;
 
+
+                        // לכלול גם את עצמי באופן ישיר
+                        const isSelf = plan.account_id === accountId && plan.location_id === locationId;
+
                         // בדיקה בטבלת location_connections האם יש קשר בין המשתמש + מיקום לבין המשתמש + מיקום של התוכנית
-                        return locationConnections.some(conn =>
+                        const isConnected = locationConnections.some(conn =>
                             conn.account_a_id === accountId &&
                             conn.location_a_id === locationId &&
                             conn.account_b_id === plan.account_id &&
                             conn.location_b_id === plan.location_id
                         );
+
+                        return isSelf || isConnected;
                     });
 
                     // מציאת הסטטוס שלי (של המשתמש המחובר) באותו מיקום ושבת
                     let myStatusValue = '?';
                     const userPlanForThisShabbatAndLocation = allRelevantPlans.find(
-                        p => p.account_id === accountId
+                        p =>
+                            p.account_id === accountId &&
+                            p.location_id === locationId &&
+                            moment(p.date).format('YYYY-MM-DD') === currentShabbatDateString
                     );
+                    if (userPlanForThisShabbatAndLocation?.status) {
+                        myStatusValue = userPlanForThisShabbatAndLocation.status;
+                    }
+
                     if (userPlanForThisShabbatAndLocation?.status) {
                         myStatusValue = userPlanForThisShabbatAndLocation.status;
                     }
@@ -221,7 +234,7 @@ export const shabbatService = {
             throw new Error('Failed to fetch upcoming shabbats due to a service error. Please try again later.');
         }
     },
-    getSharedLocationsByUser: async (userId: string) => {
+    getSharedLocationsByUser: async ( userId: string) => {
         console.log(':mag: getSharedLocationsByUser called with userId:', userId);
         const { data, error } = await supabase
             .from('location_connections')
@@ -497,7 +510,7 @@ export const shabbatService = {
                     account_id: accountId,
                     location_id: locationId,
                     date: formattedDate,
-                    status,
+                    status: status,
                     created_at: new Date().toISOString()
                 })
                 .select();
