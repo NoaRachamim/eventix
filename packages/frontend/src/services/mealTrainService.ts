@@ -176,17 +176,17 @@ export const MealTrainService = {
   },
   
   getWithVolunteers: async (): Promise<{ count: number }> => {
-//     try {
-//   const response = await getRequest<{ count: number }>('/meal_train/with-volunteers');
-//   return response;
-//     }
-//     catch (error: any) {
-//       throw new Error(error.response?.data?.error || 'Error fetching meal trains with volunteers');
-//     }
-// },
-    const response = await getRequest<{ count: number }>('/meal_train/with-volunteers');
-    return response;
-  },
+    try {
+  const response = await getRequest<{ count: number }>('/meal_train/with-volunteers');
+  return response;
+    }
+    catch (error: any) {
+      throw new Error(error.response?.data?.error || 'Error fetching meal trains with volunteers');
+    }
+},
+  //   const response = await getRequest<{ count: number }>('/meal_train/with-volunteers');
+  //   return response;
+  // },
 
 }
 
